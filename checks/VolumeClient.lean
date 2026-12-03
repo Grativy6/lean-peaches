@@ -1,0 +1,24 @@
+module
+
+public import CleanPeaches
+
+/- The released mathematical reader entries resolve from the public import. -/
+section
+#check CleanPeaches.row_implication
+#check CleanPeaches.all_multipliers_iff
+#check CleanPeaches.Quadric.ChartData.boxReading
+#check CleanPeaches.Quadric.ChartData.boxReading_shift
+#check CleanPeaches.Quadric.ChartData.fibreMass_shift
+#check CleanPeaches.Quadric.ChartData.totalMass_shift
+#check CleanPeaches.Quadric.ChartData.fibreMass
+#check CleanPeaches.Quadric.ChartData.measure_allowedShifts
+#check CleanPeaches.Quadric.ChartData.skewRescale_map_of_split
+#check CleanPeaches.Quadric.ChartData.multiplierSet_eq_iff_return
+#check CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus
+#check CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
+end
+
+#print axioms CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
+#print axioms CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus
+#print axioms CleanPeaches.Quadric.ChartData.measure_allowedShifts
+#print axioms CleanPeaches.Quadric.ChartData.skewRescale_map_of_split

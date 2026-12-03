@@ -1,0 +1,37 @@
+# Working together with PEACHES stamps
+
+The Lean proof and ordinary Rust reader run with zero stamps. A participant can separately sign a declaration about a specific mathematical object or use. The current CLEAN PEACHES volume records have empty stamp-reference lists. No issuer occupies a privileged position.
+
+## The two-participant question
+
+Two people can each adopt the same pinned mathematical artifact, claim and task, and put those choices in independently attributable declarations. For that pair the exact matching terms give them a common starting point. A declared weight names the object, measure, normalization and resulting value. An assessment of confidence has its own rubric. Changing the issuer key has no mathematical effect on the measure.
+
+| Term | Left declaration (illustration) | Right declaration (illustration) | What carries |
+| --- | --- | --- | --- |
+| Local replay | allow | allow | Both explicitly agreed to that use on this subject. |
+| Integral skew lattice weight | one | two | Their normalizations differ. Doubling a measure doubles the mass it assigns the same set. |
+| Share the notes | allow | omitted | Only the left issuer spoke to this action. |
+
+## Use the existing Book
+
+The optional Python adapter calls the Book of PEACHES’ read-only Floor v1 checker on both original envelopes. It then compares their declarations with the local file you select. Install the optional dependency in a virtual environment and run
+
+    python -m pip install -r interop/requirements.txt
+    python interop/compare_stamps.py checkpoints/volume.sources.sha256 left.floor.json right.floor.json
+
+For this comparison, each participant can use `application/json` declaration bytes with the profile below. The example is **unsigned**. Fill in the digest of the exact artifact on which you intend to collaborate. The checkpoint manifest fixes the listed proof and interpretation files; run `sha256sum -c checkpoints/volume.sources.sha256` from the project root to check those bytes.
+
+```json
+{
+  "profile": "clean-peaches.working-terms/1",
+  "artifact": "sha256:<64 lowercase hex digits>",
+  "claim": "CleanPeaches.Quadric.ChartData.measure_allowedShifts",
+  "task": "weigh the allowed skew family",
+  "decisions": {"measure": "skew", "integral-lattice-mass": "one"},
+  "permissions": {"local-replay": "allow"}
+}
+```
+
+The matching fields are an application-level convention. The Floor envelope stays exactly as specified by the Book. Sign with a tool and key chosen by the issuer. A single declaration can be checked directly with the Book; this particular comparison takes two. The output reports the issuer IDs, stamp IDs, digest of each declaration, issuer-claimed times, optional rubric references, and which decisions or permissions agree, differ or were supplied by only one side. Repeating a stamp gives one issuer key. A different artifact or task is flagged even if the permission strings coincide.
+
+The comparison reports exact wording. Identifying the people behind the keys, interpreting conditions, applying a rubric and deciding whether the issuer can grant a particular use belong to the participants. The tool takes no action on a permission entry. The tests generate temporary, independent fixture keys in memory and discard them. [Book of PEACHES specification](https://github.com/Grativy6/book-of-peaches/blob/6b12e184ad90e8cc210e90511e39ea3838fe7459/FLOOR.md) · [Reference checker](https://github.com/Grativy6/book-of-peaches/blob/6b12e184ad90e8cc210e90511e39ea3838fe7459/peaches_book/floor.py)

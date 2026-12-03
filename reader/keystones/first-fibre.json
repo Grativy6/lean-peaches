@@ -1,0 +1,69 @@
+{
+  "chapter": "The signed row and the first fibre integral",
+  "revision": 1,
+  "entries": [
+    {
+      "key": "row.forward",
+      "question": "What can the signed row carry forward?",
+      "given": "A finite integral row r reads c from v. Every u*v[j] belongs to O.",
+      "answer": "c*u belongs to O by the same signed sum.",
+      "limit": "To go back at every multiplier, ask for row.return.",
+      "declaration": "CleanPeaches.row_implication",
+      "source": "CleanPeaches/Row.lean"
+    },
+    {
+      "key": "row.return",
+      "question": "Do the two tests admit exactly the same multipliers?",
+      "given": "The row reads an ambient unit c. Each v[j]/c belongs to O, equivalently the return works at u=1/c.",
+      "answer": "For every u, all u*v[j] belong to O exactly when c*u belongs to O.",
+      "limit": "A row identity alone proves the forward direction. The content-index computation needs the reverse as well.",
+      "declaration": "CleanPeaches.all_multipliers_iff",
+      "source": "CleanPeaches/Row.lean"
+    },
+    {
+      "key": "box.point",
+      "question": "Does this particular point count as one?",
+      "given": "The chart data, its coordinates and a decision or proof of scaled box membership.",
+      "answer": "Return 1 inside the box and 0 outside.",
+      "limit": "Agreement under a shift alone leaves the bit undetermined.",
+      "declaration": "CleanPeaches.Quadric.ChartData.boxReading",
+      "source": "CleanPeaches/FibreIntegral.lean"
+    },
+    {
+      "key": "box.match",
+      "question": "Do the old and new points have the same reading?",
+      "given": "Fix the chart and tail. Use the integral row reading c, an allowed x in K, and its compensating shift e.",
+      "answer": "I_b(w,a) = I_(b+x)(w+e,a) for every w and a. Keep the same a.",
+      "limit": "The equality gives the matching bit, including the case where both readings are zero.",
+      "declaration": "CleanPeaches.Quadric.ChartData.boxReading_shift",
+      "source": "CleanPeaches/FibreIntegral.lean"
+    },
+    {
+      "key": "fibre.slice",
+      "question": "Can I reuse one slice measurement?",
+      "given": "The matched point readings from box.match and the same inner measure on a.",
+      "answer": "F_b(w) = F_(b+x)(w+e). Ask for the old value to reuse a number.",
+      "limit": "Keeping w fixed across the move can change the mass. A common inner measure suffices.",
+      "declaration": "CleanPeaches.Quadric.ChartData.fibreMass_shift",
+      "source": "CleanPeaches/FibreIntegral.lean"
+    },
+    {
+      "key": "fibre.total",
+      "question": "When can I forget the compensating shift?",
+      "given": "The matched slices, measurable outer translation, and an outer measure invariant under right translation.",
+      "answer": "G(b) = G(b+x) for all x in K. The total agrees throughout b+K.",
+      "limit": "The result gives a sufficient family of invisible changes. It supplies neither a numerical total nor a converse outside K.",
+      "declaration": "CleanPeaches.Quadric.ChartData.totalMass_shift",
+      "source": "CleanPeaches/FibreIntegral.lean"
+    },
+    {
+      "key": "fibre.value",
+      "question": "What is the absolute mass of this slice?",
+      "given": "An actual inner measure, chart data and enough information to integrate the point readings, or a known value at a matched slice.",
+      "answer": "F_b(w) is the integral of the 0-or-1 box reading. The generic comparison determines its value relative to the matched slice.",
+      "limit": "The split rational example in FIRST-FIBRE.md supplies actual inputs. Its checked three_masses calculation gives 1 on the old slice, 0 at the unmatched address and 1 at the matched address.",
+      "declaration": "CleanPeaches.Quadric.ChartData.fibreMass",
+      "source": "CleanPeaches/FibreIntegral.lean"
+    }
+  ]
+}
