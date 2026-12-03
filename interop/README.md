@@ -34,6 +34,8 @@ For this comparison, each participant can use `application/json` declaration byt
 
 ## Tying both declarations to an actual Lean entry
 
+For the current handoff edition, choose `checkpoints/handoff.sources.sha256`. Use `--record-at handoff rh.root` with `reader/keystones/ordinary-rh.json` for the RH endpoint, or `--record-at handoff receipt.price` with `reader/keystones/worked-handoffs.json` for the finite receipt theorem. An explicitly supplied local manifest can bind an external chapter. Check the complete manifest at its matching source revision. The pinned Book implementation reads the signed envelopes. The unsigned mathematical comparison preserves exact integers and decimals, and keeps a missing field distinct from an explicit null. [Worked handoffs and vocabulary exchange](../TRANSLATION.md)
+
 From this checkout, export one reader record. Pass it and its original index to the comparison along with the checkpoint and your two voluntary envelopes.
 
     cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record chart.label > chart-label.json

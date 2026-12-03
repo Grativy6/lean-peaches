@@ -1,0 +1,52 @@
+{
+  "chapter": "Working a changed question",
+  "revision": 1,
+  "proof_basis": "fabf3fcb9249802a902f8409a716dc897e7ad556",
+  "entries": [
+    {
+      "key":"row.bundles","question":"If the readout makes a whole bundle, do the pieces each make whole bundles?",
+      "given":"Integer pieces, a signed row with integer coefficients, and rational scales.",
+      "answer":"Whole pieces give a whole row by addition. For a nonzero reading c, try one bundle of size c: scale by 1/c. A fractional piece breaks the return. If all quotients are integers, those coefficients give the return for every passing scale.",
+      "limit":"A reading of zero accepts every scale. Its return holds exactly when every piece is zero. Any nonzero piece x gives a counterexample at 1/(2x).",
+      "declaration":"CleanPeaches.IntegerRow.returns_iff","source":"CleanPeaches/Translation/IntegerRow.lean",
+      "handoff":{"rule":"Whole pieces always give a whole signed row. For c ≠ 0 divide each piece by c. One fraction breaks the return; all whole quotients give the return for every passing scale. If c = 0 and a piece x ≠ 0, use u = 1/(2x).","receiver":"CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus","use":"Integer model of the return needed to price the multiplier set.","work":"--work row.bundles COEFFICIENT PIECE ..."},
+      "tags":["signed row","bundle","return","divisibility"],"stamp_refs":[]
+    },
+    {
+      "key":"fibre.address","question":"Which old address supplies the mass at this new slot?",
+      "given":"For each old address w the same mass occurs at new address w+e. The supplied old table may be partial.",
+      "answer":"From an old address add the signed shift. From a new address subtract it. Read the old measurement at the matched slot. If that sample is missing, two assignments there can agree with the entire supplied table.",
+      "limit":"To forget the address and compare total mass, the outer measure must allow the same translation.",
+      "declaration":"CleanPeaches.Address.old_at_new","source":"CleanPeaches/Translation/Address.lean",
+      "handoff":{"rule":"Matched slices obey old(w) = new(w+e). Add e going to the new board; subtract e to find the old sample. An omitted sample leaves its value open. Totals also require a translation-invariant outer measure.","receiver":"CleanPeaches.Quadric.ChartData.totalMass_shift","use":"The fibre identity is integrated over matched addresses.","work":"--work fibre.address old|new ADDRESS SHIFT [OLD=MASS ...]"},
+      "tags":["shift","fibre","address","missing sample"],"stamp_refs":[]
+    },
+    {
+      "key":"box.scale-reading","question":"What can I carry when the weighted box changes scale?",
+      "given":"A finite product with n≥1 coordinates and positive finite one-coordinate factor d. The content of the rescaled vector already includes d.",
+      "answer":"The weighted integral is d^(n−1) times its starting integral. If only a starting upper bound is supplied, multiplying that bound gives an upper bound.",
+      "limit":"The size of the starting integral must come from a measurement or a separate estimate.",
+      "declaration":"CleanPeaches.Quadric.ChartData.content_box_scale","source":"CleanPeaches/ContentScale.lean",
+      "handoff":{"rule":"The volume has n factors d. The content already carries one. Multiply the starting cost by d^(n−1). Exact starting mass gives an equality; a starting ceiling gives a ceiling.","receiver":"CleanPeaches.Quadric.ChartData.Measures.chartBox_le_idealSeries","use":"Scale the priced unit box.","work":"--work box.scale-reading DIMENSION FACTOR [at-most] UNIT_AMOUNT"},
+      "tags":["scale","budget","weighted integral"],"stamp_refs":[]
+    },
+    {
+      "key":"ideal.allowance","question":"What can one ideal charge to the unit box?",
+      "given":"An integral lattice of unit mass, a finite ideal index N≥1, and k≥1 selected measure coordinates.",
+      "answer":"Each coordinate costs 1/N in volume. Multiply k such factors, then multiply by the content N. The allowance is 1/N^(k−1).",
+      "limit":"Charges from a covering family give an upper bound. Overlap, or a bound that is loose inside a piece, can leave slack.",
+      "declaration":"CleanPeaches.Quadric.ChartData.idealBox_volume","source":"CleanPeaches/UnitBox.lean",
+      "handoff":{"rule":"An index N takes 1/N of each of k coordinates. Its box costs (1/N)^k and its content weighs N, leaving allowance 1/N^(k−1). Adding allowances over a cover gives an upper bound; slack is possible.","receiver":"CleanPeaches.Quadric.ChartData.unitBox_content_le","use":"Sum allowances over the ideal cover.","work":"--work ideal.allowance INDEX COORDINATES"},
+      "tags":["ideal budget","overlap","unit box"],"stamp_refs":[]
+    },
+    {
+      "key":"receipt.price","question":"How much more must travel to recover this answer?",
+      "given":"A finite board, a retained reading and a requested answer. Sender and receiver know the decoder.",
+      "answer":"Within each reading, count the distinct possible answers. The largest count is the required number of labels. The ceiling of its base-two logarithm is the least fixed binary width.",
+      "limit":"The price covers the extra label. Agreeing a vocabulary, delivering a decoder, and permission to share a source have their own costs.",
+      "declaration":"CleanPeaches.CorpusReceipt.bits_iff","source":"CleanPeaches/Translation/Receipts.lean",
+      "handoff":{"rule":"Group states by the retained reading. Within each group count distinct requested answers. Use the largest count for the shared alphabet. Codes may be reused at different readings.","receiver":"CleanPeaches.CorpusReceipt.RowOnNine.bit_costs","use":"Price three different targets on the same row.","work":"--receipt BOARD QUESTION"},
+      "tags":["PAL","SCTL","SCT-29","finite receipt"],"stamp_refs":[]
+    }
+  ]
+}

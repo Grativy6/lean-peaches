@@ -1,4 +1,7 @@
 mod multipliers;
+mod receipts;
+mod json_input;
+mod worked;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -12,6 +15,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("content-scale.json", include_str!("../keystones/content-scale.json")),
     ("unit-box.json", include_str!("../keystones/unit-box.json")),
     ("ordinary-rh.json", include_str!("../keystones/ordinary-rh.json")),
+    ("worked-handoffs.json", include_str!("../keystones/worked-handoffs.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -21,6 +25,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("content-scale", include_str!("../../checkpoints/content-scale.sources.sha256")),
     ("unit-box", include_str!("../../checkpoints/unit-box.sources.sha256")),
     ("ordinary-rh", include_str!("../../checkpoints/ordinary-rh.sources.sha256")),
+    ("handoff", include_str!("../../checkpoints/handoff.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -37,12 +42,26 @@ struct Entry {
     given: String,
     answer: String,
     limit: String,
-    declaration: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    declaration: Option<String>,
     source: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    tags: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     weight: Option<Weight>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    handoff: Option<Handoff>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     stamp_refs: Option<Vec<String>>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Handoff {
+    rule: String,
+    receiver: String,
+    #[serde(rename = "use")]
+    role: String,
+    work: String,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -58,9 +77,13 @@ impl Entry {
         if json {
             return serde_json::to_string_pretty(self).map_err(|error| error.to_string());
         }
+        let reference = match &self.declaration {
+            Some(name) => format!("{name}  ({})", self.source),
+            None => format!("Source  {}", self.source),
+        };
         let mut text = format!(
-            "{}\n\nGiven\n{}\n\n{}\n\nScope\n{}\n\n{}  ({})",
-            self.question, self.given, self.answer, self.limit, self.declaration, self.source
+            "{}\n\nGiven\n{}\n\n{}\n\nScope\n{}\n\n{}",
+            self.question, self.given, self.answer, self.limit, reference
         );
         if let Some(w) = &self.weight {
             text.push_str(&format!("\n\nWeight of {} under {}\n{}\n{}",
@@ -83,39 +106,231 @@ impl Chapter {
     }
 }
 
+/// Read only the chapter files the participant explicitly names. A directory contributes
+/// its immediate JSON chapters in filename order. Reading and hashing happen locally.
+fn external_chapters(path: &std::path::Path) -> Result<Vec<(String,String)>, String> {
+    let paths = if path.is_dir() {
+        let mut found = Vec::new();
+        for item in std::fs::read_dir(path).map_err(|e| format!("{}: {e}", path.display()))? {
+            let file = item.map_err(|e| e.to_string())?.path();
+            if file.is_file() && file.extension().and_then(|e| e.to_str()) == Some("json") {
+                found.push(file);
+            }
+        }
+        found.sort();
+        if found.is_empty() { return Err(format!("No JSON chapters in {}", path.display())); }
+        found
+    } else { vec![path.to_owned()] };
+    let mut out = Vec::new();
+    for file in paths {
+        let name = file.file_name().and_then(|s| s.to_str()).ok_or("Expected a named UTF-8 chapter")?;
+        let raw = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
+        json_input::validate(raw.as_bytes()).map_err(|e| format!("{}: {e}", file.display()))?;
+        out.push((name.to_owned(),raw));
+    }
+    Ok(out)
+}
+
 fn run(args: &[String]) -> Result<String, String> {
+    let mut args = args;
+    let mut extra = Vec::new();
+    while let [flag, rest @ ..] = args {
+        if flag != "--index" { break; }
+        let (path, remaining) = rest.split_first().ok_or("Supply a local chapter file or directory after --index")?;
+        extra.extend(external_chapters(std::path::Path::new(path))?);
+        args = remaining;
+    }
+    match args {
+        [flag, key, rest @ ..] if flag == "--work" => {
+            let value = worked::evaluate(key, rest)?;
+            return Ok(value["answer"].as_str().ok_or("Missing worked explanation")?.to_owned());
+        }
+        [format, flag, key, rest @ ..] if format == "--json" && flag == "--work" => {
+            return serde_json::to_string_pretty(&worked::evaluate(key, rest)?).map_err(|e| e.to_string());
+        }
+        _ => {}
+    }
+    let receipt = match args {
+        [command, board, question] if command == "--receipt" =>
+            Some(receipts::from_file(board.as_ref(), question)),
+        [command, board, question, state] if command == "--send-receipt" =>
+            Some(receipts::send(board.as_ref(), question, state)),
+        [command, board, packet] if command == "--read-receipt" =>
+            Some(receipts::read(board.as_ref(), packet.as_ref())),
+        [command, from, to, packet, terms] if command == "--translate-receipt" =>
+            Some(receipts::translate(from.as_ref(), to.as_ref(), packet.as_ref(), terms.as_ref())),
+        _ => None,
+    };
+    if let Some(result) = receipt {
+        return serde_json::to_string_pretty(&result?).map_err(|e| e.to_string());
+    }
     if let [command, rest @ ..] = args {
         if command == "--multipliers" {
             return serde_json::to_string_pretty(&multipliers::calculate(rest)?)
                 .map_err(|error| error.to_string());
         }
     }
-    lookup(args, CHAPTERS)
+    let mut sources = CHAPTERS.to_vec();
+    sources.extend(extra.iter().map(|(name,raw)| (name.as_str(),raw.as_str())));
+    if let [flag, file] = args {
+        if flag == "--consult" {
+            let request_bytes = std::fs::read(file).map_err(|e| format!("{file}: {e}"))?;
+            let request: Value = json_input::parse(&request_bytes).map_err(|e| format!("{file}: {e}"))?;
+            let result = consult(&request, &sources)?;
+            return serde_json::to_string_pretty(&result).map_err(|e| e.to_string());
+        }
+    }
+    if let [flag, path, key] = args {
+        if flag == "--record-with" {
+            let path = std::path::Path::new(path);
+            let manifest = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+            let name = path.file_name().and_then(|n| n.to_str()).ok_or("Expected a named manifest")?;
+            let scoped = covered_sources(&sources, &manifest);
+            if scoped.is_empty() {
+                return Err(format!("Chosen manifest does not cover any supplied index for '{key}'."));
+            }
+            let text = lookup(&["--record".into(), key.clone()], &scoped).map_err(|e| {
+                if e.starts_with("Unknown question") {
+                    format!("Chosen manifest does not cover an entry for '{key}'.")
+                } else { e }
+            })?;
+            let mut record: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+            record["checkpoint"] = json!({"file": name,
+                "sha256": format!("sha256:{:x}", Sha256::digest(manifest.as_bytes()))});
+            return serde_json::to_string_pretty(&record).map_err(|e| e.to_string());
+        }
+    }
+    lookup(args, &sources)
+}
+
+/// Resolve the question and its optional worked inputs as one local operation.
+/// The original request travels with the result. No authority is inferred from its extra fields.
+fn consult(request: &Value, sources: &[(&str, &str)]) -> Result<Value, String> {
+    if request.get("profile").and_then(Value::as_str) != Some("clean-peaches.consult/1") {
+        return Err("Expected a clean-peaches.consult/1 request.".into());
+    }
+    let question = request.get("question").and_then(Value::as_str).ok_or("Expected a question key or declaration.")?;
+    let args = match request.get("checkpoint") {
+        None | Some(Value::Null) => vec!["--record".into(), question.into()],
+        Some(Value::String(checkpoint)) => vec!["--record-at".into(), checkpoint.clone(), question.into()],
+        _ => return Err("A specified checkpoint must be named in text.".into()),
+    };
+    let record: Value = serde_json::from_str(&lookup(&args, sources)?).map_err(|e| e.to_string())?;
+    let entry = &record["entry"];
+    let key = entry["key"].as_str().ok_or("Missing resolved key")?;
+    let mut result = json!({"profile":"clean-peaches.consultation/1","request":request,
+        "record":record,"work_status":"not_requested"});
+    let answer = match request.get("inputs") {
+        None => brief_entry(&serde_json::from_value::<Entry>(entry.clone()).map_err(|e| e.to_string())?),
+        Some(Value::Null) => {
+            result["work_status"] = "unspecified".into();
+            format!("The input for {key} is unspecified.")
+        }
+        Some(Value::Array(values)) => {
+            if !CHAPTERS.iter().any(|(name,raw)| *name == "worked-handoffs.json"
+                && result["record"]["index_sha256"] == format!("sha256:{:x}",Sha256::digest(raw.as_bytes()))) {
+                return Err(format!("No executable calculation is registered for this index and '{key}'."));
+            }
+            let inputs: Vec<String> = values.iter().map(|v| v.as_str().map(str::to_owned)
+                .ok_or("Worked input values must be exact text.")).collect::<Result<_,_>>()?;
+            let worked = worked::evaluate(key, &inputs)?;
+            let mut text = worked["answer"].as_str().ok_or("Missing worked answer")?.to_owned();
+            if let Some(scope) = entry["limit"].as_str() {
+                text.push_str(&format!("\n{scope}"));
+            }
+            if let Some(use_at) = entry.get("handoff") {
+                if let (Some(name),Some(role)) = (use_at["receiver"].as_str(),use_at["use"].as_str()) {
+                    text.push_str(&format!("\nUse {name}. {role}"));
+                }
+            }
+            result["work"] = worked;
+            result["work_status"] = "evaluated".into();
+            text
+        }
+        Some(_) => return Err("Supply worked inputs as an array of text, or mark them null.".into()),
+    };
+    result["reading"] = answer.into();
+    Ok(result)
+}
+
+fn brief_entry(entry: &Entry) -> String {
+    match &entry.handoff {
+        Some(h) => format!("{}\nUse {}. {}", h.rule, h.receiver, h.role),
+        None => format!("{}\n{}", entry.answer, entry.limit),
+    }
+}
+
+fn covered_sources<'a>(sources: &[(&'a str, &'a str)], manifest: &str) -> Vec<(&'a str, &'a str)> {
+    let lines: std::collections::HashSet<_> = manifest.lines().collect();
+    sources.iter().copied().filter(|(name, bytes)| {
+        let line = format!("{:x}  reader/keystones/{name}", Sha256::digest(bytes.as_bytes()));
+        lines.contains(line.as_str())
+    }).collect()
 }
 
 fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
-    let chapters: Vec<Chapter> = sources.iter().map(|(_, bytes)| serde_json::from_str(bytes))
-        .collect::<Result<_, _>>().map_err(|error| error.to_string())?;
+    // Resolve an explicitly chosen subject before resolving a name shared by two publishers.
+    let selected;
+    let sources = if let [flag, subject, _] = args {
+        if flag == "--record-at" {
+            let manifest = CHECKPOINTS.iter().find(|(id, _)| *id == subject)
+                .ok_or_else(|| format!("Unknown checkpoint '{subject}'."))?.1;
+            selected = covered_sources(sources, manifest);
+            selected.as_slice()
+        } else { sources }
+    } else { sources };
+    let chapters: Vec<Chapter> = sources.iter().map(|(name, bytes)| {
+        serde_json::from_str(bytes).map_err(|error| format!("{name}: {error}"))
+    }).collect::<Result<_, _>>()?;
     if args.is_empty() || matches!(args, [flag] if flag == "--list") {
         return Ok(chapters.iter().map(Chapter::list).collect::<Vec<_>>().join("\n\n"));
     }
+    if let [flag, query] = args {
+        if flag == "--find" {
+            let words = |s: &str| -> Vec<String> {
+                s.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty())
+                    .map(str::to_lowercase).collect()
+            };
+            let wanted = words(query);
+            if wanted.is_empty() { return Err("Give --find a word or phrase.".into()); }
+            let mut hits = Vec::new();
+            for chapter in &chapters {
+                for entry in &chapter.entries {
+                    let field = words(&format!("{} {} {} {} {} {} {}", chapter.chapter, entry.key, entry.question,
+                        entry.given, entry.answer, entry.source, entry.tags.join(" ")));
+                    if wanted.iter().all(|q| field.contains(q)) {
+                        hits.push(format!("{}  {}  ({})", entry.key, entry.question, entry.source));
+                    }
+                }
+            }
+            return Ok(if hits.is_empty() { format!("No chapter or shelf hit for '{query}'.") }
+                      else { hits.join("\n") });
+        }
+    }
     let (key, mode, subject) = match args {
         [key] => (key, "text", None),
-        [flag, key] if flag == "--json" || flag == "--record" => (key, flag.as_str(), None),
+        [flag, key] if flag == "--json" || flag == "--record" || flag == "--brief" => (key, flag.as_str(), None),
         [flag, subject, key] if flag == "--record-at" => (key, "--record", Some(subject.as_str())),
-        _ => return Err("Usage: clean-peaches-reader [--list | [--json | --record] QUESTION | --record-at CHECKPOINT QUESTION | --multipliers MODULUS [COORDINATE ...]]".into()),
+        _ => return Err("Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | --receipt BOARD QUESTION | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]".into()),
     };
     let mut found = None;
     for ((name, bytes), chapter) in sources.iter().copied().zip(&chapters) {
-        for (index, entry) in chapter.entries.iter().enumerate().filter(|(_, e)| &e.key == key) {
-            if let Some((prior, _, _, _)) = found {
-                return Err(format!("Ambiguous question '{key}' in {prior} and {name}."));
+        for (index, entry) in chapter.entries.iter().enumerate().filter(|(_, e)| &e.key == key || e.declaration.as_deref() == Some(key)) {
+            if let Some((prior, _, _, previous)) = found {
+                let previous: &Entry = previous;
+                return Err(format!("Ambiguous question '{key}': {} in {prior} and {} in {name}. Use a question key.",
+                    previous.key,entry.key));
             }
             found = Some((name, bytes, index, entry));
         }
     }
-    let (name, bytes, index, entry) = found
-        .ok_or_else(|| format!("Unknown question '{key}'. Use --list to see the available questions."))?;
+    let (name, bytes, index, entry) = found.ok_or_else(|| match subject {
+        Some(selected) => format!("Checkpoint '{selected}' does not cover the exact question '{key}'."),
+        None => format!("Unknown question '{key}'. Use --list to see the available questions."),
+    })?;
+    if mode == "--brief" {
+        return Ok(brief_entry(entry));
+    }
     if mode == "text" {
         return entry.render(false);
     }
@@ -229,6 +444,7 @@ mod tests {
                     "content-scale.json" => CHECKPOINTS[1],
                     "unit-box.json" => CHECKPOINTS[2],
                     "ordinary-rh.json" => CHECKPOINTS[3],
+                    "worked-handoffs.json" => CHECKPOINTS[4],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -294,11 +510,46 @@ mod tests {
     }
 
     #[test]
+    fn an_external_framework_rule_can_travel_without_a_lean_declaration() {
+        let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("peaches-index-{}-{nonce}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let mut chapter: Value = serde_json::from_str(CHAPTERS[0].1).unwrap();
+        let mut entry = chapter["entries"][0].clone();
+        entry["key"] = json!("external.floor");
+        entry["kind"] = json!("framework_rule");
+        entry.as_object_mut().unwrap().remove("declaration");
+        chapter["entries"] = json!([entry]);
+        let raw = serde_json::to_string(&chapter).unwrap();
+        let file = dir.join("floor.json");
+        let manifest = dir.join("subject.sha256");
+        std::fs::write(&file, &raw).unwrap();
+        let prefix = vec!["--index".into(), dir.to_str().unwrap().into()];
+        let query = |tail: &[&str]| {
+            let mut args = prefix.clone();
+            args.extend(tail.iter().map(|s| (*s).to_owned()));
+            run(&args)
+        };
+        let record: Value = serde_json::from_str(&query(&["--record","external.floor"]).unwrap()).unwrap();
+        assert!(record.get("checkpoint").is_none());
+        assert!(record["entry"].get("declaration").is_none());
+        assert_eq!(record["entry"]["kind"], "framework_rule");
+        assert!(query(&["external.floor"]).unwrap().contains("Source  "));
+        std::fs::write(&manifest, format!("{:x}  reader/keystones/floor.json\n",Sha256::digest(raw.as_bytes()))).unwrap();
+        let bound = query(&["--record-with",manifest.to_str().unwrap(),"external.floor"]).unwrap();
+        assert_eq!(serde_json::from_str::<Value>(&bound).unwrap()["checkpoint"]["file"], "subject.sha256");
+        assert!(query(&["--record-with",manifest.to_str().unwrap(),"rh.root"]).is_err());
+        std::fs::remove_file(file).unwrap();
+        std::fs::remove_file(manifest).unwrap();
+        std::fs::remove_dir(dir).unwrap();
+    }
+
+    #[test]
     fn inner_and_outer_queries_return_their_respective_theorems() {
         for (key, theorem) in [("fibre.slice", "fibreMass_shift"), ("fibre.total", "totalMass_shift")] {
             let output = run(&["--json".into(), key.into()]).unwrap();
             let answer: Entry = serde_json::from_str(&output).unwrap();
-            assert_eq!(answer.declaration, format!("CleanPeaches.Quadric.ChartData.{theorem}"));
+            assert_eq!(answer.declaration, Some(format!("CleanPeaches.Quadric.ChartData.{theorem}")));
         }
     }
 

@@ -1,6 +1,8 @@
 """Compare two voluntary CLEAN PEACHES working declarations using the Book's Floor verifier."""
 import argparse
 import base64
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import re
@@ -62,9 +64,39 @@ def compare_fields(left, right):
     return result
 
 
+@dataclass(frozen=True)
+class _IndexNumber:
+    form: str
+    value: Decimal
+
+
+def _index_json(data):
+    """Unsigned mathematical indices may contain exact numbers outside the stamp-envelope format."""
+    def pairs(items):
+        result = {}
+        for name, value in items:
+            if name in result:
+                raise ValueError(f"Repeated mathematical index field {name!r}")
+            result[name] = value
+        return result
+
+    def number(form, text):
+        try:
+            return _IndexNumber(form, Decimal(text))
+        except InvalidOperation as exc:
+            raise ValueError(f"Invalid {form} in mathematical index") from exc
+
+    def invalid(text):
+        raise ValueError(f"Invalid JSON number {text!r}")
+
+    return json.loads(data.decode("utf-8"), object_pairs_hook=pairs,
+                      parse_int=lambda value: number("integer", value),
+                      parse_float=lambda value: number("decimal", value), parse_constant=invalid)
+
+
 def lookup_declaration(manifest, digest, record_bytes, index_path):
     """Recover the declaration from the index whose exact bytes the subject manifest commits to."""
-    record = strict_json_loads(record_bytes)
+    record = _index_json(record_bytes)
     if not isinstance(record, dict) or record.get("profile") != "clean-peaches.lookup/1":
         raise ValueError("Expected a CLEAN PEACHES lookup record")
     checkpoint = record.get("checkpoint")
@@ -76,7 +108,7 @@ def lookup_declaration(manifest, digest, record_bytes, index_path):
     if (record.get("index") != index_path.name or record.get("index_sha256") != "sha256:" + index_digest
             or index_line not in manifest.decode("utf-8").splitlines()):
         raise ValueError("Index bytes do not match the lookup and its checkpoint")
-    chapter = strict_json_loads(content)
+    chapter = _index_json(content)
     if not isinstance(chapter, dict) or not isinstance(chapter.get("entries"), list):
         raise ValueError("Expected an index with entries")
     entries = chapter.pop("entries")
@@ -84,9 +116,8 @@ def lookup_declaration(manifest, digest, record_bytes, index_path):
     if not isinstance(entry, dict) or not isinstance(entry.get("key"), str):
         raise ValueError("Missing lookup entry or question key")
     matches = [e for e in entries if isinstance(e, dict) and e.get("key") == entry["key"]]
-    # Compare JSON types as well as values (in Python True == 1).
-    norm = lambda obj: json.dumps(obj, sort_keys=True, ensure_ascii=False)
-    if norm(chapter) != norm(record.get("chapter")) or len(matches) != 1 or norm(matches[0]) != norm(entry):
+    # Tagged numbers keep booleans, integers and exact decimals distinct during comparison.
+    if chapter != record.get("chapter") or len(matches) != 1 or matches[0] != entry:
         raise ValueError("Lookup entry or chapter differs from the committed index")
     claim = entry.get("declaration")
     if not isinstance(claim, str) or not claim.strip():

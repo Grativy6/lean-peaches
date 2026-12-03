@@ -1,0 +1,15 @@
+# CLEAN PEACHES map
+
+Read the [front door](README.md) alongside this map. Christopher Daniel Pang authorized the proof and translation work. Hearthline assembled these routes on Dust on 3 December 2026.
+
+| Open this | What you can recover |
+| --- | --- |
+| [From the signed row to RH](THE-RH-ROUTE.md) · [Endpoint](CleanPeaches/PrimeEndpoint.lean) | The mathematical witnesses, real receiving lemmas and origins of the ordinary reconstruction. |
+| [Independent rebuild](REPRODUCTION.md) · [Source ledger](SOURCE-ORIGINS.json) | The frozen source subject, both cold builds and the import experiment. |
+| [Work a changed input](TRANSLATION.md) · [Rust reader](reader/src/main.rs) | Signed-row probes, moved tags, scaling, finite receipts and local question exchange. |
+| [Translation import](CleanPeaches/Translation.lean) · [Changed-case client](checks/WorkedTranslation.lean) | The finite receipt theorem and the rules behind the worked inputs. |
+| [Two issuers' terms](interop/README.md) | Compare what independent participants declared on a chosen mathematical subject. |
+
+## Unresolved
+
+How well a new reader handles a change depends on the question, inputs, model and delivery. The mathematical statement, its source and the receiving explanation each have their own evidence.

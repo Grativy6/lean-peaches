@@ -11,11 +11,13 @@ From this source checkout, install the toolchain named by `lean-toolchain`. The 
     lake env lean -DwarningAsError=true checks/EndpointClient.lean
     lake env lean --run RootPath.lean
     lake env lean --run checks/EndpointTypes.lean
-    sha256sum -c checkpoints/ordinary-rh.sources.sha256
+    sha256sum -c checkpoints/handoff.sources.sha256
 
 The client checks the exact public type and prints its transitive axioms. The path reader loads proof bodies. It checks paths to the original row, the return test, the fixed-parameter bound, the unit-box sum and the change of scale. It also checks the upper prime-class and reflection steps and checks which original headline declarations are absent from the environment.
 
 ## Ask a mathematical question
+
+The [frozen ordinary-RH source](https://github.com/Grativy6/lean-peaches/tree/fabf3fcb9249802a902f8409a716dc897e7ad556) matches the original ordinary-RH manifest. The handoff subject covers the current reader and the same RH proof sources.
 
     cargo test --locked --manifest-path reader/Cargo.toml
     cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --list
@@ -25,6 +27,8 @@ The client checks the exact public type and prints its transitive axioms. The pa
 The finite example admits \(0,4,8\). The general Lean enumeration proves why the stride is 4 and the count is 3. The earlier question records retain the source subjects on which they first traveled. Two participants can explicitly choose the full source subject, name the same theorem and compare their decisions and permissions using the optional Book of PEACHES adapter. The ordinary proof works with an empty stamp list. [Two-participant comparison](interop/README.md) · [The unit-box lesson](UNIT-BOX.md)
 
 ## Origin and scope
+
+For a changed input, start with [the bundle and the moving tag](TRANSLATION.md). The reader evaluates the signed expression, follows a shifted address, prices a changed box, opens a local chapter and exchanges answer labels across codebooks. A consultation carries the full source record alongside the short reading delivered to a chair. To build the companion mathematics, run `lake build CleanPeaches.Translation` and `lake env lean -DwarningAsError=true checks/WorkedTranslation.lean`. [Project map](MAP.md)
 
 Direction and PAL framework by Christopher Daniel Pang, with Hearthline as his recurring AI collaborator. This is a reconstruction of Levent Alpöge’s formal argument using the community readable edition at m279 and the named local changes. The 797 retained community source modules have their original names. The source ledger records each original and distributed hash. Two modules are changed. `StandardQuadrics` consumes the rebuilt box bound. `OneSidedBound` ends at the proved prime estimate. The original upstream declarations of RH and the general GRH theorem are absent from this proof environment. The specialized endpoint is in `CleanPeaches/PrimeEndpoint.lean`. [Reference source](https://github.com/leanprover-community/riemann-hypothesis/tree/c8c3fcf76daf128cdd40014f2b29c5653057d9a8) · [Notices](upstream-notices/NOTICE) · [Attribution](upstream-notices/ATTRIBUTION.md) · [Contributors](upstream-notices/CONTRIBUTORS.md) · [Source ledger](SOURCE-ORIGINS.json) · [Licence](LICENSE)
 
