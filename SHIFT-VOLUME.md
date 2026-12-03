@@ -29,6 +29,10 @@ For any measure κ on the offsets and measurable K, the restricted integral of G
 
 Try `volume.shifts`, `volume.split`, `volume.return`, `volume.multipliers` or `volume.average`. For example, from the project root run `cargo run --locked --manifest-path reader/Cargo.toml -- --json volume.shifts`. The returned weight names its object, measure, normalization and mathematical value. Optional stamp references accompany that declaration. The current records have none. Two participants can adopt the same version and compare the assumptions and permissions each declared. [Working terms and the Book of PEACHES](interop/README.md)
 
+## Continuation
+
+The [next chapter](FIXED-QUADRIC.md) carries out the order exchange and regular coordinate change. It gives an exact all-parameter mass and an upper bound at a single parameter. At the pinned integral place the comparison supplies the measured split and the scalar scaling laws.
+
 ## Unresolved
 
-For the standalone full fixed-quadric bound, the receiving proof still needs the justified order exchange and the regular chart identity turning the double skew integral into an ambient-coordinate integral. For a concrete place, the measured split and ambient scaling laws must come from its construction. Their m279 providers have been identified. The public RH conclusion remains a target of the rebuild.
+Integrating the resulting bound over the remaining coordinates still requires an arithmetic estimate for the accumulated content. The public RH conclusion remains the end-to-end target.

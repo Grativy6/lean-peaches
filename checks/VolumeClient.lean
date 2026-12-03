@@ -16,9 +16,22 @@ section
 #check CleanPeaches.Quadric.ChartData.multiplierSet_eq_iff_return
 #check CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus
 #check CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
+#check CleanPeaches.Quadric.ChartData.Measures.regularCoordinate_preserving
+#check CleanPeaches.Quadric.ChartData.regular_form_value
+#check CleanPeaches.Quadric.ChartData.regular_form_eq_label_iff
+#check CleanPeaches.Quadric.ChartData.Measures.lintegral_labelled
+#check CleanPeaches.Quadric.ChartData.Measures.complete_section_mass
+#check CleanPeaches.Quadric.ChartData.Measures.fixedQuadric_box_le
 end
 
 #print axioms CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
 #print axioms CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus
 #print axioms CleanPeaches.Quadric.ChartData.measure_allowedShifts
 #print axioms CleanPeaches.Quadric.ChartData.skewRescale_map_of_split
+
+#print axioms CleanPeaches.Quadric.ChartData.Measures.regularCoordinate_preserving
+#print axioms CleanPeaches.Quadric.ChartData.regular_form_value
+#print axioms CleanPeaches.Quadric.ChartData.regular_form_eq_label_iff
+#print axioms CleanPeaches.Quadric.ChartData.Measures.lintegral_labelled
+#print axioms CleanPeaches.Quadric.ChartData.Measures.complete_section_mass
+#print axioms CleanPeaches.Quadric.ChartData.Measures.fixedQuadric_box_le

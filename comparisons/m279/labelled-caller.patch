@@ -1,0 +1,89 @@
+--- a/src/Lib/General/Measure/QuadricDisintegration.lean
++++ b/src/Lib/General/Measure/QuadricDisintegration.lean
+@@ -1,4 +1,6 @@
+ module
++
++import CleanPeaches.ChartLabel
+ 
+ public import TauCeti.MeasureTheory.Constructions.Polish.Units
+ import TauCeti.MeasureTheory.Measure.Disintegration.Continuous
+@@ -567,37 +569,42 @@
+         ![s, t.val] ⊕ᵥ w) =
+       ∫⁻ b : skewAdjoint A, ∫⁻ a : skewAdjoint A,
+         f (skewUnit⁻¹.val * b, flatChart T b ((t.val, w), a)) ∂skewMeasure ∂skewMeasure := by
+-  -- Substitute `s b a = (star t)⁻¹ * (τ δ⁻¹ b + a - shift)`, with `shift = τ h(w, w)`, and scale
+-  -- `a` by `t t̄`; then `(s, t, w)` is the chart point.
+-  let G (s : A) : ℝ≥0∞ :=
+-    f (star (![s, t.val] ⊕ᵥ w) ⬝ᵥ planeSumGram T *ᵥ (![s, t.val] ⊕ᵥ w), ![s, t.val] ⊕ᵥ w)
+-  let starInv : Aˣ := star t⁻¹
+-  let shift : A := P.element * star w ⬝ᵥ T *ᵥ w
+-  let s (b a : skewAdjoint A) : A := starInv * (P.element * skewUnit⁻¹.val * b + a - shift)
+-  let scale (a : skewAdjoint A) : skewAdjoint A := hermitianMul ↑(t * star t) (star_mul_star ..) a
+-  have h_point (b a : skewAdjoint A) : ![s b (scale a), t] ⊕ᵥ w = flatChart T b ((t, w), a) := by
+-    have h_coord : s b (scale a) =
+-        (star t.val)⁻¹ʳ * element * (skewUnit⁻¹.val * b - star w ⬝ᵥ T *ᵥ w) + t * a := by
+-      simp only [s, starInv, shift, scale, ← coe_star, inverse_unit, star_inv, val_mul]
+-      linear_combination t * a * Units.inv_mul (star t)
+-    rw [h_coord, flatChart]
+-  have h_scale : skewMeasure.map scale = (P.modulus ↑(t * star t) ^ (2⁻¹ : ℝ))⁻¹ • skewMeasure := by
+-    rw [map_skewMeasure_hermitianMul, rpow_neg, one_div]
+-  -- The Jacobian of the substitution is `modulus (star t)⁻¹ * modulus (t t̄) ^ (1 / 2) = 1`.
+-  have h_jac : P.modulus starInv * P.modulus (t * star t).val ^ (2⁻¹ : ℝ) = 1 := by
+-    simp [starInv, ← sq, ← rpow_natCast_mul, ENNReal.inv_mul_cancel]
+-  calc ∫⁻ y, G y = P.modulus starInv * ∫⁻ y, G (starInv * (y - shift)) := by
+-        rw [lintegral_eq_mul_lintegral_map (map_mul_volume starInv) (by simp) (by simp),
+-          lintegral_map (by fun_prop) (by fun_prop), ← lintegral_sub_right_eq_self _ shift]
+-    _ = P.modulus starInv * ∫⁻ a, ∫⁻ b, G (s b a) ∂skewMeasure ∂skewMeasure := by
+-      rw [← measurePreserving_split.lintegral_comp (by fun_prop),
+-        lintegral_prod_symm _ (by fun_prop)]
+-    _ = ∫⁻ a, ∫⁻ b, G (s b (scale a)) ∂skewMeasure ∂skewMeasure := by
+-      rw [lintegral_eq_mul_lintegral_map h_scale (by simp) (by simp [mul_eq_top]), ← mul_assoc,
+-        h_jac, one_mul, lintegral_map (by fun_prop) (by fun_prop)]
+-    _ = ∫⁻ b, ∫⁻ a, G (s b (scale a)) ∂skewMeasure ∂skewMeasure :=
+-      lintegral_lintegral_swap (by fun_prop)
+-    _ = _ := by simp only [G, h_point, form_flatChart hT, t.isUnit]
++  classical
++  let D : CleanPeaches.Quadric.ChartData A :=
++    { integers := ⊤
++      star_mem := fun _ ↦ trivial
++      element := P.element
++      element_mem := trivial
++      element_add_star := P.element_add_star
++      skewCoeff := ⟨P.skewUnit⁻¹.val, P.star_skewUnit_inv⟩
++      skewCoeff_mem := trivial }
++  have hp : MeasurePreserving D.split (P.skewMeasure.prod P.skewMeasure) volume :=
++    P.measurePreserving_split
++  let V : D.Measures :=
++    { ambient := volume
++      skew := P.skewMeasure
++      modulus := P.modulus
++      modulus_star := fun t ↦ P.modulus_star _
++      ambient_map := fun t ↦ P.map_mul_volume t
++      split_embedding := hp.measurable.measurableEmbedding (D.split_injective P.skewUnit⁻¹.isUnit)
++      split_preserving := hp }
++  let q := star w ⬝ᵥ T *ᵥ w
++  have hq : star q = q := Matrix.IsHermitian.star_dotProduct_mulVec_comm hT w w
++  let g (p : A × A) := f (p.1, ![p.2, t.val] ⊕ᵥ w)
++  have hg : Measurable g := hf.comp (measurable_fst.prodMk (by
++    apply Measurable.of_eval
++    intro i
++    rcases i with i | i
++    · fin_cases i <;> first | exact measurable_snd | exact measurable_const
++    · exact measurable_const))
++  have h := (V.lintegral_labelled t q (by fun_prop) hg).symm
++  simp only [hq, sub_self, mul_zero, add_zero] at h
++  have hform (s : A) : star (![s,t.val] ⊕ᵥ w) ⬝ᵥ planeSumGram T *ᵥ (![s,t.val] ⊕ᵥ w) =
++      CleanPeaches.Quadric.ChartData.formReading t.val q s := by
++    simp [CleanPeaches.Quadric.ChartData.formReading, q, fromBlocks_mulVec, star_sumElim, mul_comm, add_comm]
++  have point (b a : skewAdjoint A) : ![D.regularCoordinate t q (b,a), t.val] ⊕ᵥ w =
++      flatChart T b ((t.val,w),a) := rfl
++  simpa only [hform, g, point, V, D] using h
+ 
+ /-- For T hermitian, f ≥ 0 continuous of compact support and a base point p = (t, w) with t a
+ unit, the integral of f over the fibre of the flat chart at p is continuous in b. -/
+@@ -667,3 +674,5 @@
+ end Place
+ 
+ end New.Floors
++
++#print axioms New.Floors.Place.lintegral_form_eq_lintegral_flatChart

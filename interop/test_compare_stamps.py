@@ -2,13 +2,14 @@
 import hashlib
 import json
 import secrets
+from pathlib import Path
 import unittest
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from peaches_book.floor import issuer_signature_message, prepare_floor_stamp, prepare_unsigned_stamp
 
-from compare_stamps import compare
+from compare_stamps import compare, lookup_declaration
 
 
 class WorkingTermsTest(unittest.TestCase):
@@ -18,10 +19,11 @@ class WorkingTermsTest(unittest.TestCase):
         self.left_key = Ed25519PrivateKey.generate()
         self.right_key = Ed25519PrivateKey.generate()
 
-    def stamp(self, key, weight="one", permissions=None, task="weigh K", rubric=None):
+    def stamp(self, key, weight="one", permissions=None, task="weigh K", rubric=None,
+              claim="CleanPeaches.Quadric.ChartData.measure_allowedShifts"):
         terms = {"profile":"clean-peaches.working-terms/1",
                  "artifact":"sha256:" + hashlib.sha256(self.artifact).hexdigest(),
-                 "claim":"CleanPeaches.Quadric.ChartData.measure_allowedShifts", "task":task,
+                 "claim":claim, "task":task,
                  "decisions":{"space":"skew", "integral-lattice-mass":weight},
                  "permissions":{"local-replay":"allow"} if permissions is None else permissions}
         pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
@@ -54,6 +56,31 @@ class WorkingTermsTest(unittest.TestCase):
         r = compare(self.digest, a, b)
         self.assertEqual(r["rubric_references"], [None,rid])
         self.assertEqual(r["permissions"]["share"]["status"], "differ")
+
+    def test_two_independent_keys_can_name_the_actual_chart_declaration(self):
+        root = Path(__file__).resolve().parents[1]
+        index = root / "reader/keystones/regular-chart.json"
+        self.artifact = (root / "checkpoints/fixed-quadric.sources.sha256").read_bytes()
+        digest = hashlib.sha256(self.artifact).hexdigest()
+        chapter = json.loads(index.read_bytes())
+        entry = next(e for e in chapter.pop("entries") if e["key"] == "chart.label")
+        record = {"profile": "clean-peaches.lookup/1", "chapter": chapter, "entry": entry,
+                  "index": index.name, "index_sha256": "sha256:" + hashlib.sha256(index.read_bytes()).hexdigest(),
+                  "checkpoint": {"sha256": "sha256:" + digest}}
+        def check():
+            return lookup_declaration(self.artifact, digest, json.dumps(record).encode(), index)
+        claim = check()
+        left = self.stamp(self.left_key, claim=claim, permissions={"local-replay":"allow", "publish-notes":"allow"})
+        right = self.stamp(self.right_key, claim=claim)
+        result = compare(digest, left, right, lookup_claim=claim)
+        self.assertEqual(result["scope_of_comparison"], "two_keys_on_this_subject")
+        self.assertEqual(result["permissions"]["publish-notes"]["status"], "unspecified_by_right")
+        # Matching signatures on a different claim do not adopt this particular question.
+        a, b = self.stamp(self.left_key), self.stamp(self.right_key)
+        self.assertFalse(compare(digest, a, b, lookup_claim=claim)["same_subject_here"])
+        entry["answer"] += " Changed after lookup."
+        with self.assertRaisesRegex(ValueError, "differs"):
+            check()
 
     def test_altered_stamp_is_not_interpreted(self):
         a = self.stamp(self.left_key)

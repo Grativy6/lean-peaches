@@ -62,12 +62,46 @@ def compare_fields(left, right):
     return result
 
 
-def compare(artifact_digest, left_raw, right_raw):
+def lookup_declaration(manifest, digest, record_bytes, index_path):
+    """Recover the declaration from the index whose exact bytes the subject manifest commits to."""
+    record = strict_json_loads(record_bytes)
+    if not isinstance(record, dict) or record.get("profile") != "clean-peaches.lookup/1":
+        raise ValueError("Expected a CLEAN PEACHES lookup record")
+    checkpoint = record.get("checkpoint")
+    if not isinstance(checkpoint, dict) or checkpoint.get("sha256") != "sha256:" + digest:
+        raise ValueError("Lookup names a different checkpoint")
+    content = index_path.read_bytes()
+    index_digest = hashlib.sha256(content).hexdigest()
+    index_line = f"{index_digest}  reader/keystones/{index_path.name}"
+    if (record.get("index") != index_path.name or record.get("index_sha256") != "sha256:" + index_digest
+            or index_line not in manifest.decode("utf-8").splitlines()):
+        raise ValueError("Index bytes do not match the lookup and its checkpoint")
+    chapter = strict_json_loads(content)
+    if not isinstance(chapter, dict) or not isinstance(chapter.get("entries"), list):
+        raise ValueError("Expected an index with entries")
+    entries = chapter.pop("entries")
+    entry = record.get("entry")
+    if not isinstance(entry, dict) or not isinstance(entry.get("key"), str):
+        raise ValueError("Missing lookup entry or question key")
+    matches = [e for e in entries if isinstance(e, dict) and e.get("key") == entry["key"]]
+    # Compare JSON types as well as values (in Python True == 1).
+    norm = lambda obj: json.dumps(obj, sort_keys=True, ensure_ascii=False)
+    if norm(chapter) != norm(record.get("chapter")) or len(matches) != 1 or norm(matches[0]) != norm(entry):
+        raise ValueError("Lookup entry or chapter differs from the committed index")
+    claim = entry.get("declaration")
+    if not isinstance(claim, str) or not claim.strip():
+        raise ValueError("The committed entry has no declaration")
+    return claim
+
+
+def compare(artifact_digest, left_raw, right_raw, *, lookup_claim=None):
     left, right = signed_terms(left_raw), signed_terms(right_raw)
     artifact = "sha256:" + artifact_digest
     a, b = left["terms"], right["terms"]
     subject = ("artifact", "claim", "task")
     same_subject = all(a[k] == b[k] for k in subject) and a["artifact"] == artifact
+    if lookup_claim is not None:
+        same_subject = same_subject and a["claim"] == lookup_claim
     distinct = left["issuer_id"] != right["issuer_id"]
     if not same_subject:
         basis = "text_comparison_across_different_or_unmatched_subjects"
@@ -75,7 +109,7 @@ def compare(artifact_digest, left_raw, right_raw):
         basis = "one_key_on_this_subject"
     else:
         basis = "two_keys_on_this_subject"
-    return {
+    result = {
         "local_artifact": artifact,
         "scope_of_comparison": basis,
         "issuers": [
@@ -90,16 +124,32 @@ def compare(artifact_digest, left_raw, right_raw):
         "permissions": compare_fields(a["permissions"], b["permissions"]),
     }
 
+    if lookup_claim is not None:
+        result["lookup"] = {"declaration": lookup_claim,
+                            "left_names_it": a["claim"] == lookup_claim,
+                            "right_names_it": b["claim"] == lookup_claim}
+    return result
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("artifact", "left_stamp", "right_stamp"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--lookup", nargs=2, type=Path, metavar=("RECORD", "INDEX"),
+                        help="Bind both claims to this reader entry in the subject manifest")
     args = parser.parse_args()
     try:
-        with args.artifact.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        result = compare(digest, args.left_stamp.read_bytes(), args.right_stamp.read_bytes())
+        claim = None
+        if args.lookup:
+            record, index = args.lookup
+            manifest = args.artifact.read_bytes()
+            digest = hashlib.sha256(manifest).hexdigest()
+            claim = lookup_declaration(manifest, digest, record.read_bytes(), index)
+        else:
+            with args.artifact.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        result = compare(digest, args.left_stamp.read_bytes(), args.right_stamp.read_bytes(),
+                         lookup_claim=claim)
     except (OSError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

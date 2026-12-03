@@ -1,6 +1,6 @@
 # Working together with PEACHES stamps
 
-The Lean proof and ordinary Rust reader run with zero stamps. A participant can separately sign a declaration about a specific mathematical object or use. The current CLEAN PEACHES volume records have empty stamp-reference lists. No issuer occupies a privileged position.
+The Lean proof and ordinary Rust reader run with zero stamps. A participant can separately sign a declaration about a specific mathematical object or use. The current CLEAN PEACHES volume and chart records have empty stamp-reference lists. No issuer occupies a privileged position.
 
 ## The two-participant question
 
@@ -17,9 +17,9 @@ Two people can each adopt the same pinned mathematical artifact, claim and task,
 The optional Python adapter calls the Book of PEACHES’ read-only Floor v1 checker on both original envelopes. It then compares their declarations with the local file you select. Install the optional dependency in a virtual environment and run
 
     python -m pip install -r interop/requirements.txt
-    python interop/compare_stamps.py checkpoints/volume.sources.sha256 left.floor.json right.floor.json
+    python interop/compare_stamps.py checkpoints/fixed-quadric.sources.sha256 left.floor.json right.floor.json
 
-For this comparison, each participant can use `application/json` declaration bytes with the profile below. The example is **unsigned**. Fill in the digest of the exact artifact on which you intend to collaborate. The checkpoint manifest fixes the listed proof and interpretation files; run `sha256sum -c checkpoints/volume.sources.sha256` from the project root to check those bytes.
+For this comparison, each participant can use `application/json` declaration bytes with the profile below. The example is **unsigned**. Fill in the digest of the exact artifact on which you intend to collaborate. The checkpoint manifest fixes the listed proof and interpretation files; run `sha256sum -c checkpoints/fixed-quadric.sources.sha256` from the project root to check those bytes.
 
 ```json
 {
@@ -31,6 +31,15 @@ For this comparison, each participant can use `application/json` declaration byt
   "permissions": {"local-replay": "allow"}
 }
 ```
+
+## Tying both declarations to an actual Lean entry
+
+From this checkout, export one reader record. Pass it and its original index to the comparison along with the checkpoint and your two voluntary envelopes.
+
+    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record chart.label > chart-label.json
+    python interop/compare_stamps.py checkpoints/fixed-quadric.sources.sha256 left.floor.json right.floor.json --lookup chart-label.json reader/keystones/regular-chart.json
+
+Use the checkpoint SHA-256 under `artifact`, the entry’s Lean declaration under `claim`, and the task each participant actually accepts. The adapter checks the index against the manifest and compares the full entry and chapter with the exchanged record. A change in the answer, its scope or an extra field changes what can be accepted. Two signatures naming a different theorem can agree with one another while failing to match this entry. The signed terms still belong to their individual issuers.
 
 The matching fields are an application-level convention. The Floor envelope stays exactly as specified by the Book. Sign with a tool and key chosen by the issuer. A single declaration can be checked directly with the Book; this particular comparison takes two. The output reports the issuer IDs, stamp IDs, digest of each declaration, issuer-claimed times, optional rubric references, and which decisions or permissions agree, differ or were supplied by only one side. Repeating a stamp gives one issuer key. A different artifact or task is flagged even if the permission strings coincide.
 

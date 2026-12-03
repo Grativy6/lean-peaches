@@ -1,0 +1,151 @@
+--- a/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean
++++ b/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean
+@@ -1,4 +1,6 @@
+ module
++
++import CleanPeaches.FixedQuadric
+ 
+ public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+ public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+@@ -199,7 +201,7 @@
+ `w₁`-integral of the fibre volume over all quadrics multiplied by the content index of the paired
+ block. -/
+ private lemma lintegral_quadricFibre_coordinateBox_le
+-    {T : Matrix ν ν A} (hT : Tᴴ = T) (b : skewAdjoint A) (u : Aˣ) (t : Aˣ)
++    (T : Matrix ν ν A) (b : skewAdjoint A) (u : Aˣ) (t : Aˣ)
+     {w' : ν ⊕ σ → A} {i₀ : σ} (hw' : IsUnit (w' (inr i₀))) :
+     ∫⁻ w₁ : σ → A,
+         (∫⁻ a, (coordinateBox (Fin 2 ⊕ σ ⊕ ν ⊕ σ) {x : A | u.val * x ∈ P.integers}).indicator 1
+@@ -208,75 +210,28 @@
+         ∫⁻ s : A, (coordinateBox (Fin 2 ⊕ σ ⊕ ν ⊕ σ) {x : A | u.val * x ∈ P.integers}).indicator 1
+           (![s, ↑t] ⊕ᵥ (w₁ ⊕ᵥ w')) * contentIndex i₀ (fun j : σ ↦ w' (inr j)) := by
+   classical
+-  have hH : (hyperbolicGram σ T)ᴴ = hyperbolicGram σ T := by
+-    rw [conjTranspose_hyperbolicGram, hT]
+-  set H : Matrix (σ ⊕ ν ⊕ σ) (σ ⊕ ν ⊕ σ) A := hyperbolicGram σ T
+-  let S : Set (Fin 2 ⊕ σ ⊕ ν ⊕ σ → A) := coordinateBox _ {x : A | u.val * x ∈ P.integers}
+-  have hS : MeasurableSet S := measurableSet_coordinateBox _ u
+-  let ind : (Fin 2 ⊕ σ ⊕ ν ⊕ σ → A) → ℝ≥0∞ := S.indicator 1
+-  have h_ind : Measurable ind := measurable_one.indicator hS
+-  let F (β : skewAdjoint A) (p : A × (σ ⊕ ν ⊕ σ → A)) : ℝ≥0∞ :=
+-    ∫⁻ a, ind (flatChart H β (p, a)) ∂P.skewMeasure
+-  have hF : Measurable fun q : skewAdjoint A × A × (σ ⊕ ν ⊕ σ → A) ↦ F q.1 q.2 :=
+-    (h_ind.comp (measurable_flatChart.comp (by fun_prop :
+-      Measurable fun z : (skewAdjoint A × A × (σ ⊕ ν ⊕ σ → A)) × skewAdjoint A ↦
+-        (z.1.1, (z.1.2, z.2))))).lintegral_prod_right'
+-  -- The content `c` of the last block `v` of `w'`.
+-  let v : σ → A := fun j ↦ w' (inr j)
+-  obtain ⟨c, r, hr, hrv, hc⟩ := exists_content (p := v) hw'
+-  have hW_eq : contentIndex i₀ v = (P.modulus c)⁻¹ := by
+-    have h_set : {a : A | ∀ j : σ, a * w' (inr j) ∈ P.integers} = {a | c.val * a ∈ P.integers} :=
+-      Set.ext hc
+-    simp only [v, contentIndex, iInf_pos hw', h_set, volume_setOf_mul_mem]
+-  have h_ne_zero : P.modulus c ≠ 0 := by simp
+-  have h_ne_top : P.modulus c ≠ ∞ := by simp
+-  -- The skew elements by which the quadric may be moved without leaving the box.
+-  let K : Set (skewAdjoint A) := {x | ((c * star c)⁻¹ : Aˣ).val * x.val ∈ P.integers}
+-  have hK_meas : MeasurableSet K := isCompact_O.measurableSet.preimage (by fun_prop)
+-  have hK : P.skewMeasure K = P.modulus c := by
+-    have h_star : star ((c * star c)⁻¹ : Aˣ).val = ((c * star c)⁻¹ : Aˣ) := by
+-      rw [← Units.coe_star, star_inv, star_mul, star_star]
+-    rw [skewMeasure_setOf_mul_mem _ h_star]
+-    simp [modulus_inv, ← sq, ← rpow_natCast_mul]
+-  have h_shift : ∀ x ∈ K, ∫⁻ w₁ : σ → A, F b (↑t, w₁ ⊕ᵥ w') =
+-      ∫⁻ w₁ : σ → A, F (b + x) (↑t, w₁ ⊕ᵥ w') := fun x hx ↦ by
+-    let e : σ → A := quadricShift c r x
+-    calc ∫⁻ w₁ : σ → A, F b (↑t, w₁ ⊕ᵥ w')
+-        = ∫⁻ w₁ : σ → A, F (b + x) (↑t, (w₁ + e) ⊕ᵥ w') := by
+-          refine lintegral_congr fun w₁ ↦ lintegral_congr fun a ↦ ?_
+-          change S.indicator 1 _ = S.indicator 1 _
+-          rw [indicator_apply, indicator_apply]
+-          exact if_congr (flatChart_hyperbolicGram_add_shift_mem_coordinateBox_iff
+-            b x u ↑t w₁ w' a hr hrv hc hx) rfl rfl
+-      _ = _ := lintegral_add_right_eq_self (fun w₁ : σ → A ↦ F (b + x) (↑t, w₁ ⊕ᵥ w')) e
+-  have h_elim : Measurable fun w₁ : σ → A ↦ (w₁ ⊕ᵥ w' : σ ⊕ ν ⊕ σ → A) :=
+-    measurable_sumElim_pair.comp (measurable_id.prodMk measurable_const)
+-  have h_swap : AEMeasurable (uncurry fun (x : skewAdjoint A) (w₁ : σ → A) ↦
+-      F (b + x) (↑t, w₁ ⊕ᵥ w')) (P.skewMeasure.prod volume) :=
+-    (hF.comp ((measurable_const.add measurable_fst).prodMk
+-      (measurable_const.prodMk (h_elim.comp measurable_snd)))).aemeasurable
+-  -- Average over `x ∈ K`, relax to all skew elements, and relate to the `s`-integral.
+-  calc ∫⁻ w₁ : σ → A, F b (↑t, w₁ ⊕ᵥ w')
+-      = (P.modulus c)⁻¹ * ((∫⁻ w₁ : σ → A, F b (↑t, w₁ ⊕ᵥ w')) * P.skewMeasure K) := by
+-        rw [hK, mul_left_comm, ENNReal.inv_mul_cancel h_ne_zero h_ne_top, mul_one]
+-    _ = (P.modulus c)⁻¹ * ∫⁻ x in K, (∫⁻ w₁ : σ → A, F (b + x) (↑t, w₁ ⊕ᵥ w')) ∂P.skewMeasure := by
+-        rw [← setLIntegral_const, setLIntegral_congr_fun hK_meas h_shift]
+-    _ ≤ (P.modulus c)⁻¹ * ∫⁻ x, (∫⁻ w₁ : σ → A, F (b + x) (↑t, w₁ ⊕ᵥ w')) ∂P.skewMeasure := by
+-        gcongr
+-        exact Measure.restrict_le_self
+-    _ = (P.modulus c)⁻¹ * ∫⁻ w₁ : σ → A, ∫⁻ x, F (b + x) (↑t, w₁ ⊕ᵥ w') ∂P.skewMeasure := by
+-        rw [lintegral_lintegral_swap h_swap]
+-    _ = (P.modulus c)⁻¹ * ∫⁻ w₁ : σ → A, ∫⁻ β, F β (↑t, w₁ ⊕ᵥ w') ∂P.skewMeasure := by
+-        congr 2 with w₁
+-        exact lintegral_add_left_eq_self (fun β ↦ F β (↑t, w₁ ⊕ᵥ w')) b
+-    _ = ∫⁻ w₁ : σ → A, (∫⁻ β, F β (↑t, w₁ ⊕ᵥ w') ∂P.skewMeasure) * (P.modulus c)⁻¹ := by
+-        rw [← lintegral_const_mul' _ _ (by simp)]
+-        simp only [mul_comm]
+-    _ = ∫⁻ w₁ : σ → A, ∫⁻ s : A, ind (![s, ↑t] ⊕ᵥ (w₁ ⊕ᵥ w')) * contentIndex i₀ v := by
+-        refine lintegral_congr fun w₁ ↦ ?_
+-        have h_form := lintegral_form_eq_lintegral_flatChart hH (f := fun q ↦ ind q.2)
+-          (h_ind.comp measurable_snd) t (w₁ ⊕ᵥ w')
+-        rw [hW_eq, ← h_form, lintegral_mul_const' _ _ (by simp)]
++  let D : CleanPeaches.Quadric.ChartData A :=
++    { integers := P.integers
++      star_mem := fun h ↦ P.isAdelic.toIsStarStable.star_mem h
++      element := P.element
++      element_mem := P.element_mem
++      element_add_star := P.element_add_star
++      skewCoeff := ⟨P.skewUnit⁻¹.val, P.star_skewUnit_inv⟩
++      skewCoeff_mem := P.skewUnit_inv_mem }
++  have hp : MeasurePreserving D.split (P.skewMeasure.prod P.skewMeasure) volume :=
++    P.measurePreserving_split
++  let V : D.Measures :=
++    { ambient := volume
++      skew := P.skewMeasure
++      modulus := P.modulus
++      modulus_star := fun t ↦ P.modulus_star _
++      ambient_map := fun t ↦ P.map_mul_volume t
++      split_embedding := hp.measurable.measurableEmbedding (D.split_injective P.skewUnit⁻¹.isUnit)
++      split_preserving := hp }
++  obtain ⟨c, r, hr, hrow, hc⟩ := exists_content (p := fun j : σ ↦ w' (inr j)) hw'
++  exact V.fixedQuadric_box_le volume T b u.val t w' i₀ hw' hr hrow
++    ((hc c⁻¹.val).2 (by simp)) isCompact_O.measurableSet (by fun_prop)
++    volume_O P.skewMeasure_setOf_mem (measurePreserving_add_left P.skewMeasure b)
+ 
+ /-- Let `ζ_R(μ) ≤ 2` and let `σ` have at least `μ + 1` elements. On the quadric of any skew `b`
+ for one hyperbolic plane, the hyperbolic planes indexed by `σ` and a hermitian form `T`, the points
+@@ -290,8 +245,8 @@
+ of `v`, times the mass on all quadrics, which is the volume
+ (`lintegral_form_eq_lintegral_flatChart`), and `lintegral_contentIndex_pow_le` bounds the integral
+ of the content index over the box. -/
+-theorem quadricMeasure_coordinateBox_le {μ : ℕ} (hμ : idealZeta P.integers μ ≤ 2)
+-    (hσ : μ + 1 ≤ card σ) {T : Matrix ν ν A} (hT : Tᴴ = T) (b : skewAdjoint A) (u : Aˣ) :
++theorem quadricMeasure_coordinateBox_le_of_matrix {μ : ℕ} (hμ : idealZeta P.integers μ ≤ 2)
++    (hσ : μ + 1 ≤ card σ) (T : Matrix ν ν A) (b : skewAdjoint A) (u : Aˣ) :
+     P.quadricMeasure (hyperbolicGram σ T) b
+         (coordinateBox (Fin 2 ⊕ σ ⊕ ν ⊕ σ) {x : A | u.val * x ∈ P.integers}) ≤
+       idealZeta P.integers μ * (P.modulus u)⁻¹ ^ (2 * card σ + card ν + 1) := by
+@@ -354,7 +309,15 @@
+   refine lintegral_le_of_ae_imp ((tendsto_eval_ae_ae (i := inr i₀)).eventually P.ae_isUnit)
+     fun w' hw' ↦ ?_
+   simpa only [F, M, Φ, W, ind, S, H, elim_inr] using
+-    lintegral_quadricFibre_coordinateBox_le hT b u t hw'
++    lintegral_quadricFibre_coordinateBox_le T b u t hw'
++
++/-- Original public type, retained for callers supplying a Hermitian form. -/
++theorem quadricMeasure_coordinateBox_le {μ : ℕ} (hμ : idealZeta P.integers μ ≤ 2)
++    (hσ : μ + 1 ≤ card σ) {T : Matrix ν ν A} (hT : Tᴴ = T) (b : skewAdjoint A) (u : Aˣ) :
++    P.quadricMeasure (hyperbolicGram σ T) b
++        (coordinateBox (Fin 2 ⊕ σ ⊕ ν ⊕ σ) {x : A | u.val * x ∈ P.integers}) ≤
++      idealZeta P.integers μ * (P.modulus u)⁻¹ ^ (2 * card σ + card ν + 1) := by
++  exact Function.const (Tᴴ = T) (quadricMeasure_coordinateBox_le_of_matrix hμ hσ T b u) hT
+ 
+ end IntegralPlace
+ 
+@@ -507,3 +470,6 @@
+         lia
+ 
+ end New.Floors
++
++#print axioms New.Floors.IntegralPlace.quadricMeasure_coordinateBox_le
++#print axioms New.Floors.IntegralPlace.quadricMeasure_coordinateBox_le_of_matrix

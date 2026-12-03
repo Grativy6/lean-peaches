@@ -1,6 +1,6 @@
 module
 
-public import CleanPeaches.ShiftVolume
+public import CleanPeaches.ChartLabel
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic
@@ -218,8 +218,64 @@ theorem family_mass_variable (w : ℝ≥0∞) :
   have hbad' : skew (16 : ℚ)⁻¹ ∉ K := by simpa only [one_div] using hbad
   simp [atoms, smul_apply, smul_eq_mul, Measure.dirac_apply' _ hK, h0, hbad']
 
+/-- At this unit the two factors scale differently. -/
+private def twoThree : Splitˣ where
+  val := (2, 3)
+  inv := (1/2, 1/3)
+  val_inv := Prod.ext (by change (2 : ℚ) * (1/2) = 1; norm_num)
+    (by change (3 : ℚ) * (1/3) = 1; norm_num)
+  inv_val := Prod.ext (by change (1/2 : ℚ) * 2 = 1; norm_num)
+    (by change (1/3 : ℚ) * 3 = 1; norm_num)
+
+private def offset : Split := (1,0)
+
+/-- Every target point has an explicit preimage, including at a non-self-adjoint tail. -/
+theorem reach_point (x y : ℚ) :
+    data.regularCoordinate twoThree offset (skew (1+3*x+2*y), skew (-y/3)) = (x,y) := by
+  unfold ChartData.regularCoordinate
+  rw [← Units.coe_star, Ring.inverse_unit]
+  apply Prod.ext
+  · change (1/3 : ℚ) * 1 * (1 * (1+3*x+2*y) - 1) + 2 * (-y/3) = x
+    ring
+  · change (1/2 : ℚ) * 0 * (-1 * -(1+3*x+2*y) - 0) + 3 * -(-y/3) = y
+    ring
+
+/-- With b=a=0 the usual label is zero, and the observed form is (0,-1). -/
+theorem displaced_label :
+    ChartData.formReading twoThree.val offset (data.regularCoordinate twoThree offset
+      (skew 0, skew 0)) = ((0,-1) : Split) ∧ data.skewCoeff.val * (skew 0).val = 0 := by
+  constructor
+  · rw [data.regular_form_value twoThree offset (skew 0, skew 0)]
+    apply Prod.ext
+    · change (1 : ℚ) * 0 + 0 * (1-0) = 0
+      norm_num
+    · change (-1 : ℚ) * -0 + 1 * (0-1) = -1
+      norm_num
+  · exact Prod.ext (by change (1 : ℚ) * 0 = 0; norm_num)
+      (by change (-1 : ℚ) * -0 = 0; norm_num)
+
+/-- At the nonunit t=(1,0), every free chart coordinate has second component zero. -/
+theorem singular_misses_point (q : Split) (b a : skewAdjoint Split) :
+    Ring.inverse (star offset) * data.element * (data.skewCoeff.val * b.val - q) +
+      offset * a.val ≠ (0,1) := by
+  have hn : ¬IsUnit (star offset) := by
+    rintro ⟨v, hv⟩
+    have h := congrArg Prod.fst v.val_inv
+    rw [hv] at h
+    change (0 : ℚ) * v.inv.1 = 1 at h
+    norm_num at h
+  rw [Ring.inverse_non_unit _ hn, zero_mul, zero_mul, zero_add]
+  intro he
+  have h := congrArg Prod.snd he
+  change (0 : ℚ) * a.val.2 = 1 at h
+  norm_num at h
+
 end CleanPeaches.SignedFibreExample
 
 #print axioms CleanPeaches.SignedFibreExample.three_masses
 
 #print axioms CleanPeaches.SignedFibreExample.family_mass_variable
+
+#print axioms CleanPeaches.SignedFibreExample.reach_point
+#print axioms CleanPeaches.SignedFibreExample.displaced_label
+#print axioms CleanPeaches.SignedFibreExample.singular_misses_point

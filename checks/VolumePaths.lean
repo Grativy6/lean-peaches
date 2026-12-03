@@ -27,11 +27,23 @@ def main : IO Unit := do
   let av := `CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
   let sk := `CleanPeaches.Quadric.ChartData.measure_allowedShifts
   let am := `CleanPeaches.Quadric.ChartData.contentIndex_eq_inv_modulus
+  let chart := `CleanPeaches.Quadric.ChartData.Measures.regularCoordinate_preserving
+  let fixed := `CleanPeaches.Quadric.ChartData.Measures.fixedQuadric_box_le
+  let marginal := `CleanPeaches.Quadric.ChartData.Measures.complete_section_mass
+  let label := `CleanPeaches.Quadric.ChartData.regular_form_value
+  let both := `CleanPeaches.Quadric.ChartData.Measures.lintegral_labelled
   let mut output := #[]
-  for (root, needRow, needReturn) in [(av, true, false), (sk, false, false), (am, true, true)] do
+  for (root, needRow, needReturn) in [(av, true, false), (sk, false, false), (am, true, true),
+      (fixed, true, true), (marginal, false, false), (both, false, false)] do
     let refs ← localProofs env root
     unless refs.contains row == needRow && refs.contains ret == needReturn do
       throw <| IO.userError s!"row or return dependency changed for {root}"
     output := output.push <| Json.mkObj [("theorem", toJson root.toString),
       ("row", toJson (refs.contains row)), ("return", toJson (refs.contains ret))]
+  for (root, needsLabel) in [(fixed, false), (marginal, false), (both, true)] do
+    let refs ← localProofs env root
+    unless refs.contains chart && refs.contains label == needsLabel do
+      throw <| IO.userError s!"point or form-label dependency changed for {root}"
+    output := output.push <| Json.mkObj [("theorem", toJson root.toString),
+      ("regular_chart", toJson (refs.contains chart)), ("label_correction", toJson (refs.contains label))]
   IO.println (Json.arr output).compress
