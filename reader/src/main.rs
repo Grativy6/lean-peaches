@@ -7,9 +7,15 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("first-fibre.json", include_str!("../keystones/first-fibre.json")),
     ("shift-volume.json", include_str!("../keystones/shift-volume.json")),
     ("regular-chart.json", include_str!("../keystones/regular-chart.json")),
+    ("content-scale.json", include_str!("../keystones/content-scale.json")),
 ];
 
-const CHECKPOINT: &str = include_str!("../../checkpoints/fixed-quadric.sources.sha256");
+// An unchanged record keeps its first released subject. A pair can choose another
+// checkpoint explicitly when that checkpoint also commits to the same index bytes.
+const CHECKPOINTS: &[(&str, &str)] = &[
+    ("fixed-quadric", include_str!("../../checkpoints/fixed-quadric.sources.sha256")),
+    ("content-scale", include_str!("../../checkpoints/content-scale.sources.sha256")),
+];
 
 #[derive(Deserialize)]
 struct Chapter {
@@ -81,10 +87,11 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
     if args.is_empty() || matches!(args, [flag] if flag == "--list") {
         return Ok(chapters.iter().map(Chapter::list).collect::<Vec<_>>().join("\n\n"));
     }
-    let (key, mode) = match args {
-        [key] => (key, "text"),
-        [flag, key] if flag == "--json" || flag == "--record" => (key, flag.as_str()),
-        _ => return Err("Usage: clean-peaches-reader [--list | [--json | --record] QUESTION]".into()),
+    let (key, mode, subject) = match args {
+        [key] => (key, "text", None),
+        [flag, key] if flag == "--json" || flag == "--record" => (key, flag.as_str(), None),
+        [flag, subject, key] if flag == "--record-at" => (key, "--record", Some(subject.as_str())),
+        _ => return Err("Usage: clean-peaches-reader [--list | [--json | --record] QUESTION | --record-at CHECKPOINT QUESTION]".into()),
     };
     let mut found = None;
     for ((name, bytes), chapter) in sources.iter().copied().zip(&chapters) {
@@ -116,11 +123,17 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
             "chapter": chapter,
             "entry": entry
         });
-        if CHECKPOINT.lines().any(|line| line == index_line) {
+        let eligible = CHECKPOINTS.iter().copied().find(|(name, manifest)| {
+            (subject.is_none() || subject == Some(*name))
+                && manifest.lines().any(|line| line == index_line)
+        });
+        if let Some((name, manifest)) = eligible {
             record["checkpoint"] = json!({
-                "file": "checkpoints/fixed-quadric.sources.sha256",
-                "sha256": format!("sha256:{:x}", Sha256::digest(CHECKPOINT.as_bytes()))
+                "file": format!("checkpoints/{name}.sources.sha256"),
+                "sha256": format!("sha256:{:x}", Sha256::digest(manifest.as_bytes()))
             });
+        } else if let Some(selected) = subject {
+            return Err(format!("Checkpoint '{selected}' does not cover the exact index '{name}'."));
         }
         record
     };
@@ -197,12 +210,30 @@ mod tests {
         for &(_, bytes) in CHAPTERS {
             let chapter: Chapter = serde_json::from_str(bytes).unwrap();
             for entry in chapter.entries {
-                let value = run(&["--record".into(), entry.key]).unwrap();
+                let value = run(&["--record".into(), entry.key.clone()]).unwrap();
                 let record: Value = serde_json::from_str(&value).unwrap();
+                let (name, manifest) = if entry.key.starts_with("content.") {
+                    CHECKPOINTS[1]
+                } else {
+                    CHECKPOINTS[0]
+                };
+                assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
                 assert_eq!(record["checkpoint"]["sha256"],
-                    format!("sha256:{:x}", Sha256::digest(CHECKPOINT.as_bytes())));
+                    format!("sha256:{:x}", Sha256::digest(manifest.as_bytes())));
             }
         }
+    }
+
+    #[test]
+    fn one_question_can_be_adopted_on_either_checkpoint_that_contains_it() {
+        let select = |name: &str, key: &str| run(&["--record-at".into(), name.into(), key.into()]);
+        let a: Value = serde_json::from_str(&select("fixed-quadric", "chart.label").unwrap()).unwrap();
+        let b: Value = serde_json::from_str(&select("content-scale", "chart.label").unwrap()).unwrap();
+        assert_eq!(a["index_sha256"], b["index_sha256"]);
+        assert_eq!(a["entry"], b["entry"]);
+        assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
+        assert!(select("fixed-quadric", "content.box-scale").is_err());
+        assert!(select("missing", "chart.label").is_err());
     }
 
     #[test]

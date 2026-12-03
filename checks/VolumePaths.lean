@@ -46,4 +46,12 @@ def main : IO Unit := do
       throw <| IO.userError s!"point or form-label dependency changed for {root}"
     output := output.push <| Json.mkObj [("theorem", toJson root.toString),
       ("regular_chart", toJson (refs.contains chart)), ("label_correction", toJson (refs.contains label))]
+  let root := `CleanPeaches.Quadric.ChartData.content_box_scale
+  let weight := `CleanPeaches.Quadric.ChartData.contentIndex_scale
+  let product := `CleanPeaches.Quadric.ChartData.map_scaleCoordinates
+  let refs ← localProofs env root
+  unless refs.contains weight && refs.contains product && !refs.contains row && !refs.contains chart do
+    throw <| IO.userError "the scale reduction changed its dependence on the product, content or chart"
+  output := output.push <| Json.mkObj [("theorem", toJson root.toString),
+    ("scalar_content", toJson (refs.contains weight)), ("product_measure", toJson (refs.contains product))]
   IO.println (Json.arr output).compress

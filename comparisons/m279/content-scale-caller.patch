@@ -1,0 +1,54 @@
+--- a/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean
++++ b/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean
+@@ -1,4 +1,6 @@
+ module
++
++import CleanPeaches.ContentScale
+ 
+ public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+ public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+@@ -339,13 +341,35 @@
+     have h_card : card (Fin 2 ⊕ σ ⊕ ν) + (card σ - 1) = 2 * card σ + card ν + 1 := by
+       simp only [card_sum, card_fin]
+       lia
+-    have h_le := lintegral_contentIndex_pow_le (P := P) (s := 1) hμ (k := card σ - 1) eσ i₀
+-      (V := 1) u (one_mem _) ⟨h_card, by lia, by lia⟩
++    let D : CleanPeaches.Quadric.ChartData A :=
++      { integers := P.integers
++        star_mem := fun h ↦ P.isAdelic.toIsStarStable.star_mem h
++        element := P.element
++        element_mem := P.element_mem
++        element_add_star := P.element_add_star
++        skewCoeff := ⟨P.skewUnit⁻¹.val, P.star_skewUnit_inv⟩
++        skewCoeff_mem := P.skewUnit_inv_mem }
++    let coord (j : σ) : Fin 2 ⊕ σ ⊕ ν ⊕ σ := inr (inr (inr j))
++    let Wbox (x : Fin 2 ⊕ σ ⊕ ν ⊕ σ → A) := D.contentIndex volume i₀ (fun j ↦ x (coord j))
++    have h_scale := D.content_box_scale volume u (P.modulus u)⁻¹ (by simp) (by simp)
++      (P.map_mul_volume u) coord i₀ isCompact_O.measurableSet
++    have h_degree : card (Fin 2 ⊕ σ ⊕ ν ⊕ σ) - 1 = 2 * card σ + card ν + 1 := by
++      simp only [card_sum, card_fin]
++      omega
++    have h_unit : (∫⁻ x in D.box (1 : A), Wbox x) ≤ idealZeta P.integers μ := by
++      have h_le := lintegral_contentIndex_pow_le (P := P) (s := 1) hμ (k := card σ - 1) eσ i₀
++        (V := 1) (1 : Aˣ) (one_mem _) ⟨h_card, by lia, by lia⟩
++      simpa [D, Wbox, coord, eσ, CleanPeaches.Quadric.ChartData.box, Fin.forall_fin_two,
++        CleanPeaches.Quadric.ChartData.contentIndex, CleanPeaches.Quadric.ChartData.multiplierSet,
++        contentIndex] using h_le
+     calc ∫⁻ x, Φ x = ∫⁻ x in S, W fun k ↦ x (inr (inr k)) := by
+           rw [← lintegral_indicator hS]
+           refine lintegral_congr fun x ↦ ?_
+           by_cases hx : x ∈ S <;> simp [Φ, ind, hx]
+-      _ ≤ _ := by simpa [eσ, W, S, coordinateBox, Fin.forall_fin_two] using h_le
++      _ = (P.modulus u)⁻¹ ^ (2 * card σ + card ν + 1) * ∫⁻ x in D.box 1, Wbox x := by
++          rw [← h_degree]
++          exact h_scale
++      _ ≤ _ := by rw [mul_comm (idealZeta P.integers μ)]; gcongr
+   rw [h_left]
+   refine le_trans ?_ (h_mid.le.trans h_final)
+   rw [h_split hFb, h_split hM]
+@@ -507,3 +531,5 @@
+         lia
+ 
+ end New.Floors
++
++#print axioms New.Floors.IntegralPlace.quadricMeasure_coordinateBox_le
