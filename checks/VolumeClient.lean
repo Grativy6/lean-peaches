@@ -24,6 +24,10 @@ section
 #check CleanPeaches.Quadric.ChartData.Measures.fixedQuadric_box_le
 #check CleanPeaches.Quadric.ChartData.contentIndex_scale
 #check CleanPeaches.Quadric.ChartData.content_box_scale
+#check CleanPeaches.Quadric.ChartData.unitBox_content_le
+#check CleanPeaches.Quadric.ChartData.Measures.chartBox_le_weightedBox
+#check CleanPeaches.Quadric.ChartData.Measures.chartBox_le_idealSeries
+#check CleanPeaches.ResidueMultipliers.count
 end
 
 #print axioms CleanPeaches.Quadric.ChartData.totalMass_le_shiftIntegral
@@ -39,3 +43,5 @@ end
 #print axioms CleanPeaches.Quadric.ChartData.Measures.fixedQuadric_box_le
 
 #print axioms CleanPeaches.Quadric.ChartData.content_box_scale
+
+#print axioms CleanPeaches.Quadric.ChartData.Measures.chartBox_le_idealSeries

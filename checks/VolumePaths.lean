@@ -54,4 +54,13 @@ def main : IO Unit := do
     throw <| IO.userError "the scale reduction changed its dependence on the product, content or chart"
   output := output.push <| Json.mkObj [("theorem", toJson root.toString),
     ("scalar_content", toJson (refs.contains weight)), ("product_measure", toJson (refs.contains product))]
+  let whole := `CleanPeaches.Quadric.ChartData.Measures.chartBox_le_idealSeries
+  let unitBox := `CleanPeaches.Quadric.ChartData.unitBox_content_le
+  let joined := `CleanPeaches.Quadric.ChartData.Measures.chartBox_le_weightedBox
+  let cone ← localProofs env whole
+  for target in [row, ret, fixed, root, unitBox, joined] do
+    unless cone.contains target do
+      throw <| IO.userError s!"the full chart estimate lost the use of {target}"
+  output := output.push <| Json.mkObj [("theorem", toJson whole.toString),
+    ("uses",toJson ([row,ret,fixed,root,unitBox,joined].map Name.toString))]
   IO.println (Json.arr output).compress
