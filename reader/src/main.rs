@@ -11,6 +11,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("regular-chart.json", include_str!("../keystones/regular-chart.json")),
     ("content-scale.json", include_str!("../keystones/content-scale.json")),
     ("unit-box.json", include_str!("../keystones/unit-box.json")),
+    ("ordinary-rh.json", include_str!("../keystones/ordinary-rh.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -19,6 +20,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("fixed-quadric", include_str!("../../checkpoints/fixed-quadric.sources.sha256")),
     ("content-scale", include_str!("../../checkpoints/content-scale.sources.sha256")),
     ("unit-box", include_str!("../../checkpoints/unit-box.sources.sha256")),
+    ("ordinary-rh", include_str!("../../checkpoints/ordinary-rh.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -226,6 +228,7 @@ mod tests {
                     "first-fibre.json" | "shift-volume.json" | "regular-chart.json" => CHECKPOINTS[0],
                     "content-scale.json" => CHECKPOINTS[1],
                     "unit-box.json" => CHECKPOINTS[2],
+                    "ordinary-rh.json" => CHECKPOINTS[3],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
