@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::{env, process::ExitCode};
+use std::{env, io::{self, Write}, process::ExitCode};
 
 const CHAPTERS: [&str; 2] = [
     include_str!("../keystones/first-fibre.json"),
@@ -83,14 +83,19 @@ fn run(args: &[String]) -> Result<String, String> {
 }
 
 fn main() -> ExitCode {
-    match run(&env::args().skip(1).collect::<Vec<_>>()) {
-        Ok(answer) => {
-            println!("{answer}");
-            ExitCode::SUCCESS
-        }
+    let answer = match run(&env::args().skip(1).collect::<Vec<_>>()) {
+        Ok(answer) => answer,
         Err(message) => {
             eprintln!("{message}");
-            ExitCode::from(2)
+            return ExitCode::from(2);
+        }
+    };
+    match writeln!(io::stdout().lock(), "{answer}") {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) if error.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
         }
     }
 }
