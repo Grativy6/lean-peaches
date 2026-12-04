@@ -11,15 +11,17 @@ From this source checkout, install the toolchain named by `lean-toolchain`. The 
     lake env lean -DwarningAsError=true checks/EndpointClient.lean
     lake env lean --run RootPath.lean
     lake env lean --run checks/EndpointTypes.lean
-    sha256sum -c checkpoints/worksheet.sources.sha256
+    sha256sum -c checkpoints/named-receipts.sources.sha256
 
 The client checks the exact public type and prints its transitive axioms. The path reader loads proof bodies. It checks paths to the original row, the return test, the fixed-parameter bound, the unit-box sum and the change of scale. It also checks the upper prime-class and reflection steps and checks which original headline declarations are absent from the environment.
 
 ## Ask a mathematical question
 
+If someone hands you a decoder and named slips with missing readings, [open the receipt report](NAMED-RECEIPTS.md). The same worksheet follows all compatible answers through an edit and lets a recipient check the reply they were sent.
+
 Try [moving one piece](CHANGES.md), or [open the worksheet](clients/worksheet/README.md) to choose what to change by name. The reader shows the two exact readings and can recover a hidden sign. A recipient can ask Lean to check the observation from their own copy of the starting ticket and the edit they intended.
 
-The [frozen ordinary-RH source](https://github.com/Grativy6/lean-peaches/tree/fabf3fcb9249802a902f8409a716dc897e7ad556) matches the original ordinary-RH manifest. The [signed-change subject](https://github.com/Grativy6/lean-peaches/tree/7c6dc48c7303c458806432d0abdeb8c9dc3f794c) covers the Rust reader and those proof sources. The worksheet subject adds the Python client and its concrete Lean checks. Use `--record-with checkpoints/worksheet.sources.sha256 rh.root` to adopt that complete source subject in a Book declaration. The [earlier handoff release](https://github.com/Grativy6/lean-peaches/tree/26a8eee99a6295b4128db50f2a949ca078a98575) preserves its own subject.
+The [frozen ordinary-RH source](https://github.com/Grativy6/lean-peaches/tree/fabf3fcb9249802a902f8409a716dc897e7ad556) matches the original ordinary-RH manifest. The [signed-change subject](https://github.com/Grativy6/lean-peaches/tree/7c6dc48c7303c458806432d0abdeb8c9dc3f794c) covers the Rust reader and those proof sources. The [worksheet subject](https://github.com/Grativy6/lean-peaches/tree/a27d94bad443ae33ae36626b34a93605522da1d0) adds the Python client and its concrete Lean checks. To adopt the complete named-receipt edition in a Book declaration, use `--record-at named-receipts rh.root`. The [earlier handoff release](https://github.com/Grativy6/lean-peaches/tree/26a8eee99a6295b4128db50f2a949ca078a98575) preserves its own subject.
 
     cargo test --locked --manifest-path reader/Cargo.toml
     cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --list

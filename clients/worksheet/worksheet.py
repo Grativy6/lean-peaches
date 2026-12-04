@@ -1,16 +1,16 @@
 """A named edit form for people and agents. Rust owns the calculations."""
 
 import argparse
-from dataclasses import dataclass
 from fractions import Fraction
-import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import sys
+
+from wire import Number, compact, digest, invoke, read_json, source
+import receipt_worksheet
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,58 +47,6 @@ FIELDS = {
 }
 
 
-@dataclass(frozen=True)
-class Number:
-    text: str
-
-
-def read_json(data):
-    def unique(pairs):
-        obj = {}
-        for k, v in pairs:
-            if k in obj:
-                raise ValueError(f"Repeated field {k!r}.")
-            obj[k] = v
-        return obj
-
-    def invalid(value):
-        raise ValueError(f"Expected an exact JSON value, received {value}.")
-
-    return json.loads(
-        data,
-        object_pairs_hook=unique,
-        parse_int=Number,
-        parse_float=Number,
-        parse_constant=invalid,
-    )
-
-
-def source(path):
-    return sys.stdin.buffer.read() if path == "-" else Path(path).read_bytes()
-
-
-def compact(value):
-    """Serialize a decoded ticket with every original numeric literal intact."""
-    if isinstance(value, Number):
-        return value.text
-    if isinstance(value, list):
-        return "[" + ",".join(compact(x) for x in value) + "]"
-    if isinstance(value, dict):
-        return (
-            "{"
-            + ",".join(
-                json.dumps(k, ensure_ascii=False) + ":" + compact(v)
-                for k, v in value.items()
-            )
-            + "}"
-        )
-    return json.dumps(value, ensure_ascii=False)
-
-
-def digest(raw):
-    return "sha256:" + hashlib.sha256(raw).hexdigest()
-
-
 def engine(executable, indexes):
     if executable:
         command = [executable]
@@ -119,14 +67,14 @@ def engine(executable, indexes):
     return command
 
 
-def invoke(command, raw, *args):
-    proc = subprocess.run([*command, *args], input=raw, capture_output=True)
-    if proc.returncode:
-        raise ValueError(proc.stderr.decode("utf-8", errors="replace").strip())
-    return proc.stdout
-
-
 def describe(command, data):
+    packet = read_json(data)
+    if receipt_worksheet.is_packet(packet):
+        return receipt_worksheet.form(command, data)
+    if isinstance(packet, dict) and packet.get("profile") == "clean-peaches.receipt/1":
+        raise ValueError(
+            "This is a single codeword. Use --read-receipt with its board, or open a report containing the decoder and named slips."
+        )
     consult = read_json(invoke(command, data, "--consult", "-"))
     work = consult.get("work")
     if not work or work["question"] not in FIELDS:
@@ -256,6 +204,8 @@ def scalar(value, kind, columns):
 
 
 def arguments(form, action):
+    if form["profile"] == receipt_worksheet.PROFILE:
+        return receipt_worksheet.arguments(form, action)
     if not isinstance(action, dict) or not isinstance(action.get("field"), str):
         raise ValueError("Supply an object with a named field to change.")
     if "on" in action and action["on"] != form["on"]:
@@ -276,6 +226,8 @@ def arguments(form, action):
 def open_form(command, data):
     while True:
         form = describe(command, data)
+        if form["profile"] == receipt_worksheet.PROFILE:
+            return receipt_worksheet.interact(command, data, form)
         print(json.dumps(form["current"], indent=2, ensure_ascii=False))
         fields = list(FIELDS[form["question"]])
         if form["question"] == "row.bundles" and not form["current"]["columns"]:
@@ -310,7 +262,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
         "request",
-        help="original request JSON, or - for standard input in noninteractive use",
+        help="original worked request or named receipt report, or - for standard input in noninteractive use",
     )
     cli.add_argument(
         "--reader",
@@ -357,24 +309,34 @@ def main():
     if args.form:
         print(json.dumps(form, indent=2, ensure_ascii=False))
         return
-    edit = arguments(form, read_json(source(args.apply)))
-    actual = invoke(command, data, "--json", "--change", "-", *edit)
+    action = read_json(source(args.apply))
+    edit = arguments(form, action)
+    named = form["profile"] == receipt_worksheet.PROFILE
+    command_args = edit if named else ["--change", "-", *edit]
+    actual = invoke(command, data, "--json", *command_args)
     if args.verify:
-        received = read_json(source(args.verify))
+        reply_bytes = source(args.verify)
+        received = read_json(reply_bytes)
         if read_json(actual) != received:
             raise ValueError(
                 "The received record differs from the requested edit replay."
             )
-        if args.lean:
+        if args.lean and named:
+            receipt_worksheet.certify(ROOT, data, reply_bytes, form, action, edit)
+            print(
+                "Lean checked that every reported alternative fits the packet and every compatible assignment is represented."
+            )
+        elif args.lean:
             from lean_observation import check
 
             check(ROOT, read_json(data), form["question"], edit, received)
             print(
                 "Lean checked the concrete mathematical observation on this worksheet."
             )
-        print(
-            "The received record matches this original worksheet, edit, and reader release."
-        )
+        if named:
+            print("The received reply matches this packet and your named request.")
+        else:
+            print("The received record matches this original worksheet, edit, and reader release.")
     else:
         sys.stdout.buffer.write(actual)
 

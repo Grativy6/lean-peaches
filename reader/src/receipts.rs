@@ -213,6 +213,31 @@ pub fn from_file(path: &Path, question: &str) -> Result<Value, String> {
     price(&load(path)?, question)
 }
 
+/// Withhold selected readings while retaining the full roster, decoder, and their labels.
+pub fn withheld(path: &Path, question: &str, states: &[String]) -> Result<Value, String> {
+    let mut waiting: BTreeSet<&str> = states.iter().map(String::as_str).collect();
+    if waiting.is_empty() || waiting.len() != states.len() {
+        return Err("Choose one or more distinct state names after --withhold.".into());
+    }
+    let mut report = from_file(path, question)?;
+    let marks = report["receipts"]
+        .as_array_mut()
+        .ok_or("Missing state roster.")?;
+    for mark in marks {
+        let name = mark["state"].as_str().ok_or("Missing state name.")?;
+        if waiting.remove(name) {
+            mark.as_object_mut()
+                .ok_or("Expected a state record.")?
+                .remove("reading");
+        }
+    }
+    if let Some(name) = waiting.first() {
+        return Err(format!("Unknown state {name:?} in the chosen board."));
+    }
+    report["coverage"] = "complete".into();
+    Ok(report)
+}
+
 pub fn send(path: &Path, question: &str, state: &str) -> Result<Value, String> {
     let board: Board = load(path)?;
     let m = measured(&board, question)?;

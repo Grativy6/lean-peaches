@@ -34,11 +34,13 @@ For this comparison, each participant can use `application/json` declaration byt
 
 ## Tying both declarations to an actual Lean entry
 
-To work together on the worksheet edition, choose `checkpoints/worksheet.sources.sha256`. Both participants can inspect the same source and independently choose their own task, decisions and permissions. The following commands export the RH record and compare two envelopes against the actual declaration from its index.
+For the integrated named-receipt edition, select `checkpoints/named-receipts.sources.sha256`. Export `--record-at named-receipts receipt.state` or `--record-at named-receipts receipt.row-edit` and pass its lookup with `reader/keystones/named-receipts.json` to the comparator. Two people can also use this same full subject with `rh.root` and `reader/keystones/ordinary-rh.json`. Each packet’s own digest identifies the observations being interpreted. [Named receipt worksheet](../NAMED-RECEIPTS.md)
 
-    sha256sum -c checkpoints/worksheet.sources.sha256
-    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-with checkpoints/worksheet.sources.sha256 rh.root > root.lookup.json
-    python interop/compare_stamps.py checkpoints/worksheet.sources.sha256 left.floor.json right.floor.json --lookup root.lookup.json reader/keystones/ordinary-rh.json
+To work together on this edition, choose `checkpoints/named-receipts.sources.sha256`. Both participants can inspect the same source and independently choose their own task, decisions and permissions. The following commands export the RH record and compare two envelopes against the actual declaration from its index.
+
+    sha256sum -c checkpoints/named-receipts.sources.sha256
+    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at named-receipts rh.root > root.lookup.json
+    python interop/compare_stamps.py checkpoints/named-receipts.sources.sha256 left.floor.json right.floor.json --lookup root.lookup.json reader/keystones/ordinary-rh.json
 
 For the signed change use `row.slope` with `reader/keystones/signed-change.json`. For the finite receipt theorem use `receipt.price` with `reader/keystones/worked-handoffs.json`. The same command can name an externally supplied chapter covered by the chosen manifest. The Book implementation reads the signed envelopes. The mathematical comparison preserves exact integers and decimals, and distinguishes an omitted field from an explicit null. [Worked handoffs and vocabulary exchange](../TRANSLATION.md)
 

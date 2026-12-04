@@ -1,10 +1,11 @@
 """Concrete Lean obligations for the caller's inputs and the reported observation."""
 
 from fractions import Fraction
-import hashlib
 from pathlib import Path
 import subprocess
 import tempfile
+
+from wire import check_sources
 
 
 def zi(n):
@@ -159,30 +160,25 @@ def claims(key, args, edit, before, after):
 
 
 def check(repo, original, key, edit, report):
-    manifest = repo / "checkpoints/changes.sources.sha256"
-    body = manifest.read_bytes()
-    if (
-        "sha256:" + hashlib.sha256(body).hexdigest()
-        != report["implementation"]["sha256"]
-    ):
-        raise ValueError(
-            "The mathematical source manifest differs from the one in the change record."
-        )
-    pins = {p: s for s, p in (row.split("  ", 1) for row in body.decode().splitlines())}
-    for name in (
-        "lean-toolchain",
-        "lake-manifest.json",
-        "CleanPeaches/Ledger.lean",
-        "CleanPeaches/Row.lean",
-        "CleanPeaches/Translation.lean",
-        "CleanPeaches/Translation/IntegerRow.lean",
-        "CleanPeaches/Translation/SignedEdit.lean",
-        "CleanPeaches/Translation/Address.lean",
-    ):
-        if hashlib.sha256((repo / name).read_bytes()).hexdigest() != pins[name]:
-            raise ValueError(f"The source of {name} differs from the recorded release.")
+    check_sources(
+        repo,
+        "checkpoints/changes.sources.sha256",
+        report["implementation"]["sha256"],
+        (
+            "lean-toolchain",
+            "lake-manifest.json",
+            "CleanPeaches/Ledger.lean",
+            "CleanPeaches/Row.lean",
+            "CleanPeaches/Translation/Receipts.lean",
+            "CleanPeaches/Translation/AnswerMap.lean",
+            "CleanPeaches/Translation/IntegerRow.lean",
+            "CleanPeaches/Translation/SignedEdit.lean",
+            "CleanPeaches/Translation/Address.lean",
+        ),
+    )
     code = (
-        "import CleanPeaches.Translation\nimport Mathlib.Tactic\nopen CleanPeaches\n"
+        "import CleanPeaches.Translation.IntegerRow\nimport CleanPeaches.Translation.Address\n"
+        "import CleanPeaches.Translation.SignedEdit\nimport Mathlib.Tactic\nopen CleanPeaches\n"
         + claims(
             key,
             original["inputs"],

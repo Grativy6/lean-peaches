@@ -3,22 +3,6 @@ use crate::{consult, json_input, worked};
 use num_bigint::BigInt;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::io::Read;
-
-pub(super) fn read_request(path: &str) -> Result<(Vec<u8>, Value), String> {
-    let bytes = if path == "-" {
-        let mut bytes = Vec::new();
-        std::io::stdin()
-            .lock()
-            .read_to_end(&mut bytes)
-            .map_err(|e| e.to_string())?;
-        bytes
-    } else {
-        std::fs::read(path).map_err(|e| format!("{path}: {e}"))?
-    };
-    let value = json_input::parse(&bytes).map_err(|e| format!("{path}: {e}"))?;
-    Ok((bytes, value))
-}
 
 fn edit_row(
     inputs: &mut [String],
@@ -221,7 +205,7 @@ pub(super) fn compare(
     edit: &[String],
     sources: &[(&str, &str)],
 ) -> Result<Value, String> {
-    let (bytes, original) = read_request(path)?;
+    let (bytes, original): (_, Value) = json_input::read(path.as_ref())?;
     let before = consult(&original, sources)?;
     let prior_inputs = original["inputs"]
         .as_array()

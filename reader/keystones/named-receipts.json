@@ -1,0 +1,31 @@
+{
+  "chapter": "What a named slip can still mean",
+  "revision": 1,
+  "origin": "CLEAN PEACHES Room A portable receipt kit, source subject 2de39fdaf079055f570fa1083f79b2acb47c8a849b9843902afa03ee79574dc0. Integrated with the public worksheet on Dust.",
+  "entries": [
+    {
+      "key": "receipt.state",
+      "question": "Which reading and answer pairs still fit this named state?",
+      "given": "The question, a state and label, a complete decoder, the visible slips and the stated roster coverage.",
+      "answer": "Match the label on each eligible row. In a complete roster every decoder cell needs a witness among the named states. An open roster permits unlisted witnesses. All remaining readings may agree on the answer even when the reading itself stays open.",
+      "limit": "If part of the decoder is missing, the supplied rows cannot enumerate all possibilities. Exact counts of hidden states and further restrictions would require more premises.",
+      "declaration": "ReceiptLab.Exact",
+      "source": "CleanPeaches/Translation/ReceiptState/Packet.lean",
+      "handoff": {"rule":"Retain each feasible reading together with its answer. Resolve either column only when it agrees on every feasible row.","receiver":"ReceiptLab.ExactEdit","use":"Carry the possible starting pairs into a signed edit.","work":"--read-state REPORT STATE"},
+      "tags": ["named receipt","label","coverage","complete decoder","possible readings","open roster"],
+      "stamp_refs": []
+    },
+    {
+      "key": "receipt.row-edit",
+      "question": "What happens to all the possible readings if only y moves in 3x minus y?",
+      "given": "A named x-even slip and its possible readings, fixed x, and the recipient's signed change to y.",
+      "answer": "For each possible starting row, subtract the signed change in y. Carry the parity answer from that same row. Preserve each original row spelling, including when different spellings give the same integer.",
+      "limit": "The edit assumes the stated integer row and a fixed first coordinate. The parity words have the meanings supplied by the decoder.",
+      "declaration": "ReceiptLab.ExactEdit",
+      "source": "CleanPeaches/Translation/ReceiptState/Edit.lean",
+      "handoff": {"rule":"Read all eligible starting rows first. For each one the new reading is the old reading minus the signed change in y.","receiver":"ReceiptLab.changedReading_on_row","use":"Justify the numerical update at the fixed first coordinate.","work":"--row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT"},
+      "tags": ["signed row edit","parity","state","return"],
+      "stamp_refs": []
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 mod multipliers;
 mod receipts;
+mod receipt_state;
 mod json_input;
 mod worked;
 mod change;
@@ -8,6 +9,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{env, io::{self, Write}, process::ExitCode};
+
+const USAGE: &str = "Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION [--withhold STATE ...] | --receipt-info REPORT | [--json] --read-state REPORT STATE | [--json] --row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]";
 
 const CHAPTERS: &[(&str, &str)] = &[
     ("first-fibre.json", include_str!("../keystones/first-fibre.json")),
@@ -18,6 +21,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("ordinary-rh.json", include_str!("../keystones/ordinary-rh.json")),
     ("worked-handoffs.json", include_str!("../keystones/worked-handoffs.json")),
     ("signed-change.json", include_str!("../keystones/signed-change.json")),
+    ("named-receipts.json", include_str!("../keystones/named-receipts.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -29,6 +33,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("ordinary-rh", include_str!("../../checkpoints/ordinary-rh.sources.sha256")),
     ("handoff", include_str!("../../checkpoints/handoff.sources.sha256")),
     ("changes", include_str!("../../checkpoints/changes.sources.sha256")),
+    ("named-receipts", include_str!("../../checkpoints/named-receipts.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -135,6 +140,7 @@ fn external_chapters(path: &std::path::Path) -> Result<Vec<(String,String)>, Str
 }
 
 fn run(args: &[String]) -> Result<String, String> {
+    if matches!(args, [flag] if flag == "--help" || flag == "-h") { return Ok(USAGE.into()); }
     let mut args = args;
     let mut extra = Vec::new();
     while let [flag, rest @ ..] = args {
@@ -153,9 +159,14 @@ fn run(args: &[String]) -> Result<String, String> {
         }
         _ => {}
     }
+    if let Some(reply) = receipt_state::command(args) {
+        return reply;
+    }
     let receipt = match args {
         [command, board, question] if command == "--receipt" =>
             Some(receipts::from_file(board.as_ref(), question)),
+        [command, board, question, hide, states @ ..] if command == "--receipt" && hide == "--withhold" =>
+            Some(receipts::withheld(board.as_ref(), question, states)),
         [command, board, question, state] if command == "--send-receipt" =>
             Some(receipts::send(board.as_ref(), question, state)),
         [command, board, packet] if command == "--read-receipt" =>
@@ -189,7 +200,7 @@ fn run(args: &[String]) -> Result<String, String> {
     }
     if let [flag, file] = args {
         if flag == "--consult" {
-            let (_, request) = change::read_request(file)?;
+            let (_, request): (_, Value) = json_input::read(file.as_ref())?;
             let result = consult(&request, &sources)?;
             return serde_json::to_string_pretty(&result).map_err(|e| e.to_string());
         }
@@ -332,7 +343,7 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
         [key] => (key, "text", None),
         [flag, key] if flag == "--json" || flag == "--record" || flag == "--brief" => (key, flag.as_str(), None),
         [flag, subject, key] if flag == "--record-at" => (key, "--record", Some(subject.as_str())),
-        _ => return Err("Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]".into()),
+        _ => return Err(USAGE.into()),
     };
     let mut found = None;
     for ((name, bytes), chapter) in sources.iter().copied().zip(&chapters) {
@@ -467,6 +478,7 @@ mod tests {
                     "ordinary-rh.json" => CHECKPOINTS[3],
                     "worked-handoffs.json" => CHECKPOINTS[4],
                     "signed-change.json" => CHECKPOINTS[5],
+                    "named-receipts.json" => CHECKPOINTS[6],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));

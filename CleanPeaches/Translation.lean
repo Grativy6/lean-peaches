@@ -5,3 +5,4 @@ public import CleanPeaches.Translation.RowOnNine
 
 public import CleanPeaches.Translation.AnswerMap
 public import CleanPeaches.Translation.SignedEdit
+public import CleanPeaches.Translation.ReceiptState

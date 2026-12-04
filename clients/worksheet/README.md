@@ -1,5 +1,7 @@
 # The worksheet
 
+The same entry accepts a named receipt with withheld readings. See [ash’s slip](../../NAMED-RECEIPTS.md) for interactive use, named JSON actions and the recipient’s Lean check.
+
 Open a ticket to see which pieces the next person can move. The form gets the actual measurement and caller from the released Rust reader. It lists the fields for that kind of problem. In the signed row, each column shows its number, coefficient and length. In the fibre, the original and receiving hooks have separate names.
 
 From the repository root, use Python 3.10 or later to open the pencil bench. Choose a field, enter the new value, and follow the before/after reading. A blank field selection ends the session. No login or stamp is needed.

@@ -3,6 +3,8 @@ use serde::de::{DeserializeOwned, Error, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 use std::collections::HashSet;
 use std::fmt;
+use std::io::Read;
+use std::path::Path;
 
 struct Fields;
 
@@ -58,4 +60,20 @@ pub fn validate(bytes: &[u8]) -> Result<(), serde_json::Error> {
 pub fn parse<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, serde_json::Error> {
     validate(bytes)?;
     serde_json::from_slice(bytes)
+}
+
+/// Keep the exact source bytes available for the recipient's content digest.
+pub fn read<T: DeserializeOwned>(path: &Path) -> Result<(Vec<u8>, T), String> {
+    let data = if path == Path::new("-") {
+        let mut bytes = Vec::new();
+        std::io::stdin()
+            .lock()
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        bytes
+    } else {
+        std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?
+    };
+    let value = parse(&data).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok((data, value))
 }

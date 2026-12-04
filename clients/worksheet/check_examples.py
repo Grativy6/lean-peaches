@@ -60,6 +60,17 @@ def main():
             or b"is false" not in rejected.stdout + rejected.stderr
         ):
             raise SystemExit("The control must fail on its incorrect row reading.")
+    # A recipient can run the same worksheet against a conditional state packet.
+    from receipt_worksheet import certify
+
+    state_examples = w.ROOT / "examples/receipts/states"
+    packet = (state_examples / "open-roster.json").read_bytes()
+    action = w.read_json((state_examples / "subtract-four.json").read_bytes())
+    form = w.describe(command, packet)
+    edit = w.arguments(form, action)
+    reply = w.invoke(command, packet, "--json", *edit)
+    certify(w.ROOT, packet, reply, form, action, edit)
+    print("Lean checked the two alternatives of the open-roster edit.")
     print(
         f"Lean checked {len(CASES)} edited worksheets and rejected the incorrect row reading."
     )

@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Named slips and their possible readings](NAMED-RECEIPTS.md) · [Lean examples](checks/ReceiptState.lean) | Follow a label and its possible answers through a signed edit. Compare a complete roster with an open roster under the same decoder. |
 | [Portable worksheet](clients/worksheet/README.md) · [Concrete observation checks](clients/worksheet/lean_observation.py) | Choose and transmit a named edit, repeat it from the same starting ticket, and have Lean check the changed mathematical facts. |
 | [Move one piece](CHANGES.md) · [Signed-edit theorem](CleanPeaches/Translation/SignedEdit.lean) | Recalculate a changed ticket, recover a hidden integer coefficient from a nonzero edit and see which old conditions still need review. |
 | [From the signed row to RH](THE-RH-ROUTE.md) · [Endpoint](CleanPeaches/PrimeEndpoint.lean) | The mathematical witnesses, real receiving lemmas and origins of the ordinary reconstruction. |
