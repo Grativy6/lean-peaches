@@ -34,9 +34,15 @@ For this comparison, each participant can use `application/json` declaration byt
 
 ## Tying both declarations to an actual Lean entry
 
-For the current handoff edition, choose `checkpoints/handoff.sources.sha256`. Use `--record-at handoff rh.root` with `reader/keystones/ordinary-rh.json` for the RH endpoint, or `--record-at handoff receipt.price` with `reader/keystones/worked-handoffs.json` for the finite receipt theorem. An explicitly supplied local manifest can bind an external chapter. Check the complete manifest at its matching source revision. The pinned Book implementation reads the signed envelopes. The unsigned mathematical comparison preserves exact integers and decimals, and keeps a missing field distinct from an explicit null. [Worked handoffs and vocabulary exchange](../TRANSLATION.md)
+To work together on the worksheet edition, choose `checkpoints/worksheet.sources.sha256`. Both participants can inspect the same source and independently choose their own task, decisions and permissions. The following commands export the RH record and compare two envelopes against the actual declaration from its index.
 
-From this checkout, export one reader record. Pass it and its original index to the comparison along with the checkpoint and your two voluntary envelopes.
+    sha256sum -c checkpoints/worksheet.sources.sha256
+    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-with checkpoints/worksheet.sources.sha256 rh.root > root.lookup.json
+    python interop/compare_stamps.py checkpoints/worksheet.sources.sha256 left.floor.json right.floor.json --lookup root.lookup.json reader/keystones/ordinary-rh.json
+
+For the signed change use `row.slope` with `reader/keystones/signed-change.json`. For the finite receipt theorem use `receipt.price` with `reader/keystones/worked-handoffs.json`. The same command can name an externally supplied chapter covered by the chosen manifest. The Book implementation reads the signed envelopes. The mathematical comparison preserves exact integers and decimals, and distinguishes an omitted field from an explicit null. [Worked handoffs and vocabulary exchange](../TRANSLATION.md)
+
+To work at the earlier fixed-quadric subject, export its lookup and pass the original index with the two envelopes.
 
     cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record chart.label > chart-label.json
     python interop/compare_stamps.py checkpoints/fixed-quadric.sources.sha256 left.floor.json right.floor.json --lookup chart-label.json reader/keystones/regular-chart.json

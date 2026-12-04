@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Portable worksheet](clients/worksheet/README.md) · [Concrete observation checks](clients/worksheet/lean_observation.py) | Choose and transmit a named edit, repeat it from the same starting ticket, and have Lean check the changed mathematical facts. |
 | [Move one piece](CHANGES.md) · [Signed-edit theorem](CleanPeaches/Translation/SignedEdit.lean) | Recalculate a changed ticket, recover a hidden integer coefficient from a nonzero edit and see which old conditions still need review. |
 | [From the signed row to RH](THE-RH-ROUTE.md) · [Endpoint](CleanPeaches/PrimeEndpoint.lean) | The mathematical witnesses, real receiving lemmas and origins of the ordinary reconstruction. |
 | [Independent rebuild](REPRODUCTION.md) · [Source ledger](SOURCE-ORIGINS.json) | The frozen source subject, both cold builds and the import experiment. |
