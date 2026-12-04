@@ -8,8 +8,9 @@ pub const ROW: &str = "row.bundles";
 pub const SLICE: &str = "fibre.address";
 pub const SCALE: &str = "box.scale-reading";
 pub const IDEAL: &str = "ideal.allowance";
+pub const SLOPE: &str = "row.slope";
 
-fn integer(text: &str, name: &str) -> Result<BigInt, String> {
+pub(super) fn integer(text: &str, name: &str) -> Result<BigInt, String> {
     text.parse()
         .map_err(|_| format!("Give {name} as a signed integer."))
 }
@@ -24,7 +25,7 @@ fn positive_integer(text: &str, name: &str) -> Result<BigUint, String> {
     Ok(n)
 }
 
-fn rational(text: &str, name: &str) -> Result<BigRational, String> {
+pub(super) fn rational(text: &str, name: &str) -> Result<BigRational, String> {
     text.parse()
         .map_err(|_| format!("Give {name} as an integer or a fraction with nonzero denominator."))
 }
@@ -206,14 +207,49 @@ fn allowance(args: &[String]) -> Result<Value, String> {
     )
 }
 
+fn slope(args: &[String]) -> Result<Value, String> {
+    let [old, shift, new] = args else {
+        return Err(
+            "Give the old reading, the signed change in one coordinate, and the new reading."
+                .into(),
+        );
+    };
+    let before = integer(old, "the old reading")?;
+    let displacement = integer(shift, "the coordinate change")?;
+    let after = integer(new, "the new reading")?;
+    let difference = after - before;
+    let (kind, coefficient, reason) = if displacement.is_zero() {
+        if difference.is_zero() {
+            ("any", None, "The coordinate and the reading both stayed put. Every integer coefficient fits these observations.".to_owned())
+        } else {
+            ("none", None, format!("The coordinate stayed put. Its contribution could only change by zero, yet the reading changed by {difference}."))
+        }
+    } else {
+        let candidate = BigRational::new(difference.clone(), displacement.clone());
+        if candidate.is_integer() {
+            ("one", Some(candidate.to_integer().to_string()), format!("The reading moved by {difference} for a coordinate move of {displacement}. Dividing gives the signed coefficient {candidate}."))
+        } else {
+            ("none", None, format!("The reading moved by {difference} for a coordinate move of {displacement}. Their ratio is {candidate}. An integer coefficient cannot give that change."))
+        }
+    };
+    Ok(
+        json!({"question": SLOPE, "input": args, "reading_change": difference.to_string(),
+        "coordinate_change": displacement.to_string(), "compatible_coefficients": kind,
+        "coefficient": coefficient, "answer": reason,
+        "declarations":["CleanPeaches.SignedEdit.coordinate","CleanPeaches.SignedEdit.compatible",
+            "CleanPeaches.SignedEdit.identify","CleanPeaches.SignedEdit.decodes_change"]}),
+    )
+}
+
 pub fn evaluate(key: &str, args: &[String]) -> Result<Value, String> {
     match key {
         ROW => row(args),
         SLICE => slice(args),
         SCALE => scale(args),
         IDEAL => allowance(args),
+        SLOPE => slope(args),
         _ => Err(format!(
-            "Unknown worked question '{key}'. Available: {ROW}, {SLICE}, {SCALE}, {IDEAL}."
+            "Unknown worked question '{key}'. Available: {ROW}, {SLICE}, {SCALE}, {IDEAL}, {SLOPE}."
         )),
     }
 }

@@ -1,5 +1,5 @@
 use serde_json::{json, Value};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::{Command, Output};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -26,7 +26,9 @@ fn json_file(path: &Path, value: &Value) {
 
 #[test]
 fn changed_vocabularies_bind_each_message_to_its_decoder() {
-    let examples = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../examples/receipts");
+    // Cargo runs integration tests from the current package root even when two
+    // checkouts share a target directory. The compiled-in path can name an old checkout.
+    let examples = std::env::current_dir().unwrap().join("../examples/receipts");
     let left = examples.join("left.json");
     let right = examples.join("right.json");
     let vocabulary = examples.join("vocabulary.json");

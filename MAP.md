@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Move one piece](CHANGES.md) · [Signed-edit theorem](CleanPeaches/Translation/SignedEdit.lean) | Recalculate a changed ticket, recover a hidden integer coefficient from a nonzero edit and see which old conditions still need review. |
 | [From the signed row to RH](THE-RH-ROUTE.md) · [Endpoint](CleanPeaches/PrimeEndpoint.lean) | The mathematical witnesses, real receiving lemmas and origins of the ordinary reconstruction. |
 | [Independent rebuild](REPRODUCTION.md) · [Source ledger](SOURCE-ORIGINS.json) | The frozen source subject, both cold builds and the import experiment. |
 | [Work a changed input](TRANSLATION.md) · [Rust reader](reader/src/main.rs) | Signed-row probes, moved tags, scaling, finite receipts and local question exchange. |

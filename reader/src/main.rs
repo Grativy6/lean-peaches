@@ -2,6 +2,7 @@ mod multipliers;
 mod receipts;
 mod json_input;
 mod worked;
+mod change;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -16,6 +17,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("unit-box.json", include_str!("../keystones/unit-box.json")),
     ("ordinary-rh.json", include_str!("../keystones/ordinary-rh.json")),
     ("worked-handoffs.json", include_str!("../keystones/worked-handoffs.json")),
+    ("signed-change.json", include_str!("../keystones/signed-change.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -26,6 +28,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("unit-box", include_str!("../../checkpoints/unit-box.sources.sha256")),
     ("ordinary-rh", include_str!("../../checkpoints/ordinary-rh.sources.sha256")),
     ("handoff", include_str!("../../checkpoints/handoff.sources.sha256")),
+    ("changes", include_str!("../../checkpoints/changes.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -172,10 +175,21 @@ fn run(args: &[String]) -> Result<String, String> {
     }
     let mut sources = CHAPTERS.to_vec();
     sources.extend(extra.iter().map(|(name,raw)| (name.as_str(),raw.as_str())));
+    let (machine, change_args) = match args {
+        [format, rest @ ..] if format == "--json" => (true, rest),
+        _ => (false, args),
+    };
+    if let [flag, path, edit @ ..] = change_args {
+        if flag == "--change" {
+            let report = change::compare(path, edit, &sources)?;
+            return if machine {
+                serde_json::to_string_pretty(&report).map_err(|e| e.to_string())
+            } else { Ok(report["reading"].as_str().ok_or("Missing edited reading.")?.to_owned()) };
+        }
+    }
     if let [flag, file] = args {
         if flag == "--consult" {
-            let request_bytes = std::fs::read(file).map_err(|e| format!("{file}: {e}"))?;
-            let request: Value = json_input::parse(&request_bytes).map_err(|e| format!("{file}: {e}"))?;
+            let (_, request) = change::read_request(file)?;
             let result = consult(&request, &sources)?;
             return serde_json::to_string_pretty(&result).map_err(|e| e.to_string());
         }
@@ -227,7 +241,7 @@ fn consult(request: &Value, sources: &[(&str, &str)]) -> Result<Value, String> {
             format!("The input for {key} is unspecified.")
         }
         Some(Value::Array(values)) => {
-            if !CHAPTERS.iter().any(|(name,raw)| *name == "worked-handoffs.json"
+            if !CHAPTERS.iter().any(|(name,raw)| matches!(*name, "worked-handoffs.json" | "signed-change.json")
                 && result["record"]["index_sha256"] == format!("sha256:{:x}",Sha256::digest(raw.as_bytes()))) {
                 return Err(format!("No executable calculation is registered for this index and '{key}'."));
             }
@@ -249,6 +263,13 @@ fn consult(request: &Value, sources: &[(&str, &str)]) -> Result<Value, String> {
         }
         Some(_) => return Err("Supply worked inputs as an array of text, or mark them null.".into()),
     };
+    let mut answer = answer;
+    let trace = &request["derivation"];
+    if trace["profile"] == "clean-peaches.derivation/1" {
+        if let Some(contexts) = trace["earlier_context"].as_array().filter(|xs| !xs.is_empty()) {
+            answer.push_str(&format!("\nEarlier terms travel with {} prior request(s). Their applicability to this observation is open.", contexts.len()));
+        }
+    }
     result["reading"] = answer.into();
     Ok(result)
 }
@@ -311,7 +332,7 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
         [key] => (key, "text", None),
         [flag, key] if flag == "--json" || flag == "--record" || flag == "--brief" => (key, flag.as_str(), None),
         [flag, subject, key] if flag == "--record-at" => (key, "--record", Some(subject.as_str())),
-        _ => return Err("Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | --receipt BOARD QUESTION | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]".into()),
+        _ => return Err("Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]".into()),
     };
     let mut found = None;
     for ((name, bytes), chapter) in sources.iter().copied().zip(&chapters) {
@@ -445,6 +466,7 @@ mod tests {
                     "unit-box.json" => CHECKPOINTS[2],
                     "ordinary-rh.json" => CHECKPOINTS[3],
                     "worked-handoffs.json" => CHECKPOINTS[4],
+                    "signed-change.json" => CHECKPOINTS[5],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
