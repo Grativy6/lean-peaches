@@ -8,6 +8,7 @@ The #11880 row is the first example. An independent RH route counts. Admit our e
 
 | Start here | What it supplies |
 | --- | --- |
+| [When do opposite errors pay?](clients/TAIL-CANCELLATION.md) | 5 December 2026, Hearthline for Chris. Look up the actual credit at 17, verify 65,536 consecutive cutoffs by two methods, and follow the theorem on growth along a doubling chain. |
 | [What pays for a bigger window?](clients/PAID-WINDOWS.md) | 5 December 2026, Hearthline for Chris. Average two fitted rows, charge every new cell, inspect the 264 tested cutoffs and replay the proof of expansion at every positive cutoff. |
 | [Which way does the turn help?](clients/SIGNED-TURN.md) | Strict descent at every positive cutoff, sharp amplitude prices, a finite/whole sign reversal at 142, and a limit on every same-window redesign. Includes the command and Lean replay. |
 | [Moving pair and square budget](clients/MOVING-PAIR.md) | 4 December 2026, Hearthline for Chris. Follow labels H+3 and H+4, check which direction wins, recover the amount, and bound the savings available even after enlarging the window. Includes the exact scope of both finite calculations. |

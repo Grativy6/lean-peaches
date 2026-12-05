@@ -1,5 +1,7 @@
 # CLEAN PEACHES small core
 
+The [cancellation worksheet](clients/TAIL-CANCELLATION.md) prices opposite signs at each address. At every cutoff from 1 through 65,536 the square budget even covers the whole charge with both errors pointing the same way. The worksheet also proves what midpoint averaging can change along a chain of doublings.
+
 At cutoff 17 a row fitted through 34 helps buy 147 extra cells and cuts the full finite bill by 35.15%. The [growing-window worksheet](clients/PAID-WINDOWS.md) separates the saving, the cost and the estimate still needed at arbitrarily large cutoffs.
 
 The [signed-turn chapter](clients/SIGNED-TURN.md) proves when the same two labels can lower the bill and how much freedom any exact-prefix redesign has in the minimum window. At cutoff 142 the finite and infinite measurements prefer opposite turns. Both comparisons are available on demand.

@@ -49,4 +49,6 @@ Chris Pang asked whether a turn could finance an intentionally larger window. He
 
 ## Unresolved
 
+The [next worksheet](TAIL-CANCELLATION.md) bounds the complete tail at every cutoff through 65,536 and measures exactly what opposite signs save. Its doubling theorem addresses the growth rate up to constants.
+
 The square-budget target requires $B(m_H)^2\le H+1$ at arbitrarily large cutoffs. The open estimate is the accumulated squared error after address $2H$, where neither constituent has to read one. Proving the late square bound would rule out zeta zeros with real part greater than $3/4$. The full RH route asks for arbitrarily late witnesses for every positive integer power. [Conditional square theorem](PaidWindow.lean) · [Full target](../CleanPeaches/FiniteWindow.lean)
