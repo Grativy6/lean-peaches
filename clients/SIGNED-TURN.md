@@ -90,4 +90,6 @@ The existence lookup reads no cells and leaves the sign unevaluated. At 142, a f
 
 ## Unresolved
 
+The [growing-window follow-up](PAID-WINDOWS.md) lets the turn buy extra cells. At 17 both the original two labels and a midpoint across two cutoffs return a net saving.
+
 Strict descent does not quantify a saving large enough for the independent RH route. That route needs rows satisfying the required power budgets at arbitrarily large cutoffs. For the two moving labels, choosing any sequence of half-step-bounded coefficients preserves every nonnegative polynomial growth class up to constants. [Power-class comparison](TurnLimits.lean) · [Exact implication at the square budget](FirstPower.lean)

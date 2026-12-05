@@ -15,7 +15,8 @@ private theorem sum_addresses {R : Type*} [AddCommMonoid R] (f : ℕ → R) (n :
   | zero => simp
   | succ n ih => rw [sum_Icc_succ_top (Nat.succ_pos n),sum_range_succ,ih]
 
-private theorem reciprocal_squares (n : ℕ) :
+/-- A uniform finite bound for discarding multiples of squares in an interval. -/
+theorem reciprocal_squares (n : ℕ) :
     (∑ i ∈ range n, 1/((i : ℚ)+2)^2) ≤ 3/4 := by
   cases n with
   | zero => norm_num

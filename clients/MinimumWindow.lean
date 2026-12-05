@@ -8,7 +8,8 @@ The comparison applies to all finite rational support sets and coefficients. -/
 namespace CleanPeaches.MinimumWindow
 open Finset MovingPair PrefixRigidity PrimeTurn ResidueRow
 
-private theorem count_le_amplitude {H : ℕ} (hH : 0 < H) :
+/-- A coarse lower bound on the amplitude of the exact-prefix baseline. -/
+theorem count_le_amplitude {H : ℕ} (hH : 0 < H) :
     (H : ℚ) ≤ 4*(base H).amplitude := by
   have h : (H : ℚ) ≤ 4*freeCount H := by exact_mod_cast four_count H
   rw [base_amplitude hH]
@@ -145,7 +146,8 @@ theorem bill_band {r : ResidueRow} {H : ℕ} (hH : 0 < H) (fit : r.FitsThrough H
     _ = (8*(H : ℚ)+16)/(H+1) := by dsimp [t]; field_simp; ring
     _ ≤ 12 := (div_le_iff₀ (by positivity)).2 (by linarith only [one])
 
-private theorem after_prefix {g : ℕ → ℚ} {C : ℚ} (nonneg : 0 ≤ C) (H W : ℕ)
+/-- Bound any truncated sum whose first H charges vanish by a reciprocal tail. -/
+theorem after_prefix {g : ℕ → ℚ} {C : ℚ} (nonneg : 0 ≤ C) (H W : ℕ)
     (early : ∀ i < H, g i = 0)
     (cap : ∀ i, H ≤ i → g i ≤ C/(((i : ℚ)+1)*(i+2))) :
     ∑ i ∈ range W, g i ≤ C/((H : ℚ)+1) := by

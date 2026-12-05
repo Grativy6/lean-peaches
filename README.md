@@ -1,5 +1,7 @@
 # CLEAN PEACHES small core
 
+At cutoff 17 a row fitted through 34 helps buy 147 extra cells and cuts the full finite bill by 35.15%. The [growing-window worksheet](clients/PAID-WINDOWS.md) separates the saving, the cost and the estimate still needed at arbitrarily large cutoffs.
+
 The [signed-turn chapter](clients/SIGNED-TURN.md) proves when the same two labels can lower the bill and how much freedom any exact-prefix redesign has in the minimum window. At cutoff 142 the finite and infinite measurements prefer opposite turns. Both comparisons are available on demand.
 
 The [two-label price](clients/PAIR-PRICE.md) is an optional lookup. Give it two positive remainder labels and a starting address to get their exact period mean and a certified interval for their weighted tail.
