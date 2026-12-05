@@ -69,9 +69,11 @@ def certify_descent(h, q, amplitude, window, verdict):
             "saving_at_least": str(step*correlation), "window": window}
 
 
-def assess(h, max_cells):
+def assess(h, max_cells, target="both"):
     if h < 1 or max_cells < 0:
         raise ValueError("a positive cutoff and a nonnegative cell limit are required")
+    if target not in ("both", "finite", "whole", "descent"):
+        raise ValueError("unknown target")
     q = h+3
     mu = mobius_sieve(h)
     slope = sum((Q(mu[d], d) for d in range(1, h+1)), Q())
@@ -84,7 +86,9 @@ def assess(h, max_cells):
     amplitude = 1 + sum(abs(c)*d for d,c in coeff.items())
     old = max(h, ceil(amplitude**2))
     full = max(h, ceil((amplitude+Q(2*q+1,2*q))**2))
-    windows = {"base_cross": old, "opposite_turns": full, "whole_turns": None}
+    questions = {"base_cross": old, "opposite_turns": full, "whole_turns": None}
+    one_question = {"finite": "opposite_turns", "whole": "whole_turns", "descent": "base_cross"}
+    windows = questions if target == "both" else {one_question[target]:questions[one_question[target]]}
     results = {}
     finished = set()
     paid = loss = running = visited = 0
@@ -103,7 +107,8 @@ def assess(h, max_cells):
             finished.add(name)
 
     # Include both real window endpoints. Never advance past an undecided finite window.
-    stops = {0, old, full, max_cells}
+    stops = {0, max_cells}
+    stops.update(window for window in windows.values() if window is not None)
     stops.update(1 << i for i in range(max_cells.bit_length()))
     for stop in sorted(x for x in stops if x <= max_cells):
         start = visited+1
@@ -126,19 +131,24 @@ def assess(h, max_cells):
                 inspect(name, window)
         if len(finished) == len(windows):
             break
-    for name in ("opposite_turns","whole_turns"):
-        results[name]["cheaper"] = {"positive":"plus","negative":"minus","zero":"tie",
-                                     "undecided":None}[results[name]["sign"]]
+    for name in ("opposite_turns", "whole_turns"):
+        if name in results:
+            results[name]["cheaper"] = {"positive":"plus","negative":"minus","zero":"tie",
+                                        "undecided":None}[results[name]["sign"]]
+    if "base_cross" in results:
+        results["descent"] = certify_descent(h,q,amplitude,old,results["base_cross"])
     return {"cutoff":h, "labels":[q,q+1], "half_step":str(Q(1,2*q)), "scale":SCALE,
             "unweighted_period_mean":str(mean), "tail_error_coefficient":str(spread),
             "base_window":old, "comparison_window":full, "max_cells":max_cells,
-            "visited":visited, **results, "descent":certify_descent(h,q,amplitude,old,results["base_cross"])}
+            "visited":visited, **results}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cutoff",type=int)
     parser.add_argument("--max-cells",type=int,default=32768)
+    parser.add_argument("--target",choices=("both","finite","whole","descent"),default="both",
+                        help="stop when the requested comparison or descent direction is certified")
     parser.add_argument("--json",action="store_true")
     parser.add_argument("--existence-only",action="store_true",
                         help="read the universal theorem without constructing the row or choosing its sign")
@@ -158,14 +168,18 @@ def main():
                      else "with a larger window")
             print(f"A strict improvement exists {scope}. Direction unevaluated. Zero cells read.")
         return
-    report = assess(args.cutoff,args.max_cells)
+    report = assess(args.cutoff,args.max_cells,args.target)
     if args.json:
         print(json.dumps(report,sort_keys=True))
         return
     print(f"Cutoff {args.cutoff}, labels {report['labels']}, half-step {report['half_step']}.")
     for key, target in [("opposite_turns","Finite opposite bills"),("whole_turns","Infinite energies")]:
+        if key not in report:
+            continue
         result = report[key]
         print(f"{target}: {result['cheaper'] or 'undecided'} after {result['cells_read']} cells.")
+    if "descent" not in report:
+        return
     gain = report["descent"]
     if gain["status"] == "strict_same_window":
         print(f"Starting from the original row, {gain['coefficient']} saves at least "

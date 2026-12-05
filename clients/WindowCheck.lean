@@ -23,6 +23,14 @@ example :
     cheap.window 7 = 37 ∧ old.window 7 = 37 ∧ other.window 7 = 38 ∧
     cheap.bill 7 < old.bill 7 ∧ old.bill 7 < other.bill 7 := by decide +kernel
 
+-- At five the lower amplitude price gives the worse finite bill.
+example :
+    let cheap := AnchorTransfer.moved 5 (1/60)
+    let other := AnchorTransfer.moved 5 (-(1/60))
+    cheap.amplitude-(base 5).amplitude = 1/60 ∧
+    other.amplitude-(base 5).amplitude = 13/60 ∧
+    (base 5).bill 5 < cheap.bill 5 ∧ other.bill 5 < (base 5).bill 5 := by decide +kernel
+
 #print axioms CleanPeaches.PrefixRigidity.forced
 #print axioms CleanPeaches.PrefixRigidity.excess_price
 #print axioms CleanPeaches.PrefixRigidity.unique_minimum

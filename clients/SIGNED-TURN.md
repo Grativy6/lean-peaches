@@ -71,7 +71,7 @@ This example moves weight between the **occupied anchor 8 and the adjacent label
 | Extra amplitude | 0 | 1/210 | 17/210 |
 | Billing window | 37 | 37 | 38 |
 
-The funded turn lowers the actual finite bill. Its reverse raises it. More generally, transferring any fraction of the original signed slope from $H+1$ to $H+2$ attains the global reading-price bound at the first free address. The reverse operation costs exactly $2H+3$ times as much extra amplitude for the same absolute displacement. [General optimality theorem](AnchorTransfer.lean) · [Independent check of the seven example](WindowCheck.lean)
+The funded turn lowers the actual finite bill at seven. At cutoff five the cheaper amplitude move raises the bill, and its more expensive reverse lowers it. More generally, transferring any fraction of the original signed slope from $H+1$ to $H+2$ attains the global reading-price bound at the first free address. The reverse operation costs exactly $2H+3$ times as much extra amplitude for the same absolute displacement. [General optimality theorem](AnchorTransfer.lean) · [Independent checks at five and seven](WindowCheck.lean)
 
 ## Run on demand
 
@@ -79,13 +79,14 @@ From the repository root:
 
 ~~~sh
 python3 checks/turn_direction.py 142 --max-cells 524288 --json
+python3 checks/turn_direction.py 142 --target finite --json
 python3 checks/turn_direction.py 142 --max-cells 0 --json
 python3 checks/turn_direction.py 1000000000000000000 --existence-only
 python3 checks/test_turn_direction.py --deep
 sh checks/replay_signed_turn.sh
 ~~~
 
-The existence lookup reads no cells and leaves the sign unevaluated. A measured lookup can certify the finite sign before it has certified the infinite sign. The Python readout uses exact integers and rational bounds. Lean checks the general estimator and the all-cutoff theorem. The deep test independently replays the particular cutoff-142 arithmetic. [Exact computational snapshot](../checks/signed-turn-results.json)
+The existence lookup reads no cells and leaves the sign unevaluated. At 142, a finite-only lookup stops at 7,942 cells. Requesting the whole energy as well takes 524,288. The Python readout uses exact integers and rational bounds. Lean checks the general estimator and the all-cutoff theorem. The deep test independently replays the particular cutoff-142 arithmetic. [Exact computational snapshot](../checks/signed-turn-results.json)
 
 ## Unresolved
 

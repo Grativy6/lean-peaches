@@ -115,13 +115,18 @@ def verify_reversal():
     finite_value = finite(h,actual)
     assert finite_value < 0 and actual["opposite_turns"]["cheaper"] == "minus"
     assert actual["whole_turns"]["cheaper"] == "plus"
+    finite_only = assess(h,2**19,"finite")
+    assert "whole_turns" not in finite_only
+    assert finite_only["opposite_turns"] == actual["opposite_turns"]
+    assert finite_only["visited"] == actual["comparison_window"] < actual["visited"]
     # A rational outward margin replaces a square root in the independent report.
     margin = Q(1,5000)
     assert risk <= margin**2 and lower > margin
     assert max(lower-margin,Q(actual["whole_turns"]["lower"])) <= min(upper+margin,Q(actual["whole_turns"]["upper"]))
     return {"cutoff":h,"independent_cells":stop,"independent_scale":scale,
             "positive_lower":str(lower-margin),"positive_upper":str(upper+margin),
-            "cauchy_schwarz_tail_square_upper":str(risk),"primary":actual}
+            "cauchy_schwarz_tail_square_upper":str(risk),"primary":actual,
+            "finite_only_cells":finite_only["visited"]}
 
 
 def main():
@@ -137,6 +142,10 @@ def main():
     assert reports[15]["opposite_turns"]["cheaper"] == "plus"
     zero = assess(15,0)
     assert zero["opposite_turns"]["cheaper"] is None and zero["whole_turns"]["cheaper"] is None
+    one = assess(15,2**17,"descent")
+    assert one["descent"] == reports[14]["descent"] and "opposite_turns" not in one
+    whole = assess(15,2**17,"whole")
+    assert whole["whole_turns"] == reports[14]["whole_turns"] and "descent" not in whole
     result = {"cutoffs": [1,96], "scale":reports[0]["scale"],
               "finite_decided":sum(x["opposite_turns"]["cheaper"] is not None for x in reports),
               "whole_decided":sum(x["whole_turns"]["cheaper"] is not None for x in reports),
