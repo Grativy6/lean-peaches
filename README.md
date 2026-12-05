@@ -1,5 +1,7 @@
 # CLEAN PEACHES small core
 
+The [two-label price](clients/PAIR-PRICE.md) is an optional lookup. Give it two positive remainder labels and a starting address to get their exact period mean and a certified interval for their weighted tail.
+
 Move just the red piece from 6 to 7. The fixed rule is twice red minus blue, with blue held at 10. The old reading is 2 and both pieces make whole bundles. The new reading is 4. At scale 1/4 the row makes one whole bundle, while the pieces make 7/4 and 10/4. The first worksheet proves the return at every passing rational scale. The second supplies a specific counterexample. [Signed-row proof](CleanPeaches/Seed.lean)
 
 This independent branch has one Lake package, one Rust reader, and stock Mathlib as its only direct mathematical dependency. It starts from the project's original license commit. The [earlier reconstruction](https://github.com/Grativy6/lean-peaches/tree/63b1c7e2c9b274e362dff8538c4c09aa34a9a1c6) is a comparison. **The independent unconditional RH endpoint is open.**
