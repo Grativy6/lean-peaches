@@ -119,7 +119,8 @@ private theorem period_shift (a b j r : ℕ) :
     rw [hz, show j*(d*z)+r = (j*z)*d+r by ring, Nat.mul_add_mod_self_right]
   simp only [squareAt, same a (Nat.dvd_lcm_left a b), same b (Nat.dvd_lcm_right a b)]
 
-private theorem phase_sum {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (K : ℕ) :
+/-- The period charge is the same when the first address is shifted. -/
+theorem phase_sum {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (K : ℕ) :
     ∑ r ∈ range (a.lcm b), squareAt a b (K+r) = (a.lcm b : ℚ)*meanSquare a b := by
   induction K with
   | zero => simpa only [Nat.zero_add] using period_sum ha hb

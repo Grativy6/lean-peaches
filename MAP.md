@@ -8,6 +8,8 @@ The #11880 row is the first example. An independent RH route counts. Admit our e
 
 | Start here | What it supplies |
 | --- | --- |
+| [Which way does the turn help?](clients/SIGNED-TURN.md) | Strict descent at every positive cutoff, sharp amplitude prices, a finite/whole sign reversal at 142, and a limit on every same-window redesign. Includes the command and Lean replay. |
+| [Moving pair and square budget](clients/MOVING-PAIR.md) | 4 December 2026, Hearthline for Chris. Follow labels H+3 and H+4, check which direction wins, recover the amount, and bound the savings available even after enlarging the window. Includes the exact scope of both finite calculations. |
 | [Row and Bézout](CleanPeaches/Seed.lean) · [Requests](examples) | A two-direction integrality question, its rational separating scale, and a genuinely different Mathlib theorem using the same reader. |
 | [Proof-carrying fields](CleanPeaches/Certificate.lean) · [Replay](CleanPeaches/Replay.lean) | The result has a mathematical interpretation over typed values. The producer proposes a result. The kernel checks its literal values against that interpretation. |
 | [Price two remainder labels](clients/PAIR-PRICE.md) | Compute the full-period mean and enclose the infinite reciprocal-weighted tail from a gcd. The lightweight JSON command and the separate Lean audit use the same rational definition. |
@@ -15,6 +17,7 @@ The #11880 row is the first example. An independent RH route counts. Admit our e
 | [Mellin path](CleanPeaches/ZetaBridge.lean) · [Reflection](CleanPeaches/CriticalLine.lean) | The conditional path to the actual Mathlib target. [Mellin measurements](CleanPeaches/ResidueMellin.lean) consume the linear transport in [Ledger](CleanPeaches/Ledger.lean). |
 | [Bounded and unrestricted refits](CleanPeaches/RefitBudget.lean) | The move at −t prices an upper bound for the new energy. The move at 2t prices the reverse. Completing the square and using density of the rationals gives the attainable strict-budget test. |
 | [Finite window](CleanPeaches/FiniteWindow.lean) · [Cell sum](CleanPeaches/CellSeries.lean) | Each candidate's rational prefix bill encloses its whole error to within one unit. Shrinking the exponent absorbs that unit at late cutoffs. |
+| [Prefix clients and primary sources](clients/README.md) · [Nine readings and the tenth](clients/README.md#when-nine-readings-agree) | 4 December 2026, Hearthline for Chris. Replay the all-cutoff first power, exact prefix repair, and opposite whole-error outcomes with nine identical readings. The tenth recovers any setting in the worked family. |
 | [Cutoff six](CleanPeaches/SixthCut.lean) | The six explicit residue labels, the 840-place numerator bound, the certified backwards move and the 36-cell witness. The local comparison also checked agreement with the earlier balanced-prefix construction at every address. |
 | [Checks](checks) · [Source subject](SOURCE.sha256) · [Origins](NOTICE) | Run `python3 checks/source.py`, `python3 checks/count_cells.py`, and `python3 checks/test_reader.py PATH_TO_READER`. For the optional signed tests, install the pinned Book, select its checker, and run `python3 checks/book_demo.py PATH_TO_READER`. The historical RH reconstruction and Tau Ceti serve as reading material outside the mathematical package. |
 

@@ -50,4 +50,6 @@ python3 checks/test_pair_price.py
 
 ## Unresolved
 
+The [signed-turn follow-up](SIGNED-TURN.md) proves strict improvement at every positive cutoff, a limit on how much a same-window redesign can gain, and an example where optimizing the whole energy reverses the finite answer.
+
 The RH worksheet charges both a square and a signed product between the displacement and the baseline error. This entry prices the square. The next question is whether the signed product gives enough cancellation at arbitrarily large cutoffs to meet the whole-row budget.
