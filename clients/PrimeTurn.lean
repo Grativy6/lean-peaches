@@ -60,7 +60,8 @@ private theorem slope_integral {H : ℕ} (big : H < p) : padicNorm p (FirstPower
   rw [padicNorm.div, (padicNorm.nat_eq_one_iff d).2 nd, div_one]
   exact padicNorm.of_int _
 
-private theorem base_integral {H : ℕ} (big : H < p) (k : ℕ) : padicNorm p ((base H).value k) ≤ 1 := by
+/-- A prime above the cutoff is absent from the denominators of every reading. -/
+theorem base_integral {H : ℕ} (big : H < p) (k : ℕ) : padicNorm p ((base H).value k) ≤ 1 := by
   rw [floor_reading]
   apply padicNorm.sub.trans
   apply max_le

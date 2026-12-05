@@ -57,4 +57,6 @@ On 5 December 2026 Chris Pang asked what opposite errors could buy beyond twice 
 
 ## Unresolved
 
+The [sparse-cutoff follow-up](SPARSE-CUTOFFS.md) tests a first-cell nomination against the whole price, including a cutoff beyond the earlier range.
+
 The independent square-budget route needs passing cutoffs arbitrarily far out. One route is to bound the two rows’ individual Möbius errors strongly enough that the aligned price already fits. Another is to find an unbounded sequence on which the measured opposite-sign credit pays the shortfall. The finite interval and the equivalence of growth rates along a complete doubling chain settle neither unbounded estimate. [Conditional zeta theorem](PaidWindow.lean)

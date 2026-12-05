@@ -50,7 +50,8 @@ theorem base_amplitude {H : ℕ} (hH : 0 < H) :
   rw [weights,cut,← count,first]
   ring
 
-private theorem norm_slope {p H : ℕ} [Fact p.Prime] (hpH : p ≤ H) (onlyOne : H+1 < 2*p) :
+/-- A prime occurring once among the reciprocal denominators survives in the slope. -/
+theorem norm_slope {p H : ℕ} [Fact p.Prime] (hpH : p ≤ H) (onlyOne : H+1 < 2*p) :
     padicNorm p (FirstPower.moebiusSlope H) = p := by
   have hp := (Fact.out : p.Prime)
   apply IsolatedPrime.isolated (Icc 1 H) (fun d ↦ (μ d : ℚ)/d) (mem_Icc.mpr ⟨hp.pos,hpH⟩)
