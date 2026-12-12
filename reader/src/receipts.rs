@@ -271,9 +271,53 @@ pub fn translate(
 ) -> Result<Value, String> {
     let source: Board = load(source)?;
     let destination: Board = load(destination)?;
+    translate_with(&source, &destination, receipt, vocabulary, false)
+}
+
+/// Check a declaration against *one* roster without guessing that two
+/// independently supplied lists of states are aligned.
+pub fn translate_on_board(
+    path: &Path,
+    receipt: &Path,
+    vocabulary: &Path,
+) -> Result<Value, String> {
+    let (bytes, board): (_, Board) = crate::json_input::read(path)?;
+    let mut result = translate_with(&board, &board, receipt, vocabulary, true)?;
+    result["translation"]["checked_board"] = json!({
+        "sha256": digest(&bytes), "listed_states": board.states.len()
+    });
+    Ok(result)
+}
+
+/// Both questions have already been measured on this board. Check the
+/// forward answer on every row, including those outside this packet.
+fn check_roster(board: &Board, question: &str, map: &Vocabulary) -> Result<(), String> {
+    for (index, row) in board.states.iter().enumerate() {
+        let source = row.answers.get(question).and_then(Value::as_str);
+        let target = row.answers.get(&map.destination_question).and_then(Value::as_str);
+        let declared = map.answers_at.get(&row.reading)
+            .and_then(|rules| source.and_then(|s| rules.get(s)));
+        if target.is_none() || declared.map(String::as_str) != target {
+            return Err(format!("Vocabulary fails at board row {}.", index + 1));
+        }
+    }
+    Ok(())
+}
+
+fn translate_with(
+    source: &Board,
+    destination: &Board,
+    receipt: &Path,
+    vocabulary: &Path,
+    check_all: bool,
+) -> Result<Value, String> {
     let packet_bytes = std::fs::read(receipt).map_err(|e| format!("{}: {e}", receipt.display()))?;
     let vocab_bytes =
         std::fs::read(vocabulary).map_err(|e| format!("{}: {e}", vocabulary.display()))?;
+    if check_all {
+        crate::json_input::validate(&packet_bytes)
+            .map_err(|e| format!("{}: {e}", receipt.display()))?;
+    }
     let packet: Packet =
         serde_json::from_slice(&packet_bytes).map_err(|e| format!("{}: {e}", receipt.display()))?;
     let map: Vocabulary = crate::json_input::parse(&vocab_bytes)
@@ -281,12 +325,15 @@ pub fn translate(
     if map.profile != "clean-peaches.vocabulary/1" {
         return Err("Unknown vocabulary profile.".into());
     }
-    let from = measured(&source, &packet.question)?;
+    let from = measured(source, &packet.question)?;
     let answer = from.decode(&packet)?;
-    let to = measured(&destination, &map.destination_question)?;
+    let to = measured(destination, &map.destination_question)?;
     if from.codebook_sha256 != map.source_codebook || to.codebook_sha256 != map.destination_codebook
     {
         return Err("The vocabulary names different codebooks.".into());
+    }
+    if check_all {
+        check_roster(source, &packet.question, &map)?;
     }
     let rule = map.answers_at.get(&packet.reading).ok_or_else(|| {
         format!(
@@ -331,6 +378,33 @@ pub fn translate(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unchanged_codebooks_can_hide_a_new_answer_pair() {
+        let mut board: Board = serde_json::from_value(json!({
+            "questions":["a","b"],"states":[
+                {"id":"1","reading":"r","answers":{"a":"x","b":"yes"}},
+                {"id":"2","reading":"r","answers":{"a":"y","b":"no"}},
+                {"id":"3","reading":"s","answers":{"a":"x","b":"no"}}
+            ]
+        })).unwrap();
+        let map = Vocabulary {
+            profile: "clean-peaches.vocabulary/1".into(),
+            source_codebook: measured(&board, "a").unwrap().codebook_sha256,
+            destination_codebook: measured(&board, "b").unwrap().codebook_sha256,
+            destination_question: "b".into(),
+            answers_at: serde_json::from_value(json!({
+                "r":{"x":"yes","y":"no"},"s":{"x":"no"}
+            })).unwrap(),
+        };
+        check_roster(&board, "a", &map).unwrap();
+        board.states.push(serde_json::from_value(json!({
+            "id":"4","reading":"r","answers":{"a":"x","b":"no"}
+        })).unwrap());
+        assert_eq!(map.source_codebook, measured(&board, "a").unwrap().codebook_sha256);
+        assert_eq!(map.destination_codebook, measured(&board, "b").unwrap().codebook_sha256);
+        assert!(check_roster(&board, "a", &map).unwrap_err().contains("row 4"));
+    }
 
     #[test]
     fn two_readings_can_reuse_codes_and_each_receipt_decodes() {

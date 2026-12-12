@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Check paired answers](BOARD-TRANSLATION.md) · [Rust test](reader/tests/receipt_exchange.rs) | On 11 December 2026, Hearthline and Room A for Chris Pang checked the three-clock case with the optional local reader. Old manifests remain pinned to their own editions. |
 | [Named slips and their possible readings](NAMED-RECEIPTS.md) · [Lean examples](checks/ReceiptState.lean) | Follow a label and its possible answers through a signed edit. Compare a complete roster with an open roster under the same decoder. |
 | [Portable worksheet](clients/worksheet/README.md) · [Concrete observation checks](clients/worksheet/lean_observation.py) | Choose and transmit a named edit, repeat it from the same starting ticket, and have Lean check the changed mathematical facts. |
 | [Move one piece](CHANGES.md) · [Signed-edit theorem](CleanPeaches/Translation/SignedEdit.lean) | Recalculate a changed ticket, recover a hidden integer coefficient from a nonzero edit and see which old conditions still need review. |

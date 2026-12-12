@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{env, io::{self, Write}, process::ExitCode};
 
-const USAGE: &str = "Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION [--withhold STATE ...] | --receipt-info REPORT | [--json] --read-state REPORT STATE | [--json] --row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | [--json] --work KEY INPUTS]";
+const USAGE: &str = "Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION [--withhold STATE ...] | --receipt-info REPORT | [--json] --read-state REPORT STATE | [--json] --row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | --translate-on-board BOARD PACKET VOCABULARY | [--json] --work KEY INPUTS]";
 
 const CHAPTERS: &[(&str, &str)] = &[
     ("first-fibre.json", include_str!("../keystones/first-fibre.json")),
@@ -171,6 +171,8 @@ fn run(args: &[String]) -> Result<String, String> {
             Some(receipts::send(board.as_ref(), question, state)),
         [command, board, packet] if command == "--read-receipt" =>
             Some(receipts::read(board.as_ref(), packet.as_ref())),
+        [command, board, packet, terms] if command == "--translate-on-board" =>
+            Some(receipts::translate_on_board(board.as_ref(), packet.as_ref(), terms.as_ref())),
         [command, from, to, packet, terms] if command == "--translate-receipt" =>
             Some(receipts::translate(from.as_ref(), to.as_ref(), packet.as_ref(), terms.as_ref())),
         _ => None,

@@ -2,6 +2,10 @@
 
 This branch builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis`. The signed row from #11880 supplies the rebuilt chart and integral estimate. The credited community reduction supplies the upper mathematical arguments. At the top, CLEAN PEACHES uses one fixed prime class, the principal character and the earlier PAL-RH reflection to reach ordinary zeta. [Walk the argument](THE-RH-ROUTE.md) · [Observed build and scope](BUILD-REPLAY.md) · [Mathlib endpoint](CleanPeaches/PrimeEndpoint.lean)
 
+## Check a translation
+
+The [three-clock example](BOARD-TRANSLATION.md) demonstrates an optional check of every paired answer in a supplied roster. Only the Rust reader is needed to replay the example.
+
 ## Build and inspect
 
 From this source checkout, install the toolchain named by `lean-toolchain`. The Lake lock includes Mathlib, Tau Ceti and their pinned dependencies. All of the community-specific source used by this target ships here. A first build of the supporting libraries can take substantial time.
@@ -11,7 +15,8 @@ From this source checkout, install the toolchain named by `lean-toolchain`. The 
     lake env lean -DwarningAsError=true checks/EndpointClient.lean
     lake env lean --run RootPath.lean
     lake env lean --run checks/EndpointTypes.lean
-    sha256sum -c checkpoints/named-receipts.sources.sha256
+
+The named-receipt source manifest belongs to [the earlier edition](https://github.com/Grativy6/lean-peaches/tree/63b1c7e2c9b274e362dff8538c4c09aa34a9a1c6). Run `sha256sum -c checkpoints/named-receipts.sources.sha256` in that checkout. This local development branch changes the reader and preserves that frozen reference.
 
 The client checks the exact public type and prints its transitive axioms. The path reader loads proof bodies. It checks paths to the original row, the return test, the fixed-parameter bound, the unit-box sum and the change of scale. It also checks the upper prime-class and reflection steps and checks which original headline declarations are absent from the environment.
 
