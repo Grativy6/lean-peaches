@@ -1,39 +1,49 @@
-# CLEAN PEACHES • ordinary RH reconstruction
+# Lean PEACHES
 
-This branch builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis`. The signed row from #11880 supplies the rebuilt chart and integral estimate. The credited community reduction supplies the upper mathematical arguments. At the top, CLEAN PEACHES uses one fixed prime class, the principal character and the earlier PAL-RH reflection to reach ordinary zeta. [Walk the argument](THE-RH-ROUTE.md) · [Observed build and scope](BUILD-REPLAY.md) · [Mathlib endpoint](CleanPeaches/PrimeEndpoint.lean)
+**What can you still tell from a record after some information has been lost?**
 
-## Build and inspect
+Someone hands you a slip with the number **9**. You both know the rule is `3x − y` and the original pair was one of these three.
 
-From this source checkout, install the toolchain named by `lean-toolchain`. The Lake lock includes Mathlib, Tau Ceti and their pinned dependencies. All of the community-specific source used by this target ships here. A first build of the supporting libraries can take substantial time.
+| Pair | Reading | Is y divisible by 3? | Is x even? |
+| --- | ---: | --- | --- |
+| (9, 18) | 9 | Yes | No |
+| (10, 21) | 9 | Yes | Yes |
+| (11, 24) | 9 | Yes | No |
 
-    lake build CleanPeaches
-    lake env lean -DwarningAsError=true Client.lean
-    lake env lean -DwarningAsError=true checks/EndpointClient.lean
-    lake env lean --run RootPath.lean
-    lake env lean --run checks/EndpointTypes.lean
-    sha256sum -c checkpoints/named-receipts.sources.sha256
+The first question costs **zero extra bits**. Every possible pair gives the same answer. The second costs **one bit**. Recovering the pair itself costs **two bits** with a fixed-width code. Change the question and the very same slip is worth something different.
 
-The client checks the exact public type and prints its transitive axioms. The path reader loads proof bodies. It checks paths to the original row, the return test, the fixed-parameter bound, the unit-box sum and the change of scale. It also checks the upper prime-class and reflection steps and checks which original headline declarations are absent from the environment.
+## Try it with Lean 4 alone
 
-## Ask a mathematical question
+From the checkout, run either example with the [pinned Lean toolchain](lean-toolchain). Each file stands on its own.
 
-If someone hands you a decoder and named slips with missing readings, [open the receipt report](NAMED-RECEIPTS.md). The same worksheet follows all compatible answers through an edit and lets a recipient check the reply they were sent.
+```sh
+lean --run examples/ReadingNine.lean
+lean --run examples/ClockOrder.lean
+```
 
-Try [moving one piece](CHANGES.md), or [open the worksheet](clients/worksheet/README.md) to choose what to change by name. The reader shows the two exact readings and can recover a hidden sign. A recipient can ask Lean to check the observation from their own copy of the starting ticket and the edit they intended.
+[Three pairs](examples/ReadingNine.lean) prints the 0, 1, 2 result. [Swap the clock records](examples/ClockOrder.lean) starts two Collatz routes at 897. Both use seven ticks forward and twelve back. The order changes which switch works at the recorded times.
 
-The [frozen ordinary-RH source](https://github.com/Grativy6/lean-peaches/tree/fabf3fcb9249802a902f8409a716dc897e7ad556) matches the original ordinary-RH manifest. The [signed-change subject](https://github.com/Grativy6/lean-peaches/tree/7c6dc48c7303c458806432d0abdeb8c9dc3f794c) covers the Rust reader and those proof sources. The [worksheet subject](https://github.com/Grativy6/lean-peaches/tree/a27d94bad443ae33ae36626b34a93605522da1d0) adds the Python client and its concrete Lean checks. To adopt the complete named-receipt edition in a Book declaration, use `--record-at named-receipts rh.root`. The [earlier handoff release](https://github.com/Grativy6/lean-peaches/tree/26a8eee99a6295b4128db50f2a949ca078a98575) preserves its own subject.
+## Pick a question
 
-    cargo test --locked --manifest-path reader/Cargo.toml
-    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --list
-    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at ordinary-rh rh.root
-    cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --multipliers 12 -6 9
+| I want to… | Start here |
+| --- | --- |
+| See what the evidence supports or leaves open | [The workshop](WORKSHOP.md) · [Lean definitions and proofs](CleanPeaches/Translation/Permits.lean) |
+| Try a translation that breaks on the third case | [Check the board in Rust](BOARD-TRANSLATION.md) |
+| Change one input and send someone a checkable answer | [Interactive worksheet](clients/worksheet/README.md) · [Named receipts](NAMED-RECEIPTS.md) |
+| Trace an inequality back to its missing assumption | [The signed row from #11880](WORKSHOP.md#when-does-an-inequality-become-an-equality) |
+| Compare two participants’ terms for the same claim | [Optional Book of PEACHES adapter](interop/README.md) |
+| Find the other examples and proofs | [Project map](MAP.md) |
 
-The finite example admits \(0,4,8\). The general Lean enumeration proves why the stride is 4 and the count is 3. The earlier question records retain the source subjects on which they first traveled. Two participants can explicitly choose the full source subject, name the same theorem and compare their decisions and permissions using the optional Book of PEACHES adapter. The ordinary proof works with an empty stamp list. [Two-participant comparison](interop/README.md) · [The unit-box lesson](UNIT-BOX.md)
+**Lean PEACHES** is the mathematical reference and its readers. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP project. You can check the mathematics without a model, account or stamp.
 
-## Origin and scope
+## Two routes to the zeta question
 
-For a changed input, start with [the bundle and the moving tag](TRANSLATION.md). The reader evaluates the signed expression, follows a shifted address, prices a changed box, opens a local chapter and exchanges answer labels across codebooks. A consultation carries the full source record alongside the short reading delivered to a chair. To build the companion mathematics, run `lake build CleanPeaches.Translation` and `lake env lean -DwarningAsError=true checks/WorkedTranslation.lean`. [Project map](MAP.md)
+**Independent certificate through height 53.** The [standalone Mathlib package](certificates/height-53/README.md) proves the critical-line conclusion for nontrivial zeros with absolute imaginary part at most 53. It uses checked arithmetic and a tail estimate. The unrestricted result remains open on this route. [Exact theorem](certificates/height-53/clients/HeightFiftyThree.lean#L15) · [What an exception above 53 would imply](certificates/height-53/clients/INDEPENDENT.md)
 
-Direction and PAL framework by Christopher Daniel Pang, with Hearthline as his recurring AI collaborator. This is a reconstruction of Levent Alpöge’s formal argument using the community readable edition at m279 and the named local changes. The 797 retained community source modules have their original names. The source ledger records each original and distributed hash. Two modules are changed. `StandardQuadrics` consumes the rebuilt box bound. `OneSidedBound` ends at the proved prime estimate. The original upstream declarations of RH and the general GRH theorem are absent from this proof environment. The specialized endpoint is in `CleanPeaches/PrimeEndpoint.lean`. [Reference source](https://github.com/leanprover-community/riemann-hypothesis/tree/c8c3fcf76daf128cdd40014f2b29c5653057d9a8) · [Notices](upstream-notices/NOTICE) · [Attribution](upstream-notices/ATTRIBUTION.md) · [Contributors](upstream-notices/CONTRIBUTORS.md) · [Source ledger](SOURCE-ORIGINS.json) · [Licence](LICENSE)
+**Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
-The complete upper argument is large. Module-level inclusion preserves supporting declarations, including some outside the final proof-body path. The [compact stock-Mathlib workbench](https://github.com/Grativy6/lean-peaches/tree/ab545cbb158d5939a789c989eb85746b4d0f1285) is available separately for exploring the reconstructed box. Handoff accuracy and efficiency have their own evidence.
+## Reproducibility and credit
+
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/workshop.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+
+Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

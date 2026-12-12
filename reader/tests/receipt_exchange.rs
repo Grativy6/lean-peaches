@@ -261,3 +261,74 @@ fn the_decoder_and_the_two_subjects_can_be_read_separately() {
     std::fs::remove_file(f).unwrap();
     std::fs::remove_dir(dir).unwrap();
 }
+
+/// At one and the same ordinary Collatz start, varying the admissible
+/// companions changes the first possible meeting time from 0 to 3 or 42.
+#[test]
+fn matching_codebooks_do_not_certify_a_relation() {
+    let board = "../examples/receipts/three-clocks.json";
+    let bytes = std::fs::read(board).unwrap();
+    let mut data: Value = serde_json::from_slice(&bytes).unwrap();
+    data["states"].as_array_mut().unwrap().pop();
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir = std::env::temp_dir().join(format!("peaches-clocks-{}-{nonce}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let small = dir.join("two.json");
+    let file = dir.join("packet.json");
+    let terms = dir.join("terms.json");
+    json_file(&small, &data);
+    let two = small.to_str().unwrap();
+    let packet = file.to_str().unwrap();
+    let vocabulary = terms.to_str().unwrap();
+    let measure = |b, q| ok(&["--receipt", b, q]);
+    let send = |b, q, s| ok(&["--send-receipt", b, q, s]);
+    for (q, bits) in [("by-0", 1), ("by-3", 1), ("by-42", 0), ("first", 2)] {
+        let row = measure(board, q);
+        assert_eq!(row["fixed_width_bits"], bits);
+        if q != "first" {
+            assert_eq!(measure(two, q)["codebook_sha256"], row["codebook_sha256"]);
+        }
+    }
+    let mut map = json!({
+        "profile":"clean-peaches.vocabulary/1",
+        "source_codebook":measure(two, "by-0")["codebook_sha256"],
+        "destination_codebook":measure(two, "by-3")["codebook_sha256"],
+        "destination_question":"by-3",
+        "answers_at":{"236201":{"no":"no","yes":"yes"}}
+    });
+    json_file(&terms, &map);
+    let no = send(board, "by-0", "unit");
+    assert_eq!(no, send(two, "by-0", "checkpoint"));
+    json_file(&file, &no);
+    let checked = ok(&["--translate-on-board", two, packet, vocabulary]);
+    assert_eq!(checked["translation"]["checked_board"]["listed_states"], 2);
+    assert_eq!(checked["translation"]["destination_answer"], "no");
+    let declared = ok(&["--translate-receipt", board, board, packet, vocabulary]);
+    assert_eq!(declared["translation"]["destination_answer"], "no");
+    assert_ne!(declared["label"], send(board, "by-3", "unit")["label"]);
+    let error = run(&["--translate-on-board", board, packet, vocabulary]);
+    assert!(!error.status.success() && error.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&error.stderr).contains("row 3"));
+
+    map["source_codebook"] = measure(board, "first")["codebook_sha256"].clone();
+    map["answers_at"] = json!({"236201":{"0":"yes","3":"yes","42":"no"}});
+    json_file(&terms, &map);
+    for state in ["positive", "unit", "checkpoint"] {
+        let mut p = send(board, "first", state);
+        p["earlier_terms"] = json!({"permission":null,"stamp_refs":[]});
+        json_file(&file, &p);
+        let out = ok(&["--translate-on-board", board, packet, vocabulary]);
+        assert_eq!(out["label"], send(board, "by-3", state)["label"]);
+        let t = &out["translation"];
+        assert_eq!(t["source_packet"], p);
+        assert_eq!(t["checked_board"]["listed_states"], 3);
+        let hash = format!("sha256:{:x}", <sha2::Sha256 as sha2::Digest>::digest(&bytes));
+        assert_eq!(t["checked_board"]["sha256"], hash);
+        let expected = if state == "checkpoint" { "unique" } else { "ambiguous" };
+        assert_eq!(t["return_at_this_reading"], expected);
+    }
+    for path in [small, file, terms] {
+        std::fs::remove_file(path).unwrap();
+    }
+    std::fs::remove_dir(dir).unwrap();
+}
