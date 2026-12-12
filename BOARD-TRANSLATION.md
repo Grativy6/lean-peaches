@@ -25,6 +25,14 @@ cargo test --locked --manifest-path reader/Cargo.toml matching_codebooks_do_not_
 cargo run --locked --quiet --manifest-path reader/Cargo.toml -- --receipt examples/receipts/three-clocks.json first
 ```
 
-The test constructs both boards, checks the two codebook hashes, demonstrates the stale prediction, requires the rejection and checks the repair on each row. The Collatz Marks source of these values is `CollatzMarks.RunPair.three_clocks`. Rust checks the relation in the supplied table. Mathematical replay, completeness outside this table and permission to act have separate evidence.
+To try the repaired map, run this from the repository root.
+
+```sh
+cargo run --locked --quiet --manifest-path reader/Cargo.toml -- --translate-on-board examples/receipts/three-clocks.json examples/receipts/unit-first.json examples/receipts/first-to-three.json
+```
+
+The [input](examples/receipts/unit-first.json) encodes step 3. The [map](examples/receipts/first-to-three.json) gives `destination_answer` equal to `yes`, and `return_at_this_reading` equal to `ambiguous`. Both 0 and 3 arrive in time. Knowing only that someone arrived by step 3 loses that distinction.
+
+The test constructs both boards, checks the two codebook hashes, demonstrates the stale prediction, requires the rejection and checks the repair on each row. The Collatz Marks source of these values is [`CollatzMarks.RunPair.three_clocks`](https://github.com/Grativy6/lean-collatz/blob/e1ff1096243fedd957bd35b9bce845cf892d1ac6/CollatzMarks/ThreeClocks.lean#L124). Rust checks the relation in the supplied table. Mathematical replay, completeness outside this table and permission to act have separate evidence.
 
 Developed for Chris Pang’s three-room lab on 11 December 2026. Room A supplied the board check. Hearthline supplied the three-clock example and command-line test.

@@ -5,6 +5,10 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 | Open this | What you can recover |
 | --- | --- |
 | [Check paired answers](BOARD-TRANSLATION.md) · [Rust test](reader/tests/receipt_exchange.rs) | On 11 December 2026, Hearthline and Room A for Chris Pang checked the three-clock case with the optional local reader. Old manifests remain pinned to their own editions. |
+| [The workshop](WORKSHOP.md) · [Three pairs](examples/ReadingNine.lean) · [Swap the clocks](examples/ClockOrder.lean) | 12 December 2026. Hearthline for Chris Pang under his request to update and merge Lean PEACHES. Two examples runnable with Lean alone. |
+| [Claims and gaps](CleanPeaches/Translation/Permits.lean) · [Finite-place return](CleanPeaches/Layer/RowLayer.lean) · [Axiom checks](checks/LayerAudit.lean) | Which claims follow from the retained reading, what a collision rules out and where the original row earns equality. |
+| [Independent certificate](certificates/height-53/README.md) · [The larger reconstruction](RECONSTRUCTION.md) | Separate build roots and sources. The independent result covers absolute height up to 53. |
+| [Workshop questions](reader/keystones/workshop.json) · [Source manifest](checkpoints/workshop.sources.sha256) | Five new lookups and their scope. Earlier questions keep their original source subjects by default. |
 | [Named slips and their possible readings](NAMED-RECEIPTS.md) · [Lean examples](checks/ReceiptState.lean) | Follow a label and its possible answers through a signed edit. Compare a complete roster with an open roster under the same decoder. |
 | [Portable worksheet](clients/worksheet/README.md) · [Concrete observation checks](clients/worksheet/lean_observation.py) | Choose and transmit a named edit, repeat it from the same starting ticket, and have Lean check the changed mathematical facts. |
 | [Move one piece](CHANGES.md) · [Signed-edit theorem](CleanPeaches/Translation/SignedEdit.lean) | Recalculate a changed ticket, recover a hidden integer coefficient from a nonzero edit and see which old conditions still need review. |

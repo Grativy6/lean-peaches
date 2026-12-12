@@ -22,6 +22,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("worked-handoffs.json", include_str!("../keystones/worked-handoffs.json")),
     ("signed-change.json", include_str!("../keystones/signed-change.json")),
     ("named-receipts.json", include_str!("../keystones/named-receipts.json")),
+    ("workshop.json", include_str!("../keystones/workshop.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -34,6 +35,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("handoff", include_str!("../../checkpoints/handoff.sources.sha256")),
     ("changes", include_str!("../../checkpoints/changes.sources.sha256")),
     ("named-receipts", include_str!("../../checkpoints/named-receipts.sources.sha256")),
+    ("workshop", include_str!("../../checkpoints/workshop.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -481,6 +483,7 @@ mod tests {
                     "worked-handoffs.json" => CHECKPOINTS[4],
                     "signed-change.json" => CHECKPOINTS[5],
                     "named-receipts.json" => CHECKPOINTS[6],
+                    "workshop.json" => CHECKPOINTS[7],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -500,6 +503,22 @@ mod tests {
         assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
         assert!(select("fixed-quadric", "content.box-scale").is_err());
         assert!(select("missing", "chart.label").is_err());
+    }
+
+    #[test]
+    fn workshop_covers_old_and_new_questions_without_relabelling_them() {
+        let record = |args: &[&str]| -> Value {
+            let args: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+            serde_json::from_str(&run(&args).unwrap()).unwrap()
+        };
+        let old = record(&["--record", "rh.root"]);
+        let new = record(&["--record-at", "workshop", "rh.root"]);
+        assert_eq!(old["entry"], new["entry"]);
+        assert_ne!(old["checkpoint"], new["checkpoint"]);
+        let open = record(&["--record", "layer.open"]);
+        assert_eq!(open["entry"]["declaration"], "CleanPeaches.Layer.that_does_not_follow");
+        assert_eq!(open["checkpoint"], new["checkpoint"]);
+        assert!(run(&["--record-at".into(), "named-receipts".into(), "layer.open".into()]).is_err());
     }
 
     #[test]

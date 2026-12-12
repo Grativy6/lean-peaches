@@ -1,0 +1,64 @@
+# What can the receiver actually tell?
+
+[Start with nine](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
+
+Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
+
+## Three pairs
+
+The [one-file example](examples/ReadingNine.lean) counts answers on exactly three pairs. An absent reading has no matching case. That is different from a reading for which the answer is already known at a cost of zero bits.
+
+[The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
+
+## Do not claim more than the layer permits
+
+The [Lean layer](CleanPeaches/Translation/Permits.lean) calls a claim supported when it holds in every state consistent with the reading and receipt. The receiver can report that claim wherever it is supported. A sound report based on the same evidence cannot make that claim anywhere else.
+
+* `that_does_not_follow` takes a pair of indistinguishable cases with opposite answers. Neither answer is supported there.
+* `do_not_claim_more_than_the_layer_permits` applies to reports that may leave some cases unanswered.
+* `forget` proves that summarizing the same evidence again cannot create stronger support.
+
+[Positive and negative controls](CleanPeaches/Translation/Nine.lean) use the same board for a second experiment. Divisibility of y by three is settled. Divisibility of x by three is open. An extra bit repairs it. A separate example shows why knowing a signature verdict can still leave a grant unknown.
+
+## When does an inequality become an equality?
+
+An integral row combines several coordinates into one scalar. If a scale passes every coordinate test, it also passes the scalar test. This inclusion gives a volume bound. To go the other way one needs a return condition on the vector divided by the row value.
+
+Under the stated finite-place hypotheses, the [volume proof](CleanPeaches/Layer/FinitePlace.lean) and the [decoder proof](CleanPeaches/Layer/RowLayer.lean) show that exact decoding, the return condition and equality in the volume bound coincide. The lemma `at_11880` exhibits a choice supplied by the community construction. [Strict example](CleanPeaches/Layer/Strict.lean) · [Community PR #11880](https://github.com/leanprover-community/riemann-hypothesis/pull/11880)
+
+## Swap the clocks
+
+In [ClockOrder](examples/ClockOrder.lean), one shortcut halves an even integer or takes (3n+1)/2 on an odd integer. A switch at x uses 3x+2. The two clock records concern the meetings between switches.
+
+| Sites | Running signed total | Only usable site at these times |
+| --- | --- | --- |
+| 897, 559, 1063 | 0, −12, −5 | 897 |
+| 897, 569, 1065 | 0, 7, −5 | 569 |
+
+The receiver can recover the final total even if the order is missing. On these two routes one bit identifying the order settles which switch to keep. Lean checks the four contacts, both successful choices and the failed alternatives at those splits. Other inputs to the reader only compute a running score. These examples address recorded meetings and leave general Collatz convergence open.
+
+## Check this edition
+
+Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
+
+```sh
+lean --run examples/ReadingNine.lean
+lean --run examples/ClockOrder.lean
+cargo test --locked --manifest-path reader/Cargo.toml
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief layer.open
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at workshop layer.return
+python3 -m unittest discover -s clients/worksheet -p 'test_*.py'
+```
+
+The [new chapter](reader/keystones/workshop.json) includes `layer.support`, `layer.open`, `layer.return`, `clock.order` and `rh.height53`. A lookup returns the statement reference, its scope and its source subject. Requesting a record does not replay the proof.
+
+For the general theorem, build `CleanPeaches.Translation`. The finite-place example also imports part of the community reduction. The final command checks the transitive axiom lists of 25 declarations.
+
+```sh
+lake build CleanPeaches.Translation CleanPeaches.Layer.Strict
+lake env lean -DwarningAsError=true checks/LayerAudit.lean
+```
+
+The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
+
+From the repository root, `sha256sum -c checkpoints/workshop.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
