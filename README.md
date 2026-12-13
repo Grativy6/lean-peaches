@@ -23,6 +23,16 @@ lean --run examples/ClockOrder.lean
 
 [Three pairs](examples/ReadingNine.lean) prints the 0, 1, 2 result. [Swap the clock records](examples/ClockOrder.lean) starts two Collatz routes at 897. Both use seven ticks forward and twelve back. The order changes which switch works at the recorded times.
 
+## When can one missing bit change the answer?
+
+Two checkpoints, **6,653** and **19,138,529**, leave the same remainder modulo 3¹⁴. Give a smaller visitor twelve extra odd steps. One target meets a visitor at step three. The other misses through step three. Run the [moving target](examples/clocks/MOVING-CUT.md) with just the shared remainder.
+
+```sh
+lean --run examples/clocks/MovingCut.lean --read 6653
+```
+
+[Choose a clock experiment](examples/clocks/README.md#the-visitor-lab) or [look up the evidence](WORKSHOP.md#the-visitor-lab). The examples give exact results for their stated questions. Unrestricted Collatz remains open.
+
 ## What does 137 remember?
 
 [**EEEOEEE**](examples/clocks/README.md) is a seven-letter experiment. At 40, two clocks follow the same letters and finish at different numbers. Run the question backward. If the finish is **137**, the letters tell you which clock was used and where the path began.
@@ -54,6 +64,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/clock-lab.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/visitors.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

@@ -88,7 +88,7 @@ lean --run examples/clocks/VisitorCard.lean 7 2 10 51667 double
 
 Without the flag the first answer is open. With the double exit the
 first visitor arrives on the original’s twentieth step. Its own clock
-reads 43. On the [five designated labels](https://github.com/Grativy6/lean-collatz/blob/86459af651713c17445e02a44512765856b30f94/docs/VISITORS.md)
+reads 43. On the [five designated labels](https://github.com/Grativy6/lean-collatz/blob/99b18d4fede457d30489e73629d66762ce2a471f/docs/VISITORS.md)
 the tenth trit can settle a different question. At ten extra odd
 moves, is that visitor still alone? In this example 51,667 has the
 same nine low trits as 12,301 and gives a second visitor at tick 45.
@@ -118,7 +118,7 @@ takes a repeat count and exponent d ≥ 2. Both modes require at least
 three repeats and one of the two specified terminal classes. An
 out-of-scope input returns status 2. A checked absence through a
 deadline leaves later meetings open. [Proof](proofs/PairDelayProof.lean)
-· [General theorem and construction](https://github.com/Grativy6/lean-collatz/blob/86459af651713c17445e02a44512765856b30f94/docs/PAIRED-DELAY.md)
+· [General theorem and construction](https://github.com/Grativy6/lean-collatz/blob/99b18d4fede457d30489e73629d66762ce2a471f/docs/PAIRED-DELAY.md)
 
 ### This time 137 is a clock reading
 
@@ -136,17 +136,55 @@ lean --run examples/clocks/PairDelay.lean 11 4317967655710512465309231
 | 4317967655710512465309231 | 137 | 934630609852123220262825466 |
 | 2917919221138573271530663 | 108 | 934630609852123220262825466 |
 
+## The visitor lab
+
+A smaller checkpoint can meet a larger one without ever sharing
+its clock. The ordinary rule sends an odd number to 3n+1 and halves
+an even number. A shortcut folds the forced halving into the odd
+step. Each page names its clock and which smaller starts qualify.
+
+From the repository root, try this short sequence with plain Lean 4.
+
+```sh
+lean --run examples/clocks/MovingCut.lean --read 6653
+lean --run examples/clocks/DirectColumn.lean --column 137
+lean --run examples/clocks/ThreeClocks.lean --read 12 0 12 0
+```
+
+The first command produces two targets with opposite answers.
+The second measures what remains open in a whole family.
+The last identifies a reading no checkpoint could have sent.
+Each linked guide uses commands relative to this folder.
+
+| What would you like to know? | Example |
+| --- | --- |
+| Can a missing binary digit matter after the third step? | [Moving target](MOVING-CUT.md) |
+| Can a visitor arrive before the target moves? | [Three prices at 137](DIRECT-COLUMN.md) |
+| Can three paths agree on every requested parity and still have different meeting times? | [Three first times](THREE-CLOCKS.md) |
+| Who can reach the 415 deadline? | [The unique visitor](ONE-VISITOR.md) |
+| Do seven halvings tell me what the meeting cost? | [Two prices](MEETING-PRICE.md) |
+| What can change when the allowance goes from eleven to twelve? | [Parity twins](PARITY-TWINS.md) |
+| Does one more ternary digit change the local score? | [137 and 225](THIRD-TRIT.md) |
+| Can the final score hide an earlier crossing? | [Earlier score](EARLIER-SCORE.md) |
+| How many visitors arrived at the first meeting? | [Four or five](GUEST-CLOCK.md) |
+| Which missing digit actually matters? | [Partial observations](FORK-READING.md) |
+| Can the preferred branch change at the next block? | [Nine versus ten](FIVE-CHOICE.md) |
+
+The number 137 plays different roles here. It can be a clock
+reading, an index or the remainder of the target. The kind of
+reading is part of what the receiver needs to know.
+
 ## Optional proof replay
 
-The four programs above need only Lean. The cross-project proofs
-use the [pinned Collatz Marks source](https://github.com/Grativy6/lean-collatz/tree/86459af651713c17445e02a44512765856b30f94)
+The standalone programs above need only Lean. The cross-project proofs
+use the [pinned Collatz Marks source](https://github.com/Grativy6/lean-collatz/tree/99b18d4fede457d30489e73629d66762ce2a471f)
 and its Lean 4.33.1 toolchain. From the Lean PEACHES root, with Git,
 Python 3 and Elan available, choose a new sibling directory for the
 Collatz checkout.
 
 ```sh
 git clone https://github.com/Grativy6/lean-collatz.git ../collatz-clocks
-git -C ../collatz-clocks switch --detach 86459af651713c17445e02a44512765856b30f94
+git -C ../collatz-clocks switch --detach 99b18d4fede457d30489e73629d66762ce2a471f
 python3 examples/clocks/replay.py ../collatz-clocks --fetch-cache
 ```
 
@@ -155,6 +193,8 @@ builds the imported proof modules and checks the receiving proofs
 and their axiom dependencies. [Initials.lean](proofs/Initials.lean)
 also compares the letter convention with the Collatz route library.
 The script uses temporary build products for the receiving proofs.
+The replay covers 120 named declarations in 17 clients. It builds the
+Collatz library, which is substantially larger than the standalone examples.
 You can omit `--fetch-cache` with the libraries already built.
 The replay is independent of the RH reconstruction, models and stamps.
 The unrestricted Collatz conjecture remains open.
