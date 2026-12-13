@@ -37,6 +37,18 @@ In [ClockOrder](examples/ClockOrder.lean), one shortcut halves an even integer o
 
 The receiver can recover the final total even if the order is missing. On these two routes one bit identifying the order settles which switch to keep. Lean checks the four contacts, both successful choices and the failed alternatives at those splits. Other inputs to the reader only compute a running score. These examples address recorded meetings and leave general Collatz convergence open.
 
+## EEEOEEE and the return from 137
+
+The [clock lab](examples/clocks/README.md) asks how much a reader can reconstruct when a clock is missing. For the fixed word EEEOEEE, the start 40 has two possible finishes. The finish 137 has only one possible start. The same chapter checks a change in the number of visitors and a one-bit difference in a long wait.
+
+```sh
+lean --run examples/clocks/EEEOEEE.lean
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --find EEEOEEE
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record clock.finish
+```
+
+The [six clock questions](reader/keystones/clock-lab.json) use the `clock-lab` checkpoint. The default record for `clock.order` keeps its original workshop checkpoint. Its unchanged index also permits explicit adoption with `--record-at clock-lab clock.order`.
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -50,7 +62,7 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at work
 python3 -m unittest discover -s clients/worksheet -p 'test_*.py'
 ```
 
-The [new chapter](reader/keystones/workshop.json) includes `layer.support`, `layer.open`, `layer.return`, `clock.order` and `rh.height53`. A lookup returns the statement reference, its scope and its source subject. Requesting a record does not replay the proof.
+The [original workshop chapter](reader/keystones/workshop.json) includes `layer.support`, `layer.open`, `layer.return`, `clock.order` and `rh.height53`. A lookup returns the statement reference, its scope and its source subject. Requesting a record does not replay the proof.
 
 For the general theorem, build `CleanPeaches.Translation`. The finite-place example also imports part of the community reduction. The final command checks the transitive axiom lists of 25 declarations.
 
@@ -61,4 +73,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/workshop.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/clock-lab.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

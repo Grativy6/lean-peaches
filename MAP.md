@@ -5,6 +5,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 | Open this | What you can recover |
 | --- | --- |
 | [Check paired answers](BOARD-TRANSLATION.md) · [Rust test](reader/tests/receipt_exchange.rs) | On 11 December 2026, Hearthline and Room A for Chris Pang checked the three-clock case with the optional local reader. Old manifests remain pinned to their own editions. |
+| [Clock lab](examples/clocks/README.md) · [137](examples/clocks/EEEOEEE.lean) · [Replay](examples/clocks/replay.py) | 13 December 2026. Hearthline for Chris Pang. Four standalone programs, the [six questions](reader/keystones/clock-lab.json) and [source hashes](checkpoints/clock-lab.sources.sha256). |
 | [The workshop](WORKSHOP.md) · [Three pairs](examples/ReadingNine.lean) · [Swap the clocks](examples/ClockOrder.lean) | 12 December 2026. Hearthline for Chris Pang under his request to update and merge Lean PEACHES. Two examples runnable with Lean alone. |
 | [Claims and gaps](CleanPeaches/Translation/Permits.lean) · [Finite-place return](CleanPeaches/Layer/RowLayer.lean) · [Axiom checks](checks/LayerAudit.lean) | Which claims follow from the retained reading, what a collision rules out and where the original row earns equality. |
 | [Independent certificate](certificates/height-53/README.md) · [The larger reconstruction](RECONSTRUCTION.md) | Separate build roots and sources. The independent result covers absolute height up to 53. |

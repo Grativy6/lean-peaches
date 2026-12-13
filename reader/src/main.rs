@@ -23,6 +23,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("signed-change.json", include_str!("../keystones/signed-change.json")),
     ("named-receipts.json", include_str!("../keystones/named-receipts.json")),
     ("workshop.json", include_str!("../keystones/workshop.json")),
+    ("clock-lab.json", include_str!("../keystones/clock-lab.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -36,6 +37,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("changes", include_str!("../../checkpoints/changes.sources.sha256")),
     ("named-receipts", include_str!("../../checkpoints/named-receipts.sources.sha256")),
     ("workshop", include_str!("../../checkpoints/workshop.sources.sha256")),
+    ("clock-lab", include_str!("../../checkpoints/clock-lab.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -484,6 +486,7 @@ mod tests {
                     "signed-change.json" => CHECKPOINTS[5],
                     "named-receipts.json" => CHECKPOINTS[6],
                     "workshop.json" => CHECKPOINTS[7],
+                    "clock-lab.json" => CHECKPOINTS[8],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -503,6 +506,23 @@ mod tests {
         assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
         assert!(select("fixed-quadric", "content.box-scale").is_err());
         assert!(select("missing", "chart.label").is_err());
+    }
+
+    #[test]
+    fn clock_questions_preserve_their_own_sources_and_prior_subjects() {
+        let read = |args: &[&str]| run(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        let record = |args: &[&str]| -> Value { serde_json::from_str(&read(args).unwrap()).unwrap() };
+        let new = record(&["--record", "clock.finish"]);
+        assert_eq!(new["entry"]["declaration"], "EEEOEEE.round_trip");
+        assert_eq!(new["entry"]["source"], "examples/clocks/EEEOEEE.lean");
+        assert_eq!(new["checkpoint"]["file"], "checkpoints/clock-lab.sources.sha256");
+        assert!(read(&["--record-at", "workshop", "clock.finish"]).is_err());
+        let old = record(&["--record", "clock.order"]);
+        let adopted = record(&["--record-at", "clock-lab", "clock.order"]);
+        assert_eq!(old["entry"], adopted["entry"]);
+        assert_eq!(old["index_sha256"], adopted["index_sha256"]);
+        assert_ne!(old["checkpoint"], adopted["checkpoint"]);
+        assert_eq!(old["checkpoint"]["file"], "checkpoints/workshop.sources.sha256");
     }
 
     #[test]
