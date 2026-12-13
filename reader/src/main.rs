@@ -24,6 +24,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("named-receipts.json", include_str!("../keystones/named-receipts.json")),
     ("workshop.json", include_str!("../keystones/workshop.json")),
     ("clock-lab.json", include_str!("../keystones/clock-lab.json")),
+    ("visitors.json", include_str!("../keystones/visitors.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -38,6 +39,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("named-receipts", include_str!("../../checkpoints/named-receipts.sources.sha256")),
     ("workshop", include_str!("../../checkpoints/workshop.sources.sha256")),
     ("clock-lab", include_str!("../../checkpoints/clock-lab.sources.sha256")),
+    ("visitors", include_str!("../../checkpoints/visitors.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -487,6 +489,7 @@ mod tests {
                     "named-receipts.json" => CHECKPOINTS[6],
                     "workshop.json" => CHECKPOINTS[7],
                     "clock-lab.json" => CHECKPOINTS[8],
+                    "visitors.json" => CHECKPOINTS[9],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -506,6 +509,22 @@ mod tests {
         assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
         assert!(select("fixed-quadric", "content.box-scale").is_err());
         assert!(select("missing", "chart.label").is_err());
+    }
+
+    #[test]
+    fn visitor_questions_preserve_the_clock_lab() {
+        let record = |args: &[&str]| -> Value {
+            let text = run(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap();
+            serde_json::from_str(&text).unwrap()
+        };
+        let moving = record(&["--record", "visitor.moving"]);
+        assert_eq!(moving["entry"]["declaration"], "MovingCutProof.exact_open");
+        assert_eq!(moving["checkpoint"]["file"], "checkpoints/visitors.sources.sha256");
+        let older = record(&["--record", "clock.finish"]);
+        let adopted = record(&["--record-at", "visitors", "clock.finish"]);
+        assert_eq!(older["entry"], adopted["entry"]);
+        assert_ne!(older["checkpoint"]["sha256"], adopted["checkpoint"]["sha256"]);
+        assert!(run(&["--record-at".into(), "clock-lab".into(), "visitor.moving".into()]).is_err());
     }
 
     #[test]

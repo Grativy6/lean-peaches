@@ -49,6 +49,18 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record clock.f
 
 The [six clock questions](reader/keystones/clock-lab.json) use the `clock-lab` checkpoint. The default record for `clock.order` keeps its original workshop checkpoint. Its unchanged index also permits explicit adoption with `--record-at clock-lab clock.order`.
 
+## The visitor lab
+
+Start with [6,653 and its twin](examples/clocks/MOVING-CUT.md). The reader can tell when both branches of a hidden binary choice give the same answer. The [twelve new questions](reader/keystones/visitors.json) also cover price, missing digits and what a successful visit establishes.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief visitor.moving
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record visitor.direct
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at visitors clock.finish
+```
+
+The new keys default to `visitors`. The original subject of `clock.finish` remains `clock-lab`. An explicit lookup can bind that unchanged entry to this edition too. For mathematics, run the [separate Lean replay](examples/clocks/README.md#optional-proof-replay).
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -73,4 +85,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/clock-lab.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/visitors.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
