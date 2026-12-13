@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The moving bit · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ed;color:#173331;font:16px/1.5 system-ui,sans-serif;--green:#096354;--dark:#0e4841;--dim:#536863;--rule:#d3d8cc;--warm:#963e14}
+main{margin:auto;max-width:1100px;padding:24px clamp(14px,4vw,42px) 38px}header,footer,.top,.controls,.actions,.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+header,footer,.top{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #aabaaf}header,.cap{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:var(--green)}
+a{color:var(--green);text-underline-offset:.24em}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.09}h1{margin:23px 0 10px;font-size:clamp(44px,6vw,66px)}h2{font-size:clamp(26px,3vw,34px)}
+.lede{max-width:73ch;color:#3f5550}.controls{margin:23px 0 16px;gap:18px 35px}label{flex:1 1 235px;font-size:14px;font-weight:650}output{float:right;color:var(--green);font-variant-numeric:tabular-nums}
+input{display:block;margin:10px 0 0;width:100%;accent-color:var(--green);cursor:pointer}
+button{font:inherit;font-size:14px;font-weight:650;padding:10px 14px;border-radius:999px;border:1px solid #9cafa7;color:var(--dark);background:transparent;cursor:pointer}button:hover{background:#e2ede3}
+button[aria-pressed=true]{background:var(--dark);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ad5e2c;outline-offset:4px}
+.panel{border-radius:18px;background:#fffefa;padding:clamp(14px,2.7vw,25px);border:1px solid var(--rule)}
+.status{padding:5px 12px;border-radius:99px;background:#ffead5;color:var(--warm);font-size:13px;font-weight:700}
+.on{background:#def1e6;color:#0b5d4d}
+#tracks{padding:30px 0 14px;--cols:17;max-width:100%}.track{display:grid;grid-template-columns:18px repeat(var(--cols),minmax(0,1fr));gap:clamp(2px,.45vw,5px);margin:5px 0;align-items:center}
+b{font-size:13px}i{display:grid;place-items:center;position:relative;font:600 clamp(13px,2vw,20px)/1.6 ui-monospace,monospace;background:#e3efe9;color:#124a43;height:38px;border-radius:5px}
+i em{position:absolute;top:-22px;font:11px/1.3 system-ui;color:var(--dim)}
+i.hidden{background:#eff0e9;color:#89918c}i.key{box-shadow:inset 0 0 0 2px #bd5723;background:#ffe7ce;color:#7d330c}i.key.hidden{background:#fff6e9;color:#a44515;border:1.5px dashed #b74f15;box-shadow:none}
+.legend{font-size:13px;color:var(--dim);gap:4px 14px}.legend b{color:var(--warm)}#why{margin-top:14px;max-width:80ch}.actions{margin-top:18px;gap:9px}#next{background:var(--green);border-color:var(--green);color:#fff}#next:hover{background:#124a43}
+.pair{margin:15px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.pair h2{font-size:clamp(23px,3.1vw,32px);letter-spacing:-.03em;font-variant-numeric:lining-nums;margin:7px 0 12px;overflow-wrap:anywhere}
+.source{font-size:14px;color:var(--dim);margin-top:8px}.answer{font-weight:700;font-size:15px;min-height:25px;color:var(--warm)}.answer.done{color:var(--green)}
+details{font-size:14px;color:var(--dim);margin:15px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:650;color:var(--green)}details p{margin-top:9px;overflow-wrap:anywhere}footer{margin-top:20px;font-size:13px;color:var(--dim)}
+@media(max-width:680px){.pair{grid-template-columns:1fr}#tracks{--cols:9}.controls{gap:12px}h1{margin-top:17px}header{gap:5px}.top{gap:10px}i{height:33px}footer{gap:8px}}
+</style>
+<main>
+<header><span>Lean PEACHES　/　Collatz</span><span>Field notes　·　231,413</span></header>
+<h1>The moving bit</h1>
+<p class="lede">Each start meets a smaller visitor. Which of two clocks will show it? Both records keep the same old label and the exact climb length. Change how much of the start they keep.</p>
+<section class="controls" aria-label="Readout">
+<label>Climb length <output id="rVal" for="r"></output><input id="r" type="range" min="6" max="30" value="10"></label>
+<label>Low bits retained <output id="bVal" for="b"></output><input id="b" type="range" min="0" max="37" value="16"></label>
+<button id="special" aria-pressed="false">Keep the deciding bit</button>
+</section>
+<section class="panel">
+<div class="top"><h2 id="verdict"></h2><span id="tag" class="status"></span></div>
+<div id="tracks"></div>
+<div class="legend"><b id="place"></b><span>Bit 0 is the rightmost digit of the start.</span><span id="extent"></span></div>
+<p id="why" aria-live="polite"></p>
+<div class="actions"><button id="next">Keep one more bit</button><button id="reset">Original pair</button></div>
+</section>
+<div class="pair"><section id="a" class="panel"></section><section id="c" class="panel"></section></div>
+<footer><span>Offline demonstration · Exact integer steps · No network</span><a href="SWITCH-FORK.md">Guide and proof</a></footer>
+<p style="margin-top:1.3rem;font-size:14px"><a style="color:#075e50" href="../index.html">← All six experiments</a></p>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const two = i => 1n << BigInt(i);
+const digit = (n,i) => Number((n >> BigInt(i)) & 1n);
+const rise = byId('r'), keep = byId('b'), extra=byId('special');
+function examples(r){
+  const v=r-6;
+  let k=0n;
+  // Solve one further binary digit of the seed at a time.
+  for(let i=0;i<=v;i++){
+    if(digit(133520n+14348907n*k,i)!==Number(i===v)) k+=two(i);
+  }
+  return [k,k+two(v+1)].map(j=>{
+    const t=61n+6561n*j;
+    return {t,n:231413n+4478976n*t};
+  });
+}
+function walk(n,i){
+  let cost=0;
+  for(let j=0;j<i;j++) if(n%2n) {n=3n*n+1n;cost++} else n/=2n;
+  return [n,cost];
+}
+function visit(n,r,high){
+  const [p,i,j]=high?[(n+5n)/2n,2*r+8,2*r+7]:[(n-13n)/8n,2*r+7,2*r+4];
+  const [end,cost]=walk(n,i), [other,pay]=walk(p,j);
+  if(p>=n || p%12n!==5n || end!==other || cost!==pay) throw Error('Replay mismatch');
+  return {end,p,i,j,cost};
+}
+function draw(){
+  const r=+rise.value, b=+keep.value, pos=r+6, single=extra.getAttribute('aria-pressed')==='true';
+  const have=b>pos || single, rows=examples(r);
+  byId('rVal').value=r;byId('bVal').value=b;
+  byId('tag').textContent=have?'Choice known':'Choice open';
+  byId('tag').classList.toggle('on',have);
+  byId('verdict').textContent=have?'Two clocks selected':'Both visits guaranteed';
+  const count=window.innerWidth<=680?9:17, top=Math.max(count-1,pos);
+  byId('place').textContent='Deciding bit '+pos;
+  byId('extent').textContent='Showing positions '+top+' to '+(top-count+1)+'.';
+  byId('tracks').innerHTML=rows.map(({n},k)=>{
+    let s='<div class="track"><b>'+['A','B'][k]+'</b>';
+    for(let j=0;j<count;j++){
+      const i=top-j, key=i===pos, seen=i<b || (single && key);
+      s+='<i class="'+(key?'key ':'')+(seen?'':'hidden')+'">'+(seen?digit(n,i):'?')+(k?'':'<em>'+i+'</em>')+'</i>';
+    }
+    return s+'</div>';
+  }).join('');
+  byId('why').textContent=(have?'The stored bit matches the parity of the climb for one start. That one takes the upper visitor. The other takes the lower.':'These two starts give the same reading and need opposite visitors. '+
+    (b===pos?'Keep one more low bit to separate them.':'You can keep '+(pos+1)+' low bits, or save just the deciding bit.'))+
+    ' The deciding position is always the climb length plus six.';
+  byId('next').disabled=b>=37;byId('next').style.opacity=b>=37?'.5':'1';
+  rows.forEach(({n,t},k)=>{
+    const box=byId(k?'c':'a'), old=box.querySelector('details')?.open;
+    const high=digit(n,pos)===r%2, v=visit(n,r,high);
+    const label=high?'Upper':'Lower';
+    box.innerHTML='<div class="cap">Record '+['A','B'][k]+'　/　Remainder mod 2<sup>'+b+'</sup></div><h2>'+fmt(n%two(b))+'</h2>'+
+      '<p class="answer'+(have?' done':'')+'">'+(have?label+' visitor · '+v.i+' and '+v.j+' ticks':'Upper or lower visitor')+'</p>'+
+      '<p class="source">Old label 61 · Climb '+r+(single?' · Saved bit '+digit(n,pos):'')+'</p>'+
+      '<details'+(old?' open':'')+'><summary>Inspect full start and replay</summary><p>Index '+fmt(t)+' · Bit '+pos+' = '+digit(n,pos)+'</p>'+
+      '<p>'+fmt(n)+' reaches '+fmt(v.end)+' after '+v.i+' steps. The '+label.toLowerCase()+' visitor '+fmt(v.p)+' reaches it after '+v.j+' steps. Each makes '+v.cost+' odd moves.</p></details>';
+  });
+}
+[rise,keep].forEach(x=>x.oninput=draw);
+extra.onclick=()=>{extra.setAttribute('aria-pressed',String(extra.getAttribute('aria-pressed')!=='true'));draw()};
+byId('next').onclick=()=>{keep.stepUp();draw()};
+byId('reset').onclick=()=>{rise.value=10;keep.value=16;extra.setAttribute('aria-pressed','false');draw()};
+window.addEventListener('resize',draw);draw();
+</script>
+</html>

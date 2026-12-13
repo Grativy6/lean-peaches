@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime ribbons · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--ink:#222d32;--green:#09685f;--hot:#ad420e;--line:#d9d7ce;--paper:#f7f5ee;--soft:#5a6462;--pale:#e1f1ea}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:1150px;margin:auto;padding:22px clamp(16px,4vw,48px) 40px}
+.mast,.tag,.legend,.ribbon,.bar,.pair,.choices,.frames,.stat{display:flex;align-items:center}
+.mast,.bar,.stat{justify-content:space-between;gap:16px}.mast{padding-bottom:15px;border-bottom:1px solid #aeb3a9}
+.tag,.cap{font:700 11px/1.4 system-ui;letter-spacing:.145em;text-transform:uppercase}
+.tag{color:var(--green);gap:12px}.mast .cap{color:var(--soft)}h1,h2,p{margin:0}h1{font:normal clamp(42px,6vw,70px)/1 Georgia,serif;letter-spacing:-.055em}
+h2{font:normal 28px/1.06 Georgia,serif;letter-spacing:-.025em}
+.bar{margin:25px 0 21px}.bar p{margin-top:9px;color:#414e50;font-size:16px}
+button,input,summary{cursor:pointer;touch-action:manipulation}button{color:inherit;font:inherit;font-weight:600;background:transparent;border:1px solid transparent;border-radius:9px;transition:background-color .14s}
+button:hover{background:#edece5}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3979b0;outline-offset:3px}
+.choices{gap:3px;background:#e9e7df;padding:4px;border-radius:13px}
+.choices button{flex:1;min-height:39px;padding:5px 16px;white-space:nowrap;font-size:14px}
+.choices button[aria-pressed="true"]{color:#fff;background:var(--green)}
+#product button{font:24px Georgia;min-width:66px;padding:9px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(355px,1fr);gap:16px}
+.paper{background:#fffefa;border:1px solid var(--line);border-radius:20px;min-width:0;overflow:hidden}
+figure{margin:0;display:flex;flex-direction:column}
+.legend{gap:7px 16px;font-size:13px;color:var(--soft);font-weight:500;flex-wrap:wrap;padding:4px 23px 8px}.swatch:before{content:"";display:inline-block;vertical-align:4px;width:22px;margin-right:8px;border-top:3px solid var(--green)}.back:before{border-top:dashed 2px #707d80}.twin:before{border-color:#cc5c24}
+.caption{padding:22px 23px 11px}.caption .cap{color:var(--soft)}.ribbon{gap:13px;margin-top:5px;flex-wrap:wrap}.digits{font:normal 30px Georgia,serif;letter-spacing:.015em}.code{font-family:Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums}
+#chart{width:100%;height:auto;display:block;min-height:0;flex:1;margin:auto;max-height:356px}
+#chart text{font:600 13px system-ui;fill:var(--ink);paint-order:stroke;stroke:#fffefa;stroke-width:5px;stroke-linejoin:round}
+#chart text.step{font:700 17px Georgia;fill:var(--green)}
+.frames{gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 21px;background:#fbfaf5}
+.frames .cap{margin-right:auto}.frames button{border-color:var(--line);padding:6px 9px;font-size:14px;min-width:38px}.frames button[aria-pressed=true]{color:var(--green);background:var(--pale);border-color:var(--green)}
+#jac{display:block;flex:0 0 100%;font-size:13px;color:var(--soft)}
+.panel{padding:21px 23px;display:flex;flex-direction:column}.cap{color:var(--green)}.hint{font-size:14px;color:var(--soft);margin:4px 0 11px}
+#picks{display:grid;gap:7px;grid-template-columns:repeat(3,1fr);margin:10px 0 17px}
+#picks button{position:relative;border:1px solid var(--line);font:500 15px/1.15 Consolas,monospace;padding:10px 0 8px;font-size:17px;letter-spacing:.05em}
+#picks[data-product="72"]{grid-template-columns:repeat(2,1fr)}#picks[data-product="72"] button{padding:8px 2px;letter-spacing:.01em}#picks[data-product="72"] small{display:inline;margin-left:7px;font-size:11px}#picks small{display:block;font-size:12px;letter-spacing:.01em;margin-top:5px;color:var(--soft)}
+#picks .other{color:var(--hot);background:#fff0e4;border:1.5px dashed #bf561e}
+#picks .chosen{color:white;background:var(--green);border-color:var(--green)}#picks .chosen small{color:#e6fff8}
+.pair{gap:12px;margin-top:16px;padding:12px 0;border-top:1px solid var(--line)}
+label.pair{font-size:14px;cursor:pointer}input{margin:0;accent-color:var(--green);width:18px;height:18px;flex-shrink:0}.pair span{margin-left:auto;color:var(--green);font-weight:600}
+.report{background:var(--pale);padding:17px 19px;border-radius:13px;flex:1}
+.report.open{background:#fff0e3}.report.open .cap{color:var(--hot)}
+.report h2{margin:7px 0}.report p{font-size:14px}
+.stat{font-size:13px;color:#424e4a;margin-top:12px;border-top:1px solid #344b4529;padding-top:9px;flex-wrap:wrap;gap:4px}
+#area{font-size:16px;color:var(--ink)}
+details{margin:17px 0 0;border-top:1px solid var(--line);padding-top:11px}summary{font-weight:600;color:var(--green);padding:6px 0}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;font-size:14px;color:#455255;margin:12px 0}.info b{color:var(--ink)}
+footer{font-size:12px;color:var(--soft);margin:16px 0} [hidden]{display:none!important}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.bar{align-items:start;flex-direction:column;gap:15px}.bar p{font-size:15px}.mast .cap{font-size:9px}#product{width:100%}#product button{font-size:20px;min-height:34px;padding:6px}.panel{padding:18px}.caption{padding:15px 18px 5px}#chart{flex:none}.frames{padding:12px 16px}.legend{padding-left:16px;font-size:12px;column-gap:10px}.info{grid-template-columns:1fr;gap:13px}.digits{font-size:26px}.tag{font-size:10px;gap:6px}.bar{margin-top:19px}main{padding-top:14px}.choices button{padding-left:8px;padding-right:8px}}
+@media(max-width:370px){#picks[data-product="72"] small{display:block;margin:3px auto 0}}
+@media(max-width:420px){.mast .cap{letter-spacing:.06em}.tag{letter-spacing:.1em}.frames .cap{font-size:10px}.frames button{min-width:33px}.frames{gap:4px}.legend{row-gap:3px}.swatch:before{width:14px;margin-right:4px}#chart text{font-size:17px}#chart text.step{font-size:20px}h1{font-size:40px}}
+</style>
+<main>
+<header class="mast">
+<div class="tag"><svg viewBox="0 0 40 36" width="36" height="32" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.35"/></svg>Lean PEACHES</div>
+<span class="cap">Geometry &nbsp; / &nbsp; Prime ribbons</span></header>
+<div class="bar">
+<div><h1><span id="ways">Six</span> paths to <span id="number">30</span></h1>
+<p>Every order lands on the same dot. Can the shape tell you which way we went?</p></div>
+<div class="choices" id="product" role="group" aria-label="Product"><button data-v="30">30</button><button data-v="36">36</button><button data-v="72">72</button></div></div>
+<div class="workspace">
+<figure class="paper">
+<div class="caption"><div class="cap">The original walk</div><div class="ribbon"><div class="digits" id="digits"></div></div></div>
+<svg id="chart" viewBox="0 0 510 346" role="img" aria-label="Prime factor walks plotted from the origin to their shared endpoint"></svg>
+<figcaption class="legend"><span class="swatch">Walk</span><span class="swatch twin" id="twin"></span><span class="swatch back" id="back"></span></figcaption>
+<div class="frames" id="frames" role="group" aria-label="Choose CHARTER frame">
+<span class="cap">CHARTER frame</span><button data-v="3">3</button><button data-v="7">7</button><button data-v="13">13</button><button data-v="19">19</button><span id="jac"></span>
+</div></figure>
+<section class="paper panel">
+<div class="cap">Choose an order</div>
+<p class="hint" id="range"></p><div id="picks" role="group" aria-label="Prime order and signed area"></div>
+<div class="choices" id="weight" role="group" aria-label="How to draw each prime"><button data-v="unit">Equal steps</button><button data-v="vogel">√rank steps</button></div>
+<label class="pair"><input type="checkbox" id="bit">Save “first 2 before first 3” <span id="mark"></span></label>
+<div class="report" id="report" aria-live="polite" aria-atomic="true">
+<div class="cap">What the reader can recover</div><h2 id="count"></h2>
+<p id="reading"></p>
+<div class="stat"><span>Signed area vs. <span id="ref"></span></span><span class="code" id="area"></span></div>
+</div></section></div>
+<details><summary>How the three papers fit together</summary>
+<div class="info">
+<p><b>GPPR gives each prime a step.</b> The first three primes point at one, two and three times the golden angle (137.508°). Faint lines show all six walks. Each step has length 1 or the square root of its prime’s rank. The view turns all paths together by 90°. Changing lengths redraws the original walk.</p>
+<p><b>GOLD gives us a comparison.</b> Trace the walk, then trace the sorted walk backward. The signed area counts overlaps with their direction. For 30, the six orders sit around a cycle. Opposite orders reverse one another.</p>
+<p><b>CHARTER changes the view.</b> The new frame multiplies every area by the same nonzero factor. Its sign can flip. Equal readings stay equal. For 36 and 72, every 3 before a later 2 contributes the same amount.</p>
+</div><p class="hint" id="detail"></p></details>
+<footer>Offline experiment · The reader knows the product, frame and step rule. The optional bit records whether the first 2 preceded the first 3. Lean checks the exact comparisons. Decimals here are rounded.</footer>
+<p style="margin-top:1.3rem;font-size:14px"><a style="color:#075e50" href="../index.html">← All six experiments</a></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const orders = {'30':['235','253','523','532','352','325'],'36':['2233','2323','2332','3223','3232','3322'],'72':['22233','22323','22332','23223','23232','32223','23322','32232','32322','33222']};
+const frame = {'3':[1,1,'1'],'7':[-4/3,2,'−8/3'],'13':[-5/3,3,'−5'],'19':[-7/3,3,'−7']};
+const rank = {'2':1,'3':2,'5':3};
+const theta = Math.PI*(3-Math.sqrt(5));
+const state = {product:'30',weight:'unit',frames:'3',walk:'253'};
+function before(w){ return w.indexOf('2') < w.indexOf('3'); }
+function pairs(w){let count=0,seen=0; for(const i of w){if(i==='3') seen++; if(i==='2') count+=seen;}return count;}
+// Exact equivalence classes proved in SixOrders.lean and Pairs.lean.
+function reading(w){
+  if(state.product!=='30') return pairs(w);
+  if(state.weight==='vogel') return w;
+  return {'235':0,'253':1,'523':2,'532':3,'352':2,'325':1}[w];
+}
+function record(w){return String(reading(w))+($('bit').checked?'/'+before(w):'');}
+function walk(w){
+  const [sx,sy] = frame[state.frames], path=[[0,0]];
+  for(const i of w){
+    const n=rank[i], r=state.weight==='unit'?1:Math.sqrt(n), [x,y]=path.at(-1);
+    path.push([x+sx*r*Math.cos(theta*n),y+sy*r*Math.sin(theta*n)]);
+  }
+  return path;
+}
+function area(w){
+  const p=walk(w);
+  return p.slice(1).reduce((sum,[x,y],i)=>sum+p[i][0]*y-p[i][1]*x,0)/2;
+}
+const fmt=(v,d=4)=>Math.abs(v)<.5*10**(-d)?(0).toFixed(d):v.toFixed(d).replace('-','−');
+function graph(w,alt,ref,all){
+  // A fixed quarter turn on screen is an orientation-preserving view.
+  const screen=k=>walk(k).map(([x,y])=>[-y,x]);
+  const pts=all.flatMap(screen);
+  const [lo,bt]=[0,1].map(i=>Math.min(...pts.map(p=>p[i])));
+  const [hi,tp]=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
+  const s=Math.min(408/(hi-lo),250/(tp-bt));
+  const X=x=>255+(x-(lo+hi)/2)*s, Y=y=>173-(y-(bt+tp)/2)*s;
+  const route=k=>screen(k).map(([x,y])=>[X(x),Y(y)]);
+  const points=p=>p.map(v=>v.join(',')).join(' ');
+  const line=(k,color,thick,extra='')=>'<polyline points="'+points(route(k))+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+thick+'" '+extra+'/>';
+  const ink='#09685f', accent='#c4511e', p=route(w), o=p[0], e=p.at(-1);
+  let art='<defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c8d4cc"/></pattern></defs>'+
+    '<rect x="13" y="5" width="484" height="336" rx="12" fill="url(#dots)"/>';
+  for(const other of all)art+=line(other,'#d0dbd6',1.45);
+  if(w!==ref) art+='<polygon points="'+points(p.concat(route(ref).reverse()))+'" fill="#94d4bc" opacity=".27" fill-rule="evenodd"/>';
+  if(alt) art+=line(alt,accent,3.75);
+  if(w!==ref) art+=line(ref,'#687578',2.3,'stroke-dasharray="5 7"');
+  art+=line(w,ink,4.3);
+  function circle([x,y],r,fill,stroke,sw=2){
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+  }
+  function label([x,y],str,step=false){
+    return '<text text-anchor="middle" x="'+x+'" y="'+(y+5)+'" class="'+(step?'step':'')+'">'+str+'</text>';
+  }
+  // Keep labels near the corresponding edge, clear of both routes.
+  const edges=[w,ref,alt].filter(Boolean).flatMap(k=>{const a=route(k);return a.slice(1).map((b,i)=>[a[i],b]);});
+  const used=[];
+  function place(x,y,options,str,step=false){
+    const radius=step?12:22;
+    const score=([a,b])=>{
+      let cost=0;
+      if(a<radius+9||a>501-radius||b<19||b>326)cost+=500;
+      for(const [x0,y0,z] of used)cost+=Math.max(0,radius+z+5-Math.hypot(a-x0,b-y0))**2;
+      for(const [[u,v],[r,t]] of edges){
+        const dx=r-u,dy=t-v;
+        const s=Math.max(0,Math.min(1,((a-u)*dx+(b-v)*dy)/(dx*dx+dy*dy)));
+        cost+=Math.max(0,radius-Math.hypot(a-u-dx*s,b-v-dy*s))**2;
+      }
+      return cost;
+    };
+    const best=options.map(([a,b],i)=>[x+a,y+b,i]).sort((a,b)=>score(a)-score(b)+.2*(a[2]-b[2]))[0];
+    used.push([best[0],best[1],radius]);art+=label(best,str,step);
+  }
+  const offsets=[[0,26],[0,-26],[36,0],[-36,0],[29,21],[-29,-21],[29,-21],[-29,21]];
+  place(...o,offsets,'Start');place(...e,offsets,'Finish');
+  for(let i=1;i<p.length;i++){
+    const [x,y]=p[i-1], [a,b]=p[i], t=Math.atan2(b-y,a-x), u=Math.sin(t), v=Math.cos(t);
+    const m=[(a+x)/2,(b+y)/2];
+    art+='<path d="M-6 -6 L5 0 L-6 6" stroke="'+ink+'" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none" transform="translate('+m.join(' ')+') rotate('+(180*t/Math.PI)+')"/>';
+    place(...m,[18,-18,25,-25].map(k=>[k*u,-k*v]),w[i-1],true);
+    if(i<p.length-1)art+=circle(p[i],4,'#fffefa',ink,2.5);
+  }
+  art+=circle(o,6,'#fffefa','#243337',3)+circle(e,9,'#fffefa',ink,2)+circle(e,5,ink,ink,0);
+  $('chart').innerHTML=art;
+  $('chart').setAttribute('aria-label','Walk '+w.split('').join(' then ')+(alt?', same receipt as '+alt:'')+'. Sorted return '+ref+'.');
+}
+function render(){
+  const {product,weight,frames,walk:w}=state, all=orders[product],ref=all[0], unit=weight==='unit', repeat=product!=='30';
+  const matches=all.filter(i=>record(i)===record(w)), alt=matches.find(i=>i!==w);
+  const val=i=>area(i)-area(ref), kinds=new Set(all.map(reading)).size;
+  for(const key of ['product','weight','frames']){
+    $(key).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state[key]));
+  }
+  $('ways').textContent=product==='72'?'Ten':'Six';$('number').textContent=product;$('digits').textContent=w.split('').join('  →  ');
+  $('range').textContent=kinds+' distinct area readings across '+(product==='72'?'ten':'six')+' walks.';
+  if($('picks').dataset.product!==product){
+    $('picks').dataset.product=product;
+    $('picks').innerHTML=all.map(i=>'<button data-v="'+i+'">'+i+'<small></small></button>').join('');
+  }
+  for(const b of $('picks').children){
+    const i=b.dataset.v;
+    b.className=i===w?'chosen':i===alt?'other':'';
+    b.setAttribute('aria-pressed',String(i===w));
+    b.querySelector('small').textContent=fmt(val(i));
+    b.setAttribute('aria-label','Order '+i+', area '+fmt(val(i))+(i===alt?', same receipt':''));
+  }
+  $('twin').hidden=!alt;$('twin').textContent=alt?'Also fits '+alt:'';
+  $('back').textContent='Return '+ref;$('back').hidden=w===ref;
+  $('ref').textContent=ref;$('area').textContent=fmt(val(w),6);
+  $('jac').textContent='Area multiplier × '+frame[frames][2]+(frames==='3'?'  ·  original view':'  ·  mirrored view');
+  $('mark').textContent=$('bit').checked?(before(w)?'Yes':'No'):'';
+  $('report').classList.toggle('open',!!alt);
+  $('count').textContent=alt?'Two orders fit':'One order fits';
+  let why;
+  if(alt) why=w+' and '+alt+' share a finish and area. '+(repeat?('Both have '+pairs(w)+' pairs with a 3 before a 2. '+(before(w)===before(alt)?'Both start with 2, so the first bit can’t help. Their second steps differ.':'The first prime tells them apart, even when changing lengths can’t.')):'Only one has a 2 before the 3. Saving that bit tells the reader which walk happened.');
+  else if(all.some(i=>i!==w && reading(i)===reading(w)))why='The area leaves two choices. The saved bit rules out '+all.find(i=>i!==w&&reading(i)===reading(w))+', leaving '+w+'.';
+  else why='The area alone picks out '+w+'. '+(repeat?'This walk has '+pairs(w)+' pairs with a 3 before a 2.':unit?'The same rule leaves two pairs of other walks tied.':'These step lengths separate all six walks to 30.');
+  $('reading').textContent=why;
+  $('detail').textContent=product==='72'?'The two walks 22332 and 23223 begin with 2, then choose 2332 or 3223. Every extra block of that kind doubles the number of histories with the same reading. Saving the choice at each block costs exactly one bit.':repeat?'At 36, the six inversion counts are 0, 1, 2, 2, 3, 4. Multiplying the count by the negative determinant of the steps gives the signed comparison area.':'The adjacent-swap cycle runs 235 → 253 → 523 → 532 → 352 → 325 → 235. Subtract the mean reading of '+fmt(all.reduce((sum,i)=>sum+val(i),0)/6)+' and opposite readings cancel in pairs.';
+  graph(w,alt,ref,all);
+}
+for(const k of ['product','weight','frames','picks'])$(k).addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const v=b.dataset.v;
+  if(k==='product' && state.product!==v)state.walk=v==='30'?'253':v==='36'?'2332':'22332';
+  state[k==='picks'?'walk':k]=v;render();
+});
+$('bit').addEventListener('change',render);render();
+</script>
+</html>

@@ -14,8 +14,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-REV = "99b18d4fede457d30489e73629d66762ce2a471f"
-DIGEST = "cbc3fd3e9300962c3f3085b9fbf46ddeccc622611daf51d1c6436a8984aa6c39"
+REV = "16be061f3c6538be07f32427650c8d9e0d6b0791"
+DIGEST = "0177af01bda2d84f0ff3fdc0116c8fbf68b9f41241d733aacd7052a6e964bf5d"
 CLAIMS = {
     "Verbs": ["Verbs.one_s", "Verbs.fails_in_reverse", "Verbs.both_directions"],
     "Initials": ["EEEOEEE.no_phantom_Es", "EEEOEEE.same_letters",
@@ -88,11 +88,47 @@ CLAIMS = {
         "MovingCutProof.same", "MovingCutProof.two_options", "MovingCutProof.permits",
         "MovingCutProof.exact_open",
     ],
+    "SixthTickProof": [
+        "SixthTickProof.actual", "SixthTickProof.sufficient",
+        "SixthTickProof.two_open",
+    ],
+    "FourthCardProof": [
+        "FourthCardProof.back", "FourthCardProof.exact_read",
+        "FourthCardProof.same_four", "FourthCardProof.pick_facts",
+        "FourthCardProof.verdict", "FourthCardProof.permits",
+        "FourthCardProof.exact_open",
+    ],
+    "FourthChanges": [
+        "FourthChanges.distinct", "FourthChanges.totals",
+    ],
+    "VisitCardProof": [
+        "VisitCardProof.output", "VisitCardProof.same_index",
+        "VisitCardProof.one_bit", "VisitCardProof.samples",
+        "VisitCardProof.forced_yes", "VisitCardProof.same_remainder",
+        "VisitCardProof.both", "VisitCardProof.present",
+        "VisitCardProof.yes_iff", "VisitCardProof.no_iff",
+        "VisitCardProof.open_iff", "VisitCardProof.represented",
+        "VisitCardProof.counts",
+    ],
+    "PriceCardProof": [
+        "PriceCardProof.price", "PriceCardProof.choices",
+        "PriceCardProof.all_answers", "PriceCardProof.report",
+        "PriceCardProof.two", "PriceCardProof.needs_two",
+        "PriceCardProof.needs_one", "PriceCardProof.needs_none",
+    ],
+    "SwitchForkProof": [
+        "SwitchForkProof.unpack", "SwitchForkProof.scaled",
+        "SwitchForkProof.length", "SwitchForkProof.place",
+        "SwitchForkProof.choose", "SwitchForkProof.detected",
+        "SwitchForkProof.one_bit", "SwitchForkProof.exists_visit",
+        "SwitchForkProof.playback", "SwitchForkProof.open_iff",
+    ],
 }
 PROGRAMS = [
     "EEEOEEE", "PairDelay", "VisitorCard", "FiveChoice", "ForkReading", "GuestClock",
     "EarlierScore", "ThirdTrit", "ParityTwins", "MeetingPrice", "OneVisitor", "ThreeClocks",
     "DirectColumn", "MovingCut",
+    "SixthTick", "FourthCard", "VisitCard", "PriceCard", "SwitchFork",
 ]
 
 
