@@ -31,7 +31,7 @@ lean --run examples/ClockOrder.lean
 lean --run examples/clocks/EEEOEEE.lean 137
 ```
 
-[Try the second visitor](examples/clocks/README.md#does-a-second-visitor-arrive) or [the 29-step difference](examples/clocks/README.md#how-long-can-the-first-meeting-wait). Each example runs with Lean alone.
+[See 137 as the first meeting time](examples/clocks/README.md#this-time-137-is-a-clock-reading). [Try the second visitor](examples/clocks/README.md#does-a-second-visitor-arrive) or [the 29-step difference](examples/clocks/README.md#how-long-can-the-first-meeting-wait). Each example runs with Lean alone.
 
 ## Pick a question
 

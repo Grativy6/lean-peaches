@@ -136,4 +136,16 @@ theorem at89 :
     ∀ j, Clear (3^2281555240181866+6) 2281555240181866 j ↔ j<89 :=
   power_yes (t:=4) (by decide) compact
 
+/- Here 137 labels the first contact tick. The seven-letter
+experiment uses 137 as a value at the end of a different path. -/
+set_option maxRecDepth 4000 in
+theorem at137 :
+    (∀ j, Clear 4317967655710512465309231 0 j ↔ j<137) ∧
+    PairDelay.visitor 4317967655710512465309231=2917919221138573271530663 ∧
+    (collatzStep^[137]) 4317967655710512465309231=934630609852123220262825466 ∧
+    (collatzStep^[108]) 2917919221138573271530663=934630609852123220262825466 := by
+  have meeting := ordinary (t:=8) (n:=4317967655710512465309231) (d:=0)
+    (by decide +kernel) (by decide)
+  exact ⟨meeting.1,by decide +kernel,by decide +kernel,by decide +kernel⟩
+
 end PairDelayProof

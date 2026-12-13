@@ -26,7 +26,7 @@ CLAIMS = {
     "VisitorCardProof": ["VisitorCardProof.seen", "VisitorCardProof.exact_scope",
                          "VisitorCardProof.nine", "VisitorCardProof.ten"],
     "PairDelayProof": ["PairDelayProof.ordinary", "PairDelayProof.later",
-                       "PairDelayProof.power_read", "PairDelayProof.at89",
+                       "PairDelayProof.power_read", "PairDelayProof.at89", "PairDelayProof.at137",
                        "PairDelayProof.one_bit", "PairDelayProof.missing"],
 }
 

@@ -120,6 +120,22 @@ out-of-scope input returns status 2. A checked absence through a
 deadline leaves later meetings open. [Proof](proofs/PairDelayProof.lean)
 · [General theorem and construction](https://github.com/Grativy6/lean-collatz/blob/86459af651713c17445e02a44512765856b30f94/docs/PAIRED-DELAY.md)
 
+### This time 137 is a clock reading
+
+With eleven repeats and zero extra odd moves, the first contact is
+at **step 137**. The selected smaller visitor takes 108 steps. The
+[proof of both paths](proofs/PairDelayProof.lean) also excludes every
+earlier qualifying contact.
+
+```sh
+lean --run examples/clocks/PairDelay.lean 11 4317967655710512465309231
+```
+
+| Start | Ordinary steps | Common value |
+| ---: | ---: | ---: |
+| 4317967655710512465309231 | 137 | 934630609852123220262825466 |
+| 2917919221138573271530663 | 108 | 934630609852123220262825466 |
+
 ## Optional proof replay
 
 The four programs above need only Lean. The cross-project proofs
