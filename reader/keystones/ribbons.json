@@ -1,0 +1,213 @@
+{
+  "chapter": "What survives a change of frame or clock?",
+  "revision": 1,
+  "origin": "Lean PEACHES. Christopher Daniel Pang with Hearthline.",
+  "entries": [
+    {
+      "key": "ribbon.area",
+      "question": "Do all the signed areas recover the prime walk?",
+      "given": "Begin with a 2 and append k blocks, choosing 2332 or 3223 independently. Keep the product, first digit, endpoint and area for every fixed assignment of planar steps to primes.",
+      "answer": "The 2^k histories all give the same record. Recovering the whole walk takes k additional bits in a fixed-width code.",
+      "limit": "This bound concerns the complete walk in this family. A narrower question can cost less.",
+      "declaration": "PrimeRibbon.exact_bits",
+      "source": "examples/prime-ribbons/Blocks.lean",
+      "tags": [
+        "prime",
+        "walk",
+        "area",
+        "36",
+        "GOLD"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.frame",
+      "question": "Can changing the frame resolve a tie between the six orders of 30?",
+      "given": "Use unit steps at the golden angle and retain the endpoint and signed area relative to the sorted walk.",
+      "answer": "No function of that reading recovers the full order. The walks 253 and 325 are tied even after an invertible frame change.",
+      "limit": "Changing a step length in a new drawing can use information absent from the original reading.",
+      "declaration": "PrimeRibbon.no_derived_repair",
+      "source": "examples/prime-ribbons/Receiver.lean",
+      "tags": [
+        "30",
+        "CHARTER",
+        "angle"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.order",
+      "question": "Which single bit distinguishes the six orders of 30?",
+      "given": "Use equal lengths at the golden angle and keep the signed comparison area and the frame.",
+      "answer": "Saving whether 2 came before 3 separates all tied orders in this family.",
+      "limit": "Repeated primes change the question. The same bit can miss a tie at 72.",
+      "declaration": "PrimeRibbon.with_bit",
+      "source": "examples/prime-ribbons/Receiver.lean",
+      "tags": [
+        "30",
+        "GPPR",
+        "one",
+        "bit"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.sample",
+      "question": "Where would you look to recover one choice of prime block?",
+      "given": "The two steps differ. Sample exact positions at fixed times within blocks of 2332 or 3223, starting from a known origin.",
+      "answer": "For a given block its choice is recoverable exactly when the first or third position within that block was saved.",
+      "limit": "The two walks meet halfway through the block. A later block cannot repair that missed choice.",
+      "declaration": "PrimeRibbon.single",
+      "source": "examples/prime-ribbons/Window.lean",
+      "tags": [
+        "position",
+        "choice"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.shift",
+      "question": "Can the marks move together without spoiling the reading?",
+      "given": "Within a block the first and third marks share an unknown translation. Each can have Euclidean error at most ε.",
+      "answer": "A middle step fits exactly when it lies within ε of half the displacement from the first mark to the third.",
+      "limit": "The shift has to be common to both marks. Each step vector is known.",
+      "declaration": "PrimeRibbon.Margin.half_gap",
+      "source": "examples/prime-ribbons/Margin.lean",
+      "tags": [
+        "noise",
+        "translation"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.margin",
+      "question": "When does every valid pair of marks settle the choice?",
+      "given": "A positive number of 2332 or 3223 blocks. Keep the first and third marks in each block with a common shift per block and error at most ε per mark.",
+      "answer": "The full history can always be read exactly when the step vectors are more than 2ε apart. At equality the two error discs touch.",
+      "limit": "A particular reading may still decide the choice when the general guarantee fails.",
+      "declaration": "PrimeRibbon.Margin.can_read",
+      "source": "examples/prime-ribbons/Margin.lean",
+      "tags": [
+        "error",
+        "separation"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.overlap",
+      "question": "When does this particular reading leave both walks possible?",
+      "given": "A pair of marks compatible with at least one walk and the stated error allowance.",
+      "answer": "The choice stays open exactly when half the displacement fits inside both closed error discs.",
+      "limit": "A reading outside both discs conflicts with the assumed model. It is outside the domain of this theorem.",
+      "declaration": "PrimeRibbon.Margin.here",
+      "source": "examples/prime-ribbons/Margin.lean",
+      "tags": [
+        "uncertainty",
+        "measurement"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "ribbon.remeasure",
+      "question": "Can a fresh observation in frame 7 settle what frame 3 lost?",
+      "given": "GPPR unit directions at the golden angle. Use CHARTER transport from 3 to 7 and a one-unit error limit on each mark in its acquisition plane.",
+      "answer": "For any positive number of blocks the original readings can coincide. A fresh pair per block at the same absolute accuracy in frame 7 separates the histories.",
+      "limit": "Reprinting an old pair carries its uncertainty along. An instrument must actually provide the new accuracy.",
+      "declaration": "PrimeRibbon.Instrument.golden_test",
+      "source": "examples/prime-ribbons/Instrument.lean",
+      "tags": [
+        "137",
+        "CHARTER",
+        "GPPR",
+        "measurement"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.four",
+      "question": "Can allowing an extra step make an answer less certain?",
+      "given": "Compare ticks three and four on the reduced checkpoint domain with twelve extra odd moves and the remainder modulo 3^13.",
+      "answer": "4,011 readings go from no to open. Another 16,847 go from open to yes.",
+      "limit": "The reduced domain excludes 77 modulo 96. Changing the domain can change the answer.",
+      "declaration": "FourthChanges.totals",
+      "source": "examples/clocks/proofs/FourthChanges.lean",
+      "tags": [
+        "deadline",
+        "four"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.first",
+      "question": "How many cards leave the first qualifying visit at step five or six unresolved?",
+      "given": "Keep the remainders modulo 3^13 and 8 with a twelve-extra-odd-move allowance.",
+      "answer": "Sixteen readings remain open before the prior exclusions and fifteen afterward. The difference is the card (1553495, 5).",
+      "limit": "The conclusion uses the declared domain in each case.",
+      "declaration": "VisitCardProof.counts",
+      "source": "examples/clocks/proofs/VisitCardProof.lean",
+      "tags": [
+        "visitor",
+        "first"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.six",
+      "question": "Which checkpoint remainders modulo 64 leave the sixth-tick question open?",
+      "given": "A start congruent to 5 modulo 12. The smaller visitor has no extra odd moves.",
+      "answer": "Exactly 5 and 53 are open. At 5 the original start might itself be 5. At 53 another binary digit settles the choice.",
+      "limit": "A miss at this deadline gives no conclusion about later visits.",
+      "declaration": "SixthTickProof.two_open",
+      "source": "examples/clocks/proofs/SixthTickProof.lean",
+      "tags": [
+        "clock",
+        "six"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.price",
+      "question": "At index 361, how many bits does the exact price need?",
+      "given": "At 231413 + 4478976(361 + 729k), ask for the minimum extra odd moves through tick seven.",
+      "answer": "One bit is necessary and sufficient to distinguish price 13 from price 14. Knowing that 14 suffices needs no extra bit.",
+      "limit": "The exact minimum is for this deadline. A later visit can cost less.",
+      "declaration": "PriceCardProof.needs_one",
+      "source": "examples/clocks/proofs/PriceCardProof.lean",
+      "tags": [
+        "minimum",
+        "budget"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.choice",
+      "question": "Does the saved remainder tell us which visitor to use?",
+      "given": "For n = 231413 + 4478976t retain t modulo 6561, the exact climb length r and n modulo m, with m positive.",
+      "answer": "The choice between the two clock pairs is open exactly when 2^(r+7) does not divide m. Keeping bit r+6 of n, counted from zero, suffices.",
+      "limit": "This chooses between the two specified comparisons. It does not recover the earliest meeting.",
+      "declaration": "SwitchForkProof.open_iff",
+      "source": "examples/clocks/proofs/SwitchForkProof.lean",
+      "tags": [
+        "adaptive",
+        "bit",
+        "231413"
+      ],
+      "stamp_refs": []
+    },
+    {
+      "key": "climb.visit",
+      "question": "Can we guarantee a smaller meeting without the deciding bit?",
+      "given": "Every start n = 231413 + 4478976t, with the target deadline allowed to vary.",
+      "answer": "Yes. Either (n − 13)/8 or (n + 5)/2 meets n with as many odd updates as the target at the selected clocks.",
+      "limit": "A smaller meeting excludes a least failing checkpoint. The unrestricted conjecture remains open.",
+      "declaration": "SwitchForkProof.playback",
+      "source": "examples/clocks/proofs/SwitchForkProof.lean",
+      "tags": [
+        "visitor",
+        "adaptive",
+        "231413"
+      ],
+      "stamp_refs": []
+    }
+  ]
+}

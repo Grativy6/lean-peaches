@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourteen survivors · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#1d3032;font:16px/1.45 system-ui,sans-serif;--pine:#075f55;--edge:#d4d8d0;--soft:#546361;--amber:#914718;--pale:#ffebd7}
+main{max-width:1130px;margin:auto;padding:24px clamp(14px,4vw,46px) 34px}header,.line,.legend,.choices,.kv,nav{display:flex;align-items:center;gap:12px}
+header,.line,.kv{justify-content:space-between}header{padding-bottom:17px;border-bottom:1px solid #aab4ac}
+header,.cap{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:11px;color:var(--pine)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.05em;margin:24px 0 10px}
+h2{font-size:30px;letter-spacing:-.025em}.hint{max-width:77ch;color:#3b5251}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:17px;margin:22px 0 17px}
+.panel{border:1px solid var(--edge);min-width:0;background:#fffefb;border-radius:18px;padding:21px}
+.legend{font-size:12px;gap:8px 16px;color:var(--soft);flex-wrap:wrap;margin:10px 0 13px}
+.legend span:before{content:"";width:11px;height:11px;margin-right:5px;border-radius:3px;display:inline-block;vertical-align:-1px;background:#d8eee6}
+.legend .extra:before{background:#ffdfbb}.legend .no:before{background:#e9ebe6}.mono,table{font-family:Consolas,monospace}
+table{width:100%;table-layout:fixed;border-spacing:3px;font-size:13px;text-align:center}
+th{color:#576964;font-weight:500}th:first-child{width:56px}td{background:#eef0ec;color:#66706c;height:24px;border-radius:4px;line-height:1.1}
+td[data-v="13"]{background:#caebe0;color:#004a40;font-weight:700}td[data-v="14"]{background:#ffdfbd;color:#7b3100;font-weight:700}
+button,select,summary{cursor:pointer;font:inherit;color:inherit}button{border:0;border-radius:7px;background:transparent;font-weight:600}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #387cb8;outline-offset:2px}
+table button{width:100%;font:600 14px Consolas,monospace;color:#364b48;min-height:24px;padding:2px}
+button:hover{background:#eeeee6}button[aria-pressed=true]{background:var(--pine);color:white}
+tr.active td{box-shadow:inset 0 0 0 1.5px var(--pine)}
+tr.active td.out{opacity:.35;box-shadow:none}
+.small,footer{font-size:13px;color:var(--soft)}.small{margin-top:12px}.rowlabel{font-size:17px}
+select{background:#fff;border:1px solid #bdc9c3;min-height:41px;padding:5px 13px;border-radius:9px}
+.choices{margin-top:8px;border-radius:10px;background:#e8ebe4;padding:4px;gap:4px}.choices button{font-size:14px;padding:9px 5px;flex:1}
+.result{margin:19px 0 0;background:#ddf2e9;border:1px solid #b9dfd0;padding:16px;border-radius:13px}
+.result.open{background:#fff0df;border-color:#f4d6ba}.open .cap{color:var(--amber)}
+.result h2{margin:6px 0 10px}.kv{border-top:1px solid #314d472b;padding:10px 0 3px;font-size:15px}
+.kv b{font-weight:700}#explain{font-size:14px;margin-top:12px}.math{background:#edeee8;padding:10px 12px;margin-top:17px;border-radius:9px;font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--edge);padding-top:12px}nav{margin:12px 0 2px;gap:16px;flex-wrap:wrap}
+a{color:var(--pine);text-underline-offset:3px}#modbox{margin-top:16px}.info{margin:20px 0 0}.info b{color:var(--pine)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.inspector{grid-row:1}header{font-size:10px;letter-spacing:.07em}main{padding-top:17px}.panel{padding:15px}.result{margin-top:14px}h2{font-size:25px}.intro{font-size:15px}.legend{gap:9px}th:first-child{width:39px}table{border-spacing:2px;font-size:12px}td{height:25px}table button{min-height:30px;font-size:13px}.line{gap:8px}.small{font-size:12px}}
+</style>
+<main>
+<header><span>Lean PEACHES &nbsp; / &nbsp; Collatz</span><span>Price cards</span></header>
+<h1>Fourteen survivors</h1>
+<p class="hint intro">For parent 231,413, fourteen of 729 indices missed a smaller visitor through step seven at a budget of 12 extra odd moves. What changes if we can spend 13 or 14?</p>
+<div class="layout">
+<section class="panel"><div class="line"><span class="cap">Index s</span><span class="cap">Lift k modulo 9</span></div>
+<div class="legend"><span>9 need 13</span><span class="extra">9 need 14</span><span class="no">108 miss through 14</span></div>
+<table aria-label="Minimum extra odd moves by index and lift"><thead><tr><th scope="col">s / k</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="small">Select a row to inspect its readings. A dash means no qualifying visitor through price 14. Each cell represents infinitely many starts.</p>
+</section>
+<section class="panel inspector">
+<div class="line"><label class="cap rowlabel" for="row">Index</label><select id="row" aria-label="Index s"></select></div>
+<p class="small">How many more ternary digits of k survived?</p>
+<div class="choices" role="group" aria-label="Retained digits"><button data-m="1">None</button><button data-m="3">One</button><button data-m="9">Two</button></div>
+<div class="line" id="modbox"><label for="rem" id="modname"></label><select id="rem"></select></div>
+<div class="result" id="box" aria-live="polite" aria-atomic="true">
+<div class="cap">Compatible prices</div><h2 id="tags"></h2>
+<div class="kv">Can 13 pay?<b id="thirteen"></b></div><div class="kv">Can 14 pay?<b id="fourteen"></b></div>
+<p id="explain"></p>
+</div>
+<div class="math"><div class="cap">Original start</div><p id="formula" class="mono"></p></div>
+<p class="small info"><b>Try 361, then 223.</b> At 361 one budget question has a definite answer even without another digit. At 223, try one digit with remainder 0. Then compare two digits with remainders 0 and 3.</p>
+</section></div>
+<footer>
+The smaller visitor starts at 5 modulo 12. Its clock is independent. The price counts extra odd moves by the time the paths meet. “Open” means the retained reading allows conflicting answers. A miss here leaves later meetings possible.
+<nav><a href="PRICE-CARD.md">How to read the card</a><a href="PriceCard.lean">Plain Lean reader</a><a href="proofs/PriceCardProof.lean">Check the proof</a></nav>
+</footer><p style="margin-top:1.3rem;font-size:14px"><a style="color:#075e50" href="../index.html">← All six experiments</a></p>
+</main>
+<script>
+'use strict';
+const prices={"61":[null,null,null,null,null,null,null,null,null],"88":[null,null,null,null,null,null,null,null,null],"223":[14,null,13,null,null,13,null,null,13],"304":[null,null,null,null,null,null,null,null,null],"331":[null,null,null,null,14,null,null,null,null],"361":[13,13,14,13,13,14,13,13,14],"385":[null,14,null,null,null,null,null,null,null],"412":[null,null,null,null,null,null,null,null,null],"466":[null,null,null,null,null,null,null,null,null],"547":[null,null,null,null,null,null,null,null,null],"574":[null,null,null,null,null,null,null,null,null],"628":[null,null,null,null,null,null,null,null,null],"655":[null,null,null,null,null,null,null,null,null],"709":[null,14,null,14,null,14,null,null,null]};
+const el=id=>document.getElementById(id), rows=Object.keys(prices), format=n=>n.toLocaleString('en-US');
+let m=1;
+for(const s of rows){
+ el('row').add(new Option(s,s));
+ const tr=document.createElement('tr');
+ tr.id='s'+s;
+ tr.innerHTML='<th scope="row"><button data-s="'+s+'">'+s+'</button></th>'+prices[s].map(x=>'<td data-v="'+(x||0)+'">'+(x||'–')+'</td>').join('');
+ tr.querySelector('button').onclick=()=>{el('row').value=s;render()};
+ el('matrix').append(tr);
+}
+function mode(next){
+ const r=Number(el('rem').value);m=next;
+ el('modbox').style.display=m===1?'none':'flex';
+ el('modname').textContent='k modulo '+m;
+ el('rem').replaceChildren();
+ for(let k=0;k<m;k++)el('rem').add(new Option(k,k));
+ el('rem').value=String(r%m);
+ render();
+}
+function render(){
+ const s=el('row').value,r=Number(el('rem').value),v=prices[s].filter((_,i)=>i%m===r);
+ const opts=[...new Set(v)].sort((a,b)=>(a||99)-(b||99));
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',Number(b.dataset.m)===m);
+ for(const x of rows){
+  const tr=el('s'+x);tr.classList.toggle('active',x===s);
+  tr.querySelector('button').setAttribute('aria-pressed',x===s);
+  tr.querySelectorAll('td').forEach((cell,i)=>cell.classList.toggle('out',i%m!==r));
+ }
+ function verdict(cap){
+  const hits=opts.filter(t=>t!==null&&t<=cap);
+  return hits.length===0?'No':hits.length===opts.length?'Yes':'Open';
+ }
+ const a=verdict(13),b=verdict(14);
+ el('thirteen').textContent=a;el('fourteen').textContent=b;
+ el('box').classList.toggle('open',opts.length>1);
+ el('tags').textContent=opts.map(t=>t||'Miss').join('  /  ');
+ el('formula').textContent=format(231413+4478976*Number(s))+' + '+format(3265173504)+' × k';
+ let msg;
+ if(b==='No')msg='All compatible starts miss through 14. A longer target clock or a higher price is a separate question.';
+ else if(a==='Yes')msg='Every compatible start needs exactly 13 extra odd moves.';
+ else if(b==='Yes'&&a==='No')msg='Every compatible start needs exactly 14 extra odd moves.';
+ else if(b==='Yes')msg='The exact minimum is open. We can already guarantee a visitor at 14.';
+ else if(a==='No')msg='13 cannot pay. At 14 the remaining choices disagree.';
+ else msg='A minimum of 13, a minimum of 14, and a miss through 14 all fit this reading.';
+ el('explain').textContent=msg;
+}
+el('row').onchange=render;el('rem').onchange=render;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mode(Number(b.dataset.m)));
+el('row').value='361';mode(1);
+</script></html>

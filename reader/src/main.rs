@@ -25,6 +25,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("workshop.json", include_str!("../keystones/workshop.json")),
     ("clock-lab.json", include_str!("../keystones/clock-lab.json")),
     ("visitors.json", include_str!("../keystones/visitors.json")),
+    ("ribbons.json", include_str!("../keystones/ribbons.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -40,6 +41,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("workshop", include_str!("../../checkpoints/workshop.sources.sha256")),
     ("clock-lab", include_str!("../../checkpoints/clock-lab.sources.sha256")),
     ("visitors", include_str!("../../checkpoints/visitors.sources.sha256")),
+    ("ribbons", include_str!("../../checkpoints/ribbons.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -490,6 +492,7 @@ mod tests {
                     "workshop.json" => CHECKPOINTS[7],
                     "clock-lab.json" => CHECKPOINTS[8],
                     "visitors.json" => CHECKPOINTS[9],
+                    "ribbons.json" => CHECKPOINTS[10],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -509,6 +512,30 @@ mod tests {
         assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
         assert!(select("fixed-quadric", "content.box-scale").is_err());
         assert!(select("missing", "chart.label").is_err());
+    }
+
+    #[test]
+    fn ribbons_adds_observations_without_reassigning_older_records() {
+        let record = |args: &[&str]| -> Value {
+            let text = run(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap();
+            serde_json::from_str(&text).unwrap()
+        };
+        for (key, declaration) in [
+            ("ribbon.area", "PrimeRibbon.exact_bits"),
+            ("ribbon.remeasure", "PrimeRibbon.Instrument.golden_test"),
+            ("climb.choice", "SwitchForkProof.open_iff"),
+            ("climb.visit", "SwitchForkProof.playback"),
+        ] {
+            let new = record(&["--record", key]);
+            assert_eq!(new["entry"]["declaration"], declaration);
+            assert_eq!(new["checkpoint"]["file"], "checkpoints/ribbons.sources.sha256");
+            assert!(run(&["--record-at".into(), "visitors".into(), key.into()]).is_err());
+        }
+        let old = record(&["--record", "visitor.moving"]);
+        let adopted = record(&["--record-at", "ribbons", "visitor.moving"]);
+        assert_eq!(old["entry"], adopted["entry"]);
+        assert_eq!(old["index_sha256"], adopted["index_sha256"]);
+        assert_ne!(old["checkpoint"], adopted["checkpoint"]);
     }
 
     #[test]

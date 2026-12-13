@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing bit · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192d31;--pine:#006156;--rust:#a34319;--line:#d6d9d0;--muted:#465956;background:#f6f4ed;color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1010px;margin:auto;padding:25px clamp(15px,4vw,40px) 34px}
+header,.row,.rule,.labels,.kinds,.controls,.base,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #b4bfb6;padding-bottom:17px}
+.label,header{font:bold 11px/1.35 system-ui;letter-spacing:.125em;color:var(--pine);text-transform:uppercase}
+a{color:var(--pine);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:normal clamp(39px,6vw,65px)/1.05 Georgia,serif;letter-spacing:-.048em;margin:24px 0 9px}
+h2{font:normal 32px/1.1 Georgia,serif;letter-spacing:-.025em}
+.intro{color:#374949;max-width:78ch}
+.sheet{border:1px solid var(--line);border-radius:20px;background:#fffefa;margin-top:23px}
+.controls{gap:23px;padding:19px 24px;border-bottom:1px solid var(--line)}
+.controls>div{flex:1}button,select{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;font-size:15px;border:1px solid transparent}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3979b0;outline-offset:3px}
+select{border:1px solid #bac7bf;background:#fffefa;border-radius:10px;font-size:16px;min-height:47px;padding:6px 10px;width:100%;margin-top:7px}
+.kinds{background:#e8ebe3;padding:4px;border-radius:12px;gap:4px;margin-top:7px}
+button{border-radius:9px;min-height:39px;background:transparent;font-weight:600;flex:1;padding:4px}
+button[aria-pressed=true]{color:#fff;background:var(--pine)}button[aria-pressed=false]:hover{background:#faf9f3}
+.labels{padding:14px 24px;background:#f8faf5;justify-content:flex-start;gap:25px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.labels strong{font:600 17px Consolas,monospace;color:var(--ink);margin-right:4px}
+.rule{padding:13px 24px 0;color:#50605e;font-size:13px}
+.lane{display:grid;align-items:center;grid-template-columns:158px 1fr 164px;gap:14px;padding:15px 24px 21px}
+.lane+.lane{border-top:1px solid #e3e4dc}.num{font:600 18px Consolas,monospace}
+.hint{font-size:13px;color:#51615e}.ruler{position:relative;display:grid;grid-template-columns:repeat(7,1fr);padding-top:3px}
+.ruler::before{content:"";position:absolute;background:#b0c4b7;left:7%;right:7%;height:2px;top:19px}
+.ruler span{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.ruler span:before{content:"";width:11px;height:11px;border-radius:100%;background:#fffefa;border:2px solid #afbbb5;margin:9px 0}
+.ruler .hit:before,.ruler .late:before{background:#00736a;border:3px solid #fffefa;margin:4px 0;width:19px;height:19px;box-shadow:0 0 0 1px #00736a}
+.ruler .late:before{background:#bd521d;box-shadow:0 0 0 1px #bd521d}
+.ruler .after:before{background:#f2f2eb;border-style:dashed;border-color:#d8d9cf}
+.ans{font-size:14px;font-weight:650;color:var(--pine)}.negative .ans{color:var(--rust)}
+.removed{background:repeating-linear-gradient(-45deg,#f2f2e9,#f2f2e9 4px,#f9f8f1 4px,#f9f8f1 9px)}
+.removed .num{text-decoration:line-through;color:var(--muted)}.removed .ans{color:#55615e}
+.result{padding:20px 24px 23px;background:#fff0df;border-radius:0 0 20px 20px;border-top:1px solid #ead5bd}
+.result .label{color:var(--rust)}.result.solved{background:#dff2e9;border-color:#b9d9c8}.solved .label{color:var(--pine)}
+.result h2{margin:5px 0 8px}.result p{max-width:80ch;font-size:15px}
+details{margin-top:21px;padding-top:6px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--pine);font-weight:600;padding:8px 0}
+details p{font-size:14px;margin-top:8px;color:#3b514e;max-width:85ch}.links{margin-top:19px;font-size:13px;flex-wrap:wrap;justify-content:flex-start;gap:15px}footer{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:760px){.controls{flex-direction:column;align-items:stretch;gap:14px;padding:16px}.rule{padding:14px 16px 3px}.lane{grid-template-columns:1fr 1fr;gap:7px;padding:14px 15px}.ruler{grid-column:1/-1;grid-row:2}.ans{text-align:right}.labels{padding:12px 16px;gap:8px 16px;flex-wrap:wrap}.num{font-size:16px}header{font-size:10px}.result{padding:17px}.result h2{font-size:26px}.sheet{margin-top:17px}button{font-size:14px}.rule{font-size:12px}}
+</style>
+<main>
+<header><span>Lean PEACHES &nbsp; / &nbsp; Collatz</span><span>Visitor cards</span></header>
+<h1>Do we need another bit?</h1>
+<p class="intro">Two starts leave the same pair of remainders. Can we tell whether the first meeting with a smaller visitor happens at step five or six?</p>
+<div class="sheet">
+<div class="controls">
+<div><label for="card" class="label">Choose a shared reading</label><select id="card"></select></div>
+<div><div class="label" id="scope">What the reader knows</div>
+<div role="group" aria-labelledby="scope" class="kinds"><button id="base" aria-pressed="true">Starting cases</button><button id="prior" aria-pressed="false">Passed earlier sieve</button></div></div>
+</div>
+<div class="labels"><span><strong id="r"></strong> mod 1,594,323</span><span><strong id="b"></strong> mod 8</span></div>
+<div class="rule"><b>Two examples before filtering</b><span>Target steps</span></div>
+<div class="lane"><div><div class="num" id="x"></div><div class="hint">Next binary digit 1</div></div><div class="ruler" id="xa" aria-hidden="true"></div><div class="ans" id="xy"></div></div>
+<div class="lane negative" id="noRow"><div><div class="num" id="y"></div><div class="hint">Next binary digit 0</div></div><div class="ruler" id="ya" aria-hidden="true"></div><div class="ans" id="yy"></div></div>
+<div id="result" class="result" aria-live="polite" aria-atomic="true">
+<div class="label" id="count"></div><h2 id="claim"></h2><p id="why"></p>
+</div></div>
+<details><summary>What did the earlier proof establish?</summary>
+<p>Every start is 5 modulo 12 and falls into one of three cases. It is 1 modulo 8, 125 modulo 128 or 2,037 modulo 2,048. The earlier sieve discards families that already have a route to a smaller checkpoint. Each qualifying visitor gets its own clock and may spend twelve more odd moves than the target.</p>
+<p>Reading 01 is special. One option is 476,661,749. It meets 334,774,781 at 134,061,118 after seven and 22 ordinary steps. The earlier sieve had already excluded that whole family. If the target survived the sieve, every compatible start first meets at five. Otherwise that conclusion would be premature.</p>
+<p>The 16 readings in the menu are exactly the ones with conflicting answers before the earlier sieve. Fifteen remain open afterward. The reader displays one witness per answer. Many other starts can leave each reading.</p>
+</details>
+<div class="links"><a href="VISIT-CARD.md">Read the example</a><a href="VisitCard.lean">Portable Lean reader</a><a href="proofs/VisitCardProof.lean">Check the proof</a></div>
+<footer>12 extra odd moves · All displayed digits refer to the original start. A miss through six leaves later visits open.</footer>
+<p style="margin-top:1.3rem;font-size:14px"><a style="color:#075e50" href="../index.html">← All six experiments</a></p>
+</main>
+<script>
+'use strict';
+const data=[[1553495,5,4742141,476661749,false],[600638,1,14949545,384832481,true],[65045,5,395457149,1071450101,true],[1294925,5,434950781,1110943733,true],[1364909,5,1608442493,2284435445,true],[330458,5,1200855677,1876848629,true],[919814,5,531829373,1207822325,true],[1321898,5,411062909,1087055861,true],[1590170,5,2732665469,143484917,true],[232043,5,2611733117,22552565,true],[761783,5,1789592189,2465585141,true],[1413023,5,2007071357,2683064309,true],[632264,5,139338365,815331317,true],[763484,5,1523341949,2199334901,true],[1235876,5,1281477245,1957470197,true],[1472072,5,1160544893,1836537845,true]];
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
+let filtered=false;
+data.forEach(([r,b],i)=>el('card').add(new Option(String(i+1).padStart(2,'0')+'  /  '+fmt(r)+'  ·  '+b,i)));
+function line(id,tick){
+ el(id).replaceChildren();
+ for(let i=1;i<=7;i++){
+  const point=document.createElement('span');
+  point.textContent=i;
+  point.className=i===tick?(tick===7?'late':'hit'):(i>tick?'after':'');
+  el(id).append(point);
+ }
+}
+function render(){
+ const [r,b,x,y,both]=data[+el('card').value];
+ const gone=filtered&&!both, tick=b===1?6:5;
+ el('base').setAttribute('aria-pressed',String(!filtered));el('prior').setAttribute('aria-pressed',String(filtered));
+ el('r').textContent=fmt(r);el('b').textContent=b;
+ el('x').textContent=fmt(x);el('y').textContent=fmt(y);
+ line('xa',tick); line('ya',both?6.5:7);
+ el('xy').textContent='First at '+tick;
+ el('yy').textContent=gone?'Excluded earlier':both?'None through six':'First at 7';
+ el('noRow').classList.toggle('removed',gone);el('result').classList.toggle('solved',gone);
+ el('count').textContent=(filtered?15:16)+' of 16 readings remain open';
+ el('claim').textContent=gone?'No extra bit needed.':'Open. Both answers still fit.';
+ el('why').textContent=gone?'The first meeting is at step five. An earlier proof ruled out every start with the second pattern. The two stored remainders are unchanged.':both?'Both examples pass the earlier sieve. The next binary digit separates their answers to this question.': 'The next binary digit would tell us which answer fits. What if we already know the target passed the earlier sieve?';
+}
+el('base').onclick=()=>{filtered=false;render()};el('prior').onclick=()=>{filtered=true;render()};el('card').onchange=render;render();
+</script></html>

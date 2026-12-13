@@ -88,7 +88,7 @@ lean --run examples/clocks/VisitorCard.lean 7 2 10 51667 double
 
 Without the flag the first answer is open. With the double exit the
 first visitor arrives on the original’s twentieth step. Its own clock
-reads 43. On the [five designated labels](https://github.com/Grativy6/lean-collatz/blob/99b18d4fede457d30489e73629d66762ce2a471f/docs/VISITORS.md)
+reads 43. On the [five designated labels](https://github.com/Grativy6/lean-collatz/blob/16be061f3c6538be07f32427650c8d9e0d6b0791/docs/VISITORS.md)
 the tenth trit can settle a different question. At ten extra odd
 moves, is that visitor still alone? In this example 51,667 has the
 same nine low trits as 12,301 and gives a second visitor at tick 45.
@@ -118,7 +118,7 @@ takes a repeat count and exponent d ≥ 2. Both modes require at least
 three repeats and one of the two specified terminal classes. An
 out-of-scope input returns status 2. A checked absence through a
 deadline leaves later meetings open. [Proof](proofs/PairDelayProof.lean)
-· [General theorem and construction](https://github.com/Grativy6/lean-collatz/blob/99b18d4fede457d30489e73629d66762ce2a471f/docs/PAIRED-DELAY.md)
+· [General theorem and construction](https://github.com/Grativy6/lean-collatz/blob/16be061f3c6538be07f32427650c8d9e0d6b0791/docs/PAIRED-DELAY.md)
 
 ### This time 137 is a clock reading
 
@@ -174,17 +174,37 @@ The number 137 plays different roles here. It can be a clock
 reading, an index or the remainder of the target. The kind of
 reading is part of what the receiver needs to know.
 
+## When a clock can move
+
+The first four experiments ask whether a smaller checkpoint can arrive on time under a stated allowance of extra odd updates. The last lets the target time depend on the start.
+
+| Question | Example | Try it in a browser |
+| --- | --- | --- |
+| Can more time make a definite answer uncertain? | [Fourth tick](FOURTH-CARD.md) | |
+| Can one more digit resolve the first visit at five or six? | [First visit](VISIT-CARD.md) | [16 cards](VisitCard.html) |
+| Can a one-bit answer require a comparison with the original number? | [Sixth tick at zero allowance](SIXTH-TICK.md) | |
+| Is knowing a price is enough cheaper than finding the minimum? | [Fourteen readings](PRICE-CARD.md) | [Price cards](PriceCard.html) |
+| If a meeting is certain, which clock shows it? | [The moving bit](SWITCH-FORK.md) | [Two clocks](SwitchFork.html) |
+
+The individual guides give commands from this folder. From the repository root try the following.
+
+```sh
+lean --run examples/clocks/SwitchFork.lean 61 210013
+```
+
+Both starts retain 32,757 modulo 65,536 and have the same climb length. The two sufficient clocks require opposite visitors. This comparison concerns the stated clock pairs. Earlier meetings may exist.
+
 ## Optional proof replay
 
 The standalone programs above need only Lean. The cross-project proofs
-use the [pinned Collatz Marks source](https://github.com/Grativy6/lean-collatz/tree/99b18d4fede457d30489e73629d66762ce2a471f)
+use the [pinned Collatz Marks source](https://github.com/Grativy6/lean-collatz/tree/16be061f3c6538be07f32427650c8d9e0d6b0791)
 and its Lean 4.33.1 toolchain. From the Lean PEACHES root, with Git,
 Python 3 and Elan available, choose a new sibling directory for the
 Collatz checkout.
 
 ```sh
 git clone https://github.com/Grativy6/lean-collatz.git ../collatz-clocks
-git -C ../collatz-clocks switch --detach 99b18d4fede457d30489e73629d66762ce2a471f
+git -C ../collatz-clocks switch --detach 16be061f3c6538be07f32427650c8d9e0d6b0791
 python3 examples/clocks/replay.py ../collatz-clocks --fetch-cache
 ```
 
@@ -193,7 +213,7 @@ builds the imported proof modules and checks the receiving proofs
 and their axiom dependencies. [Initials.lean](proofs/Initials.lean)
 also compares the letter convention with the Collatz route library.
 The script uses temporary build products for the receiving proofs.
-The replay covers 120 named declarations in 17 clients. It builds the
+The replay covers 163 named declarations in 23 clients. It builds the
 Collatz library, which is substantially larger than the standalone examples.
 You can omit `--fetch-cache` with the libraries already built.
 The replay is independent of the RH reconstruction, models and stamps.

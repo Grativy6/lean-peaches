@@ -2,6 +2,16 @@
 
 **What can you still tell from a record after some information has been lost?**
 
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All six experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+
+| Try this | What to watch for |
+| --- | --- |
+| [Six ways to 30](examples/prime-ribbons/README.md) | Two prime walks can have the same endpoint and signed area. Change the frame or retain one more bit. |
+| [How close is too close?](examples/prime-ribbons/MARGIN.md) | The same two marks can support either walk. With a new measurement the choice can become definite. |
+| [The moving bit](examples/clocks/SWITCH-FORK.md) | A smaller Collatz visitor is guaranteed. The right bit tells you which clock to use. |
+
+## The shortest example
+
 Someone hands you a slip with the number **9**. You both know the rule is `3x − y` and the original pair was one of these three.
 
 | Pair | Reading | Is y divisible by 3? | Is x even? |

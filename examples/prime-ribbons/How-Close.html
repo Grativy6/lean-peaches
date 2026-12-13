@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How close is too close? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183935;background:#f6f4ec;font:16px/1.47 system-ui,sans-serif;--ink:#075e50;--dim:#49645f;--orange:#a34419;--rule:#ced7ca}
+main{max-width:1090px;margin:auto;padding:24px clamp(14px,4vw,39px)}
+header,footer,.line,.legend,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #a8b7ae;padding-bottom:16px}header,.cap{color:var(--ink);font-weight:700;letter-spacing:.13em;font-size:11px;text-transform:uppercase}
+a{color:var(--ink);text-underline-offset:4px}h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.043em;font-weight:400;line-height:1.08}
+h1{font-size:clamp(40px,6vw,64px);margin:25px 0 11px}
+h2{font-size:30px;margin:5px 0 11px}.lead{max-width:79ch}.grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(280px,1fr);gap:16px;margin:23px 0 15px}
+section,aside{min-width:0;border-radius:18px;border:1px solid var(--rule);background:#fffefa;padding:clamp(15px,2.1vw,23px)}
+svg{display:block;width:100%;height:auto;margin:7px 0 0;touch-action:none;cursor:crosshair}
+.legend{justify-content:flex-start;font-size:13px;gap:8px 17px}
+.legend b:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px}.legend b:nth-child(1){color:var(--ink)}.legend b:nth-child(2){color:var(--orange)}.legend b:nth-child(3):before{border-radius:0;transform:rotate(45deg)}
+.hint,footer,small{font-size:13px;color:var(--dim)}.hint{margin:5px 0 14px}footer{margin:15px 0 3px}
+.controls{display:grid;gap:18px;margin:16px 0 6px}label{font-size:14px;font-weight:600}output{float:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+input{display:block;width:100%;accent-color:var(--ink);margin:8px 0 0;cursor:pointer}
+button{padding:9px 13px;color:var(--ink);font:600 13px/1.35 system-ui;border-radius:25px;border:1px solid #a6bab0;background:#fffefa;cursor:pointer}button:hover{background:#edf4e9}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.actions{justify-content:flex-start;gap:7px}.actions button:first-child{background:var(--ink);color:white}
+#outcome{border-top:1px solid var(--rule);margin-top:20px;padding-top:19px}
+.badge{font-size:13px;padding:5px 11px;border-radius:18px;background:#ffead9;color:var(--orange);font-weight:700}.badge.ok{background:#e0f2e5;color:var(--ink)}
+#account{font-size:15px;color:#40544e}
+.lower{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px 26px;align-items:center}
+.lower p{margin-top:6px;font-size:15px}
+.read{background:#f2f3ec;border-radius:12px;padding:15px;font-size:14px;font-variant-numeric:tabular-nums}
+.read .line{margin-bottom:6px}
+#shift{margin-top:6px;background:white}
+@media(max-width:740px){.grid,.lower{grid-template-columns:1fr}h1{margin-top:16px}.legend{gap:8px 12px}.controls{gap:16px}.actions{gap:6px}button{padding:8px 11px}.line{gap:7px}}
+.frames{margin-top:15px}.frames>p{max-width:80ch;margin-bottom:15px}.frames .controls{gap:12px;align-items:end;grid-template-columns:minmax(0,1fr) auto;margin-bottom:18px}
+.case{padding:14px 0 12px;display:grid;grid-template-columns:200px minmax(0,1fr) 150px;align-items:center;gap:6px 20px;border-top:1px solid var(--rule)}
+.case small{display:block}.case svg{margin:0;cursor:default;touch-action:auto}.case .badge{text-align:center;justify-self:end}
+@media(max-width:740px){.case{grid-template-columns:auto auto;gap:6px}.case svg{grid-row:2;grid-column:1/-1}.frames .controls{grid-template-columns:1fr}.frames button{justify-self:start}.case .badge{padding:5px 8px}}
+</style>
+<main>
+<header><span>Lean PEACHES · Prime ribbons</span><a href="Look-Again.html">Where to look ↗</a></header>
+<h1>How close is too close?</h1>
+<p class="lead">Two marks survive from a four-step walk. Between marks one and three the same prime appears twice. Half the displacement reveals its step, even when the drawing has shifted. What if the marks are a little off?</p>
+<div class="grid">
+<section>
+<div class="line"><span class="cap">Possible readings</span><span id="global" class="badge"></span></div>
+<svg id="plane" viewBox="-180 -108 360 216" role="img" aria-label="Two possible step vectors six units apart. Each disc covers readings compatible with one walk.">
+<defs><pattern id="mesh" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#cfd6c7"/></pattern></defs>
+<rect x="-180" y="-108" width="360" height="216" fill="url(#mesh)"/>
+<g stroke="#acb8ad" stroke-width=".7" stroke-dasharray="2 3"><path d="M-170 0H170 M0 -103V103"/></g>
+<circle id="left" cx="-57" cy="0" stroke="#096356" fill="#1b9d81" fill-opacity=".2" stroke-width="1.3"/>
+<circle id="right" cx="57" cy="0" stroke="#ad501b" fill="#ee923e" fill-opacity=".2" stroke-width="1.3"/>
+<circle cx="-57" cy="0" r="3" fill="#075e50"/><circle cx="57" cy="0" r="3" fill="#a34419"/>
+<g text-anchor="middle" font-size="10" font-family="system-ui" font-weight="700">
+<text x="-57" y="-10" fill="#075e50">3223</text><text x="57" y="-10" fill="#92340b">2332</text>
+</g>
+<path id="pin" fill="#142f30" stroke="#fff" stroke-width="1.1" d="M0 -6L6 0 0 6 -6 0Z"/>
+</svg>
+<div class="legend"><b>Step for 2</b><b>Step for 3</b><b>Reading</b></div>
+<p class="hint">Tap the plot or use the sliders. Each circle includes its edge.</p>
+<div class="actions">
+<button id="touch">Just touching</button><button id="clear">One fits</button><button id="overlap">Both fit</button><button id="miss">Neither fits</button>
+</div>
+</section>
+<aside>
+<div class="cap">Two steps · six units apart</div>
+<div class="controls">
+<label>Error per mark <output id="rv" for="radius"></output><input id="radius" type="range" min="0" max="10" value="6"></label>
+<label>Along the line <output id="xv" for="xx"></output><input id="xx" type="range" min="-12" max="12" value="0"></label>
+<label>Above the line <output id="yv" for="yy"></output><input id="yy" type="range" min="-8" max="8" value="0"></label>
+</div>
+<div id="outcome" aria-live="polite">
+<span class="cap">This reading</span>
+<h2 id="verdict"></h2><p id="account"></p>
+</div>
+</aside>
+</div>
+<section class="lower">
+<div><span class="cap">Lose the origin</span>
+<p>Slide the whole drawing seven units. Both horizontal marks move together. Subtract the first from the third and halve the difference. The answer stays put.</p>
+<p><small>The view centers the two candidate vectors at their midpoint and scales the distance between them to six. The horizontal axis follows their difference.</small></p></div>
+<div class="read"><div class="line"><span>Mark 1 / Mark 3</span><b id="marks"></b></div>
+<div class="line"><span>Half the horizontal change</span><b id="dx"></b></div>
+<button id="shift">Slide drawing +7</button></div>
+</section>
+<section class="frames">
+<div class="cap">CHARTER × GPPR　/　A new measurement</div>
+<h2>Does stretching the drawing help?</h2>
+<p>Here the error limit is one unit. Each bar shows a slice of the possible readings along the line through the two candidate steps. White dots mark the true steps. At the golden angle the first readings overlap.</p>
+<div class="controls">
+<label>Angle between steps <output id="deg" for="phase"></output><input id="phase" type="range" min="136" max="179" step="0.001" value="137.508"></label>
+<button id="golden">Golden angle</button>
+</div>
+<div id="cases"></div>
+<p><small>The frame change stretches the old uncertainty too. A fresh observation in frame 7 has a new one-unit error bound. Only that last comparison separates every valid pair. Values shown are rounded.</small></p>
+</section>
+<footer><span>Offline experiment · Known step vectors · Common translation</span><a href="MARGIN.md">Read the argument</a></footer>
+<p style="margin-top:1.3rem;font-size:14px"><a style="color:#075e50" href="../index.html">← All six experiments</a></p>
+</main>
+<script>
+'use strict';
+const at=id=>document.getElementById(id);
+let moved=false;
+function update(){
+ const [e,x,y]=['radius','xx','yy'].map(q=>Number(at(q).value));
+ for(const [q,val] of [['rv',e],['xv',x],['yv',y]]) at(q).value=val/2;
+ for(const q of ['left','right'])at(q).setAttribute('r',e*9.5);
+ at('pin').setAttribute('transform','translate('+(x*9.5)+' '+(-y*9.5)+')');
+ const a=(x+6)**2+y*y<=e*e,b=(x-6)**2+y*y<=e*e;
+ at('global').textContent=e<6?'All valid readings decide':e===6?'One shared point':'Some readings overlap';
+ at('global').classList.toggle('ok',e<6);
+ at('verdict').textContent=a?(b?'Both walks fit':'Only 3223 fits'):(b?'Only 2332 fits':'Neither walk fits');
+ at('account').textContent=a&&b?(e===6?'The discs touch here. The very same marks can come from either walk, even with the error limit respected.':'Each walk can produce these marks. The correct choice stays open.'):
+ (!a&&!b?'The marks fall outside both allowances. The stated error, the step vectors or the two-walk assumption needs another look.':
+ 'The reading fits only the step for '+(a?'2':'3')+'. '+(e>=6?'Other readings can still be ambiguous at this accuracy.':'At this accuracy the two discs are disjoint.'));
+ const first=moved?11:4;
+ at('marks').textContent=first+' / '+(first+x);at('dx').textContent=x/2;
+ at('shift').textContent=moved?'Slide drawing back':'Slide drawing +7';
+}
+function set(e,x,y){at('radius').value=e;at('xx').value=x;at('yy').value=y;update()}
+for(const id of ['radius','xx','yy'])at(id).oninput=update;
+for(const [id,p] of Object.entries({touch:[6,0,0],clear:[8,6,0],overlap:[8,0,0],miss:[4,0,6]}))at(id).onclick=()=>set(...p);
+at('shift').onclick=()=>{moved=!moved;update()};
+at('plane').onclick=ev=>{
+ const q=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(at('plane').getScreenCTM().inverse());
+ set(at('radius').value,Math.round(q.x/9.5),Math.round(-q.y/9.5));
+};
+function frames(angle){
+  const t=angle*Math.PI/180;
+  const dx=Math.cos(t)-Math.cos(2*t),dy=Math.sin(t)-Math.sin(2*t);
+  const d=Math.hypot(dx,dy),g=Math.hypot(-4*dx/3,2*dy);
+  at('deg').value=angle.toFixed(3)+'°';
+  at('cases').innerHTML=[
+    ['Measure in frame 3',d,1],
+    ['Redraw in frame 7',g,g/d],
+    ['Measure in frame 7',g,1]
+  ].map(([label,distance,limit])=>{
+    const ok=distance>2*limit;
+    const half=distance*25,r=limit*50;
+    const bar=(x,col)=>'<rect y="-7" height="14" x="'+(x-r)+'" width="'+(2*r)+'" rx="1" fill="'+col+'" fill-opacity=".55" stroke="'+col+'"/><circle r="3" fill="#fff" stroke="#172d30" cx="'+x+'"/>';
+    return '<div class="case"><div><b>'+label+'</b><small>Gap '+distance.toFixed(3)+' · Radius '+limit.toFixed(3)+'</small></div>'+
+      '<svg aria-hidden="true" viewBox="-205 -13 410 26"><path d="M-202 0H202" stroke="#b8c2b7"/>'+bar(-half,'#096356')+bar(half,'#ad501b')+'</svg>'+
+      '<span class="badge'+(ok?' ok':'')+'">'+(ok?'Separated':'Overlap')+'</span></div>';
+  }).join('');
+}
+function golden(){const angle=180*(3-Math.sqrt(5));at('phase').value=angle;frames(angle)}
+at('phase').oninput=()=>frames(+at('phase').value);
+at('golden').onclick=golden;
+golden();
+update();
+</script>
+</html>

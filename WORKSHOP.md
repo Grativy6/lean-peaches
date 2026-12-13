@@ -61,6 +61,22 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at visi
 
 The new keys default to `visitors`. The original subject of `clock.finish` remains `clock-lab`. An explicit lookup can bind that unchanged entry to this edition too. For mathematics, run the [separate Lean replay](examples/clocks/README.md#optional-proof-replay).
 
+## What survives a change of frame or clock?
+
+Open `examples/index.html` from an extracted checkout. [Prime ribbons](examples/prime-ribbons/README.md) follows the order of the factors of 30, 36 and 72. [How close is too close?](examples/prime-ribbons/MARGIN.md) lets the same reading support one, two or neither of the proposed walks. [The moving bit](examples/clocks/SWITCH-FORK.md) shows how a meeting can be certain while the visitor remains unknown.
+
+The [14 questions](reader/keystones/ribbons.json) point to Lean declarations. From the repository root, compare the following lookups.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief ribbon.remeasure
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record ribbon.overlap
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief climb.visit
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record climb.choice
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at ribbons visitor.moving
+```
+
+New entries default to `ribbons`. Unchanged entries retain their earlier checkpoints unless a reader explicitly selects a later manifest containing the same index. For formal verification, choose [the geometry replay](examples/prime-ribbons/README.md#replay) or [the separate clock replay](examples/clocks/README.md#optional-proof-replay).
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -85,4 +101,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/visitors.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/ribbons.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
