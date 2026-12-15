@@ -366,3 +366,64 @@ fn an_existing_clock_board_can_become_a_portable_replacement_question() {
     let failed = run(&flags);
     assert!(!failed.status.success() && failed.stdout.is_empty());
 }
+
+#[test]
+fn a_ledger_cannot_corroborate_its_own_source() {
+    let root = "../examples/two-readings";
+    let path = |file: &str| format!("{root}/{file}.json");
+    let board = path("board");
+    let send = |b: &str, q, id| ok(&["--send-receipt", b, q, id]);
+    let measure = |b: &str, q| ok(&["--receipt", b, q]);
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let tmp = std::env::temp_dir().join(format!("readings-{}-{nonce}", std::process::id()));
+    std::fs::create_dir(&tmp).unwrap();
+    let local = |name| tmp.join(name).to_str().unwrap().to_owned();
+    let prefix = local("prefix.json");
+    let packet = local("packet.json");
+    let vocab = local("vocabulary.json");
+    let mut table: Value = serde_json::from_slice(&std::fs::read(&board).unwrap()).unwrap();
+    table["states"].as_array_mut().unwrap().truncate(2);
+    json_file(Path::new(&prefix), &table);
+
+    let yes = send(&prefix, "match", "fresh");
+    json_file(Path::new(&packet), &yes);
+    json_file(Path::new(&vocab), &json!({
+        "profile": "clean-peaches.vocabulary/1",
+        "source_codebook": measure(&prefix, "match")["codebook_sha256"],
+        "destination_codebook": measure(&prefix, "second")["codebook_sha256"],
+        "destination_question": "second",
+        "answers_at": {"Is 17 prime?": {"yes":"yes", "no":"no"}}
+    }));
+    let translate = |b: &str| ok(&["--translate-on-board", b, &packet, &vocab]);
+    assert_eq!(translate(&prefix)["translation"]["destination_answer"], "yes");
+
+    let full: Value = serde_json::from_slice(&std::fs::read(&board).unwrap()).unwrap();
+    table["states"].as_array_mut().unwrap().push(full["states"][2].clone());
+    json_file(Path::new(&prefix), &table);
+    // The first two codebooks still fit on three rows. The prediction breaks on row 3.
+    assert_eq!(send(&prefix, "match", "copy"), yes);
+    let bad = run(&["--translate-on-board", &prefix, &packet, &vocab]);
+    assert!(!bad.status.success() && bad.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&bad.stderr).contains("row 3"));
+
+    assert_eq!(measure(&board, "second")["labels_needed"], 3);
+    for (id, answer) in [("fresh", "yes"), ("copy", "no"), ("missing", "open"), ("dissent", "no")] {
+        if id != "dissent" {
+            assert_eq!(send(&board, "match", id), yes);
+        }
+        let tagged = send(&board, "route", id);
+        if id == "copy" {
+            let fixture: Value = serde_json::from_slice(&std::fs::read(path("copy")).unwrap()).unwrap();
+            assert_eq!(tagged, fixture);
+        }
+        json_file(Path::new(&packet), &tagged);
+        let out = ok(&["--translate-on-board", &board, &packet, &path("route-to-second")]);
+        assert_eq!(out["translation"]["destination_answer"], answer);
+        assert_eq!(out["label"], send(&board, "second", id)["label"]);
+        assert_eq!(out["translation"]["checked_board"]["listed_states"], 4);
+        if answer == "no" {
+            assert_eq!(out["translation"]["return_at_this_reading"], "ambiguous");
+        }
+    }
+    std::fs::remove_dir_all(tmp).unwrap();
+}
