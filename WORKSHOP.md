@@ -90,6 +90,10 @@ python3 examples/point-and-ring/check.py
 
 The [14 fluid questions](reader/keystones/point-and-ring.json) use the `point-and-ring` checkpoint. The [proof replay](examples/point-and-ring/README.md#replay) uses a separate Mathlib environment. It checks the field, the budget and the information available to a receiver.
 
+## When a cap changes
+
+With cap 317 and total 137 all 69 splits give the same answer. At cap 318 the split matters. At 319 the answers agree again. [Try a different cap](examples/receipts/SEVENTEEN.md) or run `lean --run examples/receipts/Seventeen.lean` for the three cases. The standalone proof checks all 17 exceptional totals for this rule. It can also write a board or an input-specific question for the Rust reader.
+
 ## Send a few questions
 
 A person working on the swirl might need only two things. When does exterior energy peak? How much initial energy would a target delivery require? Save those two records together. From the repository root in a UTF-8 shell, choose a fresh filename.
@@ -133,4 +137,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/shelf.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/seventeen.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

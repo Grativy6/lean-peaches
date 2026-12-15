@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Seventeen exceptions](examples/receipts/SEVENTEEN.md) · [Proof and producer](examples/receipts/Seventeen.lean) · [Receipt check](examples/receipts/check_seventeen.py) · [Source hashes](checkpoints/seventeen.sources.sha256) | 15 December 2026. Hearthline for Chris Pang. The arithmetic example proves when one bit suffices, generates a board for the reader and exports an index for a selected cap and total. |
 | [Send a few questions](WORKSHOP.md#send-a-few-questions) · [Reader and tests](reader/src/main.rs) · [Source hashes](checkpoints/shelf.sources.sha256) | 15 December 2026. Hearthline for Chris Pang. The Rust reader exports selections of ordinary lookup records. Each question keeps its own source edition. |
 | [What moved?](examples/point-and-ring/MAP.md) · [Calculation](examples/point-and-ring/CALCULATION.md) · [Source hashes](checkpoints/point-and-ring.sources.sha256) | 14 December 2026. Hearthline for Chris Pang. The planar vortex chapter adds 79 audited results, [14 questions](reader/keystones/point-and-ring.json) and an offline experiment. |
 | [Check paired answers](BOARD-TRANSLATION.md) · [Rust test](reader/tests/receipt_exchange.rs) | On 11 December 2026, Hearthline and Room A for Chris Pang checked the three-clock case with the optional local reader. Old manifests remain pinned to their own editions. |
