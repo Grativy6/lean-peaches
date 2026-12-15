@@ -1,3 +1,5 @@
+pub(crate) mod retention;
+
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -10,6 +12,17 @@ struct State {
     id: String,
     reading: String,
     answers: BTreeMap<String, Value>,
+}
+
+impl State {
+    fn label(&self, question: &str) -> Result<&str, String> {
+        match self.answers.get(question) {
+            Some(Value::String(s)) => Ok(s.as_str()),
+            Some(Value::Null) => Err(format!("State '{}' marks '{question}' unanswered.", self.id)),
+            None => Err(format!("State '{}' omits the answer to '{question}'.", self.id)),
+            Some(_) => Err(format!("Use an exact text label for '{}' on state '{}'.", question, self.id)),
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -90,27 +103,7 @@ fn measured<'a>(board: &'a Board, question: &'a str) -> Result<Priced<'a>, Strin
         if !ids.insert(&state.id) {
             return Err(format!("State '{}' occurs twice.", state.id));
         }
-        let answer = match state.answers.get(question) {
-            Some(Value::String(s)) => s.as_str(),
-            Some(Value::Null) => {
-                return Err(format!(
-                    "State '{}' marks '{question}' unanswered.",
-                    state.id
-                ))
-            }
-            None => {
-                return Err(format!(
-                    "State '{}' omits the answer to '{question}'.",
-                    state.id
-                ))
-            }
-            Some(_) => {
-                return Err(format!(
-                    "Use an exact text label for '{}' on state '{}'.",
-                    question, state.id
-                ))
-            }
-        };
+        let answer = state.label(question)?;
         bins.entry(&state.reading)
             .or_default()
             .entry(answer)

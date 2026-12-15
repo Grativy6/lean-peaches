@@ -35,4 +35,38 @@ The [input](examples/receipts/unit-first.json) encodes step 3. The [map](example
 
 The test constructs both boards, checks the two codebook hashes, demonstrates the stale prediction, requires the rejection and checks the repair on each row. The Collatz Marks source of these values is [`CollatzMarks.RunPair.three_clocks`](https://github.com/Grativy6/lean-collatz/blob/e1ff1096243fedd957bd35b9bce845cf892d1ac6/CollatzMarks/ThreeClocks.lean#L124). Rust checks the relation in the supplied table. Mathematical replay, completeness outside this table and permission to act have separate evidence.
 
+## Can the receiver keep all earlier positives?
+
+Imagine sending just the reading 236201 from the table above. Someone who knew the original row could have said “yes by step 0.” Can a receiver with only 236201 preserve every such yes, while saying yes only when the target holds?
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --retain-on-board examples/receipts/three-clocks.json by-0 yes by-3 yes
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --retain-on-board examples/receipts/three-clocks.json by-0 yes by-42 yes
+```
+
+At step 3, rows 1 and 2 conflict. Row 1 passed the earlier test. Row 2 has the same reading but misses the selected target. At step 42 every row says yes, so a receiver can keep that earlier positive with the reading alone. Asking which row succeeded originally is a different question.
+
+Here is the entire comparison. For each distinct reading, mark whether **any** earlier row has the selected label, and whether **every** row has the target label.
+
+| Earlier positive exists | Target holds throughout | What a replacement can do |
+|---|---|---|
+| Yes | Yes | It must keep a positive here. |
+| Yes | No | There is no sound replacement that keeps every earlier positive. |
+| No | Yes | A positive is optional. |
+| No | No | The receiver cannot claim the target here. |
+
+The two labels are exact strings supplied by the caller. A label such as `open` can mean there was no verdict. This comparison does not decide the truth of an underlying claim. A missing or null answer stops the check. An earlier label with zero matches gives the explicit status `no_earlier_match`. The empty set of earlier successes can always be kept.
+
+The command accepts a board path or `-` for standard input, followed by the earlier question and its positive label, then the target question and its positive label. It groups the listed rows by reading. A conflict names one-based row numbers. The rows can coincide if the original positive itself lacks the selected target label.
+
+Append `--record` for a portable lookup under the key `board.retention`. The comparison includes the exact board digest, labels, match counts and the requirements per reading. The input rows stay on the sender's machine, but the grouped readings and labels are included in the output. Append `--chapter` instead to export the generated index. Saving that UTF-8 output as `retention.json` and using `--index retention.json --record board.retention` reproduces the direct record when the bytes match, including the final newline.
+
+The [general Lean theorem](CleanPeaches/Translation/Replacement.lean) says exactly when some readable replacement exists. The [three-row application](checks/Replacement.lean) checks the contrast between the two deadlines. The [Rust implementation](reader/src/receipts/retention.rs) performs a finite check and makes no claim about unlisted states.
+
+```sh
+lake build CleanPeaches.Translation
+lake env lean -DwarningAsError=true checks/Replacement.lean
+cargo test --locked --manifest-path reader/Cargo.toml retention
+```
+
 Developed for Chris Pang’s three-room lab on 11 December 2026. Room A supplied the board check. Hearthline supplied the three-clock example and command-line test.
