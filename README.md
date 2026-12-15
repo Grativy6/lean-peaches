@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [The stop you almost left out](examples/two-primes/CARRY.md) | The same seven modular readings can hide the first mistaken conclusion 54, 2,980 or 5,906 switches away. |
 | [When can you name both?](examples/two-primes/CHANGE.md) | At moves 18 through 20 every trip has a competing history. At 21 two new observations each have just one. |
 | [Who asked twice?](examples/two-primes/RETURN.md) | Two rounds each leave every source ambiguous. Together they identify six, if both visits concern the same source. |
 | [What gives away Seventeen?](examples/two-primes/README.md) | A reading leaves two possibilities. A new answer leaves six. Together they identify one source. [Add a third prime](examples/two-primes/THIRD.md) and try to color the triangle. |
@@ -93,6 +94,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/move-bounds.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/continuation.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

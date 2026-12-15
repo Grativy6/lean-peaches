@@ -1,0 +1,97 @@
+{
+  "chapter": "The stop you almost left out",
+  "origin": "Chris Pang’s prime workshop. Hearthline_Codex-Math and Room B.",
+  "revision": 1,
+  "entries": [
+    {
+      "key": "carry.stop",
+      "question": "Can the two cheapest different answers become misleading?",
+      "given": "The starting number was 30 or 39. Visit two was 30, 74, 85 or 106. Pay total absolute movement. Visit three is known to be 74.",
+      "answer": "Yes. At a total limit of 44 the old pair of rows would single out 30. Both starts fit the complete list.",
+      "limit": "The two-row result for finished histories still applies when there is no next visit.",
+      "source": "examples/two-primes/Carry.lean",
+      "declaration": "PrimeWorkshop.Carry.wrong_closure",
+      "evidence": "Check the cost of 39 to 74 to 74.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    },
+    {
+      "key": "carry.future",
+      "question": "How can a receiver test substitutions before seeing the next visit?",
+      "given": "Travel costs are nonnegative whole numbers, staying is free, and going directly costs no more than a detour. Keep a fixed answer on each row.",
+      "answer": "For each omitted row, ask whether retained rows can reach its endpoint by its paid cost with its own answer or with two distinct answers.",
+      "limit": "Necessity uses every single destination as a permitted future test. All continuations must be available on the same terms to all rows.",
+      "source": "examples/two-primes/Carry.lean",
+      "declaration": "PrimeWorkshop.Carry.future_iff",
+      "evidence": "Combine local_iff with future_iff for a comparison across all finite lists of stages.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    },
+    {
+      "key": "carry.minimum",
+      "question": "When does removing redundant rows reach a minimum?",
+      "given": "Travel costs are nonnegative whole numbers, staying is free, and going directly costs no more than a detour. Keep a fixed answer on each row. Distinct positions have positive travel cost. Every possible future destination can be tested.",
+      "answer": "The reducer reaches a list of minimum length among equivalent lists of this row type.",
+      "limit": "Length counts rows. It does not price bytes or preserve every tied name.",
+      "source": "CleanPeaches/Translation/MinimumRows.lean",
+      "declaration": "CleanPeaches.Continuation.optimal",
+      "evidence": "Each irredundant list imposes lower bounds at its endpoint and cost pairs.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    },
+    {
+      "key": "carry.stairs",
+      "question": "How many of the 16 rows are needed for visit two?",
+      "given": "At 108, signs +−−, Green then Quiet. Future named requests use the first then second schedules. Keep original rows and allow stopping earlier.",
+      "answer": "Two rows suffice to stop, three allow up to one further request and four allow up to two. The four also suffice indefinitely.",
+      "limit": "The question concerns the second source. Silence is observed.",
+      "source": "examples/two-primes/Staircase.lean",
+      "declaration": "PrimeWorkshop.Staircase.minimum_rows",
+      "evidence": "See retained_lists, two_now, three_enough and four_forever for attainment.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    },
+    {
+      "key": "carry.wait",
+      "question": "When does the seven-stop shortcut first fail?",
+      "given": "At signs −−− use Green then Quiet, keeping the second source as the question. For m at least 30 use the specified Green and Quiet rosters.",
+      "answer": "The two saved rows preserve the decision at every budget exactly while the remaining word makes fewer than 2m−6 switches from Quiet. The original m = 30 gives 54.",
+      "limit": "This concerns the three-way decision. A particular large budget can still give agreement past the first failure.",
+      "source": "examples/two-primes/Delay.lean",
+      "declaration": "PrimeWorkshop.Waiting.exact_switch",
+      "evidence": "Waiting.table counts the price of all remaining words by switch count.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    },
+    {
+      "key": "carry.delay",
+      "question": "Can one test length for this observation table certify the shortcut across the lifts?",
+      "given": "For k a nonnegative integer choose m = 30 + 1463k. Use the seven selected representatives with their paid travel distances.",
+      "answer": "No. The first failure has 54 + 2926k switches. At budget 219 + 11704k a missing row changes a unique result into an open one.",
+      "limit": "The source roster and travel costs change even though the modular observations stay fixed. A finite test for one fixed geometry is a different question.",
+      "source": "examples/two-primes/Lift.lean",
+      "declaration": "PrimeWorkshop.Waiting.arbitrary_delay",
+      "evidence": "Compare the same signal table entry by entry, then apply first_failure and at_failure.",
+      "tags": [
+        "continuation",
+        "visits",
+        "budget"
+      ]
+    }
+  ]
+}

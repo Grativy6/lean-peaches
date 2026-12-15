@@ -11,7 +11,9 @@ MODULES = ("CleanPeaches.Translation.Receipts", "CleanPeaches.Translation.Disclo
            "Eleven", "Sign", "Windows", "Corners", "Price", "Strip", "Exposure",
            "Triangle", "Sheets", "ReturnPath", "OneCoin", "Retries", "TwoMore", "Separate", "TwoVisits",
            "CleanPeaches.Translation.FirstDifferent", "Change", "Limits", "Gap",
-           "Preserved", "ChangingAnswers")
+           "Preserved", "ChangingAnswers", "CleanPeaches.Translation.Continuation",
+           "CleanPeaches.Translation.Trim", "CleanPeaches.Translation.MinimumRows",
+           "Carry", "ThirdCall", "Staircase", "Waiting", "Delay", "Lift")
 
 
 def main():

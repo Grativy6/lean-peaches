@@ -86,4 +86,4 @@ python3 -B examples/two-primes/change.py --board | python3 -B "$CLEAN/changes.py
 
 ## Open
 
-When a third visit is added, a route can be needed because of where it can go next. How far can we compress a partial route if later visits may still have to join it?
+The [continuation chapter](CARRY.md) follows an unfinished record. What changes if only certain kinds of future visits can be observed?
