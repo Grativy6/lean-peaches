@@ -90,6 +90,10 @@ python3 examples/point-and-ring/check.py
 
 The [14 fluid questions](reader/keystones/point-and-ring.json) use the `point-and-ring` checkpoint. The [proof replay](examples/point-and-ring/README.md#replay) uses a separate Mathlib environment. It checks the field, the budget and the information available to a receiver.
 
+## When evidence arrives
+
+[The caption problem](GAPS.md) uses a different question from the withdrawal example. A desk can list the facts that could change an answer in the future. If two desks share a definition of sufficient evidence, their lists can be combined without reconstructing either original history.
+
 ## One missing record
 
 [One byte for tomorrow](clients/intervals/README.md) starts with two different route lists. Their labels agree under any link losses and one named record withdrawal. A second withdrawal can give opposite answers. The example includes an offline page, an integer codec, Lean statements for the reduction and a local question export.
@@ -141,4 +145,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/intervals.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/gaps.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

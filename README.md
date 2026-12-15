@@ -62,6 +62,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 | Repeat the same decision after the cap changes | [One bit at 137](examples/receipts/SEVENTEEN.md) · [Standalone Lean file](examples/receipts/Seventeen.lean) |
 | Send two questions with their assumptions and limits | [Export a selection](WORKSHOP.md#send-a-few-questions) |
 | See what the evidence supports or leaves open | [The workshop](WORKSHOP.md) · [Lean definitions and proofs](CleanPeaches/Translation/Permits.lean) |
+| Find what could settle a question after a handoff | [Missing facts and future answers](GAPS.md) |
 | Keep earlier successes after a detail is lost | [Try two deadlines on the same reading](BOARD-TRANSLATION.md#can-the-receiver-keep-all-earlier-positives) |
 | Try a translation that breaks on the third case | [Check the board in Rust](BOARD-TRANSLATION.md) |
 | Change one input and send someone a checkable answer | [Interactive worksheet](clients/worksheet/README.md) · [Named receipts](NAMED-RECEIPTS.md) |
@@ -79,6 +80,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/intervals.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/gaps.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.
