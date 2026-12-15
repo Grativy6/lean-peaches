@@ -4,7 +4,7 @@
 
 ## Human notes
 
-On 13 December 2026 Chris Pang asked Hearthline to explore CHARTER, GOLD and GPPR and share the results. The examples can be inspected without an AI client. [All six experiments](../index.html) run locally.
+On 13 December 2026 Chris Pang asked Hearthline to explore CHARTER, GOLD and GPPR and share the results. The examples can be inspected without an AI client. [All experiments](../index.html) run locally.
 
 ## What to inspect
 

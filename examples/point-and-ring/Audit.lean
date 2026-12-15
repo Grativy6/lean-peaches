@@ -1,0 +1,96 @@
+import Memory
+import Paint
+import Passage
+import Lean
+
+/-! Public client of the observation, analytic and transport modules.
+Collect every exported theorem's transitive axioms. -/
+open Lean Elab Command in
+run_cmd do
+  let results := [
+    ``RingLab.positive,
+    ``RingLab.radial,
+    ``RingLab.speed,
+    ``RingLab.square,
+    ``RingLab.crest,
+    ``RingLab.unique,
+    ``RingLab.peak_price,
+    ``RingLab.tracer,
+    ``RingLab.ux,
+    ``RingLab.uy,
+    ``RingLab.vx,
+    ``RingLab.vy,
+    ``RingLab.pressure,
+    ``RingLab.laplace,
+    ``RingLab.width',
+    ``RingLab.timeFactor,
+    ``RingLab.navierStokes,
+    ``RingLab.cartesian,
+    ``RingLab.z_r,
+    ``RingLab.z_late,
+    ``RingLab.tail_zero,
+    ``RingLab.grad_zero,
+    ``RingLab.tail_r,
+    ``RingLab.grad_r,
+    ``RingLab.outside_integral,
+    ``RingLab.gradient_integral,
+    ``RingLab.kinetic,
+    ``RingLab.decay,
+    ``RingLab.initial,
+    ``RingLab.viscosity,
+    ``RingLab.one_time,
+    ``RingLab.collision,
+    ``RingLab.no_energy,
+    ``RingLab.with_speed,
+    ``RingLab.spin_open,
+    ``RingLab.sensor,
+    ``RingLab.with_sign,
+    ``RingLab.hidden,
+    ``RingLab.sample,
+    ``RingLab.ratio,
+    ``RingLab.signed_read,
+    ``RingLab.shear_density,
+    ``RingLab.traction,
+    ``RingLab.outward,
+    ``RingLab.shear_integral,
+    ``RingLab.balance,
+    ``RingLab.factor,
+    ``RingLab.sample_sign,
+    ``RingLab.begins,
+    ``RingLab.turning,
+    ``RingLab.painted,
+    ``RingLab.same_angle,
+    ``RingLab.example_max,
+    ``RingLab.fixed_strength,
+    ``RingLab.at_start,
+    ``RingLab.late,
+    ``RingLab.peak_fades,
+    ``RingLab.radius_limit,
+    ``RingLab.flat,
+    ``RingLab.fast_clock,
+    ``RingLab.initial_tail,
+    ``RingLab.four_diff,
+    ``RingLab.passage_rate,
+    ``RingLab.total_passage,
+    ``RingLab.cap,
+    ``RingLab.nothing_crosses_in_limit,
+    ``RingLab.fixed_circle,
+    ``RingLab.cost,
+    ``RingLab.bounded_family,
+    ``RingLab.same_movie,
+    ``RingLab.gate,
+    ``RingLab.live_below_threshold,
+    ``RingLab.unknown_spin,
+    ``RingLab.calibrated,
+    ``RingLab.dimmer,
+    ``RingLab.last_iff,
+    ``RingLab.records,
+    ``RingLab.initial_from_last,
+    ``RingLab.too_sparse]
+  for claim in results do
+    let deps ← collectAxioms claim
+    for ax in deps do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{claim} relies on {ax}"
+    logInfo m!"{claim} | {deps}"
+  logInfo m!"{results.length} named results checked."

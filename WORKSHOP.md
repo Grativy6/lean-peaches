@@ -75,7 +75,20 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record climb.c
 cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record-at ribbons visitor.moving
 ```
 
-New entries default to `ribbons`. Unchanged entries retain their earlier checkpoints unless a reader explicitly selects a later manifest containing the same index. For formal verification, choose [the geometry replay](examples/prime-ribbons/README.md#replay) or [the separate clock replay](examples/clocks/README.md#optional-proof-replay).
+These entries default to `ribbons`. Unchanged entries retain their earlier checkpoints unless a reader explicitly selects a later manifest containing the same index. For formal verification, choose [the geometry replay](examples/prime-ribbons/README.md#replay) or [the separate clock replay](examples/clocks/README.md#optional-proof-replay).
+
+## What moved?
+
+In [the plane swirl](examples/point-and-ring/README.md) a painted particle, the fastest ring and the energy beyond a fixed radius tell three different stories. Open `examples/point-and-ring/index.html` and compare **Outer peak** with **Ring at 2**. The [calculation](examples/point-and-ring/CALCULATION.md) follows the shear work across the circle.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief ring.turn
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record ring.point
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --brief ring.last
+python3 examples/point-and-ring/check.py
+```
+
+The [14 fluid questions](reader/keystones/point-and-ring.json) use the `point-and-ring` checkpoint. The [proof replay](examples/point-and-ring/README.md#replay) uses a separate Mathlib environment. It checks the field, the budget and the information available to a receiver.
 
 ## Check this edition
 
@@ -101,4 +114,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/ribbons.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/point-and-ring.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

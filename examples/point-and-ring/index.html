@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What moved? · Point and ring · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173635;--pine:#075e54;--muted:#4c6663;--rule:#ccd4c8;--peach:#ffb46f;--rust:#953d1c;--panel:#fffef9;--paper:#f6f5ee;--navy:#0b202b;--mint:#7de4cf}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:19px clamp(15px,4vw,46px) 39px}
+header,footer,.row,.line,.mini,.legend,.pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row,.line{justify-content:space-between}header,footer{padding:5px 0 17px;border-bottom:1px solid #b6c4ba}
+header,.cap,.eyebrow{font-size:11px;text-transform:uppercase;font-weight:740;letter-spacing:.13em;color:var(--pine)}
+header a{text-decoration:none}a{color:var(--pine);text-underline-offset:.22em}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(46px,6.4vw,72px)/1.06 Georgia,serif;letter-spacing:-.045em}
+h1{margin:19px 0 9px}h2{font-size:clamp(29px,3.4vw,39px);margin-bottom:9px}h3{font-size:17px;line-height:1.3}
+.lead{font-size:clamp(16px,1.62vw,19px);line-height:1.4;max-width:77ch;color:#34504d}
+.hero{margin:21px 0 14px;background:var(--navy);border-radius:21px;overflow:hidden;color:#fbf3df;box-shadow:0 6px 20px #1833340c}
+.twins{display:grid;grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0;padding:17px 0 12px;border-bottom:1px solid #364958}
+figure+figure{border-left:1px solid #364958}
+figcaption,.scale{margin:0 clamp(13px,2.4vw,25px)}
+figcaption{display:flex;gap:6px 15px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+figcaption strong{font:500 clamp(21px,2.3vw,26px)/1.15 Georgia,serif}
+figcaption span,.scale{color:#bed2d2;font-size:13px}
+canvas{width:100%;display:block;aspect-ratio:525/307}
+.scale{display:flex;gap:10px;align-items:center;justify-content:center}
+.scale i{height:6px;flex:1;max-width:185px;background:linear-gradient(90deg,#0b202b,#214257,#6b4b5c,#cb6741,#ffb250,#ffed9d);border-radius:5px;border:1px solid #88949855}
+.legend{justify-content:center;color:#d1deda;font-size:13px;padding:11px 14px;gap:9px 21px}
+.legend span:before{content:"";display:inline-block;margin-right:7px;vertical-align:middle;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.legend span:nth-child(2):before{border:1.4px dashed #e4e4d7;background:none;width:12px;height:12px}
+.legend span:nth-child(3):before{background:var(--peach);width:9px;height:9px;border-radius:0;transform:rotate(45deg)}
+button,input,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{font:650 14px/1.35 system-ui;color:var(--ink);border-radius:20px;background:white;border:1px solid #afc0b7;padding:8px 13px;min-height:37px}
+button:hover,select:hover{background:#e8efe6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c35e31;outline-offset:3px}
+button[aria-pressed=true],#play{background:var(--pine);color:white;border-color:var(--pine)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:19px;padding:clamp(15px,2vw,23px);margin:14px 0}
+.controls{padding-block:15px}.tick{display:flex;align-items:center;gap:16px;flex-wrap:wrap}#time{flex:1 1 160px;min-width:100px}
+#play{min-width:97px}input{accent-color:var(--pine)}
+output{font-weight:750;color:var(--pine)}#now{font-size:17px;min-width:100px}
+.mini{gap:7px}.well button{margin-top:10px;min-height:32px;font-size:13px}#budget,#spin{margin-top:8px}.mini button,.pills button{font-size:13px;padding:7px 12px}
+.grid{display:grid;gap:15px;grid-template-columns:1.15fr 1fr}
+.grid .panel{margin:0;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));margin:15px 0;gap:12px}
+.stat{padding:12px 16px;border-radius:13px;background:#e6ede5;min-width:0}
+.stat b{display:block;font:400 clamp(25px,2.7vw,34px)/1.25 Georgia,serif;color:var(--pine)}
+.stat small,.small,footer{font-size:13px;line-height:1.45;color:var(--muted)}
+.stat small{font-weight:590}
+.settings{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin-top:13px;border-top:1px solid var(--rule);padding-top:13px}
+.settings label,.label{display:flex;gap:9px;font-size:14px;font-weight:640;align-items:center;flex-wrap:wrap}.settings .pills{gap:5px}
+.settings .label{gap:4px 10px}.settings label:last-child{margin-left:auto}.settings select{font-size:13px;padding:7px 10px}
+#verdict{border-left:3px solid var(--pine);padding:2px 0 2px 12px;margin-top:12px;font-size:15px}
+.chart{width:100%;display:block;margin-top:5px}.chart text{font:13px system-ui;fill:var(--muted)}
+.line{font-size:15px;gap:8px;margin-top:8px;padding-bottom:8px;border-bottom:1px solid #e4e3da}
+.line b{color:var(--pine);overflow-wrap:anywhere}.first{margin-top:13px}
+.flag{display:inline-block;font-size:13px;font-weight:680;line-height:1.45;padding:5px 10px;background:#e0f0e4;color:#0d5548;border-radius:12px}
+.warn{color:var(--rust);background:#ffe7d1}.alert{color:var(--rust)}
+#gate{width:100%;margin:7px 0 0}#message{margin:12px 0 10px;font-size:15px}
+.intro{margin-top:25px;margin-bottom:16px}.intro p{max-width:83ch}
+#limit{background:#f5e7d4;border-color:#e7d1b9}
+.well{background:#faf6eb;border:1px solid var(--rule);padding:13px 15px;border-radius:14px;margin-top:14px}
+.well strong{color:var(--pine)}.well small{display:block;margin-top:6px}
+.pair{display:grid;gap:13px;grid-template-columns:1fr 1fr}.pair p{font-size:15px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin-top:12px}
+th,td{border-bottom:1px solid #cbbda7;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:12px;font-weight:650}
+tr.selected td{color:var(--pine);font-weight:750;background:#fff7e9}
+details{border-top:1px solid var(--rule);margin:21px 0 12px;padding-top:13px}
+summary{font-weight:650;color:var(--pine)}details p{max-width:81ch;margin-top:10px}
+footer{margin-top:25px;border-top:1px solid #b6c4ba;border-bottom:0;padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid,.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.settings label:last-child{margin-left:0}.tick{gap:11px}.mini{flex-basis:100%}.legend{font-size:12px}.grid .panel{margin:0}.stat b{font-size:29px}}
+@media(max-width:570px){main{padding:14px}header{font-size:10px}.hero{margin-top:17px;border-radius:14px}.twins{grid-template-columns:1fr}figure+figure{border-left:0}figure{padding:11px 0 8px}figcaption span,.scale{font-size:12px}.legend{gap:5px 12px;justify-content:start}#time{order:1;flex-basis:100%}.mini{order:2;gap:5px}.mini button{padding:7px 9px}#play{min-width:79px}.tick{justify-content:space-between}.stat{padding:9px 12px}.stat b{font-size:25px}.stat small{font-size:12px}.stats{gap:8px}.settings{gap:11px}.chart text{font-size:15px}th,td{font-size:12px}.row{gap:5px}h1{font-size:44px}.settings label{justify-content:space-between}#verdict{font-size:14px}}
+</style>
+<main>
+<header><a href="../index.html">← Lean PEACHES</a><span>07　 /　 Fluid motion</span></header>
+<h1>What moved?</h1>
+<p class="lead">The brightest ring grows. The mint dot stays on its original orbit. Both views show the same swirl, with two different ways of assigning brightness to speed.</p>
+<div class="hero">
+<div class="twins">
+<figure><figcaption><strong>Fixed scale</strong><span id="level"></span></figcaption>
+<canvas id="raw" width="1050" height="614" aria-label="Speed shown against a fixed reference. The orange diamond follows the maximum speed."></canvas>
+<div class="scale"><span>0</span><i></i><span>0.3033</span></div></figure>
+<figure><figcaption><strong>Rescaled per frame</strong><span id="factor"></span></figcaption>
+<canvas id="auto" width="1050" height="614" aria-label="The same speed divided by this frame’s peak. The ring stays bright even as the energy falls."></canvas>
+<div class="scale"><span>0</span><i></i><span id="top"></span></div></figure>
+</div>
+<div class="legend"><span>Marked fluid particle</span><span>Fixed radius 2</span><span>Fastest radius</span></div>
+</div>
+<section class="panel controls" aria-label="Simulation controls">
+<div class="tick">
+<button id="play">▶ Play</button>
+<output id="now" for="time">t = 3</output>
+<input id="time" type="range" min="0" max="8" step="any" value="3" aria-label="Time from zero to eight">
+<div class="mini">
+<button id="begin">Start</button>
+<button id="turn">Outer peak</button>
+<button id="reach">Ring at 2</button>
+<button id="reset">Reset</button>
+</div>
+</div>
+<div class="settings">
+<div class="label">Starting C at a = 2 <span class="pills" role="group" aria-label="Strength at original width"><button data-k="1" aria-pressed="true">+1</button><button data-k="2" aria-pressed="false">+2</button><button data-k="-1" aria-pressed="false">−1</button></span></div>
+<label>Squeeze at fixed energy
+<select id="startWidth" aria-label="Initial squared width"><option value="2">a = 2</option><option value="0.5">a = 0.5</option><option value="0.125">a = 0.125</option><option value="0.03125">a = 0.03125</option></select></label>
+<button id="csv">Save readings ↓</button>
+</div>
+<div id="verdict"></div>
+</section>
+<div class="stats" aria-live="off">
+<div class="stat"><small>Fastest radius R</small><b id="peakR"></b></div>
+<div class="stat"><small>Peak speed V</small><b id="peakV"></b></div>
+<div class="stat"><small>Energy left</small><b id="left"></b></div>
+<div class="stat"><small>Energy dissipated</small><b id="spent"></b></div>
+</div>
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">The energy outside radius 2</div>
+<h2>What crossed the circle?</h2>
+<p>Faster inner layers pull on slower outer layers. This transfers energy across the dashed circle even though the radial fluid velocity is zero.</p>
+<svg viewBox="0 0 460 199" class="chart" role="img" aria-label="Energy outside the fixed radius as a fraction of initial total energy. The crest arrives after the outer energy peaks.">
+<path d="M79 23H443M79 92H443M79 161H443" fill="none" stroke="#d7d8ce"/>
+<g id="chartLabels"></g><path id="fill" fill="#deede3"/>
+<path id="curve" fill="none" stroke="#176f5e" stroke-width="2.8"/>
+<path id="turnMark" stroke="#ab5220" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path id="reachMark" stroke="#375775" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path id="cursor" stroke="#285c51" stroke-width="1.5"/>
+<circle id="pin" r="5" fill="#166659" stroke="#fffef9" stroke-width="1.8"/></svg>
+<p id="timing" class="small"></p>
+<div class="line first"><span>Energy outside</span><b id="exterior"></b></div>
+<div class="line"><span>Viscous power entering</span><b id="incoming"></b></div>
+<div class="line"><span>Power lost outside</span><b id="lost"></b></div>
+<div class="line"><span>Net rate outside</span><b id="net"></b></div>
+<p class="small" id="budget"></p></section>
+<section class="panel">
+<div class="eyebrow">The observer</div>
+<h2>What can you recover?</h2>
+<p>Choose a speed threshold. The detector sees raw speed, before the color scaling. The pictures above keep showing the mathematical field.</p>
+<div class="row first"><label for="gate">Minimum peak speed</label><output id="cut" for="gate"></output></div>
+<input id="gate" type="range" min="0.005" max="0.16" step="0.005" value="0.02">
+<div class="row first"><strong>Right now</strong><span id="seen" class="flag"></span></div>
+<p id="message"></p>
+<div class="well">
+<h3>If we remember the last detection</h3>
+<p id="lastSeen"></p>
+<small id="recover" class="small"></small><button id="fade" hidden>Go to last detection</button>
+</div>
+<p class="small first">This ideal recorder observes continuously from the start. Changing a setting replays history. A last photograph can miss the actual crossing.</p>
+<div class="line first"><span>Signed vertical speed at (1, 0)</span><b id="sensor"></b></div>
+<p id="spin" class="small"></p>
+</section>
+</div>
+<section class="panel" id="limit">
+<div class="eyebrow">The point limit</div>
+<h2>How much gets past radius 2?</h2>
+<div class="pair">
+<div><p>Keep the starting energy fixed and reduce a. The last column bounds the fraction of the starting energy that can ever cross this circle by viscous work. Try this at t = 3 and compare the two pictures above.</p>
+<p class="small first">The bound is 3a²/r⁴ for any fixed r &gt; 0. At a fixed positive time the limiting velocity is zero everywhere. The limiting field has no unique fastest circle.</p></div>
+<div><table><thead><tr><th scope="col">a</th><th scope="col">|C|</th><th scope="col">Crosses</th><th scope="col">Bound</th></tr></thead><tbody id="limitRows"></tbody></table>
+<p class="small first">The lifetime totals stay the same as you move the time slider.</p></div>
+</div>
+</section>
+<details><summary>What was supplied before the first picture?</summary>
+<p>An oriented Euclidean plane, a center, a clock, unit density, viscosity ν = ½ and an already moving fluid. The strength here is C = k a / 2. Switching k changes the experiment. Squeezing a holds the starting energy fixed for that k.</p>
+<p>The marker starts on the initial crest. Its radius stays fixed, its angle is computed from the exact path, and the pale trail shows its turn without magnification. The other markings are guides. The two speed images by themselves carry no direction.</p>
+<p>In these model units energy is per unit depth. The ring labels refer to a speed maximum. The outer peak is the maximum of the energy in the whole exterior. The time slider uses a linear clock. The graph rescales its vertical axis for each starting width.</p>
+<p>The CSV includes a radial speed profile for each displayed time sample, raw speeds, saturation and normalization factors and detector readings. It also includes the exact turnover, arrival and cutoff times when they lie in the displayed interval. Numbers in the browser are rounded approximations.</p>
+</details>
+<footer><span>Christopher Daniel Pang with Hearthline · Point and ring</span><span><a href="README.md">Proof guide</a>　<a href="check.py">Numerical checks</a>　<a href="../index.html">All experiments</a></span></footer>
+<noscript>This interactive page needs JavaScript. The proof guide and standalone numerical checks are also available.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const π=Math.PI, e=Math.E, maxV=1/Math.sqrt(4*e), widths=[2,.5,.125,.03125];
+let k=1,fresh=true,playing=false,raf=0,when=0,base=0,current=3;
+const num=(x,d=5)=>x===0?'0':Math.abs(x)<10**(1-d)?x.toExponential(3):String(Number(x.toFixed(d)));
+const percent=(v,d=3)=>num(100*v,d)+'%';
+const width=()=>Number($('startWidth').value), cutoff=()=>Number($('gate').value);
+function state(t,a=width(),strength=k,δ=cutoff()){
+  const C=strength*a/2, s=a+2*t, R=Math.sqrt(s/2), V=Math.abs(C)*R*Math.exp(-.5)/s**2;
+  const E0=π*strength**2/32, E=E0*(a/s)**2, z=8/s;
+  const area=E*(1+z)*Math.exp(-z), loss=4*E/s;
+  const inside=loss*z*z*Math.exp(-z), outside=loss*(1+z+z*z/2)*Math.exp(-z);
+  const net=inside-outside;
+  const q=a/2, phi=C*(Math.exp(-q/s)-Math.exp(-q/a))/(2*q);
+  const sensor=C*Math.exp(-1/s)/s**2;
+  const leaveWidth=Math.cbrt(C*C/(2*e*δ*δ));
+  const leave=(leaveWidth-a)/2, turn=(8/(1+Math.sqrt(3))-a)/2, arrival=(8-a)/2;
+  return {a,t,C,s,R,V,E0,E,area,inside,outside,net,phi,sensor,turn,arrival,leave,leaveWidth,
+    dot:Math.sqrt(q),seen:V>=δ||t===leave,δ};
+}
+function cost(a){
+ const z=8/a;
+ return 3*a*a/16*(1-Math.exp(-z)*(1+z+z*z/2+z**3/6));
+}
+const palette=[[11,32,43],[33,66,87],[107,75,92],[203,103,65],[255,178,80],[255,237,157]];
+function paint(i){
+ let z=5*Math.min(1,Math.max(0,i)),j=Math.min(4,Math.floor(z));
+ return palette[j].map((v,i)=>Math.round(v+(palette[j+1][i]-v)*(z-j)));
+}
+const rgb=Array.from({length:1025},(_,i)=>'rgb('+paint(i/1024).join(',')+')');
+function draw(canvas,d,limit){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,m=Math.min(w/2,h/2)/3.52;
+ ctx.save();ctx.translate(w/2,h/2);ctx.fillStyle='#0b202b';ctx.fillRect(-w/2,-h/2,w,h);
+ const g=ctx.createRadialGradient(0,0,0,0,0,7*m);
+ for(let j=0;j<=640;j++){
+   const r=j*7/640, v=Math.abs(d.C)*r*Math.exp(-r*r/d.s)/d.s**2;
+   g.addColorStop(j/640,rgb[Math.min(1024,Math.round(v/limit*1024))]);
+ }
+ ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);
+ function ring(r,c,dash=[],l=1.6){ctx.beginPath();ctx.arc(0,0,m*r,0,2*π);ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke();ctx.setLineDash([])}
+ ctx.strokeStyle='#eff5e050';ctx.lineWidth=1.25;
+ ctx.beginPath();ctx.moveTo(-m*3.26,0);ctx.lineTo(m*3.26,0);ctx.moveTo(0,-m*3.26);ctx.lineTo(0,m*3.26);ctx.stroke();
+ for(const r of [1,2,3]){
+   ctx.beginPath();ctx.moveTo(m*r,-6);ctx.lineTo(m*r,6);ctx.stroke();
+   ctx.save();ctx.font='600 25px system-ui';ctx.fillStyle='#f9f1df';ctx.textAlign='center';ctx.shadowColor='#06181c';ctx.shadowBlur=5;ctx.lineWidth=3;ctx.strokeStyle="#10263788";ctx.strokeText(r,m*r,32);
+   ctx.fillText(r,m*r,32);ctx.restore();
+ }
+ ring(d.dot,'#0a25325e',[],4);ring(d.dot,'#9ff8daaa');
+ ring(2,'#09192366',[11,9],5);ring(2,'#f3f2dc',[11,9],2.4);
+ const mid=2.43, front=mid+d.phi;
+ const point=(a,r)=>[m*r*Math.cos(a),-m*r*Math.sin(a)];
+ ctx.strokeStyle='#054938';ctx.lineWidth=7;
+ ctx.beginPath();ctx.arc(0,0,m*d.dot,-mid,-front,d.phi>0);ctx.stroke();
+ ctx.strokeStyle='#b6ffeb';ctx.lineWidth=3.5;ctx.stroke();
+ ctx.fillStyle='#86f4d4';ctx.strokeStyle='#112f34';ctx.lineWidth=4;
+ ctx.beginPath();ctx.arc(...point(front,d.dot),10,0,2*π);ctx.fill();ctx.stroke();
+ ctx.save();ctx.translate(...point(-.79,d.R));ctx.rotate(π/4);ctx.fillStyle='#ffbf72';ctx.fillRect(-9,-9,18,18);ctx.strokeRect(-9,-9,18,18);ctx.restore();
+ ctx.fillStyle='#f9e9d0';ctx.beginPath();ctx.arc(0,0,2.9,0,2*π);ctx.fill();
+ ctx.restore();
+}
+let clockKey=0,peak=1;
+function chart(d){
+ const x=t=>79+364*t/8, y=height=>161-138*height/peak;
+ if(clockKey!==d.a){
+  clockKey=d.a;
+  const high=state(d.turn);
+  peak=high.area/high.E0*1.14;
+  const line=Array.from({length:401},(_,j)=>{
+    const row=state(j/50);
+    return (j?'L':'M')+x(row.t).toFixed(3)+' '+y(row.area/row.E0).toFixed(3)
+  }).join('');
+  $('fill').setAttribute('d',line+'L443 161H79Z');$('curve').setAttribute('d',line);
+  $('chartLabels').innerHTML=[0,2,4,6,8].map(b=>'<text x="'+x(b)+'" y="182" text-anchor="middle">'+b+'</text>').join('')+
+    [0,.5,1].map(b=>'<text x="71" y="'+(y(b*peak)+4)+'" text-anchor="end">'+(b*100*peak).toFixed(peak<.01?4:1)+'%'+'</text>').join('')+
+    '<text x="'+x(d.turn)+'" y="15" fill="#994423">peak</text><text x="'+x(d.arrival)+'" y="15" text-anchor="middle">ring arrives</text><text x="20" y="182">t</text>';
+  $('turnMark').setAttribute('d','M'+x(d.turn)+' 20V161');
+  $('reachMark').setAttribute('d','M'+x(d.arrival)+' 20V161');
+  $('timing').textContent='Share of all starting energy. Outer peak at t = '+num(d.turn,4)+'. The ring arrives at t = '+num(d.arrival,5)+'.';
+ }
+ $('cursor').setAttribute('d','M'+x(d.t)+' 23V161');$('pin').setAttribute('cx',x(d.t));$('pin').setAttribute('cy',y(d.area/d.E0))
+}
+function render(t=current){
+ current=Math.max(0,Math.min(8,t));const d=state(current);
+ $('time').value=String(current);$('now').value='t = '+num(current,4);
+ draw($('raw'),d,maxV);draw($('auto'),d,d.V);chart(d);
+ $('level').textContent=d.V>maxV+1e-12?'Clipped above 0.3033':'Same scale at every time';
+ $('factor').textContent='Gain ×'+num(maxV/d.V,3);
+ $('top').textContent=num(d.V,6);
+ $('peakR').textContent=num(d.R,4);$('peakV').textContent=num(d.V,6);
+ $('left').textContent=percent(d.E/d.E0);$('spent').textContent=percent(1-d.E/d.E0);
+ $('verdict').textContent='C = '+num(d.C)+'. The particle stays at radius '+num(d.dot)+'. It has turned '+num(Math.abs(d.phi)*180/π,2)+'° '+(d.C>0?'counterclockwise':'clockwise')+'. The fastest radius has grown by a factor of '+num(d.R/d.dot,3)+'.';
+ $('exterior').textContent=num(d.area,7);$('incoming').textContent=num(d.inside,7);
+ $('lost').textContent=num(d.outside,7);$('net').textContent=Math.abs(d.t-d.turn)<1e-10?'0 at the peak':(d.net>0?'+':'')+num(d.net,7);
+ $('budget').textContent='Total energy '+num(d.E,7)+' of '+num(d.E0,7)+' at the start.';
+ $('cut').value=d.δ.toFixed(3);
+ $('seen').textContent=d.seen?'Detected at R = '+num(d.R,4):'Undetected';
+ $('seen').classList.toggle('warn',!d.seen);
+ $('message').textContent=d.seen?'This record gives a radius. The radius alone cannot set the strength or direction.':'There is still motion. The raw peak is below the threshold, even if the rescaled ring looks bright.';
+ $('lastSeen').textContent=d.leave<0?'This run never reached the cutoff.':d.t<d.leave?'The crest is still visible. Its last detection has yet to occur.':'Last seen at t = '+num(d.leave,6)+', R = '+num(Math.sqrt(d.leaveWidth/2),6)+'.';
+ const aSaved=d.leaveWidth-2*d.leave;
+ const startEnergy=2*π*e*d.δ*d.δ*(d.leaveWidth/2)**3/(aSaved*aSaved);
+ $('fade').hidden=d.leave<0||d.leave>8;
+ $('recover').textContent=d.leave>=0&&d.t>=d.leave?'Initial energy from the crossing and known viscosity ≈ '+num(startEnergy,7)+'. Both signs still fit.':'With known viscosity the exact final time and radius can recover starting energy.';
+ $('sensor').textContent=(d.sensor>=0?'+':'')+num(d.sensor,7);
+ $('spin').textContent='This signed measurement resolves the turn. Try +1 and −1. The two brightness maps stay the same.';
+ return d;
+}
+function settings(){
+ $('limitRows').innerHTML=widths.map(a=>'<tr class="'+(a===width()?'selected':'')+'"><td>'+a+'</td><td>'+num(Math.abs(k)*a/2,6)+'</td><td>'+percent(cost(a),5)+'</td><td>'+percent(3*a*a/16,5)+'</td></tr>').join('');
+ render();
+}
+function stop(){cancelAnimationFrame(raf);playing=false;$('play').textContent='▶ Play'}
+function frame(now){
+ if(!playing)return;
+ render(base+(now-when)/2600);
+ if(current>=8)stop();else raf=requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+ if(playing){stop();return}
+ if(current>=8||fresh)render(0);
+ fresh=false;
+ when=performance.now();base=current;playing=true;$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(frame)
+}
+function seek(t){stop();fresh=false;render(t)}
+$('begin').onclick=()=>seek(0);
+$('fade').onclick=()=>seek(state(0).leave);
+$('turn').onclick=()=>seek(state(0).turn);
+$('reach').onclick=()=>seek(state(0).arrival);
+$('time').oninput=()=>seek(+$('time').value);
+$('gate').oninput=()=>render();
+$('startWidth').onchange=()=>{stop();settings()};
+for(const btn of document.querySelectorAll('[data-k]'))btn.onclick=()=>{
+ stop();k=Number(btn.dataset.k);for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',b===btn);settings()
+};
+$('reset').onclick=()=>{stop();fresh=true;current=3;$('startWidth').value='2';$('gate').value='0.02';document.querySelector('[data-k="1"]').click()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function csvTable(){
+ const now=state(current);
+ const times=new Set([current,now.turn,now.arrival,...Array.from({length:81},(_,i)=>i/10)]);
+ if(now.leave>=0&&now.leave<=8)times.add(now.leave);
+ const rows=['a,nu,C,t,r,raw_speed,raw_scale_max,clipped,normalizer_V,normalized_speed,R,E,E_out_r2,power_r2,loss_out_r2,dye_radius,dye_angle,cutoff,detected'];
+ for(const t of Array.from(times).sort((a,b)=>a-b)){
+  const d=state(t);
+  const radii=new Set([d.R,...Array.from({length:81},(_,j)=>j/10)]);
+  for(const r of Array.from(radii).sort((a,b)=>a-b)){
+   const v=Math.abs(d.C)*r*Math.exp(-r*r/d.s)/d.s**2;
+   rows.push([d.a,.5,d.C,d.t,r,v,maxV,Number(v>maxV),d.V,v/d.V,d.R,d.E,d.area,d.inside,d.outside,d.dot,d.phi,d.δ,Number(d.seen)].join(','));
+  }
+ }
+ return rows.join('\n')+'\n'
+}
+$('csv').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([csvTable()],{type:'text/csv'}));
+ const link=document.createElement('a');link.href=url;link.download='ring-a'+width()+'-C'+k*width()/2+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+settings();
+</script>
+</html>

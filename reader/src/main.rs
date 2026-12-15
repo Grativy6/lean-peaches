@@ -26,6 +26,7 @@ const CHAPTERS: &[(&str, &str)] = &[
     ("clock-lab.json", include_str!("../keystones/clock-lab.json")),
     ("visitors.json", include_str!("../keystones/visitors.json")),
     ("ribbons.json", include_str!("../keystones/ribbons.json")),
+    ("point-and-ring.json", include_str!("../keystones/point-and-ring.json")),
 ];
 
 // An unchanged record keeps its first released subject. A pair can choose another
@@ -42,6 +43,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("clock-lab", include_str!("../../checkpoints/clock-lab.sources.sha256")),
     ("visitors", include_str!("../../checkpoints/visitors.sources.sha256")),
     ("ribbons", include_str!("../../checkpoints/ribbons.sources.sha256")),
+    ("point-and-ring", include_str!("../../checkpoints/point-and-ring.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -493,6 +495,7 @@ mod tests {
                     "clock-lab.json" => CHECKPOINTS[8],
                     "visitors.json" => CHECKPOINTS[9],
                     "ribbons.json" => CHECKPOINTS[10],
+                    "point-and-ring.json" => CHECKPOINTS[11],
                     other => panic!("Missing first released subject for {other}"),
                 };
                 assert_eq!(record["checkpoint"]["file"], format!("checkpoints/{name}.sources.sha256"));
@@ -512,6 +515,31 @@ mod tests {
         assert_ne!(a["checkpoint"]["sha256"], b["checkpoint"]["sha256"]);
         assert!(select("fixed-quadric", "content.box-scale").is_err());
         assert!(select("missing", "chart.label").is_err());
+    }
+
+    #[test]
+    fn ring_questions_preserve_the_ribbons_edition() {
+        let record = |args: &[&str]| -> Value {
+            let text = run(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap();
+            serde_json::from_str(&text).unwrap()
+        };
+        for (key, declaration) in [
+            ("ring.motion", "RingLab.navierStokes"),
+            ("ring.turn", "RingLab.example_max"),
+            ("ring.point", "RingLab.bounded_family"),
+            ("ring.last", "RingLab.initial_from_last"),
+        ] {
+            let new = record(&["--record", key]);
+            assert_eq!(new["entry"]["declaration"], declaration);
+            assert_eq!(new["checkpoint"]["file"], "checkpoints/point-and-ring.sources.sha256");
+            assert!(run(&["--record-at".into(), "ribbons".into(), key.into()]).is_err());
+        }
+        let old = record(&["--record", "ribbon.area"]);
+        let adopted = record(&["--record-at", "point-and-ring", "ribbon.area"]);
+        assert_eq!(old["checkpoint"]["file"], "checkpoints/ribbons.sources.sha256");
+        assert_eq!(old["entry"], adopted["entry"]);
+        assert_eq!(old["index_sha256"], adopted["index_sha256"]);
+        assert_ne!(old["checkpoint"], adopted["checkpoint"]);
     }
 
     #[test]
