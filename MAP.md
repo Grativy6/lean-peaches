@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [When a copy counts](examples/remainders/ORIGINALS.md) · [Prime-only inputs](examples/remainders/prime-only/README.md) · [The distance behind 54](examples/two-primes/distance/README.md) · [Source hashes](checkpoints/originals.sources.sha256) | 15 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Minimum original witnesses, source withdrawals, small tests and geometry. |
 | [One more power](examples/remainders/README.md) · [Proof map](examples/remainders/MAP.md) · [Source hashes](checkpoints/remainders.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Prime depth, calculated remainder records and the classification of safe numeric changes. |
 | [Unfinished trips](examples/two-primes/CARRY.md) · [Theorem](CleanPeaches/Translation/MinimumRows.lean) · [Source hashes](checkpoints/continuation.sources.sha256) | 15 December 2026, Hearthline_Codex-Math and Room B for Chris. Minimum rows under common future travel and an arbitrarily delayed first error. |
 | [When can you name both?](examples/two-primes/CHANGE.md) · [Compact lists](CleanPeaches/Translation/FirstDifferent.lean) · [Source hashes](checkpoints/move-bounds.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Exact earlier, current and joint bounds on the scheduled board and a general merge result. |

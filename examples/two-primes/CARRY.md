@@ -2,6 +2,8 @@
 
 [**Try the switches**](waiting.html) · [Proof map](MAP.md) · [Six questions](carry.json) · [Earlier two-visit experiment](CHANGE.md)
 
+[The distance behind 54](distance/README.md) · [Try Four threads](distance/index.html) · [What if a source leaves?](../remainders/ORIGINALS.md)
+
 A courier started at 30 or 39. At the second visit they could have been at 30, 74, 85 or 106. A move costs its length. We want to know **where the courier started**, even when later visits are added.
 
 These are the actual possibilities at signs +−+, Green then scheduled silence on the [three-prime board](RETURN.md). Now suppose we learn the third stop was 74.

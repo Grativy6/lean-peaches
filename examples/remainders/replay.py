@@ -7,10 +7,12 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+TILES = ('Cutoff', 'Answers', 'Pair', 'Crossing', 'Upgrade', 'Sparse', 'Table', 'Block')
 MODULES = ("CleanPeaches.Translation.FirstDifferent", "CleanPeaches.Translation.Continuation",
            "CleanPeaches.Translation.Residue", "CleanPeaches.Translation.ResidueTravel",
            "CleanPeaches.Translation.ResidueMinimum", "CleanPeaches.Translation.ResidueUse",
-           "NextPower", "Shape", "Transfer", "PrimeTest", "Audit")
+           "NextPower", "Shape", "Transfer", "PrimeTest", "Originals", "Cover", "Loss",
+           "Classes", "Copies", "Sources", "OriginalTravel", *TILES, "Audit")
 
 
 def main():
@@ -25,6 +27,8 @@ def main():
         env["LEAN_PATH"] = os.pathsep.join([tmp,search])
         for name in MODULES:
             root = ROOT if name.startswith("CleanPeaches.") else HERE
+            if name in TILES:
+                root = HERE / "prime-only"
             rel = Path(*name.split("."))
             out = Path(tmp) / rel.with_suffix(".olean")
             out.parent.mkdir(parents=True,exist_ok=True)

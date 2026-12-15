@@ -1,0 +1,121 @@
+{
+  "chapter": "After the sixth tile",
+  "revision": 1,
+  "origin": "Room A for Chris Pang, 15 December 2026. Independent extension of the published remainder record. Natural inputs at one fixed observation. Each question returns empty, forced with its value, or open.",
+  "entries": [
+    {
+      "key": "small.cutoff",
+      "question": "How many old primes could matter for a new answer?",
+      "given": "Every natural input is allowed, the new question takes at most q values, and every old prime verdict is available.",
+      "answer": "If the new verdict can always be read, the old primes up to q already suffice. The remainder at a prime q can need q itself.",
+      "limit": "The bound is on prime size. It says nothing about the number of original rows or the cost of establishing that the rule works.",
+      "source": "examples/remainders/prime-only/Answers.lean",
+      "declaration": "PrimeWorkshop.Small.small_iff",
+      "tags": [
+        "remainders",
+        "question",
+        "cutoff"
+      ],
+      "route": {
+        "guard": "One fixed observation, all finite lists and a finite output alphabet.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Check the actual allowed roster before dropping a prime above q."
+      }
+    },
+    {
+      "key": "small.pair",
+      "question": "What is the smallest type of failure to look for?",
+      "given": "All natural inputs are allowed. The old reviewer sees verdicts at any specified family of remainder moduli.",
+      "answer": "If a new question is unsupported, two entries versus the same two plus a third already witness a failure. The entries can repeat.",
+      "limit": "No bound on the numerical size of the entries follows.",
+      "source": "examples/remainders/prime-only/Pair.lean",
+      "declaration": "PrimeWorkshop.Small.pair_iff",
+      "tags": [
+        "remainders",
+        "question",
+        "pair"
+      ],
+      "route": {
+        "guard": "An unrestricted natural domain lets an answer class fill an arithmetic progression.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Recheck if a candidate history is missing from the roster."
+      }
+    },
+    {
+      "key": "small.sparse",
+      "question": "Can two entries always expose a mistake on a restricted roster?",
+      "given": "Only inputs 1, 2, 3 and 6 are admitted. Ask whether an entry equals 2.",
+      "answer": "Adding 2 to 1, 3 and 6 changes the new answer from no to open. It preserves every old prime verdict. Adding 2 to any pair of those three changes a prime verdict.",
+      "limit": "The prime-product construction gives examples requiring arbitrarily many distinct entries to hide the addition of 1.",
+      "source": "examples/remainders/prime-only/Sparse.lean",
+      "declaration": "PrimeWorkshop.Small.no_bound",
+      "tags": [
+        "remainders",
+        "question",
+        "sparse"
+      ],
+      "route": {
+        "guard": "Tests run only on allowed source numbers. The prime-product theorem uses a family of different rosters.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Reopen if intermediate numbers or information about multiplicity is available."
+      }
+    },
+    {
+      "key": "small.repeat",
+      "question": "Can the first six positions certify a repeating rule?",
+      "given": "Repeat 012310 from input 0. For every prime, record a forced residue or the fact that several fit.",
+      "answer": "Inputs 5 and 6 give only label 0. Adding 7 makes it open. The original prime verdicts are unchanged. All subsets limited to the first six pass.",
+      "limit": "The first-block result is finite enumeration. Lean checks the particular failure across the repeat.",
+      "source": "examples/remainders/prime-only/Block.lean",
+      "declaration": "PrimeWorkshop.Small.seam",
+      "tags": [
+        "remainders",
+        "question",
+        "repeat"
+      ],
+      "route": {
+        "guard": "The next block is known to repeat and all natural inputs are allowed.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Check the period promise independently if the next labels have not been specified."
+      }
+    },
+    {
+      "key": "small.wave",
+      "question": "Can the wave 0,1,2,1 use only the earlier prime verdicts?",
+      "given": "Compare second-source lists 54, 62 and 54, 62, 68. They agree on every prime.",
+      "answer": "No. After the wave the first list forces 2 modulo 3, while the other list remains open. The full published record sees their periods 8 and 2.",
+      "limit": "This does not contradict the wave theorem for records retaining all prime powers.",
+      "source": "examples/remainders/prime-only/Block.lean",
+      "declaration": "PrimeWorkshop.Small.wave68",
+      "tags": [
+        "remainders",
+        "question",
+        "wave"
+      ],
+      "route": {
+        "guard": "The observer has discarded the powers above the first.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Keep or reopen the old modulo 4 decision before using the wave."
+      }
+    },
+    {
+      "key": "small.upgrade",
+      "question": "Could the old prime verdicts support every modulus after a numeric edit?",
+      "given": "Apply the same natural-valued function to every input before asking the new remainder. Require a guarantee on every finite list of natural numbers.",
+      "answer": "Exactly when the function depends only on parity. Constants are included.",
+      "limit": "An affine transformation works with all moduli on both sides. Prime-only input has less information.",
+      "source": "examples/remainders/prime-only/Upgrade.lean",
+      "declaration": "PrimeWorkshop.Small.upgraded_iff",
+      "tags": [
+        "remainders",
+        "question",
+        "upgrade"
+      ],
+      "route": {
+        "guard": "Only the original prime verdicts, empty flag and rule are supplied.",
+        "guard_origin": "input domain and observation model in the named theorem",
+        "reopen": "Reopen if other old answers, a bounded input set, or only some new moduli matter."
+      }
+    }
+  ]
+}

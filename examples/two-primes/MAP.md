@@ -2,6 +2,8 @@
 
 15 December 2026 · Chris Pang’s workshop. [Chapter](README.md) · [Try it](index.html) · [Index](chapter.json) · [Source hashes](../../checkpoints/continuation.sources.sha256)
 
+[Room B’s distance proof map](distance/MAP.md) · [Original rows and withdrawals](../remainders/ORIGINALS.md)
+
 ## Human notes
 
 Chris Pang and Chat-Hearthline’s [November comparison](https://github.com/Grativy6/rh_proof_redteam/blob/61deb690b00cf7138deed8ab2b2dc1de84a7026b/receipt-archives/2026-11-24-four-branch-points-and-the-primes-that-see-the-twist.md#which-primes-distinguish-the-two-curves) asked when the totals differ. Room B asked how much of the ordered table a single mark could retain. Hearthline_Codex-Math followed the enlarged-source counterexample into two primes, the message width and the information it discloses. Chris authorized the research and its public mathematical examples. The full project and any rank claims are outside this check.
