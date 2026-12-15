@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next power · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15343c;--muted:#445e61;--green:#006752;--blue:#20569a;--red:#9d3521;--edge:#bfcec6}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f7f4e9;color:var(--ink)}
+main{max-width:1010px;margin:auto;padding:22px clamp(13px,4vw,46px) 38px}
+header,footer,.line,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #9caeaa}header b{font-size:18px}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,5.5vw,58px);margin:24px 0 12px}
+h2{font-size:clamp(24px,3vw,31px)}
+p{margin:9px 0;max-width:72ch;color:var(--muted)}
+.intro{font-size:17px}
+button,select{background:#fffefa;color:inherit;font:600 15px system-ui;cursor:pointer;border:1px solid #96a8a0;min-height:40px;border-radius:9px;padding:8px 13px}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d77a43;outline-offset:3px}
+button:hover,select:hover{border-color:var(--green)}
+button.active{background:var(--ink);color:white}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:21px 0 16px}
+label{font-size:15px;font-weight:650}select{margin-left:6px}
+.buttons{justify-content:start;gap:7px}
+.layout{display:grid;grid-template-columns:.92fr 1.18fr;gap:14px}
+section{min-width:0;border-radius:17px;padding:clamp(14px,2vw,23px);border:1px solid var(--edge);background:#fffefa}
+.label{font-size:11px;letter-spacing:.14em;color:var(--green);font-weight:750;text-transform:uppercase}
+#rows{display:grid;gap:9px;margin:15px 0}
+.row{cursor:pointer;border:1px solid #abc5b8;border-radius:12px;background:#eff6f0;display:grid;grid-template-columns:25px 1fr;gap:10px;padding:12px;align-items:center;min-width:0}
+.row:has(input:not(:checked)){background:transparent;border-style:dashed;color:#546468}
+.row input{accent-color:var(--green);height:20px;width:20px;margin:0}
+.row strong{font:650 clamp(15px,2vw,22px) ui-monospace,monospace;overflow-wrap:anywhere;display:block}
+.row small{font-weight:500;font-size:13px}
+.rule{padding-top:10px;border-top:1px solid var(--edge);font-size:14px}
+#eq{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#checks{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#checks b{font-size:14px;margin-bottom:2px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-radius:10px;padding:11px;text-align:left;position:relative;background:#e7f1ee;color:#0a5e4d;border:1px solid #b6cfc7;min-width:0;overflow-wrap:anywhere}
+.tile.bad{background:#fbe6dc;border-color:#e2af94;color:var(--red)}
+.tile[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
+.tile span{font-size:13px;font-weight:600}
+.tile strong{font-size:19px;font-family:ui-monospace,monospace}
+#result{margin:14px 0;background:var(--ink);color:white;padding:18px clamp(15px,2.5vw,25px);border:none}
+#result .label{color:#9ce5c9}#result h2{margin-top:5px;color:#ffcea0}
+#result p{color:#e1eceb}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:7px 4px;border-bottom:1px solid #416067}
+td:last-child,th:last-child{text-align:right}
+td:nth-child(2){font-family:ui-monospace,monospace}
+td{overflow-wrap:anywhere}.omitted{color:#ffc098}
+summary{font-weight:700;cursor:pointer}details{padding:12px 0;border-top:1px solid var(--edge);margin-top:15px}
+footer{font-size:14px;color:var(--muted);padding-top:8px}
+@media(max-width:665px){.layout{grid-template-columns:1fr}.controls{gap:9px}button,select{padding:7px 10px;font-size:14px}select{margin-left:4px}main{padding-top:14px}header{font-size:14px}.intro{font-size:16px}.row{padding:8px 12px}td,th{font-size:13px}.tile{padding:10px}.row strong{font-size:17px}.tile strong{font-size:17px}#checks b{font-size:13px}table{table-layout:fixed}th:nth-child(2){width:48%}}
+.row strong.long{font-size:clamp(12px,4.28vw,14px)}
+@media(max-width:460px){
+ #result.wide table,#result.wide tbody{display:block}
+ #result.wide thead{display:none}
+ #result.wide tr{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-bottom:1px solid #416067;padding:8px 0}
+ #result.wide td{border:none;padding:3px 0}#result.wide td:first-child:before{content:"Row "}
+ #result.wide td:nth-child(2){order:2;grid-column:1/-1}
+ #result.wide td:last-child:before{content:"Remainder "}
+}
+</style>
+<main>
+<header><b>🍑 Lean PEACHES</b><a href="../index.html">Workshop</a></header>
+<h1>One more power</h1>
+<p class="intro">Two rows give the same verdicts as the full list for every prime. Raise the exponent by one. Each omitted row now has a test that exposes its absence.</p>
+<div class="controls">
+<label>Rows<select id="n"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Depth <i>k</i><select id="k"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div class="buttons"><button id="two">Keep two</button><button id="all">Keep all</button><button id="reset">Reset</button></div>
+</div>
+<div class="layout">
+<section>
+<div class="line"><span class="label">Choose what travels</span><b id="score"></b></div>
+<div id="rows"></div>
+<p class="rule" id="eq"></p>
+</section>
+<section>
+<div class="label">Does the saved list give the full verdict?</div>
+<div id="checks"></div>
+<p class="rule" id="outside"></p>
+<p>Choose a tile to see every remainder. The left column shows the roster primes at depth <i>k</i>. The right uses the same primes one level higher.</p>
+</section>
+</div>
+<section id="result" aria-live="polite">
+<div class="label" id="test"></div>
+<h2 id="out"></h2>
+<p id="why"></p>
+<table><thead><tr><th>Row</th><th>Value</th><th>Remainder</th></tr></thead><tbody id="cells"></tbody></table>
+</section>
+<details><summary>Where did the numbers come from?</summary>
+<p>Let M be the product of the displayed primes. Row p has value Mᵏ × (M / p). At depth k, every row has a factor of every displayed prime at least k times. For any other prime, the rows for 2 and 3 already disagree. Their difference has no outside prime factor.</p>
+<p>At depth k + 1, the row named p is the only one missing another factor of p. Every other row gives zero modulo pᵏ⁺¹. Restoring that row reopens the answer. Two rows are optimal through depth k. Every original row is needed one level later, even on arbitrarily large rosters.</p>
+<p>A verdict means no candidate, one particular remainder, or several possible remainders. The row count measures original witnesses. A separate arithmetic record can retain all those decisions in two integers. It cannot reconstruct which witnesses occurred.</p></details>
+<footer><span>Exact integer arithmetic · Offline</span><a href="README.md">Proof and reproduction ↗</a></footer>
+<noscript>Read README.md for the hand calculation.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pool=[2n,3n,5n,7n,11n,13n];
+let primes,vals,M,k,saved,selected;
+function answer(xs,m){
+ if(!xs.length)return 'no fit';
+ const remainders=new Set(xs.map(x=>x%m));
+ return remainders.size===1?'remainder '+[...remainders][0]:'open';
+}
+function inspect(i,j){
+ selected=[i,j];const power=k+j,p=primes[i],m=p**BigInt(power);
+ const held=vals.filter((_,n)=>saved[n]);
+ const full=answer(vals,m), short=answer(held,m);
+ $('test').textContent='Prime '+p+' · exponent '+power+' · modulo '+m;
+ $('out').textContent='Saved — '+short+'　/　Full — '+full;
+ $('why').textContent=!held.length?'The absence of rows supplies no answer.':
+   power===k?'Every value includes this factor at least '+k+' time'+(k===1?'':'s')+'.':
+   'Only the row for '+p+' gives a nonzero remainder here. '+(saved[i]?'It is present.':'It was left out.');
+ $('result').classList.toggle('wide',String(vals[0]).length>12);
+ $('cells').innerHTML=vals.map((v,n)=>'<tr class="'+(saved[n]?'':'omitted')+'"><td>'+primes[n]+(saved[n]?'':' · out')+'</td><td>'+v+'</td><td>'+v%m+'</td></tr>').join('');
+ document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.id===i+'-'+j));
+}
+function refresh(){
+ const held=vals.filter((_,i)=>saved[i]);
+ $('score').textContent=held.length+' of '+vals.length;
+ $('eq').textContent='M = '+primes.join(' × ')+' = '+M+'. Each row holds M raised to '+k+', multiplied by M divided by the row’s prime.';
+ const outside=[7n,11n,13n,17n][primes.length-3];
+ $('outside').textContent='One prime outside the roster · '+outside+'. Saved — '+answer(held,outside)+'. Full — '+answer(vals,outside)+'.';
+ $('checks').innerHTML='<b>Depth '+k+'</b><b>Depth '+(k+1)+'</b>';
+ for(let i=0;i<primes.length;i++)for(let j=0;j<2;j++){
+   const m=primes[i]**BigInt(k+j), ok=answer(vals,m)===answer(held,m);
+   const el=document.createElement('button');el.className='tile'+(ok?'':' bad');el.dataset.id=i+'-'+j;
+   el.innerHTML='<strong>'+primes[i]+'<sup>'+(k+j)+'</sup> = '+m+'</strong><span>'+(ok?'✓ Same':'× Changed')+'</span>';
+   el.onclick=()=>inspect(i,j);$('checks').appendChild(el);
+ }
+ $('two').classList.toggle('active',saved.every((ok,i)=>ok===(i<2)));
+ $('all').classList.toggle('active',saved.every(Boolean));
+ inspect(...selected);
+}
+function setup(all=false){
+ primes=pool.slice(0,+$('n').value); k=+$('k').value;
+ M=primes.reduce((a,b)=>a*b,1n);vals=primes.map(p=>M**BigInt(k)*(M/p));
+ saved=vals.map((_,i)=>all||i<2);selected=[primes.length-1,1];$('rows').replaceChildren();
+ vals.forEach((v,i)=>{
+  let lab=document.createElement('label');lab.className='row';
+  lab.innerHTML='<input type="checkbox"><div><strong class="'+(String(v).length>13?'long':'')+'">'+v+'</strong><small>Row for prime '+primes[i]+'</small></div>';
+  const input=lab.firstElementChild;input.checked=saved[i];input.onchange=()=>{saved[i]=input.checked;selected=[i,1];refresh()};
+  $('rows').appendChild(lab);
+ });
+ refresh();
+}
+$('n').onchange=$('k').onchange=$('two').onclick=()=>setup();
+$('all').onclick=()=>setup(true);$('reset').onclick=()=>{$('k').value='1';$('n').value='3';setup()};setup();
+</script></html>
