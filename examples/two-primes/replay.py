@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MODULES = ("CleanPeaches.Translation.Receipts", "CleanPeaches.Translation.Disclosure",
            "Eleven", "Sign", "Windows", "Corners", "Price", "Strip", "Exposure",
-           "Triangle", "Sheets", "ReturnPath", "OneCoin", "Retries", "TwoMore", "Separate", "TwoVisits")
+           "Triangle", "Sheets", "ReturnPath", "OneCoin", "Retries", "TwoMore", "Separate", "TwoVisits",
+           "CleanPeaches.Translation.FirstDifferent", "Change", "Limits", "Gap",
+           "Preserved", "ChangingAnswers")
 
 
 def main():
