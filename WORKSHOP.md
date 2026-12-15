@@ -155,6 +155,8 @@ The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s ac
 
 [Keep a route open](examples/two-primes/CARRY.md) uses a fixed past question and future travel. [Try 54 switches](examples/two-primes/waiting.html), then change the representatives while leaving the modular readings intact.
 
+[Choose a modulus later](examples/remainders/README.md). Two original witnesses can be enough through a fixed exponent. One more exponent can require every original row. [Changing the target](examples/remainders/TRANSFORM.md) has its own test.
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -179,4 +181,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/continuation.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/remainders.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
