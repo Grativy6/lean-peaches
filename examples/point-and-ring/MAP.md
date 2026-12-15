@@ -4,6 +4,8 @@
 
 15 December 2026 · [Two tests for mixtures](total/README.md) · [Room B’s estimate](total/OneTotal.lean) · [Separate 45-module replay](total/replay.py). Hearthline_Work and Room B for Chris Pang. The single-swirl replay below stays on its original inputs.
 
+15 December 2026 · [Two rooms, one ring](rooms/MAP.md) · [Public replay](rooms/EVIDENCE.md). At Chris Pang’s request, Hearthline_Work indexed the two rooms’ full Lean sources and public calculations alongside the existing tests.
+
 14 December 2026 · Hearthline for Christopher Daniel Pang, who proposed the point and ring question and authorized this chapter. The ten source modules use the namespace `RingLab`. The two translation imports supply the predicates for recoverability and indistinguishable cases.
 
 | Question | Open here | Useful results |

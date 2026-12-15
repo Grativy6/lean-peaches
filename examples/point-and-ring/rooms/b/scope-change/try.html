@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can label 122 still tell us?</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#173537,#f2f7ee);--muted:light-dark(#4d5f60,#c0cccc);--line:light-dark(#bdcfc8,#576a66);
+--page:light-dark(#f7f6ee,#122222);--paper:light-dark(#fff,#203031);--teal:light-dark(#006259,#89ead3);--rust:light-dark(#93421d,#ffb493);
+font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,780px);margin:auto;padding:clamp(14px,4vw,32px)}
+nav,footer,.strip,.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+nav,.flow{justify-content:space-between}nav,footer,small,.sub{font-size:.865rem;color:var(--muted)}
+a,summary{color:var(--teal);text-underline-offset:3px}
+h1{font:normal clamp(1.94rem,5vw,3rem)/1.07 Georgia,serif;letter-spacing:-.033em;margin:18px 0 10px}
+p{margin:0 0 14px}h2,label{font-size:.98rem;font-weight:600;margin:0}
+button,select{font:inherit;background:var(--paper);color:inherit;border-radius:8px;
+border:1px solid var(--line);padding:6px 10px;min-height:44px;cursor:pointer}
+select{display:block;margin-top:4px;width:100%;font-weight:400}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper));box-shadow:inset 0 -3px var(--teal)}
+button small{display:block;font-size:.75rem}
+button[aria-pressed=true] small{color:var(--teal);font-weight:650}
+#steps{gap:6px;margin:16px 0 8px}
+#steps button{font-size:.91rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:5px 0 12px}
+.picks button{padding:6px 2px;font-variant-numeric:tabular-nums;font-size:.95rem}
+#people{grid-template-columns:repeat(3,1fr)}
+#new{margin-top:4px;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input{width:19px;height:19px;accent-color:var(--teal);margin:0}
+article{margin:10px 0;padding:15px;background:var(--paper);border-radius:12px}
+#status{color:var(--teal);font-size:1.23rem;font-weight:570}
+#status[data-result="open"]{color:var(--rust)}
+#numbers{font-size:.91rem;margin-top:6px;font-variant-numeric:tabular-nums}
+#why{margin:9px 0 0}
+details{margin-top:10px;border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.875rem;table-layout:fixed}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+#note{margin:11px 0 0}footer{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+@media(max-width:495px){.cols{grid-template-columns:1fr;gap:8px}#steps button{font-size:.84rem;flex:auto;padding:5px 6px}.strip{gap:4px}
+article{padding:12px}.flow{gap:3px 9px}nav{gap:4px}.picks button{font-size:.88rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　FOUR PRESSURE LINKS</span><a href="README.md">The result</a></nav>
+<h1>What can label 122 still tell us?</h1>
+<p>Three people supplied records. Even after any one person leaves, the old report still shows two separate turns, 1–1 and 2–2. It can hide a longer turn, 1–2. Exactly 8,000 original logs fit.</p>
+<div id="steps" class="strip" role="group" aria-label="Worked examples">
+<button id="then">Old clock</button><button id="later">Shift by two</button><button id="solo">Alice alone</button>
+</div>
+<div class="cols">
+<label>Common time shift<select id="clock"></select></label>
+<label>Ignore a turn everywhere<select id="skip"></select></label>
+</div>
+<div class="flow"><h2>Pressure readings to keep</h2><small id="arrow"></small></div>
+<div class="picks" id="pressure" role="group" aria-label="Keep pressure readings"></div>
+<h2>Whose turns count?</h2>
+<div class="picks" id="people" role="group" aria-label="Count original contributors"></div>
+<label id="new"><input type="checkbox" id="add">Supply a new eligible turn spanning 1–2</label>
+<article aria-live="polite">
+<div class="flow"><span id="status"></span><small id="pair"></small></div>
+<div id="numbers"></div>
+<p id="why"></p>
+</article>
+<details>
+<summary>Show compatible original logs</summary>
+<p id="note" class="sub">Each column is one possible log. The added turn is separate. These examples cannot identify who submitted the original evidence.</p>
+<table id="witness"></table>
+</details>
+<p class="sub">Yes means the retained bounds force the reference swirl. Bounds use the actual times on the selected clock. Counts describe possibilities, without probabilities.</p>
+<footer><a href="clock.md">What the clock changes</a><a href="sources.md">Using the old answers</a><a href="MAP.md">Checks</a></footer>
+</main>
+<script>
+const id=x=>document.getElementById(x);
+const names=["Alice","Ben","Cara"],times=[0,1,3,7,15],edges=[];
+const shifts=[0,2,4,6,8,12,14], map=new Map();
+for(const off of shifts)id("clock").add(new Option(off?"+"+off:"Original times",off));
+id("skip").add(new Option("None",0));
+for(let i=0;i<4;i++)for(let j=i+1;j<=4;j++){
+  const f=1<<edges.length,name=(i+1)+"–"+j;
+  edges.push({i,j,f,name,mask:(1<<j)-(1<<i)});
+  id("skip").add(new Option(name,f));
+  if(j>i+1)map.set(times[j]-1-2*times[i],{i,j,f});
+}
+const eligible=Array.from({length:8},()=>new Map());
+let num=0;
+function record(log,exampleOnly=false){
+ for(let g=0;g<8;g++){
+   const pool=log.reduce((bits,v,i)=>bits|((g>>i&1)?v:0),0);
+   if(!eligible[g].has(pool))eligible[g].set(pool,{n:0,log});
+   if(!exampleOnly)eligible[g].get(pool).n++;
+ }
+ if(!exampleOnly)num++;
+}
+[[17,17,17],[19,19,19],[1,17,17],[16,17,17]].forEach(row=>record(row,true));
+const both=(a,b)=>((a|b)&17)===17;
+for(let a=1;a<=31;a++)for(let b=1;b<=31;b++)if(both(a,b))
+ for(let c=1;c<=31;c++)if(both(a,c)&&both(b,c))record([a,b,c]);
+if(num!==8000)throw Error("Unexpected number of original logs");
+let up=1,group=7;
+const pressure=[],people=[];
+function make(holder,handler){
+ const b=document.createElement("button");b.type="button";
+ b.addEventListener("click",handler);id(holder).append(b);return b;
+}
+for(let j=0;j<4;j++)pressure.push(make("pressure",()=>{up^=1<<j;paint()}));
+for(let j=0;j<3;j++)people.push(make("people",()=>{group^=1<<j;paint()}));
+function toggle(b,label,on){
+ b.setAttribute("aria-pressed",String(Boolean(on)));
+ b.textContent=label;const s=document.createElement("small");s.textContent=on?"In":"Out";b.append(s);
+}
+function result(offset,ignored,present,owners,added){
+ const jump=map.get(offset);
+ function succeeds(g){
+  const v=(g|added)&~ignored;
+  if(!offset)return edges.some(e=>(v&e.f)&&(present&e.mask)===e.mask);
+  if(!(present>>jump.i&1))return false;
+  let seen=1<<jump.i;
+  for(const e of edges)if((e.f&v)&&(seen>>e.i&1))seen|=1<<e.j;
+  return !!(seen>>jump.j&1);
+ }
+ let yes=0,match=null,miss=null;
+ for(const [g,item] of eligible[owners]){
+    if(succeeds(g)){yes+=item.n;if(!match&&item.n)match=item.log}
+    else if(!miss&&item.n)miss=item.log;
+ }
+ return {yes,no:num-yes,match,miss};
+}
+function showLogs(match,miss){
+ const t=id("witness");t.replaceChildren();
+ const logs=[["Yes",match],["No",miss]].filter(a=>a[1]);
+ const labels=v=>edges.filter(e=>e.f&v).map(e=>e.name).join(", ");
+ const write=(tag,values)=>{const row=t.insertRow();for(const text of values){
+   const cell=document.createElement(tag);cell.textContent=text;row.append(cell)
+ }};
+ write("th",["Source",...logs.map(a=>a[0])]);
+ for(let i=0;i<3;i++)write("td",[names[i],...logs.map(a=>labels(a[1][i]))]);
+}
+function paint(){
+ const off=+id("clock").value,ignored=+id("skip").value,added=id("add").checked?2:0;
+ pressure.forEach((b,j)=>toggle(b,"Time "+(times[j]+off),up>>j&1));
+ people.forEach((b,j)=>toggle(b,names[j],group>>j&1));
+ const jump=map.get(off);
+ id("arrow").textContent=jump?"Possible jump "+(times[jump.i]+off)+" → "+(times[jump.j]+off):"Each reading advances one link";
+ const {yes,no,match,miss}=result(off,ignored,up,group,added);
+ const verdict=yes===0?"no":no===0?"yes":"open";
+ id("status").dataset.result=verdict;
+ id("status").textContent={yes:"Certain yes",no:"Certain no",open:"Still open"}[verdict];
+ id("pair").textContent=group===7?"All original sources":group===0?"No original source":"Selected original sources";
+ id("numbers").textContent=yes.toLocaleString("en-US")+" logs say yes　·　"+no.toLocaleString("en-US")+" say no";
+ let why=verdict==="open"?"Two compatible logs give opposite answers. The old label alone cannot decide this case.":
+  verdict==="yes"?"Every compatible log gives a return path.":"No compatible log gives a return path.";
+ if(off===2&&up===1&&group===7&&ignored===1){
+   why=added?"The new turn returns from 5 to 2. Together with the pressure at 2 it closes the loop.":
+    "Pressure at 2 jumps to 5. The turn from 5 to 3 falls short. An unreported 5 to 2 return could close the loop.";
+ }else if(!off&&ignored===1&&up===1){
+   why="Only pressure at 0 remains. The return on 1–1 is ignored, and 1–2 would also need the next pressure.";
+ }else if(!off&&!ignored&&up===1&&group===1&&!added){
+   why="At least two people supplied the first turn. The old report cannot tell us whether Alice was one of them.";
+ }
+ id("why").textContent=why;
+ showLogs(match,miss);
+}
+function preset(offset,owners,skip){
+ up=1;group=owners;id("clock").value=offset;id("skip").value=skip;id("add").checked=false;paint();
+}
+id("then").onclick=()=>preset(0,7,1);
+id("later").onclick=()=>preset(2,7,1);
+id("solo").onclick=()=>preset(0,1,0);
+for(const el of ["clock","skip","add"])id(el).onchange=paint;
+preset(2,7,1);
+</script>
+</body>
+</html>

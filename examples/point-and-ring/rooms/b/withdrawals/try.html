@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break the clock loop · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf8f1;--panel:#fffefa;--ink:#142d37;--faint:#526670;--line:#d5dcd8;--a:#106856;--b:#943e13;--wash:#d9eee5}
+@media(prefers-color-scheme:dark){:root{--bg:#112125;--panel:#192d31;--ink:#f0f3e7;--faint:#b4c6c6;--line:#3d5458;--a:#8adeca;--b:#ffb882;--wash:#1a423c}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,40px)}h1,h2{line-height:1.15;margin:0;font-weight:500;font-family:Georgia,serif}
+h1{font-size:clamp(34px,6vw,50px);margin:10px 0}h2{font-size:clamp(22px,4vw,30px)}
+p{max-width:73ch;margin:8px 0 16px}.top{color:var(--a);font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+fieldset{margin:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);min-inline-size:0}
+legend{font-weight:600;padding:0 8px}label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}
+input{height:20px;width:20px;accent-color:var(--a);flex:none}input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}.controls{display:grid;gap:6px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-family:system-ui}
+.mark{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}.edge{stroke-width:3;fill:none;stroke-linecap:round}
+.unavailable{opacity:.3;stroke-dasharray:5 6}
+section{padding:18px 0 6px}.verdict{color:var(--a)}.open{color:var(--b)}
+small,.quiet{color:var(--faint)}.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;margin:4px 0 0}
+.key{display:inline-block;vertical-align:middle;width:24px;margin-right:5px;border-top:3px solid var(--a)}
+.other{border-color:var(--b);border-top-style:dashed}a{color:var(--a)}
+table{width:100%;text-align:left;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:clamp(13px,2.6vw,16px)}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+th{font-size:13px;color:var(--faint);font-weight:600}td strong{color:var(--a)}tr.off{color:var(--faint)}
+#flow{margin:10px 0 0}#flow text{font-size:15px}#flow .tick{stroke:var(--line)}#flow .reference{stroke:var(--a);stroke-width:3;fill:none}
+#flow .rival{stroke:var(--b);stroke-width:3;fill:none;stroke-dasharray:7 4}
+@media(max-width:650px){.row{grid-template-columns:1fr}.row svg{max-width:400px;margin:auto}.row{gap:0}fieldset{padding:10px}.controls{gap:0}#flow text{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">Room B · Point and ring</div>
+ <h1>Break the clock loop</h1>
+ <p>Three records pin down a swirl whose fastest ring is at radius 2. Withdraw a record to see another flow that fits everything you kept.</p>
+ <fieldset>
+  <legend>Keep these records</legend>
+  <div class="row">
+   <div class="controls">
+    <label><input type="checkbox" id="zero" checked>Pressure deficit at time 0 ≤ 1/32</label>
+    <label><input type="checkbox" id="one" checked>Pressure deficit at time 1 ≤ 1/256</label>
+    <label><input type="checkbox" id="turn" checked>Signed turn from 0 to 3 ≥ 3/16</label>
+   </div>
+   <svg viewBox="0 0 360 168" role="img" aria-label="Times 0 to 1 to 3 are the pressure links. The lower turn bound returns from 3 to 0.">
+    <defs><marker id="forward" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--a)"/></marker>
+    <marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--b)"/></marker></defs>
+    <g class="edge"><path id="a0" d="M54 52H155" stroke="var(--a)" marker-end="url(#forward)"/>
+     <path id="a1" d="M205 52H306" stroke="var(--a)" marker-end="url(#forward)"/>
+     <path id="a2" d="M331 77C331 148 29 148 29 77" stroke="var(--b)" marker-end="url(#back)"/></g>
+    <circle class="mark" cx="29" cy="52" r="20"/><circle class="mark" cx="180" cy="52" r="20"/><circle class="mark" cx="331" cy="52" r="20"/>
+    <g text-anchor="middle" font-size="20"><text x="29" y="59">0</text><text x="180" y="59">1</text><text x="331" y="59">3</text></g>
+    <g text-anchor="middle" font-size="16"><text x="104" y="31">Pressure</text><text x="256" y="31">Pressure</text><text x="180" y="154">Turn</text></g>
+   </svg>
+  </div>
+ </fieldset>
+ <section aria-live="polite">
+  <h2 id="verdict"></h2>
+  <p id="reason"></p>
+  <table>
+   <thead><tr><th>Record</th><th>Reference</th><th id="which">Shown flow</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+ </section>
+ <section>
+  <h2>Speed at time 3</h2>
+  <div class="legend"><span><i class="key"></i>Reference</span><span id="rkey"><i class="key other"></i>Other flow</span><span class="quiet">Each curve uses its own peak</span></div>
+  <svg id="flow" viewBox="0 0 580 245" role="img" aria-label="Speed profiles over radius zero to eight, normalized to their individual maxima">
+    <rect x="97" y="20" width="128" height="178" fill="var(--wash)"/>
+    <path d="M33 20V198H545M33 20H545" fill="none" class="tick"/>
+    <g text-anchor="middle"><text x="161" y="16">Band (1, 3)</text>
+    <text x="33" y="222">0</text><text x="97" y="222">1</text><text x="161" y="222">2</text><text x="225" y="222">3</text><text x="289" y="222">4</text><text x="417" y="222">6</text><text x="545" y="222">8</text><text x="289" y="242">Radius</text></g>
+    <path id="ref" class="reference"/><path id="other" class="rival"/>
+  </svg>
+  <p class="quiet">The curves show shape. The proof compares actual speeds within each flow. In each competing example, speed at radius √12 beats every speed through radius 3.</p>
+ </section>
+ <small>Unforced plane model · Pressure relative to infinity · Signed angle in radians<br><a href="README.md">Human explanation</a> · <a href="MAP.md">Proof and checks</a></small>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const controls=["zero","one","turn"].map(get);
+const records=["Pressure 0","Pressure 1","Turn"];
+const target=[1/32,1/256,3/16];
+const ref=[[2,1]],narrow=1/1024;
+function read(F){
+  const pressure=t=>F.reduce((s,[a,A])=>s+F.reduce((z,[b,B])=>{
+    const x=a+2*t,y=b+2*t;
+    return z+A*B/(2*x*y*(x+y));
+  },0),0);
+  return [pressure(0),pressure(1),F.reduce((s,[a,A])=>s+3*A/(a*(a+6)),0)];
+}
+function path(F){
+  const v=Array.from({length:801},(_,i)=>F.reduce((s,[a,A])=>s+(i/100)*A/(a+6)**2*Math.exp(-((i/100)**2)/(a+6)),0));
+  const max=Math.max(...v);
+  return v.map((s,i)=>(i?"L":"M")+(33+i*.64).toFixed(2)+" "+(198-178*s/max).toFixed(3)).join(" ");
+}
+function update(){
+  const kept=controls.map(c=>c.checked), missing=kept.indexOf(false), yes=missing===-1;
+  const f=yes?ref:missing===0?[[18,1],[narrow,79885/226492416]]:missing===1?[[18,27]]:[[18,1]];
+  const marks=read(f);
+  get("verdict").className=yes?"verdict":"open";
+  get("verdict").textContent=yes?"Only the reference survives":"A faster ring outside the band fits";
+  get("reason").textContent=yes?"The two pressures limit the turn on adjacent intervals. The total reaches their combined upper bound, forcing equality on both.":
+    ["A narrow swirl supplies most of the early turn. A broad one controls the later peak.","One broad swirl gives exactly the original pressure at 0 and the original turn.","A weak broad swirl stays below both pressure bounds."][missing];
+  get("which").textContent=yes?"Shown flow":"Other flow";
+  get("rows").replaceChildren();
+  records.forEach((name,i)=>{
+    get("a"+i).classList.toggle("unavailable",!kept[i]);
+    const row=get("rows").insertRow();
+    row.className=kept[i]?"":"off";
+    row.insertCell().textContent=name+(kept[i]?"":" · off");
+    row.insertCell().textContent=target[i].toFixed(6);
+    row.insertCell().textContent=marks[i].toFixed(6);
+    row.dataset.measure=String(marks[i]);
+  });
+  get("other").setAttribute("d",yes?"":path(f));
+  get("rkey").hidden=yes;
+  get("verdict").dataset.closed=String(yes);
+}
+get("ref").setAttribute("d",path(ref));
+for(const c of controls)c.addEventListener("change",update);
+update();
+</script>
+</body>
+</html>

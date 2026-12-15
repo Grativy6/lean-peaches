@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What one change reveals · Room B</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f8f6ef,#102020);--paper:light-dark(#fff,#1a3130);
+--ink:light-dark(#183636,#f0f6ec);--sub:light-dark(#48605d,#c0d4ce);--line:light-dark(#bacdc6,#4a6863);
+--a:light-dark(#147168,#80d8c9);--b:light-dark(#3f6197,#a7c4f5);--c:light-dark(#ac4b1a,#ffb782);
+font:16px/1.43 system-ui,sans-serif;color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:890px;margin:auto;padding:clamp(12px,4vw,32px)}
+header,footer,.row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+header,footer,small,.mini,figcaption{font-size:.86rem;color:var(--sub)}
+a,summary{color:var(--a);text-underline-offset:3px}
+h1{font:normal clamp(1.92rem,5.2vw,3rem)/1.03 Georgia,serif;letter-spacing:-.03em;margin:20px 0 10px}
+h2{font:normal 1.55rem Georgia,serif;margin:0}p{margin:0 0 12px}
+button,label,select,summary{cursor:pointer}button,select{background:var(--paper);color:inherit;border:1px solid var(--line);font:inherit;border-radius:8px;min-height:44px;padding:6px 10px}
+button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 -3px var(--a)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#sizes,.legend,.fields{display:flex;gap:7px}.legend{margin:11px 0;flex-wrap:wrap}
+.legend button{flex:1;min-width:80px;font-size:.9rem;padding:6px 4px}
+.legend button span{display:block;font-weight:650}
+.legend button:nth-child(1){color:var(--a)}
+.legend button:nth-child(2){color:var(--b)}
+.legend button:nth-child(3){color:var(--c)}
+.zone{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(12px,3vw,24px);margin-top:17px}
+figure{margin:0}canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.fields{margin:10px 0 11px}.fields label{flex:1;min-width:0}.fields label:last-child{flex:1.75}
+label{font-size:.86rem;color:var(--sub)}
+select{font-size:1rem;color:var(--ink);width:100%;padding:6px}
+table{border-collapse:collapse;font-size:.93rem;width:100%;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:8px 5px;font-weight:450}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:650}
+th{font-size:.84rem;color:var(--sub)}
+td[data-ok=true]{color:var(--a)}td[data-ok=false]{color:var(--c)}
+#detail{margin-top:12px}
+#cost{font:normal 1.3rem Georgia,serif}
+footer,details{padding-top:13px;border-top:1px solid var(--line);margin-top:14px}
+details p{margin-top:10px}
+@media(max-width:670px){.zone{grid-template-columns:100%;gap:8px}#cost{font-size:1.12rem}.legend button{font-size:.85rem}td,th{padding:6px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ROOM B　/　ONE CHANGE</span><a href="finite.md">Pencil example</a></header>
+<h1>What one change reveals</h1>
+<p>Each colored spot is a turn whose supplier can change without changing any old answer. Pick a spot, then try a different supplier. Watch which return paths survive.</p>
+<div class="row"><div id="sizes"><button id="small">11 ticks</button><button id="large">138 ticks</button></div><span id="cost"></span></div>
+<div class="zone">
+<figure>
+<figcaption>Start runs down the side. End runs across the top.</figcaption>
+<canvas id="map" role="img" aria-label="Turn map. Choose a colored position with the start and end lists."></canvas>
+<div class="legend">
+<button data-d="2">Two choices<span></span></button>
+<button data-d="4">Four choices<span></span></button>
+<button data-d="5">Five choices<span></span></button></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<section aria-live="polite">
+<h2 id="what"></h2>
+<div class="fields">
+<label>Start<select id="start"></select></label>
+<label>End<select id="end"></select></label>
+<label>Supplier<select id="owner"></select></label>
+</div>
+<table>
+<thead><tr><th>Who sits out?</th><th>Return path?</th></tr></thead>
+<tbody id="paths"></tbody>
+</table>
+<p id="detail"></p>
+</section>
+</div>
+<details><summary>Why these questions work</summary>
+<p>With the same name out for the whole run, backups make the selected turn redundant whenever it could count. Even ignoring one whole turn cannot distinguish these logs. The table shows the tests without that extra loss.</p>
+<p>Now change the name once. An early exclusion can shut a route’s entrance. A late one can shut the exit. Each new question starts again with the complete log. The qualifying name at the end of each interval determines whether that turn counts.</p>
+<p>The map uses clock indices. The pressure jump from i to j is obtained by adding 2ʲ − 2ⁱ⁺¹ to every original timestamp and keeping only pressure i. The measurements are evaluated at the shifted times. This model counts possible answers about an ideal family of swirls.</p>
+<p>Gray spots are fixed legs. Empty space has no turn. Every unselected variable spot is set to its most widely backed option. The cost is the minimum whole number of extra bits for this particular family when the old report and decoding rule are already known.</p>
+</details>
+<footer><a href="README.md">The larger result</a><a href="bound.md">Why a limit exists</a><a href="MAP.md">Sources and replay</a></footer>
+</main>
+<script>
+const $=x=>document.getElementById(x), names=["Absent","Alice","Ben","Cara","Everyone"];
+const fmt=x=>x.toLocaleString("en-US");
+const keys=[2,4,5],options={2:[0,1],4:[0,2,3,4],5:[0,1,2,3,4]};
+const canvas=$("map"),ctx=canvas.getContext("2d");
+let n,u,l,grid,places,loc;
+function list(id,vals,labels=false){
+ const box=$(id);box.replaceChildren();
+ for(const v of vals)box.add(new Option(labels?names[v]:v,v));
+}
+function make(long){
+ n=long?138:11;u=long?71:3;l=long?86:4;
+ $("small").setAttribute("aria-pressed",!long);$("large").setAttribute("aria-pressed",long);
+ grid=Array.from({length:n},()=>new Map());places={2:[],4:[],5:[]};
+ function leg(i,j,w,d=0){grid[i].set(j,{w,d});if(d)places[d].push([i,j])}
+ for(let i=0;i<l;i++){
+  if(i<u)for(let j=i+1;j<l;j++)leg(i,j,1,(j<u?j-i>2:i<u-2)?2:0);
+  for(let lane=0;lane<2;lane++){leg(i,l+lane,2);leg(i,l+2+lane,1)}
+  for(let j=l+6;j<n;j++)leg(i,j,4,i<u?4:5);
+ }
+ for(let lane=0;lane<2;lane++){
+  leg(l+lane,l+4+lane,2);
+  for(let j=l+6;j<n;j++){leg(l+2+lane,j,1);leg(l+4+lane,j,3)}
+ }
+ let total=1n,count=0;
+ for(const d of keys){
+   const length=places[d].length;
+   total*=BigInt(d)**BigInt(length);count+=length;
+   document.querySelector('[data-d="'+d+'"] span').textContent=fmt(length)+(length===1?" spot":" spots");
+ }
+ $("cost").textContent=(long?"At least ":"")+fmt((total-1n).toString(2).length)+" bits";
+ $("caption").textContent=fmt(count)+" independent choices. Gray marks show fixed turns. "+(long?"Each color has its own test.":"Together the choices give "+fmt(total)+" logs.");
+ list("start",Array.from({length:l},(_,i)=>i));
+ select(...places[5][0]);
+}
+function select(i,j){
+ $("start").value=i;
+ const ends=Array.from(grid[i]).filter(([j,o])=>o.d).map(([j])=>j);
+ list("end",ends);$("end").value=ends.includes(j)?j:ends[0];
+ endpoints();
+}
+function endpoints(){
+ const i=+$("start").value,j=+$("end").value;
+ const {d,w}=grid[i].get(j);
+ list("owner",options[d],true);$("owner").value=d===5?1:w;
+ results();
+}
+function reachable(i,j,owner,first,last,cut){
+ const hit=new Uint8Array(n);hit[i]=1;
+ for(let a=i;a<j;a++)if(hit[a])for(const [b,p] of grid[a]){
+   const w=a===i&&b===j?owner:p.w;
+   if(b<=j&&w&&w!==(b<=cut?first:last))hit[b]=1;
+ }
+ return !!hit[j];
+}
+function questions(d,j){
+ const base=[[1,1,0],[2,2,0],[3,3,0]];
+ return base.concat(d===2?[[1,2,j-1]]:d===4?[[1,2,l+3],[1,3,l+3]]:[[1,2,l+3],[1,3,l+3],[2,1,l+1]]);
+}
+function results(){
+ const i=+$("start").value,j=+$("end").value,w=+$("owner").value;
+ const d=grid[i].get(j).d;
+ $("what").textContent="Turn "+i+" → "+j;
+ for(const b of document.querySelectorAll("[data-d]"))b.setAttribute("aria-pressed",+b.dataset.d===d);
+ $("paths").replaceChildren();
+ for(const [a,b,cut] of questions(d,j)){
+   const row=$("paths").insertRow(),ok=reachable(i,j,w,a,b,cut);
+   row.insertCell().textContent=a===b?names[a]+" throughout":names[a]+" through "+cut+", then "+names[b];
+   const cell=row.insertCell();cell.dataset.ok=ok;cell.textContent=ok?"Yes":"No";
+ }
+ $("detail").textContent=d===2?"The last test blocks all the shorter ways out of "+i+". The direct turn decides the answer.":
+  d===4?"The last two tests each block every detour. Their yes and no answers can tell four supply choices apart.":
+  "Try Alice and then Everyone. Only the last test can tell these two apart. No later source tick can relay this turn.";
+ draw();
+}
+function draw(){
+ if(!n)return;
+ const width=canvas.clientWidth,h=width<615?Math.min(250,Math.round(width*.72)):330,
+       scale=devicePixelRatio||1;
+ canvas.width=Math.round(width*scale);canvas.height=Math.round(h*scale);canvas.style.height=h+"px";
+ ctx.setTransform(scale,0,0,scale,0,0);
+ const css=getComputedStyle(document.documentElement);
+ const color=name=>css.getPropertyValue(name);
+ const dark=matchMedia("(prefers-color-scheme:dark)").matches;
+ const cssColor=key=>{
+   const s=color(key),m=s.match(/light-dark\((#[0-9a-f]+),(#[0-9a-f]+)\)/i);
+   return m?m[dark?2:1]:s;
+ };
+ const paints={0:cssColor("--line"),2:cssColor("--a"),4:cssColor("--b"),5:cssColor("--c")};
+ const x=27,y=23,dx=(width-x-10)/n,dy=(h-y-10)/(l+6);
+ loc={x,y,dx,dy};const X=b=>x+b*dx,Y=a=>y+a*dy;
+ ctx.fillStyle=cssColor("--paper");ctx.fillRect(x,y,dx*n,dy*(l+6));
+ for(let i=0;i<l+6;i++){
+   for(const [j,o]of grid[i]){
+     ctx.fillStyle=paints[o.d];const gap=n===11?1:0;
+     ctx.fillRect(Math.floor(X(j))+gap,Math.floor(Y(i))+gap,Math.ceil(X(j+1))-Math.floor(X(j))-2*gap,Math.ceil(Y(i+1))-Math.floor(Y(i))-2*gap);
+   }
+ }
+ ctx.fillStyle=cssColor("--ink");ctx.font="12px system-ui";ctx.textAlign="center";
+ for(const j of n===11?[0,3,6,8,10]:[0,35,71,92,137])ctx.fillText(j,X(j+.5),16);
+ ctx.textAlign="right";
+ for(const i of n===11?[0,3,6,9]:[0,35,70,85])ctx.fillText(i,x-5,Y(i+.5)+4);
+ const i=+$("start").value,j=+$("end").value;
+ for(const [name,line] of [["--paper",4],["--ink",2]]){
+  ctx.strokeStyle=cssColor(name);ctx.lineWidth=line;
+  ctx.beginPath();ctx.arc(X(j+.5),Y(i+.5),Math.max(5,Math.min(dx,dy)*.33),0,2*Math.PI);ctx.stroke();
+ }
+}
+canvas.onclick=e=>{
+ const {x,y,dx,dy}=loc,i=Math.floor((e.offsetY-y)/dy),j=Math.floor((e.offsetX-x)/dx);
+ if(grid[i]?.get(j)?.d)select(i,j);
+};
+$("small").onclick=()=>make(false);$("large").onclick=()=>make(true);
+$("start").onchange=()=>select(+$("start").value,+$("end").value);
+$("end").onchange=endpoints;$("owner").onchange=results;
+for(const b of document.querySelectorAll("[data-d]"))b.onclick=()=>select(...places[b.dataset.d][0]);
+addEventListener("resize",draw);matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+make(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight readings, one answer · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf8f1;--fg:#182d37;--sub:#455f69;--panel:#fffefa;--line:#d3dbd7;--teal:#106755;--rust:#9e4417;--wash:#e0eee8;--warm:#fce5d6}
+@media(prefers-color-scheme:dark){:root{--bg:#132226;--fg:#edf2eb;--sub:#b4caca;--panel:#1a3035;--line:#436063;--teal:#90dec6;--rust:#ffb789;--wash:#1e443e;--warm:#422e22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui,sans-serif}
+main{margin:auto;max-width:920px;padding:clamp(14px,4vw,38px)}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:clamp(31px,5vw,48px);margin:9px 0}h2{font-size:25px}
+p{max-width:73ch;margin:9px 0 16px}.kicker{color:var(--teal);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.11em}
+button{background:var(--panel);font:inherit;color:var(--fg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.tabs button{flex:auto}.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.sub{color:var(--sub);font-size:14px}.tray{margin:12px 0 20px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.box{padding:15px;background:var(--panel);border-radius:13px;border:1px solid var(--line);min-width:0}
+.common{grid-column:1/-1}.common .list{grid-template-columns:1fr 1fr}.list{display:grid;gap:6px;margin-top:11px}
+.list button{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;text-align:left}
+.list b{font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.list button[aria-pressed=false]{color:var(--sub);border-style:dashed}
+.list button[aria-pressed=false] b{color:var(--rust)}
+#verdict{border-radius:14px;padding:17px;background:var(--wash)}#verdict.open{background:var(--warm)}
+#verdict p{margin-bottom:2px}#verdict h2{color:var(--teal)}#verdict.open h2{color:var(--rust)}
+.summary{font-size:14px;margin-bottom:5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.pair article{padding:13px 16px;border-top:2px solid var(--line)}.pair strong{color:var(--teal);display:block}.pair strong.fail{color:var(--rust)}
+a{color:var(--teal)}small{color:var(--sub)}
+@media(max-width:640px){.common .list,.pair,.tray{grid-template-columns:1fr}.tray,.pair{gap:8px}.box{padding:12px}.tabs button{flex-basis:45%}.pair article{padding:8px 0}}
+</style>
+</head>
+<body>
+<main>
+ <div class="kicker">Pressure and turn · Room B</div>
+ <h1>What can two clocks settle?</h1>
+ <p>Each clock uses five readings of the same swirl. Two are shared. In either clock view tap a reading to withdraw or restore it. Choose “One altered” to try a different number.</p>
+ <div class="tabs" role="group" aria-label="Readings to keep">
+  <button data-choice="A">Only 1¼</button><button data-choice="B">Only 2</button>
+  <button data-choice="all">Both clocks</button><button data-choice="changed">One altered</button>
+ </div>
+ <p class="sub" id="caption"></p>
+ <div class="tray">
+  <section class="box common"><h2>Shared readings</h2><div class="list" id="shared"></div></section>
+  <section class="box"><h2>Clock at 1¼</h2><div class="list" id="A"></div></section>
+  <section class="box"><h2>Clock at 2</h2><div class="list" id="B"></div></section>
+ </div>
+ <div aria-live="polite">
+  <section id="verdict">
+   <div class="summary" id="count"></div><h2 id="answer"></h2><p id="why"></p>
+  </section>
+  <div class="pair">
+   <article>Is it the reference swirl?<strong id="same"></strong></article>
+   <article>Is every fastest radius in (1, 3)?<strong id="band"></strong></article>
+  </div>
+ </div>
+ <p>With all eight reference values, a different flow would have to lose at least <strong>43.75%</strong> of its remaining discrepancy between 1¼ and 2. The early record allows at most <strong>28.125%</strong>. Only zero discrepancy works.</p>
+ <small>The pressure is relative to infinity. Turns are signed radians. The target time is 3. The last reading ends at 5. The model allows any finite number of signed Gaussian widths. <a href="README.md">Human version</a> · <a href="seven.md">How to match the readings</a> · <a href="MAP.md">Checks</a></small>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const data=[
+  ["shared","Pressure at 0","1/32","+"],["shared","Pressure at 1","1/256","+"],
+  ["A","Pressure at 1¼","2/729","−"],["A","Turn from 0 to 1¼","5/36","−"],["A","Turn from 3 to 3½","1/144","+"],
+  ["B","Pressure at 2","1/864","+"],["B","Turn from 0 to 2","1/6","+"],["B","Turn from 3 to 5","1/48","−"]
+];
+const tabs=Array.from(document.querySelectorAll("[data-choice]"));
+let removed=new Set(),last=2,changed=false;
+const buttons=data.map(([group,name],i)=>{
+  const btn=document.createElement("button");
+  btn.append(document.createTextNode(name),document.createElement("b"));
+  get(group).append(btn);
+  btn.addEventListener("click",()=>{
+    if(changed){last=i;}
+    else if(removed.has(i))removed.delete(i);
+    else{removed.add(i);last=i;}
+    paint();
+  });
+  return btn;
+});
+function paint(){
+  const exact=!removed.size&&!changed;
+  for(const key of tabs){
+    const name=key.dataset.choice;
+    const clock=(name==="A"||name==="B")&&!changed&&
+      data.every(([group],i)=>removed.has(i)===(group!=="shared"&&group!==name));
+    key.setAttribute("aria-pressed",String(clock||(name==="all"&&exact)||(name==="changed"&&changed)));
+  }
+  buttons.forEach((btn,i)=>{
+    const altered=changed&&i===last;
+    btn.setAttribute("aria-pressed",String(!removed.has(i)&&!altered));
+    btn.lastElementChild.textContent=removed.has(i)?"Withdrawn":data[i][2]+(altered?" "+data[i][3]+" ε":"");
+  });
+  get("caption").textContent=changed?
+    "Choose one reading to shift. ε represents a particular small positive difference from the proof. It may differ between examples.":
+    "Each retained reading is exactly the reference value at the indicated time.";
+  get("verdict").className=exact?"":"open";
+  get("count").textContent=changed?"Eight readings kept · one differs":(8-removed.size)+" of 8 readings kept";
+  get("answer").textContent=exact?"The reference is forced":changed?"Same eight numbers, different peak locations":"A distant peak is still possible";
+  get("why").textContent=exact?
+    "Matching both sets of reference readings pins down the velocity history. The water is fastest at radius 2 at time 3.":
+    changed?"One matching flow has its peak inside the band. A second matches even the altered reading and can put every peak beyond any chosen radius.":
+    "Both the reference and flows with arbitrarily distant peaks can match all the retained readings.";
+  get("same").textContent=exact?"Yes":changed?"No":"Undecided";
+  get("band").textContent=exact?"Yes":"Undecided";
+  for(const id of ["same","band"])get(id).className=exact?"":"fail";
+}
+tabs.forEach(btn=>btn.addEventListener("click",()=>{
+  const name=btn.dataset.choice;
+  changed=name==="changed";
+  removed.clear();
+  if(name==="A"||name==="B")data.forEach(([group],i)=>{
+    if(group!=="shared"&&group!==name)removed.add(i);
+  });
+  paint();
+}));
+paint();
+</script>
+</body>
+</html>

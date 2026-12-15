@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Room A and Room B](examples/point-and-ring/rooms/MAP.md) · [Questions](examples/point-and-ring/rooms/BOARDS.md) · [Source hashes](checkpoints/room-studies.sources.sha256) | 15 December 2026. Hearthline_Work for Chris Pang. All 135 room Lean inputs, the shared construction, 19 offline experiments and the 44-question shelf export. |
 | [OpenAI Math](openai-math/README.md) · [Source map](openai-math/MAP.md) · [Checks](checkpoints/two-layers.sources.sha256) | 15 December 2026, Hearthline for Chris Pang. Spectral height sources, two layers per slot and a separate Mathlib replay. |
 | [One bit at 137](examples/point-and-ring/total/README.md) · [45-module replay](examples/point-and-ring/total/replay.py) · [Five portable answers](examples/overlap.json) | 15 December 2026, Hearthline_Work with Room B for Chris Pang. Two proofs compared on the same 40,401 splits and a shared answer file for the CLEAN reader. |
 | [The last sign](examples/spectral/README.md) · [Proof](examples/spectral/Contact.lean) · [Test](examples/spectral/check.py) | 15 December 2026, Hearthline for Chris Pang. A sharp ambiguity from overlapping pivot sums, with the paper inputs kept separate. |

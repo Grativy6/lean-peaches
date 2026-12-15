@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The middle backup · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6ef,#162022);--paper:light-dark(#fff,#1e2d30);
+--ink:light-dark(#193032,#eff5ed);--sub:light-dark(#435d5f,#c1cece);
+--line:light-dark(#c5d2ce,#516365);--a:light-dark(#06645e,#86ebc9);--b:light-dark(#77449b,#d9aefd);
+font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0}*{box-sizing:border-box}main{margin:auto;width:min(100%,780px);padding:clamp(14px,4vw,36px)}
+a{color:var(--a);text-underline-offset:3px}
+nav,.caption,footer,.controls{display:flex;gap:7px 13px;align-items:baseline;flex-wrap:wrap}
+nav,.caption{justify-content:space-between}nav,footer,small,.sub{font-size:.875rem;color:var(--sub)}
+h1{font:normal clamp(2rem,5.7vw,3.25rem)/1.05 Georgia,serif;margin:22px 0 11px;letter-spacing:-.035em}
+p{margin:0 0 12px}h2{font-size:1.05rem;font-weight:630;margin:0}
+section{margin:22px 0}
+button{font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);
+padding:8px 11px;min-height:44px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+#pairs{display:grid;gap:6px;grid-template-columns:repeat(7,1fr);margin:8px 0 10px}
+#pairs button{padding:10px 0;font-variant-numeric:tabular-nums;line-height:1.3}
+#pairs button small{display:block;font-size:.765rem;margin-top:4px}
+#pairs button[aria-pressed=true] small{color:var(--a);font-weight:640}
+#pairs button[aria-pressed=false]{border-style:dashed;background:transparent}
+.controls{gap:7px}.controls button{font-size:.875rem}
+.counts{margin-top:20px;padding:2px 17px;background:var(--paper);border-radius:14px;font-variant-numeric:tabular-nums}
+article{padding:13px 0}
+article+article{border-top:1px solid var(--line)}
+article .caption{align-items:center;gap:8px}
+strong{font-weight:580}article output{color:var(--tone);font-size:1.45rem;font-weight:570}
+.record{display:flex;flex-wrap:wrap;column-gap:14px;align-items:baseline}
+#three{--tone:var(--a)}#four{--tone:var(--b)}
+article p{margin:2px 0 0}
+#insight{margin:16px 0 14px;min-height:2.7em}
+details{border-top:1px solid var(--line);padding:13px 0 4px}
+summary{cursor:pointer;font-weight:590;color:var(--a)}
+details p{margin-top:12px}footer{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+@media(max-width:525px){#pairs{grid-template-columns:repeat(4,1fr)}.counts{padding:1px 12px}.controls button{padding:7px 9px}.caption{gap:4px 8px}article .caption{align-items:baseline}article output{font-size:1.32rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　EIGHT PRESSURE LINKS</span><a href="README.md">The short version</a></nav>
+<h1>The middle backup</h1>
+<p>Alice supplies a turn on each single link. Each selected pair has a longer turn supplied by someone else. The old report says where those backups are, but it can forget who supplied them.</p>
+<p>Now Alice leaves. We want the answer for every choice of live links if any one more person leaves too. How many different updated reports could fit the old one?</p>
+<section>
+<div class="caption"><h2>Backed stretches</h2><span id="total" class="sub"></span></div>
+<div id="pairs" role="group" aria-label="Choose the adjacent pairs with backups"></div>
+<div class="controls" role="group" aria-label="Worked examples">
+<button id="all">All seven</button><button id="middle">Skip 4–5</button><button id="stagger">Skip 3–4 and 5–6</button>
+</div>
+</section>
+<section aria-live="polite">
+<div class="counts">
+<article id="three">
+<div class="caption"><h2>Three people, including Alice</h2><div class="record"><output></output><span></span></div></div>
+<p class="sub"></p>
+</article>
+<article id="four">
+<div class="caption"><h2>Four people, including Alice</h2><div class="record"><output></output><span></span></div></div>
+<p class="sub"></p>
+</article>
+</div>
+<p id="insight"></p>
+</section>
+<details>
+<summary>What the counts include</summary>
+<p>Each turn has at most one supplier. A pair marked “Off” has no backup of its own. A longer stretch that contains none of the selected pairs can rely only on Alice. Inside a stretch that already has a backup, longer turns may have supplied further names. The old report could safely forget that detail too.</p>
+<p>Overlapping stretches with just one remaining supporter have to agree on that name when the overlap already has a backup. Losing a middle backup can let the two sides choose independently. It can also erase a choice completely.</p>
+<p id="geometry"></p>
+</details>
+<footer><a href="count.md">What counts as one update?</a><a href="three.md">The 137-link check</a><a href="MAP.md">Sources and replay</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const buttons=[];
+const shapes=[];
+function generate(t){
+  if(t.length===7){shapes.push(t);return}
+  for(let i=t.length?t[t.length-1]:0;i<=t.length;i++)generate(t.concat(i));
+}
+generate([]);
+function groups(t,mask){
+  let z=0,k=0;
+  for(let j=0;j<7;j++){
+    const prev=z;
+    if(mask>>j&1)z=j+1;
+    if(t[j]>z||(prev<z&&t[j]===z))return -1;
+    if(prev<=t[j]&&t[j]<z)k++;
+  }
+  return k;
+}
+function stats(mask,c){
+  let total=0,plus=0,minus=0,used=0;
+  for(const t of shapes){
+    const now=groups(t,mask),base=c**groups(t,127);
+    const count=now<0?0:c**now;
+    if(count)used++;
+    total+=count;
+    plus+=Math.max(count-base,0);
+    minus+=Math.max(base-count,0);
+  }
+  return {total,plus,minus,used};
+}
+const num=x=>x.toLocaleString("en-US");
+let mask=119;
+function show(){
+  let n=0;
+  buttons.forEach((button,i)=>{
+    const on=Boolean(mask>>i&1);
+    button.setAttribute("aria-pressed",String(on));
+    button.lastElementChild.textContent=on?"Backed":"Off";
+    n+=Number(on);
+  });
+  get("total").textContent=n+" of 7 selected";
+  const out=[stats(mask,2),stats(mask,3)];
+  out.forEach((s,i)=>{
+    const card=get(i?"four":"three");
+    card.querySelector("output").textContent=num(s.total);
+    const diff=s.plus-s.minus;
+    card.querySelector(".record span").textContent=diff===0?"Baseline":
+      (diff>0?"+":"−")+num(Math.abs(diff))+" vs. all";
+    card.querySelector("p").textContent=mask===127?
+      "All seven pairs backed. Try switching off the middle one.":
+      "Across the stretch patterns, gains total "+num(s.plus)+" and losses total "+num(s.minus)+".";
+  });
+  get("insight").textContent=mask===119?"The same missing turn makes the first update harder and the second easier.":
+    mask===107?"This placement hides the most possibilities with three people. It has two gaps.":
+    mask===127?"With four people, this is the hardest report to update. With three people a different layout wins.":
+    mask===0?"There is one possible update. Without Alice, every turn is unsupported.":
+    "The counts concern whole reports. They include every choice of live links and every possible second departure.";
+  get("geometry").textContent="Of 429 possible patterns for stretches with at least two backups besides Alice, "+
+    out[0].used+" fit this layout. Each independent choice of a lone backup has two names with three people, or three names with four.";
+}
+for(let j=0;j<7;j++){
+  const button=document.createElement("button");
+  button.type="button";
+  button.append((j+1)+"–"+(j+2),document.createElement("small"));
+  button.addEventListener("click",()=>{mask^=1<<j;show()});
+  buttons.push(button);
+  get("pairs").append(button);
+}
+for(const [id,value] of [["all",127],["middle",119],["stagger",107]]){
+  get(id).addEventListener("click",()=>{mask=value;show()});
+}
+show();
+</script>
+</body>
+</html>

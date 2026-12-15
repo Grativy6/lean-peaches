@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last hundredth · Room B</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f7f6ef,#122222);--card:light-dark(#fff,#1d3031);--ink:light-dark(#173435,#edf6f0);--sub:light-dark(#475f5f,#bad1cf);
+--inside:light-dark(#006454,#89e5c9);--open:light-dark(#795118,#ffc782);--both:light-dark(#704697,#d9b6fb);
+--line:light-dark(#bdceca,#506c66);font:16px/1.5 system-ui,sans-serif;background:var(--page);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,735px);margin:auto;padding:clamp(14px,4vw,34px)}
+header,footer,.row,.picks{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+header,.row{justify-content:space-between}
+header,footer,.small,small{font-size:.87rem;color:var(--sub)}
+a,summary{color:var(--inside);text-underline-offset:3px}
+h1{font:normal clamp(2.1rem,6vw,3.1rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:18px 0 9px}
+p{margin:0 0 13px}strong,label{font-weight:610}
+.readings{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 22px}
+.readings div{border-top:2px solid var(--line);padding:6px 0}
+.readings strong,.readings small{display:block}.readings strong{font-size:1.16rem;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--ink);margin:0}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+output{font-size:1.45rem;font-variant-numeric:tabular-nums;font-weight:640}
+button,summary{cursor:pointer}
+button{min-height:43px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:.92rem;background:var(--card);color:inherit;flex:1}
+button[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink);border-color:var(--ink)}
+.picks{gap:5px;margin-top:4px}
+.scale{position:relative;display:flex;gap:2px;height:31px;margin:14px 6px 2px;font-size:.84rem}
+.scale span{display:grid;align-items:center;justify-items:center;border-radius:4px;background:color-mix(in srgb,var(--tone) 13%,var(--card));color:var(--tone);font-weight:600}
+#arrow{position:absolute;left:0;top:-8px;height:47px;width:2px;background:var(--ink)}
+#arrow::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+#answer{margin:18px 0 16px;background:var(--card);border-left:4px solid var(--tone);padding:16px;border-radius:6px 12px 12px 6px}
+#answer h2{font-size:1.15rem;color:var(--tone);line-height:1.3;margin:0 0 8px}
+#answer p{margin-bottom:6px}#answer p:last-child{margin-bottom:0}
+#answer[data-result=inside]{--tone:var(--inside)}
+#answer[data-result=both]{--tone:var(--both)}
+#answer[data-result=open]{--tone:var(--open)}
+details{padding-top:12px;border-top:1px solid var(--line)}details p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:10px;margin-top:17px}
+@media(max-width:460px){button{font-size:.84rem;padding:4px 6px}.row{gap:2px 12px}.readings strong{font-size:1.04rem}#answer{padding:12px}.scale{font-size:.8rem}header{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ROOM B　/　A RING AT TIME 3</span><a href="README.md">What was proved</a></header>
+<h1>The last hundredth</h1>
+<p>Hold two exact readings fixed. Change only the total kinetic energy at the start. Does every compatible swirl have its fastest ring between radii 1 and 3?</p>
+<div class="readings">
+<div>Pressure deficit<strong>0.00390625390625</strong><small>At time 1</small></div>
+<div>Signed turn<strong>0.0624999375 rad</strong><small>2.3125 to 5.8125</small></div>
+</div>
+<div class="row"><label for="energy">Initial energy</label><output id="level" for="energy"></output></div>
+<div class="scale" aria-hidden="true">
+<span style="--tone:var(--inside);flex:550">Inside</span>
+<span style="--tone:var(--open);flex:444">Open</span>
+<span style="--tone:var(--both);flex:506">Both</span>
+<i id="arrow"></i></div>
+<input id="energy" type="range" min="0" max="1500" step="1" value="1000">
+<div class="picks" role="group" aria-label="Examples">
+<button data-n="0">23,763.93</button>
+<button data-n="700">23,763.937</button>
+<button data-n="1000">23,763.94</button>
+</div>
+<section id="answer" aria-live="polite">
+<h2 id="title"></h2>
+<p id="verdict"></p>
+<p class="small" id="note"></p>
+</section>
+<p>The inside proof reaches 23,763.93550. A competing ring is possible from 23,763.93994. In the narrow gap, the exact transition remains unknown.</p>
+<details>
+<summary>How can all three readings agree?</summary>
+<p>An initially narrow swirl spreads quickly. It can carry extra energy at the beginning while leaving very little trace by time 1. Two small corrections keep the pressure and turn fixed.</p>
+<p>One history keeps the fastest ring inside the band. Another puts enough speed in a distant ring to beat the entire inner disk. Above the demonstrated cost, both histories can match the same initial energy.</p>
+<p>These are existence statements for finite signed mixtures of Gaussian swirls. The slider reads the proved bounds. It does not simulate the flow or measure instrument power.</p>
+</details>
+<footer><a href="../fixed-clock/try.html">Change the clock</a><a href="level.md">Matching the energy</a><a href="MAP.md">Checks</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const input=el("energy"),buttons=Array.from(document.querySelectorAll("[data-n]"));
+const sets={
+ inside:["Every fastest ring is inside","All compatible flows put every fastest radius strictly between 1 and 3.","An inside example exists at this exact energy. The bound needs no limit on the number of widths."],
+ open:["Inside is possible. Outside is open.","An inside flow matches all three readings. The present estimates do not decide whether an outside flow also fits.","Any such exterior maximum would have to lie between radii 700,000 and 745,000."],
+ both:["Both histories fit","One flow has every fastest radius inside the band. Another has every fastest radius between 700,000 and 745,000.","The pressure, signed turn and initial energy can agree exactly in the two histories."]
+};
+function display(){
+ const k=input.valueAsNumber, key=k<=550?"inside":k>=994?"both":"open";
+ const value="23,763."+String(93000+k);
+ input.setAttribute("aria-valuetext",value);
+ el("level").textContent=value;
+ el("arrow").style.left=(k/15)+"%";
+ el("answer").dataset.result=key;
+ buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===k)));
+ ["title","verdict","note"].forEach((id,i)=>el(id).textContent=sets[key][i]);
+}
+buttons.forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.n;display()}));
+input.addEventListener("input",display);display();
+</script>
+</body>
+</html>

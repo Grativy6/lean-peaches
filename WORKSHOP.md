@@ -131,6 +131,10 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples
 
 The output is the [CLEAN PEACHES example](https://github.com/Grativy6/clean-peaches/tree/main/pilots/math-shelf). The index digest travels with each answer. This optional index has no automatically assigned proof checkpoint. The source manifest below covers the code and notes.
 
+## Two rooms, one ring
+
+[The room collection](examples/point-and-ring/rooms/README.md) connects angular sampling, signed Gaussian mixtures and the cost of recovering decisions. [Eleven finite boards](examples/point-and-ring/rooms/BOARDS.md) carry 44 questions through the reader. The [combined proof replay](examples/point-and-ring/rooms/EVIDENCE.md) uses the fluid chapter’s own toolchain.
+
 ## OpenAI Math
 
 [Compare whole slots and partial readings](openai-math/README.md) · [Open the experiment](openai-math/spectral-height/index.html). The spectral chapter has its own Mathlib environment. Its optional index keeps the source revision beside the three questions.
@@ -159,4 +163,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/two-layers.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/room-studies.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

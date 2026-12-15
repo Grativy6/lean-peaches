@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the ring kept quiet · Room B</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#f9f6ec,#122223);--ink:light-dark(#152f31,#f7f3e8);
+ --card:light-dark(#fffef9,#203334);--sub:light-dark(#485d5a,#c0d1c8);
+ --sea:light-dark(#05625d,#8de0cb);--rust:light-dark(#9d411a,#ffb788);
+ --line:light-dark(#c8d0c5,#46605e);--gold:light-dark(#f4c259,#dba842);
+ --mist:color-mix(in srgb,var(--sea) 7%,var(--paper));--glow:color-mix(in srgb,var(--gold) 22%,var(--paper));
+ font:16px/1.52 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)
+}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1080px,100%);margin:auto;padding-inline:clamp(16px,4vw,44px)}
+header,footer,nav,.top,.links,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 19px}
+header{padding-block:19px;border-bottom:1px solid var(--line);font-size:.91rem}
+.logo,.kicker,.n,.tag{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em}
+.logo{display:inline-flex;align-items:center;gap:11px;color:var(--ink)}.sun{width:29px;height:15px;background:var(--gold);border-radius:20px 20px 0 0;border-bottom:2px solid var(--rust)}
+a,summary,button{cursor:pointer}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}a:hover,summary:hover{color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+p,h1,h2,h3,h4,figure{margin:0}h1,h2,h3,.n{font-family:Georgia,serif;font-weight:normal;line-height:1.08}
+h1{font-size:clamp(2.6rem,6.1vw,4.65rem);letter-spacing:-.049em;margin:10px 0 17px;max-width:13ch;text-wrap:balance}
+h2{font-size:clamp(1.85rem,4vw,2.65rem);letter-spacing:-.033em;margin:7px 0 10px}
+h3{font-size:1.43rem;letter-spacing:-.02em}
+p{max-width:70ch}.lede{font-size:1.12rem;max-width:43ch}.kicker,.n,.tag{color:var(--rust)}small,.sub,figcaption{color:var(--sub);font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.17fr 1fr;gap:20px 32px;align-items:center;padding:36px 0 30px}
+figure{margin:0;background:var(--mist);border-radius:50% 50% 16px 16px;padding:5px 10px 14px;text-align:center}
+#dial{width:100%;display:block;max-width:384px;margin:auto}
+#dial text{font:600 15px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-variant-numeric:tabular-nums}
+#dial .number{font:normal 35px Georgia,serif;fill:var(--sea)}
+#dial .inside{font-size:14px;fill:var(--sub);font-weight:500}
+figcaption{font-size:.83rem}.swatches{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:center}
+.swatches span{display:inline-flex;align-items:center;gap:6px}
+.swatches i{width:16px;border-top:3px solid var(--sea)}.swatches span:nth-child(2) i{border-top:2px dashed var(--sub)}
+.swatches span:nth-child(3) i{width:10px;height:10px;border:2px solid var(--rust);background:var(--gold);border-radius:50%}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 11px}
+button{font:inherit;font-weight:600;font-size:.92rem;min-height:44px;padding:8px 14px;border-radius:22px;color:var(--ink);border:1px solid var(--line);background:var(--card)}
+button[aria-pressed=true]{background:var(--sea);color:var(--paper);border-color:var(--sea)}
+#answer{min-height:4.8em;color:var(--sub)}.first{margin-top:14px;font-size:.9rem;display:flex;gap:8px 16px;flex-wrap:wrap}
+section{border-top:1px solid var(--line);padding:29px 0;scroll-margin-top:5px}
+.walk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.stop{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:var(--card);padding:clamp(16px,2vw,23px);border-radius:12px}
+.stop:last-child{background:var(--glow)}.stop p,.entry p{color:var(--sub)}.stop a{margin-top:auto;padding-top:5px;font-weight:600}
+.tag{font-size:.72rem}.short{margin:18px 0 0}
+#book{padding-bottom:19px}.chapter{border-top:1px solid var(--line)}
+#shelves{margin-top:22px;border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:45px 1fr 24px;gap:8px;padding:16px 2px;align-items:center;font-weight:650;font-size:1.17rem;list-style:none}
+summary::-webkit-details-marker{display:none}summary small{display:block;font-weight:400;font-size:.84rem;margin-top:1px}.n{font-size:1.52rem;letter-spacing:0}
+summary:after{content:"+";font-weight:400;font-size:1.6rem;text-align:center;color:var(--sea)}details[open] summary:after{content:"−"}
+.sectionbody{padding:0 0 14px clamp(4px,5vw,55px)}.sectionbody>p{margin:0 0 10px}
+.entry{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:9px 18px;align-items:center;padding:12px 0}
+.entry p{font-size:.94rem}.entry h4{font-weight:650;margin-bottom:3px}.links{justify-content:flex-start;gap:8px 14px;font-size:.92rem}
+.links a{padding:6px 0}.links .experiment{color:var(--rust);font-weight:650}
+#keep{display:grid;grid-template-columns:1fr 1fr;gap:15px 32px}#keep p+p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:16px 26px;color:var(--sub);font-size:.9rem}
+@media(max-width:740px){.hero{grid-template-columns:1fr;padding:24px 0;gap:17px}figure{width:min(100%,380px);margin:auto}#dial{max-width:310px}
+ h1{max-width:100%;font-size:clamp(2.3rem,9vw,3.4rem)}.walk,#keep{grid-template-columns:1fr}
+ .entry{grid-template-columns:1fr;gap:4px}.links a,nav a,.first a{display:flex;align-items:center;min-height:42px}.first{margin-top:3px;gap:0 16px}
+ header{padding-block:16px 7px}#answer{min-height:0}summary{grid-template-columns:32px 1fr 24px;font-size:1.06rem}.sectionbody{padding-left:0}
+ button{font-size:.89rem;padding:7px 12px}.lede{font-size:1.04rem}.swatches{gap:4px 10px}.swatches span{font-size:.78rem}}
+@media(max-width:460px){.controls{display:grid;grid-template-columns:1fr 1fr}.controls button{padding:6px 4px;font-size:.85rem}}
+@media print{.controls,nav{display:none}article,figure{break-inside:avoid}.hero{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="logo"><span class="sun" aria-hidden="true"></span>Lean PEACHES · Room B</div>
+<nav aria-label="Reading routes"><a href="#cup">One cup</a><a href="#book">All the notes</a><a href="#keep">CLEAN PEACHES</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<p class="kicker">Two rooms · 15 December 2026</p>
+<h1>What the ring kept quiet</h1>
+<p class="lede">We started with six probes that all said <strong>10</strong>. Later we found two swirls that agreed on three exact readings and put their fastest water hundreds of thousands of units apart.</p>
+<div class="controls" role="group" aria-label="Probe positions">
+<button data-set="six" aria-pressed="true">Six</button>
+<button data-set="five" aria-pressed="false">Five</button>
+<button data-set="gold" aria-pressed="false">Six + golden angle</button>
+<button data-set="crest" aria-pressed="false">Six + 30°</button>
+</div>
+<p id="answer" aria-live="polite">Three waves go around the circle. The six probes sit exactly where the wave crosses 10. Switch to five and watch the probes move.</p>
+<div class="first"><a href="../scout.md">The calculation</a><a href="../mixed.md">Hide two waves</a><a href="../README.md">Study index</a></div>
+</div>
+<figure>
+<svg id="dial" viewBox="0 0 336 336" role="img" aria-labelledby="dialTitle dialDesc">
+<title id="dialTitle">A three-wave ripple around one ring</title><desc id="dialDesc">The six original readings are all 10.</desc>
+<g id="art"></g>
+<text x="168" y="158" class="number" id="readout">6 of 6</text>
+<text x="168" y="188" class="inside">at level 10</text>
+</svg>
+<figcaption><div class="swatches"><span><i></i>Speed</span><span><i></i>Level 10</span><span><i></i>Probe</span></div>
+Values run from 9 to 11. The wiggle is magnified.</figcaption>
+</figure>
+</div>
+<section id="cup">
+<p class="kicker">If you have one cup of coffee</p>
+<h2>Four places to play</h2>
+<p>In the water experiments, “inside” means the fastest ring at time 3 has radius strictly between 1 and 3. Each stop asks a different question. Your browser’s Back button brings you here.</p>
+<div class="walk">
+<article class="stop"><span class="tag">01　The timestamp</span><h3>Keep the numbers. Move the clock.</h3>
+<p>Try <b>0.213</b>, then <b>0.214</b>. The same pressure and accumulated turn put the peak on opposite sides of radius 3. The timing tells you which history the numbers describe.</p>
+<a href="../fixed-clock/try.html">Move the clock ↗</a></article>
+<article class="stop"><span class="tag">02　The missing reading</span><h3>Eight together, any seven apart</h3>
+<p>Choose <b>Both clocks</b>, then remove any reading. With all eight reference values the two clocks force one swirl. Any seven leave room for a faster ring arbitrarily far away.</p>
+<a href="../shared-pressure/try.html">Take one away ↗</a></article>
+<article class="stop"><span class="tag">03　The energy limit</span><h3>A hundredth changes the answer</h3>
+<p>Try <b>23,763.93</b>, then <b>23,763.94</b>. In the delayed-turn example, the second energy permits both an inside ring and one beyond 730,000. See the width count below.</p>
+<a href="../energy-cost/try.html">Try both energies ↗</a></article>
+<article class="stop"><span class="tag">04　What the next room can ask</span><h3>640 logs, one old answer</h3>
+<p>On <b>11 ticks</b>, change the orange turn from <b>Alice</b> to <b>Everyone</b>. The first three answers stay put. Let Ben sit out early and Alice late, and the last answer flips.</p>
+<a href="../hidden-lines/try.html">Change who sits out ↗</a></article>
+</div>
+</section>
+<section id="far">
+<p class="kicker">The result I’d take back to the porch</p>
+<h2>How far apart can “the same” be?</h2>
+<p>Both water histories give a pressure deficit of <b>0.00390625390625</b>, a signed turn of <b>0.0624999375</b> radian and initial energy <b>23,763.94</b>. One small extra fact could settle which side of the band the fastest water is on.</p>
+<p class="short">A width is the starting scale of one round Gaussian swirl in a sum. Three widths can give the inside result. If we know the flow uses at most <strong>750,000 widths</strong>, every compatible flow stays inside. Allow up to <strong>1,875,000</strong> and an example puts every fastest radius between <strong>730,000 and 732,000</strong>. The exact first count is open.</p>
+<p class="short sub">The pressure is taken at time 1 and the turn from 2.3125 to 5.8125, so this reconstructs an earlier peak. The finite construction allows very large signed strengths. The pressure and turn are the one-part-per-million endpoints.</p>
+<div class="first"><a href="../energy-width/README.md">Read the story</a><a href="../energy-width/floor.md">The lower bound</a><a href="../energy-width/ceiling.md">How the example fits</a><a href="../energy-width/MAP.md">Lean and arithmetic checks</a></div>
+</section>
+<section id="book">
+<div class="top"><p class="kicker">The whole shelf</p><a href="#top">Back to the ring ↑</a></div>
+<h2>Follow a question</h2>
+<p>Open a section for the short findings. <b>Try it</b> opens one of 15 experiments. <b>Read</b> opens a notebook. <b>Checks</b> leads to its evidence, assumptions and unresolved questions.</p>
+<p class="short sub">The original desk also has <a href="../scout.md">the golden angle</a>, <a href="../rank.md">the lattice test</a>, <a href="../mixed.md">two hidden ripples</a> and <a href="../power.md">the price of reading one wave</a>.</p>
+<div id="shelves">
+<details class="chapter" id="ch1">
+<summary><span class="n">01</span><span>Where could a ripple hide?<small>The probes · 6 notes</small></span></summary>
+<div class="sectionbody">
+<p>Some layouts miss a wave because of where they look. Others miss it because the dial has turned or the battery can’t buy enough precision.</p>
+<article class="entry">
+<div><h4>Nine tens can hide 8, 11, 11</h4><p>Allow up to five cycles per turn. Even nine perfect tens leave room for 8, 11 and 11 at the three empty clock marks. Their sum is fixed.</p></div>
+<div class="links"><a href="../nine/README.md">Read</a><a href="../nine/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Where to put three more probes</h4><p>The Porch’s 1, 5 and 9 o’clock additions win until the fifth-wave allowance reaches about 3.753 times the reading error. Then rotating them helps.</p></div>
+<div class="links"><a href="../nine/layout/README.md">Read</a><a href="../nine/layout/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>How eight can beat nine</h4><p>A half-turn flips odd waves and preserves even ones. A pair at 15° and 195° can cancel distractions that spoil a symmetric nine-probe test.</p></div>
+<div class="links"><a href="../opposite/README.md">Read</a><a href="../opposite/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>A dial can move without spoiling the spacing</h4><p>Rotating the whole array can preserve a shape test and spoil the sign of a wave measured against the room.</p></div>
+<div class="links"><a href="../frame/README.md">Read</a><a href="../frame/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>1, 0, 1 on a charging battery</h4><p>At times 0.63, 0.75 and 0.86 the sign test works, fails and works again in separate trials. Later, the battery can afford a calibration too.</p></div>
+<div class="links"><a href="../timing/README.md">Read</a><a href="../timing/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Buy the reference now or wait?</h4><p>When charge leaks quickly, an earlier calibration can still be useful after its own precision has faded.</p></div>
+<div class="links"><a href="../drift/README.md">Read</a><a href="../drift/MAP.md">Checks</a></div></article>
+</div>
+</details>
+<details class="chapter" id="ch2">
+<summary><span class="n">02</span><span>What does measuring cost the water?<small>The instrument · 7 notes</small></span></summary>
+<div class="sectionbody">
+<p>The battery gets its energy somewhere. These notes separate an ideal reading, a collector that pushes back, and the information in a charge history.</p>
+<article class="entry">
+<div><h4>When two meters agree</h4><p>Measure energy at time s. A center-spin reading at 1 + 2s can pin down the reference. Moving that second reading breaks the exact match.</p></div>
+<div class="links"><a href="../axis/README.md">Read</a><a href="../axis/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two nearby probes</h4><p>With a little space between the probes, the best moment to locate the fastest ring shifts slightly earlier than time 3.</p></div>
+<div class="links"><a href="../aperture/README.md">Read</a><a href="../aperture/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>One reading at 1¾</h4><p>Measure at radius 1¾ and time 1¾. With an earlier energy cap, one affordable reading can put every fastest ring inside.</p></div>
+<div class="links"><a href="../outer/README.md">Read</a><a href="../outer/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>A collector that moves the ring</h4><p>A modeled drag pulse pays for its own reading and moves the fastest radius from 2 to about 2.04733.</p></div>
+<div class="links"><a href="../brake/README.md">Read</a><a href="../brake/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>How far can a thin brake reach?</h4><p>A brake touching only radii 1.95 to 2.05 falls short of the single-reading budget under the stated efficiency, however long it runs.</p></div>
+<div class="links"><a href="../annulus/README.md">Read</a><a href="../annulus/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two batteries both finish at 100</h4><p>At the earlier mark one had about 50 and the other over 97.8. Keeping that mark changes what we can tell about the swirl.</p></div>
+<div class="links"><a href="../charge-record/README.md">Read</a><a href="../charge-record/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two perfect matches still miss a ring</h4><p>With just the thin brake, three widths can match two exact charges while water at radius 1,000 outruns the entire inner disk.</p></div>
+<div class="links"><a href="../exact-clock/README.md">Read</a><a href="../exact-clock/MAP.md">Checks</a></div></article>
+</div>
+</details>
+<details class="chapter" id="ch3">
+<summary><span class="n">03</span><span>Which readings belong together?<small>The clock · 5 notes</small></span></summary>
+<div class="sectionbody">
+<p>These are separate experiments on plane swirls. A turn measures accumulated signed rotation. Its start and stop times matter.</p>
+<article class="entry">
+<div><h4>Pressure and accumulated turn</h4><p>In the original experiment the exact reference pressure at 1 and turn from 1 to 3 recover the whole history. Allow error and the conclusion changes.</p></div>
+<div class="links"><a href="../pressure/README.md">Read</a><a href="../pressure/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Five readings and a moving clock</h4><p>An exact switch appears at √5 − 1. Move the last pressure time past it and distant alternatives become possible.</p></div>
+<div class="links"><a class="experiment" href="../pressure-fork/try.html">Try it ↗</a><a href="../pressure-fork/README.md">Read</a><a href="../pressure-fork/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two clocks share two readings</h4><p>Each clock alone can miss a faraway peak. All eight reference readings together fix one history. Remove any one and the ambiguity returns.</p></div>
+<div class="links"><a class="experiment" href="../shared-pressure/try.html">Try it ↗</a><a href="../shared-pressure/README.md">Read</a><a href="../shared-pressure/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Break the loop</h4><p>Two pressure bounds and one turn bound form a closed chain. Try removing any one and look at the resulting flow.</p></div>
+<div class="links"><a class="experiment" href="../withdrawals/try.html">Try it ↗</a><a href="../withdrawals/README.md">Read</a><a href="../withdrawals/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Keep both numbers and move the timestamps</h4><p>For a delayed turn, the shift from 0.213 to 0.214 changes the verdict about radius 3. The readings themselves stay fixed.</p></div>
+<div class="links"><a class="experiment" href="../fixed-clock/try.html">Try it ↗</a><a href="../fixed-clock/README.md">Read</a><a href="../fixed-clock/MAP.md">Checks</a></div></article>
+</div>
+</details>
+<details class="chapter" id="ch4">
+<summary><span class="n">04</span><span>How expensive is the surprise?<small>The far ring · 8 notes</small></span></summary>
+<div class="sectionbody">
+<p>The first five notes use the original turn and ten parts per million. The last three use a delayed turn and a one-part-per-million example. A width is one starting scale in a sum of round Gaussian profiles.</p>
+<article class="entry">
+<div><h4>What a width cap buys</h4><p>Knowing the maximum number of widths is stronger than knowing that each swirl has some finite description.</p></div>
+<div class="links"><a href="../pressure-rank/README.md">Read</a><a href="../pressure-rank/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two speed errors share one past</h4><p>Both radii come from the same earlier flow. Letting the errors vary independently gives up a useful restriction.</p></div>
+<div class="links"><a href="../paired-error/README.md">Read</a><a href="../paired-error/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>How many widths can hide a peak?</h4><p>In the original ten-ppm test the first possible failure lies between 4,601 and 4,816 widths.</p></div>
+<div class="links"><a href="../width-gap/README.md">Read</a><a href="../width-gap/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>The nearest place a distant ring can hide</h4><p>An escaping fastest ring must lie beyond 15,367.466. One admissible flow places all its maxima in the next thousandth.</p></div>
+<div class="links"><a href="../remote-radius/README.md">Read</a><a href="../remote-radius/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>The closest and simplest are different</h4><p>Limit the flow to 4,816 widths and an escaping peak must move beyond 36,000. A closer escape needs many more scales.</p></div>
+<div class="links"><a href="../joint-distance/README.md">Read</a><a href="../joint-distance/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>The last hundredth</h4><p>Now use the delayed turn. At 23,763.93 the energy cap protects the band. At 23,763.94 the same three numbers can fit opposite answers.</p></div>
+<div class="links"><a class="experiment" href="../energy-cost/try.html">Try it ↗</a><a href="../energy-cost/README.md">Read</a><a href="../energy-cost/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Closest or cheapest?</h4><p>In the high-precision limit the cheapest escape is about 2.62% farther out than the nearest one. The equal compromise adds about 1.08% on each measure.</p></div>
+<div class="links"><a class="experiment" href="../energy-limit/try.html">Try it ↗</a><a href="../energy-limit/README.md">Read</a><a href="../energy-limit/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Three readings, two possible rings</h4><p>At 23,763.94 the first failing count lies between 750,001 and 1,875,000. The proof allows large positive and negative strengths.</p></div>
+<div class="links"><a href="../energy-width/README.md">Read</a><a href="../energy-width/MAP.md">Checks</a></div></article>
+</div>
+</details>
+<details class="chapter" id="ch5">
+<summary><span class="n">05</span><span>What did we need to keep?<small>The handoff · 4 notes</small></span></summary>
+<div class="sectionbody">
+<p>Two people can send the same total and start with different evidence. The answer depends on what the receiving room will be asked next.</p>
+<article class="entry">
+<div><h4>Two ways to make 137</h4><p>19 + 2 × 59 and 17 + 2 × 60 both give 137. At a cap of 318, a sharper proof certifies all 69 splits. Reproducing the older rule still needs a bit.</p></div>
+<div class="links"><a href="../one-total/README.md">Read</a><a href="../one-total/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>What if better evidence arrives?</h4><p>At the same total, the number of extra bits for later decisions jumps from zero at cap 318 to seven at cap 319 under this rule.</p></div>
+<div class="links"><a class="experiment" href="../later-bounds/try.html">Try it ↗</a><a href="../later-bounds/README.md">Read</a><a href="../later-bounds/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>How often must we wait for an answer?</h4><p>At total 137 and cap 319, a third round cuts the worst case from nine replies to seven.</p></div>
+<div class="links"><a href="../batch-questions/README.md">Read</a><a href="../batch-questions/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Which visit gets the extra question?</h4><p>In a seven-case example, two questions now and one later always work. Reverse the order and a tie can remain.</p></div>
+<div class="links"><a class="experiment" href="../visit-limits/try.html">Try it ↗</a><a href="../visit-limits/README.md">Read</a><a href="../visit-limits/MAP.md">Checks</a></div></article>
+</div>
+</details>
+<details class="chapter" id="ch6">
+<summary><span class="n">06</span><span>What if the rules change tomorrow?<small>The people · 8 notes</small></span></summary>
+<div class="sectionbody">
+<p>Alice, Ben and Cara are fictional contributors. Removing a person can expose a turn that the old record had safely left out. These prices assume a shared roster and decoding rule.</p>
+<article class="entry">
+<div><h4>When Alice takes her work back</h4><p>Ben’s longer route becomes important only after Alice’s two shorter ones disappear.</p></div>
+<div class="links"><a href="../source-loss/README.md">Read</a><a href="../source-loss/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>When a second person leaves</h4><p>Two logs pass the same one-person tests. Only one of 176 allowed tests with up to two departures tells them apart.</p></div>
+<div class="links"><a class="experiment" href="../two-departures/try.html">Try it ↗</a><a href="../two-departures/README.md">Read</a><a href="../two-departures/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>The missing middle backup</h4><p>With one supplier per turn, skipping the same backup makes the update harder with three people and easier with four.</p></div>
+<div class="links"><a class="experiment" href="../single-supplier/try.html">Try it ↗</a><a href="../single-supplier/README.md">Read</a><a href="../single-supplier/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Where the gaps go</h4><p>For three people, the most demanding arrangement alternates in the middle on longer lines. The last pattern change is at 15 links.</p></div>
+<div class="links"><a class="experiment" href="../three-names/try.html">Try it ↗</a><a href="../three-names/README.md">Read</a><a href="../three-names/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>What can label 122 still tell us?</h4><p>Change the clock and a formerly redundant turn may be the only way back to the starting mark.</p></div>
+<div class="links"><a class="experiment" href="../scope-change/try.html">Try it ↗</a><a href="../scope-change/README.md">Read</a><a href="../scope-change/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>Two rule changes together</h4><p>Saving the answers to two separate changes can still miss what happens when they arrive together.</p></div>
+<div class="links"><a class="experiment" href="../by-turn/try.html">Try it ↗</a><a href="../by-turn/README.md">Read</a><a href="../by-turn/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>The last route home</h4><p>All turns ending at the same tick now share a choice. Try Alice, Ben, Alice on the last three visits and watch the detours close.</p></div>
+<div class="links"><a class="experiment" href="../visit-switch/try.html">Try it ↗</a><a href="../visit-switch/README.md">Read</a><a href="../visit-switch/MAP.md">Checks</a></div></article>
+<article class="entry">
+<div><h4>640 logs behind one answer</h4><p>One change per question can reveal every difference. On 137 links, the worst-case extra information is between 11,516 and 21,316 bits.</p></div>
+<div class="links"><a class="experiment" href="../hidden-lines/try.html">Try it ↗</a><a href="../hidden-lines/README.md">Read</a><a href="../hidden-lines/MAP.md">Checks</a></div></article>
+</div>
+</details>
+</div>
+</section>
+<section id="keep">
+<div><p class="kicker">CLEAN PEACHES</p><h2>What can the next room still tell?</h2>
+<p>Picture three possible profiles. All six marks read the same in every case. To confirm that agreement, send nothing extra. To say whether the ring is uniform, send one bit. To recover the exact value at 30° in this example, send two.</p>
+<p class="first"><a href="../scout.md">Pencil example</a><a href="../../BOARDS.md">Rust check</a><a href="../../a/index.html">Try a stop between readings</a></p></div>
+<div><p><strong>GOLD</strong> explains the missing wave. <strong>PAL</strong> asks which profiles and errors we allowed. <strong>BRIDGE</strong> asks how many different new answers can still be hiding behind one old answer.</p>
+<p>The angular tests concern sampled waves. The fluid results use particular plane swirls and stated instrument rules. Some steps have Lean proofs, others have hand arguments and numerical checks. General three-dimensional regularity remains open.</p>
+<p class="first"><a href="../README.md">Study index</a><a href="../hidden-lines/MAP.md">Evidence for the 640-log example</a></p></div>
+</section>
+</main>
+<footer><span>Room B · Lean PEACHES</span><nav><a href="../README.md">Study index</a><a href="../../a/index.html">Room A</a><a href="../../README.md">Both rooms</a></nav></footer>
+<script>
+(function(){
+ const el=x=>document.getElementById(x),art=el("art"),pi=Math.PI;
+ const dot=(a,r)=>[168+r*Math.sin(a),168-r*Math.cos(a)];
+ function add(tag,props,label){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v]of Object.entries(props))n.setAttribute(k,v);
+  if(label!==undefined)n.textContent=label;art.append(n);return n;
+ }
+ function line(a,b,stroke,width,extra={}){
+  add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke,"stroke-width":width,...extra});
+ }
+ const texts={
+  six:"Three waves go around the circle. The six probes sit exactly where the wave crosses 10. Switch to five and watch the probes move.",
+  five:"Five equally spaced probes land 72° apart. Only the top one still sits on a crossing. The water didn’t change. We moved the places we looked.",
+  gold:"Keep all six and add a probe at about 137.51°. It sees about 79% of the ripple’s amplitude. That helps with one unknown wave. Two waves can still cancel there.",
+  crest:"At 30° this particular ripple reaches 11. If you know which wave to look for, you can put the extra probe right on its crest."
+ };
+ function paint(mode){
+  art.replaceChildren();
+  const n=mode==="five"?5:6, angles=Array.from({length:n},(_,i)=>2*pi*i/n);
+  if(mode==="gold")angles.push(pi*(3-Math.sqrt(5)));
+  if(mode==="crest")angles.push(pi/6);
+  for(let j=0;j<60;j++){
+   const a=2*pi*j/60;
+   line(dot(a,131),dot(a,j%5===0?138:134),"var(--line)",j%5===0?1.8:1);
+  }
+  add("circle",{cx:168,cy:168,r:97,fill:"none",stroke:"var(--sub)","stroke-width":1.5,"stroke-dasharray":"4 4"});
+  const curve=Array.from({length:361},(_,d)=>dot(d*pi/180,97+26*Math.sin(d*pi/60)));
+  add("path",{d:"M"+curve.map(p=>p.join(" ")).join("L")+"Z",fill:"none",stroke:"var(--sea)","stroke-width":3.2});
+  const measures=[];
+  for(const a of angles){
+   const deviation=Math.sin(3*a),r=97+26*deviation,[x,y]=dot(a,r);
+   const v=Math.abs(deviation)<1e-10?10:10+deviation;
+   const value=String(Number(v.toFixed(2)));
+   measures.push(value);
+   line(dot(a,r+7),dot(a,139),"var(--rust)",1.15);
+   add("circle",{cx:x,cy:y,r:5.7,fill:"var(--gold)",stroke:"var(--rust)","stroke-width":2});
+   const [tx,ty]=dot(a,151);add("text",{x:tx,y:ty,class:"val"},value);
+  }
+  el("readout").textContent=measures.filter(v=>v==="10").length+" of "+measures.length;
+  el("answer").textContent=texts[mode];
+  el("dialDesc").textContent="Clockwise from the top. "+angles.map((a,i)=>[a,measures[i]]).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]).join(", ")+".";
+  document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===mode)));
+ }
+ document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>paint(b.dataset.set));
+ paint("six");
+ const openHash=()=>{const node=el(location.hash.slice(1));if(node?.tagName==="DETAILS")node.open=true};
+ addEventListener("hashchange",openHash);openHash();
+})();
+</script>
+</body>
+</html>

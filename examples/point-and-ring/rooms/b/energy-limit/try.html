@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closest or cheapest? · Room B</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f7f6ef,#142222);--panel:light-dark(#fff,#1e3032);--ink:light-dark(#143435,#f2f6ee);
+--sub:light-dark(#425f60,#bed0cc);--line:light-dark(#c1d0ca,#496263);--sea:light-dark(#006359,#83e6c6);--rust:light-dark(#943e1c,#ffb991);
+font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,746px);margin:auto;padding:clamp(14px,4vw,32px)}
+.row,nav,footer,.choices{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+nav,footer,small,.small{font-size:.87rem;color:var(--sub)}a,summary{color:var(--sea);text-underline-offset:3px}
+h1{font:normal clamp(2.1rem,5.7vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 10px}
+p{margin:0 0 12px}strong,label{font-weight:600}
+section{background:var(--panel);border-radius:16px;padding:15px 18px;margin:15px 0}
+canvas{width:100%;height:230px;display:block}
+.choices{gap:6px}button{padding:6px 9px;min-height:44px;background:var(--panel);color:inherit;
+border:1px solid var(--line);font:inherit;font-size:.9rem;border-radius:8px;cursor:pointer;flex:auto}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--sea) 10%,var(--panel));border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+input{width:100%;min-height:36px;accent-color:var(--sea);margin:0}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 9px}
+.totals div{line-height:1.24;font-size:.89rem}
+output{display:block;margin:5px 0;font-weight:620;font-size:clamp(1.15rem,4vw,1.55rem);font-variant-numeric:tabular-nums;color:var(--rust)}
+.totals div:first-child output{color:var(--sea)}
+#statement{margin:12px 0 0}
+details,footer{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}summary{cursor:pointer}details p{margin-top:11px}
+footer{justify-content:start;gap:8px 14px}
+@media(max-width:520px){section{padding:12px}button{font-size:.82rem;padding:5px 6px}.totals{gap:6px}.totals div{font-size:.82rem}canvas{height:205px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　HIGH-PRECISION LIMIT</span><a href="README.md">The result</a></nav>
+<h1>Closest or cheapest?</h1>
+<p>Two readings leave room for a hidden fastest ring. Try putting that ring as close as possible, or using as little starting energy as possible. What does the other goal cost?</p>
+<section>
+<div class="totals" aria-live="polite">
+<div>Radius above its minimum<output id="r"></output></div>
+<div>Energy above its minimum<output id="e"></output></div>
+</div>
+<div class="small">Extra initial energy</div>
+<canvas id="plot" role="img" aria-label="The energy premium falls steeply from 11.10 percent to zero as the radius premium increases from zero to 2.62 percent."></canvas>
+<div class="row"><label for="move">Extra radius</label><small>0 to 2.618%</small></div>
+<input type="range" id="move" min="0" max="1000" step="1" value="500">
+<div class="choices">
+<button data-step="0">Closest</button>
+<button data-step="500">Equal trade</button>
+<button data-step="1000">Cheapest</button>
+</div>
+<p id="statement"></p>
+</section>
+<p>Each percentage uses its own best possible value. The equal trade keeps both within about 1.084% of those separate limits.</p>
+<details><summary>Which measurements?</summary>
+<p>The center pressure at time 1 and the signed turn from 2.3125 to 5.8125 approach 1/256 and 1/16. We look for the fastest ring at time 3 outside radii 1 to 3. The cost is the initial kinetic energy of an unforced finite signed Gaussian mixture.</p>
+<p>The curve describes ratios as the errors approach zero. Neither endpoint is an exact finite-energy recipe at zero error. At zero error the readings fix the whole flow and there is no competing outside ring.</p>
+</details>
+<footer><a href="frontier.md">Derivation</a><a href="../energy-cost/try.html">One part per million</a><a href="MAP.md">Checks</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id), canvas=get("plot"),slider=get("move");
+const root=1.2088227475314973, gamma=.08839895059433788;
+const near=1/(4*Math.sqrt(2*Math.PI));
+const grid=[];
+for(let i=0;i<=270;i++){
+ const z=Math.exp(-((i/30)**2));
+ grid.push([z,(i===0?1:2)*z**3/(120*Math.PI)]);
+}
+function compare(t){
+ let a=0,b=0,c=0;
+ const q=t*t/root;
+ for(const [z,m] of grid){
+   const p=1/(q+z);
+   a+=m*p*p;b+=m*p*p*z;c+=m*p;
+ }
+ return {r:Math.max(0,100*(near*b/(c*c)-1)),e:Math.max(0,100*(gamma**2*a*b/c**4-1))};
+}
+const line=Array.from({length:501},(_,i)=>compare(i/500));
+const mid=Math.sqrt(root/3.61897573183812);
+function point(n){
+ const t=n<=500?mid*(n/500):mid+(1-mid)*((n-500)/500);
+ return compare(t);
+}
+function draw(p){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ const c=canvas.getContext("2d");c.scale(d,d);
+ const color=key=>{
+   const node=document.createElement("i");
+   node.style.color="var(--"+key+")";node.hidden=true;
+   document.body.append(node);const rgb=getComputedStyle(node).color;node.remove();return rgb;
+ };
+ const ink=color("sub"),grid=color("line"),sea=color("sea"),rust=color("rust");
+ const left=39,right=w-16,top=13,foot=h-28;
+ const X=r=>left+(right-left)*r/2.7,Y=e=>foot-(foot-top)*e/12;
+ c.font="12px system-ui";c.fillStyle=ink;c.textAlign="right";
+ for(let z=0;z<=12;z+=3){
+   c.strokeStyle=grid;c.lineWidth=1;c.beginPath();c.moveTo(left,Y(z));c.lineTo(right,Y(z));c.stroke();
+   c.fillText(z+"%",left-6,Y(z)+4);
+ }
+ c.textAlign="center";
+ for(const z of [0,1,2,2.6])c.fillText(z+"%",X(z),foot+19);
+ c.strokeStyle=sea;c.lineWidth=2.8;c.lineJoin="round";c.beginPath();
+ line.forEach((s,i)=>i?c.lineTo(X(s.r),Y(s.e)):c.moveTo(X(s.r),Y(s.e)));c.stroke();
+ c.strokeStyle=rust;c.setLineDash([3,4]);c.lineWidth=1.5;
+ c.beginPath();c.moveTo(left,Y(p.e));c.lineTo(X(p.r),Y(p.e));c.lineTo(X(p.r),foot);c.stroke();
+ c.setLineDash([]);c.beginPath();c.fillStyle=rust;c.arc(X(p.r),Y(p.e),5.5,0,2*Math.PI);c.fill();
+}
+function update(){
+ const n=slider.valueAsNumber,p=point(n);
+ get("r").textContent="+"+p.r.toFixed(5)+"%";
+ get("e").textContent="+"+p.e.toFixed(5)+"%";
+ slider.setAttribute("aria-valuetext",get("r").textContent+" radius and "+get("e").textContent+" energy");
+ for(const b of document.querySelectorAll("[data-step]"))b.setAttribute("aria-pressed",String(n===+b.dataset.step));
+ get("statement").textContent=n===0?"The closest possible ring needs about 11.10% more energy.":
+   n===1000?"The cheapest ring sits about 2.62% farther out.":
+   n===500?"Here the two percentage increases agree.":"Allowing a little more distance buys a reduction in energy.";
+ draw(p);
+}
+for(const b of document.querySelectorAll("[data-step]"))b.addEventListener("click",()=>{slider.value=b.dataset.step;update()});
+slider.addEventListener("input",update);
+window.addEventListener("resize",update);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);
+update();
+</script>
+</body>
+</html>

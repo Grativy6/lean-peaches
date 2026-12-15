@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the gaps go · Three contributors</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f7f6ef,#142222);--panel:light-dark(#fff,#213031);
+--ink:light-dark(#163334,#ecf3ec);--sub:light-dark(#455d5c,#bdd2cc);
+--teal:light-dark(#066258,#95e7ce);--honey:light-dark(#8e4513,#fac693);--line:light-dark(#bbcfc7,#4d6a62);
+background:var(--page);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,760px);padding:clamp(14px,4vw,32px);margin:auto}
+a{color:var(--teal);text-underline-offset:3px}
+nav,footer,.line,.settings,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+nav,.line{justify-content:space-between}
+nav,small,footer,.sub{font-size:.87rem;color:var(--sub)}
+h1{font:normal clamp(2.2rem,6vw,3.25rem)/1.08 Georgia,serif;letter-spacing:-.03em;margin:20px 0 9px}
+p{margin:0 0 14px}h2{font-size:1rem;font-weight:630;margin:0}
+button,input{color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;
+background:var(--panel);border:1px solid var(--line);border-radius:9px;min-height:44px}
+button{cursor:pointer;padding:5px 12px}
+button[disabled]{cursor:default;color:var(--sub);opacity:.6}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.settings{gap:6px}
+input{width:4.5rem;padding:5px 7px;text-align:center}
+.bump{font-size:1.3rem;min-width:44px}
+.tags{gap:5px;margin:8px 0 20px}
+.tags button{font-size:.89rem;min-width:42px}
+button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 -3px var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--panel))}
+section{padding:16px;border-radius:14px;background:var(--panel);margin-bottom:16px}
+#bar{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-start;margin:16px 0 8px}
+.pair{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:41px;flex:1}
+.pair span{display:block;width:100%;border-radius:5px;line-height:2.25;text-align:center;font-weight:600;
+color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--panel))}
+.pair.off span{color:var(--sub);background:color-mix(in srgb,var(--sub) 8%,var(--panel))}
+.pair small{font-size:.76rem;white-space:nowrap}
+.group{color:var(--honey);background:color-mix(in srgb,var(--honey) 9%,var(--panel));padding:6px 8px;
+text-align:center;min-width:104px;flex:1.6;border-radius:6px;font-size:.9rem}
+#price{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+#price strong{display:block;font-size:1.3rem;color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums}
+#how{margin:0 0 12px}
+#count{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.95rem}
+summary{cursor:pointer;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}
+@media(max-width:460px){.tags button{padding:5px 8px}section{padding:12px}.line{gap:6px}
+nav{gap:3px 9px}#bar{gap:4px}.pair{min-width:46px}.group{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　THREE CONTRIBUTORS</span><a href="README.md">Read the result</a></nav>
+<h1>Where the gaps go</h1>
+<p>Alice supplied a turn on every single link. Ben and Cara can back longer stretches. Each turn has just one supplier. Which earlier report leaves the most possibilities when Alice and one other person may leave?</p>
+<div class="line">
+<label for="n"><b>Pressure links</b> <small>1–525</small></label>
+<div class="settings">
+<button type="button" id="down" class="bump" aria-label="One fewer link">−</button>
+<input type="number" min="1" max="525" id="n" value="15" step="1" inputmode="numeric">
+<button type="button" id="up" class="bump" aria-label="One more link">+</button>
+</div></div>
+<div class="tags" id="preset" role="group" aria-label="Try a chain length"></div>
+<section aria-live="polite">
+<div class="line"><h2 id="heading">Winning layout</h2>
+<button type="button" id="other">Show next tie</button></div>
+<div id="bar" role="img"></div>
+<div class="sub">+ Backed pair　· No pair backup</div>
+<div id="price"><strong id="bits"></strong><span id="counts"></span></div>
+</section>
+<p id="how"></p>
+<details><summary>Exact number of possible updates</summary>
+<p id="count"></p>
+<p>The earlier record covers every choice of live links and one person leaving. The update covers every such choice after up to two departures. The count is for the hardest earlier record with this many links. An unbacked pair can still have two separate turns from Alice.</p>
+</details>
+<footer><a href="../single-supplier/try.html">Change one backup</a><a href="finite.md">Short chains</a><a href="end.md">Why it repeats</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let n=15,tie=0;
+function options(n){
+ const full={s:"1".repeat(n-1)};
+ if(n<=6)return [full];
+ const [p,q]=n%2===0?[2,2]:n<15?[2,3]:[1,2];
+ const k=(n-p-q-2)/2;
+ function make(i,j){return {p:i,q:j,k,s:"1".repeat(i)+"0"+"10".repeat(k)+"1".repeat(j)}}
+ const r=[make(p,q)];
+ if(p!==q)r.push(make(q,p));
+ if(n===7)r.unshift(full);
+ return r;
+}
+function count(mask){
+ let row=[1n],end=0;
+ for(let j=0;j<mask.length;j++){
+  const old=end;
+  if(mask[j]==="1")end=j+1;
+  const next=[];
+  let value=0n;
+  for(let i=0;i<=end;i++){
+   if(i<=old)value+=row[i];
+   if(i===end&&old<end)next.push(0n);
+   else next.push(old<=i&&i<end?2n*value:value);
+  }
+  row=next;
+ }
+ return row.reduce((a,b)=>a+b,0n);
+}
+function layout(o){
+ const bar=get("bar");
+ bar.replaceChildren();
+ bar.dataset.mask=o.s;
+ bar.setAttribute("aria-label",o.s.length?Array.from(o.s,(x,i)=>"Pair "+(i+1)+" to "+(i+2)+(x==="1"?" backed":" unbacked")).join(", "):"No adjacent pair");
+ function tile(i){
+  const cell=document.createElement("div"),mark=document.createElement("span"),label=document.createElement("small");
+  cell.className=o.s[i]==="1"?"pair":"pair off";
+  mark.textContent=o.s[i]==="1"?"+":"·";
+  label.textContent=(i+1)+"–"+(i+2);
+  cell.append(mark,label);bar.append(cell);
+ }
+ if(n===1)bar.textContent="One link, no adjacent pairs.";
+ else if(n<=22){for(let i=0;i<o.s.length;i++)tile(i)}
+ else {
+   for(let i=0;i<=o.p;i++)tile(i);
+   const middle=document.createElement("div");middle.className="group";
+   middle.textContent="Repeat + · × "+o.k;
+   bar.append(middle);
+   for(let i=o.s.length-o.q;i<o.s.length;i++)tile(i);
+ }
+}
+function draw(){
+ const rows=options(n),o=rows[tie],total=count(o.s);
+ get("n").value=n;
+ get("up").disabled=n===525;
+ get("down").disabled=n===1;
+ for(const b of get("preset").children)b.setAttribute("aria-pressed",String(+b.textContent===n));
+ get("other").hidden=rows.length===1;
+ get("heading").textContent=rows.length===1?"Winning layout":"Tied layout "+(tie+1)+" of "+rows.length;
+ layout(o);
+ const cost=total===1n?0:(total-1n).toString(2).length;
+ get("bits").textContent=cost+" extra "+(cost===1?"bit":"bits");
+ get("counts").textContent=(total.toString().length<=15?total.toLocaleString("en-US")+" possible "+(total===1n?"update":"updates"):
+   "The count has "+total.toString().length+" digits.") ;
+ get("count").textContent=total.toLocaleString("en-US");
+ get("how").textContent=n===1?"There is no backup turn to hide.":n<=6?"Every adjacent pair is backed. This is the only winning layout.":
+ n===7?"Seven is the first tie. Try each of the three arrangements.":
+ n%2===0?"Two backed pairs at each end. Between them, start and end with a gap.":
+ n<15?"One end has two adjacent backups and the other has three. The reflection ties.":
+ "One end has a single backed pair. The other has two. The alternating middle can stretch for as long as needed.";
+}
+function set(value){if(!Number.isInteger(value)||value<1||value>525){get("n").value=n;return} n=value;tie=0;draw()}
+get("n").addEventListener("change",e=>set(e.target.valueAsNumber));
+get("down").addEventListener("click",()=>set(n-1));
+get("up").addEventListener("click",()=>set(n+1));
+get("other").addEventListener("click",()=>{tie=(tie+1)%options(n).length;draw()});
+for(const i of [6,7,8,13,15,137,525]){
+ const b=document.createElement("button");b.textContent=i;
+ b.addEventListener("click",()=>set(i));get("preset").append(b);
+}
+draw();
+</script>
+</body>
+</html>
