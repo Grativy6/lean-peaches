@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing stop · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17333b;--soft:#435e61;--green:#086551;--red:#a43724;--blue:#24599b;--line:#c2d0c9}
+body{margin:0;font:16px/1.47 system-ui,sans-serif;background:#f8f5eb;color:var(--ink)}
+main{max-width:990px;margin:auto;padding:24px clamp(14px,4vw,44px) 38px}
+header,footer,.line,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #96aba4;padding-bottom:14px}
+header strong{font-size:18px}a{color:var(--green);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.04em}
+h1{font-size:clamp(37px,5.7vw,59px);margin:25px 0 12px}
+h2{font-size:clamp(25px,3vw,31px);margin:0}
+p{max-width:76ch;color:var(--soft);margin:8px 0}
+nav{justify-content:start;gap:8px;margin-top:17px}
+button{background:#fffefa;color:var(--ink);border:1px solid #9dafab;font:600 14px system-ui;border-radius:8px;min-height:39px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:#093743}
+button[aria-pressed=true]{background:#14353b;color:white}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d77334;outline-offset:3px}
+label{font-weight:600;font-size:15px}
+.control{display:grid;grid-template-columns:115px 1fr 70px;align-items:center;gap:12px;margin:13px 0 0}
+input{width:100%;accent-color:var(--green);cursor:pointer}
+output{font:700 18px ui-monospace,monospace;text-align:right}
+small{color:var(--soft)}
+.paper{background:#fffefa;padding:clamp(15px,2.5vw,25px);border:1px solid var(--line);border-radius:17px;margin:18px 0 14px}
+.label{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--green)}
+#roster{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0 8px}
+.place{border-radius:7px;border:1px solid var(--line);padding:5px 10px;font-size:15px;font-weight:bold}
+.g{color:var(--green);background:#e8f4ee;border-color:#b0d7c7}
+.q{color:var(--blue);background:#eaf2ff;border-color:#b9d1ec}
+.paper h2{margin:8px 0 6px}
+#plot{margin:16px 0 8px}
+.strand{display:grid;grid-template-columns:110px 1fr 77px;gap:12px;align-items:center;padding:9px 0}
+.strand label{font-size:14px}
+.strand .price{font-family:ui-monospace,monospace;text-align:right;font-weight:bold}
+.track{position:relative;height:16px;border-radius:4px;background:#e5ebe7}
+.ink{height:100%;border-radius:4px;background:var(--blue)}.extra .ink{background:repeating-linear-gradient(120deg,#b04429 0 6px,#d17350 6px 10px)}
+.extra{color:var(--red)}.lineTop .ink{background:#07705c}
+.rule{height:30px;width:2px;background:#162e36;position:absolute;top:-7px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boxes article{background:#e8ecdf;padding:18px;border-radius:15px;min-width:0}
+.boxes .real{background:#13373f;color:white}
+.real p{color:#e0edec}.real .label{color:#aee6ce}
+.boxes h2{margin-top:7px}
+.warn{color:var(--red)}
+.note{font-weight:650;color:#73331e;margin:16px 0 20px}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer}
+footer{font-size:14px;margin-top:16px}
+@media(max-width:620px){.boxes{grid-template-columns:1fr}.control{grid-template-columns:85px 1fr 56px;gap:7px}.control label{font-size:14px}.strand{grid-template-columns:77px 1fr 55px;gap:8px}.strand .price{font-size:14px}.strand label{font-size:13px}button{padding:8px 11px}nav{gap:5px}header{font-size:14px}#roster{gap:4px}.place{padding:4px 7px}.paper{padding:13px}main{padding-top:13px}}
+</style>
+<main>
+<header><strong>🍑 Lean PEACHES</strong><a href="change.html">← Two visits</a></header>
+<h1>The stop you almost left out</h1>
+<p>We know the first visit was Green and the second was Quiet. Which number was at visit two? Keep that question fixed. Every later switch costs more travel, and one forgotten route can catch up.</p>
+<nav aria-label="Starting rosters"><button data-k="0">Original seven</button><button data-k="1">Lift 1</button><button data-k="2">Lift 2</button></nav>
+<section class="paper">
+<div class="line"><span class="label">Seven possible stops</span><small>Signs − − − at 7, 11 and 19</small></div>
+<div id="roster"></div>
+<small>Green asks a question. Quiet means observed silence. The counts in every column stay the same across the rosters.</small>
+<div class="control"><label for="switches">Switches</label><input type="range" id="switches" min="0" value="54"><output id="t" for="switches"></output></div>
+<div class="control"><label for="budget">Total limit</label><input type="range" id="budget" min="0" value="219"><output id="b" for="budget"></output></div>
+<nav aria-label="Boundary cases"><button id="prev">One before</button><button id="cross">First failure</button><button id="later">One after</button><button id="plus">+1 budget</button></nav>
+</section>
+<section class="paper">
+<span class="label">Cheapest complete trip for each answer</span>
+<h2 id="headline"></h2>
+<div id="plot"></div>
+<small>Cost grows to the right. The black mark is the current budget. The striped row is absent from the shortcut. Two other Quiet stops never beat it.</small>
+</section>
+<div aria-live="polite" aria-atomic="true">
+<div class="boxes">
+<article><span class="label">Shortcut · 2 saved rows</span><h2 id="short"></h2><p id="shortWhy"></p></article>
+<article class="real"><span class="label">Checked · 3 saved rows</span><h2 id="full"></h2><p id="fullWhy"></p></article>
+</div>
+<p class="note" id="note"></p>
+</div>
+<details><summary>Why a late switch matters</summary>
+<p>Travel costs the distance between successive numbers. Start anywhere on Green for free. Only a change from Green to Quiet or back counts as a switch. Repeating a request lets you stay put. The controls count switches after visit two, starting from Quiet.</p>
+<p id="explain"></p>
+<p>The period is 7 × 11 × 19 = 1,463. Each middle stop moves by the selected number of periods, and the two farthest move three times that distance. Every remainder stays put. These are selected rosters. Enlarging an entire interval would introduce other possibilities.</p>
+<p>The three rows preserve whether there are zero, one or several answers for every later word. They do not preserve the full list of answers. This page uses the proved price formulas. The independent checker enumerates the transitions.</p>
+</details>
+<footer><span>Local calculation · No network</span><a href="CARRY.md">Proof and reproduction ↗</a></footer>
+<noscript>Open CARRY.md for the worked example without JavaScript.</noscript>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+let k=0;
+function show(){
+ const m=30+1463*k, far=3*m, mid=m+10, cutoff=2*m-6;
+ const t=+$('switches').value,b=+$('budget').value;
+ const price=[3*t+3, Math.min(4*t+4,3*t+3*m-9), t===0?m:3*t+2*m-3];
+ const positions=[13,far,mid],top=1.03*Math.max(...price,b);
+ $('t').value=t;$('b').value=b;
+ $('plus').disabled=b>=+$('budget').max;
+ $('plot').innerHTML=price.map((v,i)=>'<div class="strand '+['lineTop','','extra'][i]+'"><label>Via '+positions[i]+'</label><div class="track"><div class="ink" style="width:'+v/top*100+'%"></div><div class="rule" style="left:'+b/top*100+'%"></div></div><div class="price">'+v+'</div></div>').join('');
+ const fits=price.map(x=>x<=b),split=Math.min(price[1],price[2]);
+ function verdict(z){return !fits[0]?'No trip fits':z?'Several fit':'Only 13 fits'}
+ $('short').textContent=verdict(fits[1]);
+ $('short').classList.toggle('warn',fits[2]&&!fits[1]);
+ $('full').textContent=verdict(b>=split);
+ $('shortWhy').textContent='The first different answer it can see costs '+price[1]+'.';
+ $('fullWhy').textContent='An alternative costs '+split+' via '+(price[2]<=price[1]?mid:far)+'.';
+ $('headline').textContent=t<cutoff?'Both records agree for every budget':t===cutoff?'One unit makes the difference':'The omitted route is cheaper';
+ $('note').textContent=t<cutoff?'Through '+(cutoff-1)+' switches, both records give the same three-way decision for any budget.':
+   fits[2]&&!fits[1]?'The shortcut claims a unique answer, but both 13 and '+mid+' fit.':
+   'They agree at this budget. Try a limit of '+price[2]+' to see the split.';
+ $('explain').textContent='The omitted trip starts 10 → '+mid+' → 10. After paying to come back, it can alternate between 10 and 13 for three units a switch. The route at the far end initially pays four units per switch. At '+cutoff+' switches the omitted trip first wins by one.';
+}
+function boundary(offset){
+ const cutoff=54+2926*k;
+ $('switches').value=cutoff+offset;
+ $('budget').value=219+11704*k+3*offset;
+ show();
+}
+function setRoster(value){
+ k=value;const m=30+1463*k;
+ $('switches').max=2*m+10;$('budget').max=8*m+65;
+ for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',Number(b.dataset.k)===k);
+ $('roster').innerHTML=[10,3*m+4,13,m+10,m+11,m+22,3*m].map((x,i)=>'<span class="place '+(i<2?'g':'q')+'">'+(i<2?'G ':'Q ')+x+'</span>').join('');
+ boundary(0);
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setRoster(Number(b.dataset.k)));
+$('prev').onclick=()=>boundary(-1);$('cross').onclick=()=>boundary(0);$('later').onclick=()=>boundary(1);
+$('plus').onclick=()=>{$('budget').value=+$('budget').value+1;show()};
+$('switches').oninput=$('budget').oninput=show;
+setRoster(0);
+</script></html>

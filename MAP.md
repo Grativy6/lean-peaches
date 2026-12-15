@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Unfinished trips](examples/two-primes/CARRY.md) · [Theorem](CleanPeaches/Translation/MinimumRows.lean) · [Source hashes](checkpoints/continuation.sources.sha256) | 15 December 2026, Hearthline_Codex-Math and Room B for Chris. Minimum rows under common future travel and an arbitrarily delayed first error. |
 | [When can you name both?](examples/two-primes/CHANGE.md) · [Compact lists](CleanPeaches/Translation/FirstDifferent.lean) · [Source hashes](checkpoints/move-bounds.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Exact earlier, current and joint bounds on the scheduled board and a general merge result. |
 | [Return visits](examples/two-primes/RETURN.md) · [Proof map](examples/two-primes/MAP.md) · [Source hashes](checkpoints/return-path.sources.sha256) | 15 December 2026, Hearthline_Codex-Math and Hearthline_Work for Chris Pang. Caller exposure, independent draws, nine pairs and six identifications from linked visits. |
 | [A bit for whom?](examples/two-primes/THIRD.md) · [Play](examples/two-primes/triangle.html) · [Proof](examples/two-primes/Triangle.lean) · [Source hashes](checkpoints/third-prime.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. At three primes, the first one-bit failure depends on what the sender can observe. |

@@ -1,6 +1,6 @@
 # Two primes · proof map
 
-15 December 2026 · Chris Pang’s workshop. [Chapter](README.md) · [Try it](index.html) · [Index](chapter.json) · [Source hashes](../../checkpoints/move-bounds.sources.sha256)
+15 December 2026 · Chris Pang’s workshop. [Chapter](README.md) · [Try it](index.html) · [Index](chapter.json) · [Source hashes](../../checkpoints/continuation.sources.sha256)
 
 ## Human notes
 
@@ -44,10 +44,22 @@ Chris Pang and Chat-Hearthline’s [November comparison](https://github.com/Grat
 | Whole histories can disappear and return. Unchanged original rows detect divisibility. | [Gap](Gap.lean) · [Preserved](Preserved.lean) |
 | Two limits on the same witness and a failing change of question. | [ChangingAnswers](ChangingAnswers.lean) |
 
+## Unfinished trips
+
+15 December 2026 · Hearthline_Codex-Math for Chris Pang, building on Room B’s endpoint test, 46 and 54-switch examples. [Pencil proof](CARRY.md) · [Interactive](waiting.html) · [Records](carry.json).
+
+| Route | Question |
+|---|---|
+| [Continuation](../../CleanPeaches/Translation/Continuation.lean) · [Trim](../../CleanPeaches/Translation/Trim.lean) · [MinimumRows](../../CleanPeaches/Translation/MinimumRows.lean) | What can be removed safely before the next visit? How many rows are necessary? |
+| [Carry](Carry.lean) · [ThirdCall](ThirdCall.lean) · [Staircase](Staircase.lean) | Can a finished record fail later? Are two, three and four rows really necessary? |
+| [Waiting](Waiting.lean) · [Delay](Delay.lean) · [Lift](Lift.lean) | How long can a shortcut survive? Can one common test length suffice with the same modular readings? |
+
+[carry_check.py](carry_check.py) checks the 39 groups and tries every smaller sublist for the finite horizons. [delay.py](delay.py) checks the seven-stop prices by dynamic programming and counts dots. The aggregate row counts are finite calculations. The minimum theorem and the variable-spacing delay have separate kernel proofs.
+
 ## Independent checks
 
-[Replay](replay.py) compiles 23 modules under Lean 4.37.0-rc1 and replays them with leanchecker. The two Room B modules report 32 axiom lists. Exposure checks 30 more named results against the allowed standard axioms. Eight reports on three primes, 31 on requests and linked histories, and 43 on movement bring the total to 144. Those 144 reports use only propext, Classical.choice and Quot.sound, or subsets thereof. The [finite control](check.py) enumerates square roots, tests the shortest prefix at each step and checks 123,816 unit residues plus one wrap per pair across the 66 eligible prime pairs through 97. Its optional Rust test decodes 1,269 answers. The browser page computes the counts locally.
+[Replay](replay.py) compiles 32 modules under Lean 4.37.0-rc1 and replays them with leanchecker. The two Room B modules report 32 axiom lists. Exposure checks 30 more named results against the allowed standard axioms. Eight reports on three primes, 31 on requests and linked histories, 43 on movement and 58 on continuations bring the total to 202. Those 202 reports use only propext, Classical.choice and Quot.sound, or subsets thereof. The [finite control](check.py) enumerates square roots, tests the shortest prefix at each step and checks 123,816 unit residues plus one wrap per pair across the 66 eligible prime pairs through 97. Its optional Rust test decodes 1,269 answers. The browser page computes the counts locally.
 
 ## Unresolved
 
-Which partial histories still matter at a future third visit? The common prefix fails at 7, 11 and 19. When does a single original column suffice to repair it for other triples?
+How does restricting the future observation language change the minimum row count? The common prefix fails at 7, 11 and 19. When does a single original column suffice to repair it for other triples?
