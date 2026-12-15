@@ -2,10 +2,11 @@
 
 **What can you still tell from a record after some information has been lost?**
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All six experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All seven experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [What moved?](examples/point-and-ring/README.md) | A ring expands while every particle stays on its own circle. Follow the energy across a line that no particle crosses. |
 | [Six ways to 30](examples/prime-ribbons/README.md) | Two prime walks can have the same endpoint and signed area. Change the frame or retain one more bit. |
 | [How close is too close?](examples/prime-ribbons/MARGIN.md) | The same two marks can support either walk. With a new measurement the choice can become definite. |
 | [The moving bit](examples/clocks/SWITCH-FORK.md) | A smaller Collatz visitor is guaranteed. The right bit tells you which clock to use. |
