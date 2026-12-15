@@ -2,10 +2,11 @@
 
 **What can you still tell from a record after some information has been lost?**
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The twelve main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The thirteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Where did Five go?](examples/paired/README.md) | 6/1 and 30/5 show the same result. Decide whether Five appeared, then see which side of a fraction can answer for 4, 5 and 6. |
 | [Two rooms, one ring](examples/point-and-ring/rooms/README.md) | Six identical readings. Can five probes see a hidden wave? Could a stop still fit between them? |
 | [When the sixth layer speaks](openai-math/README.md) | Start from OpenAI’s spectral height paper. All 26 smaller readings agree. What can the last layer still tell you? |
 | [One bit at 137](examples/point-and-ring/total/README.md) | A better estimate changes what the receiver can prove using the same numbers. |
@@ -64,7 +65,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
-| Repeat the same decision after the cap changes | [Two rooms, one ring](examples/point-and-ring/rooms/README.md) | Six identical readings. Can five probes see a hidden wave? Could a stop still fit between them? |
+| Repeat the same decision after the cap changes | [Where did Five go?](examples/paired/README.md) | 6/1 and 30/5 show the same result. Decide whether Five appeared, then see which side of a fraction can answer for 4, 5 and 6. |
+| [Two rooms, one ring](examples/point-and-ring/rooms/README.md) | Six identical readings. Can five probes see a hidden wave? Could a stop still fit between them? |
 | [When the sixth layer speaks](openai-math/README.md) | Start from OpenAI’s spectral height paper. All 26 smaller readings agree. What can the last layer still tell you? |
 | [One bit at 137](examples/receipts/SEVENTEEN.md) · [Standalone Lean file](examples/receipts/Seventeen.lean) |
 | Send two questions with their assumptions and limits | [Export a selection](WORKSHOP.md#send-a-few-questions) |
@@ -87,6 +89,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/room-studies.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/paired.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

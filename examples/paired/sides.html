@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which side tells you? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143835;--green:#076752;--blue:#1a517f;--red:#a33f28;--paper:#fffef7;--rule:#c6d7cc}
+body{background:#f9f6ed;color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:900px;margin:auto;padding:18px clamp(14px,4vw,32px) 30px}
+header,footer,.row,nav{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap;justify-content:space-between}
+header,footer{font-size:.9rem;padding:8px 0 16px;border-bottom:1px solid var(--rule)}
+a{color:var(--green);text-underline-offset:3px}
+small{font-size:.73rem;font-weight:690;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,p{margin:0}p{max-width:69ch}h1,h2{font:normal 2rem/1.1 Georgia,serif;letter-spacing:-.033em}h1{font-size:clamp(2.4rem,7vw,4.5rem);margin:23px 0 12px}
+button,select{font:inherit;cursor:pointer;background:var(--paper);border:1px solid #91aba0;border-radius:9px;min-height:44px;padding:7px 13px;color:inherit}
+button:hover{border-color:var(--red)}
+button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #db7435;outline-offset:3px}
+nav{justify-content:flex-start;gap:6px;margin:18px 0}
+nav button{font-size:1.03rem;min-width:44px}
+nav select{min-width:80px}
+.case{border-radius:18px;padding:18px;background:var(--paper);border:1px solid var(--rule)}
+#puzzle{font-size:1.25rem;font-weight:650;margin-bottom:12px}
+#identity{font:1.5rem Georgia,serif;color:var(--red)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+article{background:#e4eef5;color:var(--blue);padding:18px;border-radius:13px}
+article+article{background:#e1efe6;color:var(--green)}
+article h2{font-size:1.65rem;margin:6px 0}
+article p{font-size:.95rem}
+.test{border-top:1px solid currentColor;padding-top:10px;margin-top:12px;line-height:1.6}
+.test strong{display:block;font-weight:650}
+.bad{color:var(--red)}
+footer{border:none;border-top:1px solid var(--rule);margin-top:24px}
+#joint{margin-top:5px;font-weight:650}#joint small{color:var(--green)}
+#pascal{padding:17px 18px;margin-top:14px;background:#133735;color:#fffef7;border-radius:16px}
+#coeffs{display:flex;align-items:center;gap:7px;overflow:auto;padding:8px 1px}
+#coeffs span{font:1.04rem ui-monospace,monospace;font-variant-numeric:tabular-nums;background:#2d4f49;color:#defce7;padding:6px 10px;border-radius:7px}
+#coeffs .edge{background:none;color:#b2cbc0}
+#fee{color:#ffccaa;font-weight:700}
+#explain{margin:18px 0}
+label{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:600px){.panels{grid-template-columns:1fr}article,.case{padding:14px}nav button{padding:6px 9px}.row{gap:8px}}
+</style>
+<main>
+<header><a href="index.html">← Where did Five go?</a><small>One yes or no</small></header>
+<h1>Which side tells you?</h1>
+<p>Someone reduced a fraction and lost the common factor. You can ask if the original top or bottom was divisible by your number. Which answer can you trust for every possible factor?</p>
+<nav id="quick" aria-label="Choose a divisor">
+<label>Test <select id="m"></select></label>
+<button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>17</button><button>137</button>
+</nav>
+<section class="case" aria-live="polite">
+<p id="puzzle"></p>
+<div class="row">
+<label>Reduced fraction <select id="frac"><option>2/3</option><option>3/2</option><option>6/1</option><option>4/9</option><option>5/17</option><option>1/1</option></select></label>
+<span id="identity"></span>
+</div>
+<div class="panels">
+<article><small>Ask the top</small><h2 id="at"></h2><p id="bt"></p><div id="ct" class="test"></div></article>
+<article><small>Ask the bottom</small><h2 id="ab"></h2><p id="bb"></p><div id="cb" class="test"></div></article>
+</div>
+<p id="joint"></p>
+</section>
+<div id="pascal"><div class="row"><small id="rowtitle">Pascal’s triangle</small><span id="fee"></span></div>
+<div id="coeffs" role="region" tabindex="0" aria-label="Binomial coefficients. The two end ones are excluded."></div>
+<p id="law"></p></div>
+<p id="explain"></p>
+<p>Try 4, 5 and 6 on the same 2/3. At 6 neither side alone is reliable. Switch to 6/1 and the bottom works again. The theorem concerns whether you can always pick a side, across <em>all</em> reduced fractions.</p>
+<footer><a href="README.md#one-side-or-both">Proof and prices</a><a href="Sides.lean">Lean statements</a><a href="../index.html">Gallery</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const gcd=(x,y)=>y===0?x:gcd(y,x%y);
+function factors(m){const result=[];for(let k=2;k<=m;k++){while(m%k===0){result.push(k);m/=k}}return result}
+function side(s,u,m,label){
+ const g=gcd(u,m),fits=g===1;
+ el("a"+s).textContent=fits?"Always works":"Can mislead";
+ el("a"+s).classList.toggle("bad",!fits);
+ el("b"+s).textContent=fits?u+" and "+m+" have no common prime. The "+label+" contributes none of the factors you need.":u+" and "+m+" share "+g+". A yes can come partly from the "+label+" itself.";
+ const c=m/g;
+ el("c"+s).replaceChildren();
+ for(const v of [fits?m-1:c,m]){
+   const line=document.createElement("strong");
+   line.textContent="Factor "+v+" → "+label+" "+(v*u)+" → "+(v*u%m===0?"yes":"no");
+   el("c"+s).append(line);
+ }
+ el("c"+s).append(fits?"The test gets both examples right.":"The first factor is too small, yet both answers are yes.");
+ return fits;
+}
+function drawRow(m){
+ let value=1n,g=0n;
+ const list=el("coeffs"); list.replaceChildren();
+ for(let i=0;i<=m;i++){
+   const tag=document.createElement("span");
+   tag.textContent=String(value);
+   if(i===0||i===m)tag.className="edge";
+   else {let x=value;while(x!==0n){[g,x]=[x,g%x]}}
+   list.appendChild(tag);
+   value=value*BigInt(m-i)/BigInt(i+1);
+ }
+ list.scrollLeft=0;
+ el("rowtitle").textContent="Pascal’s triangle · Row "+m;
+ el("fee").textContent="Interior gcd = "+g;
+ el("law").textContent=g===1n?"There is a reduced fraction where neither side works alone.":
+  g===BigInt(m)?"The full number divides every interior entry. Any side that is not a multiple works.":
+  "The row keeps only the prime "+g+". At least one side always works. Use a side without a factor of "+g+".";
+}
+function render(){
+ const m=Number(el("m").value),[u,v]=el("frac").value.split("/").map(Number);
+ for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(+b.textContent===m));
+ el("puzzle").textContent="Was the canceled factor divisible by "+m+"?";
+ drawRow(m);
+ const f=factors(m);
+ el("identity").textContent=f.length===1?m+" is prime":m+" = "+f.join(" × ");
+ const a=side("t",u,m,"top"),b=side("b",v,m,"bottom");
+ el("joint").textContent=(a&&b?"Either side works.":a?"Use the top.":b?"Use the bottom.":"Use both sides.")+" The two answers together always work. The factor is divisible exactly when both answers are yes.";
+ el("explain").textContent=f.length===1?"Prime. Any side that is not a multiple of "+m+" works. At least one such side exists in every reduced fraction.":new Set(f).size===1?"Prime power. At least one side always works. Avoid any side containing the underlying prime "+f[0]+", even if it does not contain the full power.":"Mixed composite. Different primes can occur on opposite sides, so both single-side tests can fail.";
+}
+for(let i=2;i<=137;i++)el("m").add(new Option(i,i));
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{el("m").value=b.textContent;render()};
+el("m").value="6";el("m").onchange=render;el("frac").onchange=render;render();
+</script></html>

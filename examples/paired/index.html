@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Where did Five go? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f7f4eb;--ink:#123839;--muted:#45635f;--line:#c5d5cd;--b:#184d90;--g:#067255;--r:#ad3b30;--paper:#fffefa}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--page);color:var(--ink)}
+main{max-width:1010px;padding:18px clamp(14px,4vw,42px) 28px;margin:auto}
+header,footer,nav,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header,footer{padding:8px 0 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+a{color:#075c52;text-underline-offset:4px}
+small,.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;font-weight:680}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 2rem/1.06 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(2.7rem,7.1vw,4.9rem);margin:19px 0 10px}
+header strong{color:var(--r)}.lead{max-width:69ch}
+button,select{appearance:auto;color:inherit;background:var(--paper);cursor:pointer;font:inherit;min-height:44px;border:1px solid #93aca2;padding:8px 11px;border-radius:10px;max-width:100%}
+button:hover,select:hover{border-color:var(--g)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d2702c;outline-offset:3px}
+.board{margin:19px 0 14px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #b1c3bc;background:var(--paper);border-radius:20px;box-shadow:0 4px 0 #d2dacf;overflow:hidden}
+section{min-width:0;padding:clamp(14px,2vw,23px)}
+section+section{background:#edf3ed;border-left:1px dashed #9dafa6}
+section h2{font-size:1.64rem;margin-bottom:13px}
+select{width:100%}
+.strokes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.mark{width:43px;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;font:bold 1.23rem/1.15 "Segoe Print",Georgia,serif;transform:rotate(-7deg);border:2px solid}
+.mark:nth-child(even){transform:rotate(5deg)}
+.b{color:var(--b);background:#edf4ff}
+.g{color:var(--g);background:#ecf9f2}
+.ledger{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);margin:8px 0 13px;font:1.9rem Georgia,serif}
+.fraction{display:grid;text-align:center;min-width:72px}
+.fraction div{padding:0 4px 4px;color:var(--b)}
+.fraction div+div{padding:5px 4px 0;color:var(--g);border-top:2.5px solid var(--ink)}
+svg{width:126px;max-width:40%;height:auto}
+svg text{font:36px Georgia,serif;fill:var(--ink)}
+.mini{font-size:.9rem;color:var(--muted)}.red{color:var(--r)}
+nav{justify-content:flex-start;gap:7px;margin-bottom:10px}
+nav button{font-size:.92rem}
+#packet{font-size:1.12rem;font-weight:620;border-bottom:1px solid #b6c7be;padding:6px 0 13px;overflow-wrap:anywhere}
+dl{margin:9px 0}dl div{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid #cddad1}
+dd{margin:0;font-weight:650;color:#006452;text-align:right}
+.call{display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:11px 0}
+.call p{flex:1;min-width:205px;font-size:1.03rem}
+#other{background:#fee1cc;border-color:#e4ad87;color:#73360f}
+#other:disabled{background:#f2f0ea;border-color:#ccc;color:#64736c;cursor:default}
+details{margin:12px 0 14px;font-size:.93rem}summary{color:var(--g);cursor:pointer;font-weight:650}details p{margin-top:9px;max-width:80ch}
+footer{border-top:1px solid var(--line);border-bottom:none;margin-top:18px;padding-top:17px}
+@media(max-width:740px){.board{grid-template-columns:1fr}section+section{border-left:none;border-top:1px dashed #9dafa6}
+svg{width:95px}.strokes{margin:12px 0;gap:5px}.mark{width:36px}nav button{font-size:.88rem;padding:6px 10px}}
+</style>
+<main>
+<header><a href="../index.html">← Lean PEACHES</a><small>13　/　Three markers</small></header>
+<h1>Where did <span class="red">Five</span> go?</h1>
+<p class="lead">Seven different histories end at six. Send just the result, then try keeping a little more. How much do you need to tell whether Five came through?</p>
+<div class="board">
+<section>
+<h2><label for="pick">What happened here</label></h2>
+<select id="pick"></select>
+<div class="strokes" id="marks" aria-label="Marks in order"></div>
+<p class="mini">Start at 1. Multiply by the blue marks and divide by the green ones, from left to right.</p>
+<div class="ledger">
+<div class="fraction"><div id="top"></div><div id="bottom"></div></div>
+<span>=</span>
+<svg viewBox="-63 -63 126 126" role="img" aria-label="Six petals, one reduced value">
+<circle r="53" stroke="#18725d" stroke-width="2" fill="none"/><g id="flower"></g><circle r="23" fill="#fffefa"/><text y="12" text-anchor="middle">6</text>
+</svg>
+</div>
+<p id="paired" class="red"></p>
+</section>
+<section>
+<h2>What travels</h2>
+<nav aria-label="Amount to send">
+<button id="net">Six only</button><button id="names">+ Names</button><button id="common">+ Factor</button>
+</nav>
+<div aria-live="polite">
+<p id="packet"></p>
+<dl>
+<div><dt>Did Five appear?</dt><dd id="five"></dd></div>
+<div><dt>All primes used</dt><dd id="which"></dd></div>
+<div><dt>Factor divided out</dt><dd id="gcd"></dd></div>
+<div><dt>Last Five</dt><dd id="last"></dd></div>
+</dl>
+<p id="matches" class="mini"></p>
+</div>
+</section>
+</div>
+<div class="call"><p id="lesson"></p><button id="other">Same record, different story</button></div>
+<details><summary>Why is the red trace sometimes empty?</summary>
+<p>Keep the reduced pair. To answer which primes appeared, add only names missing from it. In 12/2, a pair of twos cancels, yet a two still appears in six. The extra names list is empty.</p>
+<p>To restore both original products instead, multiply the two surviving numbers by their greatest common factor from before reduction. Even that cannot tell which mark came last. Try the two opposite orders of Five.</p>
+<p>“Open” means that two histories in this seven-row example agree on the selected record and disagree on this question. A unique row in this example can settle more than it would in a wider set of possibilities. These colors record mathematical operations. Consent or permission requires its own source.</p>
+</details>
+<p><a href="sides.html"><strong>Next · Which side tells you? Try Four, Five and Six →</strong></a></p>
+<footer><a href="README.md">Read the argument</a><a href="questions.json">The seven rows</a><button id="reset">Reset</button></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),names=["net","names","common"];
+const trails={"direct":[],"visible":[[2,"blue"],[2,"green"]],"five":[[5,"blue"],[5,"green"]],"five-reversed":[[5,"green"],[5,"blue"]],"five-twice":[[5,"blue"],[5,"blue"],[5,"green"],[5,"green"]],"seven":[[7,"blue"],[7,"green"]],"both":[[5,"blue"],[7,"blue"],[5,"green"],[7,"green"]]};
+const labels=["Straight to six","A pair of twos","Five, blue then green","Five, green then blue","Five twice","A pair of sevens","Five and Seven"];
+let mode="net",choices=[];
+const gcd=(a,b)=>b===0?a:gcd(b,a%b);
+const factors=x=>[2,3,5,7].filter(p=>x%p===0);
+const rows=Object.entries(trails).map(([id,tail],i)=>{
+ el("pick").add(new Option(labels[i],id));
+ const list=[[2,"blue"],[3,"blue"],...tail];
+ const [blue,green]=["blue","green"].map(side=>list.filter(m=>m[1]===side).reduce((v,m)=>v*m[0],1));
+ const c=gcd(blue,green), all=factors(blue*green),lost=all.filter(p=>!factors((blue/c)*(green/c)).includes(p));
+ const last=list.filter(m=>m[0]===5).at(-1);
+ return {id,list,blue,green,net:(blue/c)+"/"+(green/c),common:c,names:lost.join(", ")||"none",
+  which:all.join(", "),five:all.includes(5)?"Yes":"No",last:last?last[1]:"none"};
+});
+for(let i=0;i<6;i++){
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("transform","rotate("+(60*i)+")");
+ g.innerHTML='<path d="M0 -3 Q-24 -33 0 -53 Q24 -33 0 -3" fill="none" stroke-width="2" stroke="'+(i%2?"#164d91":"#00785d")+'"/><circle cy="-53" r="3.5" fill="#b1392e"/>';
+ el("flower").appendChild(g);
+}
+function render(){
+ const row=rows.find(x=>x.id===el("pick").value);
+ choices=rows.filter(r=>r.net===row.net&&r[mode]===row[mode]);
+ el("marks").replaceChildren(...row.list.map(([p,side])=>{
+  const chip=document.createElement("span");chip.className="mark "+side[0];chip.textContent=(side==="blue"?"×":"÷")+p;
+  chip.setAttribute("aria-label",side+" "+p);return chip;
+ }));
+ el("top").textContent=row.blue;el("bottom").textContent=row.green;
+ el("paired").textContent=row.common===1?"Nothing canceled.":"Divided both sides by "+row.common+".";
+ names.forEach(m=>el(m).setAttribute("aria-pressed",String(m===mode)));
+ el("packet").textContent="6 / 1"+(mode==="net"?"":mode==="names"?"  ·  erased names: "+row.names:"  ·  factor: "+row.common);
+ for(const [id,k] of [["five","five"],["which","which"],["gcd","common"],["last","last"]]){
+  const single=choices.every(r=>r[k]===row[k]);
+  el(id).textContent=single?row[k]:"Open";el(id).classList.toggle("red",!single);
+ }
+ el("matches").textContent=choices.length===1?"Only one of the seven listed histories fits.":choices.length+" of the seven listed histories still fit.";
+ el("lesson").textContent=mode==="net"?"The result alone loses Five. Try sending the erased names.":mode==="names"?"The names tell you which primes appeared. Their repetitions can still be lost.":"The factor restores both products. The two orders of Five share those products.";
+ el("other").disabled=choices.length<2;
+}
+el("pick").onchange=render;
+names.forEach(m=>el(m).onclick=()=>{mode=m;render()});
+el("other").onclick=()=>{
+ const i=choices.findIndex(r=>r.id===el("pick").value);
+ el("pick").value=choices[(i+1)%choices.length].id;render()
+};
+el("reset").onclick=()=>{mode="net";el("pick").value="five";render()};
+el("reset").click();
+</script></html>
