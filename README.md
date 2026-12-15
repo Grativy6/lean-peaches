@@ -2,10 +2,11 @@
 
 **What can you still tell from a record after some information has been lost?**
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All seven experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All eight experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [One byte for tomorrow](clients/intervals/README.md) | An alternative can go missing tomorrow. How much of the original list will a receiver need? |
 | [What moved?](examples/point-and-ring/README.md) | A ring expands while every particle stays on its own circle. Follow the energy across a line that no particle crosses. |
 | [Six ways to 30](examples/prime-ribbons/README.md) | Two prime walks can have the same endpoint and signed area. Change the frame or retain one more bit. |
 | [How close is too close?](examples/prime-ribbons/MARGIN.md) | The same two marks can support either walk. With a new measurement the choice can become definite. |
@@ -78,6 +79,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/retention.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/intervals.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.
