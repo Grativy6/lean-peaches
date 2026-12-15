@@ -1,4 +1,4 @@
-"""Compile and kernel-replay the two-prime example against pinned Mathlib."""
+"""Compile and kernel-replay the prime reading and return examples against pinned Mathlib."""
 import os
 from pathlib import Path
 import subprocess
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MODULES = ("CleanPeaches.Translation.Receipts", "CleanPeaches.Translation.Disclosure",
            "Eleven", "Sign", "Windows", "Corners", "Price", "Strip", "Exposure",
-           "Triangle", "Sheets")
+           "Triangle", "Sheets", "ReturnPath", "OneCoin", "Retries", "TwoMore", "Separate", "TwoVisits")
 
 
 def main():

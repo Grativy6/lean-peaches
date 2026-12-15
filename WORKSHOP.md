@@ -149,6 +149,8 @@ The output is the [CLEAN PEACHES example](https://github.com/Grativy6/clean-peac
 
 The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s access. Every reading at limit 108 needs at most two labels, yet a sender with only the answer cannot make one bit work everywhere.
 
+[Return visits](examples/two-primes/RETURN.md) put the holder of the answer in the observer’s seat. A question can identify the caller. A second question can do so even if the first could not. The [five entries](examples/two-primes/requests.json) describe their separate assumptions.
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -173,4 +175,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/third-prime.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/return-path.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

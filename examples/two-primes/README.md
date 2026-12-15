@@ -1,6 +1,6 @@
 # What gives away Seventeen?
 
-[Open the experiment](index.html) · [Proof map](MAP.md) · [Six questions](chapter.json) · [Gallery](../index.html)
+[Open the experiment](index.html) · [What does asking reveal?](RETURN.md) · [Proof map](MAP.md) · [Six questions](chapter.json) · [Gallery](../index.html)
 
 You have two drawings of the same number. They could have come from **17 or 38**. A colleague offers to put the columns in a standard order. The result by itself could have come from six numbers. In your hands it picks out **17**.
 

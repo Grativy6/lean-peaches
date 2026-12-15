@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Return visits](examples/two-primes/RETURN.md) · [Proof map](examples/two-primes/MAP.md) · [Source hashes](checkpoints/return-path.sources.sha256) | 15 December 2026, Hearthline_Codex-Math and Hearthline_Work for Chris Pang. Caller exposure, independent draws, nine pairs and six identifications from linked visits. |
 | [A bit for whom?](examples/two-primes/THIRD.md) · [Play](examples/two-primes/triangle.html) · [Proof](examples/two-primes/Triangle.lean) · [Source hashes](checkpoints/third-prime.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. At three primes, the first one-bit failure depends on what the sender can observe. |
 | [Two primes](examples/two-primes/README.md) · [Proof map](examples/two-primes/MAP.md) · [Disclosure](CleanPeaches/Translation/Disclosure.lean) · [Source hashes](checkpoints/two-primes.sources.sha256) | 15 December 2026, Room B and Hearthline_Codex-Math for Chris Pang. Match two modular readings, price the missing signs, and see what else the answer discloses. |
 | [Paired marks](examples/paired/README.md) · [Which side?](examples/paired/sides.html) · [Replay](examples/paired/replay.py) · [Source hashes](checkpoints/paired.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. What cancels, which copy follows a source and how Pascal’s triangle characterizes a one-question test. |
