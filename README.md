@@ -2,10 +2,14 @@
 
 **What can you still tell from a record after some information has been lost?**
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All seven experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. All eleven experiments run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [One bit at 137](examples/point-and-ring/total/README.md) | A better estimate changes what the receiver can prove using the same numbers. |
+| [The last sign](examples/spectral/README.md) | Every proper group gives the same reading. Compare the full measurement at the primes 17 and 2. |
+| [Three detours](examples/detours/README.md) | Use a single change of eligibility and one deletion to distinguish histories behind the same report. |
+| [One byte for tomorrow](clients/intervals/README.md) | An alternative can go missing tomorrow. How much of the original list will a receiver need? |
 | [What moved?](examples/point-and-ring/README.md) | A ring expands while every particle stays on its own circle. Follow the energy across a line that no particle crosses. |
 | [Six ways to 30](examples/prime-ribbons/README.md) | Two prime walks can have the same endpoint and signed area. Change the frame or retain one more bit. |
 | [How close is too close?](examples/prime-ribbons/MARGIN.md) | The same two marks can support either walk. With a new measurement the choice can become definite. |
@@ -58,7 +62,11 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
+| Repeat the same decision after the cap changes | [One bit at 137](examples/receipts/SEVENTEEN.md) · [Standalone Lean file](examples/receipts/Seventeen.lean) |
+| Send two questions with their assumptions and limits | [Export a selection](WORKSHOP.md#send-a-few-questions) |
 | See what the evidence supports or leaves open | [The workshop](WORKSHOP.md) · [Lean definitions and proofs](CleanPeaches/Translation/Permits.lean) |
+| Find what could settle a question after a handoff | [Missing facts and future answers](GAPS.md) |
+| Keep earlier successes after a detail is lost | [Try two deadlines on the same reading](BOARD-TRANSLATION.md#can-the-receiver-keep-all-earlier-positives) |
 | Try a translation that breaks on the third case | [Check the board in Rust](BOARD-TRANSLATION.md) |
 | Change one input and send someone a checkable answer | [Interactive worksheet](clients/worksheet/README.md) · [Named receipts](NAMED-RECEIPTS.md) |
 | Trace an inequality back to its missing assumption | [The signed row from #11880](WORKSHOP.md#when-does-an-inequality-become-an-equality) |
@@ -75,6 +83,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/visitors.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/overlap.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

@@ -332,3 +332,37 @@ fn matching_codebooks_do_not_certify_a_relation() {
     }
     std::fs::remove_dir(dir).unwrap();
 }
+
+#[test]
+fn an_existing_clock_board_can_become_a_portable_replacement_question() {
+    let root = std::env::current_dir().unwrap().join("../examples/receipts");
+    let board = root.join("three-clocks.json");
+    let b = board.to_str().unwrap();
+    let args = ["--retain-on-board", b, "by-0", "yes", "by-42", "yes"];
+    let mut flags = args.to_vec();
+    flags.push("--chapter");
+    let chapter = run(&flags);
+    assert!(chapter.status.success());
+    let expected = serde_json::from_slice::<Value>(&chapter.stdout).unwrap();
+    *flags.last_mut().unwrap() = "--record";
+    let result = ok(&flags);
+    assert_eq!(result["profile"], "clean-peaches.lookup/1");
+    assert_eq!(result["entry"], expected["entries"][0]);
+    assert_eq!(result["entry"]["comparison"]["replacement_exists"], true);
+    assert!(result.get("checkpoint").is_none());
+    use sha2::{Digest, Sha256};
+    assert_eq!(result["index_sha256"], format!("sha256:{:x}", Sha256::digest(&chapter.stdout)));
+    assert_eq!(result["entry"]["comparison"]["board_sha256"],
+               format!("sha256:{:x}", Sha256::digest(std::fs::read(&board).unwrap())));
+
+    flags[4] = "by-3";
+    let denied = ok(&flags);
+    let c = &denied["entry"]["comparison"];
+    assert_eq!(c["status"], "conflict");
+    assert_eq!(c["first_conflict"]["earlier_positive_row"], 1);
+    assert_eq!(c["first_conflict"]["target_miss_row"], 2);
+    assert_ne!(result["index_sha256"], denied["index_sha256"]);
+    flags[4] = "absent";
+    let failed = run(&flags);
+    assert!(!failed.status.success() && failed.stdout.is_empty());
+}
