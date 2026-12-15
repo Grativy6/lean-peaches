@@ -6,6 +6,8 @@ Christopher Daniel Pang with Hearthline · 14 December 2026
 
 [Open the experiment](index.html) · [Proof map](MAP.md) · [Full calculation](CALCULATION.md) · [Numerical checks](check.py)
 
+**[When is one bit worth keeping?](total/README.md)** A separate chapter lets several Gaussian profiles spin in opposite directions. Compare the original and stronger guarantees on exactly the same measurements.
+
 An orange diamond follows the fastest fluid. A mint dot follows one actual particle. The two start on the same circle. The diamond moves out. The dot turns and stays at the same radius. So how can the fluid **outside** the dashed circle gain energy?
 
 Viscous stress does work across the circle. The fluid on the inside can pull on fluid outside without carrying any mass through it. Out there, energy is also being dissipated. For a while the first effect wins.

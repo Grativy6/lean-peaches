@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Seventeen exceptions · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f2e8;--base:#fffef8;--ink:#153b37;--sub:#48645c;--rule:#bed1c4;--jade:#91ecc3;--peach:#ffb780;--dark:#103a38}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:21px clamp(13px,4vw,44px) 35px}
+.row,header,footer,nav,.pills{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 13px}
+header,footer{color:var(--sub);font-size:13px}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.brand,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:750}
+.brand{display:flex;align-items:center;gap:8px}
+h1,h2,output{font-family:Georgia,serif;line-height:1.06;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(40px,5.3vw,62px);margin:23px 0 10px}
+h2{font-size:clamp(23px,3vw,29px);margin:0}
+p{margin:10px 0 0;max-width:75ch}
+.lead{font-size:clamp(16px,1.8vw,19px);color:var(--sub);max-width:73ch;margin:0 0 18px}
+button,select{font:inherit;font-size:15px;font-weight:620;cursor:pointer;color:inherit;background:var(--base);border:1px solid #8ba99c;border-radius:9px;padding:9px 15px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #c65930;outline-offset:3px}
+button.active,button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+nav{justify-content:flex-start;gap:8px;margin:14px 0}
+nav button{flex:1;white-space:nowrap}
+nav button b{font-size:20px}
+.pills{gap:6px;justify-content:flex-start}
+#proofs{max-width:460px;margin:16px 0}#proofs button{min-height:40px}.pills button{flex:0 0 45px;min-height:40px;padding:4px 2px;border-radius:50px;font-size:14px}
+.deck,.reports{display:grid;gap:13px}
+.deck{grid-template-columns:1fr 1.16fr}
+.box,.screen,.note{padding:clamp(15px,2vw,24px);border-radius:18px;min-width:0}
+.box,.note{background:var(--base);border:1px solid var(--rule)}
+.note{margin:14px 0}
+.screen{background:var(--dark);color:var(--base)}
+.reports{grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.entry{padding:14px;background:var(--paper);border-radius:13px}
+.entry .row{font-size:14px;color:var(--sub)}
+.entry b{color:var(--ink);font-size:21px}
+.math{display:block;font-size:14px;color:var(--sub);margin-top:9px}
+.pass,.open{margin-top:10px;text-align:center;padding:7px 6px;border-radius:7px;font-weight:700;font-size:15px;display:block;color:var(--ink)}
+.pass,.dot{background:var(--jade)}.open,.dot.miss{background:var(--peach)}
+.key{font-size:14px;color:#cae5d7}
+output{display:block;font-size:clamp(27px,3.4vw,37px);margin:8px 0 5px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:19px 0 15px;min-height:54px;align-content:center}
+.dot{width:13px;height:13px;border-radius:100%}.dot.miss{border-radius:2px}
+.split{border-top:1px solid #ffffff45;margin-top:17px;padding-top:15px}
+#info{font-size:17px}#gain{font-weight:bold;color:var(--jade)}#gap{font-weight:bold;color:var(--peach)}
+summary{cursor:pointer;font-weight:650;padding:8px 0}details{border-top:1px solid var(--rule);margin-top:16px;padding-top:7px}
+details p,.aside{color:var(--sub);font-size:15px}
+#tip{font-weight:600}
+@media(max-width:740px){.deck{grid-template-columns:1fr}main{padding-top:15px}nav button{padding:6px 5px}.lead{margin-bottom:9px}.entry{padding:12px}.entry b{font-size:18px}.dot{width:11px;height:11px}.math{font-size:13px}.reports{margin-top:12px}}
+@media(max-width:375px){.entry .row{gap:2px 6px}.entry{padding:9px}.entry .row{font-size:12px}.math{font-size:12px}.pass,.open{font-size:14px}.row .tag{letter-spacing:.05em}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="26" height="26" viewBox="-13 -13 26 26" fill="none" aria-hidden="true"><circle r="12" stroke="#336455"/><circle r="8" stroke="#336455"/><circle r="4" stroke="#336455"/><circle cx="8" r="3" fill="#c86527"/></svg>Lean PEACHES</div><span>Point and ring &nbsp; / &nbsp; 15 Dec 2026</span></header>
+<h1>When is one bit worth keeping?</h1>
+<p class="lead">Two people send the same error total. They split that allowance differently between pressure and turn. Keep the reports fixed. Does a better proof change what needs to travel?</p>
+<noscript>At total 137 and cap 318, the band test passes for a turn allowance of 59 and stays open at 60. See the derivation below for the full calculation.</noscript>
+<nav id="proofs" aria-label="Choose the proof"><button type="button" id="one" class="active" aria-pressed="true">First proof</button><button type="button" id="two" aria-pressed="false">B’s proof</button></nav>
+<div class="deck">
+<section class="box">
+<h2>What the senders knew</h2>
+<p>Each allowance is in parts per million. The total is pressure plus twice the turn.</p>
+<div class="reports">
+<div class="entry"><div class="tag">Report A</div><div class="row">Pressure<b id="pa"></b></div><div class="row">Turn<b id="da"></b></div><span class="math" id="ma"></span><span id="va"></span></div>
+<div class="entry"><div class="tag">Report B</div><div class="row">Pressure<b id="pb"></b></div><div class="row">Turn<b id="db"></b></div><span class="math" id="mb"></span><span id="vb"></span></div>
+</div>
+<p class="aside">“Inside” places every fastest radius at time 3 strictly between 1 and 3 under the stated assumptions. “Open” means this test left the location unsettled.</p>
+</section>
+<section class="screen" aria-live="polite" aria-atomic="true">
+<span class="tag">What the receiver kept</span>
+<output id="kept"></output>
+<span class="key" id="possibilities"></span>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="row"><span id="gain"></span><span id="gap"></span></div>
+<div class="split"><h2 id="bits"></h2><p id="info"></p></div>
+</section>
+</div>
+<div class="note">
+<div class="row"><h2>Change the component cap</h2><button type="button" id="reset">Reset to 137</button></div>
+<nav aria-label="Choose the cap"><button data-i="-1"></button><button data-i="0"></button><button data-i="1"></button></nav>
+<p id="tip"></p>
+<p id="later"></p>
+</div>
+<div class="box">
+<h2>Seventeen totals out of four hundred</h2>
+<p class="aside">Each total below has exactly one cap where the split matters to the first rule. Choose another total to see its exceptional cap and the two reports on either side of the change.</p>
+<nav class="pills" aria-label="Choose an exceptional total" id="totals"></nav>
+<details>
+<summary>How do the two tests differ?</summary>
+<p>Unforced finite signed plane Gaussian mixtures. Positive initial squared widths, density 1, viscosity 1/2. N is a separate bound on the number of components. At time 1, the center pressure deficit relative to infinity is at most (1 + p/10⁶)/256. The signed turn from 1 to 3 is at least (1 − d/10⁶)/16 radian. Both allowances are nonnegative whole ppm.</p>
+<p>For total b = p + 2d up to 400 the first test passes when 21,747,000 × (N+1) × b ≤ (995,499 − 150b − d)². B’s sharper estimate replaces the right side with (995,499 − 150b)². It accounts for the turn through the total. The measured value of d stays the same. Each dot represents an integer split of the same total, ordered by increasing d. These are reports, with no probability distribution over them.</p>
+<p>Label sizes assume that both people have the same question, rule and units, and the receiver knows the cap and total. They exclude the size of a message, its context and any proof. The arithmetic runs in this file. Separate Lean proofs check the two rules.</p>
+</details>
+</div>
+<footer style="margin-top:14px"><span><a href="../../index.html">Lean PEACHES</a></span><a href="../../receipts/SEVENTEEN.md">First proof</a><a href="README.md">B’s proof and handoff</a></footer>
+</main>
+<script>
+"use strict";
+const list = [[11,4128,5],[44,1021,2],[58,771,15],[121,362,9],[133,328,58],[137,318,60],[159,272,67],[163,265,16],[179,240,71],[225,188,89],[247,170,51],[284,146,65],[297,139,34],[307,134,79],[320,128,21],[355,114,7],[385,104,134]];
+const el=id=>document.getElementById(id);
+let chosen=5, offset=0, totalOnly=false;
+const caps=Array.from(document.querySelectorAll("button[data-i]"));
+const group=(buttons,pair)=>buttons.forEach(btn=>{
+  const active=Number(btn.dataset.i)===pair;
+  btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));
+});
+function fits(b,d,n,useTotal=totalOnly){return 21747000*(n+1)*b <= (995499-150*b-(useTotal?0:d))**2}
+function render(){
+  for(const [id,active] of [["one",!totalOnly],["two",totalOnly]]){
+    el(id).classList.toggle("active",active);
+    el(id).setAttribute("aria-pressed",String(active));
+  }
+  const [b,k,first]=list[chosen], n=k+offset;
+  const len=Math.floor(b/2)+1, bits=Math.ceil(Math.log2(len));
+  el("kept").textContent="Cap "+n+" · Total "+b;
+  el("possibilities").textContent=len+" possible ways to split this total";
+  for(const [name,d] of [["a",first-1],["b",first]]){
+    const p=b-2*d,v=el("v"+name);
+    el("p"+name).textContent=p;el("d"+name).textContent=d;
+    el("m"+name).textContent=p+" + 2×"+d+" = "+b;
+    v.textContent=fits(b,d,n)?"Inside":"Open";v.className=fits(b,d,n)?"pass":"open";
+  }
+  el("dots").replaceChildren();
+  let yes=0;
+  for(let d=0;d<len;++d){
+    const ok=fits(b,d,n),span=document.createElement("span");
+    span.className="dot"+(ok?"":" miss");el("dots").append(span);
+    if(ok)yes++;
+  }
+  el("gain").textContent="● "+yes+" inside";el("gap").textContent="■ "+(len-yes)+" open";
+  const needs=yes>0&&yes<len;
+  el("bits").textContent=needs?"One more bit":"No extra bit";
+  el("info").textContent=needs?"Was the turn allowance at least "+first+" ppm? If yes, the test stays open. Otherwise it passes.":"All "+len+" reports give the same answer. The split can stay with the sender.";
+  el("tip").textContent="A fixed label for the original pair would take "+bits+" bits at this total.";
+  el("later").textContent=needs?"At either neighboring cap, the same two reports agree again.":"If the receiver switches to cap "+k+" later, this answer alone will no longer suffice. The split at "+first+" ppm matters there.";
+  if(totalOnly){
+    el("later").textContent="B’s rule gives its verdict from the total at any supplied cap. To reconstruct how the first proof did at cap "+k+", the bit about the turn still matters.";
+    if(offset===0) el("info").textContent="The first test left "+(len-first)+(len-first===1?" case":" cases")+" open. The stronger proof covers all "+len+" with the same measurements.";
+  }
+  for(const btn of caps){btn.textContent="N = "+(k+Number(btn.dataset.i))}
+  group(caps,offset);group(Array.from(el("totals").children),chosen);
+}
+for(const btn of caps)btn.onclick=()=>{offset=Number(btn.dataset.i);render()};
+list.forEach(([b],i)=>{
+  const button=document.createElement("button");
+  button.type="button";button.dataset.i=String(i);button.textContent=b;
+  button.onclick=()=>{chosen=i;offset=0;render()};el("totals").append(button);
+});
+el("one").onclick=()=>{totalOnly=false;render()};
+el("two").onclick=()=>{totalOnly=true;render()};
+el("reset").onclick=()=>{chosen=5;offset=0;totalOnly=false;render()};
+render();
+</script>
+</body>
+</html>

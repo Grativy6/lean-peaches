@@ -121,6 +121,16 @@ To adopt the newer source manifest for a specific question, use `--record-at she
 
 A copy with fewer questions has a different file hash. To compare one transferred answer, reopen the same key with `--record` from an independent checkout and compare the complete JSON object, including the index digest. [More on selecting a source revision](TRANSLATION.md#bring-a-chapter).
 
+## Read one result from each experiment
+
+The [new chapter](examples/overlap.json) is an optional index. The reader’s built-in questions keep their original keys. The [two proofs at 137](examples/point-and-ring/total/README.md), [three detours](examples/detours/README.md) and [last sign](examples/spectral/README.md) have separate checks with their assumptions and limits.
+
+~~~sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/overlap.json --shelf split.first137 split.total137 detour.cost spectral.sign spectral.overlap > overlap-shelf.json
+~~~
+
+The output is the [CLEAN PEACHES example](https://github.com/Grativy6/clean-peaches/tree/main/pilots/math-shelf). The index digest travels with each answer. This optional index has no automatically assigned proof checkpoint. The source manifest below covers the code and notes.
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -145,4 +155,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/gaps.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/overlap.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
