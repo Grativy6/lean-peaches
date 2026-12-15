@@ -143,6 +143,10 @@ The output is the [CLEAN PEACHES example](https://github.com/Grativy6/clean-peac
 
 [Where did Five go?](examples/paired/README.md) uses two colors of marks and a retained trace. The [second experiment](examples/paired/sides.html) compares the two sides of a fraction to the interior of a Pascal row. The [seven questions](examples/paired/chapter.json) work in the Rust reader as an optional index.
 
+## What else would an answer settle?
+
+[What gives away Seventeen?](examples/two-primes/README.md) gives the receiver two readings at different primes. The [disclosure theorem](CleanPeaches/Translation/Disclosure.lean) separates information forced by answering from extra distinctions a particular message might carry. Try the [offline experiment](examples/two-primes/index.html) or export the [six questions](examples/two-primes/chapter.json).
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -167,4 +171,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/paired.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/two-primes.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

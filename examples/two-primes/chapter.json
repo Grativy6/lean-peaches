@@ -1,0 +1,97 @@
+{
+  "chapter": "What gives away Seventeen?",
+  "origin": "Chris Pang with Hearthline, Room B and Codex-Math.",
+  "revision": 1,
+  "entries": [
+    {
+      "key": "dots.eleven",
+      "question": "Does one original column preserve the whole aligned comparison?",
+      "given": "At any fixed prime at least 7, the hidden parameter is 1 or 5 and the orientation u = x/d is fixed.",
+      "answer": "Yes. Whether column 11 has a dot preserves exactly the distinction made by the ordered aligned rows.",
+      "limit": "At 7, admitting 2 makes the raw rows for 2 and 5 identical while their aligned rows differ.",
+      "source": "examples/two-primes/Eleven.lean",
+      "declaration": "PrimeWorkshop.Eleven.one_bit",
+      "evidence": "Room B factored both values at 11 and treated the vanishing factor separately.",
+      "tags": [
+        "prime",
+        "reading",
+        "coordinate"
+      ]
+    },
+    {
+      "key": "dots.sign",
+      "question": "What is missing from a full raw row?",
+      "given": "Use any nonzero parameter modulo one prime at least 7, and y² = x³ − d²x.",
+      "answer": "The row determines d up to sign. Negating d reverses the square character at a prime equal to 3 modulo 4, changing the aligned row.",
+      "limit": "At primes equal to 1 modulo 4 the raw row already determines the aligned row.",
+      "source": "examples/two-primes/Sign.lean",
+      "declaration": "PrimeWorkshop.Eleven.raw_fails",
+      "evidence": "See raw_sign and raw_suffices in the same file for the other directions.",
+      "tags": [
+        "prime",
+        "reading",
+        "orientation"
+      ]
+    },
+    {
+      "key": "dots.price",
+      "question": "How many extra bits are needed to recover both aligned rows?",
+      "given": "The reader retains both full raw column counts of y² = x³ − d²x at primes 7 ≤ p < q, both 3 modulo 4. The same positive d ≤ D is coprime to pq. The requested rows use x = du.",
+      "answer": "Zero if 2D < p+q, one if p+q ≤ 2D < pq, and two from 2D ≥ pq. At 7 and 11 the jumps are 9 and 39.",
+      "limit": "This counts a fixed-width message given the observations. It excludes the price of finding them.",
+      "source": "examples/two-primes/Price.lean",
+      "declaration": "TwoPrimes.exact_price",
+      "evidence": "The first tie and three simultaneous answers give the lower bounds. TwoPrimes.strip_exact in Strip.lean achieves the price with prefixes.",
+      "tags": [
+        "prime",
+        "reading",
+        "width"
+      ]
+    },
+    {
+      "key": "dots.four",
+      "question": "When do four compatible sign choices appear?",
+      "given": "The reader retains both full raw column counts of y² = x³ − d²x at primes 7 ≤ p < q, both 3 modulo 4. The same positive d ≤ D is coprime to pq. The requested rows use x = du.",
+      "answer": "The first complete rectangle occurs at 2D ≥ pq + 2p + q. At 7 and 11 the first example is 26, 37, 40, 51.",
+      "limit": "Lean checks the threshold for the Rectangle predicate. The correspondence with four answers is explained in the chapter. Three answers already cost two bits.",
+      "source": "examples/two-primes/Corners.lean",
+      "declaration": "TwoPrimes.four_threshold",
+      "evidence": "Use two interior representatives and their complements in one period.",
+      "tags": [
+        "prime",
+        "reading",
+        "width"
+      ]
+    },
+    {
+      "key": "dots.source",
+      "question": "When does every successful message identify the source here?",
+      "given": "The reader retains both full raw column counts of y² = x³ − d²x at primes 7 ≤ p < q, both 3 modulo 4. The same positive d ≤ D is coprime to pq. The requested rows use x = du. Assume at least one decoder works on the message alphabet.",
+      "answer": "Exactly when d ≤ pq and D < d + pq. At 7 and 11, the first positive alias of 17 appears at 94.",
+      "limit": "Outside that condition some encodings can still disclose more. No permission is inferred.",
+      "source": "examples/two-primes/Exposure.lean",
+      "declaration": "TwoPrimes.forced_here",
+      "evidence": "Both views together determine exactly the remainder modulo pq. Compare sources one period apart.",
+      "tags": [
+        "prime",
+        "reading",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "dots.exact",
+      "question": "Can a working message avoid every additional distinction?",
+      "given": "Deterministic functions on the declared domain. The encoder can use both the reading and the answer. A code works on this alphabet.",
+      "answer": "Yes. Use one representative for each reachable pair of reading and answer. For the receiver with that reading the result distinguishes exactly the requested answers.",
+      "limit": "This gives an existence result. It does not assess external observations, efficient computation or authority.",
+      "source": "CleanPeaches/Translation/Disclosure.lean",
+      "declaration": "CleanPeaches.Disclosure.exact_of_decoder",
+      "evidence": "See unavoidable for what every working code reveals at a particular state and exact_price for finite domains.",
+      "tags": [
+        "prime",
+        "reading",
+        "disclosure"
+      ]
+    }
+  ]
+}

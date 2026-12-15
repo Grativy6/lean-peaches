@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What gives away Seventeen? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f35;--soft:#425c5c;--edge:#c7d2ca;--blue:#245e9e;--green:#00735d;--red:#a13925;--paper:#fffefa}
+body{margin:0;background:#f6f4eb;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:25px clamp(14px,4vw,40px) 40px}
+header,footer,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #92a9a7;padding-bottom:14px}
+header strong{font-size:18px;letter-spacing:-.4px}
+.small{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:500}
+h1{margin:25px 0 12px;letter-spacing:-.045em;font-size:clamp(36px,5.2vw,58px)}
+h2{font-size:clamp(25px,3vw,31px);margin:0 0 10px;letter-spacing:-.026em}
+p{margin:0;color:var(--soft)}
+.intro{max-width:74ch;font-size:17px}
+label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:24px 0 13px}
+button,select{cursor:pointer;font:inherit;padding:8px 13px;min-height:40px;border-radius:8px;background:var(--paper);border:1px solid #97aea5;color:var(--ink)}
+select{font-size:16px;min-width:74px}button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #de7751;outline-offset:3px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button{font-size:14px;border-radius:24px}button[aria-pressed=true]{background:#173941;border-color:#173941;color:white}
+#cost{color:var(--red);font-size:14px;font-weight:700}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.pane{border:1px solid var(--edge);background:var(--paper);padding:clamp(14px,2.6vw,25px);border-radius:18px;min-width:0}
+.raw{color:var(--blue)}.aligned{color:var(--green)}
+.pane .small{display:block;margin-bottom:10px}.pane p{font-size:15px}
+#raw,#aligned{margin:20px 0}
+.row{display:grid;grid-template-columns:27px repeat(var(--n),minmax(0,1fr));align-items:center;margin-top:15px}
+.row b{font:italic bold 21px Georgia,serif}
+.col{height:72px;display:grid;grid-template-rows:1fr 1fr 22px;justify-items:center;align-items:center;border-left:1px solid #dae1db}
+.col i{grid-row:2;border-radius:50%;width:clamp(10px,1.28vw,15px);aspect-ratio:1;background:currentColor}
+.col i+i{grid-row:1}.col span{grid-row:3;color:var(--soft);font:13px ui-monospace,monospace}
+.col.mark{background:#f7e5d7;border-radius:6px}.col.mark span{color:var(--red);font-weight:bold}
+.pane .read{line-height:1.7;color:var(--ink);border-top:1px solid var(--edge);padding-top:11px}
+#retained{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#retained button{padding:5px 13px;font-weight:650}
+.strip{border-radius:18px;background:#143741;padding:clamp(17px,3vw,29px);margin:16px 0 20px;color:#fff9ef}
+.strip p{color:#d6e7e5}.strip h2{margin:8px 0 10px}.strip .small{color:#ffb48d}
+#answer,#width{font-variant-numeric:tabular-nums}#width{font:700 17px system-ui,sans-serif;color:#ffcca8}
+details{border-top:1px solid var(--edge);margin-top:20px;padding:14px 0}summary{font-weight:650;cursor:pointer}
+details p{margin-top:10px;max-width:78ch}a{color:var(--green)}
+footer{font-size:14px;color:var(--soft);padding-top:12px}#context{margin:6px 0}
+@media(max-width:700px){.panes{grid-template-columns:1fr}.controls{gap:12px 19px}main{padding-top:14px}.intro{font-size:16px}.controls label{font-size:14px}.col{height:64px}.col i{width:13px}nav{gap:6px}nav button{font-size:13px;padding:7px 10px}}
+</style>
+<main>
+<header><strong>🍑 Lean PEACHES</strong><span class="small">14　/　Two primes</span></header>
+<h1>What gives away Seventeen?</h1>
+<p class="intro">One number made both sheets of dots. You kept the original columns. Someone offers to put them in a common order. Could you learn the secret number from the two views?</p>
+<div class="controls">
+<label>Limit <select id="cap"></select></label><label>Secret <select id="d"></select></label>
+<label><input type="checkbox" id="keep"> I also kept the sign comparison</label>
+</div>
+<nav aria-label="Try a different experiment">
+<button data-jump="9,2">First tie</button><button data-jump="38,17">One bit</button>
+<button data-jump="39,17">Add 39</button><button data-jump="51,26">Four answers</button>
+<button data-jump="94,17">17 comes back</button>
+</nav>
+<noscript>This experiment uses local JavaScript. The worked example is in the chapter README.</noscript>
+<div class="panes">
+<section class="pane raw"><span class="small">01　/　Already held</span>
+<h2>Original order</h2>
+<p>Each column counts the dots at a fixed <i>x</i>.</p>
+<div id="raw"></div>
+<p class="read" id="held"></p>
+<div id="retained" aria-label="Switch to another compatible source"></div>
+</section>
+<section class="pane aligned"><span class="small">02　/　Requested answer</span>
+<h2>Aligned order</h2>
+<p>Column <i>u</i> uses original column <i>d × u</i>.</p>
+<div id="aligned"></div>
+<p class="read" id="offered"></p><p id="fits" style="margin-top:8px;color:var(--green);font-weight:650"></p>
+</section>
+</div>
+<section class="strip" aria-live="polite" aria-atomic="true">
+<div class="line"><span class="small">03　/　Both views together</span><span id="width"></span></div>
+<h2 id="answer"></h2><p id="reason"></p>
+</section>
+<p id="context"></p>
+<p id="cost"></p>
+<p id="strip" style="margin-top:8px"></p>
+<details><summary>Where the dots and the bit come from</summary>
+<p>Both sheets use y² = x³ − d²x. On sheet 7 the coordinates wrap at seven. On sheet 11 they wrap at eleven. The page tries every y in a column and stacks one dot per solution. Stacking shows counts only. The warm column is u = 2, a quick way to compare aligned rows.</p>
+<p>The secret d is a positive integer up to the limit, excluding multiples of 7 and 11. Its sign on a sheet is positive if it is a square modulo that prime and negative otherwise. The optional bit says whether the two signs agree. For 7 and 11 this is the same as asking whether the highlighted counts agree. The reader knows the rules and the limit.</p>
+<p>At limit 38 the comparison always resolves a tie. At 39 it still picks out 17, but it leaves 38 and 39 tied. Try checking the box, then switching the secret to 38. This tests a corrected limit. An independently verified earlier limit remains evidence.</p>
+<p>Message width counts the extra bits needed in the worst case with the current held information. An encoder can number the distinct answers separately for each reading. There is no charge here for making or storing the tables. Permission to share remains a separate choice.</p>
+</details>
+<footer><span>Calculated locally · No data sent</span><a href="README.md">Proof and replay ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const prime=[7,11];
+function observe(d) {
+  const raw=prime.map(p=>Array.from({length:p},(_,x)=>{
+    let count=0;
+    for(let y=0;y<p;y++)if((y*y-x*x*x+d*d*x)%p===0) count++;
+    return count;
+  }));
+  const aligned=raw.map((row,i)=>row.map((_,u)=>row[d*u%prime[i]]));
+  const signs=prime.map(p=>Array.from({length:p},(_,j)=>j*j%p).includes(d%p));
+  return {d,raw,aligned,same:signs[0]===signs[1],r:JSON.stringify(raw),a:JSON.stringify(aligned)};
+}
+const cases=Array.from({length:154},(_,i)=>i+1).filter(i=>i%7&&i%11).map(observe);
+for(let i=1;i<=154;i++)el('cap').add(new Option(i,i));
+function draw(id,rows) {
+  el(id).innerHTML=rows.map((row,i)=>'<div class="row" style="--n:'+row.length+'" role="img" aria-label="Modulo '+prime[i]+', counts '+row.join(', ')+'"><b>'+prime[i]+'</b>'+
+    row.map((n,x)=>'<div class="col'+(id==='aligned'&&x===2?' mark':'')+'" title="Column '+x+' has '+n+'"><span>'+x+'</span>'+'<i></i>'.repeat(n)+'</div>').join('')+'</div>').join('');
+}
+function paint() {
+  const D=Number(el('cap').value), d=Number(el('d').value), keep=el('keep').checked;
+  const list=cases.filter(i=>i.d<=D), row=list.find(i=>i.d===d);
+  const key=i=>i.r+(keep?String(i.same):'');
+  const held=list.filter(i=>key(i)===key(row)), offered=list.filter(i=>i.a===row.a);
+  const joint=held.filter(i=>i.a===row.a);
+  const bins=new Map();
+  for(const i of list){
+    if(!bins.has(key(i)))bins.set(key(i),new Set());
+    bins.get(key(i)).add(i.a);
+  }
+  const largest=Math.max(...Array.from(bins.values(),v=>v.size)), bits=Math.ceil(Math.log2(largest));
+  draw('raw',row.raw);draw('aligned',row.aligned);
+  el('held').textContent=(keep?'Signs '+(row.same?'agree. ':'differ. '):'')+
+    (held.length===1?'One number fits.':held.length+' numbers fit. Try another one.');
+  el('retained').replaceChildren(...held.map(i=>{
+    const b=document.createElement('button');b.textContent=i.d;b.setAttribute('aria-pressed',i.d===d);
+    b.onclick=()=>{el('d').value=i.d;paint();el('retained').querySelector('[aria-pressed=true]').focus({preventScroll:true})};return b;
+  }));
+  el('offered').textContent=(offered.length===1?'One number fits':offered.length+' numbers fit')+
+    ' this answer alone. The highlighted columns contain '+row.aligned[0][2]+' and '+row.aligned[1][2]+' dots.';
+  el('fits').textContent=offered.map(i=>i.d).join(' · ');
+  el('width').textContent=held.length+' held, '+offered.length+' offered → '+joint.length+' together';
+  el('width').setAttribute('aria-label',held.length+' before, '+offered.length+' from the answer, '+joint.length+' together');
+  el('answer').textContent=joint.length===1?(held.length===1?'You already had '+d+'.':'Only '+d+' fits both.'):'Still possible — '+joint.map(i=>i.d).join(', ')+'.';
+  el('reason').textContent=joint.length>1?'Those numbers differ by 77. Both sheets repeat, even after alignment.':
+    held.length===1?'This answer reveals no further distinction about the number.':
+    offered.length===1?'The answer by itself identifies the number.':'Neither view identifies the source on its own. Any message that recovers the answer here also identifies the source.';
+  el('context').textContent='Across all '+list.length+' possible sources up to '+D+', a single reading leaves at most '+largest+' distinct aligned answer'+(largest===1?'':'s')+'.';
+  el('cost').textContent='Minimum extra message width · '+bits+' bit'+(bits===1?'':'s')+' with the current evidence';
+  const [left,right]=row.aligned.map(r=>r[2]);
+  const bitsShown=[+(left===right),+(left===2)].slice(keep?1:0,(keep?1:0)+bits);
+  el('strip').textContent=bits===0?'The reading suffices throughout this range.':
+    'For this source, send '+bitsShown.join(' ')+'. '+(keep?'The comparison is already held. ':'First bit · do the highlighted counts agree? ')+
+    (keep||bits===2?'Next bit · are there two dots at 7?':'')+' 1 means yes.';
+  document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jump===D+','+d));
+}
+function load(D,d){
+  el('cap').value=D;
+  const options=cases.filter(i=>i.d<=D);
+  el('d').replaceChildren(...options.map(i=>new Option(i.d,i.d)));
+  el('d').value=d>D?options[options.length-1].d:d;
+  paint();
+}
+el('cap').onchange=()=>load(+el('cap').value,+el('d').value);
+el('d').onchange=el('keep').onchange=paint;
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>load(...b.dataset.jump.split(',').map(Number)));
+load(38,17);
+</script>
+</html>

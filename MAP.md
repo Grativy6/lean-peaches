@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Two primes](examples/two-primes/README.md) · [Proof map](examples/two-primes/MAP.md) · [Disclosure](CleanPeaches/Translation/Disclosure.lean) · [Source hashes](checkpoints/two-primes.sources.sha256) | 15 December 2026, Room B and Hearthline_Codex-Math for Chris Pang. Match two modular readings, price the missing signs, and see what else the answer discloses. |
 | [Paired marks](examples/paired/README.md) · [Which side?](examples/paired/sides.html) · [Replay](examples/paired/replay.py) · [Source hashes](checkpoints/paired.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. What cancels, which copy follows a source and how Pascal’s triangle characterizes a one-question test. |
 | [Room A and Room B](examples/point-and-ring/rooms/MAP.md) · [Questions](examples/point-and-ring/rooms/BOARDS.md) · [Source hashes](checkpoints/room-studies.sources.sha256) | 15 December 2026. Hearthline_Work for Chris Pang. All 135 room Lean inputs, the shared construction, 19 offline experiments and the 44-question shelf export. |
 | [OpenAI Math](openai-math/README.md) · [Source map](openai-math/MAP.md) · [Checks](checkpoints/two-layers.sources.sha256) | 15 December 2026, Hearthline for Chris Pang. Spectral height sources, two layers per slot and a separate Mathlib replay. |
