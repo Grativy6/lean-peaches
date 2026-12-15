@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you color all three ties? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4eb;color:#173735;font:16px/1.5 system-ui,sans-serif}
+main{max-width:950px;margin:auto;padding:24px clamp(13px,4vw,40px)}
+header,footer,.choices{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;padding:10px 0}a{color:#086053}
+header{border-bottom:1px solid #afc0b7}h1,h2{font:normal clamp(34px,5.5vw,52px)/1.08 Georgia,serif;letter-spacing:-.034em;margin:23px 0 12px}
+h2{font-size:27px;margin-top:0}p{margin:0 0 13px;max-width:70ch}
+.fill{color:#48605d}button{border:1px solid #93aaa3;color:inherit;background:#fffefa;font:inherit;cursor:pointer;padding:8px 15px;border-radius:30px;font-weight:600;font-size:15px}
+button:focus-visible,summary:focus-visible{outline:3px solid #bf572c;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:#183c41;border-color:#183c41}
+.choices{justify-content:flex-start;gap:7px;margin:20px 0 15px}
+.box{border-radius:19px;border:1px solid #ccd9cd;background:#fffefa;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:clamp(12px,3vw,24px);gap:22px}
+.figure{position:relative;aspect-ratio:1.22;background:radial-gradient(#bacbbf 1px,transparent 1px) 0 0/16px 16px}
+svg{width:100%;height:100%;display:block}
+.node{position:absolute;color:white;background:#1a599e;border:3px solid #fffefa;box-shadow:0 0 0 1px #16383150;line-height:1.12;font-size:22px;min-width:72px;min-height:66px;padding:6px 10px;border-radius:16px}
+.node span{display:block;font:700 14px/1.1 monospace;margin:3px 0}.node[aria-pressed=true]{background:#007456;border-color:white}
+#A{top:0;left:50%;transform:translateX(-50%)}#B{left:1%;bottom:0}#C{right:1%;bottom:0}
+line{stroke-width:5;stroke-linecap:round;stroke:#236856}
+line.bad{stroke:#b03d28;stroke-dasharray:8 10}
+.row{font-size:15px;padding:9px 0;border-top:1px solid #d5ded7;color:#205f4f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.bad{color:#a73220}.row b{font-size:14px}
+#note{margin:16px 0 10px;background:#12373f;padding:18px 22px;border-radius:14px;color:white;max-width:none}
+summary{cursor:pointer;font-weight:650}details{padding:14px 0}details p{margin-top:12px}
+@media(max-width:670px){.box{grid-template-columns:1fr}.figure{width:100%;max-width:350px;margin:auto}.choices button{font-size:14px;padding:8px 10px}h2{font-size:24px}.node{min-width:60px;min-height:54px;font-size:19px}}
+</style>
+<main>
+<header><strong>🍑 Lean PEACHES</strong><a href="index.html">← Two sheets</a></header>
+<h1>Can you color all three ties?</h1>
+<p>Each corner is an answer. Each line joins two answers the receiver has to tell apart. You get one bit. Click a corner to switch its color. Can you make every line connect different colors?</p>
+<div class="choices" aria-label="Which readings are admitted?">
+<button id="small">Up to 107</button><button id="large">Add 108</button><button id="route">Use one clue</button>
+</div>
+<div class="box">
+<div class="figure">
+<svg viewBox="0 0 366 300" aria-hidden="true"><line id="AB" x1="183" y1="33" x2="36" y2="266"/><line id="AC" x1="183" y1="33" x2="330" y2="266"/><line id="BC" x1="36" y1="266" x2="330" y2="266"/></svg>
+<button id="A" class="node">A<span>+ − −</span></button>
+<button id="B" class="node">B<span>− + −</span></button>
+<button id="C" class="node">C<span>− − +</span></button>
+</div>
+<div aria-live="polite">
+<h2 id="title"></h2>
+<p class="fill" id="cue"></p><div id="list"></div>
+</div>
+</div>
+<p id="note"></p>
+<details><summary>What are the signs and the clue?</summary>
+<p>On sheets 7, 11 and 19, a plus means the secret is a square modulo that prime. A minus means it is a nonsquare. Each sign determines an entire aligned row. The number of dots in aligned column 2 also determines that sign.</p>
+<p>At 107, A can differ from B and C. At 108, B and C must also differ. Only three of eight answer patterns and one example per edge appear in this drawing. A working code must separate every pair, so one triangle defeats it.</p>
+<p>With the clue, the sender can choose a different bit for different original readings. If the 11-sheet has exactly one dot at original column 2, send the sign for 19. Otherwise send the sign for 7. At 115 the single reading shared by 39, 94 and 115 needs three labels, even with the clue.</p>
+</details>
+<footer><a href="THIRD.md">Read the argument</a><span>Local experiment · 7, 11, 19</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const colors={A:0,B:1,C:1}, signs={A:[1,0,0],B:[0,1,0],C:[0,0,1]};
+const edges=[['A','B',29,48],['A','C',72,61],['B','C',108,101]];
+let mode='large';
+function draw(){
+  let count=0, total=0;
+  const clue=mode==='route';
+  for(const m of ['small','large','route']) $(m).setAttribute('aria-pressed',m===mode);
+  for(const letter of Object.keys(colors)){
+    const node=$(letter);
+    node.setAttribute('aria-pressed',!!colors[letter]);
+    node.setAttribute('aria-label',letter+' assigned '+colors[letter]+'. Switch bit');
+    node.childNodes[0].nodeValue=clue?letter:letter+' · '+colors[letter];
+    if(clue){node.removeAttribute('aria-pressed');node.setAttribute('aria-label',letter+'. Return to fixed bits');node.style.background='#173735'}else node.style.background='';
+  }
+  $('list').replaceChildren();
+  for(const [a,b,d,e] of edges){
+    const line=$(a+b);
+    const visible=mode!=='small'||d<108;
+    line.style.visibility=visible?'visible':'hidden';
+    if(!visible)continue;
+    total++;
+    const k=d*d%11===4?2:0;
+    const left=clue?signs[a][k]:colors[a],right=clue?signs[b][k]:colors[b];
+    const ok=left!==right;
+    if(ok)count++;
+    line.classList.toggle('bad',!ok);
+    const r=document.createElement('div');r.className='row'+(ok?'':' bad');
+    r.innerHTML='<span>'+d+' and '+e+'</span><b>'+(clue?(k===2?'19':'7')+' → ':'')+left+' / '+right+(ok?' ✓':' · tied')+'</b>';
+    $('list').appendChild(r);
+  }
+  $('title').textContent=count+' of '+total+' lines separated';
+  $('cue').textContent=clue?'The sender sees one original column. Each line shows the prime chosen and the two bits it gives.':'Each pair of sources gives the same original drawings. A dashed line still has matching bits.';
+  $('note').textContent=clue?'All three work. C changes from 0 to 1 across two readings. The sender used the clue. Click any corner to return to fixed bits.':
+      mode==='large'?'Can you move the tie without removing it? 108 closes the triangle. Try giving the sender one clue from the receiver’s drawing.':
+      'The third line is missing. The two displayed ties can now be separated with one fixed bit for each answer.';
+}
+for(const id of ['small','large','route']) $(id).onclick=()=>{mode=id;draw()};
+for(const id of ['A','B','C']) $(id).onclick=()=>{colors[id]^=1;mode=mode==='route'?'large':mode;draw()};
+draw();
+</script></html>

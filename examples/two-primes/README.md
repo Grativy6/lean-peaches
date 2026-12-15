@@ -87,4 +87,4 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples
 
 ## Open
 
-At three primes, does a single word computed from the aligned rows still have a shortest sufficient prefix at every limit? Can one retain the same first bit as the range grows?
+At three primes the shared first bit can fail. [Try a two-color triangle](triangle.html) or [follow 107, 108 and 115](THIRD.md). What access does a sender need to keep the message short at other triples?

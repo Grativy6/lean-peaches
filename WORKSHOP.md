@@ -147,6 +147,8 @@ The output is the [CLEAN PEACHES example](https://github.com/Grativy6/clean-peac
 
 [What gives away Seventeen?](examples/two-primes/README.md) gives the receiver two readings at different primes. The [disclosure theorem](CleanPeaches/Translation/Disclosure.lean) separates information forced by answering from extra distinctions a particular message might carry. Try the [offline experiment](examples/two-primes/index.html) or export the [six questions](examples/two-primes/chapter.json).
 
+The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s access. Every reading at limit 108 needs at most two labels, yet a sender with only the answer cannot make one bit work everywhere.
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -171,4 +173,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/two-primes.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/third-prime.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
