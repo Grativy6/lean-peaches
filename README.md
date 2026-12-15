@@ -2,10 +2,11 @@
 
 **What can you still tell from a record after some information has been lost?**
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The fifteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The sixteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Two readings](examples/two-readings/README.md) | Two desks agree that 17 is prime. What changes if one quotes the other? [Follow the notes](examples/two-readings/index.html). |
 | [When a copy counts](examples/remainders/ORIGINALS.md) | Keep the same seven readings. Changing which two leave together changes the minimum from four to six. |
 | [After the sixth tile](examples/remainders/prime-only/index.html) · [Four threads](examples/two-primes/distance/index.html) | Try a repeating rule that passes every test in its first block, or measure which of seven points changes a route. |
 | [One more power](examples/remainders/README.md) | Keep two rows for every prime test. Raise the exponent and each missing row has its own way to change the answer. |
@@ -97,6 +98,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/remainders.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/two-readings.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.

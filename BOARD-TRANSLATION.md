@@ -6,6 +6,10 @@ Use `--translate-on-board BOARD PACKET VOCABULARY` to check the forward rule aga
 
 The ordinary `--translate-receipt FROM TO PACKET VOCABULARY` operation still applies a supplied map across independently selected boards. It makes no claim that two sets of cases line up.
 
+## Two reports and a ledger
+
+[Two readings](examples/two-readings/README.md#the-row-that-breaks-the-translation) gives the reader two “yes” reports about 17. The first two cases suggest an agreement proves a second matching check. A copy breaks the prediction without changing either codebook. A missing source requires a third answer. [Try the repaired vocabulary](examples/two-readings/route-to-second.json).
+
 ## A three-row example
 
 Start with 236,201 under ordinary Collatz steps. Let a smaller start take as many steps as it needs. Only the deadline on the original clock is fixed. [Board](examples/receipts/three-clocks.json) · [Executable example](reader/tests/receipt_exchange.rs)

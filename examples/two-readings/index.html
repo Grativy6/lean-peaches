@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two readings · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e8;color:#163d38;font:16px/1.5 system-ui,sans-serif}main{width:min(940px,94%);margin:auto;padding:34px 0}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,b,.cap,summary{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}header{border-bottom:2px solid;padding:0 0 10px;color:#27554d}
+h1,h2,p{margin:0}h1,h2,output{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(39px,6.2vw,63px);line-height:1.06;margin:24px 0 12px;letter-spacing:-.035em}
+h1 i{color:#a84425}h2{font-size:27px;line-height:1.25}p{max-width:70ch}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:24px 0 16px}
+section,aside{background:#fffdf7;border:1px solid #c4cbbb;border-radius:14px;padding:22px}
+label{display:block;margin:15px 0 8px}select,button{font:inherit;cursor:pointer;border:1px solid #acc0b8;border-radius:9px;padding:10px 14px;color:inherit;background:#fffefb}
+select{width:100%;max-width:100%;font-weight:600}
+button:hover{border-color:currentColor}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d3804e;outline-offset:2px}
+.inputs,.outputs,.trails{display:flex;gap:10px;margin-top:16px}
+.inputs button,.outputs div,.trails div{flex:1;text-align:center;padding:10px 3px;min-width:0}
+.inputs button{font-size:14px;font-weight:650}
+.inputs span,.outputs output{display:block;font:29px/1.4 Georgia,serif}
+.inputs button[aria-pressed=true]{background:#e0eee8;border-color:#487f72}
+#hint[aria-pressed=true]{background:#ffe6cd;color:#983c20;border-color:#dc925f}
+.outputs{border-top:1px dashed #94a69b;padding-top:8px}
+.outputs div{color:#265449;font-size:14px}
+.outputs output{font-size:38px}
+.note{font-size:14px;line-height:1.48;color:#4a635e;margin-top:10px}
+#save{background:#174f45;color:white;border-color:transparent;font-weight:650;flex-grow:1}
+.summary{color:#a84425;font:bold 18px/1.4 Georgia,serif;margin:14px 0 4px}
+.meter{background:#dfdfd1;height:5px;border-radius:9px;margin:12px 0 15px}
+.meter div{background:#af512f;height:100%;border-radius:9px}
+.trials{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.trials button{padding:7px 0;font:15px/1.4 ui-monospace,monospace}.trials strong{display:block;font-size:18px}
+.trials .done{background:#e0eee8}.trials .here{border:2px solid #a84425}
+.small{font-size:14px;padding:9px}
+aside{background:#f0f2e8}
+.trails div{background:#fffdf7;border-radius:10px;font-size:15px;padding:14px 8px}
+#source{font-weight:650;margin-top:14px}details{margin-top:18px}summary{cursor:pointer}details p{margin-top:8px;font-size:15px}footer{margin-top:25px;border-top:1px solid #adbcae;padding-top:14px;font-size:13px}
+@media(max-width:700px){main{padding:18px 0}.grid{grid-template-columns:1fr;gap:12px}section,aside{padding:16px}.inputs{gap:6px}.trails{flex-direction:column}header{font-size:10px}.inputs button{font-size:13px}select{padding:10px 6px;font-size:15px}}
+</style></head>
+<body><main>
+<header><span>Lean PEACHES &nbsp; / &nbsp; Test 42</span><span>15 Dec 2026</span></header>
+<h1>Two readings. <i>How many sources?</i></h1>
+<p>You say yes. Both desks say yes. Try changing your guess, then put the two notes in conflict. What can you learn about the desks by watching their answers?</p>
+<div class="grid">
+<section><h2>1. Try a disagreement</h2>
+<label class="cap" for="mode">Simulated rule at both desks</label>
+<select id="mode"><option value="vote">Majority of the three inputs</option><option value="own">Each follows its own note</option><option value="echo">Both copy your guess</option></select>
+<div class="inputs">
+<button id="hint" aria-pressed="true">Your guess<span>Yes</span></button>
+<button id="a" aria-pressed="true">Note A<span>Yes</span></button>
+<button id="b" aria-pressed="true">Note B<span>Yes</span></button>
+</div>
+<div class="outputs" aria-live="polite"><div>Desk A<output id="left"></output></div><div>Desk B<output id="right"></output></div></div>
+<div class="row"><button id="save">Record replies</button><button class="small" id="reset">Start over</button></div>
+<p id="explain" class="note"></p>
+</section>
+<section><h2>2. What still fits?</h2>
+<p class="note">The reader sees recorded replies only. It tries all monotone binary rules, including rules outside the menu.</p>
+<div class="summary" aria-live="polite" id="status"></div>
+<div class="meter"><div id="bar"></div></div>
+<div class="cap">Guess · A · B &nbsp; / &nbsp; replies below</div>
+<div class="trials" id="trials"></div>
+<p class="note">1 means yes. Select any input to preview it. A dash means unrecorded.</p>
+<div class="row" style="margin-top:12px"><button class="small" id="same">Record equal notes</button><button class="small" id="split">Record split notes</button></div>
+</section>
+</div>
+<aside><div class="row"><h2>3. Follow the notes back</h2><button id="next" class="small">Follow one step</button></div>
+<p class="note">The controls above edit the copies after delivery. Either history can support the same experiment.</p>
+<div class="trails"><div id="pa"></div><div id="pb"></div></div>
+<p id="source" aria-live="polite"></p>
+<div class="row" style="margin-top:12px"><button class="small" id="swap">Switch source history</button><span class="note" id="history"></span></div>
+</aside>
+<section style="margin-top:16px">
+<h2>4. Would you count the ledger?</h2>
+<p>“Is 17 prime?” A says yes after checking the possible prime divisors. B files a report. Change the evidence behind B’s answer.</p>
+<label for="case" class="cap">B’s record</label>
+<select id="case">
+<option value="fresh">Yes · a separate divisor list</option>
+<option value="copy">Yes · the ledger quotes A</option>
+<option value="missing">Yes · the source is missing</option>
+<option value="dissent">No · a separate report</option>
+</select>
+<div aria-live="polite">
+<p class="summary" id="verdict"></p><p id="why"></p>
+</div>
+<p class="note">If you kept just “they agree,” which of those first three histories could you rule out? The earlier desk trials stay put. This example asks a separate question about where the answer came from.</p>
+</section>
+<details><summary>What assumptions did we make?</summary>
+<p>These are synthetic desks. Each sees the same three bits and uses a fixed deterministic rule. A monotone rule cannot turn a yes into a no when one input rises from 0 to 1. The first recorded reply is always 11 at 111. Changing the simulated rule starts a fresh experiment. Real agents need not obey these assumptions.</p>
+<p>For own notes, the four split trials force the rule. For echoes, try 011 and 100. For majority, the six inputs containing both a zero and a one suffice. Even the full eight rows cannot identify where the original notes came from. Distinct source marks say only that the declared trails end at different records.</p>
+</details>
+<footer><span>Christopher D. Pang &amp; Hearthline_Work · Synthetic examples</span><span>Runs offline · Nothing saved</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), seq=Array.from({length:8},(_,i)=>i);
+const bits=i=>i.toString(2).padStart(3,"0"), yn=x=>x?"Yes":"No";
+const rules=Array.from({length:128},(_,i)=>128+i).filter(f=>seq.every(i=>[1,2,4].every(b=>((f>>i)&1)<=((f>>(i|b))&1))));
+let row=7, seen=new Map([[7,"11"]]), depth=0, shared=true;
+function reply(i){
+ const [h,a,b]=bits(i).split("").map(Number), v=Number(h+a+b>=2);
+ return $("mode").value==="vote"?[v,v]:$("mode").value==="own"?[a,b]:[h,h];
+}
+function render(){
+ const [h,a,b]=bits(row).split("").map(Number);
+ ["hint","a","b"].forEach((id,k)=>{const x=[h,a,b][k];$(id).setAttribute("aria-pressed",x?"true":"false");$(id).querySelector("span").textContent=yn(x)});
+ const [l,r]=reply(row);$("left").textContent=yn(l);$("right").textContent=yn(r);
+ $("explain").textContent=$("mode").value==="vote"?(a===b?"The notes agree. Change your guess and the replies stay put.":"The notes split. Your guess now decides both replies."):$("mode").value==="own"?"Each desk repeats its own note, even when you disagree.":"Both replies follow your guess, even when both notes disagree.";
+ const n=[0,1].map(k=>rules.filter(f=>[...seen].every(([i,out])=>((f>>i)&1)===Number(out[k]))).length).reduce((x,y)=>x*y);
+ $("status").textContent=(n===1?"1 rule pair fits":n+" rule pairs fit")+" · "+seen.size+" of 8 trials";
+ $("bar").style.width=100*seen.size/8+"%";
+ seq.forEach(i=>{const btn=$("t"+i);btn.className=(seen.has(i)?"done ":"")+(i===row?"here":"");btn.querySelector("strong").textContent=seen.get(i)||"––";btn.setAttribute("aria-label","Preview "+bits(i)+", "+(seen.has(i)?"recorded "+seen.get(i):"unrecorded"))});
+}
+function trail(){
+ $("pa").textContent=["Note A → ?","Note A → Copy 1 → ?","Note A → Copy 1 → X"][depth];
+ $("pb").textContent=["Note B → ?","Note B → Copy 2 → ?","Note B → Copy 2 → "+(shared?"X":"Y")][depth];
+ $("source").textContent=depth<2?"Open. One original or two could still fit.":shared?"Both trails reach X. Two copies share an original.":"The trails reach X and Y. Distinct originals at this boundary. They could share an earlier premise.";
+ $("next").textContent=depth===2?"Cover the trail":"Follow one step";
+ $("history").textContent=depth===2?"The recorded replies stay exactly the same.":"The endpoints are still covered.";
+}
+function record(rows){for(const i of rows)seen.set(i,reply(i).join(""));render()}
+function reset(){seen=new Map([[7,"11"]]);row=7;depth=0;shared=true;render();trail()}
+seq.forEach(i=>{const el=document.createElement("button");el.id="t"+i;el.append(bits(i),document.createElement("strong"));el.onclick=()=>{row=i;render()};$("trials").append(el)});
+["hint","a","b"].forEach((id,k)=>{$(id).onclick=()=>{row^=4>>k;render()}});
+$("mode").onchange=reset;$("reset").onclick=reset;$("save").onclick=()=>record([row]);
+$("same").onclick=()=>record([0,3,4,7]);$("split").onclick=()=>record([1,2,5,6]);
+$("swap").onclick=()=>{shared=!shared;depth=2;trail()};$("next").onclick=()=>{depth=(depth+1)%3;trail()};
+const cases={
+ fresh:["Yes","Yes","Two calculations are recorded at this boundary. They may still share earlier assumptions."],
+ copy:["Yes","No","The ledger leads straight back to A. Keep both reports and count that check once."],
+ missing:["Yes","Open","B might have checked or quoted A. The missing link leaves both possibilities alive."],
+ dissent:["No","No","B disagrees. A distinct source alone does not supply a matching result."]
+};
+function ledger(){
+ const [match,second,reason]=cases[$("case").value];
+ $("verdict").textContent="Agree? "+match+" · Second matching check? "+second;
+ $("why").textContent=reason;
+}
+$("case").onchange=ledger;
+ledger();
+reset();
+</script></body></html>
