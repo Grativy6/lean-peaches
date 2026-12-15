@@ -52,6 +52,10 @@ python3 -B examples/two-primes/third.py --board 108 | python3 -B "$CLEAN/reveal.
 
 The source board contains the answers. It belongs to the person checking the design. Copying it to the recipient would change the experiment.
 
+## Before the answer
+
+[What does asking give away?](RETURN.md) turns the experiment around. If the sender already knows the signs, the question can reveal who called. A second visit can change that conclusion.
+
 ## Open
 
 For other triples of primes, how often does a single existing column suffice to choose which bit to send? Does a shortest one-bit choice ever require inspecting more than one column?

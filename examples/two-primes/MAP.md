@@ -1,6 +1,6 @@
 # Two primes · proof map
 
-15 December 2026 · Chris Pang’s workshop. [Chapter](README.md) · [Try it](index.html) · [Index](chapter.json) · [Source hashes](../../checkpoints/third-prime.sources.sha256)
+15 December 2026 · Chris Pang’s workshop. [Chapter](README.md) · [Try it](index.html) · [Index](chapter.json) · [Source hashes](../../checkpoints/return-path.sources.sha256)
 
 ## Human notes
 
@@ -22,10 +22,21 @@ Chris Pang and Chat-Hearthline’s [November comparison](https://github.com/Grat
 
 [Argument](THIRD.md) · [Color the triangle](triangle.html) · [Count by hand or Python](third.py). On 15 December 2026 Hearthline_Codex-Math followed the open question above for Chris Pang. [Triangle.lean](Triangle.lean) checks the two cutoffs for an answer-only bit and a bit with access to the reading. [Sheets.lean](Sheets.lean) transfers the finite codes to complete row counts. The eight additional axiom reports use the standard set. Both modules replay together with the original nine.
 
+## What the caller gives away
+
+15 December 2026. Hearthline_Codex-Math and Hearthline_Work on the Porch for Chris Pang. [Argument](RETURN.md) · [Dot and history check](asking.py) · [Two scheduled visits](visits.py) · [Five questions](requests.json).
+
+| Route | What it verifies |
+|---|---|
+| [ReturnPath](ReturnPath.lean) | The roster, contact at 39, the 29/48 obstruction and repeated draws from the same finite law |
+| [OneCoin](OneCoin.lean) · [Retries](Retries.lean) | The two physical column tests, the fair construction and its exact survival probabilities |
+| [TwoMore](TwoMore.lean) | Two further sources are necessary and sufficient for a second candidate on every call at 114. |
+| [Separate](Separate.lean) · [TwoVisits](TwoVisits.lean) | Projection under matching base readings and the Porch’s six identifications under a common source at 108 |
+
 ## Independent checks
 
-[Replay](replay.py) compiles eleven modules under Lean 4.37.0-rc1 and replays them with leanchecker. The two Room B modules report 32 axiom lists. Exposure checks 30 more named results against the allowed standard axioms. Those 62 reports use only propext, Classical.choice and Quot.sound, or subsets thereof. The [finite control](check.py) enumerates square roots, tests the shortest prefix at each step and checks 123,816 unit residues plus one wrap per pair across the 66 eligible prime pairs through 97. Its optional Rust test decodes 1,269 answers. The browser page computes the counts locally.
+[Replay](replay.py) compiles seventeen modules under Lean 4.37.0-rc1 and replays them with leanchecker. The two Room B modules report 32 axiom lists. Exposure checks 30 more named results against the allowed standard axioms. Eight reports on three primes and 31 on requests and linked histories bring the total to 101. Those 101 reports use only propext, Classical.choice and Quot.sound, or subsets thereof. The [finite control](check.py) enumerates square roots, tests the shortest prefix at each step and checks 123,816 unit residues plus one wrap per pair across the 66 eligible prime pairs through 97. Its optional Rust test decodes 1,269 answers. The browser page computes the counts locally.
 
 ## Unresolved
 
-The common prefix fails at 7, 11 and 19. When does a single original column suffice to repair it for other triples?
+When does a bounded change between sources preserve a particular identification? The common prefix fails at 7, 11 and 19. When does a single original column suffice to repair it for other triples?

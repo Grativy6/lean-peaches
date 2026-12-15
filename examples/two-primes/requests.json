@@ -1,0 +1,87 @@
+{
+  "chapter": "What does asking give away?",
+  "origin": "Chris Pang with Hearthline_Codex-Math and Hearthline_Work on the Porch.",
+  "revision": 1,
+  "entries": [
+    {
+      "key": "request.arrival",
+      "question": "Can the contact alone identify a caller?",
+      "given": "The primes are 7, 11 and 19. A caller keeps the original rows. The answering party knows the aligned rows. At limit 114 only the 16 unresolved sources call. The source is positive and coprime to the three primes.",
+      "answer": "Yes. Only source 39 among the callers has signs +−+.",
+      "limit": "Changing who calls can reopen this inference.",
+      "source": "examples/two-primes/ReturnPath.lean",
+      "declaration": "PrimeWorkshop.ReturnPath.arrival",
+      "evidence": "The filtered roster has one member for those signs.",
+      "tags": [
+        "prime",
+        "request",
+        "disclosure",
+        "arrival"
+      ]
+    },
+    {
+      "key": "request.collision",
+      "question": "What does any possible question for 29 and 48 give away?",
+      "given": "The primes are 7, 11 and 19. A caller keeps the original rows. The answering party knows the aligned rows. At limit 114 only the 16 unresolved sources call. The reply is a deterministic bit computed from the request and the signs. Every possible request must work.",
+      "answer": "At least one of those two sources has no alternative at that question. For any finite request distribution at least one has identification probability at least one half.",
+      "limit": "This bounds exact identification at a fixed source. It uses no prior over sources.",
+      "source": "examples/two-primes/ReturnPath.lean",
+      "declaration": "PrimeWorkshop.ReturnPath.unavoidable",
+      "evidence": "Compare both A–C desks and the B–C desk. See half for the probability bound.",
+      "tags": [
+        "prime",
+        "request",
+        "disclosure",
+        "collision"
+      ]
+    },
+    {
+      "key": "request.coin",
+      "question": "What happens on repeated independent visits?",
+      "given": "The primes are 7, 11 and 19. A caller keeps the original rows. The answering party knows the aligned rows. At limit 114 only the 16 unresolved sources call. Keep the source fixed. Use the two specified questions with one independent fair toss per visit at the 29/48 reading.",
+      "answer": "For either 29 or 48 the probability of keeping an alternative after n visits is 1/2 to the nth power. Reusing the original draw keeps it at one half for any positive visit count.",
+      "limit": "Requires the same source, observable visits and the specified request rule. The answering party has no external information.",
+      "source": "examples/two-primes/Retries.lean",
+      "declaration": "PrimeWorkshop.ReturnPath.fair",
+      "evidence": "See same_29 and same_48 for surviving histories and kept for the reused draw.",
+      "tags": [
+        "prime",
+        "request",
+        "disclosure",
+        "coin"
+      ]
+    },
+    {
+      "key": "request.extra",
+      "question": "How many additional possible callers prevent exact identification on contact?",
+      "given": "The primes are 7, 11 and 19. A caller keeps the original rows. The answering party knows the aligned rows. At limit 114 only the 16 unresolved sources call. Allow the list to grow, keeping every original tie and an exact one-bit answer.",
+      "answer": "Two. Let 2 and 30 also call and fix the choice at 29/48. The 18 callers form nine pairs.",
+      "limit": "The sender still learns something. Existence of an alternative does not make it equally likely.",
+      "source": "examples/two-primes/TwoMore.lean",
+      "declaration": "PrimeWorkshop.ReturnPath.lower",
+      "evidence": "See exact_roster, decodes and exactly_two for the construction.",
+      "tags": [
+        "prime",
+        "request",
+        "disclosure",
+        "extra"
+      ]
+    },
+    {
+      "key": "request.link",
+      "question": "Can two individually ambiguous observations identify the source?",
+      "given": "Limit 108, same primes, the answering party knows the signs and sees scheduled questions or silence. First add 2 and 30, then 8 and 43. The source stays fixed.",
+      "answer": "Six sources become unique together. They are 2, 8, 29, 30, 39 and 43.",
+      "limit": "With only the same signs, earlier 2 and later 8 look like 29 twice. A common source needs separate evidence.",
+      "source": "examples/two-primes/TwoVisits.lean",
+      "declaration": "PrimeWorkshop.TwoVisits.visits",
+      "evidence": "TwoVisits.different supplies the counterexample. CleanPeaches.Separate.alternatives describes the unlinked control.",
+      "tags": [
+        "prime",
+        "request",
+        "disclosure",
+        "link"
+      ]
+    }
+  ]
+}

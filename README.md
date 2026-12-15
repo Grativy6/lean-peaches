@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [Who asked twice?](examples/two-primes/RETURN.md) | Two rounds each leave every source ambiguous. Together they identify six, if both visits concern the same source. |
 | [What gives away Seventeen?](examples/two-primes/README.md) | A reading leaves two possibilities. A new answer leaves six. Together they identify one source. [Add a third prime](examples/two-primes/THIRD.md) and try to color the triangle. |
 | [Where did Five go?](examples/paired/README.md) | 6/1 and 30/5 show the same result. Decide whether Five appeared, then see which side of a fraction can answer for 4, 5 and 6. |
 | [Two rooms, one ring](examples/point-and-ring/rooms/README.md) | Six identical readings. Can five probes see a hidden wave? Could a stop still fit between them? |
@@ -91,6 +92,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/third-prime.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/return-path.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.
