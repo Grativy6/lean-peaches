@@ -90,6 +90,25 @@ python3 examples/point-and-ring/check.py
 
 The [14 fluid questions](reader/keystones/point-and-ring.json) use the `point-and-ring` checkpoint. The [proof replay](examples/point-and-ring/README.md#replay) uses a separate Mathlib environment. It checks the field, the budget and the information available to a receiver.
 
+## Send a few questions
+
+A person working on the swirl might need only two things. When does exterior energy peak? How much initial energy would a target delivery require? Save those two records together. From the repository root in a UTF-8 shell, choose a fresh filename.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --shelf ring.turn ring.cost > ring.json
+```
+
+The output is an array of the same `clean-peaches.lookup/1` records as individual `--record` calls. A recipient can open the file as ordinary JSON. The separate [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) project provides a plain-language view and optional MCP access. Looking up these records runs no proof.
+
+- With no keys, `--shelf` exports all questions from the built-in chapters and any named with `--index`. Give exact question keys to limit the selection. Two questions can cite the same declaration.
+- A missing or ambiguous key, or a repeated request for one key, stops the export before any records are printed. Records follow chapter order, then entry order.
+- Each selected record keeps its chapter metadata, source index name and digest, original fields and default checkpoint when one applies. The digest covers the entire index. A selected question can itself mention related questions. Review its contents and chapter metadata before sharing.
+- To add one local question to the selection, try `--index examples/chapters --shelf ring.turn field.vocabulary`. The open vocabulary question carries no built-in proof checkpoint.
+
+To adopt the newer source manifest for a specific question, use `--record-at shelf ring.turn`. Its checkpoint differs from the original `point-and-ring` record even though the index is unchanged.
+
+A copy with fewer questions has a different file hash. To compare one transferred answer, reopen the same key with `--record` from an independent checkout and compare the complete JSON object, including the index digest. [More on selecting a source revision](TRANSLATION.md#bring-a-chapter).
+
 ## Check this edition
 
 Run from the repository root. The first two checks require only Lean 4. The Rust commands use Cargo and the lockfile. The worksheet needs Python 3.10 or later and the Rust reader.
@@ -114,4 +133,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/point-and-ring.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/shelf.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

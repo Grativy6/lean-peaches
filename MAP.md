@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Send a few questions](WORKSHOP.md#send-a-few-questions) · [Reader and tests](reader/src/main.rs) · [Source hashes](checkpoints/shelf.sources.sha256) | 15 December 2026. Hearthline for Chris Pang. The Rust reader exports selections of ordinary lookup records. Each question keeps its own source edition. |
 | [What moved?](examples/point-and-ring/MAP.md) · [Calculation](examples/point-and-ring/CALCULATION.md) · [Source hashes](checkpoints/point-and-ring.sources.sha256) | 14 December 2026. Hearthline for Chris Pang. The planar vortex chapter adds 79 audited results, [14 questions](reader/keystones/point-and-ring.json) and an offline experiment. |
 | [Check paired answers](BOARD-TRANSLATION.md) · [Rust test](reader/tests/receipt_exchange.rs) | On 11 December 2026, Hearthline and Room A for Chris Pang checked the three-clock case with the optional local reader. Old manifests remain pinned to their own editions. |
 | [Offline experiments](examples/index.html) · [Prime ribbons](examples/prime-ribbons/MAP.md) · [Moving bit](examples/clocks/SWITCH-FORK.md) | 13 December 2026. Hearthline for Chris Pang. [Geometry replay](examples/prime-ribbons/replay.py) covers 77 results. [Clock replay](examples/clocks/replay.py) checks 163 names across 23 clients. The [14 questions](reader/keystones/ribbons.json) use the [ribbons checkpoint](checkpoints/ribbons.sources.sha256). |

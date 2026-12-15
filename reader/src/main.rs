@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{env, io::{self, Write}, process::ExitCode};
 
-const USAGE: &str = "Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION [--withhold STATE ...] | --receipt-info REPORT | [--json] --read-state REPORT STATE | [--json] --row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | --translate-on-board BOARD PACKET VOCABULARY | [--json] --work KEY INPUTS]";
+const USAGE: &str = "Usage: clean-peaches-reader [--index FILE_OR_DIRECTORY]... [--list | --shelf [QUESTION_KEY ...] | --find TEXT | [--json | --record | --brief] QUESTION_OR_DECLARATION | --record-at CHECKPOINT QUESTION | --record-with MANIFEST QUESTION | --multipliers MODULUS [COORDINATE ...] | --consult REQUEST | [--json] --change REQUEST FIELD VALUES | --receipt BOARD QUESTION [--withhold STATE ...] | --receipt-info REPORT | [--json] --read-state REPORT STATE | [--json] --row-y-edit REPORT STATE add-to-y|subtract-from-y AMOUNT | --send-receipt BOARD QUESTION STATE | --read-receipt BOARD PACKET | --translate-receipt FROM TO PACKET VOCABULARY | --translate-on-board BOARD PACKET VOCABULARY | [--json] --work KEY INPUTS]";
 
 const CHAPTERS: &[(&str, &str)] = &[
     ("first-fibre.json", include_str!("../keystones/first-fibre.json")),
@@ -44,6 +44,7 @@ const CHECKPOINTS: &[(&str, &str)] = &[
     ("visitors", include_str!("../../checkpoints/visitors.sources.sha256")),
     ("ribbons", include_str!("../../checkpoints/ribbons.sources.sha256")),
     ("point-and-ring", include_str!("../../checkpoints/point-and-ring.sources.sha256")),
+    ("shelf", include_str!("../../checkpoints/shelf.sources.sha256")),
 ];
 
 #[derive(Deserialize)]
@@ -326,6 +327,11 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
     let chapters: Vec<Chapter> = sources.iter().map(|(name, bytes)| {
         serde_json::from_str(bytes).map_err(|error| format!("{name}: {error}"))
     }).collect::<Result<_, _>>()?;
+    if let [flag, keys @ ..] = args {
+        if flag == "--shelf" {
+            return shelf(keys, sources, &chapters);
+        }
+    }
     if args.is_empty() || matches!(args, [flag] if flag == "--list") {
         return Ok(chapters.iter().map(Chapter::list).collect::<Vec<_>>().join("\n\n"));
     }
@@ -379,36 +385,81 @@ fn lookup(args: &[String], sources: &[(&str, &str)]) -> Result<String, String> {
         return entry.render(false);
     }
 
-    // The human view knows a few fields. Exchange the original entry, including explicit nulls
-    // and fields a future participant introduces. The digest covers the complete source index.
-    let mut chapter: Value = serde_json::from_str(bytes).map_err(|error| error.to_string())?;
-    let entry = chapter["entries"][index].take();
-    chapter.as_object_mut().ok_or("Expected a chapter object")?.remove("entries");
-    let result = if mode == "--json" { entry } else {
-        let digest = format!("{:x}", Sha256::digest(bytes.as_bytes()));
-        let index_line = format!("{digest}  reader/keystones/{name}");
-        let mut record = json!({
-            "profile": "clean-peaches.lookup/1",
-            "index": name,
-            "index_sha256": format!("sha256:{digest}"),
-            "chapter": chapter,
-            "entry": entry
-        });
-        let eligible = CHECKPOINTS.iter().copied().find(|(name, manifest)| {
-            (subject.is_none() || subject == Some(*name))
-                && manifest.lines().any(|line| line == index_line)
-        });
-        if let Some((name, manifest)) = eligible {
-            record["checkpoint"] = json!({
-                "file": format!("checkpoints/{name}.sources.sha256"),
-                "sha256": format!("sha256:{:x}", Sha256::digest(manifest.as_bytes()))
-            });
-        } else if let Some(selected) = subject {
-            return Err(format!("Checkpoint '{selected}' does not cover the exact index '{name}'."));
-        }
-        record
+    if mode == "--json" {
+        let chapter: Value = serde_json::from_str(bytes).map_err(|error| error.to_string())?;
+        return serde_json::to_string_pretty(&chapter["entries"][index]).map_err(|e| e.to_string());
+    }
+    let (mut result, mut entries) = chapter_records(name, bytes, subject)?;
+    result["entry"] = entries.swap_remove(index);
+    serde_json::to_string_pretty(&result).map_err(|e| e.to_string())
+}
+
+/// One header per selected chapter. Keep unrecognized chapter and entry fields,
+/// including explicit nulls, exactly as in the single-record exchange.
+fn chapter_records(name: &str, bytes: &str, subject: Option<&str>) -> Result<(Value, Vec<Value>), String> {
+    let mut chapter: Value = serde_json::from_str(bytes).map_err(|e| e.to_string())?;
+    let entries = match chapter.as_object_mut().and_then(|c| c.remove("entries")) {
+        Some(Value::Array(items)) => items,
+        _ => return Err(format!("{name}: expected an entries array")),
     };
-    serde_json::to_string_pretty(&result).map_err(|error| error.to_string())
+    let digest = format!("{:x}", Sha256::digest(bytes.as_bytes()));
+    let index_line = format!("{digest}  reader/keystones/{name}");
+    let mut header = json!({
+        "profile": "clean-peaches.lookup/1",
+        "index": name,
+        "index_sha256": format!("sha256:{digest}"),
+        "chapter": chapter,
+    });
+    let eligible = CHECKPOINTS.iter().copied().find(|(id, manifest)| {
+        (subject.is_none() || subject == Some(*id))
+            && manifest.lines().any(|line| line == index_line)
+    });
+    if let Some((id, manifest)) = eligible {
+        header["checkpoint"] = json!({
+            "file": format!("checkpoints/{id}.sources.sha256"),
+            "sha256": format!("sha256:{:x}", Sha256::digest(manifest.as_bytes()))
+        });
+    } else if let Some(selected) = subject {
+        return Err(format!("Checkpoint '{selected}' does not cover the exact index '{name}'."));
+    }
+    Ok((header, entries))
+}
+
+/// A portable shelf is an array of normal lookup records in source order.
+/// Select by exact key only. Several questions can cite the same declaration.
+fn shelf(keys: &[String], sources: &[(&str, &str)], chapters: &[Chapter]) -> Result<String, String> {
+    use std::collections::BTreeSet;
+    let wanted: BTreeSet<&str> = keys.iter().map(String::as_str).collect();
+    if wanted.len() != keys.len() {
+        return Err("Supply each requested question key once.".into());
+    }
+    let take = |key: &str| wanted.is_empty() || wanted.contains(key);
+    let mut sent = BTreeSet::new();
+    let mut records = Vec::new();
+    for (&(name, bytes), chapter) in sources.iter().zip(chapters) {
+        if !chapter.entries.iter().any(|e| take(&e.key)) {
+            continue;
+        }
+        let (header, entries) = chapter_records(name, bytes, None)?;
+        for (entry, raw) in chapter.entries.iter().zip(entries) {
+            if !take(&entry.key) {
+                continue;
+            }
+            if entry.key.trim().is_empty() || !sent.insert(entry.key.as_str()) {
+                return Err(format!("Empty or ambiguous question key '{}' in the chosen shelf.", entry.key));
+            }
+            let mut record = header.clone();
+            record["entry"] = raw;
+            records.push(record);
+        }
+    }
+    if let Some(key) = wanted.difference(&sent).next() {
+        return Err(format!("Unknown question key '{key}'. Use --list to see the available keys."));
+    }
+    if records.is_empty() {
+        return Err("No questions in the selected shelf.".into());
+    }
+    serde_json::to_string(&records).map_err(|e| e.to_string())
 }
 
 fn main() -> ExitCode {
@@ -474,6 +525,71 @@ mod tests {
         assert_eq!(record["index_sha256"], format!("sha256:{:x}", Sha256::digest(bytes.as_bytes())));
         assert!(record["entry"].get("stamp_refs").is_none());
         assert!(record["entry"].get("notes").unwrap().is_null());
+    }
+
+    #[test]
+    fn shelf_matches_every_original_record_and_keeps_its_checkpoint() {
+        let raw = run(&["--shelf".into()]).unwrap();
+        let records: Vec<Value> = serde_json::from_str(&raw).unwrap();
+        let expected: usize = CHAPTERS.iter().map(|(_, raw)| {
+            serde_json::from_str::<Chapter>(raw).unwrap().entries.len()
+        }).sum();
+        assert_eq!(records.len(), expected);
+        for r in &records {
+            let key = r["entry"]["key"].as_str().unwrap();
+            let one = run(&["--record".into(), key.into()]).unwrap();
+            assert_eq!(r, &serde_json::from_str::<Value>(&one).unwrap(), "{key}");
+        }
+    }
+
+    #[test]
+    fn selecting_another_subject_remains_explicit() {
+        let raw = run(&["--shelf".into(), "ring.turn".into()]).unwrap();
+        let chosen = run(&["--record-at".into(), "shelf".into(), "ring.turn".into()]).unwrap();
+        let shelf: Value = serde_json::from_str(&raw).unwrap();
+        let record: Value = serde_json::from_str(&chosen).unwrap();
+        assert_eq!(shelf[0]["entry"], record["entry"]);
+        assert_eq!(shelf[0]["index_sha256"], record["index_sha256"]);
+        assert_eq!(shelf[0]["checkpoint"]["file"], "checkpoints/point-and-ring.sources.sha256");
+        assert_eq!(record["checkpoint"]["file"], "checkpoints/shelf.sources.sha256");
+        assert_ne!(shelf[0]["checkpoint"]["sha256"], record["checkpoint"]["sha256"]);
+    }
+
+    #[test]
+    fn shelf_exports_only_requested_keys_in_source_order_or_fails_whole() {
+        let selected = |keys: &[&str]| {
+            let mut args = vec!["--shelf".to_owned()];
+            args.extend(keys.iter().map(|x| x.to_string()));
+            run(&args)
+        };
+        let first = selected(&["ring.cost", "ring.turn"]).unwrap();
+        assert_eq!(first, selected(&["ring.turn", "ring.cost"]).unwrap());
+        let rows: Vec<Value> = serde_json::from_str(&first).unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0]["entry"]["key"], "ring.turn");
+        assert_eq!(rows[1]["entry"]["key"], "ring.cost");
+        assert!(selected(&["ring.cost", "missing"]).is_err());
+        assert!(selected(&["ring.cost", "ring.cost"]).is_err());
+        assert!(selected(&["RingLab.cost"]).is_err());
+    }
+
+    #[test]
+    fn shelf_preserves_external_vocabulary_without_assigning_a_release() {
+        let raw = r#"{"chapter":"Custom","revision":7,"origin":null,"entries":[
+            {"key":"example.one","question":"q","given":"p","answer":"a",
+             "limit":"this trial","source":"Test.lean","extra":{"scale":null}},
+            {"key":"example.two","question":"r","given":"p","answer":"b",
+             "limit":"this trial","source":"Test.lean","note":"excluded"}]}"#;
+        let args = ["--shelf".into(), "example.one".into()];
+        let index = ("custom.json", raw);
+        let wire = lookup(&args, &[index]).unwrap();
+        assert!(!wire.contains("excluded"));
+        let rows: Vec<Value> = serde_json::from_str(&wire).unwrap();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].get("checkpoint").is_none());
+        assert_eq!(rows[0]["entry"]["extra"], json!({"scale": null}));
+        assert!(rows[0]["chapter"].get("origin").unwrap().is_null());
+        assert!(lookup(&args, &[index, index]).is_err());
     }
 
     #[test]

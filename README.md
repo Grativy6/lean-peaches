@@ -58,6 +58,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
+| Send two questions with their assumptions and limits | [Export a selection](WORKSHOP.md#send-a-few-questions) |
 | See what the evidence supports or leaves open | [The workshop](WORKSHOP.md) · [Lean definitions and proofs](CleanPeaches/Translation/Permits.lean) |
 | Try a translation that breaks on the third case | [Check the board in Rust](BOARD-TRANSLATION.md) |
 | Change one input and send someone a checkable answer | [Interactive worksheet](clients/worksheet/README.md) · [Named receipts](NAMED-RECEIPTS.md) |
@@ -75,6 +76,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/visitors.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/shelf.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.
