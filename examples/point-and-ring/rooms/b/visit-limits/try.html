@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which visit gets the third question? · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf9f2;--fg:#182e36;--sub:#50646a;--line:#cfd7d3;--panel:#fffefa;--teal:#116358;--rust:#924014;--live:#d3ebe3;--dim:#edf0ec}
+@media(prefers-color-scheme:dark){:root{--bg:#112125;--fg:#f3f3e9;--sub:#b8caca;--line:#3f5658;--panel:#182d30;--teal:#92dfc7;--rust:#ffbc8f;--live:#225448;--dim:#25373a}}
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);margin:0}
+main{max-width:870px;margin:auto;padding:clamp(16px,4vw,40px)}
+h1,h2{font-weight:500;font-family:Georgia,serif;line-height:1.14;margin:0}h1{font-size:clamp(30px,5vw,46px);margin:8px 0}h2{font-size:24px}
+p{max-width:74ch;margin:10px 0 16px}.eyebrow{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}.group{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:15px}
+button,input{font:inherit;color:var(--fg);accent-color:var(--teal);max-width:100%;cursor:pointer}
+button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:8px 12px;min-height:44px}
+button:disabled{opacity:.65;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+#ask{background:var(--teal);color:var(--bg);font-weight:650;border-color:var(--teal)}
+input{width:100%;min-height:36px;margin:4px 0}output,strong,td,#board{font-variant-numeric:tabular-nums}
+output{color:var(--teal);font-weight:650}.sub,small{color:var(--sub)}.sub{font-size:14px}
+section{margin:22px 0}#board{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;font-size:14px;margin:10px 0}
+.cell{border-radius:5px;padding:7px 0;text-align:center;background:var(--dim);color:var(--sub);text-decoration:line-through}
+.live{background:var(--live);color:var(--fg);font-weight:650;text-decoration:none}
+.active{box-shadow:inset 0 0 0 2px var(--rust);color:var(--rust)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 4px}
+th{color:var(--sub);font-weight:600;font-size:14px}td:last-child,th:last-child{text-align:right}
+.proposal{display:inline-block;padding-right:14px;white-space:nowrap}.proposal b{color:var(--teal)}.proposal b.no{color:var(--rust)}
+aside{padding-left:14px;border-left:3px solid var(--teal)}a{color:var(--teal)}
+@media(max-width:680px){#board{grid-template-columns:repeat(10,1fr);font-size:13px;gap:3px}body{font-size:15px}td,th{font-size:14px}.proposal{padding-right:6px;display:block}.panel{padding:12px}}
+@media(max-width:375px){#board{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Room B · Four visits and seven replies</div>
+<h1>Which visit gets the third question?</h1>
+<p>The receiver knows the total is 158 and the width cap is 288. There are 80 possible reports. The first two visits allow one question each. The last two allow up to three each.</p>
+<div class="panel">
+ <div class="row"><label for="turn">Sender’s original turn allowance</label><output id="value" for="turn"></output></div>
+ <input type="range" min="0" max="79" value="0" id="turn" step="1">
+ <div class="row"><span id="pressure"></span><div class="group"><button data-pick="0">Try 0</button><button data-pick="15">Try 15</button></div></div>
+ <div class="sub">Moving the slider starts a new report. Only the replies reach the receiver.</div>
+</div>
+<section aria-live="polite">
+ <div class="row"><h2 id="title">80 possible turns</h2><strong id="count">0 replies used</strong></div>
+ <div id="board" aria-hidden="true"></div>
+ <div id="left" class="sub"></div>
+ <div id="next"></div>
+ <div class="group"><button id="ask">Ask first batch</button><button id="again">Start again</button></div>
+</section>
+<section>
+ <h2>What the receiver hears</h2>
+ <p class="sub">Each pair is a proposed pressure and turn limit in ppm. Apply each proposal to the original report. A total at most 150 earns a yes. These are calculations on saved numbers.</p>
+ <table><thead><tr><th>Visit</th><th>Proposals and replies</th><th>Remaining</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+<aside><strong>Try turns 0 and 15.</strong> The branch with three separated groups needs two questions and then three. The branch with 19 consecutive possibilities needs the opposite order.</aside>
+<p class="sub">This is a test of the OneTotal rule. No new measurement is asserted. <a href="README.md">Human explanation</a> · <a href="proof.md">Why seven is optimal</a> · <a href="MAP.md">Checks</a></p>
+</main>
+<script>
+const book={"":[[90,66]],"Y":[[140,21]],"YY":[[146,69],[96,73]],"YYYY":[[150,74],[148,75],[158,73]],"YYNY":[[144,22],[142,23],[102,158]],"YN":[[136,13],[130,16],[124,19]],"YNYYY":[[138,20],[106,158]],"YNNYY":[[134,158],[132,158]],"YNNNY":[[128,158],[126,158]],"YNNNN":[[122,158],[120,158]],"YNYNN":[[116,158],[114,158]],"YNYYN":[[110,158],[108,158]],"YYNN":[[94,67],[92,68],[12,158]],"N":[[70,56]],"NY":[[84,59],[76,63]],"NYYY":[[88,64],[86,65],[18,158]],"NYNY":[[82,158],[80,158],[78,158]],"NYNN":[[74,57],[72,58],[32,158]],"NN":[[66,48],[60,51],[54,54]],"NNYYY":[[68,55],[36,158]],"NNNYY":[[64,158],[62,158]],"NNNNY":[[58,158],[56,158]],"NNNNN":[[52,158],[50,158]],"NNYNN":[[46,158],[44,158]],"NNYYN":[[40,158],[38,158]],"NYYN":[[24,158],[22,158],[20,158]],"YYYN":[[4,158],[2,158],[0,158]]};
+const get=id=>document.getElementById(id);
+const ids=Array.from({length:80},(_,i)=>i);
+const cells=ids.map(i=>{const c=document.createElement("span");c.textContent=i;get("board").append(c);return c;});
+let prefix="",current=[],rows=[];
+function response(d,[u,v]){return Math.min(158-2*d,u)+2*Math.min(d,v)<=150?"Y":"N"}
+function intervals(xs){
+  const pairs=[];
+  for(const i of xs){
+    const last=pairs[pairs.length-1];
+    if(last&&last[1]+1===i)last[1]=i;
+    else pairs.push([i,i]);
+  }
+  return pairs.map(([a,b])=>a===b?String(a):a+"–"+b).join(", ");
+}
+function draw(){
+  const selected=Number(get("turn").value);
+  get("value").value=selected+" ppm";
+  get("pressure").textContent="Pressure allowance "+(158-2*selected)+" ppm";
+  get("count").textContent=prefix.length+(prefix.length===1?" reply used":" replies used");
+  get("title").textContent=current.length===1?"Turn identified":current.length+" possible turns";
+  cells.forEach((x,i)=>x.className="cell"+(current.includes(i)?" live":"")+(i===selected?" active":""));
+  get("left").textContent="Surviving turns "+intervals(current)+". The outline marks the sender’s choice.";
+  const pending=book[prefix];
+  get("ask").disabled=!pending;
+  get("ask").textContent=pending?"Ask visit "+(rows.length+1):"All done";
+  const p=document.createElement("p");
+  p.textContent=pending?"Next proposals "+pending.map(([u,v])=>"("+u+", "+v+")").join("  "):
+    "Recovered pressure "+(158-2*current[0])+" and turn "+current[0]+". Batch sizes "+rows.map(s=>s.menu.length).join(" + ")+".";
+  get("next").replaceChildren(p);
+  const log=get("log");
+  log.replaceChildren();
+  for(const [i,item] of rows.entries()){
+    const row=log.insertRow();
+    row.insertCell().textContent=i+1;
+    const c=row.insertCell();
+    item.menu.forEach(([u,v],j)=>{
+      const span=document.createElement("span");
+      span.className="proposal";
+      span.textContent="("+u+", "+v+") ";
+      const a=document.createElement("b");
+      a.textContent=item.word[j]==="Y"?"Yes":"No";
+      if(a.textContent==="No")a.className="no";
+      span.append(a);c.append(span);
+    });
+    row.insertCell().textContent=item.n;
+  }
+}
+function reset(){prefix="";current=ids.slice();rows=[];draw()}
+get("ask").addEventListener("click",()=>{
+  const menu=book[prefix];
+  if(!menu)return;
+  const d=Number(get("turn").value);
+  const word=menu.map(q=>response(d,q)).join("");
+  current=current.filter(i=>menu.every((q,j)=>response(i,q)===word[j]));
+  prefix+=word;rows.push({menu,word,n:current.length});draw();
+});
+get("turn").addEventListener("input",reset);
+get("again").addEventListener("click",reset);
+for(const a of document.querySelectorAll("[data-pick]")){
+  a.addEventListener("click",()=>{get("turn").value=a.dataset.pick;reset()});
+}
+reset();
+</script>
+</body>
+</html>

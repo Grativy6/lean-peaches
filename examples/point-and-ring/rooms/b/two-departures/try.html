@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The second departure · Room B</title>
+<style>
+:root { color-scheme:light dark; --ink:light-dark(#142e30,#f2f6ec);
+--paper:light-dark(#f6f5ef,#132122);--plain:light-dark(#fff,#1f3233);
+--quiet:light-dark(#445d5c,#c0ceca);--line:light-dark(#bdcdc6,#516564);
+--blue:light-dark(#215e91,#8dc5fb);--green:light-dark(#006256,#94ebc8);
+--rust:light-dark(#973c20,#ffbc9e);
+font:16px/1.5 system-ui,sans-serif; background:var(--paper);color:var(--ink) }
+*{box-sizing:border-box}body{margin:0}
+main{width:min(100%,760px);margin:auto;padding:clamp(14px,4vw,36px)}
+a{color:var(--green); text-underline-offset:3px}
+nav,footer,.row{display:flex;align-items:baseline;gap:8px 15px;flex-wrap:wrap}
+nav,.sub,footer{font-size:.87rem;color:var(--quiet)}
+nav{justify-content:space-between}
+h1{font:normal clamp(2rem,6vw,3.15rem)/1.03 Georgia,serif;letter-spacing:-.035em;margin:24px 0 10px;max-width:16em}
+p{margin:0 0 18px}h2{font-size:1rem;margin:0;font-weight:650}
+.row{justify-content:space-between;margin:22px 0 8px}
+button{font:inherit;line-height:1.3;color:inherit;background:var(--plain);padding:10px 2px;border-radius:9px;
+border:1px solid var(--line);min-height:48px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,var(--plain))}
+button:disabled{cursor:default;color:var(--quiet);border-style:dashed;background:transparent}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#people{--tone:var(--rust)}#links{--tone:var(--blue)}
+small{font-size:.78rem;display:block;color:var(--quiet);margin-top:3px}
+button[aria-pressed=true] small{color:var(--tone);font-weight:650}
+#extra{border:1px solid var(--line);background:var(--plain);border-radius:8px;text-align:center;
+font-size:.855rem;padding:7px 4px;margin-top:7px;grid-column:span 2}
+#extra.live{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--plain))}
+.single,.duo{margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.single{margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+article{padding:14px;background:var(--plain);border-radius:12px}
+article b{display:block;color:var(--tone);font:normal 1.65rem/1.2 Georgia,serif;margin:6px 0}
+article[data-pass=true]{--tone:var(--green)}article[data-pass=false]{--tone:var(--rust)}
+#detail{margin:13px 0 0}#price{font-variant-numeric:tabular-nums;margin:12px 0 18px}
+footer{border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:480px){.picks{font-size:.91rem}small{font-size:.72rem}article{padding:10px}article b{font-size:1.27rem}h2{font-size:.93rem}.duo{gap:6px}.row{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　CHECKING A RING</span><a href="README.md">The short proof</a></nav>
+<h1>When the second person leaves</h1>
+<p>Alice and Ben each back links 1 and 2 separately. Cara and Dev do the same for 3 and 4. In the second log Cara also backs the whole stretch 1–2. Try withdrawing Alice and Ben.</p>
+<div class="row"><h2>Withdraw contributors</h2><span id="order" class="sub"></span></div>
+<div class="picks" id="people" role="group" aria-label="Withdraw up to two contributors"></div>
+<div class="row"><h2>Keep pressure links</h2><span class="sub">A turn needs every link it covers.</span></div>
+<div class="picks" id="links" role="group" aria-label="Links that remain available"></div>
+<div class="picks"><div id="extra"></div></div>
+<section aria-live="polite">
+<div class="single"><h2>Original one-departure record</h2><span id="prior"></span></div>
+<div class="duo">
+<article id="base"><h2>Short turns</h2><b></b><span class="sub"></span></article>
+<article id="plus"><h2>With Cara’s 1–2</h2><b></b><span class="sub"></span></article>
+</div>
+<p id="detail"></p>
+<p id="price" class="sub"></p>
+</section>
+<footer><a href="upgrade.md">Why the price changes</a><a href="MAP.md">What was checked</a><span>Yes means a supported route survives.</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const names=["Alice","Ben","Cara","Dev"];
+// Ranks for the two logs from refresh.py. Key = bit mask of known departures.
+const ranks={0:[59,123],1:[31,56],2:[31,56],3:[13,22],4:[463,463],5:[41,41],
+ 6:[41,41],8:[463,463],9:[41,41],10:[41,41],12:[37,37]};
+let gone=[], up=3;
+const people=[],links=[];
+for(let i=0;i<4;i++){
+ const p=document.createElement("button"), l=document.createElement("button");
+ p.type=l.type="button";
+ p.addEventListener("click",()=>{
+   if(gone.includes(i))gone=gone.filter(x=>x!==i);
+   else if(gone.length<2)gone.push(i);
+   render();
+ });
+ l.addEventListener("click",()=>{up^=1<<i;render()});
+ people.push(p);links.push(l);
+ get("people").append(p);get("links").append(l);
+}
+function press(button,label,on,detail){
+ button.setAttribute("aria-pressed",String(on));
+ button.textContent=label;
+ const small=document.createElement("small");small.textContent=detail;button.append(small);
+}
+function render(){
+ const count=gone.length, mask=gone.reduce((s,i)=>s|(1<<i),0);
+ get("order").textContent=count?gone.map(i=>names[i]).join(" → ")+" out":"All four present";
+ let any=false;
+ for(let i=0;i<4;i++){
+   const out=gone.includes(i);
+   press(people[i],names[i],out,out?"Out":"In");
+   people[i].disabled=count===2&&!out;
+   const active=Boolean(up&(1<<i));
+   const who=(i<2?[0,1]:[2,3]).filter(n=>!gone.includes(n)).map(n=>names[n][0]).join(" + ");
+   press(links[i],"Link "+(i+1),active,active?(who||"No turn"):"Off");
+   if(who&&active)any=true;
+ }
+ const extra=(up&3)===3&&!gone.includes(2);
+ get("extra").classList.toggle("live",extra);
+ get("extra").textContent="Cara’s 1–2 · "+(extra?"usable":"unavailable");
+ get("prior").textContent=!up?"No live links":count<2?"Yes for both":"Undecided";
+ for(const [i,id] of ["base","plus"].entries()){
+    const card=get(id), pass=any||(i===1&&extra);
+    card.dataset.pass=String(pass);
+    card.querySelector("b").textContent=pass?"Yes":"No";
+    card.querySelector("span").textContent="Extra label "+ranks[mask][i];
+ }
+ get("detail").textContent=!up?"Both logs need at least one live link.":
+   !any&&extra?"Only the longer turn survives. Every possible one-person test gave the same answer for these two logs.":
+   count===2?"These logs agree here. Try just links 1 and 2 with Alice and Ben out.":
+   count===1?"Each active link had two supporters. Try another withdrawal.":
+   "Both logs pass every one-person test on any nonempty set of links.";
+ const [variants,bits]=[[3517,12],[472,9],[42,6]][count];
+ get("price").textContent="If the sender knows who has left so far, "+bits+" extra bits distinguish "+
+   variants.toLocaleString("en-US")+" possible updates to the shared record. Each update covers all link choices and "+
+   ["up to two future departures.","one more possible departure.","no further departures."][count];
+}
+render();
+</script>
+</body>
+</html>

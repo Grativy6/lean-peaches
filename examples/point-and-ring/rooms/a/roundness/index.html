@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Is the whole circle fastest? · Room A</title>
+<style>
+:root{--ink:#133736;--pine:#115e58;--deep:#103637;--paper:#f6f4ec;--cream:#fffef9;--gold:#ffcb70;--rule:#cbd6cb;--red:#994326}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:30px 32px}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:680;color:var(--pine)}
+header span{display:flex;align-items:center;gap:10px}header i{width:22px;height:22px;border-radius:50%;border:2px solid var(--pine);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--pine)}
+p,h1,h2,h3,figure{margin:0}p{margin:9px 0 16px}
+h1,h2{font:normal clamp(2.1rem,5.6vw,4.18rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:19px 0 12px}
+h2{font-size:clamp(1.75rem,3.3vw,2.2rem);margin-top:8px}
+h3{font-size:1rem}.lead{font-size:1.12rem;max-width:775px}
+.experiment{display:grid;grid-template-columns:47fr 53fr;margin-top:22px;background:var(--cream);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+figure{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--deep);color:#ebfcf5;padding:10px 15px 20px}
+svg{display:block;width:100%;height:auto}
+#disc{max-width:446px}
+figcaption{display:flex;justify-content:center;gap:8px 19px;font-size:.85rem;flex-wrap:wrap}
+figcaption span{display:flex;align-items:center;gap:.4em}figcaption i{width:17px;height:3px;display:inline-block}
+aside{padding:24px 27px}.key{font-size:.78rem;font-weight:720;letter-spacing:.12em;color:var(--pine);text-transform:uppercase}
+button{border:1px solid #77948e;background:var(--cream);color:var(--ink);padding:8px 14px;border-radius:8px;min-height:44px;cursor:pointer;font:inherit;font-weight:560}
+button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+button:hover{box-shadow:0 1px 4px #183d4240}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c8672f;outline-offset:3px}
+.group{display:flex;gap:8px;margin:10px 0 17px;flex-wrap:wrap}.group button{flex:1 0 auto}
+.small,footer{font-size:.91rem;color:#435b57}
+#story{min-height:3.05em}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.94rem}
+th,td{border-bottom:1px solid var(--rule);padding:8px 0;text-align:right}th{font-weight:520;text-align:left}td{font-weight:680}
+.answer{margin:19px 0 0;font:bold 1.25rem/1.25 Georgia,serif;color:var(--pine)}
+.bad{color:var(--red)}section{border-top:1px solid var(--rule);padding-top:24px;margin-top:32px}
+.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+#bars,#meanplot{border-radius:14px;border:1px solid var(--rule);background:var(--cream)}
+#budget{max-width:320px}
+.output{background:#e1efe6;border-left:4px solid var(--pine);padding:13px 16px;color:var(--ink);border-radius:0 8px 8px 0}.output.bad{background:#f8e5d6;border-color:var(--red)}
+.output b{display:block;margin-bottom:5px}
+#fee{display:block;font:normal clamp(1.8rem,4vw,2.75rem)/1.2 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#plan{margin-bottom:2px}
+details{margin-top:17px;max-width:920px}summary{cursor:pointer;color:var(--pine);font-weight:650}
+footer{margin-top:27px;border-top:1px solid var(--rule);padding:17px 0;justify-content:flex-start;gap:12px 20px}a{color:var(--pine);text-underline-offset:3px}
+@media(max-width:780px){main{padding:20px 15px}.experiment,.row{grid-template-columns:1fr;gap:0}#disc{max-width:370px}aside{padding:18px 16px}figure{padding:8px 5px 18px}header{font-size:.7rem}button{padding:8px 10px;font-size:.92rem}.group{gap:5px}#story{min-height:auto}.row>div+div{margin-top:16px}.lead{font-size:1rem}.small{font-size:.875rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span><i aria-hidden="true"></i>Room A · Fluid workshop</span><span>Point and ring &nbsp; / &nbsp; 03</span></header>
+<h1>Is the whole circle fastest?</h1>
+<p class="lead">Six spokes, six identical speed traces. We can even measure every point along each spoke. Switch between three speed profiles and watch what happens at twelve o’clock.</p>
+<div class="experiment">
+<figure>
+<svg id="disc" viewBox="0 0 440 408" role="img" aria-labelledby="discTitle discDesc">
+<title id="discTitle">Where each ray reaches its greatest speed</title><desc id="discDesc"></desc>
+<g id="grid"></g><g id="ridge"></g><g id="marks"></g>
+</svg>
+<figcaption><span><i style="background:#82e3c5"></i>Peak at full speed</span><span><i style="background:#ff9983"></i>Lower peak</span><span><i style="background:var(--gold)"></i>New check</span></figcaption>
+</figure>
+<aside>
+<h3>Choose a hidden profile</h3>
+<div class="group" id="cards" role="group" aria-label="Hidden profile"><button>Circle</button><button>Dimmer</button><button>Bent</button></div>
+<div aria-live="polite">
+<p id="story"></p>
+<div class="key">At twelve o’clock</div>
+<table aria-label="True speed and peak coordinates">
+<tr><th>Speed at radius 2</th><td id="read"></td></tr>
+<tr><th>Radius of the peak</th><td id="radius"></td></tr>
+<tr><th>Speed at the peak</th><td id="height"></td></tr>
+</table>
+<p id="verdict" class="answer"></p>
+</div>
+<p class="small">The colored line joins the fastest point on each ray. The dotted circle marks radius 2. All six white probes see speed 1, even when the peak bends or dims between them.</p>
+</aside>
+</div>
+<section>
+<div class="key">Only these three profiles</div>
+<h2>Spend one more unit.</h2>
+<div class="row">
+<div>
+<p>Put a probe at twelve o’clock on radius 2. The circle gives speed 1. The two alternatives both give ¾. How much error can we afford?</p>
+<div class="group" id="budget" role="group" aria-label="Energy for the added reading"><button>64 units</button><button>65 units</button></div>
+<div id="status" class="output" aria-live="polite"></div>
+</div>
+<div><svg id="bars" viewBox="0 0 460 192" role="img" aria-label="Possible reported readings with a magnified view of the ends nearest seven eighths"></svg>
+<p class="small">The bars show possible reports near ⅞, magnified. Each error can have either sign. The two alternatives agree on the entire circle at radius 2.</p></div>
+</div>
+<details><summary>Why can’t we spend 64 somewhere cleverer?</summary>
+<p>At every point the dimmer profile is at most ¼ below the circle. No probe costing 64 or less can limit its error to less than ⅛. The reading halfway between these two speeds always fits both. Even splitting up 64 and choosing each new position after a reading leaves them tied.</p>
+<p>That extra comparison at 65 settles the circle question. A “no” still leaves two profiles. In the CLEAN PEACHES receipt the extra label needed to name the profile falls from two bits to one. Those bits describe what our reader still needs to be told.</p>
+</details>
+</section>
+<section>
+<div class="key">When other profiles are possible</div>
+<h2>What if close enough counts?</h2>
+<p>For any finite list of measured rays we can fit a tiny bend between them. Exact circularity stays open. Instead, ask for a circle where <strong>every point is less than 0.10 below the fastest speed anywhere</strong>. Speeds use the original peak as 1.</p>
+<div class="row">
+<div>
+<h3>What upper limit on speed do we know in advance?</h3>
+<div class="group" id="caps" role="group" aria-label="Upper limit on speed"><button>1.00</button><button>1.05</button><button>1.10</button></div>
+<p class="small">Use the reference vortex as the true flow. Require a guarantee for every report it could give. The price here funds a fresh set of probes.</p>
+</div>
+<div id="receipt" class="output" aria-live="polite"><span id="fee"></span><p id="plan"></p></div>
+</div>
+<details><summary>Which assumptions change the price?</summary>
+<p>On every circle, the speed can change by at most 4 times the shorter distance in turns. Each ray climbs strictly to one peak between radii 1 and 3, then falls strictly. Its peak radius varies continuously. We put no common bound on how steep the radial slope can be. That lets a faster peak hide in a very thin strip just beyond radius 2.</p>
+<p>The reference is the board vortex at time 3. The alternatives are continuous speed profiles for testing what a detector can infer. We make no claim they satisfy the fluid equations. One normalized unit of energy is h²/U², with U = exp(−½)/32. A probe costing J normalized units can err by 1/√J in these speed units.</p>
+</details>
+</section>
+<section>
+<div class="key">Positive circulation or forward at every point?</div>
+<h2>Can the water double back?</h2>
+<p>Unroll one circle and allow signed speeds. If every probe sees the lowest report that a steady speed of 1 could give, the jagged line is the slowest compatible profile. Green counts forward, orange counts backward.</p>
+<div class="row">
+<div>
+<h3>Split the total equally</h3>
+<div class="group" id="net" role="group" aria-label="Probe count and total energy"><button>3 at 27</button><button>3 at 28</button><button>6 at 54</button><button>6 at 55</button></div>
+<div id="result" class="output" aria-live="polite"></div>
+</div>
+<div><svg id="meanplot" viewBox="0 0 460 218" role="img" aria-label="The lowest compatible signed speed along one revolution"></svg>
+<p class="small">The dots are the guaranteed lower speeds at the probes. The average measures net circulation up to a positive factor. The lowest point tells us if every part moves forward.</p></div>
+</div>
+<details><summary>What changes in this test?</summary>
+<p>We only measure on one circle. The true speed is at least 1 everywhere and we test whether the data exclude a rival with zero or negative average. A rival may reverse direction. As before, angular change is bounded by 4 per turn and probe errors can have either sign. The two sharp thresholds are strictly over 27 for positive average and strictly over 54 for positive speed throughout.</p>
+<p><a href="net.py">Read your own measurements offline</a> · <a href="net.md">Derivation and exact examples</a></p>
+</details>
+</section>
+<footer><a href="derivation.md">How the prices work</a><a href="board.json">Three profiles</a><a href="../../replay.py">Recheck the proof</a><a href="porch.md">The clock marks</a><a href="../README.md">Room A</a><a href="../index.html">Motion all around</a><a href="../bracket/index.html">Three radii</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const line=(x1,y1,x2,y2,color,w,more='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+more+'/>';
+const dot=(x,y,r,fill,stroke='none',width=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const label=(x,y,str,fill='#173f3d',size=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="'+size+'">'+str+'</text>';
+function select(id,i){
+ el(id).querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+function bind(id,handler,start){
+ el(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>handler(i));handler(start);
+}
+function at(r,x){return [220+70*r*Math.sin(2*Math.PI*x),206-70*r*Math.cos(2*Math.PI*x)]}
+function truth(i,x){
+ const d=Math.abs(x-Math.round(x)), loss=Math.max(0,.25-4*d);
+ return {read:1-(i?loss:0),radius:2+(i===2?loss:0),height:1-(i===1?loss:0)};
+}
+function plot(i){
+ select('cards',i);
+ const north=truth(i,0), ridgeColor='#82e3c5', salmon='#ff9983', gold='#ffcb70';
+ let grid=dot(220,206,70,'none','#426663',1)+dot(220,206,175,'none','#426663',1);
+ let marks='';
+ for(let j=1;j<12;j+=2){
+  let p=j/12;grid+=line(220,206,...at(2.47,p),'#73958e',1.6);
+  marks+=dot(...at(2,p),6.5,'#fffef6','#123f40',2.4)+label(...at(2.72,p).map((n,k)=>n+k*5),j,'#d6ebe3',15);
+ }
+ grid+=line(220,206,...at(2.5,0),gold,1.8,'stroke-dasharray="6 5"');
+ grid+=label(220,23,'12',gold,17)+dot(220,206,4,'#cce9df');
+ let path='';
+ const pts=384;
+ for(let j=0;j<pts;j++){
+  const a=j/pts,b=(j+1)/pts,A=truth(i,a),B=truth(i,b);
+  path+=line(...at(A.radius,a),...at(B.radius,b),Math.min(A.height,B.height)<1?salmon:ridgeColor,8,'stroke-linecap="round"');
+ }
+ path+='<circle cx="220" cy="206" r="140" stroke="#113331" stroke-width="2.2" fill="none" stroke-dasharray="2 6"/>';
+ path+='<circle cx="220" cy="206" r="140" stroke="#ecfff6" stroke-width="1" fill="none" stroke-dasharray="2 6"/>';
+ marks+=dot(...at(2,0),6,gold,'#103637',2);
+ el('grid').innerHTML=grid;el('ridge').innerHTML=path;el('marks').innerHTML=marks;
+ const text=['Every ray peaks at radius 2 and reaches speed 1. The whole circle shares the top speed.',
+ 'The fastest point stays at radius 2 on every ray. Near twelve o’clock it slows down.',
+ 'Every ray reaches speed 1. Near twelve o’clock the fastest point moves outward.'][i];
+ el('story').textContent=el('discDesc').textContent=text;
+ for(const q of ['read','radius','height'])el(q).textContent=north[q].toFixed(2);
+ el('verdict').textContent=['Yes. One circle is fastest everywhere.','No. The peak speed varies.','No. The peak radius varies.'][i];
+ el('verdict').className='answer'+(i?' bad':'');
+}
+function cost(i){
+ select('budget',i);
+ const e=1/Math.sqrt(64+i),a=.75+e,b=1-e;
+ const pos=x=>230+31000*(x-.875);
+ let svg=line(230,38,230,158,'#527371',1.5,'stroke-dasharray="4 4"')+label(230,26,'⅞');
+ svg+=label(24,42,'Circle','#115e58',16,'start')+label(436,153,'Dimmer or bent','#994326',16,'end');
+ svg+=line(pos(b),68,436,68,'#148270',12)+dot(pos(b),68,7,'#115e58');
+ svg+=line(24,119,pos(a),119,'#ca6546',12)+dot(pos(a),119,7,'#994326');
+ svg+=label(pos(b)-12,73,b.toFixed(5),'#115e58',17,'end')+label(pos(a)+12,124,a.toFixed(5),'#994326',17,'start');
+ svg+=label(230,180,i?'A gap of '+(b-a).toFixed(5):'Both ends include 0.875','#435b57',15);
+ el('bars').innerHTML=svg;
+ el('status').className='output'+(i?'':' bad');
+ el('status').innerHTML=i?
+ '<b>The readings separate.</b>Above ⅞ means circle. Below ⅞ means dimmer or bent. These three profiles cannot give exactly ⅞ at this budget.':
+ '<b>All three can report ⅞.</b>The circle can read ⅛ low. The dimmer and bent profiles can read ⅛ high. Try 65 units.';
+}
+function plan(i){
+ select('caps',i);
+ const left=10-5*i;
+ el('receipt').className='output'+(left?'':' bad');
+ if(!left){
+  el('fee').textContent='No finite test';
+  el('plan').textContent='Even exact point readings can miss a narrow peak reaching 1.10. A difference of exactly 0.10 fails the strict test.';
+  return;
+ }
+ const n=600/left, threshold=54*(100/left)**3;
+ el('fee').textContent='Over '+threshold.toLocaleString('en-US')+' units';
+ el('plan').textContent='Use '+n+' evenly spaced probes at radius 2. Split the budget equally. Each error must be less than 1/'+(300/left)+' of the reference peak.';
+}
+function signed(i){
+ select('net',i);
+ const n=i<2?3:6,J=[27,28,54,55][i], e=Math.sqrt(n/J);
+ const clean=x=>Math.abs(x)<1e-14?0:x;
+ const high=1-2*e, low=clean(high-2/n), mean=clean(high-1/n);
+ const x=t=>32+396*t,y=v=>110-215*v;
+ let ink='';
+ for(let j=0;j<n;j++){
+  const a=x(j/n),b=x((j+.5)/n),c=x((j+1)/n);
+  const zero=low<0?a+(b-a)*(-low)/(high-low):a;
+  const shape=(coords,fill)=>'<polygon points="'+coords.map(z=>z.join(',')).join(' ')+'" fill="'+fill+'"/>';
+  if(low<0){
+   ink+=shape([[a,y(0)],[a,y(low)],[zero,y(0)]],'#f4ad80');
+   ink+=shape([[a+c-zero,y(0)],[c,y(low)],[c,y(0)]],'#f4ad80');
+  }
+  ink+=shape([[zero,y(0)],[zero,y(Math.max(low,0))],[b,y(high)],[a+c-zero,y(Math.max(low,0))],[a+c-zero,y(0)]],'#ace7d2');
+  ink+=line(a,y(low),b,y(high),'#125953',2.6)+line(b,y(high),c,y(low),'#125953',2.6);
+  ink+=dot(b,y(high),4.5,'#125953');
+ }
+ ink+=line(28,y(0),432,y(0),'#6d7363',1.2)+label(15,y(0)+4,'0');
+ ink+=label(230,207,'One full turn  →')+label(32,207,'12','#173f3d',14,'start')+label(428,207,'12','#173f3d',14,'end');
+ el('meanplot').innerHTML=ink;
+ el('result').className='output'+(low>0?'':' bad');
+ el('result').innerHTML='<b>'+['The two areas cancel.','Forward overall, backward in places.','Forward overall, a stop still fits.','Forward everywhere.'][i]+'</b>'+n+' probes sharing '+J+' units. The lowest possible average is '+mean.toFixed(4)+' and the lowest speed is '+low.toFixed(4)+'.';
+}
+bind('net',signed,1);
+bind('cards',plot,2);bind('budget',cost,0);bind('caps',plan,0);
+</script>
+</body>
+</html>

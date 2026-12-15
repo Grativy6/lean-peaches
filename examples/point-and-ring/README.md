@@ -6,6 +6,8 @@ Christopher Daniel Pang with Hearthline · 14 December 2026
 
 [Open the experiment](index.html) · [Proof map](MAP.md) · [Full calculation](CALCULATION.md) · [Numerical checks](check.py)
 
+**[Two rooms, one ring](rooms/README.md)** adds 19 offline experiments. Change the positions or the power of the probes. Follow the [shared proof](rooms/shared/README.md) and see why asking two questions together costs less.
+
 **[When is one bit worth keeping?](total/README.md)** A separate chapter lets several Gaussian profiles spin in opposite directions. Compare the original and stronger guarantees on exactly the same measurements.
 
 An orange diamond follows the fastest fluid. A mint dot follows one actual particle. The two start on the same circle. The diamond moves out. The dot turns and stays at the same radius. So how can the fluid **outside** the dashed circle gain energy?

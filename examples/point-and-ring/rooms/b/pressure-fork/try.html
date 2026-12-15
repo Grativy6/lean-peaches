@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five readings and a moving clock · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf8f1;--fg:#182e36;--sub:#4d666f;--card:#fffefa;--edge:#cedbd7;--teal:#176956;--rust:#994125;--track:#e9e6dd}
+@media(prefers-color-scheme:dark){:root{--bg:#122125;--fg:#eff5ee;--sub:#b2c4c5;--card:#192c30;--edge:#385257;--teal:#82dbc2;--rust:#ffb68b;--track:#34454a}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:900px;margin:auto;padding:clamp(16px,4vw,44px)}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12;margin:0}h1{font-size:clamp(32px,5vw,48px);margin:8px 0}h2{font-size:clamp(23px,3.1vw,31px)}
+p{margin:9px 0 16px;max-width:78ch}small,.sub{color:var(--sub)}.kicker{font-size:13px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.panel{background:var(--card);padding:clamp(13px,2.5vw,22px);border-radius:14px;border:1px solid var(--edge)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{flex:auto}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button{background:var(--card);border:1px solid var(--edge);border-radius:7px;padding:7px 10px;min-height:42px}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+input[type=range]{width:100%;height:34px;margin:4px 0 8px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.time{color:var(--teal);font-size:1.1rem;font-weight:700}output,.val{font-variant-numeric:tabular-nums}
+.rail{height:18px;border-radius:4px;background:var(--track);overflow:hidden;margin:4px 0 14px}
+.rail span{display:block;height:100%;background:var(--teal)}.rail.two span{background:var(--rust)}
+.bars{margin:21px 0 6px}.controls{display:grid;gap:2px;margin-top:10px}
+.controls label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:43px;padding:7px 0;border-top:1px solid var(--edge);line-height:1.3}
+input[type=checkbox]{margin:0;width:19px;height:19px;flex:none}.val{font-size:14px;margin-left:auto;color:var(--sub)}
+.controls label.off{color:var(--sub);text-decoration:line-through}.rule{margin-top:18px;padding:16px 0 0;border-top:1px solid var(--edge)}
+.safe{color:var(--teal)}.open{color:var(--rust)}a{color:var(--teal)}
+@media(max-width:740px){.how{grid-template-columns:1fr}.panel{min-width:0}.val{font-size:13px}body{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">Room B · Pressure and signed turn</div>
+<h1>Five readings and a moving clock</h1>
+<p>The reference swirl moves fastest at radius 2 at time 3. Choose when to take the last pressure reading. Every retained reading matches the reference exactly at its displayed time.</p>
+<div class="panel">
+  <div class="row"><label for="time">Third pressure time <i>T</i></label><output class="time" for="time" id="stamp"></output></div>
+  <input id="time" type="range" min="1.001" max="2.999" value="1.125" step="any">
+  <div class="actions">
+    <button data-at="1.125">9/8</button><button data-at="edge">√5 − 1</button>
+    <button data-at="1.25">5/4</button><button data-at="2">2</button>
+  </div>
+</div>
+<div class="how">
+ <div class="panel">
+  <h2>Keep these records</h2>
+  <p class="sub">Clear a check to withdraw that reading.</p>
+  <div class="controls" id="records"></div>
+  <small>Pressure deficits are relative to infinity. Signed turns are in radians. Numbers are rounded for display.</small>
+ </div>
+ <div class="panel">
+  <h2>The two weights</h2>
+  <div class="bars">
+   <div class="row"><span>Times 0 and 1 together</span><strong>2 + 8 = 10</strong></div>
+   <div class="rail"><span id="earlier"></span></div>
+   <div class="row"><span>Time <i>T</i> alone</span><output id="weight"></output></div>
+   <div class="rail two"><span id="later"></span></div>
+  </div>
+  <small>With all five records, a different flow must fit both earlier discrepancies into the later weight. The discrepancy shrinks with time.</small>
+  <div class="rule" aria-live="polite">
+    <h2 id="status"></h2>
+    <p id="explain"></p>
+  </div>
+ </div>
+</div>
+<aside class="rule">
+  <h2>A separate noisy check</h2><p id="noisy"></p>
+</aside>
+<p class="sub">These tests use the unforced plane model with finitely many signed Gaussian components. Some observations occur after time 3, so this is a reconstruction of that earlier flow.</p>
+<small><a href="README.md">Read the example</a> · <a href="MAP.md">Proof and verification</a> · 15 December 2026</small>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const slider=el("time");
+const cards=Array.from({length:5},()=>{
+  const line=document.createElement("label");
+  const input=document.createElement("input");
+  input.type="checkbox";input.checked=true;
+  const title=document.createElement("span"),value=document.createElement("span");
+  value.className="val";
+  line.append(input,title,value);
+  el("records").append(line);
+  input.addEventListener("change",draw);
+  return {line,input,title,value};
+});
+const edge=Math.sqrt(5)-1;
+let current=1.125;
+const when=x=>String(Number(x.toFixed(6)));
+function draw(){
+  const t=current,m=1+2*t,exact=t===edge;
+  const w=exact?10:2*(1+t)**2;
+  el("stamp").textContent=exact?"√5 − 1 ≈ "+when(t):when(t);
+  slider.setAttribute("aria-valuetext",el("stamp").textContent);
+  const data=[["Pressure at 0",1/32],["Pressure at 1",1/256],["Pressure at "+when(t),1/(4*(2+2*t)**3)],
+     ["Turn 0 to "+when(t),t/(4*(1+t))],["Turn 3 to "+when(m),(m-3)/(8*(2+2*m))]];
+  let all=true;
+  cards.forEach(({line,input,title,value},j)=>{
+    title.textContent=data[j][0];
+    value.textContent=data[j][1].toFixed(8);
+    line.classList.toggle("off",!input.checked);
+    all=all&&input.checked;
+  });
+  el("weight").textContent=exact?"10 exactly":w.toFixed(6);
+  const full=Math.max(10,w);
+  el("earlier").style.width=1000/full+"%";
+  el("later").style.width=100*w/full+"%";
+  const pass=all&&t<=edge;
+  el("status").textContent=pass?"Reference forced":"Distant peak possible";
+  el("status").className=pass?"safe":"open";
+  el("explain").textContent=!all?
+   "With any record gone, the remaining values can match exactly even with a faster ring arbitrarily far out.":
+   exact?"The weights tie. A nonzero difference would have to stop shrinking. That is impossible for these flows.":
+   pass?"The later weight is too small for any nonzero difference. At time 3 the fastest ring is at radius 2.":
+   "The measurements admit the reference and other flows with all fastest radii arbitrarily far away. This statement assumes no common bound on the number of widths.";
+  el("noisy").textContent=all&&t<=1.125?
+    "Here, a supplied cap of five widths and one part per million of error on each reading still keep every fastest radius strictly between 1 and 3.":
+    "The one-ppm certificate requires all five records, a cap of five widths and a third pressure time from 1 through 9/8. This selection falls outside that certificate.";
+  document.querySelectorAll("[data-at]").forEach(button=>{
+    button.setAttribute("aria-pressed",String(button.dataset.at==="edge"?exact:Number(button.dataset.at)===t));
+  });
+}
+slider.addEventListener("input",()=>{
+  current=Math.round(slider.valueAsNumber*1000)/1000;
+  slider.value=current;
+  draw();
+});
+document.querySelectorAll("[data-at]").forEach(button=>button.addEventListener("click",()=>{
+  current=button.dataset.at==="edge"?edge:Number(button.dataset.at);
+  slider.value=current;
+  draw();
+}));
+draw();
+</script>
+</body>
+</html>

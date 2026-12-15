@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same numbers, different ring · Room B</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f7f6ee,#122222);--paper:light-dark(#fff,#213031);
+--ink:light-dark(#153638,#eef6eb);--sub:light-dark(#486262,#bed0ce);--line:light-dark(#c4d4cc,#506a65);
+--green:light-dark(#00645d,#8ce4c4);--orange:light-dark(#9a4212,#ffbd89);
+font:16px/1.5 system-ui,sans-serif;background:var(--page);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,780px);padding:clamp(14px,4vw,34px);margin:auto}
+nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+nav,.row{justify-content:space-between}
+nav,footer,.sub,small{font-size:.86rem;color:var(--sub)}
+h1{font:normal clamp(2.05rem,6vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.03em;margin:20px 0 10px}
+p{margin:0 0 14px}b,strong,label{font-weight:610}a,summary{color:var(--green);text-underline-offset:3px}
+button,summary{cursor:pointer}button{font:inherit;font-size:.91rem;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:6px 11px}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--green) 10%,var(--paper));box-shadow:inset 0 -3px var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input[type=range]{width:100%;margin:0;min-height:38px;accent-color:var(--green)}
+#choices{display:flex;flex-wrap:wrap;gap:7px}#choices button{flex:auto}
+.meters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:17px}
+.meters>div{padding:11px 14px;border-top:2px solid var(--line)}
+.meters strong{display:block;font-size:1.27rem}output,.meters,#number,#rail{font-variant-numeric:tabular-nums}
+#answer{--tone:var(--orange);border-radius:14px;background:var(--paper);padding:16px;margin:17px 0}
+#answer[data-inside=true]{--tone:var(--green)}
+#verdict{color:var(--tone);font-weight:620}#number{font-size:1.65rem;font-weight:590}
+#rail{height:82px;position:relative;margin:4px 19px 6px}
+#rail::before{content:"";position:absolute;left:0;top:34px;width:100%;height:11px;border-radius:6px;
+background:linear-gradient(90deg,color-mix(in srgb,var(--green) 25%,var(--paper)) 66.66667%,color-mix(in srgb,var(--orange) 19%,var(--paper)) 66.66667%)}
+.tick{position:absolute;top:23px;left:66.666667%;border-left:2px dashed var(--ink);height:32px}
+#point{position:absolute;top:3px;color:var(--tone);transform:translateX(-50%);text-align:center;font-size:.8rem;font-weight:650}
+#point::after{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--tone);margin:10px auto 0;outline:2px solid var(--paper)}
+.mark{position:absolute;transform:translateX(-50%);top:55px;font-size:.85rem}
+#note{margin-bottom:4px}details{border-top:1px solid var(--line);padding-top:10px}details p{margin:10px 0}
+footer{border-top:1px solid var(--line);padding-top:11px;margin-top:17px}
+@media(max-width:475px){.meters>div{padding:8px 3px}.meters small{display:block}#choices button{padding:4px 7px}#answer{padding:12px}.row{gap:3px 8px}#rail{margin:5px 13px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>ROOM B　/　SWIRL AT TIME 3</span><a href="README.md">Why it moves</a></nav>
+<h1>Same numbers, different ring</h1>
+<p>The instrument saved a pressure and a turn. Slide the timestamp of the whole record. Which flow could have produced it, and where was that flow fastest at time 3?</p>
+<div class="meters">
+<div>Pressure deficit<strong>1 / 256</strong><small id="pressure"></small></div>
+<div>Signed turn<strong>1 / 16 rad</strong><small id="turn"></small></div>
+</div>
+<div class="row"><label for="offset">Clock shift</label><output for="offset" id="time"></output></div>
+<input type="range" id="offset" min="0" max="1312" step="1" value="0">
+<div id="choices" role="group" aria-label="Sample shifts">
+<button data-n="0">0</button><button data-n="213">0.213</button><button data-n="214">0.214</button><button data-n="1000">1</button>
+</div>
+<section id="answer" aria-live="polite">
+<div class="row"><strong id="number"></strong><span id="verdict"></span></div>
+<div class="sub">Fastest radius · magnified scale</div>
+<div id="rail" aria-hidden="true">
+<div class="tick"></div><div id="point">peak</div>
+<span class="mark" style="left:0">2.90</span>
+<span class="mark" style="left:66.666667%">3.00</span>
+<span class="mark" style="left:100%">3.05</span>
+</div>
+<p id="note"></p>
+<div class="sub">Starting widths <span id="widths"></span></div>
+</section>
+<p>The crossing is at a shift of about <b>0.2131203517</b>. At the crossing itself the fastest radius is exactly 3, outside the open band. Try the two neighboring choices.</p>
+<details>
+<summary>Why the readings can agree</summary>
+<p>The delay from the pressure reading to the start of the turn is always 21/16. The duration of the turn stays at 7/2. Together the exact readings force two signed Gaussian terms with the same strengths at every setting. Their starting widths change with the clock.</p>
+<p>The target time stays fixed. The end of the recorded turn is later than the target, so the result reconstructs an earlier state. A shift of 21/16 or more is inconsistent with these exact readings in this model.</p>
+<p>The slider uses thousandths. The display solves for the unique peak numerically. The proof treats every real shift in the stated interval.</p>
+</details>
+<footer><a href="threshold.md">Crossing calculation</a><a href="rounded.md">What if the numbers were rounded?</a><a href="MAP.md">Checks</a></footer>
+</main>
+<script>
+const id=x=>document.getElementById(x);
+const slider=id("offset"), presets=Array.from(document.querySelectorAll("[data-n]"));
+const X=21/16,Y=77/16;
+function best(s){
+ const u=X+3-s,v=Y+3-s,t=(X*v/(Y*u))**2,w=.5/u-.5/v;
+ let low=v,high=3*v;
+ for(let k=0;k<58;k++){
+   const q=(low+high)/2;
+   if((1-v/q)*(Math.exp(w*q)-t)<2*v*w*t)low=q;
+   else high=q;
+ }
+ return Math.sqrt((low+high)/2)
+}
+function show(){
+ const j=Number(slider.value),s=j/1000,r=best(s),inside=r<3;
+ presets.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.n)===j)));
+ id("pressure").textContent="At "+s.toFixed(3);
+ id("turn").textContent=(s+X).toFixed(4)+" to "+(s+Y).toFixed(4);
+ id("time").textContent="+"+s.toFixed(3);
+ id("widths").textContent=(2*(Y-s)).toFixed(3)+" and "+(2*(X-s)).toFixed(3);
+ id("answer").dataset.inside=String(inside);
+ id("verdict").textContent=inside?"Inside (1, 3)":"Beyond 3";
+ id("number").textContent=r.toFixed(8);
+ id("point").style.left=((r-2.9)/.15*100)+"%";
+ id("note").textContent="The fastest ring is "+Math.abs(r-3).toFixed(8)+(inside?" inside":" beyond")+" the outer edge.";
+}
+slider.addEventListener("input",show);
+presets.forEach(b=>b.addEventListener("click",()=>{slider.value=b.dataset.n;show()}));
+show();
+</script>
+</body>
+</html>

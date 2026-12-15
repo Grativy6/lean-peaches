@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The half-step test · Room A</title>
+<style>
+:root{--ink:#123341;--paper:#f6f4eb;--sea:#0c343e;--green:#09665d;--copper:#9d421f;--line:#ccd4c8;--cream:#fffcf5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:35px 30px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2rem,5.2vw,3.7rem)/1.13 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:clamp(1.74rem,3.4vw,2.25rem)}h3{font-size:1rem}
+p{margin:.6rem 0 1rem}.lede{font-size:1.1rem;max-width:830px}.eyebrow{font-size:.78rem;color:var(--green);font-weight:720;letter-spacing:.13em;text-transform:uppercase}
+.panel,.split{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;align-items:center}
+.panel{border:1px solid var(--line);background:var(--cream);border-radius:14px;overflow:hidden;align-items:stretch}
+.split{gap:26px}.stage{display:flex;flex-direction:column;justify-content:center;background:var(--sea);color:white;padding:15px}
+svg{display:block;width:100%;height:auto}
+#disc{max-width:435px;margin:0 auto}
+.box{padding:21px}
+.legend{font-size:.86rem;display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center}
+button{border:1px solid #819a92;background:white;padding:8px 12px;border-radius:7px;font:inherit;min-height:40px;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:hover{box-shadow:0 2px 7px #183d421a}button:focus-visible,summary:focus-visible{outline:3px solid #bf722c;outline-offset:3px}
+.pair{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#orientation button{flex:1}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:12px 0}
+td,th{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right;font-size:.91rem}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:620}
+#comparison td{font-size:1.02rem}
+.note{font-size:.89rem;color:#445c62}
+.verdict{background:#dff0e6;border-left:4px solid var(--green);padding:12px 14px;margin:13px 0 0}
+.verdict.open{background:#fae5d6;border-left-color:var(--copper)}
+.verdict b{display:block;margin-bottom:4px}
+section{padding:19px 0 4px;border-top:1px solid var(--line);margin-top:25px}
+#curve{background:white;border-radius:12px;border:1px solid var(--line)}
+#detail{margin-bottom:14px}.money{font-variant-numeric:tabular-nums}
+.price{font:normal 1.65rem Georgia,serif}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+a{color:var(--green)}footer{margin-top:26px;padding-top:15px;border-top:1px solid var(--line);font-size:.87rem}
+@media(max-width:740px){main{padding:23px 14px}.panel,.split{grid-template-columns:1fr;gap:0}.box{padding:15px}.stage{padding:10px 5px}#disc{max-width:337px}.split>div+div{margin-top:12px}.lede{font-size:1rem}button{padding:7px 10px;font-size:.94rem}td,th{font-size:.84rem}.legend{font-size:.8rem}}
+@media(max-width:385px){.box{padding:12px}td,th{font-size:.78rem}#comparison td{font-size:.9rem}button{padding:6px 8px}}
+</style>
+<main>
+<div class="eyebrow">Clean Peaches &nbsp; / &nbsp; Point and ring &nbsp; / &nbsp; Room A</div>
+<h1>Same readings. A different answer.</h1>
+<p class="lede">On every ray from the centre, must <b>all</b> the fastest points lie strictly between radii 1 and 3? Try moving just the middle set of probes. Keep every number on the readout and every energy allowance unchanged.</p>
+<div class="panel">
+ <div class="stage">
+ <svg id="disc" viewBox="0 0 410 395" role="img" aria-label="Twenty-nine probes on each of three circles"></svg>
+ <div class="legend"><span style="color:#89e4ca">● Inner and outer</span><span style="color:#ffd37d">● Middle</span><span style="color:#ffa981">━ Test ray</span></div>
+ </div>
+ <div class="box">
+ <h3>Choose the arrangement</h3>
+ <div class="pair" id="orientation" role="group" aria-label="Middle array position">
+ <button>Line up</button><button>Turn half a spacing</button>
+ </div>
+ <p id="offset" class="note"></p>
+ <table id="comparison"><thead><tr><th>Radius</th><th>Probes</th><th>Each reports</th><th>Error ±</th></tr></thead>
+ <tbody><tr><td>1 · inner</td><td>29</td><td>0.797</td><td>0.07024</td></tr>
+ <tr><td>2 · middle</td><td>29</td><td>0.969</td><td>0.03153</td></tr>
+ <tr><td>3 · outer</td><td>29</td><td>0.835</td><td>0.03254</td></tr></tbody></table>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+ <p class="note">Each number is a possible reading of the same reference swirl at time 3. Speeds are divided by the reference speed at radius 2. The error limits shown here are rounded.</p>
+ </div>
+</div>
+<section>
+<div class="eyebrow">Cross-section along the peach ray</div>
+<h2>How wide could the fastest part be?</h2>
+<p>A peak can stretch into a flat top. Choose a profile to check it against the 87 readings. All four profiles have a fastest point at radius 2. Three also reach their maximum at a boundary.</p>
+<div class="pair" id="options" role="group" aria-label="Challenge profile"><button>Reference</button><button>Touches 1</button><button>Touches 3</button><button>Touches both</button></div>
+<div class="split"><div><svg id="curve" viewBox="0 0 500 300" role="img" aria-label="Radial speed on the test ray"></svg></div>
+<div>
+<h3 id="name"></h3>
+<p id="detail"></p>
+<div id="fits" class="verdict open" role="status"></div>
+<p class="note">The reference is the plane vortex. The other profiles are continuous examples allowed by the observation rules. They have no claim to satisfy the fluid equations.</p></div></div>
+<details><summary>Why can a turn change the answer?</summary>
+<p>Angular distances are measured in turns. We assume that the speed can change by at most four times the shorter angular distance on each measured circle. We also assume nonnegative, continuous speeds that rise then fall on each ray. A flat top is allowed.</p>
+<p>Subtract the error at the middle probe and add the error at the boundary probe. On the way from those probes to the same ray, also allow for angular change. The worst sum of the two distances is 1/29 turn when aligned. A half-spacing shift cuts that sum to 1/58. Now a ray far from a boundary probe has a middle probe nearby.</p>
+<p id="math"></p>
+<p>Here we ask where all maxima must lie, including a possible tie. The two boundaries themselves are excluded. With one unique peak on each ray, the fastest radii form a continuous loop. This test leaves its exact shape open.</p></details>
+</section>
+<section>
+<div class="eyebrow">A price for the guaranteed test</div>
+<h2>Spend more where the speeds are close</h2>
+<p>At radius 3 the reference speed is about 0.803. At radius 1 it is about 0.727. Separating the middle value of 1 from the outer value takes more precision. We can use less power on the inner array.</p>
+<div class="split"><div>
+<table id="bill"><thead><tr><th>Radius</th><th>Per probe</th><th>Whole array</th><th>Share</th></tr></thead><tbody></tbody></table>
+<p class="note">Costs in units of h²/U². U is the reference speed at radius 2 and h is the detector’s error constant. Each sensor has error at most h divided by the square root of its energy.</p></div>
+<div class="mini"><div class="price">62,435.205 units suffice</div><p>That saves about 55.4% against the earlier sufficient design with 108 probes. The infimum is about 62,435.20315. The exact boundary itself leaves room for a tie.</p></div></div>
+<p class="note">The price guarantees success for every permitted error on the specified reference. It concerns one instant and the three fixed radii. Real calibration, probe disturbance and energy harvesting are separate questions.</p>
+</section>
+<footer>Hearthline for Chris Pang · 14 December 2026 · <a href="../README.md">Room A</a> · <a href="../index.html">Can a gap hide?</a> · <a href="board.json">Four profiles</a> · <a href="derivation.md">Proof guide</a> · <a href="../../replay.py">Checks</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const N=29,TAU=Math.PI*2,edge=1/(2*N);
+const twice=[0,.140479873,.063058901,.065083438],read=[0,.797,.969,.835];
+let turned=false,mode=3;
+const ref=r=>r/2*Math.exp((4-r*r)/8);
+const labels=['Reference vortex','The inner edge ties','The outer edge ties','Both edges tie'];
+function dist(x,y){const d=Math.abs(x-y);return Math.min(d,1-d)}
+function speed(r,t,m){
+ if(m===0)return ref(r);
+ const v=4*dist(t,0),x=Math.min(1,.9+v);
+ const l=m&1?Math.max(ref(1),.9-v):ref(1);
+ const u=m&2?Math.max(ref(3),.9-v):ref(3);
+ const knots=[0,l,x,u,0],i=Math.min(3,Math.floor(r));
+ return (1-r+i)*knots[i]+(r-i)*knots[i+1];
+}
+function angle(r,j,stagger){return (j+(stagger&&r===2?0:.5))/N}
+function check(stagger,m){
+ let worst=-1,which,real,idx;
+ for(let r=1;r<=3;r++)for(let j=0;j<N;j++){
+   const v=speed(r,angle(r,j,stagger),m);
+   const x=Math.abs(read[r]-v)-twice[r]/2;
+   if(x>worst){worst=x;real=v;which=r;idx=j}
+ }
+ return {fits:worst<=0,worst,which,real,idx};
+}
+function renderStage(){
+ let svg='<circle cx="205" cy="196" r="175" stroke="#27515b" fill="none" stroke-width="1.5"/>';
+ for(let j=0;j<N;j++){
+  const a=angle(1,j,turned)*TAU;
+  svg+='<path d="M205 196 L'+(205+175*Math.sin(a))+' '+(196-175*Math.cos(a))+'" stroke="#31545c" stroke-width=".8"/>';
+ }
+ for(let r=1;r<=3;r++)svg+='<circle cx="205" cy="196" r="'+(55*r)+'" fill="none" stroke="#67888c" stroke-width="1.5"/>';
+ svg+='<path d="M205 196V13" stroke="#ffa981" stroke-width="2.8"/>';
+ for(let r=1;r<=3;r++)for(let j=0;j<N;j++){
+   const a=angle(r,j,turned)*TAU;
+   svg+='<circle cx="'+(205+55*r*Math.sin(a))+'" cy="'+(196-55*r*Math.cos(a))+'" r="'+(r===2?5.6:4.4)+'" fill="'+(r===2?'#ffd37d':'#89e4ca')+'" stroke="#0d333e" stroke-width="1.5"/>';
+ }
+ svg+='<circle cx="205" cy="196" r="4" fill="#fff"/>';
+ el('disc').innerHTML=svg;
+ el('offset').textContent=turned?'Only the yellow probes moved, by about 6.21°. One now lies directly on the test ray.':'The test ray falls halfway between two spokes. All three arrays have the same blind spot.';
+ // A report gives one error allowance. The worst-case design uses two.
+ const angular=turned?4*edge:8*edge;
+ const margin=Math.min(...[1,3].map(r=>read[2]-read[r]-(twice[2]+twice[r])/2-angular));
+ const pass=margin>0;
+ el('verdict').className='verdict'+(pass?'':' open');
+ el('verdict').innerHTML=pass?'<b>Yes. Every maximum lies inside.</b>The measured middle speed wins on every ray. The guaranteed gap is at least '+(Math.floor(margin*1e6)/1e6).toFixed(6)+'.':'<b>Open. All four examples fit.</b>The reports leave room for a flat top that reaches either edge.';
+ el('math').textContent='The current angular allowance is '+angular.toFixed(6)+'. After both error allowances and angular change, the worst guaranteed middle lead is '+margin.toFixed(6)+'.';
+}
+function plot(){
+ const x=r=>60+r*102,y=v=>251-199*v;
+ let s='<rect x="162" y="38" width="204" height="213" fill="#e2f3ec"/>';
+ for(let v=0;v<=1;v+=.25)s+='<path d="M60 '+y(v)+'h408" stroke="#cfdbd9"/><text x="52" y="'+(y(v)+5)+'" font-size="14" text-anchor="end">'+v.toFixed(2)+'</text>';
+ for(let r=0;r<=4;r++)s+='<text x="'+x(r)+'" y="273" font-size="15" text-anchor="middle">'+r+'</text>';
+ s+='<g font-size="15"><text x="60" y="23">Relative speed</text><text x="413" y="294">Radius</text></g>';
+ const line=m=>Array.from({length:201},(_,i)=>x(i/50)+','+y(speed(i/50,0,m))).join(' L');
+ s+='<path d="M'+line(0)+'" fill="none" stroke="#09665d" stroke-width="3.2" '+(mode?'stroke-dasharray="6 4"':'')+'/>';
+ if(mode)s+='<path d="M'+line(mode)+'" fill="none" stroke="#aa4322" stroke-width="3.5"/>';
+ for(let r=1;r<=3;r++)s+='<circle cx="'+x(r)+'" cy="'+y(speed(r,0,mode))+'" r="4.6" fill="'+(mode?'#aa4322':'#09665d')+'"/>';
+ el('curve').innerHTML=s;
+ el('name').textContent=labels[mode];
+ el('detail').textContent=['Only radius 2 reaches the maximum.','Radii 1 through 2 all reach 0.9 on this ray.','Radii 2 through 3 all reach 0.9 on this ray.','Radii 1 through 3 all reach 0.9 on this ray.'][mode]+(mode?' The dashed curve shows the reference.':'');
+ const row=check(turned,mode);
+ el('fits').className='verdict'+(row.fits&&mode?' open':'');
+ el('fits').innerHTML=row.fits?'<b>Compatible with all 87 readings.</b>All the errors are within the declared limits.':'<b>Ruled out by a middle probe.</b>It reports 0.969 here. The chosen profile gives '+row.real.toFixed(3)+', a difference greater than 0.03153.';
+}
+function pressed(id,i){[...el(id).children].forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))}
+function render(){pressed('orientation',Number(turned));pressed('options',mode);renderStage();plot()}
+[...el('orientation').children].forEach((b,i)=>b.onclick=()=>{turned=Boolean(i);render()});
+[...el('options').children].forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+const amounts=twice.slice(1).map(a=>4/(a*a)),sum=amounts.reduce((a,b)=>a+b);
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+el('bill').querySelector('tbody').innerHTML=amounts.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(v)+'</td><td>'+fmt(N*v)+'</td><td>'+(100*v/sum).toFixed(1)+'%</td></tr>').join('');
+render();
+</script>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two changes, one hidden turn · Room B</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f6f5ed,#122222);--paper:light-dark(#fff,#213232);
+--ink:light-dark(#153437,#eff7ed);--sub:light-dark(#465e5e,#c0d0cb);--line:light-dark(#bfceca,#526965);
+--green:light-dark(#006259,#8ee5cc);--rust:light-dark(#963c0f,#ffb891);--blue:light-dark(#305e91,#acd1fd);
+font:16px/1.45 system-ui,sans-serif;background:var(--page);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,735px);padding:clamp(14px,4vw,32px);margin:auto}
+header,footer,.line,.row{display:flex;gap:5px 12px;align-items:baseline;flex-wrap:wrap}
+header,.row{justify-content:space-between}header,footer,.small,small{color:var(--sub);font-size:.875rem}
+a,summary{color:var(--green);text-underline-offset:3px}
+h1{font:normal clamp(1.9rem,5.5vw,3rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:20px 0 9px}
+h2{font-size:1rem;font-weight:620;margin:0 0 7px}p{margin:0 0 13px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.inputs label{border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:7px;padding:9px;background:var(--paper);min-height:46px}
+input{width:19px;height:19px;accent-color:var(--green);flex:none;margin:0}
+button,label,summary{cursor:pointer}
+button{border:1px solid var(--line);border-radius:9px;font:inherit;font-size:.92rem;min-height:44px;background:var(--paper);color:inherit;flex:1;padding:7px}
+button[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--paper));box-shadow:inset 0 -3px var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#who{margin:10px 0;gap:6px;align-items:stretch}#tracks{padding:14px 0 5px}
+#tracks svg{display:block;width:100%;height:94px;overflow:visible}
+#jump{text-align:center;color:var(--blue);font-size:.94rem}
+#jump strong{font-variant-numeric:tabular-nums}
+#tracks text{fill:var(--ink);font:15px system-ui,sans-serif;text-anchor:middle}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+article{background:var(--paper);border-radius:11px;padding:15px}
+article[data-pass=true]{--tone:var(--green)}article[data-pass=false]{--tone:var(--rust)}
+article strong{display:block;font:normal 1.48rem Georgia,serif;color:var(--tone);margin:4px 0}
+article span{color:var(--sub);font-size:.9rem}
+details,footer{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+details p{margin-top:12px}#reason{min-height:3em}
+@media(max-width:465px){article{padding:10px}article strong{font-size:1.2rem}h2{font-size:.93rem}.inputs label,button{font-size:.84rem}
+article span{font-size:.84rem}.inputs label{gap:5px;padding:7px}header{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ROOM B　/　THREE LINKS</span><a href="README.md">The result</a></header>
+<h1>Two changes, one hidden turn</h1>
+<p>Alice backs the first link. Ben and Cara each back the first two links together, the last two together and the last link alone. In the second log Alice also backs all three links together.</p>
+<p>Only the first pressure reading is live. Change one rule at a time and see when the long turn matters.</p>
+<div class="inputs">
+<label><input type="checkbox" id="clock" checked>Shift every time by 6</label>
+<label><input type="checkbox" id="ignore" checked>Ignore the turn on 1–2</label>
+</div>
+<div class="line" id="who" role="group" aria-label="Which of Alice’s turns count?">
+<button data-mode="all">Keep Alice</button>
+<button data-mode="none">Exclude Alice</button>
+<button data-mode="first">Exclude Alice only on 1–1</button>
+</div>
+<div id="tracks">
+<div id="jump"></div>
+<svg role="img" id="ticks">
+<path d="M0 0" fill="none" stroke="var(--blue)" stroke-width="2.5" id="arc"/>
+<path d="M0 0" fill="var(--blue)" id="tip"/>
+<line x1="8%" x2="92%" y1="51" y2="51" stroke="var(--line)" stroke-width="2"/>
+</svg>
+</div>
+<section aria-live="polite">
+<div id="choices">
+<article id="without"><h2>First log</h2><strong></strong><span></span></article>
+<article id="with"><h2>With long turn</h2><strong></strong><span></span></article>
+</div>
+<p id="reason"></p>
+</section>
+<details><summary>Why an open path matters to the water</summary>
+<p>With the shift, pressure at 6 points to 13. Its return through 7 needs Alice on the first link. Its return through 9 needs the turn on links 1–2. With both blocked, only the longer return can close the loop.</p>
+<p>If the long return is missing, a checked swirl with starting width 14 and strength 5/2 meets the remaining limits and is fastest at radius √10, beyond 3. With that return, the reference flow is forced and is fastest at radius 2.</p>
+<p>Turns are forward measurements used as lower bounds. The arrows show their logical direction. The four marks are equally spaced here for readability. The limits are recomputed at the actual times.</p>
+</details>
+<footer><a href="example.md">Check the readings</a><a href="six-bits.md">Why six extra bits?</a><a href="MAP.md">Sources and checks</a></footer>
+</main>
+<script>
+const el=x=>document.getElementById(x);
+const svg=el("ticks"), people=Array.from(document.querySelectorAll("button"));
+let mode="first";
+const dots=[0,1,2,3].map((_,i)=>{
+ const x=(8+28*i)+"%";
+ const c=document.createElementNS(svg.namespaceURI,"circle");
+ c.setAttribute("cx",x);c.setAttribute("cy",51);c.setAttribute("r",4);
+ c.setAttribute("fill","var(--ink)");svg.append(c);
+ const t=document.createElementNS(svg.namespaceURI,"text");
+ t.setAttribute("x",x);t.setAttribute("y",77);svg.append(t);return t;
+});
+function line(){
+ const w=svg.clientWidth,left=w*.08,end=w*(el("clock").checked ? .92 : .36);
+ el("arc").setAttribute("d","M "+left+" 44 V 21 Q "+left+" 11 "+(left+10)+" 11 H "+(end-10)+" Q "+end+" 11 "+end+" 21 V 35");
+ el("tip").setAttribute("d","M "+(end-6)+" 32 h 12 l -6 11 z");
+}
+function paint(){
+ const shift=el("clock").checked,skip=el("ignore").checked;
+ const t=[0,1,3,7].map(x=>x+(shift?6:0));
+ const end=shift?3:1;
+ const short=mode==="all",long=mode!=="none";
+ people.forEach(b=>b.setAttribute("aria-pressed",String(mode===b.dataset.mode)));
+ dots.forEach((d,i)=>d.textContent=t[i]);
+ const headline="Pressure points from "+t[0]+" to "+t[end];
+ el("jump").textContent=headline;
+ svg.setAttribute("aria-label",headline+". Marks "+t.join(", "));line();
+ const paths=[];
+ for(const extra of [false,true]){
+   const graph=[[],short?[0]:[],skip?[]:[0],extra&&long?[0,1,2]:[1,2]];
+   function back(node){
+     if(!node)return [t[0]];
+     for(const next of graph[node]){
+       const rest=back(next);
+       if(rest)return [t[node],...rest];
+     }
+     return null;
+   }
+   const path=back(end);paths.push(path);
+   const card=el(extra?"with":"without");
+   card.dataset.pass=String(!!path);
+   card.querySelector("strong").textContent=path?"Forced":"Open";
+   card.querySelector("span").textContent=path?path.join(" → "):"No return";
+ }
+ el("reason").textContent=(!paths[0]&&paths[1])?
+ "Only the long turn returns from 13 to 6. The first log still allows a fastest radius beyond 3. The second forces radius 2.":
+ !shift?"The pressure needs a return from 1 to 0. The long turn starts its return at 7, so it cannot help.":
+ !long?"Excluding Alice everywhere removes the long turn too. Both logs give the same answer.":
+ "At least one shorter route returns to 6. Both logs force the reference swirl.";
+}
+people.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;paint()}));
+for(const id of ["clock","ignore"])el(id).onchange=paint;
+window.addEventListener("resize",line);paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Is there a gap? · Point and ring</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e39;--navy:#0d2c36;--paper:#f8f6ef;--mint:#81e5c5;--yellow:#f7cf75;--green:#056454;--orange:#aa401f;--line:#c9d4cc}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 28px}
+h1,h2{font:normal clamp(2.3rem,5vw,3.8rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{margin:0 0 10px;font-size:1.12rem}p{margin:.5rem 0 1rem}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:750;font-size:.76rem;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+.eyebrow::before{content:"";width:12px;height:12px;border:3px double currentColor;border-radius:100%}
+.lede{max-width:810px;font-size:1.12rem}
+.experiment{display:grid;grid-template-columns:1.03fr 1fr;background:#fffef9;border-radius:17px;box-shadow:0 3px 20px #193b3910;overflow:hidden;border:1px solid var(--line);margin:22px 0}
+.dark{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px 8px;background:var(--navy);color:white}
+svg{display:block;width:100%;height:auto}
+#circle{max-width:375px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:2px 10px 8px;justify-content:center;font-size:.84rem}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;background:currentColor}
+.control{padding:22px 26px}
+label{display:flex;justify-content:space-between;gap:10px;font-weight:630}
+output{font-variant-numeric:tabular-nums;color:var(--green)}
+input[type=range]{width:100%;margin:7px 0 15px;accent-color:var(--green);height:24px;cursor:pointer}
+button{border:1px solid #98aba1;background:#fffef9;padding:8px 12px;border-radius:9px;font:inherit;color:var(--ink);cursor:pointer;min-height:40px}
+button:hover{background:#f1f5ef}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #d17b28;outline-offset:4px}
+.price{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.price p{margin:.2rem 0 .6rem}
+small,.small{font-size:.89rem;color:#425e65}
+.summary{background:#e0f2e9;border-left:4px solid var(--green);padding:12px 16px;margin:8px 0 15px}
+.summary.open{background:#f8e4d6;border-color:var(--orange)}
+.summary b{display:block;margin-bottom:4px}
+#proof{font-size:.96rem;max-width:850px}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}details{margin-top:16px}
+section{padding:26px 0 10px;border-top:1px solid var(--line);margin-top:28px}
+.two{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:24px}
+.chart{background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:9px 4px}
+#profiles{max-width:570px;margin:auto}
+#radial{margin:10px 0}#values{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.9rem;margin:14px 0}
+#values output{font:1.52rem Georgia,serif;display:block;margin:5px 0}
+#values div:nth-child(2) output{color:var(--orange)}
+.mini{background:white;border:1px solid var(--line);padding:12px;border-radius:10px}
+footer{border-top:1px solid var(--line);font-size:.86rem;margin-top:18px;padding-top:16px}
+a{color:var(--green)}code{overflow-wrap:anywhere}
+@media(max-width:745px){main{padding:23px 15px}.experiment,.two{grid-template-columns:1fr;gap:0}.control{padding:18px}.two>div+div{padding-top:18px}#circle{max-width:320px}.lede{font-size:1rem}.controls{font-size:.92rem}.legend{font-size:.8rem;gap:10px}}
+@media(max-width:360px){.control{padding:12px}button{font-size:.85rem;padding:7px 9px}#values output{font-size:1.25rem}label{font-size:.91rem}}
+</style>
+<main>
+<div class="eyebrow">Point and ring · Room A</div>
+<h1>Could the flow stop between probes?</h1>
+<p class="lede">Imagine six sensors around a circle. Every one reports forward motion. A gap might still fit between them. Give the probes one more unit of energy and see what changes.</p>
+<div class="experiment">
+<div class="dark">
+<svg id="circle" role="img" aria-label="The circle of probes and the arcs where forward motion is guaranteed" viewBox="0 0 400 400"></svg>
+<div class="legend"><span style="color:#f7cf75"><i></i>Probe</span><span style="color:#81e5c5"><i></i>Certified arc</span><span style="color:#ffab88"><i></i>Possible stop</span></div>
+</div>
+<div class="control">
+<label for="budget">Total probe energy <output id="energy"></output></label>
+<input id="budget" type="range" min="4" max="880" step="1" value="216" aria-label="Total energy in quarter units">
+<label for="count">Number of probes <output id="num"></output></label>
+<input id="count" type="range" min="1" max="24" step="1" value="6">
+<label for="slope">Speed change per turn, at most <output id="rate"></output></label>
+<input id="slope" type="range" min="0" max="24" step="1" value="8">
+<div class="controls"><button id="tie">At 54</button><button id="above" class="primary">Try 55</button><button id="efficient">Best count</button></div>
+<div class="price"><p id="fee"></p><p class="small" id="best"></p></div>
+<small>Use a target speed of 1 and detector constant 1. Energy is divided equally. Each check can be off by 1 divided by the square root of its energy. The speed-change bound is an assumption you control.</small>
+</div></div>
+<div class="summary open" role="status" id="status"></div>
+<p id="proof"></p>
+<details><summary>What is a guaranteed reading?</summary>
+<p>Keep the instant fixed. The challenge is to certify positive signed speed everywhere whenever the true speed is at least 1 everywhere. At each probe imagine the least helpful permitted reading from a true speed of 1. An alternative profile gets its own error allowance, too.</p>
+<p>The green arcs show where that reading still rules out a zero. With a bound of 4 per turn, a quarter turn permits a speed change of at most 1. The cost can rise if narrower gaps are possible. Without any such bound, a finite array can miss a stop even with perfect readings.</p>
+<p>For a fixed array the test subtracts two error allowances from the target. It then checks whether the remainder exceeds the possible change over half the distance between probes. There is no guaranteed decision at equality. A reading that leaves the question open is compatible with motion and with a stop. More probes shorten that distance while leaving less energy for each reading.</p>
+<p>To convert the displayed budget to the board’s model, multiply by h²/U², where U is the target speed and h the instrument constant. The slope slider shows L/U. This is a cost of checking, separate from the energy in the fluid.</p>
+</details>
+<section>
+<div class="eyebrow">A different question</div>
+<h2>Is this the fastest circle?</h2>
+<p>At time 3, two vortices turn at exactly the same speed all around radius 2. One reaches its peak there. The other is still speeding up as you move outward.</p>
+<div class="two"><div class="chart"><svg id="profiles" role="img" aria-label="Speed profiles of two swirls with peak radii 2 and 2.828" viewBox="0 0 520 310"></svg></div>
+<div>
+<label for="radial">Move the probe radius <output id="r"></output></label>
+<input id="radial" type="range" min="0" max="500" step="1" value="200" aria-label="Radius in hundredths">
+<div class="controls"><button id="back">At radius 2</button><button id="away">At radius 3</button></div>
+<div id="values"><div class="mini">Peak at 2<output id="one"></output></div><div class="mini">Peak at 2√2<output id="two"></output></div></div>
+<div id="fit" role="status"></div>
+</div></div>
+<details><summary>What else could we measure?</summary>
+<p>For both curves viscosity is ½. The green curve starts with squared width 2 and strength 1. The orange one starts at 10 with strength 4 exp(−¼). The vertical scale is actual signed tangential speed. At radius 2 the common speed U is about 0.018954. With the illustrated slope of 4U per turn and h = 1, the whole-circle threshold in model units is about 150,310.</p>
+<p>If the speed on each ray rises to one maximum and then falls, compare radii 1, 2 and 3. A guaranteed win at 2 over both neighboring circles on every ray puts all those maxima between 1 and 3. If the profiles vary continuously around the circle and the peaks are unique, the maxima trace a continuous loop. Its radius can vary.</p>
+<p>This guarantee needs separate readings across radii. It cannot be recovered by spending more on the same circle. <a href="README.md">Read the three-circle construction</a>.</p>
+</details></section>
+<footer>Hearthline for Chris Pang · 14 December 2026 · Local model, no calibrated hardware. <a href="../README.md">Bulletin board</a> · <a href="board.json">Seven possible profiles</a> · <a href="../replay.py">Evidence</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=(x,k=3)=>Number(x.toFixed(k)).toLocaleString('en-US',{maximumFractionDigits:k});
+const TAU=Math.PI*2;
+function pt(t,r){return [200+r*Math.sin(TAU*t),200-r*Math.cos(TAU*t)]}
+function arc(t,u,r){
+ const a=pt(t,r),b=pt(u,r);
+ return 'M '+a.join(' ')+' A '+r+' '+r+' 0 '+(u-t>.5?1:0)+' 1 '+b.join(' ');
+}
+function calc(n,k2,quarters){
+ const e=quarters/4,k=k2/2,d=Math.sqrt(n/e),den=4*n-k2;
+ const threshold=den<=0?Infinity:64*n**3/den**2;
+ const sign=den<=0?-1:Math.sign(quarters*den**2-256*n**3);
+ let opt=1;
+ for(let i=1;i<=24;i++){
+  if(4*i<=k2)continue;
+  if(4*opt<=k2||i**3*(4*opt-k2)**2<opt**3*(4*i-k2)**2)opt=i;
+ }
+ return {e,k,d,threshold,sign,opt,best:64*opt**3/(4*opt-k2)**2};
+}
+function paint(){
+ const n=+el('count').value,{e,k,d,threshold,sign,opt,best}=calc(n,+el('slope').value,+el('budget').value);
+ const certified=sign>0, equal=sign===0;
+ const nearest=Math.min(1,k/(2*n)), report=1-d;
+ el('energy').textContent=fmt(e);
+ el('num').textContent=n;
+ el('rate').textContent=fmt(k);
+ for(const [id,x] of [['budget',e],['slope',k],['count',n]])el(id).setAttribute('aria-valuetext',String(x));
+ el('fee').innerHTML=Number.isFinite(threshold)?'This array needs <b>more than '+fmt(threshold,4)+'</b> energy units.':'This spacing can hide a stop even with perfect probes.';
+ el('best').textContent='Best overall at this slope: '+opt+' probe'+(opt===1?'':'s')+', above '+fmt(best,4)+' units. Thresholds shown rounded.';
+ el('efficient').textContent='Best count · '+opt;
+ let svg='<circle cx="200" cy="200" r="129" fill="none" stroke="#1b434e" stroke-width="44"/>';
+ for(let i=0;i<48;i++)svg+='<path d="M'+pt(i/48,168).join(' ')+' L'+pt(i/48,i%12===0?181:174).join(' ')+'" stroke="#628087" stroke-width="1.5"/>';
+ if(certified)svg+='<circle cx="200" cy="200" r="129" fill="none" stroke="#81e5c5" stroke-width="13"/>';
+ else{
+   svg+='<circle cx="200" cy="200" r="129" fill="none" stroke="#e7a285" stroke-dasharray="2 5" stroke-width="4"/>';
+   const half=k>0?Math.min(.5/n,Math.max(0,(1-2*d)/k)):0;
+   if(half>0)for(let i=0;i<n;i++){
+     const p=(i+.5)/n,rad=Math.min(half,.5/n-.000001);
+     svg+='<path d="'+arc(p-rad,p+rad,129)+'" stroke="#81e5c5" stroke-width="13" fill="none"/>';
+   }
+   for(let i=0;i<n;i++){
+     const [x,y]=pt(i/n,129);
+     svg+='<circle cx="'+x+'" cy="'+y+'" r="5.5" stroke="#ffab88" stroke-width="3" fill="#0d2c36"/>';
+   }
+ }
+ for(let i=0;i<n;i++){
+   let [x,y]=pt((i+.5)/n,129);
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(n>15?7:9)+'" stroke="#0d2c36" stroke-width="3" fill="#f7cf75"/>';
+ }
+ svg+='<g text-anchor="middle"><text x="200" y="164" fill="#b6d5d4" font-size="14" letter-spacing="2">AROUND THE CIRCLE</text><text x="200" y="207" fill="'+(certified?'#81e5c5':'#ffbc9f')+'" font-size="28" font-family="Georgia">'+(certified?'All positive':equal?'At the limit':'Still open')+'</text><text x="200" y="236" fill="#d7e7e2" font-size="15">'+n+' probe'+(n===1?'':'s')+' · '+fmt(e)+' units</text></g>';
+ el('circle').innerHTML=svg;
+ el("circle").setAttribute("aria-label",n+" probes. "+(certified?"All points covered.":"A zero can remain between probes."));
+ el('status').className='summary'+(certified?'':' open');
+ el('status').innerHTML=certified?'<b>The readings rule out a stop everywhere.</b>Even the midpoint between neighbors has a positive lower bound of '+fmt(1-2*d-k/(2*n),6)+'.':
+   '<b>'+(equal?'The guarantee is exactly at its limit. A stop still fits.':'A stop is possible.')+'</b>'+(k===0?'The entire circle could be at rest.':'At a peach marker the speed could be zero. The same readings also fit an unbroken circle.');
+ el('proof').textContent='If the true speed is 1, all probes could report '+fmt(report,5)+'. Try an alternative that stops at the top. Let its speed rise at the allowed rate until it reaches 1. At the nearest probes its speed is '+fmt(nearest,5)+', so it could report at most '+fmt(nearest+d,5)+'. '+(equal?'The two limits agree exactly.':certified?'Those ranges do not overlap.':'The two explanations can give identical reports.');
+}
+function preset(q){el("count").value=6;el("slope").value=8;el("budget").value=q;paint()}
+el("above").onclick=()=>preset(220);el("tie").onclick=()=>preset(216);
+el("efficient").onclick=()=>{el("count").value=calc(1,+el("slope").value,4).opt;paint()};
+for(const id of ["count","slope","budget"])el(id).oninput=paint;
+const speed=(x,b)=>x*Math.exp(-x*x/(b?16:8))*(b?4*Math.exp(-.25)/256:1/64);
+function profile(){
+ let r=+el('radial').value/100;
+ el('r').value=r.toFixed(2);
+ el('radial').setAttribute('aria-valuetext',r.toFixed(2));
+ const X=u=>65+85*u,Y=v=>263-9750*v;
+ let s='';
+ for(let i=0;i<=5;i++)s+='<text x="'+X(i)+'" y="285" text-anchor="middle" fill="#375057" font-size="15">'+i+'</text>';
+ for(let i=0;i<=4;i++)s+='<path d="M65 '+Y(i/200)+'h425" stroke="#d0d9d4"/><text x="54" y="'+(5+Y(i/200))+'" text-anchor="end" font-size="14" fill="#375057">'+(i/200).toFixed(3)+'</text>';
+ s+='<text x="65" y="27" fill="#375057" font-size="15">Speed</text><text x="459" y="306" fill="#375057" font-size="15">Radius</text>';
+ s+='<path d="M'+X(r)+' 38V263" stroke="#183d4a" stroke-dasharray="6 4" stroke-width="2"/>';
+ for(let b=0;b<2;b++){
+  const c=b?'#aa401f':'#056454',p=b?Math.sqrt(8):2;
+  const path=Array.from({length:251},(_,i)=>X(i/50)+','+Y(speed(i/50,b))).join(' L');
+  s+='<path d="M'+path+'" stroke="'+c+'" fill="none" stroke-width="3.5"/>';
+  s+='<path d="M'+X(p)+' '+Y(speed(p,b))+'V263" stroke="'+c+'" opacity=".38" stroke-dasharray="3 4"/>';
+  s+='<circle cx="'+X(p)+'" cy="'+Y(speed(p,b))+'" r="4" fill="'+c+'"/>';
+  s+='<text x="'+X(p)+'" y="'+(Y(speed(p,b))-14)+'" fill="'+c+'" font-size="15" text-anchor="middle">Peak '+fmt(p)+'</text>';
+  s+='<circle cx="'+X(r)+'" cy="'+Y(speed(r,b))+'" r="'+(b?5:8)+'" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>';
+  el(b?'two':'one').textContent=speed(r,b).toFixed(6);
+ }
+ el('profiles').innerHTML=s;
+ el('fit').textContent=r===2?'An exact tie. Even a perfect reading here cannot identify which circle is fastest.':r===0?'Both swirls are still at the origin.':'The two predictions differ here. Resolving that difference depends on the error allowance.';
+}
+el('radial').oninput=profile;el('back').onclick=()=>{el('radial').value=200;profile()};el('away').onclick=()=>{el('radial').value=300;profile()};
+paint(); profile();
+</script>
+</html>

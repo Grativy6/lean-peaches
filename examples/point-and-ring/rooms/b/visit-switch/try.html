@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last route home · Room B</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f8f5eb,#122222);--paper:light-dark(#fff,#213232);
+--ink:light-dark(#153437,#eff7ed);--sub:light-dark(#465e5e,#c0d0cb);--line:light-dark(#bfceca,#526965);
+--green:light-dark(#006259,#8ee5cc);--rust:light-dark(#963c0f,#ffb891);--blue:light-dark(#305e91,#acd1fd);
+font:16px/1.45 system-ui,sans-serif;background:var(--page);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,765px);padding:clamp(14px,4vw,32px);margin:auto}
+header,footer,.row{display:flex;gap:5px 12px;align-items:baseline;flex-wrap:wrap}
+header,.row{justify-content:space-between}header,footer,small{color:var(--sub);font-size:.875rem}
+a,summary{color:var(--green);text-underline-offset:3px}
+h1{font:normal clamp(1.95rem,6vw,3rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:18px 0 9px}
+h2{font-size:1rem;font-weight:620;margin:0 0 7px}p{margin:0 0 13px}
+.controls,.visits{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:8px 0 14px}
+.visits{grid-template-columns:repeat(4,1fr)}
+.controls label,button,select{border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:7px;padding:8px;background:var(--paper);min-height:44px}
+input{width:19px;height:19px;accent-color:var(--green);flex:none;margin:0}
+button,label,summary,select{cursor:pointer}
+select{width:100%;margin-top:4px;font:inherit;color:var(--ink)}
+.visits label{color:var(--sub);font-size:.92rem}select{font-size:1rem}
+button{font:inherit;color:var(--green);padding-inline:12px}
+#count{color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#jump{color:var(--blue);font-weight:600;margin:8px 0 6px}
+table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:12px}
+td,th{border-bottom:1px solid var(--line);padding:7px 5px}
+th{font-weight:500;color:var(--sub);font-size:.88rem}
+td:nth-child(n+2),th:nth-child(n+2){text-align:center}
+[data-pass=true]{color:var(--green)}[data-pass=false]{color:var(--rust)}
+tfoot td{font-weight:600;border:0;background:var(--paper)}
+details,footer{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+details p{margin-top:12px}#reason{min-height:3em}
+@media(max-width:480px){h2{font-size:.98rem}.controls label{gap:6px;font-size:.85rem;padding:7px}
+.visits{grid-template-columns:repeat(2,1fr)}td,th{font-size:.84rem;padding:7px 2px}header{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ROOM B　/　FOUR LINKS</span><a href="README.md">The result</a></header>
+<h1>The last route home</h1>
+<p>Two logs differ on one long turn. In the first, only Alice supplies it. In the second, everyone does. Can the first pressure reading find a way back?</p>
+<div class="controls">
+<label><input type="checkbox" id="clock" checked>Shift the clock by 14</label>
+<label><input type="checkbox" id="ignore" checked>Ignore turn 1–1</label>
+</div>
+<div class="row"><h2>Who sits out at each visit?</h2><span id="count"></span></div>
+<div class="visits"></div>
+<div class="row"><button id="less">Keep Alice out throughout</button><button id="show">Try two changes</button></div>
+<section aria-live="polite">
+<p id="jump"></p>
+<table>
+<thead><tr><th>Return route</th><th>First log</th><th>Second log</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><td>Loop closes?</td><td id="first"></td><td id="second"></td></tr></tfoot>
+</table>
+<p id="reason"></p>
+</section>
+<details><summary>Where the water comes in</summary>
+<p>The reference flow is fastest at radius 2. With the shifted clock and only the second loop closed, the first set of readings also admits a wider swirl. It is fastest at radius √10, outside the band from 1 to 3.</p>
+<p>A visit groups turns by the time they finish. Everyone supplies turn 1–1 and each of the three turns from an interior mark to the last mark. Alice alone supplies 1–2, Ben alone supplies 1–3. The last turn, 1–4, is the one we vary.</p>
+<p>The pressure limit at time s points to 1 + 2s. A turn measured forwards gives an inequality pointing back. Only the first pressure is live here. A closed loop forces the reference in this exact model. The fastest ring is evaluated at time 3, even when we use later measurements.</p>
+</details>
+<footer><a href="example.md">Exact readings</a><a href="changes.md">How many changes?</a><a href="MAP.md">Sources and checks</a></footer>
+</main>
+<script>
+const el=x=>document.getElementById(x), grid=document.querySelector(".visits"), rows=document.querySelector("tbody");
+const people=["Nobody","Alice","Ben","Cara"];
+const visits=[1,2,3,4].map(j=>{
+  const label=document.createElement("label"),t=document.createElement("span"),s=document.createElement("select");
+  people.forEach((p,i)=>s.add(new Option(p,i)));
+  label.append(t,s);grid.append(label);return {t,s};
+});
+function setCell(cell,alive,yes,no){
+  cell.dataset.pass=alive;cell.textContent=alive?yes:no;
+}
+function draw(){
+  const w=visits.map(x=>x.s.selectedIndex), shift=el("clock").checked, ignore=el("ignore").checked;
+  const t=[0,1,3,7,15].map(x=>x+(shift?14:0));
+  visits.forEach(({t:label},i)=>label.textContent="Visit "+(i+1)+" · t = "+t[i+1]);
+  const cost=w.slice(1).filter((a,i)=>a!==w[i]).length;
+  el("count").textContent=cost+(cost===1?" change":" changes");
+  el("jump").textContent="Pressure at "+t[0]+" points to "+(1+2*t[0]);
+  const legs=[[0,1,true],[0,2,w[1]!==1],[0,3,w[2]!==2],[0,4,w[3]!==1],[1,4,true],[2,4,true],[3,4,true]];
+  // Each inequality points from the later mark to the earlier one.
+  const has=(i,j,second)=>!(i===0&&j===1&&ignore)&&legs.some(([a,b,on])=>a===i&&b===j&&(on||(second&&i===0&&j===4)));
+  const target=shift?4:1, paths=shift?[[4,1,0],[4,2,0],[4,3,0],[4,0]]:[[1,0]];
+  rows.replaceChildren();
+  const wins=[false,false];
+  for(const steps of paths){
+    const row=rows.insertRow();
+    row.insertCell().textContent=steps.map(i=>t[i]).join(" → ");
+    wins.forEach((_,log)=>{
+      const ok=steps.slice(1).every((i,p)=>has(i,steps[p],log===1));
+      setCell(row.insertCell(),ok,"✓ Open","× Shut");wins[log]||=ok;
+    });
+  }
+  setCell(el("first"),wins[0],"Yes","No");setCell(el("second"),wins[1],"Yes","No");
+  el("reason").textContent=!shift?
+    "The pressure only reaches "+t[target]+". Both logs need the short turn 1–1 to get home.":
+    !ignore?"Everyone supplied the turn back from 15. Both logs can use that route.":
+    w[1]!==1?"Alice is still in at visit 2. Her turn brings both logs back through 17.":
+    w[2]!==2?"Ben is still in at visit 3. His turn brings both logs back through 21.":
+    w[3]!==1?"Alice is still in at visit 4. Both logs have the direct route.":
+    "Only the second log gets home. Ben and Cara still supply the direct turn. The first log admits a fastest ring at √10. The second forces radius 2.";
+}
+function setPattern(w){
+  visits.forEach(({s},i)=>s.selectedIndex=w[i]);draw();
+}
+grid.addEventListener("change",draw);
+el("clock").onchange=el("ignore").onchange=draw;
+el("less").onclick=()=>setPattern([1,1,1,1]);
+el("show").onclick=()=>{el("clock").checked=el("ignore").checked=true;setPattern([1,1,2,1])};
+setPattern([1,1,2,1]);
+</script>
+</body>
+</html>

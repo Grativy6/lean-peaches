@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What comes back after 137? · Room B</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfaf4;--ink:#162c34;--quiet:#49606b;--light:#e6eae6;--active:#0d685c;--deep:#164e48;--paper:white;--line:#ccd6d0;--amber:#9d5220}
+@media(prefers-color-scheme:dark){:root{--bg:#152225;--ink:#f1f4ea;--quiet:#b4c9c8;--light:#304449;--active:#246d61;--deep:#94dfbe;--paper:#1d3033;--line:#395057;--amber:#ffc48b}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.46 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:clamp(16px,4vw,44px)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(32px,6vw,54px);margin:.35em 0}h2{font-size:26px;margin:0}
+p{max-width:73ch;margin:.6em 0 1em}.quiet,small{color:var(--quiet)}.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);font-weight:700}
+button,select,input{font:inherit;color:inherit;max-width:100%}button,select{border:1px solid var(--line);border-radius:8px;background:var(--paper);min-height:42px;padding:8px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+form{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px 26px}
+label{display:block}input[type=range]{width:100%;margin:5px 0;min-height:32px;accent-color:var(--active)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}output,td,strong{font-variant-numeric:tabular-nums}output{font-weight:650;color:var(--deep)}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:clamp(14px,2.45vw,17px)}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px}th{font-size:14px;color:var(--quiet);font-weight:600}td:last-child{font-weight:650}
+.yes{color:var(--deep)}.no{color:var(--amber)}section{margin:26px 0}.summary{padding:14px 0 2px;border-top:1px solid var(--line)}
+.chips{display:grid;grid-template-columns:repeat(23,1fr);gap:4px;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.chip{position:relative;border-radius:5px;padding:7px 0;background:var(--light)}.chip.ok{color:white;background:var(--active)}
+.chip.pair{box-shadow:0 0 0 2px var(--amber) inset;font-weight:700;text-decoration:underline}
+.chip.ok::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:1px auto 0}
+.chip:not(.ok)::after{content:"";display:block;width:6px;height:1px;background:currentColor;margin:2px auto}
+aside{border-left:4px solid var(--deep);padding-left:16px}a{color:var(--deep)}
+@media(max-width:690px){.chips{grid-template-columns:repeat(12,1fr)}form{padding:12px}th{font-size:13px}td:first-child{max-width:115px}.flex{gap:6px}}
+@media(max-width:410px){.chips{grid-template-columns:repeat(9,1fr)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="eyebrow">Room B · Pressure and signed turn</div>
+ <h1>What comes back after 137?</h1>
+ <p>Both senders have the same total of 137 parts per million. A new reading can tighten either bound on the same flow. Watch which answer changes.</p>
+ <form id="controls">
+  <div class="flex"><label for="cap"><strong>Maximum number of widths</strong></label>
+   <select id="cap"><option>318</option><option selected>319</option><option>321</option><option>650</option><option>1504</option><option value="none">No cap supplied</option></select></div>
+  <div class="presets">
+    <button type="button" data-p="137" data-d="68">Original</button>
+    <button type="button" data-p="18" data-d="68">Pressure 18</button>
+    <button type="button" data-p="137" data-d="59">Turn 59</button>
+    <button type="button" data-p="10" data-d="10">Both 10</button>
+  </div>
+  <div class="grid">
+    <div><label for="p">Pressure excess · <output id="pv" for="p"></output></label><input id="p" type="range" min="0" max="137" value="18"></div>
+    <div><label for="d">Turn shortfall · <output id="dv" for="d"></output></label><input id="d" type="range" min="0" max="68" value="68"></div>
+  </div>
+  <div class="flex summary"><span>OneTotal cutoff <strong id="cut"></strong></span><span>Passing splits <strong id="pass"></strong></span></div>
+  <table aria-label="Two reports on the same total">
+    <thead><tr><th>Original pair</th><th>New total</th><th>OneTotal</th></tr></thead>
+    <tbody id="two" aria-live="polite"></tbody>
+  </table>
+  <p class="quiet" id="strong"></p>
+  <small>Each setting is a fresh comparison with the originals. The smaller of the old and new bounds applies. At the right end a slider adds nothing.</small>
+ </form>
+ <section>
+  <div class="flex"><h2>All 69 splits</h2><span class="quiet">● Inside &nbsp; – Open</span></div>
+  <p>Each number is the original turn allowance. Its pressure allowance is 137 minus twice that number. The two senders are underlined.</p>
+  <div id="grid" class="chips" role="list" aria-label="Original turn allowances"></div>
+ </section>
+ <aside>
+  <h2 id="bits"></h2>
+  <p id="why" aria-live="polite"></p>
+ </aside>
+ <p class="quiet">Inside guarantees every fastest radius is strictly between 1 and 3 at time 3. Open leaves the question undecided by this rule. All measurements use the same unforced Gaussian-mixture experiment, with center pressure at time 1 and signed turn from 1 to 3.</p>
+ <small><a href="README.md">The calculation</a> · <a href="MAP.md">Proof and checks</a> · 15 December 2026</small>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const inputs=["cap","p","d"].map(byId);
+const choices=Array.from(document.querySelectorAll("[data-p]"));
+const tiles=Array.from({length:69},(_,d)=>{
+  const node=document.createElement("div");
+  node.setAttribute("role","listitem");
+  node.textContent=String(d);
+  byId("grid").append(node);
+  return node;
+});
+function draw(){
+  const cap=byId("cap").value;
+  const p=+byId("p").value,d=+byId("d").value;
+  const fits=b=>cap==="none"?b===0:21747000*(1+Number(cap))*b<=(995499-150*b)**2;
+  let t=400;
+  while(!fits(t))t--;
+  byId("pv").value=p===137?"unchanged":p+" ppm";
+  byId("dv").value=d===68?"unchanged":d+" ppm";
+  byId("cut").textContent=t+" ppm";
+  choices.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===p&&+b.dataset.d===d)));
+  const labels=new Set();
+  const body=byId("two");body.replaceChildren();
+  let count=0;
+  tiles.forEach((tile,j)=>{
+    const a=137-2*j;
+    const b=Math.min(a,p)+2*Math.min(j,d);
+    const ok=fits(b);
+    const pair=j===59||j===60;
+    const state=ok?"Inside":"Open";
+    count+=Number(ok);
+    labels.add(t>=137?"always":[Math.max(-1,t-2*j),Math.max(-1,Math.floor((t-a)/2))].join("/"));
+    tile.className="chip"+(ok?" ok":"")+(pair?" pair":"");
+    tile.setAttribute("aria-label","Pressure "+a+", turn "+j+", total "+b+", "+state);
+    if(pair){
+      const tr=body.insertRow();
+      tr.insertCell().textContent=a+" and "+j;
+      tr.insertCell().textContent=b;
+      const last=tr.insertCell();last.textContent=state;last.className=ok?"yes":"no";
+    }
+  });
+  byId("pass").textContent=count+" of 69";
+  byId("strong").textContent=cap!=="none"&&+cap<=321?
+    "A sharper proof covers every split of 137 at this cap, even before either update.":
+    "The sharper proof for 137 requires a supplied cap of 321 or lower.";
+  const n=labels.size,k=Math.ceil(Math.log2(n));
+  byId("bits").textContent=k+" extra "+(k===1?"bit":"bits")+" for later";
+  byId("why").textContent="With the total and this cap visible, the 69 splits have "+n+" distinct "+(n===1?"pattern":"patterns")+" of answers across all possible future tightenings. A sender preserving OneTotal for every such choice needs "+k+" extra "+(k===1?"bit":"bits")+".";
+}
+for(const c of inputs)c.addEventListener("input",draw);
+choices.forEach(b=>b.addEventListener("click",()=>{
+  byId("p").value=b.dataset.p;byId("d").value=b.dataset.d;draw();
+}));
+draw();
+</script>
+</body>
+</html>
