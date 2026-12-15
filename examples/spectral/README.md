@@ -107,6 +107,10 @@ lake env lean -o .lake/build/lib/lean/examples/spectral/Contact.olean examples/s
 lake env lean examples/spectral/Audit.lean
 ~~~
 
-## Open
+## Two layers
+
+[The next chapter](../../openai-math/spectral-height/README.md) answers the first question below for order two. Whole-slot panels can lose the entire four-contact budget. Keeping every proper layer profile reduces the sharp gap to one contact. [Try it](../../openai-math/spectral-height/index.html).
+
+## Original questions
 
 Does a sharper diameter than the pair budget hold when some slots have order greater than one? Which extra reading would recover the last sign without saving the full list of coordinates?

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>When the sixth layer speaks · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f8f5ea;--ink:#183937;--muted:#446460;--pine:#0a6658;--light:#dcece2;--rust:#984117;--orange:#f9e2cd;--line:#c4d4c8;--card:#fffefa}
+body{background:var(--page);color:var(--ink);margin:0;font:16px/1.45 system-ui,sans-serif}
+main{max-width:990px;padding:20px clamp(14px,4vw,42px) 34px;margin:auto}
+header,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0 15px;font-size:.9rem}
+footer{border-bottom:none;border-top:1px solid var(--line);padding-top:14px;margin-top:21px}a{color:var(--pine);text-underline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font:normal 2rem/1.04 Georgia,serif;letter-spacing:-.034em}
+h1{font-size:clamp(2.32rem,6vw,4.4rem);margin:20px 0 12px}small,.tag{font-weight:680;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+p{max-width:75ch}.tabs{gap:8px;justify-content:flex-start;margin:18px 0 14px}
+button{cursor:pointer;background:var(--card);font:inherit;min-height:44px;padding:7px 13px;color:inherit;border:1px solid #90aca1;border-radius:10px}
+button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:white}
+button:hover{border-color:var(--rust)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d4733f;outline-offset:3px}
+.panel{display:grid;grid-template-columns:1.24fr 1fr;gap:14px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px}
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0 10px}
+.slot{display:grid;gap:5px;text-align:center}
+.slot button{font-size:.9rem;color:var(--muted);border-style:dashed;padding:8px 1px}
+.slot button[aria-pressed=true]{border-style:solid;color:var(--pine);background:var(--light)}
+.slot:last-child button[aria-pressed=true]{color:var(--rust);background:var(--orange);border-color:var(--rust)}
+.slot span{font-size:.82rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem}
+.results{background:#133635;color:#fffdf5;border-radius:18px;padding:20px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 13px}
+.nums output{font:3.5rem/1.02 Georgia,serif;display:block;color:#a1ead3}
+.nums div+div output{color:#ffd1ac}.nums span{font-size:.83rem}
+.results h2{font-size:1.48rem;margin:0 0 6px;color:#ffe3c3}
+.results p{font-size:.92rem;color:#d0e4dc}
+#patterns{margin-top:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0}
+.grid button{padding:6px 0;font:1rem ui-monospace,monospace;letter-spacing:.07em;position:relative}
+.grid button.different{color:var(--rust);border-color:#d49467;background:var(--orange);font-weight:bold}
+.grid button.chosen{outline:2px solid var(--pine);outline-offset:1px}
+#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 5px}
+#maps h3{font-weight:550;font-size:.87rem;text-align:center;margin:0}
+#count{color:var(--rust);font-weight:650}
+details{margin-top:17px;font-size:.95rem}summary{cursor:pointer;font-weight:650;color:var(--pine)}
+details p{margin-top:9px;overflow-wrap:anywhere}
+@media(max-width:700px){
+.panel{grid-template-columns:1fr}.card,.results{padding:15px}
+#maps{gap:10px}.grid{gap:5px}.grid button{font-size:.85rem}.nums output{font-size:2.9rem}
+.tabs button{flex:1;font-size:.95rem;padding:7px 6px}.tag{font-size:.68rem}
+}
+@media(max-width:570px){#maps{grid-template-columns:1fr;gap:3px}.grid{grid-template-columns:repeat(3,1fr);gap:7px}.grid button{font-size:1rem}#maps h3{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../examples/index.html">← Lean PEACHES</a><small>Spectral height　/　17</small></header>
+<h1>When the sixth layer speaks</h1>
+<p>Three slots can each give two readings in order. Can two lists of slopes agree every time you leave something out, then disagree when you read everything?</p>
+<div class="tabs" role="group" aria-label="Choose histories">
+<button id="whole">Hide a whole slot</button><button id="last">Hide the last layer</button>
+</div>
+<div class="panel">
+<section class="card">
+<div class="row"><strong id="selected"></strong><button id="all">Read all six</button></div>
+<div class="rack" id="slots"></div>
+<p class="note">Tap a layer to add or remove it. The second needs the first. Removing the first clears both.</p>
+</section>
+<section class="results" aria-live="polite" aria-atomic="true">
+<div class="tag">Weighted pivot sums</div>
+<div class="nums"><div><span>List A</span><output id="a"></output></div><div><span>List B</span><output id="b"></output></div></div>
+<h2 id="verdict"></h2>
+<p id="why"></p>
+</section>
+</div>
+<section class="card" id="patterns">
+<div class="row"><strong>Every legal reading</strong><span id="count"></span></div>
+<p class="note">Each digit counts layers in one slot. 221 means two, two, one. Copper marks a difference. Pick any triple.</p>
+<div id="maps"></div>
+</section>
+<details><summary>What changed between the lists?</summary>
+<p id="source"></p>
+<p>The displayed values are weighted pivot sums per unit of base mass in units of log(17)/289. The first two slots have weight 17 on each contact. Contacts with the last slot have weight 1. For counts a, b, c, List A gives 17ab + (a+b)c.</p>
+<p id="rule"></p>
+<p>The display evaluates the derived formulas. It does not construct a period ring or check a proof. The companion note gives the hypotheses, algebra and scope.</p>
+</details>
+<footer><a href="README.md">Read the derivation</a><a href="DoubleContact.lean">Lean checks</a><a href="check_layers.py">Exact arithmetic</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const cards=[],slots=[];
+let kind="last", counts=[2,2,1];
+function totals([a,b,c]){
+  const first=17*a*b+(a+b)*c;
+  const gap=kind==="whole"?c*Math.max(a+b-2,0):Number(a+b+c===6);
+  return [first,first-gap];
+}
+function render(){
+  const [a,b]=totals(counts),delta=a-b;
+  const full=counts.every(n=>n===2);
+  const allSlots=counts.every(n=>n>0);
+  for(const tab of ["whole","last"])el(tab).setAttribute("aria-pressed",String(tab===kind));
+  el("selected").textContent=counts.reduce((s,n)=>s+n,0)+" of 6 layers";
+  for(const {button,i,h} of slots){
+    const on=counts[i]>=h;
+    button.setAttribute("aria-pressed",String(on));
+    button.setAttribute("aria-label","Slot "+i+", layer "+h);
+    button.textContent=(on?"✓ ":"+ ")+"Layer "+h;
+  }
+  el("a").textContent=a;el("b").textContent=b;
+  el("verdict").textContent=delta===0?"The totals agree.":delta===1?"One unit apart.":delta+" units apart.";
+  el("why").textContent=kind==="last"?
+    (full?"One power of 17 disappears only on the final layer. Drop any top layer and the gap closes.":"Every smaller reading agrees, even with five layers. Add the missing layers to expose the difference."):
+    (!allSlots?"An entire slot is absent. No pair can see the sign.":delta===0?"The last slot still sees too few earlier conditions. Try 221.":full?"All four contacts in the missing pair can matter. Try 221 to see why a five-layer reader can already tell.":"The sign is already visible. The other construction hides it until every slot has both layers.");
+  el("source").textContent=kind==="whole"?
+    "The first two slopes are 83,810 and 167,331. The last is +289 or −289. Its difference has exactly two factors of 17.":
+    "The first slopes are 2 × 17⁴ and 3 × 17⁴. The final one is 17⁴ times one of two conjugate roots of X³⁴ + 272 X¹⁷ − 18. Their ordinary heights agree. The first-order lifts differ at the chosen place.";
+  el("rule").textContent=kind==="whole"?
+    "List B caps the earlier count at 2 in the last term. Its total is 17ab + min(a+b, 2)c.":
+    "For List B the second layer of the last slot can count at most three earlier conditions. It changes the result exactly at 222.";
+  let changed=0;
+  for(const {q,btn} of cards){
+    const [x,y]=totals(q), active=counts.every((n,i)=>q[i]===n);
+    btn.classList.toggle("different",x!==y);btn.classList.toggle("chosen",active);
+    if(x!==y)changed++;
+    btn.setAttribute("aria-label",q.join(", ")+". Scores "+x+" and "+y);
+    btn.setAttribute("aria-current",String(active));
+    btn.textContent=q.join("")+(x!==y?" ≠":" =");
+  }
+  el("count").textContent=changed+" of 27 differ";
+}
+for(let i=0;i<3;i++){
+  const s=document.createElement("div");s.className="slot";
+  s.innerHTML="<span>Slot "+i+"</span>";
+  for(const h of [2,1]){
+    const button=document.createElement("button");
+    button.onclick=()=>{counts[i]=counts[i]>=h?h-1:h;render()};
+    slots.push({button,i,h});s.append(button);
+  }
+  el("slots").append(s);
+}
+for(let c=0;c<3;c++){
+  const col=document.createElement("div"),grid=document.createElement("div");
+  col.innerHTML="<h3>Last slot · "+c+(c===1?" layer":" layers")+"</h3>";
+  grid.className="grid";col.append(grid);el("maps").append(col);
+  for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+    const q=[a,b,c],btn=document.createElement("button");
+    btn.id="m"+q.join("");btn.onclick=()=>{counts=q.slice();render()};
+    cards.push({q,btn});grid.append(btn);
+  }
+}
+for(const k of ["whole","last"])el(k).onclick=()=>{kind=k;render()};
+el("all").onclick=()=>{counts=[2,2,2];render()};
+render();
+</script></body></html>
