@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can you name both? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f37;--pine:#086551;--blue:#255a9a;--red:#9e3922;--muted:#496160;--rule:#c4d2cd}
+body{margin:0;background:#f7f4e9;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:23px clamp(14px,4vw,44px) 42px}
+header,footer,.line,.controls,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px}header{padding-bottom:14px;border-bottom:1px solid #94a9a6}
+header b{font-size:17px}a{color:var(--pine);text-underline-offset:3px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;font-weight:normal;margin:0}
+h1{font-size:clamp(37px,5vw,56px);letter-spacing:-.045em;margin:24px 0 12px}
+h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.025em}
+p{max-width:77ch;color:var(--muted);margin:8px 0 0}
+.intro{font-size:17px}
+button,select{font:inherit;border-radius:8px;background:#fffef9;border:1px solid #9aaca7;min-height:40px;color:inherit;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#15525b}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ca623a;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+.controls{margin-top:19px;gap:12px 23px}
+label{font-weight:650;font-size:15px}label span{margin-right:7px}
+input[type=range]{flex:1;min-width:115px;accent-color:var(--pine)}
+output{display:inline-block;min-width:45px;text-align:center;border-radius:8px;color:#fff;background:var(--pine);font-weight:700;padding:4px}
+nav{gap:6px;justify-content:start;margin:12px 0 19px}
+nav button{font-size:14px;border-radius:23px;padding:6px 14px}
+.panel{border-radius:17px;background:#fffef9;border:1px solid var(--rule);padding:clamp(14px,2.7vw,25px)}
+.label{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--pine);margin-bottom:10px}
+.chart{display:grid;grid-template-columns:124px 1fr;align-items:center;gap:8px;margin:22px 0 4px;font-size:14px}
+.track{display:flex;position:relative;gap:1px}
+.track i{height:20px;flex:1;background:#f2ded2;border-radius:2px}
+.track .on{background:var(--pine)}
+#now .on{background:var(--blue)}
+#whole .on{background:var(--ink)}.track .chosen{outline:2px solid #d75725;outline-offset:1px;z-index:2}
+.scale{position:relative;height:20px;font-size:12px;color:var(--muted)}
+.scale span{position:absolute;transform:translateX(-50%)}
+.legend{font-size:14px;color:var(--muted);margin-top:10px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2ded2;margin:0 4px 0 10px}
+#status{color:#153a3e;margin-top:14px;min-height:2.8em}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.facts{background:#14353b;color:#fffbed;display:flex;flex-direction:column;gap:10px}
+.facts .label{color:#afe5cb;margin-bottom:0}
+.facts p{color:#d6e6e1;margin:0}.facts h2{color:#ffca97}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}
+.result>div{border-top:1px solid #688681;padding-top:9px}
+.result b{display:block;font:normal 30px/1 Georgia,serif;margin-bottom:6px}
+.result small{line-height:1.3;display:block;color:#d7e9e5}
+#obs{width:100%;max-width:100%;margin-top:8px;font-size:15px}
+#names{font-size:14px;margin:12px 0;line-height:1.7}
+#names b{color:var(--ink)}#names div{border-bottom:1px solid #dadfd6;padding:3px 0}
+#focus{min-width:0}#focus p{font-size:15px}
+details{margin:18px 0 10px;border-top:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:650}
+#pairs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#pairs span{border:1px solid var(--rule);padding:4px 8px;border-radius:7px;font-size:14px;background:white}
+#pairs span.past{color:#6a5750;background:#f7ebdf}
+@media(max-width:700px){.group{grid-template-columns:1fr}.chart{grid-template-columns:76px 1fr;font-size:13px}.track{gap:0}.track i{border-radius:0}.scale span{font-size:11px}nav button{min-height:36px;padding:6px 11px}.intro{font-size:16px}.controls{gap:10px 12px}.line{gap:7px}.scale .minor{display:none}main{padding-top:13px}.controls label{font-size:14px}}
+</style>
+<main>
+<header><b>🍑 Lean PEACHES</b><a href="triangle.html">The three-prime triangle</a></header>
+<h1>When can you name both?</h1>
+<p class="intro">The observer sees three signs and two scheduled requests, including silence. With all sheets free to change, no pattern identifies the whole trip at 18. At 21, two do.</p>
+<div class="controls">
+<label for="step">Maximum move <output id="limit" for="step"></output></label>
+<input type="range" min="0" max="107" id="step" value="21">
+<label><span>Sheets allowed to change</span><select id="sheet"><option>0</option><option>1</option><option>2</option><option selected>3</option></select></label>
+</div>
+<nav aria-label="Try a limit and its example">
+<button data-n="0">At rest</button><button data-n="1">One step</button><button data-n="6">Six again</button><button data-n="9">Two starts</button><button data-n="18">The gap</button><button data-n="21">Return at 21</button><button data-n="43">43</button><button data-n="48">48</button>
+</nav>
+<section class="panel">
+<div class="label">Across every possible observation</div>
+<h2>Can any pattern give just one answer?</h2>
+<div class="chart" role="img" id="chart">
+<span>Earlier</span><div class="track" id="then"></div>
+<span>Current</span><div class="track" id="now"></div>
+<span>Both visits</span><div class="track" id="whole"></div>
+<span>Move</span><div class="scale" id="scale"></div>
+</div>
+<div class="legend">Dark squares mean yes.<span class="key"></span>Pale means none. The outline marks your limit.</div>
+<p id="status" aria-live="polite"></p>
+</section>
+<div class="group">
+<section class="panel facts">
+<div class="label">The current source</div>
+<h2 id="total"></h2>
+<div class="result"><div><b id="kept"></b><small>Of the original six retained</small></div><div><b id="born"></b><small>From new patterns</small></div><div><b id="full"></b><small>Patterns fixing both visits</small></div></div>
+<p id="detail"></p><p id="reason"></p>
+</section>
+<section id="focus" class="panel">
+<div class="label">One observation at a time</div>
+<label for="obs">Signs · first request → second request</label>
+<select id="obs"></select>
+<div id="names"></div>
+<p id="explain"></p>
+</section>
+</div>
+<details id="show">
+<summary>Inspect the histories behind this observation</summary>
+<p>Each pair shows the earlier and current number, the distance moved and the number of changed sheets. Pale pairs exceed at least one limit.</p>
+<div id="pairs"></div>
+</details>
+<details><summary>How are the patterns made?</summary>
+<p>Each source is a number from 1 to 108 divisible by none of 7, 11 and 19. Its sign at a prime is positive when it is a square there. Both visits must have the same signs. The page tests every possible pair. The two limits apply together to the same pair.</p>
+<p>On sheet p, column x counts dots satisfying y² = x³ − d²x modulo p. Original sheets agree exactly when their d² remainders agree. On a tied desk the question is Seven for a particular pair of sign triples and Green otherwise. A few other desks ask Green on a schedule. Here silence is observed explicitly.</p>
+<p>The controls are assumptions for a finite exercise. They do not establish a real-world bound or permission to link visits. Choose a preset to restore all three sheets. The chart’s final square combines 48 through 107 because its yes/no verdicts agree there. The number of fitting histories can still change.</p>
+</details>
+<footer><span>Enumerated locally · No network requests</span><a href="CHANGE.md">Questions, proof and replay</a></footer>
+<noscript>See CHANGE.md for the pencil calculation.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const primes=[7,11,19], labels=['then','now','whole'];
+const possible=(n,p)=>Array.from({length:p},(_,j)=>j*j%p).includes(n%p);
+const groups=new Map(), all=[], records=new Map();
+for(let d=1;d<=108;d++){
+ if(primes.some(p=>d%p===0))continue;
+ const signs=primes.map(p=>possible(d,p)?'+':'−').join('');
+ const squares=primes.map(p=>d*d%p), key=squares.join(',');
+ if(!groups.has(key))groups.set(key,[]);
+ const item={d,signs,squares};all.push(item);groups.get(key).push(item);
+}
+for(const g of groups.values())for(const x of g){
+ const seven=g.some(i=>i.signs==='+−−')&&g.some(i=>i.signs==='−−+');
+ const call=extra=>g.length===2?(seven?'Seven':'Green'):extra.includes(x.d)?'Green':'Silence';
+ x.first=call([2,30]);x.second=call([8,43]);
+}
+const nameOf=(i,j)=>i.signs+'   '+i.first+' → '+j.second;
+for(const i of all)for(const j of all)if(i.signs===j.signs){
+ const name=nameOf(i,j);
+ if(!records.has(name))records.set(name,[]);
+ const price=i.squares.filter((v,k)=>v!==j.squares[k]).length;
+ records.get(name).push({a:i.d,b:j.d,cost:Math.abs(i.d-j.d),price});
+}
+for(const key of [...records.keys()].sort())$('obs').add(new Option(key,key));
+for(const list of records.values())list.sort((a,b)=>a.cost-b.cost||a.a-b.a||a.b-b.b);
+const targets={0:[29,29],1:[50,51],6:[29,29],9:[30,30],18:[29,50],21:[29,50],43:[29,50],48:[29,50]};
+const unique=(xs,field)=>new Set(xs.map(z=>z[field])).size===1;
+const summaries=Array.from({length:4},(_,h)=>Array.from({length:108},(_,n)=>{
+ const r={then:0,now:0,whole:0,kept:0,total:0,num:0};
+ for(const list of records.values()){
+   const xs=list.filter(p=>p.price<=h&&p.cost<=n);
+   if(!xs.length)continue;
+   r.num++;r.total+=xs.length;r.then+=unique(xs,'a');r.whole+=xs.length===1;
+   if(unique(xs,'b')){r.now++;r.kept+=list[0].cost===0}
+ }
+ return r;
+}));
+$('scale').innerHTML=[0,9,18,21,30,43,48].map(t=>'<span class="'+(t===18?'minor':'')+'" style="left:'+((t+.5)/49*100)+'%">'+t+(t===48?'+':'')+'</span>').join('');
+function update(){
+ const n=+$('step').value,h=+$('sheet').value,r=summaries[h][n];
+ $('limit').value=n;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',h===3&&+b.dataset.n===n));
+ for(const key of labels)$(key).innerHTML=summaries[h].slice(0,49).map((t,i)=>'<i class="'+(t[key]?'on':'')+(i===Math.min(48,n)?' chosen':'')+'" title="Move '+i+' · '+(t[key]?'yes':'none')+'"></i>').join('');
+ const text=r.then+' patterns fix the earlier source, '+r.now+' fix the current one and '+r.whole+' fix the whole trip.';
+ $('chart').setAttribute('aria-label',text);$('status').textContent=text;
+ $('total').textContent=r.now+' exact '+(r.now===1?'answer':'answers')+' across '+r.num+' patterns';
+ $('kept').textContent=r.kept+' / 6';$('born').textContent=r.now-r.kept;$('full').textContent=r.whole;
+ $('detail').textContent=r.total+' histories fit. At rest there are 80 histories and 21 patterns.';
+ $('reason').textContent=h<3?'At least one sheet stays unchanged. The two Green requests with +−+ always pin down 39 → 39.':
+   n<3?'A new pattern can name a source without changing any old answer.':
+   n===6?'Six again. Only 30 survives from the original six. The other five come from new patterns.':
+   n<18?'Earlier and current are different questions. A second path can share the same ending.':
+   n<21?'Every possible pattern admits multiple histories. Two new patterns are still out of reach.':
+   n<43?'At 21, Green → Seven and Seven → Green first appear with +−−. Neither was possible at 20.':
+   n<48?'Only Green → Seven with +−− can still determine a starting number. No pattern fixes an ending.':
+   'Every reachable pattern now leaves both endpoints open.';
+ const list=records.get($('obs').value), budget=list.filter(p=>p.price<=h), fits=budget.filter(p=>p.cost<=n);
+ const values=k=>[...new Set(fits.map(x=>x[k]))].sort((a,b)=>a-b).join(', ')||'No match';
+ $('names').innerHTML='<div><b>Earlier</b>　'+values('a')+'</div><div><b>Current</b>　'+values('b')+'</div><div><b>Histories</b>　'+fits.length+'</div>';
+ const one=budget[0],alt=one&&budget.find(x=>x.b!==one.b);
+ $('explain').textContent=!one?'No path fits the sheet limit.':!fits.length?'This observation first fits at move '+one.cost+'.':
+ 'First path '+one.a+' → '+one.b+' costs '+one.cost+'. '+(alt?'A different ending first fits at '+alt.cost+' via '+alt.a+' → '+alt.b+'.':'No different ending fits the sheet limit.');
+ $('pairs').innerHTML=list.map(x=>'<span class="'+(x.cost<=n&&x.price<=h?'':'past')+'">'+x.a+' → '+x.b+' · move '+x.cost+' · sheets '+x.price+'</span>').join('');
+}
+function preset(n){
+ const [a,b]=targets[n],at=d=>all.find(t=>t.d===d);
+ $('obs').value=nameOf(at(a),at(b));$('step').value=n;$('sheet').value=3;update();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>preset(+b.dataset.n));
+$('step').oninput=$('sheet').onchange=$('obs').onchange=update;
+preset(21);
+</script>
+</html>

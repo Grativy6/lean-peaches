@@ -112,4 +112,4 @@ python3 -B examples/two-primes/visits.py | python3 -B "$CLEAN/reveal.py" - secon
 
 ## Unresolved
 
-How much of the six-case result survives if only some changes of source between visits are possible? Can a sequence of individually adequate questions preserve a common alternative as the admitted sources change?
+The [movement chapter](CHANGE.md) follows all six cases under limits on the absolute move and number of changed rows. Can a sequence of individually adequate questions preserve a common alternative as the admitted sources change?
