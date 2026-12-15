@@ -1,0 +1,167 @@
+{
+  "chapter": "The distance behind 54",
+  "revision": 1,
+  "origin": "Hearthline Room B for the Prime Workshop. Two fixed menus, one chosen question and shortcuts of the starting list.",
+  "entries": [
+    {
+      "key": "geometry.stop",
+      "question": "If the trip stops now, which prices matter?",
+      "given": "Start from either Green for free. Pay one symmetric fare to Quiet. Ask a fixed question about that stop at every budget.",
+      "answer": "A least fare and the least fare for a different answer suffice. If there is no rival the cheapest row suffices.",
+      "limit": "This only decides feasibility, a forced answer or openness. It does not recover all candidates.",
+      "declaration": "CleanPeaches.FirstDifferent.preserves",
+      "source": "examples/two-primes/distance/README.md",
+      "route": {
+        "guard_origin": "supplied",
+        "guard": "Use the completed trip with no further visits.",
+        "reopen": "Recompute when the trip can continue."
+      },
+      "tags": [
+        "budget",
+        "verdict",
+        "original"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.price",
+      "question": "Which later costs does the far end have to remember?",
+      "given": "Subtract the least crossing price from every edge of a symmetric two-Green table. Let s be the cheapest excess at the far end, K the cheapest two-leg crossing to the cheap end.",
+      "answer": "For t more changes from the far end the excess is min(t × s, K). The crossing can be decisive outside the interval.",
+      "limit": "The calculation prices switches only. Later repeated calls contract for a metric with free stays.",
+      "declaration": "PrimeWorkshop.Green.Desk.from_right",
+      "source": "examples/two-primes/distance/PRICES.md#what-the-far-end-can-do",
+      "route": {
+        "guard_origin": "derived",
+        "guard": "Free shuttling at the cheapest end and K ≥ s cover t = 0 and 1.",
+        "reopen": "Redo the recurrence if direction matters or returning to a stop costs extra."
+      },
+      "tags": [
+        "price",
+        "bridge",
+        "switches"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.line",
+      "question": "When does the saved pair first mislead on the ordered line?",
+      "given": "On the ordered seven-name line measure a from 10 to 13, b from 90 to 94, c from 10 to 40 and D from 10 to 94. Assume 0 < a < b < c. Ask for the second label.",
+      "answer": "If 2c < D the first bad switch count is floor(2(c−a)/(b−a)). Otherwise the pair 13 and 90 is safe.",
+      "limit": "The labels stand for ordered positions. Travel costs actual distance.",
+      "declaration": "PrimeWorkshop.Green.Line.criterion",
+      "source": "examples/two-primes/distance/README.md#the-midpoint-rule",
+      "route": {
+        "guard_origin": "derived",
+        "guard": "A rival detour must beat both the crossing to the left and the shuttle on the right. Ties are safe.",
+        "reopen": "Use the price table if an omitted stop crosses an end."
+      },
+      "tags": [
+        "midpoint",
+        "geometry",
+        "floor"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.laps",
+      "question": "Can unchanged prime readings change when we need a third trip?",
+      "given": "Hold 10, 13, 90 and 94 fixed. Lift 40, 41 and 52 independently by nonnegative multiples of 1463. Keep the two original menus.",
+      "answer": "54 if 40 stays. 56 if 40 moves and 41 stays. Never if both move. The lift of 52 does not matter.",
+      "limit": "This is a roster of selected representatives. A higher source cap could admit other points.",
+      "declaration": "PrimeWorkshop.Green.Shift.curve",
+      "source": "examples/two-primes/distance/README.md#change-one-number",
+      "route": {
+        "guard_origin": "supplied",
+        "guard": "Use those seven representatives and retain the original target and the full future menus.",
+        "reopen": "Check the observation rule and recalculate if other stops can enter."
+      },
+      "tags": [
+        "primes",
+        "shifts",
+        "signal"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.whether",
+      "question": "How many measurements decide whether the pair ever fails?",
+      "given": "The seven labels retain their order and remainders modulo 1463. Assume the strict gap promise 0 < a < b < c. Probes report exact pairwise distances.",
+      "answer": "Two in the worst case. Compare the distances from 40 to 10 and from 40 to 94. A single probe may leave the midpoint comparison ambiguous.",
+      "limit": "A direct comparison oracle changes the price of this question.",
+      "declaration": "PrimeWorkshop.Green.Laps.one_fails",
+      "source": "examples/two-primes/distance/PROBES.md#two-questions-two-prices",
+      "route": {
+        "guard_origin": "supplied",
+        "guard": "The public observations are fixed and individual lap numbers are unknown.",
+        "reopen": "Reprice the problem if locations are known or probes can return functions of several distances."
+      },
+      "tags": [
+        "probes",
+        "whether",
+        "lower"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.when",
+      "question": "How many measurements recover the first failure, including never?",
+      "given": "The same ordered seven labels have a < b < c as in the midpoint rule and independent unknown lap counts. Each measurement gives one exact pairwise distance.",
+      "answer": "Four in the worst case. Connecting 10, 13, 40, 90 and 94 suffices. On the eight-switch line three measurements always leave another answer possible.",
+      "limit": "The hard line witnesses a worst case. A reader can sometimes finish earlier.",
+      "declaration": "PrimeWorkshop.Green.Laps.three_with_signals",
+      "source": "examples/two-primes/distance/PROBES.md#why-fewer-can-fail",
+      "route": {
+        "guard_origin": "derived",
+        "guard": "An unconnected relevant piece can move together on the challenge line while keeping all measured distances.",
+        "reopen": "New relative-position constraints may disallow a required movement."
+      },
+      "tags": [
+        "probes",
+        "when",
+        "cuts"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.save",
+      "question": "How much can I save before hearing more requests?",
+      "given": "There are m Green stops and a nonempty Quiet menu. Charges are symmetric natural crossing prices. Keep one fixed question about the Quiet stop at visit two.",
+      "answer": "Keep the cheapest row and a cheapest different-answer return for each Green. At most m+1 original rows suffice.",
+      "limit": "Only the starting list is shortened. The same choices of later visits must remain.",
+      "declaration": "PrimeWorkshop.Many.Board.preserves",
+      "source": "examples/two-primes/distance/GROWING.md#one-rival-for-each-way-out",
+      "route": {
+        "guard_origin": "supplied",
+        "guard": "All trips have access to the same later menus.",
+        "reopen": "Recheck if a source leaves, a question changes or future options depend on history."
+      },
+      "tags": [
+        "witness",
+        "menu",
+        "costs"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    },
+    {
+      "key": "geometry.sharp",
+      "question": "Can even a yes-or-no question need m+1 rows?",
+      "given": "Count retained original Quiet starting rows and ask whether the second stop is even. The future may include any number of changes at any total budget.",
+      "answer": "Yes. One forced odd and a different forced even rival for each Green suffice to attain the bound, using three original prime signals.",
+      "limit": "The claim counts real rows. It gives no lower bound on other ways to encode the result.",
+      "declaration": "PrimeWorkshop.Blocks.sharp",
+      "source": "examples/two-primes/distance/GROWING.md#as-many-as-you-please",
+      "route": {
+        "guard_origin": "derived",
+        "guard": "At test j the excess cost for even rival k in its group is 5852(k−j)² over budget. Jumps between groups exceed the budget.",
+        "reopen": "If costs or the allowed continuation lengths change, check every forced witness again."
+      },
+      "tags": [
+        "parity",
+        "sharp",
+        "growing"
+      ],
+      "evidence": "See examples/two-primes/distance/MAP.md for Lean sources, companion declarations and independent checks. Lookup reports this record without replaying the proof."
+    }
+  ]
+}

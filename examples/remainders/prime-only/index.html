@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the sixth tile · Room A</title>
+<style>
+:root{--ink:#142f43;--blue:#25488c;--green:#006958;--orange:#a3401d;--rule:#becfc9;--sub:#445e68;--panel:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:26px 24px 38px}
+header,footer,nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+header,.line{justify-content:space-between}header,.cap{text-transform:uppercase;color:var(--blue);font-size:.75rem;letter-spacing:.11em;font-weight:700}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.25rem,6vw,3.7rem)/1.09 Georgia,serif;margin:18px 0 12px;letter-spacing:-.04em}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:4px 0 7px}.lead{font-size:1.12rem;max-width:740px}
+.dim,footer{font-size:.92rem;color:var(--sub)}.panel,details{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;border-radius:14px}
+nav{margin:18px 0 12px;gap:6px}
+button{font:inherit;min-height:44px;border-radius:9px;background:var(--panel);color:inherit;cursor:pointer;border:1px solid #8a9c9d;font-weight:610;padding:7px 12px}
+button:hover{box-shadow:0 2px 6px #16394d22}button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}nav button{flex:auto;font-size:.94rem}
+:focus-visible{outline:3px solid #d16b14;outline-offset:3px}
+#sequence{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:9px 0 12px}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:start;position:relative}
+.row:first-child:after{content:"";position:absolute;top:3px;bottom:0;right:-13px;border-right:2px dashed #8a9c9d}
+.tile{text-align:center;font-weight:570}.tile span{font-size:.83rem;color:var(--sub);display:block}
+.tile button,.tile b{background:var(--c);border:none;color:white;display:block;font-size:1.6rem;padding:6px 0;margin:5px 0;width:100%;border-radius:8px;font-variant-numeric:tabular-nums}
+.tile b{font-weight:610}.tile i{height:20px;display:block;font:650 .77rem/1.5 system-ui,sans-serif;color:var(--blue)}
+.tile[data-color="0"]{--c:#264d96}.tile[data-color="1"]{--c:#00705a}.tile[data-color="2"]{--c:#94401c}.tile[data-color="3"]{--c:#6d438c}
+.tile.mark i{color:var(--orange)}.tile.mark b,.tile.mark button{outline:3px solid #ca7435;outline-offset:2px}
+.stats,.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pass{color:var(--green)}.fail{color:var(--orange)}
+#why{background:#153a4c;color:white;border-radius:14px;padding:18px 20px}#why .cap{color:#9fe3d1}
+.lists div{background:#ffffff14;border:1px solid #ffffff35;padding:10px 13px;border-radius:9px}
+.lists strong{display:block;font-size:1.13rem;color:#caf7e9}#reason{max-width:75ch}
+details{margin-top:14px}summary{font-weight:670;color:var(--blue);cursor:pointer}details p{margin-top:9px}footer{margin-top:17px}
+@media(max-width:730px){main{padding:16px 13px 30px}#sequence{grid-template-columns:1fr;gap:10px}.row:first-child:after{border-right:0;border-bottom:2px dashed #8a9c9d;bottom:-6px;left:0;right:0;top:auto}
+.panel,details,#why{padding:13px}.tile button,.tile b{font-size:1.35rem}.line{gap:3px 12px}.tile i{height:17px}.stats,.lists{gap:7px}
+.dim,.stats p{font-size:.86rem}.stats .panel{padding:12px 10px}header,.cap{font-size:.7rem;letter-spacing:.05em}.lead{font-size:1rem}.lists div{padding:8px}.lists strong{font-size:1rem}}
+@media(max-width:445px){.stats,.lists{grid-template-columns:1fr}.stats h2{font-size:1.35rem;margin:3px 0}h1{font-size:2.04rem}nav button{font-size:.86rem;padding:7px 9px}.row{gap:4px}.tile i{font-size:.68rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../index.html">Lean PEACHES · Room A</a><span>Remainder questions</span></header>
+<h1>After the sixth tile</h1>
+<p class="lead">Someone saved which prime remainders were forced. Can you tell whether a list of numbers would all get the same label? Try the first six numbers. Then let the pattern repeat.</p>
+<noscript><a href="README.md">Pencil test and explanation</a></noscript>
+<nav id="presets" aria-label="Patterns"><button>Try 012310</button><button>Change the last tile</button><button>Rename the labels</button><button>Odd or even</button></nav>
+<section class="panel">
+<div class="line"><span class="cap">Input above · label below</span><span class="dim">Pattern <strong id="word"></strong></span></div>
+<div id="sequence"><div class="row" id="edit"></div><div class="row" id="copy"></div></div>
+<p class="dim">Tap a label under 0 through 5 to change it. The next six follow automatically. In a failed test, “keep” marks the original pair and “add” marks the extra number.</p>
+</section>
+<div aria-live="polite">
+<div class="stats">
+<section class="panel"><div class="cap">Only inputs 0 through 5</div><h2 id="first"></h2><p id="finite"></p></section>
+<section class="panel"><div class="cap">Every natural input</div><h2 id="every"></h2><p id="period"></p></section>
+</div>
+<section id="why"><div class="cap">Check by hand</div><h2 id="heading"></h2><div class="lists" id="compare"></div><p id="reason"></p></section>
+</div>
+<details><summary>What could a prime tell us?</summary>
+<p>Take each number’s remainder at a prime, say 5. If every number gives the same remainder, save that remainder. Otherwise record “open”. Keep the empty list separate. We give the reader these decisions for every prime.</p>
+<p>On the starting pattern, 0 and 5 agree on their label and their remainder at 5. Let the pattern repeat and 6 has that same label too. A check of the first six positions could never try 5 and 6 together.</p>
+<p>Of 4,096 patterns on these four labels, 160 always work. Another 24 pass every first-block test and fail when repeated. Those 24 are exactly the consistent renamings of the starting pattern.</p>
+</details>
+<footer><a href="README.md">Read the examples</a><a href="PROOF.md">Proof and limits</a><a href="check.py">Offline checker</a><a href="questions.json">CLEAN questions</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const presets=['012310','012312','231032','010101'];
+let word=presets[0];
+const xs=[0,1,2,3,4,5],label=n=>word[n%6];
+const firstSix=w=>{
+ const seen=new Map();
+ for(let mask=0;mask<64;mask++){
+   const inputs=xs.filter(i=>mask&(1<<i));
+   const old=[2,3,5,7].map(p=>inputs.length===0?'empty':inputs.every(i=>i%p===inputs[0]%p)?inputs[0]%p:'open').join('/');
+   const next=inputs.length===0?'empty':inputs.every(i=>w[i]===w[inputs[0]])?w[inputs[0]]:'open';
+   if(seen.has(old)&&seen.get(old)!==next)return false;
+   seen.set(old,next);
+ }
+ return true;
+};
+function explain(){
+ const rules=[];
+ for(const c of new Set(word)){
+   const marks=xs.filter(i=>label(i)===c);
+   const [gap,a]=marks.map((x,i)=>[(marks[i+1]??marks[0]+6)-x,x]).sort((r,t)=>r[0]-t[0]||r[1]-t[1])[0];
+   const primes=[2,3,5].filter(p=>gap%p===0);
+   const step=primes.reduce((x,y)=>x*y,1);
+   for(let z=a+step;z<=a+6;z+=step)if(label(z)!==c)return {a,b:a+gap,z,primes};
+   rules.push([c,primes.map(p=>a%p+' mod '+p).join(' and ')||'any nonempty list']);
+ }
+ return {rules};
+}
+function tile(y){
+ const box=document.createElement('div');box.className='tile';box.id='t'+y;
+ const num=document.createElement('span');num.textContent=y;
+ const item=document.createElement(y<6?'button':'b');
+ if(y<6)item.onclick=()=>{word=word.slice(0,y)+((+word[y]+1)%4)+word.slice(y+1);render()};
+ box.append(num,item,document.createElement('i'));el(y<6?'edit':'copy').appendChild(box);
+}
+function status(id,good,title){
+ el(id).textContent=title;el(id).className=good?'pass':'fail';
+}
+function card(label,answer){
+ const box=document.createElement('div'),b=document.createElement('strong');
+ b.textContent=answer;box.append(label,b);el('compare').appendChild(box);
+}
+function render(){
+ const t=explain(),first=firstSix(word),ok=!!t.rules;
+ el('word').textContent=word;
+ [...el('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(word===presets[i])));
+ for(let i=0;i<12;i++){
+   const box=el('t'+i),item=box.children[1];box.dataset.color=label(i);item.textContent=label(i);
+   if(i<6)item.setAttribute('aria-label','Input '+i+', label '+label(i)+'. Change to '+((+label(i)+1)%4));
+   box.classList.toggle('mark',i===t.z);
+   box.lastChild.textContent=i===t.z?'add':i===t.a||i===t.b?'keep':'';
+ }
+ status('first',first,first?'Passes all 64 subsets':'A conflict already');
+ status('every',ok,ok?'Works on every list':first?'Fails on repetition':'Fails on some lists');
+ el('finite').textContent=first?'On this limited set, identical prime answers always give the same label verdict.':'Even before the repeat, two lists with the same prime answers have different label verdicts.';
+ el('period').textContent=ok?'Every group of equal labels can be recognized by fixed prime remainders.':'The reader can get the very same prime answers and still miss a change in labels.';
+ el('compare').replaceChildren();
+ if(ok){
+   el('heading').textContent='How to read the saved answers';
+   for(const [lab,test] of t.rules)card('Forced label '+lab,test);
+   el('reason').textContent='First check that a number fits. A label is forced when every test listed for it is forced. If none qualifies, the label is open.';
+ }else{
+   el('heading').textContent='Add '+t.z+' and compare';
+   card('Inputs '+t.a+', '+t.b,'Forced label '+label(t.a));
+   card('Inputs '+t.a+', '+t.b+', '+t.z,'Open · '+label(t.a)+' and '+label(t.z));
+   const a=t.primes.map(p=>t.a%p+' mod '+p).join(' and ');
+   el('reason').textContent=a?'Both lists force '+a+'. Every other prime is open on both.':'The first two inputs are consecutive, so every prime is already open. Adding another input cannot change that.';
+ }
+}
+for(let i=0;i<12;i++)tile(i);
+[...el('presets').children].forEach((b,i)=>b.onclick=()=>{word=presets[i];render()});render();
+</script>
+</body>
+</html>

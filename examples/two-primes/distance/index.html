@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four threads · Prime Workshop</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#faf7ee,#171e24);--box:light-dark(#fffef9,#202a30);--ink:light-dark(#18303a,#eef1eb);--soft:light-dark(#4d636e,#b9c9ce);--blue:light-dark(#244f96,#98c5ff);--green:light-dark(#00674c,#86dfbf);--warm:light-dark(#974212,#ffb98d);--edge:color-mix(in srgb,var(--ink) 19%,var(--box));--pale:color-mix(in srgb,var(--green) 8%,var(--box))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:clamp(10px,3vw,28px);font-variant-numeric:tabular-nums}
+header,footer,.line,.actions,.key,.choices{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,footer,.line{justify-content:space-between}
+header,footer,.note,small{font-size:14px;color:var(--soft)}
+.hd{font-weight:650;letter-spacing:.09em;font-size:12px;text-transform:uppercase}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,p,h3{margin:0}
+p{max-width:76ch}
+h1,h2{font:500 clamp(32px,5vw,50px)/1.08 Georgia,serif;letter-spacing:-.025em}
+h1{margin:14px 0 7px}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:16px}
+button{font:inherit;font-weight:550;min-height:44px;min-width:44px;border:1px solid var(--edge);background:var(--box);color:var(--ink);padding:7px 11px;border-radius:9px;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:hover:enabled{border-color:var(--green)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{margin:18px 0 11px;background:var(--box);padding:clamp(10px,2vw,21px);border-radius:19px;border:1px solid var(--edge)}
+.play{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(10px,3vw,30px);align-items:center}
+#ring{position:relative;width:min(390px,100%);aspect-ratio:1;margin:auto}
+#ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ring button{position:absolute;width:clamp(44px,7vw,54px);height:clamp(44px,7vw,54px);transform:translate(-50%,-50%);border-radius:50%;padding:0;color:var(--blue);border:1.5px solid currentColor;background:var(--box);font-size:18px}
+#ring .hub{border-radius:12px;color:var(--green);background:var(--pale)}
+#ring button.joined{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 13%,var(--box))}
+#ring button[aria-pressed=true]{background:var(--ink);color:var(--box);border-color:var(--ink)}
+.key{justify-content:center;font-size:14px;color:var(--soft);gap:16px}
+#guide{text-align:center;margin-top:7px;font-size:15px;min-height:22px}
+#thread{color:var(--green)}
+#log{padding:0;margin:9px 0 12px;list-style:none}
+#log li{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--edge);min-height:39px;color:var(--soft)}
+#log li b{color:var(--ink)}
+.cost{color:var(--blue);font-weight:650}
+.actions button{flex:1;font-size:15px}
+#summary{border-top:1px solid var(--edge);padding-top:14px;margin-top:19px}
+.choices{margin:12px 0 5px}
+.choice{background:color-mix(in srgb,var(--blue) 8%,var(--box));border-radius:7px;min-width:42px;text-align:center;color:var(--blue);padding:4px 11px;font-weight:600}
+.loss{color:var(--warm);background:color-mix(in srgb,var(--warm) 9%,var(--box))}
+#summary[data-ok=true] h2{color:var(--green)}
+.closed{color:var(--green)}
+#count{font-size:14px;color:var(--soft)}
+details{border-top:1px solid var(--edge);margin-top:12px}
+details p{font-size:15px;margin:0 0 9px}
+summary{padding:10px 0;min-height:44px;font-weight:550;cursor:pointer}
+table{font-size:15px;border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:7px;border-bottom:1px solid var(--edge)}
+th{font-size:13px;font-weight:550;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+.moved{background:color-mix(in srgb,var(--warm) 10%,var(--box));color:var(--warm)}
+#hint{margin:12px 0 0}
+#show{color:var(--green)}
+#help{font-size:15px;margin-top:10px}
+footer{border-top:1px solid var(--edge);padding-top:13px;margin-top:16px}
+@media(max-width:670px){.play{grid-template-columns:1fr;gap:19px}#ring{max-width:310px}#ring button{font-size:16px}#log{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#log li{font-size:14px}#guide{font-size:14px}#summary{margin-top:14px}.actions{gap:6px}.actions button{font-size:14px;padding:6px 5px}th,td{padding:6px 2px}table{font-size:14px}}
+@media(max-width:360px){#log{grid-template-columns:1fr}.line{gap:4px}}
+</style>
+</head>
+<body><main>
+<header><span class="hd">Room B &nbsp; / &nbsp; Prime workshop</span><a href="TRY.md">The pencil test</a></header>
+<h1>Four threads</h1>
+<p>Seven stops lie on a hidden line. We kept only two possible starts through Quiet stops <b>13</b> and <b>90</b>. Can you find out <b>whether</b> that shortcut ever fails, then <b>when</b>? You may measure four distances.</p>
+<section>
+<div class="play">
+<div>
+ <div id="ring" role="group" aria-label="Choose two stop names to measure the distance between them">
+   <svg id="links" aria-hidden="true"></svg>
+ </div>
+ <div class="key"><span style="color:var(--green)">▢ Green</span><span style="color:var(--blue)">○ Quiet</span><span>Names only</span></div>
+ <p id="guide" role="status"></p>
+</div>
+<div>
+ <div class="line"><h3>Distances measured</h3><span class="cost" id="used"></span></div>
+ <ol id="log"></ol>
+ <div class="actions">
+   <button id="undo">Undo</button><button id="clear">Start over</button><button id="show" aria-expanded="false" aria-controls="help">Hint</button>
+ </div>
+ <p id="help" hidden></p>
+ <details>
+   <summary>What does a mistake mean?</summary>
+   <p>A path starts at either Green and then a Quiet. Switching color costs the distance to the next stop. The first place is free. You want to know if visit two is forced to a particular Quiet stop or still open at a given total budget.</p>
+   <p>The shortcut keeps the two cheapest different answers. The first failure is how many additional switches are needed before some budget gives the wrong decision. Never means the shortcut is safe at every budget.</p>
+ </details>
+</div>
+</div>
+<div id="summary" aria-live="polite">
+ <div class="line"><h2 id="conclusion"></h2><span id="count"></span></div>
+ <div class="choices" id="options"></div>
+ <p class="note" id="detail"></p>
+</div>
+<details>
+ <summary>Show two lines that fit my measurements</summary>
+ <p id="compare"></p>
+ <table><thead><tr><th>Name</th><th>Position A</th><th>Position B</th><th>Move</th></tr></thead><tbody id="numbers"></tbody></table>
+ <p id="edges" class="note"></p>
+</details>
+</section>
+<details>
+ <summary>Why are the names numbers?</summary>
+ <p>Read the stops clockwise from 10. That is their order along the line. Their positions are hidden. A name tells you the position’s remainder modulo 1,463, which is 7 × 11 × 19. Moving by one full lap preserves the three sheets of dots.</p>
+ <p>This puzzle uses 61 possible layouts. Every measurement comes from one fixed layout. Each thread records a pair you measured. Crossing threads do not add a new stop. Open the comparison after any move to see exactly what your measurements leave possible.</p>
+</details>
+<footer><a href="README.md">The distance rule</a><a href="GROWING.md">A one-bit question</a><a href="MAP.md">Check the proof</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), write=(id,v)=>$(id).textContent=v;
+const names=[10,13,40,41,52,90,94], m=1463, shifts=[0,2,10,13,15,16,20];
+const A=names.map((x,i)=>x+m*shifts[i]);
+const rosters=[A];
+for(let mask=1;mask<64;mask++){
+  const picked=[false,...Array.from({length:6},(_,j)=>Boolean((mask>>j)&1))];
+  if(![1,2,5,6].some(i=>picked[i]))continue;
+  const delta=picked[6]&&!picked[2]?-m:m;
+  rosters.push(A.map((x,i)=>x+(picked[i]?delta:0)));
+}
+function answer(L){
+ const a=L[1]-L[0],b=L[6]-L[5],c=L[2]-L[0];
+ return 2*c<L[6]-L[0]?Math.floor((2*(c-a))/(b-a)):Infinity;
+}
+const num=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'Never';
+const coords=names.map((_,i)=>{
+ const t=2*Math.PI*i/7;
+ return [.5+.39*Math.sin(t),.5-.39*Math.cos(t)];
+});
+let chosen=[], first=null, instruction='';
+const range=(line,i,j)=>Math.abs(line[i]-line[j]);
+const possible=es=>rosters.filter(L=>es.every(([i,j])=>range(A,i,j)===range(L,i,j)));
+function draw(){
+ const w=$('ring').clientWidth;
+ if(!w)return;
+ const center=w/2;
+ const pos=i=>coords[i].map(a=>a*w);
+ let svg='<circle cx="'+center+'" cy="'+center+'" r="'+(.39*w)+'" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-dasharray="3 4"/>';
+ for(const [i,j] of chosen){
+  const [x,y]=pos(i),[a,b]=pos(j);
+  svg+='<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke="var(--green)" stroke-width="3"/>';
+ }
+ if(!chosen.length){
+   svg+='<text x="'+center+'" y="'+(center-5)+'" text-anchor="middle" fill="var(--ink)" style="font: 23px Georgia,serif">Pick a pair</text>';
+   svg+='<text x="'+center+'" y="'+(center+20)+'" text-anchor="middle" fill="var(--soft)" style="font: 14px system-ui,sans-serif">to start a thread</text>';
+ }
+ $('links').setAttribute('viewBox','0 0 '+w+' '+w);
+ $('links').innerHTML=svg;
+}
+function select(i){
+ instruction='';
+ if(first===i)first=null;
+ else if(first===null){
+   if(chosen.length===4)instruction='Undo a thread to try another pair.';
+   else first=i;
+ }else{
+   const [a,b]=first<i?[first,i]:[i,first];
+   if(chosen.some(([c,d])=>a===c&&b===d))instruction='You already have that distance.';
+   else chosen.push([a,b]);
+   first=null;
+ }
+ render();
+}
+function render(){
+ draw();
+ const labels=names.map((_,i)=>$('n'+i));
+ labels.forEach((el,i)=>{
+   el.setAttribute('aria-pressed',String(first===i));
+   el.classList.toggle('joined',chosen.some(e=>e.includes(i)));
+ });
+ write('guide',instruction||(first!==null?'Measuring from '+names[first]+'. Choose another stop.':
+   chosen.length===4?'All four threads are in use.':'Select two names to measure a gap.'));
+ $('undo').disabled=first===null&&!chosen.length;
+ $('clear').disabled=first===null&&!chosen.length;
+ write('used',chosen.length+' of 4');
+ $('log').innerHTML=Array.from({length:4},(_,i)=>{
+    if(!chosen[i])return '<li><span>Thread '+(i+1)+'</span><span>· · ·</span></li>';
+    const [p,q]=chosen[i];
+    return '<li><span>'+names[p]+' ↔ '+names[q]+'</span><b>'+num(range(A,p,q))+'</b></li>';
+ }).join('');
+ const remaining=possible(chosen);
+ const verdicts=[...new Set(remaining.map(answer))].sort((a,b)=>a-b);
+ const solved=verdicts.length===1, ever=!verdicts.includes(Infinity);
+ $('summary').dataset.ok=String(ever);
+ write('conclusion',solved?'First failure at '+num(verdicts[0])+' switches.':ever?'It will fail. But when?':'It might never fail.');
+ write('count',remaining.length===1?'One layout left':remaining.length+' of '+rosters.length+' layouts fit');
+ $('options').innerHTML=verdicts.map(k=>'<span class="choice '+(!Number.isFinite(k)?'loss':'')+'">'+num(k)+'</span>').join('');
+ write('detail',solved?'All remaining layouts give the same answer. Some positions may still be uncertain.':
+    'Possible first failures, in additional switches. '+(chosen.length===4?'Try changing a thread.':'Can you narrow them down?'));
+ write('help',solved?'Excellent. See if a different set of four distances works too.':ever?
+    'Trace the threads starting from 10. Can you also reach 13 and 90 along the lines?':
+    'The first question is whether 40 lies before the midpoint of 10 and 94. Measure from 40 to both ends.');
+ const alt=remaining.find(L=>answer(L)===Infinity)||remaining.find(L=>answer(L)!==answer(A))||remaining.find(L=>L!==A);
+ const B=alt||A;
+ write('compare',alt?'Line A gives '+num(answer(A))+'. Line B gives '+num(answer(B))+'. Every measured gap is equal on the two lines.':'No second layout survives among these 61. Both columns below show the remaining one.');
+ $('numbers').innerHTML=names.map((n,i)=>{
+    const diff=B[i]-A[i];
+    return '<tr class="'+(diff?'moved':'')+'"><td>'+n+'</td><td>'+num(A[i])+'</td><td>'+num(B[i])+'</td><td>'+(diff>0?'+':'')+num(diff)+'</td></tr>';
+ }).join('');
+ write('edges',alt?'Each marked position moves exactly one lap of 1,463. Both ends of any measured gap move together or stay together.':'The same measurements also settle the answer in the larger ordered family described in the proof.');
+}
+names.forEach((n,i)=>{
+ const el=document.createElement('button');
+ el.id='n'+i;el.className=i===0||i===6?'hub':'';
+ el.style.left=coords[i][0]*100+'%';el.style.top=coords[i][1]*100+'%';
+ el.textContent=n;el.onclick=()=>select(i);
+ $('ring').append(el);
+});
+$('undo').onclick=()=>{if(first!==null)first=null;else chosen.pop();instruction='';render()};
+$('clear').onclick=()=>{first=null;chosen=[];instruction='';render()};
+$('show').onclick=()=>{$('help').hidden=!$('help').hidden;$('show').setAttribute('aria-expanded',String(!$('help').hidden))};
+render();
+new ResizeObserver(draw).observe($('ring'));
+</script>
+</body>
+</html>

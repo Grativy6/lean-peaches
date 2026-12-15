@@ -2,6 +2,8 @@
 
 [Open the experiment](index.html) · [Proof map](MAP.md) · [Change the question](TRANSFORM.md) · [Gallery](../index.html)
 
+[**When a copy counts**](ORIGINALS.md) · [After the sixth tile](prime-only/README.md) · [Try Room A’s pattern](prime-only/index.html) · [Test Room B’s distances](../two-primes/distance/index.html)
+
 Take the three numbers **450, 300 and 180**. Can we set aside 180 if someone might later ask for a remainder? It depends on which questions they can ask.
 
 A verdict is one of three things. No value fits, exactly one remainder is forced, or several remainders fit. In the middle case the remainder itself matters.
@@ -63,6 +65,8 @@ From the root use Python 3.10 or newer. The final step needs the [Mathlib-only s
 
 ~~~sh
 python3 -B examples/remainders/check.py
+python3 -B examples/remainders/check_originals.py
+python3 -B examples/remainders/prime-only/check.py 012310 --census
 cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/remainders/chapter.json --shelf modulus.depth modulus.summary modulus.first modulus.travel modulus.change modulus.square
 python3 -B examples/remainders/replay.py
 ~~~

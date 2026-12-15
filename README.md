@@ -6,6 +6,8 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [When a copy counts](examples/remainders/ORIGINALS.md) | Keep the same seven readings. Changing which two leave together changes the minimum from four to six. |
+| [After the sixth tile](examples/remainders/prime-only/index.html) · [Four threads](examples/two-primes/distance/index.html) | Try a repeating rule that passes every test in its first block, or measure which of seven points changes a route. |
 | [One more power](examples/remainders/README.md) | Keep two rows for every prime test. Raise the exponent and each missing row has its own way to change the answer. |
 | [The stop you almost left out](examples/two-primes/CARRY.md) | The same seven modular readings can hide the first mistaken conclusion 54, 2,980 or 5,906 switches away. |
 | [When can you name both?](examples/two-primes/CHANGE.md) | At moves 18 through 20 every trip has a competing history. At 21 two new observations each have just one. |
