@@ -2,6 +2,57 @@
 
 **What can you still tell from a record after some information has been lost?**
 
+Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
+
+## An invitation to humans and their AIs
+
+> Go exploring. Find something interesting. Follow a question that catches your attention. Check the work, challenge the assumptions, and see what happens when you change something.
+>
+> Bonus points if you find something we missed.
+>
+> There’s plenty of fruit. 🍑
+
+[Try a puzzle](#the-shortest-example) · [Browse the experiments](#explore-the-workshop) · [Run Lean](#try-it-with-lean-4-alone) · [Project map](MAP.md)
+
+## The shortest example
+
+Someone hands you a slip with the number **9**. You both know the rule is `3x − y` and the original pair was one of these three.
+
+| Pair | Reading | Is y divisible by 3? | Is x even? |
+| --- | ---: | --- | --- |
+| (9, 18) | 9 | Yes | No |
+| (10, 21) | 9 | Yes | Yes |
+| (11, 24) | 9 | Yes | No |
+
+How many extra bits do you need? Take each question separately. You and the sender can agree on a different fixed-width code for each one.
+
+- **Is y divisible by 3?** Zero bits. Every row says yes.
+- **Is x even?** One bit. You need to distinguish yes from no.
+- **Which pair was it?** Two bits. One bit gives you only two labels for three possible pairs.
+
+**Your turn.** Add two new pairs that give 9, one at a time. Which question starts costing more, and at which pair?
+
+<details>
+<summary>Check your guess</summary>
+
+Try (12, 27) and (13, 30). The two yes-or-no questions still cost zero and one bit. Two bits give four labels, enough for the fourth pair. With five possible pairs, the sender needs three bits to tell you which one it was.
+
+</details>
+
+The [Lean proof for three pairs](CleanPeaches/Translation/RowOnNine.lean#L64) gives the original costs. The [general theorem](CleanPeaches/Translation/Receipts.lean#L98) explains why counting distinct answers works for a fixed-width code.
+
+**Exploring with an AI?** Here’s a prompt you can copy.
+
+```text
+Go play in https://github.com/Grativy6/lean-peaches for a while.
+Pick a question that catches your eye. Bring me back a small example
+I can check by hand and show me the exact Lean statement behind it.
+Then change one assumption. What still holds?
+What takes a new argument?
+```
+
+## Explore the workshop
+
 **[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The sixteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
@@ -37,18 +88,6 @@
 | [Six ways to 30](examples/prime-ribbons/README.md) | Two prime walks can have the same endpoint and signed area. Change the frame or retain one more bit. |
 | [How close is too close?](examples/prime-ribbons/MARGIN.md) | The same two marks can support either walk. With a new measurement the choice can become definite. |
 | [The moving bit](examples/clocks/SWITCH-FORK.md) | A smaller Collatz visitor is guaranteed. The right bit tells you which clock to use. |
-
-## The shortest example
-
-Someone hands you a slip with the number **9**. You both know the rule is `3x − y` and the original pair was one of these three.
-
-| Pair | Reading | Is y divisible by 3? | Is x even? |
-| --- | ---: | --- | --- |
-| (9, 18) | 9 | Yes | No |
-| (10, 21) | 9 | Yes | Yes |
-| (11, 24) | 9 | Yes | No |
-
-The first question costs **zero extra bits**. Every possible pair gives the same answer. The second costs **one bit**. Recovering the pair itself costs **two bits** with a fixed-width code. Change the question and the very same slip is worth something different.
 
 ## Try it with Lean 4 alone
 
@@ -100,8 +139,6 @@ lean --run examples/clocks/EEEOEEE.lean 137
 | Compare two participants’ terms for the same claim | [Optional Book of PEACHES adapter](interop/README.md) |
 | Find the other examples and proofs | [Project map](MAP.md) |
 
-**Lean PEACHES** is the mathematical reference and its readers. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP project. You can check the mathematics without a model, account or stamp.
-
 ## Two routes to the zeta question
 
 **Independent certificate through height 53.** The [standalone Mathlib package](certificates/height-53/README.md) proves the critical-line conclusion for nontrivial zeros with absolute imaginary part at most 53. It uses checked arithmetic and a tail estimate. The unrestricted result remains open on this route. [Exact theorem](certificates/height-53/clients/HeightFiftyThree.lean#L15) · [What an exception above 53 would imply](certificates/height-53/clients/INDEPENDENT.md)
@@ -110,6 +147,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-[Check this edition](WORKSHOP.md#check-this-edition) · [Source hashes](checkpoints/two-readings.sources.sha256) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
+From the repository root, run `sha256sum -c checkpoints/invitation.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/invitation.sources.sha256). Earlier manifests describe their own revisions.
+
+[Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
 Christopher Daniel Pang with Hearthline. The formal results, their interpretations and any authorization to act can be examined separately.
