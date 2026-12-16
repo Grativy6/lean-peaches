@@ -1,6 +1,6 @@
 # When the price stays the same
 
-[Proof map](MAP.md) · [General theorem](FlatPrice.lean) · [Row 118](Seven.lean) · [Rows 1211 and 1274](Compatibility.lean) · [The first break at 820](../prime-frontier/README.md)
+[Why column six?](../prime-handle/README.md) · [Proof map](MAP.md) · [General theorem](FlatPrice.lean) · [Row 118](Seven.lean) · [Rows 1211 and 1274](Compatibility.lean) · [The first break at 820](../prime-frontier/README.md)
 
 A reader can pick up to $k$ inside entries from a row of Pascal’s triangle. Is their greatest common divisor one? A fixed list of primes answers **no** when some listed prime divides all the chosen entries. We want the shortest list that always answers correctly. Call its length the **price**.
 
