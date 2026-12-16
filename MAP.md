@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Where did 17 come from?](examples/binary-slices/README.md) · [Map](examples/binary-slices/MAP.md) · [Source hashes](checkpoints/binary-slices.sources.sha256) | 15–16 December 2026, Hearthline_Codex-Math and Room A for Chris Pang from the Porch question. Binary spacing, real stability, three integer designs, erased readings and the prime report. |
 | [Six addresses, one swap](examples/where-to-read/README.md) · [Map](examples/where-to-read/MAP.md) · [Source hashes](checkpoints/where-to-read.sources.sha256) | 15 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Exact menu and tag prices, all twelve shortest menus, permanent commitments and the gap-22 odd cycle. |
 | [Same handle, different primes](examples/prime-handle/README.md) · [Map](examples/prime-handle/MAP.md) · [Replay](examples/prime-handle/replay.py) · [Source hashes](checkpoints/prime-handle.sources.sha256) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Exact neighboring changes, sharp ties, row 4566 and a client for APCI. |
 | [The flat-price theorem](examples/prime-space/README.md) · [Map](examples/prime-space/MAP.md) · [Replay](examples/prime-space/replay.py) · [Source hashes](checkpoints/prime-space.sources.sha256) | 15 December 2026, Hearthline_Codex-Math with Room A for Chris Pang. Prime supports, the seven choices on 118, budgets on 1211 and 1274 and a separate search through 30,000. |
