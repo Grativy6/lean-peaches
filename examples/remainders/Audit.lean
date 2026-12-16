@@ -1,6 +1,10 @@
 import PrimeTest
 import Classes
 import OriginalTravel
+import Four
+import Quota
+import Expand
+import JointTravel
 import Copies
 import Block
 import Sparse
@@ -100,6 +104,30 @@ run_cmd do
     ``PrimeWorkshop.Sources.count_sources,
     ``PrimeWorkshop.Sources.finite_sources,
     ``PrimeWorkshop.Sources.single,
+    ``PrimeWorkshop.Uncertain.sufficient,
+    ``PrimeWorkshop.Uncertain.necessary,
+    ``PrimeWorkshop.Uncertain.criterion,
+    ``PrimeWorkshop.Uncertain.arbitrary,
+    ``PrimeWorkshop.Uncertain.two_prices,
+    ``PrimeWorkshop.Four.value,
+    ``PrimeWorkshop.Four.all_labels,
+    ``PrimeWorkshop.Four.representative,
+    ``PrimeWorkshop.Four.exact_cover,
+    ``PrimeWorkshop.Four.four,
+    ``PrimeWorkshop.Four.every,
+    ``PrimeWorkshop.Expand.includes,
+    ``PrimeWorkshop.Expand.sufficient,
+    ``PrimeWorkshop.Expand.price,
+    ``PrimeWorkshop.Expand.one_link,
+    ``PrimeWorkshop.JointTravel.local_test,
+    ``PrimeWorkshop.JointTravel.any_partition,
+    ``PrimeWorkshop.JointTravel.optimal,
+    ``PrimeWorkshop.Quota.onto,
+    ``PrimeWorkshop.Quota.size_r,
+    ``PrimeWorkshop.Quota.zeros,
+    ``PrimeWorkshop.Quota.threshold,
+    ``PrimeWorkshop.Quota.total,
+    ``PrimeWorkshop.Quota.exact_price,
     ``PrimeWorkshop.OriginalTravel.at_home,
     ``PrimeWorkshop.OriginalTravel.independent,
     ``PrimeWorkshop.OriginalTravel.together,

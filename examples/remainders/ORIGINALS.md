@@ -25,6 +25,8 @@ An open verdict needs only two originals to show the disagreement. Given a suffi
 
 ## Which copy can leave?
 
+[Which four?](LINKS.md) asks how much it costs to choose before learning the links. [Nobody said 20](after-one/README.md) asks what a calculated record can preserve after one removal.
+
 Keep the values fixed at **0, 0, 15, 21, 35, 1, 1**.
 
 | What can leave | Fewest originals | Example row numbers, starting at 1 |
