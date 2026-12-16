@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [The twelfth question](examples/mixed/README.md) · [Map](examples/mixed/MAP.md) · [Hashes](checkpoints/mixed.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Mixed schedules, the exact quarter price, fresh counts and the address of a no. |
 | [The seventeenth cut](examples/exact-cut/README.md) · [Map](examples/exact-cut/MAP.md) · [Source hashes](checkpoints/exact-cut.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Exact cuts, batch prices, reply order and all three exceptional menus. |
 | [What the last digit kept](examples/seven/README.md) · [Map](examples/seven/MAP.md) · [Source hashes](checkpoints/seven.sources.sha256) | 16 December 2026, Hearthline_Codex-Math for Chris Pang. Which moduli work, one three-valued receipt and sharp bounds for a damaged source. |
 | [Where did 17 come from?](examples/binary-slices/README.md) · [Map](examples/binary-slices/MAP.md) · [Source hashes](checkpoints/binary-slices.sources.sha256) | 15–16 December 2026, Hearthline_Codex-Math and Room A for Chris Pang from the Porch question. Binary spacing, real stability, three integer designs, erased readings and the prime report. |
