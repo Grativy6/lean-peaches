@@ -1,6 +1,6 @@
 # Same handle, different primes
 
-[Proof map and replay](MAP.md) · [Two neighboring readings](ExactMove.lean) · [The receipt](Address.lean) · [When the price stays the same](../prime-space/README.md)
+[When any hit will do](../where-to-read/README.md) · [Proof map and replay](MAP.md) · [Two neighboring readings](ExactMove.lean) · [The receipt](Address.lean) · [When the price stays the same](../prime-space/README.md)
 
 **How can you know where to look before you know what you will find?**
 
