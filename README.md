@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [The twelfth question](examples/mixed/README.md) | At 17 lost entries, 178 shortest lists withstand a wrong reply. Why do only ten split into clean fours? |
 | [The seventeenth cut](examples/exact-cut/README.md) | When can 33 replace 64? Two new ways of asking appear at exactly 17 lost entries. [The cost of a wrong reply](examples/exact-cut/PRICES.md) |
 | [What the last digit kept](examples/seven/README.md) | Every power sum modulo 10 can agree. A single mark computed from the last digits still identifies the list. |
 | [Where did 17 come from?](examples/binary-slices/README.md) | Two designs report exactly the same primes. One makes 17 with four pieces and the other uses a single 17. |
