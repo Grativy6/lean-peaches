@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [The first prime that has to go](examples/prime-frontier/README.md) | Every row from 2 through 819 lets you keep growing a shortest list. On row 820, the prime you must drop can become compulsory one step later. |
 | [Pascal’s row 210](examples/remainders/routes/PASCAL.md) | How many primes do you need to recognize gcd one? Lean checks the entire price sequence and all 36 ways to grow a minimum list. |
 | [Who was paired with two?](examples/remainders/routes/PAIRING.md) · [Six reports](examples/remainders/routes/index.html) | Move one connection while keeping every count fixed. The set of original reports worth keeping can change. |
 | [Two readings](examples/two-readings/README.md) | Two desks agree that 17 is prime. What changes if one quotes the other? [Follow the notes](examples/two-readings/index.html). |
