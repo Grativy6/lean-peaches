@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [When the price stays the same](examples/prime-space/README.md) | Seven shortest lists become one. Can a single extra question force a unique answer without increasing the price? |
 | [The first prime that has to go](examples/prime-frontier/README.md) | Every row from 2 through 819 lets you keep growing a shortest list. On row 820, the prime you must drop can become compulsory one step later. |
 | [Pascal’s row 210](examples/remainders/routes/PASCAL.md) | How many primes do you need to recognize gcd one? Lean checks the entire price sequence and all 36 ways to grow a minimum list. |
 | [Who was paired with two?](examples/remainders/routes/PAIRING.md) · [Six reports](examples/remainders/routes/index.html) | Move one connection while keeping every count fixed. The set of original reports worth keeping can change. |
