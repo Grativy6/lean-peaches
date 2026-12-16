@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [Where did 17 come from?](examples/binary-slices/README.md) | Two designs report exactly the same primes. One makes 17 with four pieces and the other uses a single 17. |
 | [Six addresses, one swap](examples/where-to-read/README.md) | Two equally short ways to pick a column need different numbers of bits afterward. [A name that stays and a five-pair loop](examples/where-to-read/rooms/README.md) |
 | [Same handle, different primes](examples/prime-handle/README.md) | A gap of five always points to column six. Why does one case return 113 and another 4561? What can two neighboring readings settle together? |
 | [When the price stays the same](examples/prime-space/README.md) | Seven shortest lists become one. Can a single extra question force a unique answer without increasing the price? |
