@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [Same handle, different primes](examples/prime-handle/README.md) | A gap of five always points to column six. Why does one case return 113 and another 4561? What can two neighboring readings settle together? |
 | [When the price stays the same](examples/prime-space/README.md) | Seven shortest lists become one. Can a single extra question force a unique answer without increasing the price? |
 | [The first prime that has to go](examples/prime-frontier/README.md) | Every row from 2 through 819 lets you keep growing a shortest list. On row 820, the prime you must drop can become compulsory one step later. |
 | [Pascal’s row 210](examples/remainders/routes/PASCAL.md) | How many primes do you need to recognize gcd one? Lean checks the entire price sequence and all 36 ways to grow a minimum list. |
