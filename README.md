@@ -6,6 +6,8 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [Pascal’s row 210](examples/remainders/routes/PASCAL.md) | How many primes do you need to recognize gcd one? Lean checks the entire price sequence and all 36 ways to grow a minimum list. |
+| [Who was paired with two?](examples/remainders/routes/PAIRING.md) · [Six reports](examples/remainders/routes/index.html) | Move one connection while keeping every count fixed. The set of original reports worth keeping can change. |
 | [Two readings](examples/two-readings/README.md) | Two desks agree that 17 is prime. What changes if one quotes the other? [Follow the notes](examples/two-readings/index.html). |
 | [Which four?](examples/remainders/LINKS.md) · [Nobody said 20](examples/remainders/after-one/index.html) | Knowing that four cards suffice can still leave you unable to choose the four. Explore what an original witness and a calculated answer each preserve. |
 | [When a copy counts](examples/remainders/ORIGINALS.md) | Keep the same seven readings. Changing which two leave together changes the minimum from four to six. |

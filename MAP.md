@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Row 210](examples/remainders/routes/PASCAL.md) · [The two teams](examples/remainders/routes/PAIRING.md) · [Proof map](examples/remainders/MAP.md) · [Source hashes](checkpoints/shared-routes.sources.sha256) | 15 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Shared suppliers, exact prime counts, 36 nested optima and a dedicated replay. |
 | [Which four?](examples/remainders/LINKS.md) · [One withdrawal](examples/remainders/after-one/README.md) · [Proof map](examples/remainders/MAP.md) · [Source hashes](checkpoints/links.sources.sha256) | 15 December 2026, Hearthline_Codex-Math and Room A for Chris Pang. Missing source links, exact prices and a calculated record for one withdrawal. |
 | [Two readings](examples/two-readings/README.md) · [Replay](examples/two-readings/replay.py) · [Source hashes](checkpoints/two-readings.sources.sha256) | 15 December 2026, Christopher D. Pang with Hearthline_Work. Test 42, the ledger echo and a four-case translation. |
 | [When a copy counts](examples/remainders/ORIGINALS.md) · [Prime-only inputs](examples/remainders/prime-only/README.md) · [The distance behind 54](examples/two-primes/distance/README.md) · [Source hashes](checkpoints/originals.sources.sha256) | 15 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Minimum original witnesses, source withdrawals, small tests and geometry. |

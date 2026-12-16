@@ -1,0 +1,91 @@
+{
+  "chapter": "How many primes for row 210?",
+  "revision": 1,
+  "origin": "Prime workshop. Room B and Hearthline_Codex-Math for Chris Pang. The target is a one-bit arithmetic question.",
+  "entries": [
+    {
+      "key": "row210.prices",
+      "question": "What is the minimum number of fixed prime labels for the gcd-one question on row 210?",
+      "given": "Pick a budget k. The labels must work for every list of up to k inside columns. Repetitions are allowed. The empty gcd is zero.",
+      "answer": "For budgets zero to six the exact prices are 1, 2, 3, 6, 10, 12 and 13. They remain 13 at every greater budget.",
+      "limit": "This counts labels used to test for a common prime. It does not recover the numerical gcd or count the bits of other representations.",
+      "source": "examples/remainders/routes/PriceTable.lean",
+      "declaration": "PrimeWorkshop.Horizon.exact_price",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    },
+    {
+      "key": "row210.residual",
+      "question": "Which primes matter at four columns?",
+      "given": "Use inside columns of row 210 and the gcd-one test. First check 2, 3, 5, 7, 11, 13, 19, 23 and 103.",
+      "answer": "Those nine are mandatory. Add at least one of 29, 41, 67, 191, 193, 197 or 199. That is necessary and sufficient.",
+      "limit": "The rule is proved for at most four columns. A longer list can require more labels.",
+      "source": "examples/remainders/routes/FourColumns.lean",
+      "declaration": "PrimeWorkshop.FourColumns.iff_cover",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    },
+    {
+      "key": "row210.next",
+      "question": "Does the previous optimum constrain the four-column choice?",
+      "given": "A minimum three-column list must be kept. At four columns we still require a minimum list.",
+      "answer": "Only adding 11, 13, 23 and 103 to the original six works. This is the four-column choice that retains 41.",
+      "limit": "The earlier labels may not be removed under this rule. Starting over would leave seven optimal lists.",
+      "source": "examples/remainders/routes/PriceTable.lean",
+      "declaration": "PrimeWorkshop.Horizon.next_unique",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    },
+    {
+      "key": "row210.five",
+      "question": "Which two extra labels may complete the ten mandatory ones for five columns?",
+      "given": "Use the nine mandatory four-column labels plus 41. Choose two more prime labels.",
+      "answer": "Choose 29 and 67 together or one of them with one of 191, 193, 197 and 199. There are nine minimum lists.",
+      "limit": "Only three such lists can fit within the unique minimum for six columns.",
+      "source": "examples/remainders/routes/NineLists.lean",
+      "declaration": "PrimeWorkshop.FiveColumns.minimum5",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    },
+    {
+      "key": "row210.tail",
+      "question": "When are all thirteen unavoidable?",
+      "given": "Choose lists of up to k inside entries of row 210 with k at least six.",
+      "answer": "All thirteen labels must be present. Each is forced by a list of at most six entries. The same thirteen suffice at every larger budget.",
+      "limit": "Other rows and other questions can have different answers.",
+      "source": "examples/remainders/routes/Horizon.lean",
+      "declaration": "PrimeWorkshop.Horizon.unique_tail",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    },
+    {
+      "key": "row210.chains",
+      "question": "How many optimal lists can grow through every budget without deleting a label?",
+      "given": "Count functions from natural budgets to finite prime sets with minimum size at each budget and inclusion between successive budgets.",
+      "answer": "Exactly 36. Twelve beginnings and three endings fit together independently.",
+      "limit": "The order of simultaneous additions is not counted. The number concerns row 210 and the specified gcd-one test.",
+      "source": "examples/remainders/routes/ThirtySix.lean",
+      "declaration": "PrimeWorkshop.ThirtySix.count",
+      "tags": [
+        "pascal",
+        "prime",
+        "gcd"
+      ]
+    }
+  ]
+}
