@@ -12,7 +12,8 @@ MODULES = ("CleanPeaches.Translation.FirstDifferent", "CleanPeaches.Translation.
            "CleanPeaches.Translation.Residue", "CleanPeaches.Translation.ResidueTravel",
            "CleanPeaches.Translation.ResidueMinimum", "CleanPeaches.Translation.ResidueUse",
            "NextPower", "Shape", "Transfer", "PrimeTest", "Originals", "Cover", "Loss",
-           "Classes", "Copies", "Sources", "OriginalTravel", *TILES, "Audit")
+           "Classes", "Copies", "Sources", "OriginalTravel", "Uncertain", "Four", "Quota", "Expand",
+           "JointTravel", *TILES, "Audit")
 
 
 def main():

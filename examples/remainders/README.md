@@ -4,6 +4,8 @@
 
 [**When a copy counts**](ORIGINALS.md) · [After the sixth tile](prime-only/README.md) · [Try Room A’s pattern](prime-only/index.html) · [Test Room B’s distances](../two-primes/distance/index.html)
 
+[**Which four?**](LINKS.md) · [Remove a name from 0, 2 and 5](after-one/index.html) · [Try 29 after 17](after-one/LEDGER.md)
+
 Take the three numbers **450, 300 and 180**. Can we set aside 180 if someone might later ask for a remainder? It depends on which questions they can ask.
 
 A verdict is one of three things. No value fits, exactly one remainder is forced, or several remainders fit. In the middle case the remainder itself matters.

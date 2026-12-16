@@ -7,6 +7,7 @@
 | Try this | What to watch for |
 | --- | --- |
 | [Two readings](examples/two-readings/README.md) | Two desks agree that 17 is prime. What changes if one quotes the other? [Follow the notes](examples/two-readings/index.html). |
+| [Which four?](examples/remainders/LINKS.md) · [Nobody said 20](examples/remainders/after-one/index.html) | Knowing that four cards suffice can still leave you unable to choose the four. Explore what an original witness and a calculated answer each preserve. |
 | [When a copy counts](examples/remainders/ORIGINALS.md) | Keep the same seven readings. Changing which two leave together changes the minimum from four to six. |
 | [After the sixth tile](examples/remainders/prime-only/index.html) · [Four threads](examples/two-primes/distance/index.html) | Try a repeating rule that passes every test in its first block, or measure which of seven points changes a route. |
 | [One more power](examples/remainders/README.md) | Keep two rows for every prime test. Raise the exponent and each missing row has its own way to change the answer. |

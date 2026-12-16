@@ -1,0 +1,141 @@
+{
+  "chapter": "Nobody said 20",
+  "revision": 1,
+  "origin": "Room A for Chris Pang, 15 December 2026. A fixed observation, known names, one value per name and declared withdrawals. A computed residue is not evidence of an actual person or report.",
+  "entries": [
+    {
+      "key": "common.twenty",
+      "question": "Where did the number 20 come from?",
+      "given": "Names A, B, C supplied 0, 2, 5. Only one name leaves. The respective periods after removal are 3, 5, 2.",
+      "answer": "20 has remainder 2 at 3 and 0 at both 5 and 2. It gives every forced remainder when the requested modulus divides the surviving period.",
+      "limit": "An open question stays open. Nobody supplied 20.",
+      "source": "examples/remainders/after-one/Examples.lean",
+      "declaration": "PrimeWorkshop.Common.unseen",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "twenty"
+      ],
+      "route": {
+        "guard": "The new period is known and a query uses its own corresponding survivor list.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Check the underlying names when actual membership matters."
+      }
+    },
+    {
+      "key": "common.original",
+      "question": "Could an original number take the place of the calculation?",
+      "given": "There is one value per name. Keep the period of each surviving set after one name leaves.",
+      "answer": "A particular original value works for every single deletion if and only if removing that name leaves the baseline period unchanged.",
+      "limit": "Its use as an arithmetic representative does not establish that it survived the withdrawal.",
+      "source": "examples/remainders/after-one/Anchor.lean",
+      "declaration": "PrimeWorkshop.Common.original",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "original"
+      ],
+      "route": {
+        "guard": "Distinct names can have the same value. The period of an exact record is zero.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Recheck before using the representative as a source or extending to multiple removals."
+      }
+    },
+    {
+      "key": "common.price",
+      "question": "How many extra labels do the bases need?",
+      "given": "At least three names. The reader knows the original record and the periods after each single-name removal. The original period g and the least common multiple H of the later periods are positive.",
+      "answer": "Exactly H/g labels. For 0, 2, 5 the count is 30, or five fixed-width bits.",
+      "limit": "This excludes the cost of the already known periods. Without a cap on input values the zero-period case can instead need infinitely many labels.",
+      "source": "examples/remainders/after-one/Alphabet.lean",
+      "declaration": "PrimeWorkshop.Common.price_iff",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "price"
+      ],
+      "route": {
+        "guard": "No cap on natural input values. The receiver wants all updated arithmetic records.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Reprice if the named periods are missing, numbers are bounded, or only one particular query is needed."
+      }
+    },
+    {
+      "key": "common.overlap",
+      "question": "When is one shared number guaranteed for a whole family of surviving lists?",
+      "given": "The family is finite and all names carry fixed natural values. Each list supplies its own period.",
+      "answer": "For every value assignment exactly when any two lists intersect, including each list with itself. The intersection of all lists may be empty.",
+      "limit": "Equal numerical outputs alone cannot establish a shared source.",
+      "source": "examples/remainders/after-one/Overlap.lean",
+      "declaration": "PrimeWorkshop.Common.shared_iff",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "overlap"
+      ],
+      "route": {
+        "guard": "Only the arithmetic records under the stated survivor sets are requested.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Recheck the overlap after changing what can leave together."
+      }
+    },
+    {
+      "key": "common.copies",
+      "question": "If matching names are known copies, can we remove their origin?",
+      "given": "Compare 5, 5, 2 with 5, 5, 8. The baseline and all three individual withdrawal records agree.",
+      "answer": "Removing both 5s leaves 2 or 8, which differ modulo 5. One bit indicating the side of 5 recovers the third value.",
+      "limit": "The link between the two copies must come from separate evidence. The arithmetic does not establish it.",
+      "source": "examples/remainders/after-one/Copies.lean",
+      "declaration": "PrimeWorkshop.Common.copy_witness",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "copies"
+      ],
+      "route": {
+        "guard": "Two known equal copies and a single remaining value. Their joint withdrawal is a new question.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Recheck the family when several origins or other kinds of observations overlap."
+      }
+    },
+    {
+      "key": "common.limit",
+      "question": "Can the same single-removal record answer a second withdrawal?",
+      "given": "Use the triples 0, 2, 5 and 30, 32, 35 with the same three names.",
+      "answer": "They give the same baseline and the same arithmetic record after removing any one name. Remove the first two together and 5 versus 35 remain.",
+      "limit": "This is a concrete counterexample to reusing an old summary beyond its promised scope.",
+      "source": "examples/remainders/after-one/Examples.lean",
+      "declaration": "PrimeWorkshop.Common.one_is_the_limit",
+      "tags": [
+        "withdrawal",
+        "remainder",
+        "limit"
+      ],
+      "route": {
+        "guard": "The saved data cover at most one removal.",
+        "guard_origin": "precise observation and roster conditions in the linked proof",
+        "reopen": "Retain evidence for the full requested family of removals before discarding original rows."
+      }
+    },
+    {
+      "key": "common.prime29",
+      "question": "If one arithmetic source can leave, are there two disjoint proofs that 29 is prime?",
+      "given": "A supplies the trials at 2 and 3, B at 2 and 5, C at 3 and 5. These are resolved named calculation sources. Each prime trial must be covered.",
+      "answer": "Any two sources together cover the three trials, but each complete argument needs two sources. With only three names, two disjoint complete arguments are impossible.",
+      "limit": "This concerns potential assembly of covered trials. Actual independent execution needs its own evidence.",
+      "source": "examples/remainders/after-one/Ledger.lean",
+      "declaration": "PrimeWorkshop.Ledger.no_two",
+      "tags": [
+        "withdrawal",
+        "copy",
+        "29",
+        "overlap"
+      ],
+      "route": {
+        "guard": "Prime trial division is the declared proof method. Each required trial can use any source that really supplies it.",
+        "guard_origin": "finite ledger model with named arithmetic dependencies",
+        "reopen": "Recompute on a change to the source boundary, available methods, or permission to combine work."
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody said 20 · Prime Workshop</title>
+<style>
+:root{--ink:#183349;--paper:#f6f3ea;--blue:#1e4989;--leaf:#006251;--rule:#c7d2c9;--rust:#993619;--dim:#465f6a;--white:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:956px;margin:auto;padding:28px 28px 42px}
+header,footer,.line,nav,.cards,.result,.nums{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header,.cap{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:670}
+a{color:var(--blue);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.4rem,6vw,4rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:17px 0 11px}
+h2{font-size:clamp(1.62rem,3.6vw,2.13rem);margin:5px 0 10px}h3{font-size:1.03rem}
+.lead{font-size:1.11rem;max-width:780px}.dim,footer{font-size:.91rem;color:var(--dim)}
+nav,.cards{gap:6px;margin:17px 0 13px}
+button,select{background:var(--white);font:inherit;color:var(--ink);min-height:43px;border-radius:8px;padding:8px 12px;font-weight:590;cursor:pointer;border:1px solid #8da29f}
+button:hover,select:hover{box-shadow:0 2px 6px #122f451c;border-color:var(--blue)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cf7920;outline-offset:3px}
+nav button{flex:auto;font-size:.94rem}nav button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.panel,details{border:1px solid var(--rule);background:var(--white);padding:18px 20px;border-radius:14px}
+.cards{margin:13px 0 10px}.cards button{flex:1;min-width:77px;background:#e8f2ee;border-color:#b3c9c1;color:var(--leaf);font-size:.89rem}
+.cards small,.cards b{display:block}.cards b{font:normal 2rem Georgia,serif;margin:0 0 3px}
+.cards button[aria-pressed=true]{background:#faebe2;color:var(--rust);border-color:var(--rust)}
+.cards button[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+.blue{background:#113a4a;color:#fff;border-color:#113a4a}.blue .cap{color:#ade9d9}
+.nums{font-size:.93rem;align-items:baseline;gap:7px 14px;margin:4px 0 9px}
+.nums b{font:normal 2.8rem Georgia,serif;color:#bff5dd}
+#status{margin:11px 0 0}.result{background:#edf3f9;color:var(--blue);padding:12px;border-radius:9px;font-weight:650;gap:4px 12px}
+#decision{font-size:1.06rem}#witness{margin:10px 0 6px}
+table{width:100%;border-collapse:collapse;margin:11px 0 7px;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:7px 10px}th{font-size:.83rem;color:var(--dim)}
+tr.active{background:#e4edf9;font-weight:650}tr td:first-child{color:var(--blue)}
+details{margin-top:12px}summary{color:var(--blue);font-weight:670;cursor:pointer}
+details p{margin:10px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare div{background:#edf3f9;padding:10px 15px;border-radius:9px}input{width:18px;height:18px;accent-color:var(--leaf)}.check{display:flex;gap:7px;align-items:center;margin:11px 0;cursor:pointer}
+footer{margin-top:16px}
+@media(max-width:705px){main{padding:17px 14px 27px}.panel,details{padding:14px}.grid{grid-template-columns:1fr;gap:9px}header,.cap{font-size:.7rem;letter-spacing:.07em}nav button{padding:6px 8px}.cards button{min-width:52px;padding:7px 3px}.cards b{font-size:1.65rem}.cards small{font-size:.77rem}.lead{font-size:1rem}.dim{font-size:.87rem}th,td{padding:7px 4px;font-size:.86rem}}
+@media(max-width:420px){main{padding:14px 10px 27px}.cards{gap:4px}.cards button{font-size:.81rem;min-width:42px}.cards b{font-size:1.36rem}.cards small{font-size:.73rem}nav button{font-size:.86rem}.panel{padding:13px 11px}.line{gap:6px}th,td{font-size:.78rem}.compare{grid-template-columns:1fr}.nums b{font-size:2.33rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../index.html">Room A · Prime Workshop</a><span>One name can leave</span></header>
+<h1>Nobody said 20</h1>
+<p class="lead">Three sources reported 0, 2 and 5. After any one leaves, the number 20 can supply every remainder the others agree on. Which remainders are those?</p>
+<noscript><a href="README.md">Read the experiment on paper.</a></noscript>
+<nav id="scenes" aria-label="Examples"><button>0, 2 and 5</button><button>Five originals</button><button>A repeated 5</button><button>One exact value</button></nav>
+<section class="panel">
+<div class="line"><h3>Choose one name to leave</h3><label for="mod">Ask modulo <select id="mod"></select></label></div>
+<div class="cards" id="sources" aria-label="Select a different source to withdraw"></div>
+<p class="dim" id="before"></p>
+</section>
+<div class="grid" aria-live="polite">
+<section class="panel">
+<div class="cap">Read the remaining entries</div>
+<h2 id="remaining"></h2>
+<div class="result" id="decision"></div>
+<p id="witness"></p>
+</section>
+<section class="panel blue">
+<div class="cap">Read the calculated record</div>
+<div class="nums"><b id="shared"></b><span>shared across every removal</span></div>
+<p id="read"></p><p id="status"></p>
+</section>
+</div>
+<section class="panel">
+<div class="cap">Check the period before taking the remainder</div>
+<h2>Try each name</h2>
+<table aria-label="Comparison after one withdrawal">
+<thead><tr><th>Remove</th><th>Period</th><th>From inputs</th><th>From record</th></tr></thead>
+<tbody id="answers"></tbody></table>
+<p class="dim">A nonzero period is the greatest common divisor of the differences. If the requested modulus divides the period, the remainder is forced. Period zero means the remaining values all agree.</p>
+</section>
+<details>
+<summary>What if both 5s are copies?</summary>
+<p>Suppose two reports of 5 came from one source. Below, every single-name removal leaves the same arithmetic record in the two cases. Select the box to withdraw both reports together. The comparison asks for a remainder at 5.</p>
+<label class="check"><input type="checkbox" id="linked">Withdraw both copies together</label>
+<div class="compare" aria-live="polite"><div>5, 5, 2<br><strong id="left"></strong></div><div>5, 5, 8<br><strong id="right"></strong></div></div>
+<p>Whether two matching reports really came from one source needs evidence outside these numbers. This control assumes their connection.</p>
+</details>
+<details><summary>Why does 20 work?</summary>
+<p>Without A, 2 and 5 agree at 3. Without B, 0 and 5 agree at 5. Without C, 0 and 2 agree at 2. Find the first number that leaves 2 at 3 and 0 at both 5 and 2. It is 20. Adding any multiple of 30 gives the same three records.</p>
+<p>All three survivor pairs overlap, but no named row survives every removal. The common number is a calculation. It cannot tell us who supplied the evidence.</p></details>
+<footer><a href="README.md">Pencil test and copies</a><a href="PRICE.md">What it costs</a><a href="PROOF.md">Overlap proof</a><a href="check.py">Offline checker</a><a href="questions.json">CLEAN readings</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const cases=[[[0,2,5],3,0],[[0,15,21,35,1],2,0],[[5,5,2],5,2],[[7,7,7],3,0]];
+let group=0,gone=0;
+const nameOf=i=>'ABCDE'[i];
+function gcd(x,y){return y?gcd(y,x%y):x}
+function period(xs){return xs.map(x=>Math.abs(x-xs[0])).reduce(gcd,0)}
+function direct(xs,m){const seen=new Set(xs.map(x=>x%m));return seen.size===1?'Only '+xs[0]%m:'Open'}
+function update(){
+ const xs=cases[group][0],m=+el('mod').value,rest=xs.map((_,i)=>xs.filter((_,j)=>i!==j));
+ const steps=rest.map(period);
+ const compatible=(z,i)=>steps[i]?z%steps[i]===rest[i][0]%steps[i]:z===rest[i][0];
+ // The live examples have small periods. Search one exact period, or use the exact survivor.
+ const L=steps.reduce((a,b)=>a&&b?a/gcd(a,b)*b:0,1);
+ const z=L?Array.from({length:L},(_,i)=>i).find(k=>steps.every((_,i)=>compatible(k,i))):rest[steps.indexOf(0)][0];
+ if(z===undefined||!steps.every((_,i)=>compatible(z,i)))throw Error('No shared value');
+ const reply=i=>steps[i]%m===0?'Only '+z%m:'Open';
+ Array.from(el('sources').children).forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(i===gone));
+   b.lastElementChild.textContent=i===gone?'out':'in';
+ });
+ el('before').textContent='Before anyone leaves · '+direct(xs,m)+' modulo '+m+'. Switching names restores the previous entry.';
+ el('remaining').textContent='Without '+nameOf(gone)+' · '+rest[gone].join(', ');
+ el('decision').textContent=direct(rest[gone],m)+' modulo '+m;
+ el('witness').textContent='The remainders are '+rest[gone].map(x=>x%m).join(', ')+'.';
+ el('shared').textContent=z;
+ el('read').textContent=steps[gone]%m?'The period '+steps[gone]+' is not divisible by '+m+'. The answer stays open.':'The period '+steps[gone]+' is divisible by '+m+'. Take '+z+' modulo '+m+' to get '+z%m+'.';
+ el('status').textContent=xs.includes(z)?'Here the shared number also occurs in the list.':'This number did not occur in the list.';
+ const rows=el('answers');rows.replaceChildren();
+ xs.forEach((x,i)=>{
+   const row=rows.insertRow();if(i===gone)row.className='active';
+   const d=direct(rest[i],m);
+   if(d!==reply(i))throw Error('Mismatch');
+   for(const text of [nameOf(i)+' ('+x+')',steps[i],d,reply(i)])row.insertCell().textContent=text;
+ });
+}
+function select(i){
+ group=i;gone=cases[i][2];el('mod').value=cases[i][1];
+ Array.from(el('scenes').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ el('sources').replaceChildren();
+ cases[i][0].forEach((v,j)=>{
+   const b=document.createElement('button');b.innerHTML=nameOf(j)+'<b>'+v+'</b><small></small>';
+   b.setAttribute('aria-label','Withdraw '+nameOf(j)+', value '+v);
+   b.onclick=()=>{gone=j;update()};el('sources').appendChild(b);
+ });
+ update();
+}
+function compare(){
+ for(const [id,v] of [['left',2],['right',8]]){
+  const all=el('linked').checked;
+  el(id).textContent=(all?'Both out · ':'One 5 out · ')+direct(all?[v]:[5,v],5);
+ }
+}
+for(let m=2;m<=31;m++)el('mod').add(new Option(m,m));
+Array.from(el('scenes').children).forEach((b,k)=>b.onclick=()=>select(k));
+el('mod').oninput=update;el('linked').oninput=compare;
+select(0);compare()
+</script>
+</body>
+</html>

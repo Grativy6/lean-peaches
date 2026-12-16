@@ -1,6 +1,6 @@
 # One more power · proof map
 
-[Chapter](README.md) · [Offline experiment](index.html) · [Question changes](TRANSFORM.md) · [Reader index](chapter.json) · [Earlier hashes](../../checkpoints/remainders.sources.sha256) · [Current hashes](../../checkpoints/originals.sources.sha256)
+[Chapter](README.md) · [Offline experiment](index.html) · [Question changes](TRANSFORM.md) · [Reader index](chapter.json) · [Earlier hashes](../../checkpoints/remainders.sources.sha256) · [Originals hashes](../../checkpoints/originals.sources.sha256) · [Current hashes](../../checkpoints/links.sources.sha256)
 
 15 December 2026 · Hearthline_Codex-Math for Chris Pang. Chris asked how far a prime reading can travel. Room A found the 54, 62, 68 example while testing the [fixed-question contract](../two-primes/CARRY.md#what-if-the-question-changes). Room B tested whether short checklists detect the omitted alternatives. This chapter develops a general record and a family whose next exponent requires arbitrarily many original witnesses.
 
@@ -29,8 +29,16 @@
 | [Room A](prime-only/PROOF.md) · [Tiles](prime-only/index.html) | Two small lists, prime cutoff, transformations, finite periods and the effect of a restricted domain. |
 | [Room B](../two-primes/distance/MAP.md) · [Four threads](../two-primes/distance/index.html) | Two fixed menus and one fixed answer, measurement costs and the sharp bound with more stops. A separate 34-module replay uses a historical Git pin. |
 
-[When a copy counts](ORIGINALS.md) connects the proofs. [replay.py](replay.py) compiles 26 modules with the Mathlib-only pin, including two earlier PEACHES modules. [Audit](Audit.lean) queries 128 named results before kernel replay. All 128 use only the standard axioms or none. [check.py](check.py) is a separate finite control over 20 roster and depth choices, 476 shorter lists, 385 nonempty sets and 625 four-position rules. The browser uses exact integer arithmetic.
+[When a copy counts](ORIGINALS.md) connects the proofs. [replay.py](replay.py) compiles 31 modules with the Mathlib-only pin, including two earlier PEACHES modules. [Audit](Audit.lean) queries 152 named results before kernel replay. All 152 use only the standard axioms or none. [check.py](check.py) is a separate finite control over 20 roster and depth choices, 476 shorter lists, 385 nonempty sets and 625 four-position rules. The browser uses exact integer arithmetic.
+
+## The price of missing links
+
+15 December 2026 · Hearthline_Codex-Math with Room A for Chris Pang.
+
+[Which four?](LINKS.md) · [Seven questions](links.json) · [Small direct tests](check_links.py). [Uncertain](Uncertain.lean) gives the finite criterion and the extension to all compatible partitions. [Expand](Expand.lean) bounds the cost of a single uncertain link. [Four](Four.lean) and [Quota](Quota.lean) price a hidden split with optional minimum contributions. [JointTravel](JointTravel.lean) covers unrestricted travel.
+
+Room A’s [Nobody said 20](after-one/README.md) and [17 and 29](after-one/LEDGER.md) have a [separate replay](after-one/PROOF.md#what-to-replay) of ten modules against a historical Git revision. It checks 35 named results. The [unknown-period count](after-one/PRICE.md#when-the-named-periods-must-travel-too) has its own written argument and finite checks.
 
 ## Unresolved
 
-The size result for calculated records counts rows per endpoint and price. The size of the integers, the number of observations needed to verify a particular scheme, and authority to retain the data are separate questions. [Original rows](ORIGINALS.md) now give an exact finite selection test. How does it change when the receiver only knows part of the source partition?
+The size result for calculated records counts rows per endpoint and price. The size of the integers, the number of observations needed to verify a particular scheme, and authority to retain the data are separate questions. [Original rows](ORIGINALS.md) now give an exact finite selection test. What changes if records may share a source only in certain combinations within a group?
