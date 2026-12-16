@@ -71,7 +71,9 @@ def compare(n):
     # Moving one position changes the distance of any given pair by at most one.
     # Only pairs already at the minimum can fall below it.
     tight = [s for s in diffs if sum(c[x] for x in s) == span]
-    tested = safe = 0
+    tested = 0
+    moves = set()
+    unchanged = set()
     for old in sorted(c):
         changed = q.copy()
         changed.remove(old)
@@ -79,13 +81,27 @@ def compare(n):
             allowed = all(old not in s or new in s for s in tight)
             assert ladder(n, changed+[new]) == allowed, (n, old, new)
             tested += 1
-            safe += allowed
+            if allowed:
+                (unchanged if new == old else moves).add((old, new))
     assert tested == len(c)*(4*m+2)
+    assert unchanged == {(x, x) for x in c}
+    expected = {(x, 4*m) for x in range(m+2, 2*m, 2)} | {(x, 1) for x in range(2*m+3, 3*m+1, 2)}
+    assert moves == expected
+    # Check the actual minimum again on the full set of pairs for each real move.
+    for old, new in moves:
+        alt = c.copy()
+        alt[old] -= 1
+        alt[new] += 1
+        assert alt[1]+alt[4*m] == span
+        assert min(sum(alt[x] for x in s) for s in diffs) == span
     moved = q.copy()
     moved[moved.index(m+2)] = 2
     lost = Counter(moved)
     assert min(sum(lost[x] for x in s) for s in diffs) == span-1
-    print(n, "visits", len(diffs), "pairs", tested, "single replacements", safe, "safe")
+    print(n, "visits", len(diffs), "pairs", tested, "trials", len(unchanged), "unchanged",
+          len(moves), "other reliable moves", tested-len(unchanged)-len(moves), "failures")
+    if n == 6:
+        print("Reliable changes", sorted(moves))
 
 
 def census(n, previous):

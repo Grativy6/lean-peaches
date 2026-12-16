@@ -52,6 +52,19 @@ Take 13 possible mistakes and no blanks. Use all 108 positions as follows.
 
 Move just the question at 18 to 2. The four large group totals stay the same. The neighboring pair 17 and 18 now gets no question. An A history and a C history can give truthful transcripts differing in only 26 places. Split those differences into two sets of 13 and both histories can send the same slip.
 
+## Which changes still work?
+
+Moving 18 to 64 keeps the 108 questions reliable. It increases the end count to 27. These are two different tests.
+
+| Move one occurrence from | Reliable new destination |
+|---|---:|
+| 18, 20, 22, 24, 26, 28 or 30 | 64 |
+| 35, 37, 39, 41, 43, 45 or 47 | 1 |
+
+These 14 are the only genuine single changes that keep the error guarantee at six visits. The [control](check.py) tests all 20 occupied addresses against all 66 destinations, including each address itself.
+
+Here is how to see it from the [proved criterion](CHECKS.md). A genuine move must increase the end count by uniqueness and the lower bound. The source and destination must lie in the same one of the four count groups. This leaves the fourteen entries above and the two center positions. Removing a center copy would violate its lower bound, which is tight. Moving any listed entry to its indicated end preserves the group totals, relaxes a center bound and supplies the full distance from the two ends alone on every edge.
+
 ## Why these addresses alternate
 
 The two rows below form a ladder of possible disagreements.
