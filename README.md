@@ -6,6 +6,7 @@
 
 | Try this | What to watch for |
 | --- | --- |
+| [One question in 108](examples/ladder/README.md) | The first saving at the two ends forces a unique pattern. A count test checks every error budget. |
 | [The twelfth question](examples/mixed/README.md) | At 17 lost entries, 178 shortest lists withstand a wrong reply. Why do only ten split into clean fours? |
 | [The seventeenth cut](examples/exact-cut/README.md) | When can 33 replace 64? Two new ways of asking appear at exactly 17 lost entries. [The cost of a wrong reply](examples/exact-cut/PRICES.md) |
 | [What the last digit kept](examples/seven/README.md) | Every power sum modulo 10 can agree. A single mark computed from the last digits still identifies the list. |
