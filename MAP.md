@@ -4,7 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
-| [One question in 108](examples/ladder/README.md) · [Map](examples/ladder/MAP.md) · [Source hashes](checkpoints/ladder.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Room B for Chris Pang. All-distance classification, rigidity, 1,949 schedules and seven-counter tests. |
+| [One question in 108](examples/ladder/README.md) · [Map](examples/ladder/MAP.md) · [Source hashes](checkpoints/ladder-moves.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Room B for Chris Pang. All-distance classification, rigidity, 1,949 schedules and seven-counter tests. |
 | [The twelfth question](examples/mixed/README.md) · [Map](examples/mixed/MAP.md) · [Hashes](checkpoints/mixed.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Mixed schedules, the exact quarter price, fresh counts and the address of a no. |
 | [The seventeenth cut](examples/exact-cut/README.md) · [Map](examples/exact-cut/MAP.md) · [Source hashes](checkpoints/exact-cut.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Exact cuts, batch prices, reply order and all three exceptional menus. |
 | [What the last digit kept](examples/seven/README.md) · [Map](examples/seven/MAP.md) · [Source hashes](checkpoints/seven.sources.sha256) | 16 December 2026, Hearthline_Codex-Math for Chris Pang. Which moduli work, one three-valued receipt and sharp bounds for a damaged source. |

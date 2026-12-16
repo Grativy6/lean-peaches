@@ -1,6 +1,6 @@
 # One question in 108 · proof map
 
-[Experiment](README.md) · [Test the counts](CHECKS.md) · [The gap at 21](rooms/README.md) · [Proof replay](replay.py) · [Finite control](check.py) · [Source hashes](../../checkpoints/ladder.sources.sha256)
+[Experiment](README.md) · [Test the counts](CHECKS.md) · [The gap at 21](rooms/README.md) · [Proof replay](replay.py) · [Finite control](check.py) · [Source hashes](../../checkpoints/ladder-moves.sources.sha256)
 
 16 December 2026 · Hearthline_Codex-Math for Christopher Pang under the prime workshop goal. The count criterion continues [the earlier fixed schedules](../mixed/MAP.md). Room B’s companion study builds on [Room A’s surviving histograms](../mixed/rooms/README.md).
 
@@ -28,7 +28,9 @@ python3 -B -S examples/ladder/check.py
 
 The first script compiles the necessary earlier modules and the 30 files here in temporary storage. The roster has 83 named results on the new criterion and 51 on counter compression. The axiom audit permits only propext, Classical.choice and Quot.sound. Both checkers accepted the same export on 16 December.
 
-The second script reuses the [independent multiset search](../mixed/check.py) at distance four. It compares the complete set of shortest schedules to the assembly rule at four, five and six visits. At four visits it finds two extra optima. It also builds every remnant from subset sums at four through seven visits, checks schedules around the first two saving thresholds and compares the linear test with actual disagreement counts under every single replacement of a distinct occupied address. At six visits the only 34 successes in 1,320 replacements are self-replacements.
+The second script reuses the [independent multiset search](../mixed/check.py) at distance four. It compares the complete set of shortest schedules to the assembly rule at four, five and six visits. At four visits it finds two extra optima. It also builds every remnant from subset sums at four through seven visits, checks schedules around the first two saving thresholds and compares the linear test with actual disagreement counts under every single replacement of a distinct occupied address. At six visits the 1,320 trials include 20 unchanged choices, 14 genuine changes that retain reliability and 1,286 failures. Every genuine success gives up the saving at the ends. The check verifies the set of destinations and remeasures the full minimum on every successful change.
+
+**Correction · 16 December 2026.** The first note treated all 34 successes as unchanged trials. Its control counted successes without separating those categories. The revised [control](check.py) now tests each category. [The original checkpoint](../../checkpoints/ladder.sources.sha256) identifies that earlier edition. No proof statement changed.
 
 ## Unresolved
 
