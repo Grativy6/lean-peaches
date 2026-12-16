@@ -1,6 +1,6 @@
 # The first prime that has to go
 
-[Proof map](MAP.md) · [The theorem](FirstBreak.lean) · [Three examples](Triangle.lean) · [Row 210](../remainders/routes/PASCAL.md)
+[When the price stays the same](../prime-space/README.md) · [Proof map](MAP.md) · [The theorem](FirstBreak.lean) · [Three examples](Triangle.lean) · [Row 210](../remainders/routes/PASCAL.md)
 
 Pick a row of Pascal’s triangle. Someone will choose up to $k$ inside entries and ask whether their gcd is one. You can prepare a list of primes in advance. If a listed prime divides every chosen entry, answer **no**. Otherwise answer **yes**. The list has to get every such question right.
 
