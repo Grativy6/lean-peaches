@@ -2,6 +2,8 @@
 
 [Open the experiment](index.html) · [Proof map](MAP.md) · [Change the question](TRANSFORM.md) · [Gallery](../index.html)
 
+[**How many primes for row 210?**](routes/PASCAL.md) · [Two teams](routes/PAIRING.md) · [Six reports](routes/index.html)
+
 [**When a copy counts**](ORIGINALS.md) · [After the sixth tile](prime-only/README.md) · [Try Room A’s pattern](prime-only/index.html) · [Test Room B’s distances](../two-primes/distance/index.html)
 
 [**Which four?**](LINKS.md) · [Remove a name from 0, 2 and 5](after-one/index.html) · [Try 29 after 17](after-one/LEDGER.md)
