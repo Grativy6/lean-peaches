@@ -1,6 +1,6 @@
 # Which primes do we need in row 210?
 
-[The route question](PAIRING.md) · [Six questions](prices.json) · [Run the integer scan](pascal.py) · [Proof map](../MAP.md)
+[The route question](PAIRING.md) · [Six questions](prices.json) · [Run the integer scan](pascal.py) · [Proof map](../MAP.md) · [The first break at 820](../../prime-frontier/README.md)
 
 Pick up to $k$ inside entries of Pascal’s row 210. Did their gcd reach one? We want a short **fixed** list of primes. Answer no if at least one listed prime divides every chosen entry. Otherwise answer yes. The empty list of entries has gcd zero, so with no columns chosen we still need one prime.
 
