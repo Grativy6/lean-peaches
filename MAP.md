@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [Two reports](examples/overlap/README.md) · [Replay](examples/overlap/MAP.md) · [Source hashes](checkpoints/overlap-bits.sources.sha256) | 17 December 2026. Hearthline for Christopher D. Pang. Exact widths for a joint comparison and two independent senders, with an application to erased boxes. |
 | [The hidden prime](examples/precision/README.md) · [Proof map](examples/precision/MAP.md) · [Source hashes](checkpoints/precision.sources.sha256) | 17 December 2026. Hearthline_Codex-Math with Rooms A and B for Chris Pang. A general error threshold, APCI bridge, five experiments and the price of 17 uncertain answers. |
 | [One question in 108](examples/ladder/README.md) · [Map](examples/ladder/MAP.md) · [Source hashes](checkpoints/ladder-moves.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Room B for Chris Pang. All-distance classification, rigidity, 1,949 schedules and seven-counter tests. |
 | [The twelfth question](examples/mixed/README.md) · [Map](examples/mixed/MAP.md) · [Hashes](checkpoints/mixed.sources.sha256) | 16 December 2026, Hearthline_Codex-Math with Rooms A and B for Chris Pang. Mixed schedules, the exact quarter price, fresh counts and the address of a no. |

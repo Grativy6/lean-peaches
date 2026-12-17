@@ -53,10 +53,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The seventeen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The eighteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [What did we count twice?](examples/overlap/README.md) | Two rooms each cross off eight of seventeen rows. The same question costs four bits together and thirty apart. [Try it offline](examples/overlap/index.html). |
 | [The hidden prime](examples/precision/README.md) · [The 17 trail](examples/precision/SEVENTEEN.md) | At 14 decimal places two histories agree. Try 15. Then see why one exact answer can sit arbitrarily close to all 131,072 alternatives. |
 | [One question in 108](examples/ladder/README.md) | The first saving at the two ends forces a unique pattern. A count test checks every error budget. |
 | [The twelfth question](examples/mixed/README.md) | At 17 lost entries, 178 shortest lists withstand a wrong reply. Why do only ten split into clean fours? |
@@ -125,6 +126,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
+| Compare a shared receipt with two independent reports | [Two lists, one overlap](examples/overlap/README.md#when-each-room-writes-alone) |
 | Find the error tolerance that keeps an answer exact | [Precision and APCI](examples/precision/README.md#when-is-the-error-small-enough) |
 | Check what a correct answer would reveal | [Two primes and the source](examples/two-primes/README.md) |
 | Find a canceled mark | [Where did Five go?](examples/paired/README.md) |
@@ -149,7 +151,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-From the repository root, run `sha256sum -c checkpoints/precision.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/precision.sources.sha256). Earlier manifests describe their own revisions.
+From the repository root, run `sha256sum -c checkpoints/overlap-bits.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/overlap.sources.sha256). Earlier manifests describe their own revisions.
 
 [Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 

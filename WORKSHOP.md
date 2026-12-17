@@ -157,6 +157,12 @@ The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s ac
 
 [Choose a modulus later](examples/remainders/README.md). Two original witnesses can be enough through a fixed exponent. One more exponent can require every original row. [Changing the target](examples/remainders/TRANSFORM.md) has its own test.
 
+## What did we count twice?
+
+[Experiment 18](examples/overlap/index.html) starts with eight marks on each of two lists of seventeen. Shift both lists together and watch which messages change. With sixteen marks each, the overlap depends on whether the rooms spared the same row.
+
+[Read the argument](examples/overlap/README.md) · [Replay the proofs](examples/overlap/MAP.md) · [Seven reader questions](examples/overlap/chapter.json). Try `cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/overlap/chapter.json --brief overlap.joint` and compare `overlap.apart`.
+
 ## One more digit
 
 [Try experiment 17](examples/precision/index.html) or [read the precision theorem](examples/precision/README.md). A receiver may know the answer even when several histories fit. The [APCI client](examples/precision/BridgeAPCI.lean) checks that principle with the actual reported value. A sender who sees the report can need fewer bits than one who must label the source in advance.
@@ -191,4 +197,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/two-readings.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/overlap-bits.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
