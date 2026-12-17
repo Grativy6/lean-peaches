@@ -157,6 +157,12 @@ The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s ac
 
 [Choose a modulus later](examples/remainders/README.md). Two original witnesses can be enough through a fixed exponent. One more exponent can require every original row. [Changing the target](examples/remainders/TRANSFORM.md) has its own test.
 
+## One more digit
+
+[Try experiment 17](examples/precision/index.html) or [read the precision theorem](examples/precision/README.md). A receiver may know the answer even when several histories fit. The [APCI client](examples/precision/BridgeAPCI.lean) checks that principle with the actual reported value. A sender who sees the report can need fewer bits than one who must label the source in advance.
+
+The [nine optional questions](examples/precision/chapter.json) connect the instrument to two arrows, a signed sum, the order of two limits and two controlled measurements. Try `cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/precision/chapter.json --brief precision.prime`.
+
 ## Two readings
 
 [Would you count the ledger?](examples/two-readings/README.md) Try two trials, trace a source and see why agreement alone loses the difference between a fresh calculation, a copy and a missing link. The [nine optional questions](examples/two-readings/chapter.json) include three named Lean results.

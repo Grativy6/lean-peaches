@@ -53,10 +53,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The sixteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The seventeen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The hidden prime](examples/precision/README.md) · [The 17 trail](examples/precision/SEVENTEEN.md) | At 14 decimal places two histories agree. Try 15. Then see why one exact answer can sit arbitrarily close to all 131,072 alternatives. |
 | [One question in 108](examples/ladder/README.md) | The first saving at the two ends forces a unique pattern. A count test checks every error budget. |
 | [The twelfth question](examples/mixed/README.md) | At 17 lost entries, 178 shortest lists withstand a wrong reply. Why do only ten split into clean fours? |
 | [The seventeenth cut](examples/exact-cut/README.md) | When can 33 replace 64? Two new ways of asking appear at exactly 17 lost entries. [The cost of a wrong reply](examples/exact-cut/PRICES.md) |
@@ -124,6 +125,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
+| Find the error tolerance that keeps an answer exact | [Precision and APCI](examples/precision/README.md#when-is-the-error-small-enough) |
 | Check what a correct answer would reveal | [Two primes and the source](examples/two-primes/README.md) |
 | Find a canceled mark | [Where did Five go?](examples/paired/README.md) |
 | Test what a probe misses | [Two rooms, one ring](examples/point-and-ring/rooms/README.md) |
@@ -147,7 +149,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-From the repository root, run `sha256sum -c checkpoints/invitation.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/invitation.sources.sha256). Earlier manifests describe their own revisions.
+From the repository root, run `sha256sum -c checkpoints/precision.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/precision.sources.sha256). Earlier manifests describe their own revisions.
 
 [Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
