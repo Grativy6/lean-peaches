@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did we count twice? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143732;--pine:#09665a;--paper:#f6f4eb;--card:#fffefa;--soft:#455e58;--rule:#ced8ca;--rust:#a1401a;--peach:#ffb781;--mint:#93e3c8;--night:#102d32}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;padding:20px clamp(14px,4vw,42px) 38px;margin:auto}
+a{color:var(--pine);text-underline-offset:3px}
+header,nav,.brand,.line,.tools,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,footer{justify-content:space-between}
+header{border-bottom:1px solid #a4b6ae;padding-bottom:15px}
+.brand{font-weight:720;text-decoration:none;color:var(--ink)}
+nav{gap:16px;font-size:14px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.035em}
+h1{font-size:clamp(37px,5.8vw,60px);margin:5px 0 9px}
+h2{font-size:clamp(24px,3.2vw,31px)}
+p{max-width:75ch;color:var(--soft)}
+.label{color:var(--pine);font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.kicker{margin-top:23px}
+.tools{gap:8px;margin:19px 0 12px}
+button{background:transparent;color:var(--ink);border:1px solid #99afa4;border-radius:24px;font:600 14px/1.3 system-ui,sans-serif;min-height:40px;padding:8px 15px;cursor:pointer}
+button:hover{background:#e4eee7}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #b25422;outline-offset:3px}
+.board{background:var(--night);padding:clamp(16px,3vw,28px);border-radius:18px;color:#fffaf0}
+.board .label{color:var(--mint)}
+.board button{color:#fffaf0;border-color:#779a94}
+.board button:hover{background:#1f4445}
+.board :focus-visible{outline-color:var(--peach)}
+.tracks{display:grid;align-items:center;grid-template-columns:max-content minmax(0,1fr) 2ch;gap:6px 14px;margin:20px 0}
+.track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(1px,.34vw,4px)}
+.track span{height:33px;background:#264348;border-radius:4px}
+#a .marked{background:var(--mint)}
+#b .marked{background:var(--peach)}
+#both span{height:17px}
+#both .marked{background:repeating-linear-gradient(125deg,#fffaf0 0 3px,transparent 3px 6px)}
+.num,.words,output{font-variant-numeric:tabular-nums}
+.num{text-align:right}
+#scope{color:#d3e7e1}
+.board strong{font-size:clamp(17px,2.6vw,22px);font-weight:600}
+.controls,.messages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 25px}
+.controls{margin:22px 4px 16px}
+.controls label{font-size:15px;font-weight:550;min-width:0}
+output{font-weight:700;color:var(--pine)}
+input{width:100%;height:28px;display:block;accent-color:var(--pine);margin:2px 0;cursor:pointer}
+input:disabled{cursor:default}
+#s{accent-color:var(--rust)}
+#sv{color:var(--rust)}
+.messages{gap:14px}
+article{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(15px,2.7vw,24px)}
+article p{font-size:15px}
+article .big{font-size:clamp(30px,4vw,41px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+.words{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 11px;align-items:baseline;margin-top:auto;padding-top:8px;font-size:14px}
+code{color:var(--pine);font:600 15px/1.5 ui-monospace,monospace;letter-spacing:.055em;overflow-wrap:anywhere}
+#rb{color:var(--rust)}
+details{border-bottom:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:650;color:var(--pine)}
+details p{margin-top:10px}
+footer{font-size:14px;padding-top:17px}
+@media(max-width:620px){.messages{grid-template-columns:1fr}.controls{gap:7px 16px}.tracks{gap:5px 7px;font-size:14px}.track span{height:26px;border-radius:2px}.tools button{padding-inline:12px}.board .line{gap:6px}.controls label{font-size:14px}.label{font-size:10px}}
+@media(max-width:370px){.controls{grid-template-columns:1fr}.controls label{line-height:1.2}main{padding-inline:12px}}
+@media(pointer:coarse){button,input{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../index.html" class="brand"><svg width="37" height="34" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean PEACHES</a>
+<nav aria-label="Chapter"><a href="../index.html">Gallery</a><a href="README.md">Derivation</a><a href="MAP.md">Proof map</a></nav>
+</header>
+<div class="label kicker">Experiment 18　/　Two reports</div>
+<h1>What did we count twice?</h1>
+<p>Two rooms cross rows off the same list. You know the length of the list and how many rows each room crossed off. How many extra bits would tell you how many rows they shared?</p>
+<noscript>Enable JavaScript to move the rows, or open the derivation above.</noscript>
+<div class="tools" aria-label="Examples">
+<button id="eight">8 each</button><button id="sixteen">16 each</button><button id="full">One full list</button>
+</div>
+<section class="board" aria-label="Example lists">
+<div class="line"><span class="label" id="position"></span><button id="shift">Shift both lists →</button></div>
+<div class="tracks" id="tracks" role="img">
+<span>Room A</span><div class="track" id="a"></div><span class="num" id="countA"></span>
+<span>Room B</span><div class="track" id="b"></div><span class="num" id="countB"></span>
+<span>Both</span><div class="track" id="both"></div><span class="num" id="countBoth"></span>
+</div>
+<div class="line"><strong id="union"></strong><span id="scope"></span></div>
+</section>
+<div class="controls">
+<label for="n"><span class="line">Eligible rows <output id="nv" for="n"></output></span>
+<input id="n" type="range" min="1" max="32" value="17"></label>
+<label for="k"><span class="line">Overlap <output id="kv" for="k"></output></span>
+<input id="k" type="range" min="0" max="8" value="4"></label>
+<label for="r"><span class="line">A removes <output id="rv" for="r"></output></span>
+<input id="r" type="range" min="0" max="17" value="8"></label>
+<label for="s"><span class="line">B removes <output id="sv" for="s"></output></span>
+<input id="s" type="range" min="0" max="17" value="8"></label>
+</div>
+<div class="messages" aria-live="polite" aria-atomic="true">
+<article>
+<div class="label">One writer sees both lists</div>
+<h2>Send the overlap</h2>
+<div class="big" id="jointBits"></div>
+<p id="jointNote"></p>
+<div class="words"><span>Joint</span><code id="rj"></code></div>
+</article>
+<article>
+<div class="label">Each room sees its own list</div>
+<h2>Send two messages</h2>
+<div class="big" id="splitBits"></div>
+<p id="splitNote"></p>
+<div class="words"><span>A</span><code id="ra"></code><span>B</span><code id="rb"></code></div>
+</article>
+</div>
+<details open><summary>Keep the counts. Change the rows.</summary>
+<p>Try “8 each” and shift both lists. The two individual messages change while the shared message stays put. Now move the overlap. Watch the shared message change while the required width stays fixed.</p>
+<p>Try “16 each”. On a list of 17, each room spares one row. Did they spare the same row?</p></details>
+<details><summary>How do the binary messages work?</summary>
+<p id="decode"></p>
+<p>Each independent writer numbers the possible subsets of its size in colexicographic order. Compare the largest row where two sets differ. The set containing that row comes later. The codes above are the positions in this order, starting at zero.</p>
+<p>The strips show one arrangement per overlap. Messages must handle every pair of subsets of the displayed sizes, including scattered rows. The calculation assumes fixed widths, exact answers and no conversation between independent writers. When a count alone forces the answer, everyone can stay silent.</p></details>
+<footer><a href="../../CleanPeaches/Translation/OverlapBits.lean">Joint theorem</a>
+<a href="../../CleanPeaches/Translation/SeparateReports.lean">Independent theorem</a>
+<a href="DiagramBits.lean">RH diagram</a><a href="Seventeen.lean">17 in Lean</a></footer>
+</main>
+<script src="codes.js"></script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const put = (id, text) => {byId(id).textContent = text};
+const label = b => b + (b === 1 ? " bit" : " bits");
+const fmt = n => n.toLocaleString("en-US");
+let rotation = 0;
+function strip(id, rows, n) {
+  const cells = Array.from({length:n}, (_,i) => {
+    const cell = document.createElement("span");
+    if (rows.includes(i)) cell.className = "marked";
+    return cell;
+  });
+  byId(id).replaceChildren(...cells);
+}
+function draw() {
+  const n = +byId("n").value;
+  for (const id of ["r","s"]) byId(id).max = n;
+  const r = +byId("r").value, s = +byId("s").value;
+  const o = OverlapCodes.options(n,r,s);
+  const slider = byId("k");
+  const old = +slider.value;
+  slider.min = o.low;
+  slider.max = o.high;
+  const k = Math.max(o.low, Math.min(old,o.high));
+  slider.value = k;
+  slider.disabled = o.size === 1;
+  byId("shift").disabled = o.size === 1;
+  rotation %= n;
+  const w = OverlapCodes.example(n,r,s,k,rotation);
+  byId("tracks").style.setProperty("--n",n);
+  for (const id of ["a","b","both"]) strip(id,w[id],n);
+  byId("tracks").setAttribute("aria-label", "A crossed off rows "+ (w.a.map(x=>x+1).join(", ")||"none")+
+    ". B crossed off rows "+(w.b.map(x=>x+1).join(", ")||"none")+". Shared rows "+k+".");
+  for (const [id,value] of Object.entries({nv:n,rv:r,sv:s,kv:k,countA:r,countB:s,countBoth:k})) put(id,value);
+  put("position",n+(n===1?" eligible row":" eligible rows"));
+  put("union",(r+s-k)+" removed in all · "+(n-r-s+k)+" left");
+  put("scope",o.size===1 ? "Overlap fixed at "+k : o.size+" possible counts · "+o.low+"–"+o.high);
+  put("jointBits",label(o.joint));
+  put("splitBits",label(o.left+o.right));
+  put("rj",w.joint||"—"); put("ra",w.left||"—"); put("rb",w.right||"—");
+  if (o.size===1) {
+    put("jointNote","The two totals already force the overlap.");
+    put("splitNote","Either an empty list or a full list settles the answer.");
+    put("decode","Only one overlap is possible. No message is needed.");
+  } else {
+    put("jointNote","The receiver needs one of "+o.size+" answers. A "+o.joint+"-bit code has "+(2**o.joint)+" slots.");
+    put("splitNote","A needs "+label(o.left)+" for "+fmt(OverlapCodes.choose(n,r))+" possible lists. B needs "+label(o.right)+" for "+fmt(OverlapCodes.choose(n,s))+".");
+    put("decode","The least possible overlap is "+o.low+". The joint message encodes "+(k-o.low)+". Adding that to "+o.low+" recovers the overlap of "+k+".");
+  }
+}
+function preset(r,s,k) {
+  rotation=0;
+  byId("n").value=17;
+  for (const id of ["r","s"]) byId(id).max=17;
+  byId("r").value=r;
+  byId("s").value=s;
+  draw();
+  byId("k").value=k;
+  draw();
+}
+byId("eight").onclick=()=>preset(8,8,4);
+byId("sixteen").onclick=()=>preset(16,16,15);
+byId("full").onclick=()=>preset(17,8,8);
+byId("shift").onclick=()=>{rotation++; draw()};
+for (const slider of document.querySelectorAll("input")) slider.oninput=draw;
+draw();
+</script>
+</body>
+</html>

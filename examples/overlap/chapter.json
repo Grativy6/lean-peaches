@@ -1,0 +1,98 @@
+{
+  "chapter": "What did we count twice?",
+  "revision": 1,
+  "origin": "Christopher D. Pang with Hearthline. December 2026.",
+  "entries": [
+    {
+      "key": "overlap.range",
+      "question": "Which overlaps can occur?",
+      "given": "There are N eligible rows. The two removal counts r and s lie between 0 and N.",
+      "answer": "Every integer from max(0, r+s−N) through min(r,s) occurs. Pick k rows in the first set and s−k outside it.",
+      "limit": "Both reports may use any subset of the specified size.",
+      "declaration": "CleanPeaches.OverlapBits.possible",
+      "source": "CleanPeaches/Translation/OverlapBits.lean",
+      "tags": [
+        "overlap",
+        "rows"
+      ]
+    },
+    {
+      "key": "overlap.joint",
+      "question": "How many extra bits does one comparison need?",
+      "given": "The writer sees both sets. The reader knows N and both sizes.",
+      "answer": "Count 1 + min(r,s,N−r,N−s) possible answers. The exact fixed width is the ceiling of the base-two logarithm of that count.",
+      "limit": "The receipt carries the size of the overlap. Identifying the shared rows is a different question.",
+      "declaration": "CleanPeaches.OverlapBits.exact_bits",
+      "source": "CleanPeaches/Translation/OverlapBits.lean",
+      "tags": [
+        "bits",
+        "joint"
+      ]
+    },
+    {
+      "key": "overlap.uniform",
+      "question": "How wide must a single format be across all sizes?",
+      "given": "The reader knows the two counts, and the format must handle all counts on N rows.",
+      "answer": "The worst case has floor(N/2)+1 possible overlaps. Two sets of size floor(N/2) attain it.",
+      "limit": "This budgets a fixed-width message after comparison.",
+      "declaration": "CleanPeaches.OverlapBits.uniform_bits",
+      "source": "CleanPeaches/Translation/OverlapBits.lean",
+      "tags": [
+        "bits",
+        "uniform"
+      ]
+    },
+    {
+      "key": "overlap.apart",
+      "question": "What changes if each room writes alone?",
+      "given": "The rooms send simultaneous deterministic messages from their own sets. Both sizes are strictly between zero and N and known to all.",
+      "answer": "Each side needs a different message for every subset of its size. At size r its exact price is ceil(log₂(binomial(N,r))) bits.",
+      "limit": "A conversation or a tolerated error changes the problem.",
+      "declaration": "CleanPeaches.SeparateReports.fits_iff",
+      "source": "CleanPeaches/Translation/SeparateReports.lean",
+      "tags": [
+        "bits",
+        "independent"
+      ]
+    },
+    {
+      "key": "overlap.boundary",
+      "question": "When can both rooms stay silent?",
+      "given": "One set is empty or contains all eligible rows, and both counts are known.",
+      "answer": "The counts force the overlap. Both senders can use zero bits.",
+      "limit": "A zero-bit message still has one possible value.",
+      "declaration": "CleanPeaches.SeparateReports.boundary",
+      "source": "CleanPeaches/Translation/SeparateReports.lean",
+      "tags": [
+        "boundary",
+        "bits"
+      ]
+    },
+    {
+      "key": "overlap.seventeen",
+      "question": "Why do eight out of seventeen require four bits?",
+      "given": "A joint writer sees both sets of eight, chosen among seventeen.",
+      "answer": "The nine possible overlaps require four bits. Three bits have only eight codes.",
+      "limit": "The individual counts are already known.",
+      "declaration": "CleanPeaches.Seventeen.joint_eight",
+      "source": "examples/overlap/Seventeen.lean",
+      "tags": [
+        "example",
+        "joint"
+      ]
+    },
+    {
+      "key": "overlap.diagram",
+      "question": "How much more do we need to recover the combined box count?",
+      "given": "Fix the admissible diagram and stage. The reader has exact remaining-box counts for both reports.",
+      "answer": "The price is exactly the overlap price on the eligible a-places. Each extra shared row restores one positive row length.",
+      "limit": "Only erasures at a-places affect the count. Arbitrary erasure sets are allowed.",
+      "declaration": "CleanPeaches.OverlapDiagram.exact_joint_bits",
+      "source": "examples/overlap/DiagramBits.lean",
+      "tags": [
+        "diagram",
+        "boxes"
+      ]
+    }
+  ]
+}

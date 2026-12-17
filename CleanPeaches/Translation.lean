@@ -13,3 +13,4 @@ public import CleanPeaches.Translation.WithdrawalMerge
 public import CleanPeaches.Translation.IntervalThreshold
 public import CleanPeaches.Translation.GapAnswers
 public import CleanPeaches.Translation.Precision
+public import CleanPeaches.Translation.SeparateReports
