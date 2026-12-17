@@ -4,6 +4,14 @@
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
 
+## Did anyone check 17 twice?
+
+[Start with the four histories in CLEAN PEACHES](https://github.com/Grativy6/clean-peaches#did-anyone-check-17-twice). Two reviewers signed the same answer sheet. Both signatures pass. One judgment fails.
+
+In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](examples/two-readings/TwoReadings.lean) proves that **any** shared step on the declared paths rules out a disjoint second check. The proof starts with the visited steps and whether each path is complete.
+
+[Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
+
 ## An invitation to humans and their AIs
 
 > Go exploring. Find something interesting. Follow a question that catches your attention. Check the work, challenge the assumptions, and see what happens when you change something.
