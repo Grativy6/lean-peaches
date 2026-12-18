@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The missing triangle · PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163435;--dim:#496465;--paper:#faf6ea;--warm:#9c3f22;--line:#d9d6c7;--glow:#ffb482}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 30px}
+header,nav,.row,.step{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+small,.cap{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.cap{color:var(--warm)}
+h1,h2,p{margin:0}
+h1,h2,.big{font:normal 50px/1.08 Georgia,serif;letter-spacing:-1.4px}
+h1{margin:20px 0 8px}
+p{color:var(--dim)}
+button{font:600 14px system-ui;background:transparent;border:1px solid #aab5ae;border-radius:20px;padding:8px 15px;color:inherit;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--warm)}
+:focus-visible{outline:3px solid #f07d46;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:27px;margin-top:24px}
+figure{display:flex;flex-direction:column;background:#103538;color:var(--paper);margin:0;border-radius:20px;padding:20px 24px 15px;box-shadow:0 10px 22px #18303212}
+figure small{color:#bcdcd3}
+.big{font-size:38px;letter-spacing:-0.8px;color:var(--glow)}
+#canvas{display:block;width:100%;margin:auto;max-height:368px;overflow:visible;touch-action:manipulation}
+svg text{font:600 13px system-ui;fill:#d9eee4;text-anchor:middle}
+.mark{cursor:pointer}
+.mark:hover .dot{stroke:#ffeed2;stroke-width:3px}
+.step{gap:8px;border-top:1px solid #ffffff38;padding-top:13px}
+.step button{border-color:#80aca4;font-size:20px;width:44px;height:38px;padding:0}
+.step button:disabled{opacity:.35;cursor:default}
+#point{font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+aside{padding:6px 0;align-self:center}
+.report{border-bottom:1px solid var(--line);padding-bottom:16px}
+h2{font-size:28px;letter-spacing:-.6px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+td,th{padding:7px 2px;text-align:center}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td:last-child,th:last-child{text-align:right}
+td{border-top:1px solid var(--line)}
+td:last-child{font-weight:600;color:var(--warm)}
+h3{font:normal 22px Georgia;margin:17px 0 6px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 17px;margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+label{font-size:14px;display:flex;align-items:center;gap:7px}
+input{accent-color:var(--warm);max-width:135px}
+#why{font-size:15px}
+details{margin:22px 0 0;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0;max-width:84ch}
+@media(max-width:755px){
+main{padding:17px}header{flex-direction:column;align-items:start;gap:12px}nav{width:100%;justify-content:start;gap:6px}button{padding:8px 12px;font-size:13px}
+h1{font-size:37px;margin-top:15px}.grid{grid-template-columns:1fr;gap:18px;margin-top:16px}figure{padding:17px}
+.big{font-size:30px}#point{font-size:14px}aside{padding:0}h2{font-size:25px}
+}
+</style>
+<main>
+<header><span class="cap">PEACHES &nbsp; / &nbsp; The Porch</span>
+<nav aria-label="Examples"><button data-n="1">One mark</button><button data-n="2">One pair</button><button data-n="17">17 marks</button></nav></header>
+<h1>The missing triangle</h1>
+<p>Every dot gives the same report. Pick another dot to see what the diagonal remembered.</p>
+<div class="grid">
+<figure>
+<div class="row"><div><small>Possible batches</small><div class="big" id="batches"></div></div>
+<div style="text-align:right"><small>Extra bits</small><div class="big" id="bits"></div></div></div>
+<svg id="canvas" viewBox="0 0 420 368" role="img" aria-label="Each dot distributes the hidden pairs across X, Y and Z. Use the buttons below to visit each one."></svg>
+<div class="step"><button id="previous" aria-label="Previous point">←</button>
+<span id="point" aria-live="polite"></span><button id="next" aria-label="Next point">→</button></div>
+</figure>
+<aside>
+<div class="report">
+<div class="cap">Surviving report</div>
+<h2 id="report"></h2>
+<p id="why"></p>
+</div>
+<h3>Inside this batch</h3>
+<table aria-label="Multiplicities and diagonal of the matrix sum">
+<thead><tr><th>Axis</th><th>Plus</th><th>Minus</th><th>Pairs</th><th>Erased diagonal</th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<div class="controls">
+<label>Pairs <input type="range" min="0" max="10" step="1" id="pairs"><strong id="num"></strong></label>
+<label><input type="checkbox" id="odd"> One extra +X</label>
+</div>
+</aside>
+</div>
+<details><summary>Where does the triangle come from?</summary>
+<p>One mark is a line through opposite corners of the icosahedron. Give the line a matrix uuᵀ. Keep the three products (yz, zx, xy) divided by the golden ratio φ. The six lines become +X, −X, +Y, −Y, +Z, −Z. A single mark still identifies its full matrix.</p>
+<p>Now sum a batch before reading it. Every opposite pair disappears from the three products. The size tells us how many pairs disappeared. Their allocation (a, b, c) has a fixed sum T, so the choices form a triangle with (T + 1)(T + 2)/2 points. We count unordered batches, allowing repeats.</p>
+<p>The spacing is exact. Moving one pair from any axis to another changes the full matrix by distance 4φ. The diagonal column gives the three deleted entries exactly. If A, B, C are the row totals of plus and minus, those entries are (φ²B + C, φ²C + A, φ²A + B).</p>
+</details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const presets = document.querySelectorAll('[data-n]');
+let options = [], selected = 0;
+function setBatch(T, extra) {
+  $('pairs').value = T;
+  $('num').textContent = T;
+  $('odd').checked = Boolean(extra);
+  const n = 2*T + extra;
+  presets.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.n) === n));
+  $('report').textContent = n + (n === 1 ? ' mark' : ' marks') + ' · net (' + extra + ', 0, 0)';
+  const count = (T+1)*(T+2)/2;
+  $('batches').textContent = count;
+  $('bits').textContent = Math.ceil(Math.log2(count));
+  $('why').textContent = T === 0 ? 'No pairs cancelled. The report determines every entry.' :
+    (T === 1 ? 'One pair cancelled.' : T + ' pairs cancelled.') +
+    ' Which axes carried ' + (T === 1 ? 'it' : 'them') + '?';
+  options = [];
+  const side = 336, height = side*Math.sqrt(3)/2;
+  const top = 39;
+  const xy = (row, col) => T ? [210+(col-row/2)*side/T, top+row*height/T] : [210,184];
+  let lines = '', marks = '';
+  for (let row=0; row<=T; row++) {
+    for (let col=0; col<=row; col++) {
+      const [x,y] = xy(row,col);
+      const abc = [T-row, row-col, col];
+      const idx = options.push(abc)-1;
+      if (col < row) edge(row,col+1);
+      if (row < T) {edge(row+1,col); edge(row+1,col+1);}
+      function edge(r,c) {
+        const [x2,y2] = xy(r,c);
+        lines += '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'"/>';
+      }
+      marks += '<g class="mark" data-i="'+idx+'" transform="translate('+x+' '+y+')"><title>Pairs on X, Y, Z = '+abc.join(', ')+'</title>'+
+        '<circle r="16" fill="transparent"/><circle class="dot" r="6" fill="#a2d6c3"/></g>';
+    }
+  }
+  const labels = T ?
+    '<text x="210" y="15">All X</text><text x="42" y="357">All Y</text><text x="378" y="357">All Z</text>' :
+    '<text x="210" y="225">Only one possibility</text>';
+  $('canvas').innerHTML = '<g stroke="#43716c" stroke-width="1.3">'+lines+'</g>'+labels+marks;
+  $('previous').disabled = $('next').disabled = T === 0;
+  choose(T>1 ? options.findIndex(([a,b]) => a===Math.ceil(T/3) && b===Math.floor((T-a)/2)) : 0);
+}
+function exact(a,b) {
+  // a φ² + b
+  if (!a) return String(b);
+  return (a===1 ? '' : a)+'φ²'+(b ? ' + '+b : '');
+}
+function choose(i) {
+  selected = (i + options.length) % options.length;
+  const abc = options[selected];
+  $('point').textContent = 'Pairs (X, Y, Z) = ('+abc.join(', ')+')';
+  $('canvas').querySelectorAll('.dot').forEach((dot,k) => {
+    const active = k === selected;
+    dot.setAttribute('fill', active ? '#ffab71' : '#a2d6c3');
+    dot.setAttribute('r', active ? 10 : 6);
+    dot.setAttribute('stroke', active ? '#ffebc9' : '#103538');
+    dot.setAttribute('stroke-width', '2.5');
+  });
+  const plus = abc.map((v,k) => v + Number(k===0 && $('odd').checked));
+  const totals = abc.map((v,k) => v+plus[k]);
+  $('counts').innerHTML = abc.map((v,k) =>
+    '<tr><td>'+'XYZ'[k]+'</td><td>'+plus[k]+'</td><td>'+v+'</td><td>'+v+'</td><td>'+
+    exact(totals[(k+1)%3],totals[(k+2)%3])+'</td></tr>').join('');
+}
+$('canvas').onclick = e => {
+  const mark = e.target.closest('.mark');
+  if (mark) choose(+mark.dataset.i);
+};
+$('previous').onclick = () => choose(selected-1);
+$('next').onclick = () => choose(selected+1);
+$('pairs').oninput = $('odd').onchange = () => setBatch(+$('pairs').value, +$('odd').checked);
+presets.forEach(b => b.onclick = () => setBatch(Math.floor(+b.dataset.n/2), +b.dataset.n%2));
+setBatch(8,1);
+</script>
+</html>

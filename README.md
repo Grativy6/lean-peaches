@@ -12,6 +12,10 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Which question was asked?
+
+Two experiments give identical answers all the way to the last squared distance, **765**. [Change the label in CLEAN](https://github.com/Grativy6/clean-peaches#which-question-was-asked), [inspect the signed questions](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/which-question) and [check why the information costs differ](examples/handoff/README.md). The experiment and proof run offline.
+
 ## An invitation to humans and their AIs
 
 > Go exploring. Find something interesting. Follow a question that catches your attention. Check the work, challenge the assumptions, and see what happens when you change something.
@@ -61,10 +65,16 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The twenty-three main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The twenty-nine main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Which reading changed?](examples/handoff/README.md) | [Find the bad value](examples/handoff/index.html) when the two checks can also be wrong. |
+| [The missing triangle](examples/handoff/DIAGONAL.md) | What did a sum lose? [Move a pair between axes](examples/handoff/diagonal.html). |
+| [Five solids, one ruler](examples/arrows/edge/README.md) | One set of thirteen arrows supports [24 drawings](examples/arrows/edge/index.html). The minimum is open. |
+| [Nine arrows, one center](examples/arrows/center/README.md) | [Watch the joints move](examples/arrows/center/index.html) without changing the center. |
+| [A chair for a dimension](examples/arrows/equal/README.md) | [Turn the fourth coordinate](examples/arrows/equal/index.html) to see why it saves one arrow. |
+| [The seventh arrow](examples/arrows/seven/README.md) | [Redesign the arrows](examples/arrows/seven/index.html) instead of deleting them. |
 | [Five shapes, twelve chairs](examples/solids/README.md) | One set of arrows draws the five Platonic solids. [Change the scale](examples/solids/index.html) and see which edges stay equal. |
 | [The shape of a No](examples/chorus/README.md) | Which groups of people can change their minds together? [Compare two geometries](examples/chorus/index.html). |
 | [The seventeenth chair](examples/chair/README.md) | [Carry a refusal](examples/chair/index.html) without disclosing a name. Try losing the evidence instead. |

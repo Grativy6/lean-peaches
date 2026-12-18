@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Nine arrows, one center · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ea;color:#14352f;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1160px;width:94%;margin:auto;padding-bottom:28px}a{color:#156154;text-underline-offset:4px}a:hover{color:#8a381a}
+header,footer,.row,.tabs,.nav,.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:20px 0;border-bottom:1px solid #d8d8c8;color:#48635d;font-size:14px}footer{border:0;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:500 clamp(38px,5.5vw,69px)/1.08 Georgia,serif;letter-spacing:-.045em}h2{font-size:32px}h3{font-size:26px}
+header a{font-weight:650;text-decoration:none}h1{margin:28px 0 10px}h1 i{color:#963f1b}.intro{font-size:18px;max-width:770px;color:#3f5c56;text-wrap:pretty}
+.tabs{margin:26px 0 14px;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;color:inherit;accent-color:#146c60}button,select{border:1px solid #b8c9bc;background:#fffdf7;border-radius:10px;cursor:pointer;font-size:15px;min-height:43px;padding:8px 14px}
+button:hover{background:#ffe1c9}button[aria-pressed=true]{background:#133e38;color:white;border-color:#133e38}
+:focus-visible{outline:3px solid #d46636;outline-offset:3px}
+.pane{border:1px solid #d0d8c9;background:#fffdf8;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.08fr 1fr}
+.stage{background:#103733;color:#fbf7e7;display:flex;flex-direction:column;padding:22px 24px 15px;align-items:center;justify-content:space-between}
+.stage .head{width:100%;align-items:baseline}.label,.meta{font-size:11px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+.meta{color:#ffc497;letter-spacing:.06em}.label{color:#8a411f}#plot{width:100%;max-height:410px;aspect-ratio:1.25;display:block;touch-action:pan-y;cursor:grab}
+#plot:active{cursor:grabbing}.nav{width:100%;gap:13px;font-size:14px;color:#cae3d4}.nav input{accent-color:#ffb889;min-width:86px;flex:1}.nav button{border-color:#609186;background:#164a45;color:#fff}
+.controls{padding:26px clamp(17px,3vw,38px);display:flex;flex-direction:column;justify-content:center}.controls .row{margin:6px 0}
+#pattern{max-width:190px;font-size:16px;flex:1}.status{padding:7px 14px;border-radius:10px;background:#fce0cb;color:#773218;font-weight:700;font-size:14px}
+#seats{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:9px 0 14px}
+.seat{text-align:center;padding:5px 0;background:#e9f0e9;color:#3f5b52;border-radius:9px;font-size:12px}.seat b{display:block;font-size:15px}
+.seat.no{background:#ffbf90;color:#572505;font-weight:700;box-shadow:inset 0 -3px #db7e48}
+.help,#eq,.foot{font-size:14px;color:#48615b}.divider{margin:18px 0 12px;border-top:1px solid #dcded4}
+#members{min-height:42px;font-size:14px;color:#40574e}
+#meter{min-height:44px;font:500 26px/1.4 Georgia,serif;letter-spacing:-.02em;color:#903d1c;font-variant-numeric:tabular-nums}
+#gain{width:100%;height:27px}#balance{font-size:14px;color:#215d52;min-height:42px}#scale{font-weight:650}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:30px 0 25px;border-bottom:1px solid #d8d8c8}.note p{margin-top:9px;line-height:1.58}.note strong{color:#883911}
+svg [data-index]{cursor:pointer}button#gold{font-size:14px;padding:6px 12px}
+@media(max-width:900px){.pane,.note{grid-template-columns:1fr}.note{gap:20px}main{max-width:670px}#plot{max-height:350px}.nav button{font-size:13px}.controls{padding:20px}.stage{padding:15px 17px}.intro{font-size:16px}.tabs{margin-top:17px}}
+@media(max-width:470px){h1{font-size:39px}.tabs button{font-size:13px;padding:4px 7px;flex:auto}.head h2{font-size:24px}.head{flex-wrap:wrap;gap:3px}.nav{gap:7px}.nav button{padding:6px}.meta{font-size:10px}.controls{padding:16px}.row{flex-wrap:wrap}#meter{font-size:24px}.seat{font-size:11px}.note{font-size:15px}header,footer{font-size:12px}.stage{padding:14px 11px}}
+
+#seats{gap:5px}.seat{font-size:13px}.seat b{font-size:17px}.link{border:2px solid #196b64;padding:3px 0}.seat.no.link{border-color:#944526}
+#members{min-height:46px}#plot{height:auto;max-height:368px}.stage .nav{padding-top:5px}
+#pair{margin-top:6px;color:#a45328}#scale{font-variant-numeric:tabular-nums}#balance{min-height:46px}
+#bounds{display:flex;justify-content:space-between;font-size:13px;color:#48615b;margin-top:-4px}.stats{display:flex;gap:20px;align-items:center;border-top:1px solid #d6d6c9;padding:20px 0 10px;flex-wrap:wrap}
+.stats span{flex:1;min-width:122px;font-size:14px}.stats b{display:block;font:normal 33px Georgia,serif;color:#923f22}
+@media(max-width:420px){.seat{font-size:11px}.seat b{font-size:15px}#seats{gap:3px}.tabs button{font-size:12px}.meta{font-size:10px}.label{letter-spacing:.075em}}
+#seats{grid-template-columns:repeat(9,1fr);gap:3px}.seat{font-size:11px}.seat b{font-size:14px}
+#joint{display:block;width:100%;height:auto;max-height:176px}#which{font-size:14px;padding:7px 11px}
+.caption{font-size:14px;color:#496260}.links{padding-top:8px;color:#586960;font-size:13px}
+#plot{max-height:387px}.nav{margin-top:2px}.active{color:#9e471e}.view{margin:20px 0}
+#meter{font-size:21px}.stage #spec{text-align:right}.stage .head{flex-wrap:wrap}
+#cover{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+#cover input{width:17px;min-width:17px;flex:0 0 17px;height:17px}
+@media(max-width:520px){#seats{grid-template-columns:repeat(5,1fr)}.seat{padding:5px 1px}.seat.link{padding:3px 1px}.stage{padding:16px 12px}.controls{padding:16px 13px}.nav{flex-wrap:wrap}#plot{max-height:300px}#eq{min-height:50px}.controls .label{font-size:10px}#meter{font-size:19px}}
+</style></head>
+<body><main>
+<header><span class="label">Lean PEACHES · Geometry</span><span>18 December 2026</span></header>
+<h1>Nine arrows, <i>one center.</i></h1>
+<p class="intro">All five Platonic solids share the point (1, 1, 1). Watch two short arrows become four equal ones. The corners stay exactly where they were.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Solid"></div>
+<section class="pane">
+<div class="stage">
+<div class="head"><h2 id="shape"></h2><div id="spec" class="meta"></div></div>
+<svg id="plot" viewBox="0 0 480 380" role="img"></svg>
+<div class="nav"><label for="angle">Turn</label><input type="range" id="angle" min="0" max="360" value="8"><label id="cover"><input type="checkbox" id="all"> Show all five</label></div>
+<p style="font-size:14px;color:#cce6d9;text-align:center;margin:9px 0 0">The cross marks the shared center. Drag to rotate.</p>
+</div>
+<div class="controls">
+<div class="row"><label class="label" for="pattern">No group</label><select id="pattern"></select><span class="status">HOLD</span></div>
+<div id="seats"></div>
+<div class="caption" id="eq" aria-live="polite"></div>
+<div class="divider"></div>
+<div class="row"><label for="gain"><b>Bend the pairs</b> &nbsp;<output id="scale"></output></label><button id="gold">Equal lengths</button></div>
+<input id="gain" type="range" min="0" max="100" value="100">
+<svg id="joint" viewBox="0 0 410 155" role="img" aria-label="Two pairs of arrows with fixed endpoints"></svg>
+<p id="meter"></p>
+<p class="caption" id="status"></p>
+</div></section>
+<section class="note"><div><h3>How to spend a chair</h3>
+<p>Our seven-arrow design already had the shared center. Five arrows were the right length. A and G were short. For each, keep its endpoints fixed and send two arrows through a point off to the side. They add to the original arrow at every setting.</p>
+<p>At 100%, all nine arrows have length √(φ + 2), about 1.902. Both halves participate together wherever the old group used that arrow. The two small diagrams show each pair in its own plane.</p></div>
+<div><h3>Where did the eighth go?</h3>
+<p>Eight equal arrows can draw the five shapes if the octahedron gets a different center. Requiring a shared center raises the minimum to nine. The calculation covers both the midpoint of the complete set and other possible centers.</p>
+<p>Select <strong>B D E</strong> on the tetrahedron, then change to the cube or dodecahedron. The group and its exact arrow sum survive the switch.</p></div></section>
+<footer><span>Fictional votes · 50 vertex appearances · 38 distinct groups</span><span>Offline · Rounded display</span></footer>
+</main>
+<script>
+'use strict';
+const seven = {"arrows":[[[0,0,0,0],[1,-1,0,1],[-3,2,1,-1]],[[0,0,0,0],[3,0,0,0],[0,-3,0,0]],[[0,3,0,0],[0,0,0,0],[3,0,0,0]],[[0,-3,0,0],[0,0,0,0],[3,0,0,0]],[[3,0,0,0],[0,3,0,0],[0,0,0,0]],[[3,0,0,0],[0,-3,0,0],[0,0,0,0]],[[0,0,0,0],[2,1,0,-1],[3,1,-1,1]]],"center":[[3,0,0,0],[3,0,0,0],[3,0,0,0]],"denominator":3,"solids":{"icosahedron":{"masks":[10,18,34,36,40,54,73,87,91,93,109,117],"edges":[[10,18],[10,34],[10,40],[10,73],[10,91],[18,34],[18,54],[18,87],[18,91],[34,36],[34,40],[34,54],[36,40],[36,54],[36,109],[36,117],[40,73],[40,109],[54,87],[54,117],[73,91],[73,93],[73,109],[87,91],[87,93],[87,117],[91,93],[93,109],[93,117],[109,117]]},"dodecahedron":{"masks":[2,8,22,26,32,38,42,44,50,52,75,77,83,85,89,95,101,105,119,125],"edges":[[2,26],[2,42],[2,50],[8,42],[8,75],[8,105],[22,50],[22,83],[22,119],[26,75],[26,83],[32,38],[32,42],[32,44],[38,50],[38,52],[44,101],[44,105],[52,101],[52,119],[75,89],[77,89],[77,105],[77,125],[83,95],[85,95],[85,119],[85,125],[89,95],[101,125]]},"cube":{"masks":[22,26,38,42,85,89,101,105],"edges":[[22,26],[22,38],[22,85],[26,42],[26,89],[38,42],[38,101],[42,105],[85,89],[85,101],[89,105],[101,105]]},"tetrahedron":{"masks":[26,38,85,105],"edges":[[26,38],[26,85],[26,105],[38,85],[38,105],[85,105]]},"octahedron":{"masks":[63,15,29,64,112,98],"edges":[[63,15],[63,29],[63,112],[63,98],[15,29],[15,64],[15,98],[29,64],[29,112],[64,112],[64,98],[112,98]]}}};
+const $=id=>document.getElementById(id);
+const phi=(1+Math.sqrt(5))/2,root2=Math.sqrt(2);
+const order=['octahedron','icosahedron','dodecahedron','cube','tetrahedron'];
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const names=['A₁','A₂','B','C','D','E','F','G₁','G₂'],tags=[0,0,1,2,3,4,5,6,6];
+const key=mask=>names.filter((s,i)=>mask>>tags[i]&1).join(' ');
+const real=([a,b,c,d])=>(a+b*phi+(c+d*phi)*root2)/seven.denominator;
+const plus=(p,q)=>p.map((v,j)=>v+q[j]);
+const minus=(p,q)=>p.map((v,j)=>v-q[j]);
+const times=(p,t)=>p.map(v=>v*t);
+const arrows=seven.arrows.map(v=>v.map(real)),center=seven.center.map(real),L=phi+2;
+function pair(a,r){
+ const h=r*Math.sqrt(L-Math.hypot(...a)**2/4);
+ return [[h,a[1]/2,a[2]/2],[-h,a[1]/2,a[2]/2]];
+}
+function table(r){return [...pair(arrows[0],r),...arrows.slice(1,6),...pair(arrows[6],r)]}
+function vertices(mask,r){return table(r).reduce((p,q,i)=>(mask>>tags[i]&1)?plus(p,q):p,[0,0,0])}
+function facesFor(s) {
+ const p=s.masks.map(m=>vertices(m,1)),out=new Map();
+ for(let i=0;i<p.length-2;i++)for(let j=i+1;j<p.length-1;j++)for(let k=j+1;k<p.length;k++){
+  const [a,b,c]=minus(p[j],p[i]),[d,e,f]=minus(p[k],p[i]);
+  const ds=p.map(q=>{const [x,y,z]=minus(q,p[i]);return x*(b*f-c*e)+y*(c*d-a*f)+z*(a*e-b*d)});
+  if(Math.min(...ds)<-1e-7&&Math.max(...ds)>1e-7)continue;
+  const ids=s.masks.filter((m,l)=>Math.abs(ds[l])<1e-7);
+  const tag=ids.join(',');if(out.has(tag))continue;
+  const cycle=[ids[0]];
+  while(cycle.length<ids.length){
+    const prev=cycle[cycle.length-1];
+    const next=ids.find(q=>!cycle.includes(q)&&s.edges.some(edge=>edge.includes(q)&&edge.includes(prev)));
+    if(next===undefined)throw new Error('Face boundary');cycle.push(next);
+  }
+  out.set(tag,cycle);
+ }
+ return Array.from(out.values());
+}
+for(const s of Object.values(seven.solids))s.faces=facesFor(s);
+
+const svg=$('plot');let name='octahedron', focus=64, t=1, yaw=8;
+const trig=v=>[Math.cos(v),Math.sin(v)];
+function selectSolid(next){
+ name=next;const s=seven.solids[name];
+ if(!s.masks.includes(focus))focus=s.masks[0];
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===name);
+ $('pattern').replaceChildren(...s.masks.map(m=>new Option(key(m),m)));
+ $('shape').textContent=title(name);$('spec').textContent=s.masks.length+' vertices · '+s.edges.length+' edges · '+s.faces.length+' faces';
+ selectVertex(focus)
+}
+function selectVertex(m){
+ focus=m;$('pattern').value=String(m);
+ $('seats').innerHTML=names.map((s,j)=>'<div class="seat '+((j<2||j>6)?'link ':'')+((m>>tags[j]&1)?'no':'')+'"><b>'+s+'</b>'+((m>>tags[j]&1)?'No':'Yes')+'</div>').join('');
+ render();
+}
+function elbows(){
+ let out='<defs><marker id="tip" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5 0 9Z" fill="#15594d"/></marker></defs>';
+ const fmt=x=>x.toFixed(3);
+ for(const [i,c,j] of [[0,102,'A'],[6,308,'G']]){
+    const s=Math.hypot(...arrows[i]),x=c-28*s,y=120,bend=y-56*t*Math.sqrt(L-s*s/4),end=c+28*s;
+    out+='<g text-anchor="middle" font-family="system-ui" font-size="13"><path d="M'+x+' '+y+' H'+end+'" stroke="#b04c23" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M'+x+' '+y+' L'+c+' '+bend+'" fill="none" stroke="#15594d" stroke-width="3" marker-end="url(#tip)"/><path d="M'+c+' '+bend+' L'+end+' '+y+'" fill="none" stroke="#15594d" stroke-width="3" marker-end="url(#tip)"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#bc582b"/><circle cx="'+end+'" cy="'+y+'" r="4" fill="#bc582b"/><text x="'+c+'" y="145" fill="#8b381d">'+j+' · '+fmt(s)+'</text></g>';
+ }
+ $('joint').innerHTML=out;
+ $('scale').textContent=Math.round(100*t)+'%';
+ const lengths=table(t).map(v=>Math.hypot(...v));
+ $('meter').textContent=t===1?'Nine equal arrows · '+fmt(lengths[0]):'A pair · '+fmt(lengths[0])+'   /   G pair · '+fmt(lengths[8]);
+ $('status').textContent=t===1?'The green arrows match the five unchanged arrows. Each pair adds to the rust-colored segment.':'Lengths are per piece. Moving the middle joints changes lengths while keeping the endpoints fixed.';
+}
+function render(){
+ const s=seven.solids[name],points={},ground={};
+ const [cy,sy]=trig(yaw*Math.PI/180),[cx,sx]=trig(name==='octahedron' ? -1.17 : -.51);
+ const all=$('all').checked;
+ for(const other of Object.values(seven.solids))for(const i of other.masks)points[i]=minus(vertices(i,t),center);
+ const radius=all?Math.max(...Object.values(points).map(v=>Math.hypot(...v))):Math.max(...s.masks.map(i=>Math.hypot(...points[i])));
+ for(const i in points){
+  const [x,y,z]=points[i],u=x*cy+z*sy,b=-x*sy+z*cy;
+  ground[i]=[240+156*u/radius,190-156*(y*cx-b*sx)/radius,(y*sx+b*cx)/radius];
+ }
+ const xy=i=>ground[i].slice(0,2).join(',');
+ const depth=f=>f.reduce((v,i)=>v+ground[i][2],0)/f.length;
+ let scene='<circle cx="240" cy="190" r="172" fill="none" stroke="#53796f" stroke-dasharray="2 8"/>';
+ if(all)for(const other of Object.values(seven.solids))if(other!==s)for(const [i,j] of other.edges)
+    scene+='<path d="M'+xy(i)+' L'+xy(j)+'" stroke="#9ed9c2" opacity=".32" stroke-width="1.4"/>';
+ for(const f of [...s.faces].sort((a,b)=>depth(a)-depth(b))){
+  scene+='<polygon points="'+f.map(xy).join(' ')+'" fill="'+(f.includes(focus)?'#f8ab71':'#5ac4ac')+'" opacity="'+(.1+.1*(depth(f)+1))+'"/>';
+ }
+ for(const [i,j] of s.edges){
+   const hot=i===focus||j===focus;
+   scene+='<path d="M'+xy(i)+' L'+xy(j)+'" stroke="'+(hot?'#ffca93':'#bfe2ce')+'" opacity="'+(hot||depth([i,j])>0?1:.48)+'" stroke-width="'+(hot?3:1.9)+'" '+(depth([i,j])<-.25?'stroke-dasharray="6 5"':'')+'/>';
+ }
+ scene+='<circle cx="240" cy="190" r="10" fill="#13423f"/><path d="M233 190h14M240 183v14" stroke="#fffde9" stroke-width="2"/>';
+ for(const i of [...s.masks].sort((a,b)=>ground[a][2]-ground[b][2])){
+  const on=i===focus;
+  scene+='<g transform="translate('+xy(i)+')" data-index="'+i+'"><title>'+key(i)+'</title><circle r="14" fill="transparent"/><circle r="'+(on?9:5)+'" fill="'+(on?'#ffad75':'#fcf4d9')+'" stroke="#143d36" stroke-width="2"/>'+(on?'<circle r="14" fill="none" stroke="#ffad75" stroke-width="1.5"/>':'')+'</g>';
+ }
+ svg.innerHTML=scene;
+ svg.setAttribute('aria-label',title(name)+'. Selected group '+key(focus)+'. '+$('spec').textContent);
+ $('eq').textContent='Sum ('+vertices(focus,t).map(x=>(Math.abs(x)<1e-8?0:x).toFixed(3)).join(', ')+') · Center (1, 1, 1)';
+ elbows();
+}
+order.forEach(x=>{const b=document.createElement('button');b.textContent=title(x);b.dataset.key=x;b.onclick=()=>selectSolid(x);$('tabs').append(b)});
+$('pattern').onchange=e=>selectVertex(+e.target.value);
+$('gain').oninput=e=>{t=e.target.value/100;render()};
+$('gold').onclick=()=>{$('gain').value=100;t=1;render()};
+$('angle').oninput=e=>{yaw=+e.target.value;render()};
+$('all').onchange=render;
+let drag=null;
+svg.onpointerdown=e=>{drag={x:e.clientX,yaw,index:e.target.closest('[data-index]')?.dataset.index};svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!drag||Math.abs(e.clientX-drag.x)<4)return;drag.index=undefined;yaw=(drag.yaw+Math.round(e.clientX-drag.x)+3600)%360;$('angle').value=yaw;render()};
+svg.onpointerup=()=>{if(drag?.index!==undefined)selectVertex(+drag.index);drag=null};
+svg.onpointercancel=()=>drag=null;
+selectSolid('octahedron');
+</script></body></html>

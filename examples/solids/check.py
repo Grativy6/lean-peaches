@@ -175,7 +175,7 @@ def main(save):
         with dest.open("x",encoding="utf-8",newline="\n") as out:
             out.write(js)
     assert dest.read_bytes()==js.encode()
-    print("All 60 displayed vertices, all supporting faces and all 12-seat histories agree.")
+    print(f"All {sum(len(t['points']) for t in all_data.values())} displayed vertices, all supporting faces and all 12-seat histories agree.")
 
 
 if __name__=="__main__":

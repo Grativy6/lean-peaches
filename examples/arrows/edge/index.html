@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>One ruler · Lean PEACHES</title>
+<style>
+:root{--paper:#fcf7ed;--ink:#133835;--pine:#115d54;--dim:#465f5b;--line:#d2d9c9;--warm:#a04722;--peach:#ffb078;--dark:#103532}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.48 system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 30px}header,footer,.line,.nav,.top,.strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{color:var(--dim);padding:19px 0;font-size:14px;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:25px}.tag{font:700 11px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--warm)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:500 clamp(40px,5.7vw,72px)/1.04 Georgia,serif;letter-spacing:-.045em}h1{margin:27px 0 12px}h1 i{color:var(--warm)}
+h2{font-size:34px}h3{font-size:27px}
+.intro{max-width:760px;color:var(--dim);font-size:18px;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;accent-color:var(--pine)}button,select{cursor:pointer;min-height:42px;border-radius:10px;border:1px solid #adc0b4;background:#fffdf8;font-size:14px;padding:8px 14px}button:hover{border-color:var(--warm)}button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+:focus-visible{outline:3px solid #f09566;outline-offset:3px}
+.experiment{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:13px 0;border-block:1px solid var(--line)}.experiment label{display:flex;align-items:center;gap:6px;font-size:14px}.experiment .tag{margin-right:auto}.experiment select{min-width:60px;padding:7px 8px}.camera{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}.camera button[aria-pressed="true"]{background:var(--peach);color:#142d28;border-color:var(--peach)}.camera label{display:flex;align-items:center;gap:6px}.stage .camera input{min-width:18px;width:18px;height:18px;flex:0;margin:0}.camera label{font-size:14px}
+#compare-note{padding-top:9px;color:#ffe1bc}.stage .camera button{font-size:13px;padding:8px 11px}.stage .camera button[aria-pressed="true"]{background:var(--peach);color:#142d28;} .nav{margin:16px 0 14px;justify-content:flex-start;gap:6px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:21px;overflow:hidden;background:#fffdf8}
+.stage{background:var(--dark);color:#fffcf1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 25px}
+.stage .tag{color:#ffd0ac}.stage p{font-size:14px;color:#d7e8e3}.stage .line{font-size:14px}
+#draw{display:block;width:100%;max-height:410px;touch-action:pan-y;cursor:grab}#draw:active{cursor:grabbing}
+.stage button{border-color:#75a49a;color:#fff;background:#194d49}.stage button:hover{background:#27645e}
+.stage input{flex:1;min-width:85px;accent-color:var(--peach)}
+.right{min-width:0;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 14px}.numbers span{color:var(--dim);font-size:13px}
+.numbers b{display:block;color:var(--ink);font:normal 33px Georgia;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.numbers .orange b{color:var(--warm)}
+.hint{color:var(--dim);font-size:14px;margin-top:8px}.rule{padding:18px 0 0;margin-top:16px;border-top:1px solid var(--line)}
+#seats{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:13px 0 5px}.seat{font:600 13px/30px system-ui;text-align:center;border-radius:6px;background:#eef2ed;color:#54645f}.seat.on{background:#ffc998;color:#572918;box-shadow:inset 0 -3px #da794e}
+#group{font:normal 23px Georgia;color:var(--warm);letter-spacing:.045em}#ways{max-width:148px;font-size:14px;padding:6px}
+#value{font-variant-numeric:tabular-nums;line-height:1.5;font-size:14px}
+#compare{width:100%;height:auto;margin-top:6px;display:block}
+#edge{max-width:147px}.note{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:34px}.note p{margin-top:10px}
+details{margin-top:24px;padding:15px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:620}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:left;font-size:14px;padding:7px 5px;border-bottom:1px solid var(--line)}td{font-variant-numeric:tabular-nums}
+#legend{font-size:13px;line-height:1.45}.rec{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:12px}
+#formula{font:normal 22px Georgia;letter-spacing:-.03em;color:#9c431e}
+@media(max-width:905px){main{width:min(94%,675px)}.grid,.note,.rec{grid-template-columns:1fr}.note,.rec{gap:20px}.stage{padding:18px}#draw{max-height:365px}.numbers b{font-size:28px}.right{padding:20px}.top h2{font-size:29px}}
+@media(max-width:540px){.intro{font-size:16px}header,footer{font-size:12px}.experiment{gap:8px;justify-content:space-between}.experiment .tag{flex-basis:100%}.experiment select{min-width:55px}.experiment label{flex-direction:column;font-size:13px}header{padding:14px 0}.nav{margin-top:16px}.nav button{font-size:13px;padding:7px;flex:auto}.stage{padding:13px}.stage button{padding:8px}.top h2{font-size:26px}.right{padding:15px}.numbers span{font-size:12px}.numbers b{font-size:26px}#seats{grid-template-columns:repeat(7,1fr)}td,th{font-size:12px}.line{gap:7px}#group{font-size:20px}.tag{font-size:10px}}
+</style>
+</head><body><main>
+<header><span class="tag">Lean PEACHES &nbsp; / &nbsp; The common edge</span><span>18 December 2026</span></header>
+<h1>Five solids, <i>one ruler.</i></h1>
+<p class="intro">Thirteen equal arrows. One center. Every edge measures 2. Try all 24 arrangements. When you change a solid, watch its corners move while the arrows stay put.</p>
+<div class="experiment"><span class="tag" id="version" aria-live="polite">Drawing 1 of 24</span>
+<label>Tetrahedron<select id="alt-tetrahedron"></select></label>
+<label>Cube<select id="alt-cube"></select></label>
+<label>Icosahedron<select id="alt-icosahedron"></select></label>
+<button id="reset">First drawing</button></div>
+<nav class="nav" id="tabs" aria-label="Choose a solid"></nav>
+<section class="grid">
+<div class="stage">
+<div class="top"><h2 id="name"></h2><div class="tag" id="counts"></div></div>
+<svg id="draw" viewBox="0 0 510 395" role="img"></svg>
+<div class="line"><label for="yaw">Turn</label><input type="range" min="-180" max="180" step="1" value="0" id="yaw"><button id="level">Face the ruler</button></div>
+<p id="legend">Drag to turn. Pick an edge to measure it. The cross stays at the shared center.</p><div class="camera"><button id="fixed" aria-pressed="false">Fixed axes</button><label><input id="all" type="checkbox"> Draw all five</label><button id="inner" aria-pressed="false">Compare cubes</button></div>
+<p id="compare-note" hidden aria-live="polite"></p>
+</div>
+<div class="right">
+<div class="line"><label for="edge" class="tag">Highlighted edge</label><select id="edge"></select></div>
+<div class="numbers">
+<span class="orange">True length<b>2.000</b></span><span>On screen<b id="shadow"></b></span><span>Radius<b id="radius"></b></span>
+</div>
+<div id="formula"></div>
+<svg id="compare" viewBox="0 0 365 58" role="img" aria-label="Actual length and projected length"></svg>
+<p class="hint">The peach line measures the edge in space. The green line shows its projection. The projection changes when you turn.</p>
+<div class="rule"><div class="line"><span class="tag">Choose one endpoint</span><div><button id="tail">Start</button> <button id="head">End</button></div></div>
+<div id="seats"></div>
+<div class="line"><strong id="group"></strong><select id="ways" aria-label="Which group gives this point?"></select></div>
+<p id="value" class="hint"></p>
+<p class="hint" id="message"></p>
+</div></div></section>
+<section class="note"><div><h3>One scale, 24 drawings</h3>
+<p>Both tetrahedra, all six cubes and both icosahedra fit the same octahedron and dodecahedron. That gives 2 × 6 × 2 drawings. Turn on <b>Fixed axes</b> to compare them without the camera following each edge. Try <b>Compare cubes</b> and switch between cubes 2 and 3.</p></div>
+<div><h3>What can a corner forget?</h3>
+<p>On some corners, you can change the group of chairs and get the same point. Try <button id="collide">a shared result</button>. The same sum can have several histories. Fourteen dodecahedron corners have just one each. Every arrow appears in exactly seven of those histories.</p></div></section>
+<details><summary>Inspect the thirteen arrows</summary><div class="rec"><div><p>Every arrow has length √6 / 2. The center is half the sum of all thirteen arrows. The highlighted chairs contribute one arrow each, the others contribute zero.</p>
+<p class="hint" id="center"></p><p class="hint">These groups are mathematical examples. No arrow can be removed from this set, even allowing a new center and scale. Whether a different set can use fewer arrows remains open here.</p></div>
+<table><thead><tr><th>Chair</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody id="list"></tbody></table></div></details>
+<footer><span>50 distinct vertices · 90 edges · One center</span><span>Rounded display · Exact certificates in the study</span></footer>
+</main>
+<script type="application/json" id="proof">{"arrows":[[[0,0,0,0],[0,-1,0,0],[-1,0,0,0]],[[0,0,0,0],[0,-1,0,0],[1,0,0,0]],[[0,-1,0,0],[0,0,0,0],[-1,0,0,0]],[[0,0,0,0],[1,0,0,0],[0,1,0,0]],[[-1,0,0,0],[2,0,0,0],[-1,0,0,0]],[[1,0,0,0],[0,0,0,0],[0,-1,0,0]],[[0,-1,0,0],[1,0,0,0],[0,0,0,0]],[[1,0,0,0],[1,0,0,0],[-2,0,0,0]],[[1,0,0,0],[1,0,0,0],[2,0,0,0]],[[1,0,0,0],[2,0,0,0],[-1,0,0,0]],[[1,0,0,0],[2,0,0,0],[1,0,0,0]],[[-1,0,1,0],[1,0,1,0],[0,0,0,0]],[[1,0,1,0],[-1,0,1,0],[0,0,0,0]]],"center":[[4,-2,2,0],[10,-2,2,0],[-2,0,0,0]],"shapes":{"tetrahedron":{"points":[[[-2,0,0,0],[2,0,0,0],[-4,0,0,0]],[[-2,0,0,0],[2,0,0,0],[4,0,0,0]],[[2,0,-2,0],[-2,0,-2,0],[0,0,0,0]],[[2,0,2,0],[-2,0,2,0],[0,0,0,0]]],"groups":[[2493],[3650],[902,1413,489,813,1198],[7046,7557,6633,6957,7342]],"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"faces":[[0,1,2],[0,1,3],[0,2,3],[1,2,3]]},"cube":{"points":[[[-4,0,0,0],[-4,0,0,0],[-4,0,0,0]],[[-4,0,0,0],[-4,0,0,0],[4,0,0,0]],[[-4,0,0,0],[4,0,0,0],[-4,0,0,0]],[[-4,0,0,0],[4,0,0,0],[4,0,0,0]],[[4,0,0,0],[-4,0,0,0],[-4,0,0,0]],[[4,0,0,0],[-4,0,0,0],[4,0,0,0]],[[4,0,0,0],[4,0,0,0],[-4,0,0,0]],[[4,0,0,0],[4,0,0,0],[4,0,0,0]]],"groups":[[2241,2565],[2369,3078,2154],[2770,3281,3605,2681],[2898,3409,3194],[4997,4782,5293],[5510,4586,4910,5421],[6037,5113,5822],[5626,5950]],"edges":[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],"faces":[[0,1,3,2],[0,1,5,4],[0,2,6,4],[1,3,7,5],[2,3,7,6],[4,5,7,6]]},"octahedron":{"points":[[[-4,0,0,0],[4,0,0,0],[0,0,0,0]],[[0,0,-2,0],[0,0,-2,0],[-4,0,0,0]],[[0,0,-2,0],[0,0,-2,0],[4,0,0,0]],[[0,0,2,0],[0,0,2,0],[-4,0,0,0]],[[0,0,2,0],[0,0,2,0],[4,0,0,0]],[[4,0,0,0],[-4,0,0,0],[0,0,0,0]]],"groups":[[2897,3282,3606,2682,3193],[445],[1602],[6589],[7746],[4998,5509,4585,4909,5294]],"edges":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,5],[2,4],[2,5],[3,4],[3,5],[4,5]],"faces":[[0,1,2],[0,1,3],[0,2,4],[0,3,4],[1,2,5],[1,3,5],[2,4,5],[3,4,5]]},"icosahedron":{"points":[[[-4,0,0,0],[-2,-2,0,0],[0,0,0,0]],[[-4,0,0,0],[2,2,0,0],[0,0,0,0]],[[-2,-2,0,0],[0,0,0,0],[-4,0,0,0]],[[-2,-2,0,0],[0,0,0,0],[4,0,0,0]],[[0,0,0,0],[-4,0,0,0],[-2,-2,0,0]],[[0,0,0,0],[-4,0,0,0],[2,2,0,0]],[[0,0,0,0],[4,0,0,0],[-2,-2,0,0]],[[0,0,0,0],[4,0,0,0],[2,2,0,0]],[[2,2,0,0],[0,0,0,0],[-4,0,0,0]],[[2,2,0,0],[0,0,0,0],[4,0,0,0]],[[4,0,0,0],[-2,-2,0,0],[0,0,0,0]],[[4,0,0,0],[2,2,0,0],[0,0,0,0]]],"groups":[[2627],[2512,2836,3132],[2758,3269,2669],[2886,3397,3182],[2469,4338,4662,5173],[4682,5193],[2998,3509],[3018,3529,3853,5722],[5009,4794,5305],[5522,4922,5433],[5059,5355,5679],[5564]],"edges":[[0,2],[0,3],[0,4],[0,5],[0,10],[1,2],[1,3],[1,6],[1,7],[1,11],[2,3],[2,4],[2,6],[3,5],[3,7],[4,6],[4,8],[4,10],[5,7],[5,9],[5,10],[6,8],[6,11],[7,9],[7,11],[8,9],[8,10],[8,11],[9,10],[9,11]],"faces":[[0,2,3],[0,2,4],[0,3,5],[0,4,10],[0,5,10],[1,2,3],[1,2,6],[1,3,7],[1,6,11],[1,7,11],[2,4,6],[3,5,7],[4,6,8],[4,8,10],[5,7,9],[5,9,10],[6,8,11],[7,9,11],[8,9,10],[8,9,11]]},"dodecahedron":{"points":[[[-6,-2,0,0],[0,0,0,0],[-4,0,0,0]],[[-6,-2,0,0],[0,0,0,0],[4,0,0,0]],[[-4,0,0,0],[-6,-2,0,0],[0,0,0,0]],[[-4,0,0,0],[6,2,0,0],[0,0,0,0]],[[-2,-2,0,0],[-2,-2,0,0],[-2,-2,0,0]],[[-2,-2,0,0],[-2,-2,0,0],[2,2,0,0]],[[-2,-2,0,0],[2,2,0,0],[-2,-2,0,0]],[[-2,-2,0,0],[2,2,0,0],[2,2,0,0]],[[0,0,0,0],[-4,0,0,0],[-6,-2,0,0]],[[0,0,0,0],[-4,0,0,0],[6,2,0,0]],[[0,0,0,0],[4,0,0,0],[-6,-2,0,0]],[[0,0,0,0],[4,0,0,0],[6,2,0,0]],[[2,2,0,0],[-2,-2,0,0],[-2,-2,0,0]],[[2,2,0,0],[-2,-2,0,0],[2,2,0,0]],[[2,2,0,0],[2,2,0,0],[-2,-2,0,0]],[[2,2,0,0],[2,2,0,0],[2,2,0,0]],[[4,0,0,0],[-6,-2,0,0],[0,0,0,0]],[[4,0,0,0],[6,2,0,0],[0,0,0,0]],[[6,2,0,0],[0,0,0,0],[-4,0,0,0]],[[6,2,0,0],[0,0,0,0],[4,0,0,0]]],"groups":[[2262,2173],[2390],[4179,2095],[3664],[2663],[4447],[2548],[2892],[4337,4661],[5194],[2997],[3530,3854],[5299],[5643],[3744],[5528],[4527],[6096,4012],[5801],[6018,5929]],"edges":[[0,1],[0,4],[0,6],[1,5],[1,7],[2,4],[2,5],[2,16],[3,6],[3,7],[3,17],[4,8],[5,9],[6,10],[7,11],[8,10],[8,12],[9,11],[9,13],[10,14],[11,15],[12,16],[12,18],[13,16],[13,19],[14,17],[14,18],[15,17],[15,19],[18,19]],"faces":[[0,1,5,2,4],[0,1,7,3,6],[0,4,8,10,6],[1,5,9,11,7],[2,4,8,12,16],[2,5,9,13,16],[3,6,10,14,17],[3,7,11,15,17],[8,10,14,18,12],[9,11,15,19,13],[12,16,13,19,18],[14,17,15,19,18]]}}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('proof').textContent);
+const extra={"tetrahedron":[{"points":[[[-2,0,-2,0],[2,0,-2,0],[0,0,0,0]],[[-2,0,2,0],[2,0,2,0],[0,0,0,0]],[[2,0,0,0],[-2,0,0,0],[-4,0,0,0]],[[2,0,0,0],[-2,0,0,0],[4,0,0,0]]],"groups":[[849,1234,1558,634,1145],[6993,7378,7702,6778,7289],[4541],[5698]],"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"faces":[[0,1,2],[0,1,3],[0,2,3],[1,2,3]]}],"cube":[{"points":[[[-4,0,0,0],[-4,0,0,0],[-4,0,0,0]],[[-2,-2,0,0],[-2,2,0,0],[0,0,0,0]],[[-2,2,0,0],[0,0,0,0],[-2,-2,0,0]],[[0,0,0,0],[-2,-2,0,0],[-2,2,0,0]],[[0,0,0,0],[2,2,0,0],[2,-2,0,0]],[[2,-2,0,0],[0,0,0,0],[2,2,0,0]],[[2,2,0,0],[2,-2,0,0],[0,0,0,0]],[[4,0,0,0],[4,0,0,0],[4,0,0,0]]],"groups":[[2241,2565],[2500,5204],[2481],[4511],[3680],[5710],[2987,5691],[5626,5950]],"edges":[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]],"faces":[[0,1,4,2],[0,1,5,3],[0,2,6,3],[1,4,7,5],[2,4,7,6],[3,5,7,6]]},{"points":[[[-4,0,0,0],[-4,0,0,0],[-4,0,0,0]],[[-2,-2,0,0],[0,0,0,0],[-2,2,0,0]],[[-2,2,0,0],[-2,-2,0,0],[0,0,0,0]],[[0,0,0,0],[-2,2,0,0],[-2,-2,0,0]],[[0,0,0,0],[2,-2,0,0],[2,2,0,0]],[[2,-2,0,0],[2,2,0,0],[0,0,0,0]],[[2,2,0,0],[0,0,0,0],[2,-2,0,0]],[[4,0,0,0],[4,0,0,0],[4,0,0,0]]],"groups":[[2241,2565],[2509,4702,5213],[3203,2603],[3236,4720],[3471,4955],[5588,4988],[2978,3489,5682],[5626,5950]],"edges":[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]],"faces":[[0,1,4,2],[0,1,5,3],[0,2,6,3],[1,4,7,5],[2,4,7,6],[3,5,7,6]]},{"points":[[[-4,0,0,0],[-4,0,0,0],[4,0,0,0]],[[-2,-2,0,0],[-2,2,0,0],[0,0,0,0]],[[-2,2,0,0],[0,0,0,0],[2,2,0,0]],[[0,0,0,0],[-2,-2,0,0],[2,-2,0,0]],[[0,0,0,0],[2,2,0,0],[-2,2,0,0]],[[2,-2,0,0],[0,0,0,0],[-2,-2,0,0]],[[2,2,0,0],[2,-2,0,0],[0,0,0,0]],[[4,0,0,0],[4,0,0,0],[-4,0,0,0]]],"groups":[[2369,3078,2154],[2500,5204],[2825,3210],[2531,2855,5235],[2956,5336,5660],[4981,5366],[2987,5691],[6037,5113,5822]],"edges":[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]],"faces":[[0,1,4,2],[0,1,5,3],[0,2,6,3],[1,4,7,5],[2,4,7,6],[3,5,7,6]]},{"points":[[[-4,0,0,0],[4,0,0,0],[-4,0,0,0]],[[-2,-2,0,0],[2,-2,0,0],[0,0,0,0]],[[-2,2,0,0],[0,0,0,0],[-2,-2,0,0]],[[0,0,0,0],[-2,-2,0,0],[2,-2,0,0]],[[0,0,0,0],[2,2,0,0],[-2,2,0,0]],[[2,-2,0,0],[0,0,0,0],[2,2,0,0]],[[2,2,0,0],[-2,2,0,0],[0,0,0,0]],[[4,0,0,0],[-4,0,0,0],[4,0,0,0]]],"groups":[[2770,3281,3605,2681],[3655],[2481],[2531,2855,5235],[2956,5336,5660],[5710],[4536],[5510,4586,4910,5421]],"edges":[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],"faces":[[0,1,3,2],[0,1,5,4],[0,2,6,4],[1,3,7,5],[2,3,7,6],[4,5,7,6]]},{"points":[[[-4,0,0,0],[4,0,0,0],[4,0,0,0]],[[-2,-2,0,0],[2,-2,0,0],[0,0,0,0]],[[-2,2,0,0],[0,0,0,0],[2,2,0,0]],[[0,0,0,0],[-2,-2,0,0],[-2,2,0,0]],[[0,0,0,0],[2,2,0,0],[2,-2,0,0]],[[2,-2,0,0],[0,0,0,0],[-2,-2,0,0]],[[2,2,0,0],[-2,2,0,0],[0,0,0,0]],[[4,0,0,0],[-4,0,0,0],[-4,0,0,0]]],"groups":[[2898,3409,3194],[3655],[2825,3210],[4511],[3680],[4981,5366],[4536],[4997,4782,5293]],"edges":[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],"faces":[[0,1,3,2],[0,1,5,4],[0,2,6,4],[1,3,7,5],[2,3,7,6],[4,5,7,6]]}],"icosahedron":[{"points":[[[-4,0,0,0],[0,0,0,0],[-2,-2,0,0]],[[-4,0,0,0],[0,0,0,0],[2,2,0,0]],[[-2,-2,0,0],[-4,0,0,0],[0,0,0,0]],[[-2,-2,0,0],[4,0,0,0],[0,0,0,0]],[[0,0,0,0],[-2,-2,0,0],[-4,0,0,0]],[[0,0,0,0],[-2,-2,0,0],[4,0,0,0]],[[0,0,0,0],[2,2,0,0],[-4,0,0,0]],[[0,0,0,0],[2,2,0,0],[4,0,0,0]],[[2,2,0,0],[-4,0,0,0],[0,0,0,0]],[[2,2,0,0],[4,0,0,0],[0,0,0,0]],[[4,0,0,0],[0,0,0,0],[-2,-2,0,0]],[[4,0,0,0],[0,0,0,0],[2,2,0,0]]],"groups":[[2290,2614,3125],[2634,3145],[4437,4222],[2558],[5271,4347,4671],[5399,4475],[3716,2792],[3520,3844,2920],[5633],[3969,3754],[5046,5557],[5066,5577,5901]],"edges":[[0,2],[0,3],[0,4],[0,6],[0,10],[1,2],[1,3],[1,5],[1,7],[1,11],[2,3],[2,4],[2,5],[3,6],[3,7],[4,5],[4,8],[4,10],[5,8],[5,11],[6,7],[6,9],[6,10],[7,9],[7,11],[8,9],[8,10],[8,11],[9,10],[9,11]],"faces":[[0,2,3],[0,2,4],[0,3,6],[0,4,10],[0,6,10],[1,2,3],[1,2,5],[1,3,7],[1,5,11],[1,7,11],[2,4,5],[3,6,7],[4,5,8],[4,8,10],[5,8,11],[6,7,9],[6,9,10],[7,9,11],[8,9,10],[8,9,11]]}]};
+const choices=Object.fromEntries(Object.entries(extra).map(([name,items])=>[name,[data.shapes[name],...items]]));
+let fixed=false,inside=false;
+const val=([a,b,c,d])=>a+b*Math.sqrt(5)+c*Math.sqrt(2)+d*Math.sqrt(10);
+const real=(p,k=4)=>p.map(x=>val(x)/k);
+const sub=(p,q)=>p.map((x,j)=>x-q[j]);
+const sum=(p,q)=>p.map((x,j)=>x+q[j]);
+const len=p=>Math.hypot(...p);
+const norm=p=>p.map(a=>a/len(p));
+const dot=(p,q)=>p.reduce((t,a,i)=>t+a*q[i],0);
+const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+const label=n=>String.fromCharCode(65+n);
+const abc=mask=>data.arrows.map((_,i)=>mask>>i&1?label(i):'').filter(Boolean).join(' ');
+const num=x=>(Math.abs(x)<.00005?0:x).toFixed(3);
+const center=real(data.center);
+let solid='dodecahedron',edge=0,end=0,choice=0,angle=25;
+const format=s=>s[0].toUpperCase()+s.slice(1);
+const draw=$('draw');
+const radii={tetrahedron:'√(3/2)',octahedron:'√2',cube:'√3',icosahedron:'√(φ + 2)',dodecahedron:'φ√3'};
+function pick(s,e=0,i=0){
+  solid=s;edge=e;end=i;choice=0;if(s!=='cube')inside=false;
+  const u=data.shapes[s];
+  $('name').textContent=format(s);
+  $('counts').textContent=u.points.length+' corners · '+u.edges.length+' edges';
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===s);
+  $('edge').replaceChildren(...u.edges.map((_,j)=>new Option((j+1)+' of '+u.edges.length,j)));
+  $('edge').value=e;
+  $('yaw').value=angle;refresh();
+}
+function refresh(){
+  const u=data.shapes[solid],points=u.points.map(v=>real(v)),[i,j]=u.edges[edge];
+  const toX=fixed?[1,0,0]:norm(sub(points[j],points[i])),radial=fixed?[0,1,0]:norm(sum(points[i],points[j])),perp=norm(cross(toX,radial));
+  $('fixed').setAttribute('aria-pressed',fixed);
+  const scroll=angle*Math.PI/180,ca=Math.cos(scroll),sa=Math.sin(scroll),pitch=.54;
+  const project=p=>{
+     const a=dot(p,toX),b=dot(p,radial),c=dot(p,perp);
+     const y=b*Math.cos(pitch)-c*Math.sin(pitch),z=b*Math.sin(pitch)+c*Math.cos(pitch);
+     return [255+62*(a*ca+z*sa),197-62*y,z*ca-a*sa];
+  };
+  const coords=points.map(project);
+  const xy=k=>coords[k].slice(0,2).join(',');
+  const depth=face=>face.reduce((t,k)=>t+coords[k][2],0)/face.length;
+  let h='<circle cx="255" cy="197" r="178" stroke="#59867c" stroke-dasharray="1 8" fill="none"/>';
+  $('inner').setAttribute('aria-pressed',inside);
+  $('compare-note').hidden=!inside;
+  if(inside){
+    const aux=data.shapes.dodecahedron;
+    const inner=aux.points.map(v=>real(v).map((_,i,q)=>q[[0,2,1][i]]*2/(1+Math.sqrt(5))));
+    const count=points.filter(p=>inner.some(q=>len(sub(p,q))<1e-8)).length;
+    $('compare-note').textContent='Cube '+(1+Number($('alt-cube').value))+' shares '+count+' corners with this smaller dodecahedron. The dotted figure has edge √5 − 1. Change the cube above to compare.';
+    const vtx=inner.map(p=>project(p).slice(0,2).join(','));
+    h+='<path fill="none" stroke="#ffd077" stroke-width="2" stroke-dasharray="2 4" d="'+aux.edges.map(([a,b])=>'M'+vtx[a]+'L'+vtx[b]).join('')+'"/>';
+    h+=vtx.map(t=>'<circle cx="'+t.split(',')[0]+'" cy="'+t.split(',')[1]+'" r="7" fill="none" stroke="#ffd077" stroke-width="1.3"/>').join('');
+  }
+  if($('all').checked){
+    for(const [name,other] of Object.entries(data.shapes)){
+      if(name===solid)continue;
+      const pp=other.points.map(p=>project(real(p)).slice(0,2).join(','));
+      h+='<path fill="none" stroke="#9bd9c1" stroke-opacity=".32" stroke-width="1.2" d="'+other.edges.map(([a,b])=>'M'+pp[a]+'L'+pp[b]).join('')+'"/>';
+    }
+  }
+  for(const f of [...u.faces].sort((a,b)=>depth(a)-depth(b))){
+    const chosen=f.includes(i)&&f.includes(j);
+    h+='<polygon points="'+f.map(xy).join(' ')+'" fill="'+(chosen?'#faaa74':'#6ac4af')+'" opacity="'+(.11+depth(f)/35)+'"/>';
+  }
+  u.edges.forEach(([a,b],id)=>{
+    if(id===edge)return;
+    h+='<path d="M'+xy(a)+'L'+xy(b)+'" fill="none" stroke="#b6dfd0" stroke-width="2" '+(depth([a,b])<-.05?'opacity=".53" stroke-dasharray="5 4"':'')+'/>';
+  });
+  h+='<circle cx="255" cy="197" r="9" fill="#173b39"/><path d="M249 197h12M255 191v12" stroke="#fffce8" stroke-width="2"/>';
+  points.forEach((_,k)=>h+='<circle cx="'+coords[k][0]+'" cy="'+coords[k][1]+'" r="4.2" stroke="#163b35" stroke-width="1.8" fill="#faf4e7"/>');
+  h+='<path d="M'+xy(i)+' L'+xy(j)+'" stroke="#ffac72" stroke-width="6" stroke-linecap="round"/>';
+  for(const k of [i,j])h+='<g transform="translate('+xy(k)+')"><circle r="8" stroke="#122f2a" stroke-width="2" fill="#ffc397"/>'+(k===[i,j][end]?'<circle r="13" fill="none" stroke="#ffb377" stroke-width="2"/>':'')+'</g>';
+  u.edges.forEach(([a,b],id)=>h+='<path data-edge="'+id+'" d="M'+xy(a)+'L'+xy(b)+'" stroke="transparent" stroke-width="13" stroke-linecap="round"><title>Edge '+(id+1)+'</title></path>');
+  draw.innerHTML=h;draw.setAttribute('aria-label',format(solid)+', edge '+(edge+1)+' of '+u.edges.length);
+  const shadow=len(sub(coords[i],coords[j]).slice(0,2))/62;
+  $('shadow').textContent=num(shadow);$('radius').textContent=num(len(points[0]));
+  $('formula').textContent='Radius = '+radii[solid];
+  $('compare').innerHTML='<g stroke="#9da99d" stroke-width="1">'+Array.from({length:21},(_,k)=>'<path d="M'+(22+16*k)+' 9v'+(k%5===0?14:6)+'"/>').join('')+'</g><path d="M22 28H342" stroke-width="6" stroke="#d66b3d" stroke-linecap="round"/><path d="M22 45h'+(160*shadow)+'" stroke-width="6" stroke="#197769" stroke-linecap="round"/>';
+  const k=[i,j][end],options=u.groups[k],m=options[choice];
+  $('ways').replaceChildren(...options.map((a,n)=>new Option('Group '+(n+1)+' of '+options.length,n)));
+  $('ways').value=choice;$('ways').disabled=options.length===1;
+  $('tail').setAttribute('aria-pressed',end===0);$('head').setAttribute('aria-pressed',end===1);
+  $('group').textContent=abc(m);
+  $('seats').innerHTML=data.arrows.map((_,k)=>'<span class="seat '+(m>>k&1?'on':'')+'">'+label(k)+'</span>').join('');
+  $('value').textContent='Position ('+sum(center,points[k]).map(num).join(', ')+')';
+  $('message').textContent=options.length===1?'This corner has one group in the construction.':options.length+' groups reach this same corner. Switch groups and watch the position.';
+}
+for(const s of Object.keys(data.shapes)){
+ const b=document.createElement('button');b.textContent=format(s);b.dataset.key=s;
+ b.onclick=()=>pick(s);$('tabs').append(b);
+}
+$('yaw').oninput=e=>{angle=+e.target.value;refresh()};
+$('fixed').onclick=()=>{fixed=!fixed;refresh()};
+$('all').onchange=()=>{inside=false;refresh()};
+$('inner').onclick=()=>{
+ if(inside){inside=false;refresh();return}
+ inside=true;fixed=true;$('all').checked=false;angle=31;
+ $('alt-cube').value='2';data.shapes.cube=choices.cube[2];updateVersion();pick('cube')
+};
+const updateVersion=()=>$('version').textContent='Drawing '+(1+12*Number($('alt-tetrahedron').value)+2*Number($('alt-cube').value)+Number($('alt-icosahedron').value))+' of 24';
+for(const [s,set] of Object.entries(choices)){
+  const menu=$('alt-'+s);
+  menu.replaceChildren(...set.map((_,i)=>new Option(i+1,i)));
+  menu.onchange=()=>{data.shapes[s]=set[Number(menu.value)];fixed=true;updateVersion();pick(s)};
+}
+$('reset').onclick=()=>{
+ for(const [s,set] of Object.entries(choices)){$('alt-'+s).value=0;data.shapes[s]=set[0]}
+ inside=false;fixed=false;$('all').checked=false;angle=25;updateVersion();pick('dodecahedron')
+};
+$('level').onclick=()=>{fixed=false;angle=0;$('yaw').value=0;refresh()};
+$('tail').onclick=()=>{end=0;choice=0;refresh()};$('head').onclick=()=>{end=1;choice=0;refresh()};
+$('edge').onchange=e=>pick(solid,+e.target.value);
+$('ways').onchange=e=>{choice=+e.target.value;refresh()};
+$('collide').onclick=()=>{$('alt-cube').value=0;data.shapes.cube=choices.cube[0];updateVersion();pick('cube');$('seats').scrollIntoView({block:'center'})};
+$('list').innerHTML=data.arrows.map((p,i)=>'<tr><td>'+label(i)+'</td>'+real(p,2).map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>').join('');
+$('center').textContent='Common center ('+center.map(num).join(', ')+')';
+let drag;
+draw.onpointerdown=e=>{drag={x:e.clientX,angle,edge:e.target.dataset.edge};draw.setPointerCapture(e.pointerId)};
+draw.onpointermove=e=>{if(drag&&Math.abs(e.clientX-drag.x)>3){drag.edge=undefined;angle=((drag.angle+Math.round(e.clientX-drag.x)+3780)%360)-180;$('yaw').value=angle;refresh()}};
+draw.onpointerup=()=>{if(drag?.edge!==undefined)pick(solid,+drag.edge);drag=null};
+draw.onpointercancel=()=>drag=null;
+pick(solid);
+</script></body></html>

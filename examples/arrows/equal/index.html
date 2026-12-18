@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>One chair for a dimension · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fbf7ee;--ink:#1b3635;--muted:#455e5c;--line:#d4d8ce;--green:#176859;--copper:#934721;--dark:#103c3a;--sky:#97e4d3;--orange:#ffbd88}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,"Segoe UI",sans-serif}main{width:min(95%,1110px);margin:0 auto 28px}
+header,footer,.row,.buttons,.lab,.toggles,.data{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{color:var(--muted);font-size:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+footer{border-bottom:0;border-top:1px solid var(--line)}
+.brand,.label{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase}.brand{color:var(--green)}.label{color:var(--copper)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(38px,5.6vw,66px)/1.07 Georgia,serif;letter-spacing:-.04em}
+h1{margin:28px 0 10px}h1 i{color:var(--copper)}h2{font-size:32px}h3{font-size:24px}.intro{max-width:800px;font-size:18px;color:var(--muted);text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{background:#fffdf7;border:1px solid #a7bcb2;font-size:14px;padding:8px 13px;min-height:42px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:hover{border-color:var(--copper)}
+:focus-visible{outline:3px solid #db6a33;outline-offset:3px}
+figure{margin:0;min-width:0;background:var(--dark);color:#f7faf2;padding:19px 24px 21px;border-radius:18px}
+figure.right{background:#1f324c}figure .label{color:var(--sky)}.right .label{color:var(--orange)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:21px 0 14px}
+.headline{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.object{display:block;width:100%;height:auto;max-height:290px;touch-action:pan-y;cursor:grab}.object:active{cursor:grabbing}
+.object text{font:650 14px/1 system-ui,sans-serif}
+figcaption{border-top:1px solid #ffffff40;padding-top:10px}
+.data{font-size:14px;gap:5px;font-variant-numeric:tabular-nums}
+.data .accent{color:var(--orange)}.data .mint{color:var(--sky)}
+.lab{background:#fffef8;border:1px solid var(--line);padding:18px 23px;border-radius:16px;gap:15px 30px}
+.slider{flex:1 1 40%}.slider input{width:100%;margin:3px 0;min-height:28px}
+.slider output{font-weight:620;color:var(--copper);font-variant-numeric:tabular-nums}
+.buttons,.toggles{justify-content:start;gap:6px}
+#report{width:100%;border-top:1px solid var(--line);padding-top:13px;font-size:15px;color:var(--muted)}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:28px 4px}
+.scene h2{margin-bottom:10px}.scene p+p{margin-top:10px}
+.diagram{background:#fffffa;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#dial{display:block;width:100%;max-height:179px}.foot{font-size:14px;color:var(--muted)}
+#dial text{font:600 13px/1.2 system-ui}
+.readings{border-top:1px solid var(--line);padding:24px 0 26px}.readings h2{margin:6px 0 14px}
+#card{margin-top:18px}.calcs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calcs p{line-height:1.65;color:var(--muted)}.calcs h3{margin:7px 0}
+#corner{font-size:15px;max-width:100%}.hint{margin-top:8px;color:var(--muted);font-size:14px}
+@media(max-width:850px){.scene{grid-template-columns:1fr;gap:16px}.lab{padding:14px 16px}figure{padding:15px}.duo{gap:9px}.data{font-size:13px}.data span{display:block}.headline h3{font-size:22px}}
+@media(max-width:650px){.object{max-height:195px}.duo{grid-template-columns:1fr}main{max-width:510px}.intro{font-size:16px}.calcs{grid-template-columns:1fr}.slider{flex-basis:100%}.scene{padding-top:20px}header,footer{font-size:12px}h1{margin:18px 0 10px}figure{padding:13px 16px 12px}.headline .label{font-size:10px}.data{font-size:12px}.buttons button{padding:7px 10px;font-size:13px}.lab{gap:9px}h2{font-size:28px}#report{font-size:14px}}
+</style></head>
+<body><main>
+<header><span class="brand">Lean PEACHES &nbsp; / &nbsp; The arrows</span><span>18 Dec 2026</span></header>
+<h1>One chair for <i>a dimension.</i></h1>
+<p class="intro">All arrows have length <b id="length"></b>. Six draw four solids. To finish the octahedron, we can add two arrows in 3D or one in 4D. Turn the view to recover the missing depth.</p>
+<section class="duo">
+<figure>
+<div class="headline"><h3>Eight in 3D</h3><span class="label">Two more arrows</span></div>
+<svg id="flat" class="object" viewBox="0 0 440 290" role="img" aria-label="Reference octahedron in its three-dimensional space"></svg>
+<figcaption class="data"><span class="mint">Face edges &nbsp; 2.828</span><span class="accent">Joining edges &nbsp; 2.828</span></figcaption>
+</figure>
+<figure class="right">
+<div class="headline"><h3>Seven in 4D</h3><span id="projtag" class="label">Fourth coordinate hidden</span></div>
+<svg id="tilt" class="object" viewBox="0 0 440 290" role="img" aria-label="Projected octahedron after rotating the fourth coordinate"></svg>
+<figcaption class="data"><span class="mint">Face edges &nbsp; 2.828</span><span class="accent">Joining edges &nbsp; <b id="jlen"></b></span></figcaption>
+</figure>
+</section>
+<section class="lab">
+<div class="slider">
+<div class="row"><label for="rotate"><b>Turn the fourth coordinate into view</b></label><output id="angle" for="rotate"></output></div>
+<input type="range" min="0" max="100" value="0" id="rotate" step="1">
+</div>
+<div class="buttons"><button id="hide">Hide it</button><button id="half">Halfway</button><button id="show">Line up the faces</button></div>
+<div id="report" aria-live="polite"></div>
+</section>
+<p class="hint">Drag either figure to turn both. The numbers measure lengths in the displayed 3D model before it is drawn on your screen.</p>
+<section class="scene">
+<div>
+<h2>Where did the length go?</h2>
+<p>Take a triangle from the six-arrow arrangement. Its three opposite points form another triangle. Move just that second face, keeping it parallel to the first.</p>
+<p>In 3D, the two new arrows add to exactly the shift we need. In 4D, the last arrow can travel partly along a new axis. The octahedron is still three-dimensional, but its plane of motion tilts out of our usual view.</p>
+<p>The diagram for the octahedron drops one coordinate. As you turn it, the two triangular faces stay rigid. Only their apparent separation changes.</p>
+</div>
+<div class="diagram">
+<span class="label">Distance between face centers</span>
+<svg id="dial" viewBox="0 0 410 192" role="img" aria-label="Visible and hidden components of face separation"></svg>
+<div class="foot" id="numbers"></div>
+</div>
+</section>
+<section class="readings">
+<div class="label">One set of arrows per world</div>
+<div class="row"><h2>Follow one corner.</h2><select id="corner" aria-label="Choose a corner"></select></div>
+<div class="toggles" id="tabs"></div>
+<div id="card"></div>
+<p class="hint">Fictional votes only. Each displayed group says No. The other seats say Yes. Every public decision is Hold. Each corner uses a fixed sum with no rescaling.</p>
+</section>
+<footer><span>Hearthline · CLEAN PEACHES</span><span>Offline · Rounded display · Exact formulas in the proof</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const phi=(1+Math.sqrt(5))/2,L=phi+2,a=L/4-1,h=Math.sqrt(L-3*a*a),s=Math.sqrt((L-1/3)/2);
+const height=4/Math.sqrt(3),theta=Math.asin(h/height);
+const num=x=>(Math.abs(x)<.0005?0:x).toFixed(3);
+const nameOf=m=>Array.from('ABCDEFGH').filter((_,i)=>m>>i&1).join(' ');
+const masks={Octahedron:[15,60,51,240,195,204],Icosahedron:[9,10,18,23,27,29,34,36,40,45,53,54],Dodecahedron:[2,8,11,13,19,21,22,25,26,31,32,37,38,41,42,44,50,52,55,61],Cube:[21,22,25,26,37,38,41,42],Tetrahedron:[21,26,38,41]};
+const oct='Octahedron';
+let yaw=.29,pick=3,solid=oct;
+const base=[[0,1,phi],[0,1,-phi],[phi,0,1],[-phi,0,1],[1,phi,0],[1,-phi,0]];
+const v3=[...base,[-1/3+s,-1/3-s,-1/3],[-1/3-s,-1/3+s,-1/3]];
+const v4=[...base.map(p=>[...p,0]),[a,a,a,h]];
+const sum=(m,arrows)=>arrows.reduce((p,v,i)=>p.map((q,k)=>q+((m>>i&1)?v[k]:0)),arrows[0].map(()=>0));
+const sub=(u,v)=>u.map((x,i)=>x-v[i]);
+const dot=(u,v)=>u.reduce((t,x,i)=>t+x*v[i],0);
+const distance=(a,b)=>Math.hypot(...sub(a,b));
+const shiftMask=(m,four)=>four?m&127:m;
+function point(m,four){return sum(shiftMask(m,four),four?v4:v3)}
+function opt(s){
+ const prev=masks[solid][pick];solid=s;pick=Math.max(0,masks[s].indexOf(prev));
+ $('corner').replaceChildren(...masks[s].map((m,i)=>new Option('Corner '+(i+1)+' of '+masks[s].length,i)));
+ $('corner').value=pick; for(const el of $('tabs').children)el.setAttribute('aria-pressed',el.textContent===s);redraw();
+}
+function card(){
+ const n=masks[solid][pick];
+ $('card').innerHTML='<div class="calcs">'+[false,true].map(q=>{
+   const v=point(n,q);
+   return '<div><div class="label">'+(q?'7 seats · 4 coordinates':'8 seats · 3 coordinates')+'</div><h3>'+nameOf(shiftMask(n,q))+'</h3><p>Sum ('+v.map(num).join(', ')+')</p></div>'
+ }).join('')+'</div>';
+}
+function plot(id,four,angle){
+ const svg=$(id),isOct=solid===oct;
+ const actual=masks[solid].map(m=>point(m,four));
+ const mean=actual[0].map((_,j)=>actual.reduce((t,p)=>t+p[j],0)/actual.length);
+ const raw=actual.map(v=>sub(v,mean));
+ const display=raw.map(p=>{
+  if(!four||!isOct)return p.slice(0,3);
+  const n=(p[0]+p[1]+p[2])/Math.sqrt(3);
+  const shown=n*Math.cos(angle)-p[3]*Math.sin(angle);
+  return p.slice(0,3).map(x=>x+(shown-n)/Math.sqrt(3));
+ });
+ const edges=[];let min=Infinity;
+ for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++)min=Math.min(min,distance(raw[i],raw[j]));
+ for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++)
+    if(Math.abs(distance(raw[i],raw[j])-min)<1e-7)edges.push([i,j]);
+ const rate=119/Math.hypot(...raw[0]);
+ const screen=display.map(([x,y,z])=>{
+   const u=(y-x)/Math.sqrt(2),v=(2*z-x-y)/Math.sqrt(6),w=(x+y+z)/Math.sqrt(3);
+   const r=u*Math.cos(yaw)+v*Math.sin(yaw),f=v*Math.cos(yaw)-u*Math.sin(yaw);
+   return [220+rate*r,145-rate*(.962*w+.273*f),.962*f-.273*w]
+ });
+ const xy=i=>screen[i].slice(0,2).join(',');
+ let html='<ellipse cx="220" cy="145" rx="128" ry="33" fill="none" stroke="#91b9bb" opacity=".38" stroke-dasharray="3 6"/>';
+ if(isOct)for(const tri of [[0,1,2],[3,4,5]]){
+   html+='<polygon fill="#70dcca" fill-opacity=".18" points="'+tri.map(xy).join(' ')+'"/>';
+ }
+ edges.sort(([i,j],[k,l])=>screen[i][2]+screen[j][2]-screen[k][2]-screen[l][2]);
+ for(const [i,j] of edges){
+   const back=screen[i][2]+screen[j][2]<-.01, joining=isOct&&i<3&&j>=3;
+   html+='<path d="M'+xy(i)+' L'+xy(j)+'" fill="none" stroke="'+(joining?'#ffbd88':'#97e4d3')+'" stroke-width="'+(isOct?3:2.1)+'" '+(back?'stroke-dasharray="5 4" opacity=".6"':'')+'/>';
+ }
+ for(let i=0;i<screen.length;i++){
+   html+='<g data-id="'+i+'" transform="translate('+xy(i)+')"><title>'+nameOf(shiftMask(masks[solid][i],four))+'</title><circle r="11" fill="transparent"/><circle r="'+(pick===i?7:4.5)+'" stroke="#0c2c2a" stroke-width="2" fill="'+(pick===i?'#ffc390':'#fff7df')+'"/>'+(pick===i?'<circle r="11" stroke="#ffc390" stroke-width="1.5" fill="none"/>':'')+'</g>';
+ }
+ svg.innerHTML=html;
+ svg.setAttribute('aria-label',solid+' in '+(four?'four':'three')+' dimensions. Selected group '+nameOf(shiftMask(masks[solid][pick],four)));
+ const caption=svg.nextElementSibling;
+ if(!isOct)caption.innerHTML='<span class="mint">'+edges.length+' edges of length '+num(min)+'</span><span class="accent">First six arrows only</span>';
+ else {
+    const j=distance(display[0],display[4]);
+    caption.innerHTML='<span class="mint">Face edges &nbsp; '+num(min)+'</span><span class="accent">Joining edges &nbsp; <b>'+num(j)+'</b></span>';
+    if(four)svg.dataset.join=String(j);
+ }
+}
+function redraw(){
+ const input=+$('rotate').value,angle=theta*input/100,rem=theta-angle;
+ $('angle').textContent=(angle*180/Math.PI).toFixed(1)+'°';$('length').textContent=num(Math.sqrt(L));
+ plot('flat',false,0);plot('tilt',true,angle);card();
+ $('projtag').textContent=solid!==oct?'Same first six arrows':input===100?'True distances':input===0?'Fourth coordinate hidden':'Turning into view';
+ $('report').textContent=solid!==oct?'This solid uses only the first six chairs in both arrangements. Select Octahedron to see the tilt again.':
+ input===100?'Both octahedra line up. All twelve edges have the same length. The viewer now sees the entire tilted three-dimensional space.':
+ 'Only the view is changing. The six orange edges still measure 2.828 in four dimensions. Their projections here measure '+num(+$('tilt').dataset.join)+'.';
+ for(const el of document.querySelectorAll('.buttons button'))el.setAttribute('aria-pressed',({hide:0,half:50,show:100})[el.id]===input);
+ const u=73+145*Math.cos(rem),v=162-145*Math.sin(rem);
+ $('dial').innerHTML='<path d="M73 17V162H370" stroke="#95a7a0" fill="none"/><path d="M73 162L'+u+' '+v+'" stroke="#193f3b" stroke-width="3"/><path d="M73 162H'+u+'" stroke="#117769" stroke-width="5"/><path d="M'+u+' 162V'+v+'" stroke="#c56029" stroke-width="4" stroke-dasharray="6 3"/><circle cx="'+u+'" cy="'+v+'" r="5" fill="#143b34"/><text x="7" y="14" fill="#924323">Hidden</text><text x="306" y="182" fill="#106559">Visible</text><text x="'+(u+13)+'" y="'+(v-6)+'" fill="#163a36">Actual '+num(height)+'</text>';
+ $('numbers').textContent='Octahedron only. Visible '+num(height*Math.cos(rem))+' · Hidden '+num(height*Math.sin(rem))+'.';
+}
+for(const name of Object.keys(masks)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>opt(name);$('tabs').append(b)}
+$('corner').onchange=e=>{pick=+e.target.value;redraw()};
+$('rotate').oninput=()=>{if(solid!==oct)opt(oct);else redraw()};
+for(const [id,x] of Object.entries({hide:0,half:50,show:100}))$(id).onclick=()=>{$('rotate').value=x;opt(oct)};
+for(const svg of document.querySelectorAll('.object')){
+ let drag;
+ svg.onpointerdown=e=>{drag={x:e.clientX,yaw,id:e.target.closest('[data-id]')?.dataset.id};svg.setPointerCapture(e.pointerId)};
+ svg.onpointermove=e=>{if(!drag||Math.abs(e.clientX-drag.x)<3)return;drag.id=undefined;yaw=drag.yaw+(e.clientX-drag.x)*.011;redraw()};
+ svg.onpointerup=()=>{if(drag?.id!==undefined){pick=+drag.id;$('corner').value=String(pick);redraw()}drag=null};
+ svg.onpointercancel=()=>drag=null;
+}
+opt(oct);
+</script></body></html>
