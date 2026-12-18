@@ -1,5 +1,7 @@
 # Working together with PEACHES stamps
 
+[One answer, two signed questions](WHICH-QUESTION.md) · [The original signed review](SEVENTEEN.md)
+
 The Lean proof and ordinary Rust reader run with zero stamps. A participant can separately sign a declaration about a specific mathematical object or use. The current CLEAN PEACHES volume and chart records have empty stamp-reference lists. No issuer occupies a privileged position.
 
 ## The two-participant question

@@ -11,6 +11,7 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
  try{
   const context=await browser.newContext({offline:true});
   const errors=[];
+  let visited=0;
   context.on('request',r=>{if(!/^(file|data|blob):/.test(r.url()))errors.push(r.url())});
   context.on('requestfailed',r=>{if(!r.url().endsWith('.mp3'))errors.push(r.url())});
   const p=await context.newPage();
@@ -22,7 +23,23 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
   for(const width of [320,390,768,1240]){
     await p.setViewportSize({width,height:840});
     await p.goto(local('index.html'));await fit();
-    assert.equal(await p.locator('a.card').count(),23);
+    assert.equal(await p.locator('a.card').count(),29);
+    const allLinks=await p.locator('a.card').evaluateAll(cards=>cards.map(c=>c.getAttribute('href')));
+    assert.equal(new Set(allLinks).size,29);
+    for(const dest of ['handoff/index.html','handoff/diagonal.html','arrows/edge/index.html',
+          'arrows/center/index.html','arrows/equal/index.html','arrows/seven/index.html']){
+      await p.locator('a.card[href="'+dest+'"]').click();
+      assert.equal(p.url(),local(dest));await fit();
+      if(dest.endsWith('diagonal.html')){
+        await p.click('button[data-n="17"]');
+        assert.equal(await get('batches'),'45');
+        assert.equal(await get('bits'),'6');
+        assert.equal(await p.locator('#canvas .dot').count(),45);
+        const before=await get('point');
+        await p.click('#next');assert.notEqual(await get('point'),before);
+      }
+      await p.goto(local('index.html'));
+    }
     for(const dest of ['resume','chair','chorus','prime-music','solids']){
       await p.locator('a[href="'+dest+'/index.html"]').click();
       assert.equal(p.url(),local(dest+'/index.html'));await fit();
@@ -37,6 +54,7 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
           if(width===1240){
             for(let i=0;i<v;i++){
               await p.selectOption('#pattern',String(i));
+              visited++;
               const checked=await p.locator('.seat.no b').allTextContents();
               assert.equal(checked.join(' '),await p.locator('#pattern option:checked').textContent());
               assert.equal(await p.locator('.status').textContent(),'HOLD');
@@ -79,9 +97,10 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
       await p.locator('a[href="../index.html"]').first().click();
       await p.waitForURL(local('index.html'));
     }
-    console.log(width,'px. Gallery, five routes, score, five solids, nested A E I, dial and playback passed.');
+    console.log(width,'px. Gallery, eleven routes, score, five solids, nested A E I, dial and playback passed.');
   }
   assert.deepEqual(errors,[]);
-  console.log('All 60 vertex selections matched their No sets. No external requests or script errors.');
+  assert.equal(visited, Object.values(expected).reduce((n,row)=>n+row[0],0));
+  console.log(visited, 'vertex selections matched their No sets. No external requests or script errors.');
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

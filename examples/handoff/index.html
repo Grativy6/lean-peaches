@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which reading changed? · Lean PEACHES</title>
+<style>
+:root{--paper:#faf6eb;--white:#fffdf7;--ink:#153c39;--quiet:#475f59;--sea:#126858;--deep:#123934;--thread:#cbd7c9;--apricot:#ffb679;--rust:#99431f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1130px;width:93%;margin:auto;padding-bottom:28px}
+header,footer,.options,.row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header,footer{padding:17px 0;border-bottom:1px solid var(--thread);color:var(--quiet);font-size:14px}
+footer{border-top:1px solid var(--thread);border-bottom:none;margin-top:24px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(38px,5.7vw,69px)/1.05 Georgia,serif;letter-spacing:-.04em}
+h1{margin:28px 0 12px}h1 i{color:var(--rust)}h2{font-size:33px}h3{font-size:27px}
+.eyebrow{color:var(--rust);text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:750}
+.intro{color:var(--quiet);max-width:840px;font-size:17px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;border:1px solid var(--thread);border-radius:20px;margin-top:20px;background:var(--white)}
+.controls,.graph{min-width:0;padding:clamp(19px,3vw,34px)}.graph{background:var(--deep);color:var(--white);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.graph .eyebrow{color:#ffc795}.graph p{font-size:14px;color:#c8e3d8}
+button,input{font:inherit;color:inherit;border:1px solid #a6bfb0;border-radius:10px;background:var(--white)}
+button{cursor:pointer;min-height:43px;padding:8px 13px;font-size:14px;font-weight:550}
+button:hover{border-color:var(--rust)}button:disabled{cursor:default;opacity:.48}
+button[aria-pressed="true"],#apply{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,input:focus-visible{outline:3px solid #ec984a;outline-offset:2px}
+.options{margin:22px 0 0;justify-content:flex-start;gap:7px}.options .eyebrow{margin-right:7px}
+#readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}
+label{font-weight:650;font-size:14px;min-width:0}label small{font-size:11px;color:var(--quiet);font-weight:500}
+input{padding:6px 8px;width:100%;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-height:44px;margin-top:4px;}
+label.hit input{border:2px solid var(--rust);background:#ffead3;padding:5px 7px;color:#823410}
+label.hit{color:var(--rust)}.hint,details{color:var(--quiet);font-size:14px}.hint{margin-top:8px}
+.output{border-block:1px solid var(--thread);padding:18px 0;margin:20px 0 12px;min-height:124px}
+#decision{color:var(--rust);font-size:29px;margin:4px 0 7px}#reason,.sample{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#reason{font-size:15px}.sample{margin-top:17px;min-height:45px;color:var(--quiet);font-size:14px}.buttons{display:flex;gap:10px;flex-wrap:wrap}
+summary{font-weight:600;color:var(--ink);cursor:pointer}details{border-top:1px solid var(--thread);padding:16px 0 0;margin-top:18px}
+details p{margin-top:9px}.eq{font-size:15px;color:var(--ink)}
+#fan{display:block;width:100%;max-height:335px;margin:6px auto;overflow:visible}
+.res{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap;border-block:1px solid #427168;padding:11px 0}
+.res b{font:normal 23px Georgia;color:#ffd09c;font-variant-numeric:tabular-nums}.res span{font-size:14px}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:26px}
+.below p{margin-top:10px;font-size:15px}.below strong{color:var(--rust)}
+@media(max-width:835px){main{max-width:650px}.grid,.below{grid-template-columns:1fr}.below{gap:22px}.sample{min-height:0}}
+@media(max-width:480px){header,footer{font-size:12px}.intro{font-size:15px}.options .eyebrow{width:100%}button{padding:7px 10px;font-size:13px}.controls,.graph{padding:16px}#readings{gap:9px}#readings input{font-size:17px}label small{display:none}#decision{font-size:25px}h2{font-size:28px}.res{gap:7px}.eyebrow{font-size:10px}}
+</style></head>
+<body><main>
+<header><span class="eyebrow">Lean PEACHES · Pair sums</span><span>Four axes · 17 marks</span></header>
+<h1>Which reading <i>changed?</i></h1>
+<p class="intro">Eight measurements arrive. At most one has changed, and even the two checks can be wrong. Use the two mismatches to find it without seeing the original values.</p>
+<div class="options" id="cases"><span class="eyebrow">Try a packet</span>
+<button data-k="slip">AD + 17</button><button data-k="left">Same seven · Q = 84</button><button data-k="right">Same seven · Q = 94</button><button data-k="check">Change a check</button><button data-k="surprise">Surprise me</button></div>
+<section class="grid">
+<div class="controls">
+<div class="row"><h2>Received squares</h2><span class="eyebrow">Editable</span></div>
+<p class="hint">AB through CD are the six edge measurements. P and Q are two more distances measured in the same report.</p>
+<div id="readings"></div>
+<div class="output" aria-live="polite" aria-atomic="true">
+<div class="eyebrow">Under the one-error promise</div><h3 id="decision"></h3><p id="reason"></p></div>
+<div class="buttons"><button id="apply">Repair reading</button><button id="reset">Clean example</button></div>
+<p id="sample" class="sample"></p>
+<details><summary>How the checks work</summary>
+<p>The letters below stand for squared distances. The two residuals measure how far these equalities miss.</p>
+<p class="eq">P = −AB + AC + AD + BC + BD − CD</p>
+<p class="eq">Q = −7AB + 3AC + 5AD + 21BC + 35BD − 15CD</p>
+<p>Use exact integers in this exercise. Start from a clean example before editing one value. Multiple changes can imitate a single one.</p></details>
+</div>
+<div class="graph">
+<div class="row"><h2>Eight directions</h2><span class="eyebrow">One per slot</span></div>
+<div class="res"><span>First residual &nbsp; <b id="r"></b></span><span>Second residual &nbsp; <b id="s"></b></span></div>
+<svg id="fan" viewBox="0 0 356 316" role="img" aria-label="Directions identifying the eight slots"></svg>
+<p id="caption">The line gives the slot. The residuals also give the size and sign of the change.</p>
+</div></section>
+<section class="below"><div><h3>Why two checks?</h3>
+<p>Choose <strong>Q = 84</strong>, then <strong>Q = 94</strong>. The first seven numbers stay exactly the same. Both have a perfectly good explanation. The eighth measurement decides whether to repair AD or P.</p></div>
+<div><h3>Where 17 comes in</h3><p>Keep one unmatched A. Eight cancelling pairs remain. For P, park six on A and compare AB with CD. For Q, compare <strong>one A and seven B</strong> with <strong>three C and five D</strong>. Each side still has 17 marks.</p></div></section>
+<footer><span>Exact integer exercise · Works offline</span><span>Two errors can give a convincing wrong answer.</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=['AB','AC','AD','BC','BD','CD','P','Q'];
+const normal=[4n,9n,26n,13n,18n,29n,33n,597n];
+const U=[1n,-1n,-1n,-1n,-1n,1n,1n,0n];
+const V=[7n,-3n,-5n,-21n,-35n,15n,0n,1n];
+const inputs=names.map((name,i)=>{
+  const l=document.createElement('label');
+  l.innerHTML=name+' <small>'+(i<6?'edge':'check')+'</small>';
+  const t=document.createElement('input');
+  t.type='text';t.inputMode='numeric';t.maxLength=9;t.autocomplete='off';
+  t.setAttribute('aria-label',name+' squared distance');
+  t.oninput=()=>{preset('');$('sample').textContent='Custom readings. The correction rule only sees the eight boxes.';show()};
+  l.append(t);$('readings').append(l);return t;
+});
+function preset(key){
+ for(const b of $('cases').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===key);
+}
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0n);
+function decode(y){
+  const a=dot(y,U),b=dot(y,V);
+  if(a===0n&&b===0n)return {a,b,id:-1};
+  const id=U.findIndex((n,i)=>a*V[i]===b*n);
+  if(id<0)return {a,b,id:-2};
+  const delta=id===7?b:a*U[id],value=y[id]-delta;
+  return {a,b,id,delta,value};
+}
+function fan(id){
+  const x=40,y=278;
+  let g='';
+  for(const k of [60,120,180,232]){
+    g+='<path d="M'+x+' '+(y-k)+'a'+k+' '+k+' 0 0 1 '+k+' '+k+'" fill="none" stroke="#47726a" stroke-dasharray="2 5"/>';
+  }
+  for(let i=0;i<8;i++){
+    const angle=Math.atan2(Math.abs(Number(V[i])),7*Math.abs(Number(U[i])));
+    const px=k=>x+k*Math.cos(angle),py=k=>y-k*Math.sin(angle);
+    const hit=i===id;
+    const color=hit?'#ffbc7e':'#86b8aa';
+    g+='<path d="M'+x+' '+y+'L'+px(231)+' '+py(231)+'" stroke="'+color+'" stroke-width="'+(hit?5:1.7)+'" stroke-linecap="round"/>';
+    g+='<circle cx="'+px(231)+'" cy="'+py(231)+'" r="'+(hit?6:3.4)+'" fill="'+color+'"/>';
+    if(hit)g+='<circle cx="'+px(263)+'" cy="'+py(263)+'" r="15" fill="#ffbc7e"/>';
+    g+='<text x="'+px(263)+'" y="'+(py(263)+5)+'" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="600" fill="'+(hit?'#123934':'#fff6df')+'">'+names[i]+'</text>';
+  }
+  g+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(id===-1?'#ffbc7e':'#f5f2dc')+'"/>';
+  if(id===-1)g+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="none" stroke="#ffbc7e" stroke-width="2"/>';
+  $('fan').innerHTML=g;
+  $('fan').setAttribute('aria-label',id>=0?'Residuals point to '+names[id]:id===-1?'Both residuals are zero':'No single slot matches');
+}
+function current(){
+ if(inputs.some(t=>!/^[-+]?\d{1,9}$/.test(t.value.trim())))return null;
+ return inputs.map(t=>BigInt(t.value.trim()));
+}
+function show(){
+ const y=current(),d=y?decode(y):{id:-3};
+ const i=d.id;
+ $('r').textContent=y?String(d.a):'—';$('s').textContent=y?String(d.b):'—';
+ inputs.forEach((t,j)=>t.parentElement.classList.toggle('hit',i===j));
+ $('apply').disabled=i<0||d.value<0n||d.value>999999999n;
+ $('decision').textContent=i===-3?'Finish the reading':i===-2?'No single error fits':i===-1?'Both checks agree':names[i]+'   '+y[i]+' → '+d.value;
+ $('reason').textContent=i===-3?'Use one whole number in every box.':
+   i===-2?'The mismatch does not point along any of the eight lines. Check for multiple changes.':
+   i===-1?'There is nothing to repair under the stated promise.':
+   d.value<0n?'This correction would give a negative squared distance. Check the inputs.':
+   i===6?'Only the first residual is nonzero. The first check itself changed.':
+   i===7?'Only the second residual is nonzero. The second check itself changed.':
+   'Divide the second residual by the first. The ratio '+String(V[i]/U[i])+' singles out '+names[i]+'.';
+ $('caption').textContent='A line identifies the slot. A change in either direction uses the same line. The vertical scale is divided by 7 for spacing.';
+ fan(i);
+}
+let count=0;
+function fill(key){
+ const y=normal.slice();let note='';
+ if(key==='slip'){y[2]+=17n; note='The original example with an extra 17 in the AD square.'}
+ if(key==='left'||key==='right'){
+   const left=key==='left';
+   y.splice(0,8,2n,2n,4n,2n,2n,2n,4n,left?84n:94n);
+   note=left?'Keep the first seven fixed. Switch to Q = 94 and watch the highlighted line.':'Only Q changed between these two examples. Now the first check needs repair.';
+ }
+ if(key==='check'||key==='surprise'){
+   const i=key==='check'?6+(count++%2):Math.floor(Math.random()*8);
+   const change=BigInt(1+Math.floor(Math.random()*31));
+   y[i]+=y[i]>change&&Math.random()<.5?-change:change;
+   note=key==='check'?'One of the two checks has changed. Try this again to swap checks.':'One hidden substitution in the original irregular geometry.';
+ }
+ if(key==='clean')note='Clean readings from the Porch. Edit a single box to test the decoder.';
+ inputs.forEach((t,i)=>t.value=String(y[i]));preset(key);$('sample').textContent=note;show();
+}
+for(const b of $('cases').querySelectorAll('button'))b.onclick=()=>fill(b.dataset.k);
+$('apply').onclick=()=>{
+ const y=current();if(!y)return;
+ const d=decode(y);if(d.id<0||d.value<0n||d.value>999999999n)return;
+ const name=names[d.id];
+ inputs[d.id].value=String(d.value);
+ preset('');$('sample').textContent='Repaired '+name+' from '+y[d.id]+' to '+d.value+'. No other box changed.';show();
+};
+$('reset').onclick=()=>fill('clean');
+fill('slip');
+</script>
+</body>
+</html>
