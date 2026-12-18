@@ -61,10 +61,15 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The eighteen main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The twenty-three main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Five shapes, twelve chairs](examples/solids/README.md) | One set of arrows draws the five Platonic solids. [Change the scale](examples/solids/index.html) and see which edges stay equal. |
+| [The shape of a No](examples/chorus/README.md) | Which groups of people can change their minds together? [Compare two geometries](examples/chorus/index.html). |
+| [The seventeenth chair](examples/chair/README.md) | [Carry a refusal](examples/chair/index.html) without disclosing a name. Try losing the evidence instead. |
+| [Four, again.](examples/resume/README.md) | Two identical histories of readings can have different next steps. [Give a worker a clock](examples/resume/index.html). |
+| [Two Beats Early](examples/prime-music/README.md) | [Hear the prime counts](examples/prime-music/index.html) and find the missing bell. Three audible voices need [at least 630 beats](examples/prime-music/WIDTHS.md) per repeating bar. |
 | [What did we count twice?](examples/overlap/README.md) | Two rooms each cross off eight of seventeen rows. The same question costs four bits together and thirty apart. [Try it offline](examples/overlap/index.html). |
 | [The hidden prime](examples/precision/README.md) · [The 17 trail](examples/precision/SEVENTEEN.md) | At 14 decimal places two histories agree. Try 15. Then see why one exact answer can sit arbitrarily close to all 131,072 alternatives. |
 | [One question in 108](examples/ladder/README.md) | The first saving at the two ends forces a unique pattern. A count test checks every error budget. |
@@ -134,6 +139,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 | I want to… | Start here |
 | --- | --- |
+| Check a prime rhythm, a restart or a change of mind | [Five experiments and eleven reader questions](examples/STUDIES.md) |
 | Compare a shared receipt with two independent reports | [Two lists, one overlap](examples/overlap/README.md#when-each-room-writes-alone) |
 | Find the error tolerance that keeps an answer exact | [Precision and APCI](examples/precision/README.md#when-is-the-error-small-enough) |
 | Check what a correct answer would reveal | [Two primes and the source](examples/two-primes/README.md) |
@@ -159,7 +165,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-From the repository root, run `sha256sum -c checkpoints/overlap-bits.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/overlap.sources.sha256). Earlier manifests describe their own revisions.
+From the repository root, run `sha256sum -c checkpoints/next-question.sources.sha256` to compare the files with [this edition’s source hashes](checkpoints/next-question.sources.sha256). Earlier manifests describe their own revisions.
 
 [Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
