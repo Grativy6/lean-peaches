@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<title>Five shapes, twelve chairs · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ea;color:#14352f;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1160px;width:94%;margin:auto;padding-bottom:28px}a{color:#156154;text-underline-offset:4px}a:hover{color:#8a381a}
+header,footer,.row,.tabs,.nav,.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:20px 0;border-bottom:1px solid #d8d8c8;color:#48635d;font-size:14px}footer{border:0;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:500 clamp(38px,5.5vw,69px)/1.08 Georgia,serif;letter-spacing:-.045em}h2{font-size:32px}h3{font-size:26px}
+header a{font-weight:650;text-decoration:none}h1{margin:28px 0 10px}h1 i{color:#963f1b}.intro{font-size:18px;max-width:770px;color:#3f5c56;text-wrap:pretty}
+.tabs{margin:26px 0 14px;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;color:inherit;accent-color:#146c60}button,select{border:1px solid #b8c9bc;background:#fffdf7;border-radius:10px;cursor:pointer;font-size:15px;min-height:43px;padding:8px 14px}
+button:hover{background:#ffe1c9}button[aria-pressed=true]{background:#133e38;color:white;border-color:#133e38}
+:focus-visible{outline:3px solid #d46636;outline-offset:3px}
+.pane{border:1px solid #d0d8c9;background:#fffdf8;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.08fr 1fr}
+.stage{background:#103733;color:#fbf7e7;display:flex;flex-direction:column;padding:22px 24px 15px;align-items:center;justify-content:space-between}
+.stage .head{width:100%;align-items:baseline}.label,.meta{font-size:11px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+.meta{color:#ffc497;letter-spacing:.06em}.label{color:#8a411f}#plot{width:100%;max-height:410px;aspect-ratio:1.25;display:block;touch-action:pan-y;cursor:grab}
+#plot:active{cursor:grabbing}.nav{width:100%;gap:13px;font-size:14px;color:#cae3d4}.nav input{accent-color:#ffb889;min-width:86px;flex:1}.nav button{border-color:#609186;background:#164a45;color:#fff}
+.controls{padding:26px clamp(17px,3vw,38px);display:flex;flex-direction:column;justify-content:center}.controls .row{margin:6px 0}
+#pattern{max-width:190px;font-size:16px;flex:1}.status{padding:7px 14px;border-radius:10px;background:#fce0cb;color:#773218;font-weight:700;font-size:14px}
+#seats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:9px 0 14px}
+.seat{text-align:center;padding:5px 0;background:#e9f0e9;color:#3f5b52;border-radius:9px;font-size:12px}.seat b{display:block;font-size:15px}
+.seat.no{background:#ffbf90;color:#572505;font-weight:700;box-shadow:inset 0 -3px #db7e48}
+.help,#eq,.foot{font-size:14px;color:#48615b}.divider{margin:18px 0 12px;border-top:1px solid #dcded4}
+#members{min-height:42px;font-size:14px;color:#40574e}
+#meter{min-height:44px;font:500 26px/1.4 Georgia,serif;letter-spacing:-.02em;color:#903d1c;font-variant-numeric:tabular-nums}
+#gain{width:100%;height:27px}#balance{font-size:14px;color:#215d52;min-height:42px}#scale{font-weight:650}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:30px 0 25px;border-bottom:1px solid #d8d8c8}.note p{margin-top:9px;line-height:1.58}.note strong{color:#883911}
+svg [data-index]{cursor:pointer}button#gold{font-size:14px;padding:6px 12px}
+@media(max-width:900px){.pane,.note{grid-template-columns:1fr}.note{gap:20px}main{max-width:670px}#plot{max-height:350px}.nav button{font-size:13px}.controls{padding:20px}.stage{padding:15px 17px}.intro{font-size:16px}.tabs{margin-top:17px}}
+@media(max-width:470px){h1{font-size:39px}.tabs button{font-size:13px;padding:4px 7px;flex:auto}.head h2{font-size:24px}.head{flex-wrap:wrap;gap:3px}.nav{gap:7px}.nav button{padding:6px}.meta{font-size:10px}.controls{padding:16px}.row{flex-wrap:wrap}#meter{font-size:24px}.seat{font-size:11px}.note{font-size:15px}header,footer{font-size:12px}.stage{padding:14px 11px}}
+</style></head>
+<body><main>
+<header><a href="../index.html">← Lean PEACHES</a><span>23 &nbsp; / &nbsp; Geometry</span></header>
+<h1>Five shapes, <i>twelve chairs.</i></h1>
+<p class="intro">Every group here leaves the same public Hold. Give each chair a direction and add the arrows for the Nos. Can the same twelve arrows draw all five Platonic solids?</p>
+<div class="tabs" id="tabs" role="group" aria-label="Solid"></div>
+<section class="pane">
+<div class="stage">
+<div class="head"><h2 id="shape"></h2><div id="spec" class="meta"></div></div>
+<svg id="plot" viewBox="0 0 480 380" role="img" aria-label="Projection of the selected solid"></svg>
+<div class="nav"><label for="angle">Rotate</label><input type="range" id="angle" min="0" max="360" value="8"><button id="home">Reset view</button></div>
+</div>
+<div class="controls">
+<div class="row"><label class="label" for="pattern">No group</label><select id="pattern"></select><span class="status">HOLD</span></div>
+<div id="seats"></div>
+<p id="members" aria-live="polite"></p>
+<p class="help" id="eq"></p>
+<div class="divider"></div>
+<div class="row"><label for="gain"><b>Long coordinate</b> <output for="gain" id="scale"></output></label><button id="gold">Restore φ</button></div>
+<input id="gain" type="range" min="1" max="2" step="0.001" value="1.618">
+<p class="label">Lengths of the drawn edges</p>
+<div id="meter"></div>
+<div id="balance" aria-live="polite"></div>
+</div>
+</section>
+<div class="note">
+<section><h3>Where did φ come from?</h3>
+<p>Start with the cyclic rotations of (0, ±1, ±t). One pair of neighbors sits 2 units apart. A second pair sits √(1 + (1 − t)² + t²) apart. Making those lengths equal forces <strong>t² = t + 1</strong>. The positive solution is the golden ratio.</p>
+<p>Try t = 1 on the icosahedron. The two lengths split. Switch to the cube and they stay equal. The drawing keeps the original connections as you move t.</p></section>
+<section><h3>Which part did we add?</h3>
+<p>Give each person a private Yes or No, then imagine everyone else says Yes. The remaining Hold tells you that person’s bit. Counting differences between answer lists gives whole-number squared distances.</p>
+<p>Two of these solids require an irrational ratio of squared distances. <strong>We added a choice of directions and a scale.</strong> The drawing changes how we read the pattern. Every person keeps the same authority over their own answer.</p></section>
+</div>
+<footer><span>Fictional votes · Offline · No data saved</span><a href="../chorus/index.html">Try four chairs</a><a href="README.md">The mathematics</a></footer>
+</main>
+<script src="vertices.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const phi=(1+Math.sqrt(5))/2;
+const order=['icosahedron','dodecahedron','cube','tetrahedron','octahedron'];
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const key=g=>g.map(i=>'ABCDEFGHIJKL'[i]).join(' ');
+const tags={
+  icosahedron:'One No per vertex. Each of the 20 triangular faces gives a triple for the dodecahedron.',
+  dodecahedron:'One triple per triangular face of the icosahedron. The sums point toward its face centers.',
+  cube:'Eight of the 20 triples use one chair from each block of four. Their coordinates have equal magnitudes.',
+  tetrahedron:'Four alternating corners of the cube. The product of their three coordinates is positive.',
+  octahedron:'Pair two chairs that agree on their long coordinate and cancel on their short one. Six directions survive.'
+};
+let name='icosahedron', focus=0, t=phi, yaw=8;
+const svg=$('plot');
+const trig=v=>[Math.cos(v),Math.sin(v)];
+function selectSolid(next){
+ const wanted=name?key(orchardSolids[name].groups[focus]):'';
+ name=next;
+ const s=orchardSolids[name];
+ focus=Math.max(0,s.groups.findIndex(g=>key(g)===wanted));
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===name);
+ $('pattern').replaceChildren(...s.groups.map((g,i)=>new Option(key(g),i)));
+ $('shape').textContent=title(name);
+ $('spec').textContent=s.points.length+' vertices · '+s.edges.length+' edges · '+s.faces.length+' faces';
+ selectVertex(focus);
+}
+function selectVertex(i){
+ focus=i;$('pattern').value=String(i);
+ const group=orchardSolids[name].groups[i];
+ $('seats').innerHTML=[...'ABCDEFGHIJKL'].map((x,j)=>'<div class="seat '+(group.includes(j)?'no':'')+'"><b>'+x+'</b>'+(group.includes(j)?'No':'Yes')+'</div>').join('');
+ const also=order.filter(x=>x!==name&&orchardSolids[x].groups.some(g=>key(g)===key(group)));
+ $('members').textContent=tags[name]+(also.length?' Also on the '+also.join(' and ')+'.':'');
+ render();
+}
+function render(){
+ const s=orchardSolids[name], pts=s.points.map(p=>p.map(([a,b])=>a+b*t));
+ const radius=Math.max(...pts.map(x=>Math.hypot(...x)));
+ const [cy,sy]=trig(yaw*Math.PI/180), [cx,sx]=trig(-.51);
+ const ground=pts.map(([x,y,z])=>{
+    let a=x*cy+z*sy,b=-x*sy+z*cy;
+    return [240+156*a/radius,190-156*(y*cx-b*sx)/radius,(y*sx+b*cx)/radius];
+ });
+ const span=s.edges.map(([i,j])=>Math.hypot(...pts[i].map((x,a)=>x-pts[j][a])));
+ const lo=Math.min(...span),hi=Math.max(...span),same=hi-lo<1e-8;
+ const xy=i=>ground[i].slice(0,2).join(',');
+ const depth=f=>f.reduce((v,i)=>v+ground[i][2],0)/f.length;
+ const sorted=[...s.faces].sort((a,b)=>depth(a)-depth(b));
+ let scene='<circle cx="240" cy="190" r="172" fill="none" stroke="#53796f" stroke-dasharray="2 8"/>';
+ if(same)for(const f of sorted){
+   scene+='<polygon points="'+f.map(xy).join(' ')+'" fill="'+(f.includes(focus)?'#eea066':'#5ac4ac')+'" opacity="'+(.10+.12*(depth(f)+1))+'"/>';
+ }
+ s.edges.forEach(([i,j],k)=>{
+   const hot=i===focus||j===focus;
+   const col=same?(hot?'#ffca93':'#bfe2ce'):(span[k]<(hi+lo)/2?'#77ecda':'#ffb77c');
+   scene+='<path d="M'+xy(i)+' L'+xy(j)+'" stroke="'+col+'" opacity="'+(hot||depth([i,j])>0?1:.42)+'" stroke-width="'+(hot?3:1.9)+'" '+(depth([i,j])<-.25?'stroke-dasharray="6 5"':'')+'/>';
+ });
+ for(const i of ground.map((_,j)=>j).sort((a,b)=>ground[a][2]-ground[b][2])){
+   const on=i===focus;
+   scene+='<g transform="translate('+xy(i)+')" data-index="'+i+'"><title>'+key(s.groups[i])+'</title><circle r="14" fill="transparent"/><circle r="'+(on?9:5)+'" fill="'+(on?'#ffad75':'#fcf4d9')+'" stroke="#143d36" stroke-width="2"/>'+(on?'<circle r="14" fill="none" stroke="#ffad75" stroke-width="1.5"/>':'')+'</g>';
+ }
+ svg.innerHTML=scene;
+ svg.setAttribute('aria-label',title(name)+'. Selected group '+key(s.groups[focus])+'. '+$('spec').textContent);
+ $('scale').textContent=t===phi?'φ ≈ 1.618':t.toFixed(3);
+ $('eq').textContent='Arrow sum  ('+pts[focus].map(x=>x.toFixed(3)).join(', ')+')';
+ $('meter').textContent=same?lo.toFixed(4)+'  ·  all equal':lo.toFixed(4)+'  to  '+hi.toFixed(4);
+ $('balance').textContent=!same?'The lengths split. This drawing is no longer regular.':t===phi?'The golden setting. Every displayed edge has the same length.':'This family stays regular as the scale changes. Try the icosahedron.';
+}
+order.forEach(x=>{const b=document.createElement('button');b.textContent=title(x);b.dataset.key=x;b.onclick=()=>selectSolid(x);$('tabs').append(b)});
+$('pattern').onchange=e=>selectVertex(+e.target.value);
+$('gain').oninput=e=>{t=+e.target.value===1.618?phi:+e.target.value;render()};
+$('gold').onclick=()=>{$('gain').value='1.618';t=phi;render()};
+$('angle').oninput=e=>{yaw=+e.target.value;render()};
+$('home').onclick=()=>{$('angle').value='8';yaw=8;render()};
+let drag=null;
+svg.onpointerdown=e=>{drag={x:e.clientX,yaw,index:e.target.closest('[data-index]')?.dataset.index};svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!drag||Math.abs(e.clientX-drag.x)<4)return;drag.index=undefined;yaw=(drag.yaw+Math.round(e.clientX-drag.x)+3600)%360;$('angle').value=yaw;render()};
+svg.onpointerup=()=>{if(drag?.index!==undefined)selectVertex(+drag.index);drag=null};
+svg.onpointercancel=()=>drag=null;
+selectSolid('icosahedron');
+</script></body></html>

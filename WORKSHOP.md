@@ -157,6 +157,16 @@ The [third-prime triangle](examples/two-primes/THIRD.md) tests the sender’s ac
 
 [Choose a modulus later](examples/remainders/README.md). Two original witnesses can be enough through a fixed exponent. One more exponent can require every original row. [Changing the target](examples/remainders/TRANSFORM.md) has its own test.
 
+## What survives the next question?
+
+[Experiments 19–23](examples/STUDIES.md) follow a missing beat, a repeated message, a private refusal and the shapes that changes of mind can draw. Start with [the music](examples/prime-music/index.html) or [the five solids](examples/solids/index.html).
+
+Run the reader from the repository root. Try `rhythm.width`, `resume.safe`, `chorus.price` and `solids.limit` in place of `solids.scale`. Each entry in the [eleven-question chapter](examples/studies.json) points to a Lean declaration.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/studies.json --brief solids.scale
+```
+
 ## What did we count twice?
 
 [Experiment 18](examples/overlap/index.html) starts with eight marks on each of two lists of seventeen. Shift both lists together and watch which messages change. With sixteen marks each, the overlap depends on whether the rooms spared the same row.
@@ -197,4 +207,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/overlap-bits.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+From the repository root, `sha256sum -c checkpoints/next-question.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.

@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. Christopher Daniel Pang aut
 
 | Open this | What you can recover |
 | --- | --- |
+| [What survives the next question?](examples/STUDIES.md) · [Questions](examples/studies.json) · [Source hashes](checkpoints/next-question.sources.sha256) | 17–18 December 2026. At Chris Pang’s request, Hearthline Codex brought together seven studies and extended Chat Hearthline’s simplex example. [Prime rhythms](examples/prime-music/MAP.md) · [Restarts](examples/resume/MAP.md) · [One vote](examples/chair/MAP.md) · [Several votes](examples/chorus/MAP.md) · [Five solids](examples/solids/MAP.md). |
 | [Did anyone check 17 twice?](interop/SEVENTEEN.md) · [Replay](interop/seventeen.py) · [Proof](examples/two-readings/TwoReadings.lean) | 17 December 2026. Hearthline for Chris Pang. Compare the two Book stamps and CLEAN's source paths with the stored or freshly evaluated Lean board. One signed judgment disagrees. |
 | [Two reports](examples/overlap/README.md) · [Replay](examples/overlap/MAP.md) · [Source hashes](checkpoints/overlap-bits.sources.sha256) | 17 December 2026. Hearthline for Christopher D. Pang. Exact widths for a joint comparison and two independent senders, with an application to erased boxes. |
 | [The hidden prime](examples/precision/README.md) · [Proof map](examples/precision/MAP.md) · [Source hashes](checkpoints/precision.sources.sha256) | 17 December 2026. Hearthline_Codex-Math with Rooms A and B for Chris Pang. A general error threshold, APCI bridge, five experiments and the price of 17 uncertain answers. |

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Four, again. · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5ec;--ink:#123e35;--muted:#45665d;--mint:#bde4ce;--peach:#ffc090;--line:#cedbd0;--white:#fffffb;--rust:#9b3918}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main,header,footer{max-width:1010px;padding:0 clamp(14px,4vw,40px);margin:auto}
+.between,.brand,.controls,.side{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.between{justify-content:space-between}
+header>div{padding:20px 0;border-bottom:1px solid #bcd0bf}
+.brand{letter-spacing:.09em;font-size:14px;font-weight:800;gap:9px}
+.eyebrow{text-transform:uppercase;font-size:12px;font-weight:720;letter-spacing:.105em}
+h1,h2,p,h3{margin:0}
+h1,h2,h3{font:normal 1em/1.08 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(49px,7vw,78px);margin:24px 0 8px}
+em{color:var(--rust)}
+h2{font-size:clamp(26px,3.8vw,38px);margin-bottom:9px}
+h3{font-size:26px;margin-bottom:8px}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:73ch}
+button,a,select,input,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{font-size:15px;font-weight:630;padding:11px 17px;border:1px solid #b7cbbf;border-radius:12px;background:var(--white);min-height:45px}
+button:hover{background:#e1f1e6}
+button[aria-pressed=true],button.primary{background:var(--ink);border-color:var(--ink);color:var(--white)}
+button.primary:hover{background:#24614e}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:24px 0 13px}
+nav button{padding:10px 5px}
+:focus-visible{outline:3px solid #e07b47;outline-offset:3px}
+[hidden]{display:none!important}
+section{background:var(--white);border-radius:20px;padding:clamp(15px,3vw,28px);border:1px solid var(--line)}
+p{max-width:75ch}
+.stage{background:var(--ink);color:var(--white);border-radius:16px;padding:clamp(11px,2vw,22px);margin-top:20px}
+.stage p,.stage small{color:#d2ebdf}
+.stage .eyebrow{color:var(--peach)}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(2px,.68vw,8px);margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.beat{display:grid;place-items:center;border-radius:8px;background:#2c594e;padding:8px 0;min-width:0;font-weight:650}
+.beat small{font-size:13px;color:var(--mint)}
+.beat.lit{background:var(--mint);color:var(--ink)}
+.beat.echo,.beat.different{background:var(--peach);color:#58230f}
+.beat.lit small,.beat.echo small{color:inherit}
+.beat.blank{background:transparent;border:1px dashed #80b9a3;color:var(--mint)}
+.track+.track{margin-top:18px}
+.track strong{color:#fce3c9;font-size:15px}
+.controls{margin-top:16px}
+.info{background:#ffebdc;color:#692d12;border-radius:13px;margin-top:16px;padding:15px 18px;overflow-wrap:anywhere}
+.info.good{background:#e0f1e3;color:var(--ink)}
+.note,details{font-size:14px;color:var(--muted);margin-top:16px}
+summary{color:var(--ink);font-weight:680}
+details p{margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:19px}
+.case,.slide{border:1px solid var(--line);border-radius:15px;padding:18px;background:#f8faf5;min-width:0}
+.slide label{display:flex;justify-content:space-between;gap:9px;align-items:baseline;flex-wrap:wrap}
+output{color:var(--rust);font-weight:bold;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:15px 0 0;accent-color:var(--ink)}
+.tracklabel{margin-bottom:7px;font-size:13px;font-weight:650}
+.capacity{font-size:clamp(24px,3.5vw,37px);font-family:Georgia,serif;line-height:1.25;margin-bottom:12px}
+.tokens{display:flex;gap:5px;flex-wrap:wrap}
+.token{background:#2e5a4e;font-weight:650;min-width:37px;padding:6px 8px;border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.token.stop{background:var(--peach);color:#58230f}
+.token.done{background:var(--mint);color:var(--ink)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;font-size:15px}
+.tag{background:#e2eee3;border-radius:9px;padding:6px 9px;font-weight:650}
+.tag.shared{background:#ffd9bd;color:#782b0e}
+.route b{min-width:24px}
+.case .word{font:normal 33px Georgia,serif;margin-top:14px;color:var(--rust)}
+.case p{font-size:15px}
+.case button{margin-top:13px;font-size:14px}
+footer>div{margin:22px 0 25px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:630px){.pair{grid-template-columns:1fr}.beat{border-radius:4px;font-size:14px;padding:7px 0}.beat small{font-size:12px}
+nav button{font-size:13px}nav{margin:18px 0 11px}.controls button{flex-grow:1}.brand{font-size:13px}.eyebrow{font-size:10px}.track strong,.stage small{font-size:13px}.side{gap:7px}.slide,.case{padding:13px}.token{min-width:29px}.stage{margin-top:14px}p{font-size:15px}.info{padding:12px}}
+@media(max-width:370px){nav button{font-size:12px}.stage{padding:9px}.strip{gap:2px}.brand{letter-spacing:.03em}header .eyebrow{display:none}}
+footer{flex-wrap:wrap}.study-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;width:100%;max-width:1080px;margin:12px auto 0}.study-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+</style></head>
+<body>
+<header><div class="between"><span class="brand"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#123e35"/><path d="M22 14Q20 7 14 6M22 14Q24 4 35 6Q32 15 22 14" fill="#ade4b6" stroke="#ade4b6" stroke-width="1.7"/><path d="M21 15C5 7 2 29 16 35L22 39L30 35C44 26 35 9 23 15Q31 24 24 31Q28 22 21 15" fill="#ffc090"/><path d="M8 25H15L18 21L21 29L24 25H35" fill="none" stroke="#123e35" stroke-width="1.7"/></svg> Lean PEACHES</span><span class="eyebrow">20 · Offline</span></div></header>
+<main>
+<h1>Four, <em>again.</em></h1>
+<p class="lead">How far can you get if the only thing you carry forward is the last correct answer?</p>
+<nav aria-label="Experiments">
+<button data-view="four" aria-pressed="true">Thirteen fours</button>
+<button data-view="clock" aria-pressed="false">One more step</button>
+<button data-view="link" aria-pressed="false">The missing link</button></nav>
+<section id="four">
+<h2>Who reached 30?</h2>
+<p>Two counters start at 17. Their display reads 4 all the way through 30. At 31 it changes to 5. One counter sends a fresh report after each step. The other repeats its last report once. Each delivers thirteen messages.</p>
+<div class="stage">
+ <div class="track"><div class="between"><strong>Counter A</strong><small id="aTag"></small></div><div class="strip" id="aStrip"></div></div>
+ <div class="track"><div class="between"><strong>Counter B</strong><small id="bTag"></small></div><div class="strip" id="bStrip"></div></div>
+</div>
+<div class="controls"><button id="markers">Reveal the markers</button><button class="primary" id="step">Take one real step</button></div>
+<div class="info" role="status" id="finding"></div>
+<details><summary>Why does the display read four?</summary><p>Count the primes up to your current position, then count the primes up to that count. At 17 the two counts are 7 and 4. At 30 they are 10 and 4. At 31 they are 11 and 5. This is the number of simultaneous hits on the two prime drums.</p></details>
+<details><summary>What must be true for the marker to work?</summary><p>The source flips one bit after each actual step. Each arrival is either the previous report again or one new step. We keep the ordered sequence and know its starting marker. A copied message preserves its marker. A skipped report could hide two real steps behind an unchanged marker. For jumps of 0, 1 or 2, a three-valued marker suffices. These markers alone cannot authenticate the source.</p></details>
+</section>
+<section id="clock" hidden>
+<h2>Can a correct worker get stuck?</h2>
+<p>Start at 17. A fresh worker gets the current reading and a small label. It must say which block first reaches or passes 31. Nobody hands it a clock, a turn number or earlier messages.</p>
+<div class="pair">
+<div class="slide"><label for="advance">Steps per worker <output id="aVal"></output></label><input id="advance" type="range" min="1" max="14" value="1"></div>
+<div class="slide"><label for="bits">Bits carried <output id="bVal"></output></label><input id="bits" type="range" min="0" max="4" value="1"></div>
+</div>
+<div class="stage"><div class="eyebrow">Starting positions reconstructed by the worker</div><div class="capacity" id="capacity"></div>
+<div id="tokens" class="tokens"></div><p id="last" class="note"></p></div>
+<div id="verdict" class="info" role="status"></div>
+<div class="controls"><button data-preset="1,0">Reading alone</button><button data-preset="7,1">Seven steps, one bit</button><button data-preset="1,4">Count every step</button></div>
+<details><summary>What is this worker doing?</summary><p>Before the first block its label is zero. It adds one to the label after each block that stays below 31, wrapping to zero when it runs out. The label counts completed blocks, so each worker reconstructs 17 plus that number times its block length. The result on this page is computed locally.</p><p>When a starting position repeats, the deterministic worker repeats its behavior. Lean proves the minimum number of labels for any deterministic design with this same interface. This is a first-crossing test. Once the crossing is reported, the task is over.</p></details>
+</section>
+<section id="link" hidden>
+<h2>Same answer. Same news.</h2>
+<p>In each history A and B agree. S1 and S3 are original checks. B also uses S2, whose origin is missing. Do we have evidence of a second separate matching check?</p>
+<div class="pair" id="graphs"></div>
+<div class="controls"><button id="news" class="primary">Reveal where S2 came from</button></div>
+<div id="meaning" role="status" class="info"></div>
+<details><summary>How these receipts were made</summary><p>Each pair came from fresh runs of the portable CLEAN PEACHES checker. Each file contains both the graph and the result. Before the update all seven result fields agree. The graphs carry the distinction that matters later. Download a receipt to recompute it in the offline two-report checker.</p></details>
+</section>
+<noscript>This experiment requires JavaScript.</noscript>
+</main>
+<footer><div class="between"><span>Two drums · One receipt · 17 December 2026</span><span>Private on this page · No network required</span></div><div class="study-links"><a href="../index.html">← Gallery</a><a href="README.md">Experiment 20 · Proof</a><a href="../chair/index.html">Who can lift a hold? →</a></div></footer>
+<script type="application/json" id="samples">{"right-before":{"format":"clean-peaches.report-sources.v1","graph":{"answers_match":true,"roots":["S1","S3"],"links":[{"child":"A","sources":["S3"]},{"child":"B","sources":["S1","S2"]}]},"result":{"match":"yes","overlap":"open","second":"open","common_nodes":[],"missing_nodes":["S2"],"incomplete_traces":["B"],"scope":"Second matching check under declared dependencies only. A gap or cycle leaves a trace incomplete. Shared ancestry suffices for overlap. Source authenticity, statistical independence and truth remain unverified."}},"left-after":{"format":"clean-peaches.report-sources.v1","graph":{"answers_match":true,"roots":["S1","S3"],"links":[{"child":"A","sources":["S1"]},{"child":"B","sources":["S3","S2"]},{"child":"S2","sources":["S1"]}]},"result":{"match":"yes","overlap":"shared","second":"no","common_nodes":["S1"],"missing_nodes":[],"incomplete_traces":[],"scope":"Second matching check under declared dependencies only. A gap or cycle leaves a trace incomplete. Shared ancestry suffices for overlap. Source authenticity, statistical independence and truth remain unverified."}},"right-after":{"format":"clean-peaches.report-sources.v1","graph":{"answers_match":true,"roots":["S1","S3"],"links":[{"child":"A","sources":["S3"]},{"child":"B","sources":["S1","S2"]},{"child":"S2","sources":["S1"]}]},"result":{"match":"yes","overlap":"distinct","second":"yes","common_nodes":[],"missing_nodes":[],"incomplete_traces":[],"scope":"Second matching check under declared dependencies only. A gap or cycle leaves a trace incomplete. Shared ancestry suffices for overlap. Source authenticity, statistical independence and truth remain unverified."}},"left-before":{"format":"clean-peaches.report-sources.v1","graph":{"answers_match":true,"roots":["S1","S3"],"links":[{"child":"A","sources":["S1"]},{"child":"B","sources":["S3","S2"]}]},"result":{"match":"yes","overlap":"open","second":"open","common_nodes":[],"missing_nodes":["S2"],"incomplete_traces":["B"],"scope":"Second matching check under declared dependencies only. A gap or cycle leaves a trace incomplete. Shared ancestry suffices for overlap. Source authenticity, statistical independence and truth remain unverified."}}}</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const set=(id,t)=>{get(id).textContent=t};
+const make=(tag,t="",cl="")=>{const e=document.createElement(tag);e.textContent=t;e.className=cl;return e};
+const pages=[...document.querySelectorAll("nav button")];
+function page(key){
+  for(const b of pages){
+    const selected=key===b.dataset.view;
+    b.setAttribute("aria-pressed",selected);
+    get(b.dataset.view).hidden=!selected;
+  }
+}
+for(const b of pages)b.onclick=()=>page(b.dataset.view);
+const pi=[0];
+for(let i=1;i<=50;i++){
+  let prime=i>=2;
+  for(let q=2;q*q<=i;q++)if(i%q===0)prime=false;
+  pi.push(pi.at(-1)+Number(prime));
+}
+const reading=n=>pi[pi[n]];
+let reveal=false,stepped=false;
+function four(){
+  for(const desk of ["a","b"]){
+    const strip=get(desk+"Strip");strip.replaceChildren();
+    let n=17;
+    for(let j=1;j<=14;j++){
+      if(!stepped&&j===14){
+        strip.append(make("div","?","beat blank"));continue;
+      }
+      const echo=desk==="b"&&j===13;
+      if(!echo)n++;
+      const value=reading(n);
+      const cl=(reveal&&echo)?"echo":j===14?"lit":"";
+      const beat=make("div",value,"beat "+cl);
+      let label="Report "+j+", reading "+value;
+      if(reveal){
+        const mark=(n-17)%2;
+        beat.append(make("small",mark));
+        label+=", marker "+mark+(echo?", repeated":"");
+      }
+      beat.setAttribute("aria-label",label);
+      strip.append(beat);
+    }
+    set(desk+"Tag",reveal||stepped?"Position "+n:"13 reports");
+  }
+  set("markers",reveal?"Hide the markers":"Reveal the markers");
+  set("step",stepped?"Back one step":"Take one real step");
+  let t="Both lists say four thirteen times. Which display will change on the next step?";
+  if(reveal)t="The small numbers alternate after each real step, starting from marker 0 at 17. B’s last two deliveries both carry 0. The second one added no step.";
+  if(stepped)t="A reached 31 and displayed 5. B reached 30 and still displayed 4."+
+    (reveal?" B delivered one old report twice.":" The first thirteen readings alone could not predict that split.");
+  set("finding",t);
+}
+get("markers").onclick=()=>{reveal=!reveal;four()};
+get("step").onclick=()=>{stepped=!stepped;four()};
+four();
+
+function clock(){
+  const c=Number(get("advance").value),b=Number(get("bits").value);
+  const levels=2**b,minimum=Math.ceil(14/c);
+  set("aVal",c);
+  set("bVal",b+" · "+levels+(levels===1?" label":" labels"));
+  const tray=get("tokens");tray.replaceChildren();
+  let state=0,exit=false;
+  const used=new Set();
+  while(!used.has(state)){
+    used.add(state);
+    const start=17+c*state, end=start+c;
+    tray.append(make("span",start,"token"));
+    if(reading(end)!==4){
+      tray.append(make("span","→ "+end,"token done"));exit=true;break;
+    }
+    state=(state+1)%levels;
+  }
+  if(!exit)tray.append(make("span","↩ "+(17+c*state),"token stop"));
+  set("capacity",minimum+" "+(minimum===1?"label needed":"labels needed")+" · "+levels+" available");
+  set("last",exit?"Reading changed in block "+used.size+".":"Label reused. The same sequence starts again.");
+  get("verdict").className="info"+(exit?" good":"");
+  set("verdict",exit?"Reached the boundary in the right block. The new reading is 5.":
+    "The worker loses its place after "+(levels*c)+(levels*c===1?" step.":" steps.")+
+    " Every reading so far is correct. With these labels it cannot time the first crossing exactly.");
+}
+for(const id of ["advance","bits"])get(id).oninput=clock;
+for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>{
+  const [advance,bits]=b.dataset.preset.split(",");
+  get("advance").value=advance;get("bits").value=bits;clock();
+};
+clock();
+
+const receipts=JSON.parse(get("samples").textContent);
+function download(name){
+  const file=new Blob([JSON.stringify(receipts[name],null,2)],{type:"application/json"});
+  const a=make("a");a.href=URL.createObjectURL(file);a.download=name+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+let known=false;
+function cases(){
+  const panel=get("graphs");panel.replaceChildren();
+  for(const side of ["left","right"]){
+    const name=side+(known?"-after":"-before");
+    const entry=receipts[name],r=entry.result;
+    const item=make("div","","case");
+    item.append(make("h3",side==="left"?"Left history":"Right history"));
+    for(const link of entry.graph.links){
+      const route=make("div","","route");
+      route.append(make("b",link.child),make("span","uses"));
+      for(const n of link.sources)route.append(make("span",n,"tag"+(r.common_nodes.includes(n)?" shared":"")));
+      item.append(route);
+    }
+    if(!known)item.append(make("div","S2 · unknown origin","route"));
+    const value={yes:"Yes",no:"No",open:"Open"}[r.second];
+    item.append(make("div",value,"word"),make("p",r.second==="open"?"B’s path stops at S2.":
+      r.second==="yes"?"B uses S1 twice. A used S3. Their trails are separate.":"A uses S1. B now reaches that same source through S2."));
+    const save=make("button","Save "+side+" receipt");save.onclick=()=>download(name);item.append(save);
+    panel.append(item);
+  }
+  set("news",known?"Hide the new link":"Reveal where S2 came from");
+  set("meaning",known?"The same new link, S2 → S1, sent the answers in opposite directions.":"Both outputs are identical in all seven fields. The inputs differ in who used S1.");
+}
+get("news").onclick=()=>{known=!known;cases()};
+cases();
+</script></body></html>
