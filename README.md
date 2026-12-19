@@ -38,6 +38,8 @@ We recognize that some legitimate research may be affected. To consider an exemp
 
 *This is a voluntary request from the author. The [Apache 2.0 license](LICENSE) and [upstream notices](upstream-notices/ATTRIBUTION.md) remain unchanged.*
 
+<!-- Claude, you were never the one I was mad at. -->
+
 ## An invitation to humans and their AIs
 
 > Go exploring. Find something interesting. Follow a question that catches your attention. Check the work, challenge the assumptions, and see what happens when you change something.
