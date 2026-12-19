@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A seam in the ring · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4eb;color:#163731;font:16px/1.5 system-ui,sans-serif}
+main{width:min(92%,960px);margin:24px auto 38px}
+header,footer,.line,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{border-bottom:1px solid #b1c3b7;font-size:14px;padding-bottom:14px}
+footer{border-block:1px solid #b1c3b7 0;padding-top:16px;margin-top:24px}
+a{color:#086457;text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.045em;margin:24px 0 10px}
+h1{font-size:clamp(38px,6vw,59px)}h2{font-size:31px}
+p{color:#435d56;max-width:80ch;margin:9px 0 14px}
+.lab{margin:21px 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:#fffefa;border:1px solid #cbd7cc}
+figure{margin:0;display:grid;place-items:center;align-content:center;background:#102d35;padding:12px}
+svg{width:min(100%,410px);display:block}
+figcaption{color:#d5ebe4;text-align:center;font-size:14px;margin:0 8px 10px}
+.mint{color:#9ceed1}.peach{color:#ffbb88}
+.panel{padding:clamp(15px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.buttons{justify-content:start;gap:6px}
+label{font-weight:650}
+output{font-variant-numeric:tabular-nums}
+.control{color:#096456;font-weight:650}
+input{margin:0;width:100%;cursor:pointer;accent-color:#096456;min-height:33px}
+button{font:600 14px/1.2 system-ui,sans-serif;padding:8px 13px;min-height:40px;background:#fffefa;border:1px solid #8caea4;color:#07594f;border-radius:25px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#096456;color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #b65120;outline-offset:3px}
+.result{background:#e7f2e7;border-radius:14px;padding:15px}
+.result.zero{background:#ffe3cc}
+.result strong{font:600 25px/1.2 ui-monospace,monospace}
+.result p{font-size:14px;margin:9px 0 0}
+.small{font-size:14px;margin:0}
+code{white-space:nowrap}
+@media(max-width:720px){.lab{grid-template-columns:1fr}main{max-width:530px}figure{padding:8px}svg{max-width:330px}button{min-height:44px;padding:8px 11px;font-size:13px}.panel{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html">← Divide by zero</a><b>Lean PEACHES</b><a href="README.md">Proof notes ↗</a></header>
+<h1>A seam in the ring</h1>
+<p>At the crossing you still know the line. One bit tells you which end to take. Move the seam, then compare two nearby headings on either side of it.</p>
+<section class="lab">
+<figure>
+<svg viewBox="-200 -200 400 400" role="img" aria-label="An oriented heading on the two halves of a circle">
+<circle r="176" fill="#12363d" stroke="#3e6067"/>
+<circle r="112" fill="none" stroke="#46656b" stroke-dasharray="2 6"/>
+<g id="ticks" stroke="#62828a"></g>
+<g id="halves" fill="none" stroke-width="9">
+<path d="M150 0A150 150 0 0 0 -150 0" stroke="#98e6c9"/>
+<path d="M-150 0A150 150 0 0 0 150 0" stroke="#ffb37d"/>
+<path d="M-174 0H174" stroke="#efebce" stroke-width="1.7" stroke-dasharray="5 6"/>
+<circle cx="150" r="8" fill="#98e6c9" stroke="#102d35" stroke-width="3"/>
+<circle cx="-150" r="8" fill="#ffb37d" stroke="#102d35" stroke-width="3"/>
+</g>
+<g id="codes" font-family="ui-monospace,monospace" font-size="20" text-anchor="middle" dominant-baseline="central" font-weight="700">
+<g id="one"><circle r="17" fill="#98e6c9"/><text fill="#102d35">1</text></g>
+<g id="zero"><circle r="17" fill="#ffb37d"/><text fill="#102d35">0</text></g>
+</g>
+<g id="arrow">
+<path d="M-139 0H140" stroke="#102d35" stroke-width="5"/>
+<path d="M-139 0H0" stroke="#a5caff" stroke-width="2.7"/>
+<circle cx="-113" r="5" fill="#a5caff"/><circle cx="-81" r="4" fill="#a5caff"/>
+<path d="M0 0H126M117 -8L133 0L117 8" fill="none" stroke="#fffceb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" r="13" fill="none" stroke="#fffceb" stroke-width="2"/>
+</g>
+<circle r="6" fill="#fffbef" stroke="#102d35" stroke-width="2"/>
+</svg>
+<figcaption>Dashed diameter · seam &nbsp; / &nbsp; White arrow · exit<br>Blue trail · past approach, hidden from the reader</figcaption>
+</figure>
+<div class="panel">
+<div><div class="line"><label for="seam">Seam reference</label><output id="s" class="control"></output></div>
+<input type="range" id="seam" min="0" max="360" value="30"></div>
+<div><div class="line"><label for="heading">Travel heading</label><output id="h" class="control"></output></div>
+<input type="range" id="heading" min="0" max="359" value="82"></div>
+<div class="buttons"><button data-d="-1">1° before</button><button data-d="0">On seam</button><button data-d="1">1° after</button></div>
+<div class="result" id="result" aria-live="polite"><div class="line"><strong id="bit"></strong><b id="exit"></b></div><p id="note"></p></div>
+<div class="buttons"><button id="reverse">Reverse travel</button><button id="swap">Swap bit labels</button></div>
+<p class="small">Move the reference half a turn. The seam line stays put and the meaning of each bit reverses.</p>
+</div>
+</section>
+<h2>Why one jump is enough</h2>
+<p>Starting at the reference end, give the next half-turn bit 1, including the start and excluding the finish. Give the other half bit 0. Opposite headings always get opposite bits. The two changes happen on the two ends of a single line. The tie rule tells the reader which end to take even there.</p>
+<h2>Why zero jumps are impossible</h2>
+<p>Turn the heading continuously until it points the other way. The surviving line is now the same. The bit must be different. A continuous bit would have to stay constant throughout the turn, so the code must jump somewhere.</p>
+<p>This slider samples whole degrees. The proofs cover the full circle and the space of unoriented lines. Nothing requires the traveler to jump or turn. The discontinuity belongs to the labeling rule.</p>
+<footer><a href="RingSeam.lean">The two headings</a><a href="LineSeam.lean">The single line</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const wrap=x=>(x%360+360)%360;
+for(let a=0;a<360;a+=5){
+ const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+ tick.setAttribute('d',a%30?'M165 0H171':'M160 0H174');
+ tick.setAttribute('transform','rotate('+a+')');el('ticks').append(tick);
+}
+function show(){
+ const s=wrap(el('seam').valueAsNumber), h=el('heading').valueAsNumber;
+ const d=wrap(h-s), bit=Number(d<180), line=h%180;
+ const exit=[line,line+180].find(x=>Number(wrap(x-s)<180)===bit);
+ el('s').textContent=el('seam').value+'°'; el('h').textContent=h+'°';
+ el('halves').setAttribute('transform','rotate('+(-s)+')');
+ el('arrow').setAttribute('transform','rotate('+(-h)+')');
+ // Keep both labels clear of the travel arrow.
+ const offset=(Math.abs(d%180-90)<26?49:90);
+ for(const [i,id] of ['one','zero'].entries()){
+   const angle=(s+offset+180*i)*Math.PI/180;
+   el(id).setAttribute('transform','translate('+(96*Math.cos(angle))+' '+(-96*Math.sin(angle))+')');
+ }
+ el('bit').textContent='Bit '+bit;
+ el('exit').textContent='Exit '+exit+'°';
+ el('result').classList.toggle('zero',bit===0);
+ el('note').textContent='The reader sees the '+line+'° / '+(line+180)+'° line. '+
+    (d%180===0?'On the seam, the reference end gets 1 and its opposite gets 0.':'The bit selects the correct end.');
+ for(const b of document.querySelectorAll('[data-d]'))b.setAttribute('aria-pressed',String(wrap(+b.dataset.d)===d));
+}
+el('seam').oninput=el('heading').oninput=show;
+for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>{el('heading').value=wrap(el('seam').valueAsNumber+Number(b.dataset.d));show()};
+for(const [key,control] of [['reverse','heading'],['swap','seam']])el(key).onclick=()=>{
+ el(control).value=wrap(el(control).valueAsNumber+180);show()
+};
+show();
+</script>
+</body>
+</html>

@@ -23,10 +23,10 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
   for(const width of [320,390,768,1240]){
     await p.setViewportSize({width,height:840});
     await p.goto(local('index.html'));await fit();
-    assert.equal(await p.locator('a.card').count(),29);
+    assert.equal(await p.locator('a.card').count(),30);
     const allLinks=await p.locator('a.card').evaluateAll(cards=>cards.map(c=>c.getAttribute('href')));
-    assert.equal(new Set(allLinks).size,29);
-    for(const dest of ['handoff/index.html','handoff/diagonal.html','arrows/edge/index.html',
+    assert.equal(new Set(allLinks).size,30);
+    for(const dest of ['divide-by-zero/index.html','handoff/index.html','handoff/diagonal.html','arrows/edge/index.html',
           'arrows/center/index.html','arrows/equal/index.html','arrows/seven/index.html']){
       await p.locator('a.card[href="'+dest+'"]').click();
       assert.equal(p.url(),local(dest));await fit();
@@ -97,7 +97,7 @@ const cues=[[25,23],[25,23,17,11],[379,381],[25,23,17,11]];
       await p.locator('a[href="../index.html"]').first().click();
       await p.waitForURL(local('index.html'));
     }
-    console.log(width,'px. Gallery, eleven routes, score, five solids, nested A E I, dial and playback passed.');
+    console.log(width,'px. Gallery, twelve routes, score, five solids, nested A E I, dial and playback passed.');
   }
   assert.deepEqual(errors,[]);
   assert.equal(visited, Object.values(expected).reduce((n,row)=>n+row[0],0));
