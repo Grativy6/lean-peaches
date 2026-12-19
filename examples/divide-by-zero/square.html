@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where thirteen fits · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f6f4eb;color:#153831}
+main{width:min(90%,840px);margin:auto;padding:26px 0}
+header,footer,.row,.buttons{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{font-size:14px;border-bottom:1px solid #b0c5b6;padding-bottom:13px}
+a{color:#086557;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2{font:400 clamp(38px,6vw,57px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:26px 0 12px}
+h2{font-size:28px}
+p{color:#3e5e56;margin:8px 0 15px;max-width:78ch}
+b,output,.scale,code{font-variant-numeric:tabular-nums}
+.buttons{justify-content:start}
+button{font:650 14px system-ui;border:1px solid #166858;padding:9px 15px;background:#fffefa;color:#086557;border-radius:23px;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:#086557;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b05124;outline-offset:4px}
+.panel{border:1px solid #c8d6c7;border-radius:20px;background:#fffefa;margin-top:23px;overflow:hidden}
+.controls,.chart{padding:clamp(14px,3vw,24px)}
+input{accent-color:#0a6958;cursor:pointer;width:100%;margin:8px 0 0;min-height:32px}
+#loss{display:block;font:400 clamp(23px,4vw,33px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+.chart{background:#102c34;color:#f8f7ec}
+.chart p{color:#c5e5dd;font-size:14px;margin:0 0 5px}
+#verdict{display:block;margin-top:5px;color:#ffbf95;font-weight:650}
+.scale{position:relative;margin:9px 8px 4px;height:115px}
+.rule{position:absolute;left:0;right:0;top:52px;height:2px;background:#78958f}
+.rule:before,.rule:after{content:"";position:absolute;bottom:-5px;width:2px;height:12px;background:#78958f}
+.rule:after{right:0}
+.mark{position:absolute;top:39px;background:#a0efd2;border-radius:2px;width:4px;height:29px;transform:translateX(-50%)}
+.mark span{position:absolute;top:24px;font:600 15px/1.4 ui-monospace,monospace;white-space:nowrap;color:#a0efd2}
+#lo span{left:0}#hi span{right:0}
+#root{position:absolute;top:44px;transform:translateX(-50%);width:18px;height:18px;background:#ffaf78;border-radius:50%;box-shadow:0 0 0 4px #ffaf7844}
+#root span{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#ffc7a1;white-space:nowrap;font-weight:600}
+#cost{font:14px/1.5 ui-monospace,monospace;margin:7px 0;color:#fff}
+ol{padding-left:22px}li{margin:10px 0}
+footer{border-top:1px solid #b0c5b6;border-bottom:0;padding-top:14px;margin-top:22px}
+@media(max-width:490px){.buttons{gap:6px}button{padding:8px 12px}#root span,.mark span{font-size:13px}.chart p{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html">← Divide by zero</a><b>Lean PEACHES</b><a href="triples.html">Three proofs, nine bits ↗</a></header>
+<h1>Where thirteen fits</h1>
+<p>Allow all eight proof names in each slot, including repeats. Keep the ordered lists that carry all three axioms. When is the number left out a perfect square?</p>
+<section class="panel" aria-label="Compare the square root with the nearest residue positions">
+<div class="controls">
+<div class="row"><label for="slots"><b>Proof slots &nbsp; <output id="n">3</output></b></label>
+<div class="buttons"><button data-n="3">Three</button><button data-n="4">Four</button><button data-n="17">Seventeen</button></div></div>
+<input id="slots" type="range" min="3" max="24" value="3" step="1">
+<output id="loss"></output>
+</div>
+<div class="chart">
+<p>The line runs from 3m to 4m. The orange dot marks the square root of the loss. Only the green positions pass the remainder test in this interval.</p>
+<div class="scale" aria-hidden="true"><div class="rule"></div><div class="mark" id="lo"><span></span></div><div class="mark" id="hi"><span></span></div><div id="root"><span></span></div></div>
+<div aria-live="polite"><output id="verdict"></output><div id="cost"></div></div>
+</div>
+</section>
+<h2>Why the gap stays open</h2>
+<p>Write m = 2<sup>n−1</sup>. There are (2m)³ possible lists and (2m − 1)³ that keep every axiom. Their difference is D = 12m² − 6m + 1.</p>
+<ol>
+<li>If D = y², then (y − 1)(y + 1) = 6m(2m − 1). Since y is odd, one of these consecutive even neighbors contains exactly one factor of two. The other must carry at least the whole power of two m. So y lies one unit away from a multiple of m.</li>
+<li>The lower gap is D − (3m + 1)² = 3m(m − 4). At m = 4 this vanishes, and the root is 13. For every m &gt; 4 the gap is positive.</li>
+<li>The upper gap is (4m − 1)² − D = 2m(2m − 1), always positive here. From four slots onward the root lies strictly between 3m + 1 and 4m − 1. There is no allowed position inside.</li>
+</ol>
+<p>One and two slots lose 7 and 37. Zero slots leave one empty list and no full report, a loss of 1. Three is the only positive answer.</p>
+<p><b>The control.</b> 105³ − 104³ = 181². The restriction to powers of two matters.</p>
+<p>The slider illustrates 3 through 24 using exact integer counts and an approximate plotted root. The Lean proof covers all natural numbers.</p>
+<footer><a href="OnlySquare.lean">Square theorem</a><a href="TeamCube.lean">Counting theorem</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const slider=el('slots');
+function show(){
+ const n=Number(slider.value),m=2n**BigInt(n-1),x=2n*m;
+ const d=x**3n-(x-1n)**3n,l=3n*m+1n,h=4n*m-1n;
+ const low=d-l*l,high=h*h-d;
+ const root=Math.sqrt(Number(d));
+ el('n').textContent=n;
+ el('loss').textContent=x+'³ − '+(x-1n)+'³ = '+d;
+ for(const [id,value] of [['lo',l],['hi',h],['root',root]]){
+   const mark=el(id);
+   mark.style.left=((Number(value)/Number(m)-3)*100)+'%';
+   mark.firstElementChild.textContent=id==='root'?(low===0n?'13':'≈ '+root.toFixed(3)):String(value);
+ }
+ el('verdict').textContent=low===0n?'The dot lands on 13. Exactly 169 vertices disappear.':
+   l+' < √'+d+' < '+h+'. No permitted integer fits.';
+ el('cost').textContent='D − '+l+'² = '+low+'   ·   '+h+'² − D = '+high;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n));
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{slider.value=b.dataset.n;show()};
+slider.oninput=show;show();
+</script>
+</body>
+</html>

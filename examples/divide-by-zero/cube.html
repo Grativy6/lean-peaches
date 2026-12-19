@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The axiom cube · Lean PEACHES</title>
+<style>
+:root{--ink:#133732;--soft:#45625d;--green:#086557;--paper:#f6f4eb;--white:#fffefa;--rule:#ced7cc;--deep:#102c34;--peach:#ffb07c;--mint:#9ee6cd;--blue:#aecfff;--rust:#9a421a;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1140px;margin:auto;padding:24px clamp(14px,4vw,46px) 32px}
+header,footer,.row,.controls,.brand,.tabs,.pairline,.identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #a6b9ad}
+.brand{font-weight:730;gap:9px;color:var(--ink);text-decoration:none}
+.tag, .cap{font-size:11px;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.cap{color:var(--green)}
+.tag{border-left:1px solid var(--rule);padding-left:14px;margin-left:6px;color:var(--green)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a,button,select,input{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b1532d;outline-offset:4px}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer}
+button{border:0;font-weight:650;font-size:14px;padding:0}
+h1,h2,h3,p,pre{margin:0}
+h1,h2{font:400 clamp(43px,6vw,66px)/1.05 Georgia,serif;letter-spacing:-.045em}
+h1{margin:23px 0 9px}
+h2{font-size:clamp(27px,3.5vw,35px)}
+p{color:var(--soft)}
+.intro{margin:0 0 20px;font-size:17px}
+code,.bits,.address{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.intro code{color:var(--ink);white-space:nowrap}
+.toplink{font-size:14px;font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:16px;align-items:stretch}
+.panel,.cabinet{min-width:0;padding:clamp(18px,2.45vw,28px);border-radius:22px}
+.panel{background:var(--white);border:1px solid var(--rule)}
+.cabinet{display:flex;flex-direction:column;justify-content:space-between;background:var(--deep);color:#fffaf0;position:relative;isolation:isolate;overflow:hidden;padding:18px 21px 19px}
+.cabinet:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#8ad1c327 .9px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(transparent,#000 20%,#000 78%,transparent)}
+.cabinet .cap{color:var(--mint)}
+.cabinet button:focus-visible{outline-color:#fff}
+.smallbtn,.copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;font-size:13px;border:1px solid var(--rule);padding:6px 12px;border-radius:20px;color:var(--green);background:var(--white)}
+.smallbtn:hover,.copy:hover{border-color:var(--green);background:#f2f7ed}
+.cabinet .smallbtn{color:#f3f9f5;background:#173941;border-color:#507077}
+.cabinet .smallbtn:hover{border-color:var(--mint)}
+.diagram{position:relative;width:100%;max-width:490px;aspect-ratio:440/310;align-self:center;margin:3px 0}
+.diagram svg{display:block;width:100%;height:100%;overflow:visible}
+.wire{stroke-width:2.1;stroke-linecap:round;opacity:.85;transition:opacity .15s}
+.wire.back{stroke-dasharray:5 5;opacity:.65}
+.wire.hot{stroke-width:3.3;opacity:1}
+.wire.low{opacity:.18}
+.v{position:absolute;width:clamp(46px,5.7vw,58px);aspect-ratio:1;border:1.5px solid #91b9b6;background:#143841;transform:translate(-50%,-50%);color:#f2fcfa;border-radius:50%;font:600 15px/1 var(--mono);transition:border-color .15s,box-shadow .15s}
+.v:hover{background:#22545a;border-color:#fff;box-shadow:0 0 0 4px #fff3}
+.v.compare{border:2px solid #b3f1df;box-shadow:0 0 0 4px #114641,0 0 0 5px #75bcae}
+.v[aria-pressed=true]{color:#14312f;background:var(--peach);border:2px solid #ffdfc5;box-shadow:0 0 0 5px #704d3b,0 0 0 6px #e7925b}
+.axes{display:grid;grid-template-columns:.95fr 1.4fr 1.22fr;gap:6px}
+.axis{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;min-width:0;border:1px solid #537078;border-radius:10px;padding:9px 3px;min-height:44px;background:#15363e;color:#deefec}
+.axis b{font:700 14px var(--mono);color:var(--h)}
+.axis span{font-family:var(--mono)}
+.axis[aria-pressed=true]{background:var(--h);color:var(--deep);border-color:var(--h)}
+.axis[aria-pressed=true] b{color:inherit}
+.axis:hover{border-color:var(--h)}
+.topnote{font-size:12px;color:#c4dcd5;margin-top:9px;text-align:center}
+.explainer{display:flex;flex-direction:column;gap:13px}
+.explainer h2{margin:4px 0 8px}
+.explainer p{font-size:15px}
+.codebox{background:#eef2ea;border-radius:13px;padding:15px 16px;min-width:0}
+pre{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;color:#103734}
+.kw{color:#965020;font-weight:650}
+.tactic{color:#075d77;font-weight:660}
+.num{color:#67469c}
+.result{padding-top:13px;border-top:1px solid var(--rule);margin-top:auto}
+.command{font:13px/1.6 var(--mono);color:var(--green);margin-bottom:4px}
+.result pre,.out{font-size:13px;color:#34574f}
+.tick{font-size:12px;line-height:1.45;color:var(--green);font-weight:650}
+.trail{color:var(--rust);font:650 14px var(--mono);letter-spacing:.04em}
+.manual{min-height:80px;width:100%}
+.reviewer{margin-top:16px;background:#f0f4ea;padding-top:21px}
+.reviewer .cap{color:var(--rust)}
+.tabs{gap:4px}
+.tabs button{color:#426058;border-radius:20px;font-size:14px;padding:8px 13px;min-height:36px}
+.tabs button:hover{background:#dfebde}
+.tabs button[aria-pressed=true]{color:white;background:var(--green)}
+.reviewbody{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(18px,3vw,37px);margin-top:15px;align-items:start}
+.reviewbody p{font-size:15px;margin-top:10px}
+.pairline{margin-top:15px;gap:9px}
+.address{font-weight:650;font-size:23px;letter-spacing:.01em;white-space:nowrap}
+#partA{background:#ffcfaf}
+#partB{background:#b3e6d4}
+.address b{display:inline-block;color:#143834;padding:1px 5px;border-radius:5px}
+.address sub{font-size:13px}
+#pairnum{color:var(--green)}
+.compare-controls{min-width:0}
+.slider{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{margin:0;width:100%;min-width:80px;min-height:32px;accent-color:var(--green);cursor:pointer}
+.answer{min-width:0}
+.answer .codebox{background:var(--white);border:1px solid var(--rule)}
+.answer .command{margin-top:14px}
+.answer .out{min-height:3.2em}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--soft);padding:18px 0 0}
+footer a{margin-left:9px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px;font-size:14px}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details p{max-width:85ch;margin-top:8px}
+@media(max-width:900px){
+ .stage,.reviewbody{grid-template-columns:1fr 1fr;gap:12px}
+ main{padding-inline:18px}
+ .axis{flex-direction:column;gap:5px}
+ .axis span{font-size:11px}
+ .cabinet{padding:17px}
+ .wire{stroke-width:2.6}
+}
+@media(max-width:740px){
+ .stage,.reviewbody{grid-template-columns:1fr}
+ main{padding:15px 13px 22px;max-width:600px}
+ .tag{display:none}
+ .intro{font-size:15px;margin-bottom:15px}
+ .panel,.cabinet{border-radius:18px;padding:15px}
+ .diagram{max-width:410px;margin:10px 0}
+ .v{width:clamp(44px,12vw,53px);font-size:14px}
+ .axis{min-height:44px;padding:6px 3px}
+ .reviewer .row{gap:8px}
+ .explainer{gap:11px}
+ .answer .codebox,.codebox{padding:13px}
+ .tabs{gap:1px}
+ .tabs button{padding:7px 10px}
+ h1{margin-top:18px}
+ footer a{margin:0 14px 0 0}
+}
+@media(max-width:370px){
+ .cabinet{padding:12px}
+ .axis span{font-size:10px}
+ .axis{letter-spacing:-.02em}
+ .tabs button,.smallbtn{padding:6px 8px;font-size:12px}
+ .v{font-size:12px}
+ .topnote{font-size:11px}
+ .trail{font-size:13px}
+ .cap{font-size:10px;letter-spacing:.08em}
+}
+@media(pointer:coarse){button.smallbtn,button.copy,.tabs button{min-height:44px}input[type=range]{min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#flight{margin-top:18px}
+.ticket{display:grid;grid-template-columns:minmax(215px,.43fr) minmax(0,1fr);border:1px solid #aeccc0;border-radius:15px;overflow:hidden;background:var(--white)}
+.stub,.flightproof{padding:clamp(14px,2vw,24px);min-width:0}
+.stub{background:#f9d9bb;border-right:2px dashed #be9879}
+.stub .cap{color:#8d3b18}
+.itinerary{display:flex;align-items:center;gap:14px;font:48px Georgia,serif;margin:24px 0 18px}
+.passrow{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.passrow b{display:block;font:600 18px var(--mono)}
+.stub p{margin:22px 0 16px;max-width:22ch;font:italic 23px/1.25 Georgia,serif;color:var(--ink)}
+.flightproof pre{margin:10px 0;font-size:13px}
+.flightproof .out{color:var(--green);font-size:12px}
+.flightproof .row:not(:first-child){padding-top:10px;margin-top:13px;border-top:1px solid var(--rule)}
+#fly{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:740px){
+ .ticket{grid-template-columns:1fr}
+ .stub{border-right:none;border-bottom:2px dashed #be9879}
+ .stub p{font-size:20px;max-width:none;margin:14px 0}
+ .itinerary{margin:6px 0;font-size:32px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .tabs button{white-space:nowrap}
+ .flightproof pre{font-size:12px}
+}
+.sixnav{display:flex;gap:6px;flex-wrap:wrap}
+#sources{display:flex;flex-wrap:wrap;gap:7px 12px;min-width:0}
+#sources a{margin:0}
+#holders{display:flex;justify-content:space-between;gap:4px}
+#appeal .smallbtn{min-width:44px;min-height:44px}
+#showSix{background:var(--green);color:white;border-color:var(--green)}
+#six h1{font-size:clamp(38px,5.5vw,57px)}
+#six .intro{max-width:79ch}
+.sixgrid{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(316px,1fr);gap:15px;align-items:stretch}
+.space{background:#102b33;color:#ecfaf6;min-width:0;border-radius:22px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.space .option{color:#d1e8e1;background:#1c3d44;border:1px solid #43656c;border-radius:24px;padding:9px 15px;font-size:14px}
+.space .option[aria-pressed=true]{background:#b8ebd7;color:#0b4036;border-color:#b8ebd7}
+.space .option:hover{border-color:#ffbf91}
+.space .row{gap:6px}
+#graph{position:relative;width:100%;aspect-ratio:816/694;isolation:isolate;margin:7px 0;background:radial-gradient(ellipse,#194047,transparent 78%)}
+#graph svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.point{position:absolute;width:clamp(27px,3.15vw,35px);aspect-ratio:1;border-radius:50%;background:#1c3940;transform:translate(-50%,-50%);border:1px solid #628387;color:#e8f4ef;font:550 13px var(--mono);transition:left .28s ease,top .28s ease,box-shadow .12s}
+.point.kept{background:#23554e;border-color:#88c8b6}
+.point.near{background:#b0eed9;border:1.5px solid #c8fff0;color:#103831;font-weight:700}
+.point.across{background:#bcdcff;border-color:#d6eaff}
+.point.onpath{box-shadow:0 0 0 2px #f6b684}
+.point[aria-pressed=true]{background:#ffac72;color:#173633;box-shadow:0 0 0 3px #ab6444,0 0 0 5px #ffd2a3;border-color:#ffd2a3;font-weight:750;z-index:2}
+.point:hover,.point:focus-visible{background:#fff5d9;color:#102b33;z-index:3}
+.space button:focus-visible{outline-color:#fff}
+.key6{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 17px;font-size:12px;color:#d6ede9;margin:2px}
+.key6 i{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:5px}
+.sixright{padding:20px;display:flex;flex-direction:column;gap:13px}
+.sixright p,.routebox p{font-size:14px}
+.sixright h2{font-size:34px}
+.sixbits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.sixbits button{border:1px solid #bdcbc1;border-radius:10px;min-height:43px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:500 14px var(--mono)}
+.sixbits button b{font-size:19px}
+.sixbits button[aria-pressed=true]{background:var(--axis);border-color:transparent}
+.sixbits button:disabled{opacity:.6;border:1px dashed #395d54;cursor:not-allowed}
+.sixbits button:enabled:hover{border-color:#1b685a}
+.digitrow .row{font:600 13px var(--mono)}
+.orline{padding:10px 0;border-block:1px solid var(--rule)}
+#union{font:700 22px var(--mono);letter-spacing:.1em;color:var(--green)}
+#holders{margin-top:3px}
+#sixEvidence{padding:13px;font-size:12px}
+#sixEvidence pre{font-size:13px}
+#sixReport{margin-top:7px;font-size:12px;color:var(--green)}
+#seePair{align-self:flex-start;margin-top:auto}
+.routebox{margin-top:14px;background:#ebf1e5;padding:17px 22px}
+.routes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+.routes button{padding:7px 2px;color:var(--ink);background:var(--white);border:1px solid #b5cabe;border-radius:11px;font:650 18px var(--mono)}
+.routes button[aria-pressed=true]{background:#ffcca6;border-color:#c76430}
+.routes button:hover{border-color:var(--green)}
+.routes small{display:block;font-size:12px;color:#325648;margin-top:4px;letter-spacing:.08em}
+.routebox .smallbtn[aria-pressed=true]{background:var(--green);color:white}
+#appeal{margin:18px 0 0;border-top:1px solid #c1cfc5;padding-top:14px}
+#slip{font:600 17px/1.55 var(--mono);margin:12px 0 6px}
+#appeal p{font-size:15px}
+#appeal .controls{margin:12px 0;gap:8px}
+#appeal .smallbtn[aria-pressed=true]{background:#fbd5b5;border-color:#b47756;color:#643312}
+#appeal .codebox{margin-top:12px;background:var(--white)}
+#openAppeal{margin-top:14px}
+@media(max-width:960px){
+ .sixgrid{grid-template-columns:minmax(0,1.5fr) minmax(274px,1fr)}
+ .sixright{padding:15px}.space{padding:11px}.point{font-size:12px}
+}
+@media(max-width:850px){
+ .sixgrid{grid-template-columns:1fr}
+ .sixright{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .sixright>.row,#holdersHint,#seePair,.orline,#sixEvidence{grid-column:1/-1}
+ .space{padding:14px}
+ #graph{max-width:650px;align-self:center}
+ .routebox{padding:15px}.sixnav{gap:5px}
+}
+@media(max-width:550px){
+ #graph{aspect-ratio:1;margin:12px 0}
+ .point{width:min(9vw,40px);font-size:clamp(11px,3.4vw,14px)}
+ .point[aria-pressed=true]{box-shadow:0 0 0 2px #ffd2a3}
+ .space{padding:10px}
+ .space .option{font-size:12px;padding:7px 9px;min-height:42px}
+ .sixright{gap:10px}.sixbits{gap:3px}
+ .sixbits button{flex-direction:column;gap:2px;font-size:11px}
+ .sixbits button b{font-size:15px}
+ .digitrow .row{gap:4px;font-size:12px}
+ .routes{gap:3px}.routes button{font-size:15px}
+ .routes small{font-size:10px;letter-spacing:0}
+ .sixnav{width:100%;justify-content:space-between}
+ .sixnav button{font-size:12px;padding:5px 10px}
+ .routebox .controls{gap:5px}.routebox .smallbtn{font-size:12px}
+ .sixright h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.point{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="index.html" class="brand" id="gallery"><svg width="36" height="33" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean PEACHES<span class="tag">Experiment 30</span></a>
+<div class="sixnav"><button class="smallbtn" id="showSix">Six dimensions</button><a class="smallbtn" href="triples.html">Nine bits ↗</a><button class="smallbtn" id="fly"><svg width="16" height="16" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M3 12L0 6H3L10 12H16L9 0H13L25 12H28Q36 15 28 17H25L13 28H9L16 17H10L3 23H0Z"/></svg> Flight 111</button></div>
+</header>
+<section id="six" hidden>
+<h1>The six-dimensional cube</h1>
+<p class="intro">Every point names two proofs. Flip one bit in either proof to walk an edge. Can you get from 42 to 21 without losing a single axiom from the report?</p>
+<div class="sixgrid">
+<div class="space">
+<div class="row"><button class="option" id="all64">64 pairs</button><button class="option" id="only27">Keep 111 · 27 pairs</button><button class="option" id="start42">Go to 42</button></div>
+<div id="graph" role="group" aria-label="Ordered proof pairs"><svg id="links6" viewBox="0 0 816 694" aria-hidden="true"></svg></div>
+<div class="key6"><span><i style="background:#ffac72"></i>Selected</span><span><i style="background:#bcdcff"></i>Change A</span><span><i style="background:#b0eed9"></i>Change B</span><span id="edgeCount"></span></div>
+</div>
+<section class="panel sixright">
+<div class="row"><h2 id="number6">Pair 42</h2><span class="cap" id="moves6"></span></div>
+<div class="digitrow" style="--axis:#c4dffc"><div class="row"><span>Proof A</span><span id="nameA"></span></div><div class="sixbits" id="bitsA"></div></div>
+<div class="digitrow" style="--axis:#b5ebd6"><div class="row"><span>Proof B</span><span id="nameB"></span></div><div class="sixbits" id="bitsB"></div></div>
+<div class="orline" aria-live="polite"><div class="row"><span class="cap">Axiom report</span><output id="union"></output></div><p id="holders"></p></div>
+<div id="sixEvidence" class="codebox"><pre><code id="sixProof"></code></pre><pre id="sixReport"></pre></div>
+<p id="holdersHint"></p>
+<button id="seePair" class="smallbtn">Inspect these proofs ↗</button>
+</section>
+</div>
+<section class="panel routebox">
+<div class="row"><span class="cap">Six flips · 42 to 21</span><div class="controls"><button id="safeWay" class="smallbtn">Via 63</button><button id="zeroWay" class="smallbtn">Via 0</button><button id="otherWay" class="smallbtn">Next of 90 →</button></div></div>
+<div class="routes" id="itinerary" aria-label="Choose a stop on this walk"></div>
+<p id="walktext"></p>
+</section>
+<details><summary>Why six dimensions? Why only 90 walks?</summary>
+<p>One proof address has three independently changeable bits. Two ordered addresses have six. Two pairs are neighbors exactly when one of those six bits differs. Every point has six neighbors, giving 64 × 6 / 2 = 192 edges. The drawing projects this graph onto a flat screen. On a narrow screen the full view lays the pairs out in rows and columns.</p>
+<p>For each of P, C and Q the combined report includes the axiom if proof A uses it, proof B uses it, or both do. Requiring all three leaves 3 × 3 × 3 positions. On each axis the only allowed way across is A alone, both, then B alone. The middle of the grid is pair 63.</p>
+<p>42 and 21 differ in every bit. A shortest walk flips each bit once, in one of 6! = 720 orders. For each axiom we must switch on its new holder before switching off the old one to keep it present. The three independent order constraints leave 720 / 8 = 90 walks.</p>
+</details>
+</section>
+<div id="classic">
+<h1>The axiom cube</h1>
+<p class="intro">Eight proofs, one result. Lean defines <code>17 / 0 = 0</code> for natural numbers. Pick a corner to see how it gets there.</p>
+<div class="stage">
+<section class="cabinet" aria-label="Pick a proof">
+<div class="row"><span class="cap" id="selected">Corner 101</span><button class="smallbtn" id="flip">Flip to 010 ↗</button></div>
+<div class="diagram" id="diagram" role="group" aria-label="Eight proof corners, ordered by binary address">
+<svg viewBox="0 0 440 310" aria-hidden="true">
+<g fill="#9ee6cd" opacity=".047"><path d="M53 119L176 36H387L264 119Z"/><path d="M264 119L387 36V191L264 274Z" opacity=".55"/></g>
+<g id="edges" fill="none"></g>
+<line id="diagonal" stroke="#fff3ce" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="axes" role="group" aria-label="Toggle one bit in the order P C Q">
+<button class="axis" data-bit="4" style="--h:var(--peach)"><b>P</b><span>propext</span></button>
+<button class="axis" data-bit="2" style="--h:var(--mint)"><b>C</b><span>Classical.choice</span></button>
+<button class="axis" data-bit="1" style="--h:var(--blue)"><b>Q</b><span>Quot.sound</span></button>
+</div>
+<div class="topnote">Toggle a bit to travel along one edge.</div>
+</section>
+<section class="panel explainer" aria-label="Selected Lean proof">
+<div class="row"><span class="trail" id="theorem"></span>
+<button class="copy" id="copy"><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M11 4V3Q11 2 10 2H3Q2 2 2 3V10Q2 11 3 11H4"/></svg><span id="copyText" aria-live="polite">Copy Lean</span></button></div>
+<div aria-live="polite"><h2 id="title"></h2><p id="description"></p></div>
+<div class="codebox"><pre><code id="proof"></code></pre></div>
+<textarea class="manual" id="manual" aria-label="Select and copy this runnable Lean snippet" readonly hidden></textarea>
+<div class="result"><div class="command" id="command"></div><pre id="report"></pre></div>
+<div class="row"><span class="tick" id="version"></span><span class="cap" id="count"></span></div>
+</section>
+</div>
+<section class="panel reviewer" id="reviewer" aria-labelledby="reviewtitle">
+<div class="row"><span class="cap">Reviewer #2</span>
+<div class="tabs" role="group" aria-label="Choose a question">
+<button data-mode="pair">Named proofs</button><button data-mode="flight">Flight 111</button><button data-mode="any_two">Any two</button><button data-mode="no_refunds">No refunds</button>
+</div></div>
+<div class="reviewbody">
+<div class="compare-controls"><h2 id="reviewtitle"></h2>
+<div id="pairControls"><div class="pairline"><div class="address"><b id="partA">101</b> <b id="partB">010</b><sub>2</sub> = <output for="pair" id="pairnum">42</output></div>
+<button id="forty" class="smallbtn">Try 42</button></div>
+<label class="slider"><span>0</span><input type="range" min="0" max="63" step="1" value="42" id="pair" aria-label="Ordered pair number"><span>63</span></label></div>
+<p id="reviewtext"></p></div>
+<div class="answer" aria-live="polite">
+<div class="codebox"><pre><code id="test"></code></pre></div>
+<div class="command" id="query"></div><pre class="out" id="verdict"></pre>
+</div>
+</div>
+<button id="openAppeal" class="smallbtn" hidden>Appeal · Check the remainder →</button>
+<div id="appeal" hidden>
+<div class="row"><h2>Seventeen gets a refund.</h2><span class="cap">From the Porch</span></div>
+<p>The quotient lost the 17. Its traveling companion kept it. Choose a divisor and see which question the receipt can answer.</p>
+<div class="controls" role="group" aria-label="Divisor"><span>17 divided by</span>
+<button class="smallbtn" data-divisor="0">0</button><button class="smallbtn" data-divisor="1">1</button><button class="smallbtn" data-divisor="16">16</button><button class="smallbtn" data-divisor="17">17</button><button class="smallbtn" data-divisor="18">18</button><button class="smallbtn" data-divisor="999">999</button></div>
+<div id="slip" aria-live="polite"></div>
+<p id="recovered"></p>
+<div class="codebox"><pre><code id="appealProof"></code></pre><pre class="out" id="appealLog"></pre></div>
+<details><summary>Which divisors leave the same receipt?</summary><p>For every natural number n, the pair (0, n) occurs exactly when the divisor is zero or greater than n.</p><pre id="divisorProof"></pre></details>
+</div>
+<div id="flight" hidden>
+<div class="ticket">
+<div class="stub">
+<div class="cap">Lean Peaches Air</div>
+<div class="itinerary" aria-label="From 17 to zero">17 <svg aria-hidden="true" width="90" height="28" viewBox="0 0 90 28"><path stroke="currentColor" stroke-dasharray="3 4" fill="none" d="M0 16Q24 -4 51 14"/><path fill="currentColor" d="M57 12l-3-6h3l7 6h6L63 0h4l12 12h6q8 3 0 5h-6L67 28h-4l7-11h-6l-7 6h-3z"/></svg> 0</div>
+<div class="passrow"><span>Flight <b>111</b></span><span>Seat <b>sameSeat</b></span></div>
+<p>Every numerator flies in the same class.</p>
+<button class="smallbtn" data-mode="no_refunds" id="refund">Request a refund →</button>
+</div>
+<div class="flightproof">
+<div class="row"><span class="cap">Direct · 000</span><span class="tick">ReviewerTwo.lean</span></div>
+<pre><code id="direct"></code></pre><pre class="out" id="directLog"></pre>
+<div class="row"><span class="cap">Scenic · 111</span><button class="smallbtn" id="copyFlight">Copy both routes</button></div>
+<pre><code id="scenic"></code></pre><pre class="out" id="scenicLog"></pre>
+<textarea class="manual" id="flightManual" aria-label="Copy the two flight proofs" readonly hidden></textarea>
+</div>
+</div>
+</div>
+</section>
+<details><summary>What does a Lean checkmark tell us?</summary>
+<p>Every corner proves the same statement. The bits record which standard axioms Lean found in that declaration and its dependencies. A zero bit means this route did without that axiom. The proof at 000 settles how many are required.</p>
+<p><b>P</b> treats equivalent propositions as equal. <b>C</b> selects a witness from a nonempty type. <b>Q</b> identifies equivalent representatives in a quotient. Some proofs take a deliberately long way around.</p>
+<p>Lean treats proofs of the same proposition as equal. That is called proof irrelevance. An axiom report follows names in the entire declaration, including the statement. Comparing two named proofs can therefore bring along both histories even when the equality proof itself is just <code>rfl</code>.</p>
+<p>This page shows recorded Lean output. It runs offline. Copy a proof to check it yourself. The copy includes any other corner it uses.</p>
+</details>
+</div>
+<footer><span>Lean PEACHES · 17 / 0</span><div id="sources"><a href="Cube.lean">Cube.lean</a><a href="ReviewerTwo.lean">ReviewerTwo.lean</a><a href="Refund.lean">Refund.lean</a><a href="PairCube.lean">PairCube.lean</a><a href="README.md">Proof notes</a></div></footer>
+</main>
+<noscript>Enable JavaScript to select the proofs. The same declarations are in Cube.lean.</noscript>
+<script type="application/json" id="evidence">
+{
+  "lean": "4.37.0-rc1",
+  "corners": [
+    {
+      "name": "bare",
+      "proof": "theorem bare : (17 : Nat) / 0 = 0 := rfl",
+      "report": "'Cube.bare' does not depend on any axioms"
+    },
+    {
+      "name": "Q",
+      "proof": "theorem Q : (17 : Nat) / 0 = 0 := by\n  have h : (fun b : Bool => (if b then 17 else 137 : Nat) / 0) = (fun _ => 0) := by\n    funext b\n    cases b \u003c;> rfl\n  exact congrFun h true",
+      "report": "'Cube.Q' depends on axioms: [Quot.sound]"
+    },
+    {
+      "name": "C",
+      "proof": "theorem C : (17 : Nat) / 0 = 0 := Classical.choice ⟨bare⟩",
+      "report": "'Cube.C' depends on axioms: [Classical.choice]"
+    },
+    {
+      "name": "CQ",
+      "proof": "theorem CQ : (17 : Nat) / 0 = 0 := Classical.choice ⟨Q⟩",
+      "report": "'Cube.CQ' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "P",
+      "proof": "theorem P : (17 : Nat) / 0 = 0 := by simp",
+      "report": "'Cube.P' depends on axioms: [propext]"
+    },
+    {
+      "name": "PQ",
+      "proof": "theorem PQ : (17 : Nat) / 0 = 0 := by\n  have h : (fun n : Nat => n / 0) = (fun _ => 0) := funext Nat.div_zero\n  exact congrFun h 17",
+      "report": "'Cube.PQ' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "PC",
+      "proof": "theorem PC : (17 : Nat) / 0 = 0 := Classical.choice ⟨P⟩",
+      "report": "'Cube.PC' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "PCQ",
+      "proof": "theorem PCQ : (17 : Nat) / 0 = 0 := by omega",
+      "report": "'Cube.PCQ' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "controls": {
+    "i_divided_by_zero": {
+      "proof": "theorem i_divided_by_zero : (17 : Nat) / 0 = 0 := rfl",
+      "report": "'ReviewerTwo.i_divided_by_zero' does not depend on any axioms"
+    },
+    "scenic_route": {
+      "proof": "theorem scenic_route : (17 : Nat) / 0 = 0 := by\n  let R : Nat → Nat → Prop := fun _ _ => True\n  let readout : Quot R → Nat :=\n    Quot.lift (fun n : Nat => n / 0)\n      (fun a b _ => (Nat.div_zero a).trans (Nat.div_zero b).symm)\n  have pass : True = (0 / 0 = (0 : Nat)) :=\n    propext ⟨fun _ => rfl, fun _ => True.intro⟩\n  let pilot : {n : Nat // n / 0 = 0} :=\n    Classical.choice ⟨⟨0, Eq.mp pass True.intro⟩⟩\n  have sameSeat : Quot.mk R 17 = Quot.mk R pilot.val :=\n    Quot.sound (r := R) True.intro\n  exact (congrArg readout sameSeat).trans pilot.property",
+      "report": "'ReviewerTwo.scenic_route' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "same_proof": {
+      "proof": "theorem same_proof : i_divided_by_zero = scenic_route := rfl",
+      "report": "'ReviewerTwo.same_proof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "any_two": {
+      "proof": "theorem any_two {P : Prop} (a b : P) : a = b := rfl",
+      "report": "'ReviewerTwo.any_two' does not depend on any axioms"
+    },
+    "no_refunds": {
+      "proof": "theorem no_refunds : ((17 : Nat) / 0) * 0 ≠ 17 := by decide",
+      "report": "'ReviewerTwo.no_refunds' does not depend on any axioms"
+    }
+  },
+  "pairs": [
+    {
+      "name": "compare_000_000",
+      "proof": "theorem compare_000_000 : Cube.bare = Cube.bare := rfl",
+      "report": "'Pair.compare_000_000' does not depend on any axioms"
+    },
+    {
+      "name": "compare_000_001",
+      "proof": "theorem compare_000_001 : Cube.bare = Cube.Q := rfl",
+      "report": "'Pair.compare_000_001' depends on axioms: [Quot.sound]"
+    },
+    {
+      "name": "compare_000_010",
+      "proof": "theorem compare_000_010 : Cube.bare = Cube.C := rfl",
+      "report": "'Pair.compare_000_010' depends on axioms: [Classical.choice]"
+    },
+    {
+      "name": "compare_000_011",
+      "proof": "theorem compare_000_011 : Cube.bare = Cube.CQ := rfl",
+      "report": "'Pair.compare_000_011' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_000_100",
+      "proof": "theorem compare_000_100 : Cube.bare = Cube.P := rfl",
+      "report": "'Pair.compare_000_100' depends on axioms: [propext]"
+    },
+    {
+      "name": "compare_000_101",
+      "proof": "theorem compare_000_101 : Cube.bare = Cube.PQ := rfl",
+      "report": "'Pair.compare_000_101' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_000_110",
+      "proof": "theorem compare_000_110 : Cube.bare = Cube.PC := rfl",
+      "report": "'Pair.compare_000_110' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_000_111",
+      "proof": "theorem compare_000_111 : Cube.bare = Cube.PCQ := rfl",
+      "report": "'Pair.compare_000_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_001_000",
+      "proof": "theorem compare_001_000 : Cube.Q = Cube.bare := rfl",
+      "report": "'Pair.compare_001_000' depends on axioms: [Quot.sound]"
+    },
+    {
+      "name": "compare_001_001",
+      "proof": "theorem compare_001_001 : Cube.Q = Cube.Q := rfl",
+      "report": "'Pair.compare_001_001' depends on axioms: [Quot.sound]"
+    },
+    {
+      "name": "compare_001_010",
+      "proof": "theorem compare_001_010 : Cube.Q = Cube.C := rfl",
+      "report": "'Pair.compare_001_010' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_001_011",
+      "proof": "theorem compare_001_011 : Cube.Q = Cube.CQ := rfl",
+      "report": "'Pair.compare_001_011' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_001_100",
+      "proof": "theorem compare_001_100 : Cube.Q = Cube.P := rfl",
+      "report": "'Pair.compare_001_100' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_001_101",
+      "proof": "theorem compare_001_101 : Cube.Q = Cube.PQ := rfl",
+      "report": "'Pair.compare_001_101' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_001_110",
+      "proof": "theorem compare_001_110 : Cube.Q = Cube.PC := rfl",
+      "report": "'Pair.compare_001_110' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_001_111",
+      "proof": "theorem compare_001_111 : Cube.Q = Cube.PCQ := rfl",
+      "report": "'Pair.compare_001_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_010_000",
+      "proof": "theorem compare_010_000 : Cube.C = Cube.bare := rfl",
+      "report": "'Pair.compare_010_000' depends on axioms: [Classical.choice]"
+    },
+    {
+      "name": "compare_010_001",
+      "proof": "theorem compare_010_001 : Cube.C = Cube.Q := rfl",
+      "report": "'Pair.compare_010_001' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_010_010",
+      "proof": "theorem compare_010_010 : Cube.C = Cube.C := rfl",
+      "report": "'Pair.compare_010_010' depends on axioms: [Classical.choice]"
+    },
+    {
+      "name": "compare_010_011",
+      "proof": "theorem compare_010_011 : Cube.C = Cube.CQ := rfl",
+      "report": "'Pair.compare_010_011' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_010_100",
+      "proof": "theorem compare_010_100 : Cube.C = Cube.P := rfl",
+      "report": "'Pair.compare_010_100' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_010_101",
+      "proof": "theorem compare_010_101 : Cube.C = Cube.PQ := rfl",
+      "report": "'Pair.compare_010_101' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_010_110",
+      "proof": "theorem compare_010_110 : Cube.C = Cube.PC := rfl",
+      "report": "'Pair.compare_010_110' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_010_111",
+      "proof": "theorem compare_010_111 : Cube.C = Cube.PCQ := rfl",
+      "report": "'Pair.compare_010_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_000",
+      "proof": "theorem compare_011_000 : Cube.CQ = Cube.bare := rfl",
+      "report": "'Pair.compare_011_000' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_001",
+      "proof": "theorem compare_011_001 : Cube.CQ = Cube.Q := rfl",
+      "report": "'Pair.compare_011_001' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_010",
+      "proof": "theorem compare_011_010 : Cube.CQ = Cube.C := rfl",
+      "report": "'Pair.compare_011_010' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_011",
+      "proof": "theorem compare_011_011 : Cube.CQ = Cube.CQ := rfl",
+      "report": "'Pair.compare_011_011' depends on axioms: [Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_100",
+      "proof": "theorem compare_011_100 : Cube.CQ = Cube.P := rfl",
+      "report": "'Pair.compare_011_100' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_101",
+      "proof": "theorem compare_011_101 : Cube.CQ = Cube.PQ := rfl",
+      "report": "'Pair.compare_011_101' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_110",
+      "proof": "theorem compare_011_110 : Cube.CQ = Cube.PC := rfl",
+      "report": "'Pair.compare_011_110' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_011_111",
+      "proof": "theorem compare_011_111 : Cube.CQ = Cube.PCQ := rfl",
+      "report": "'Pair.compare_011_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_100_000",
+      "proof": "theorem compare_100_000 : Cube.P = Cube.bare := rfl",
+      "report": "'Pair.compare_100_000' depends on axioms: [propext]"
+    },
+    {
+      "name": "compare_100_001",
+      "proof": "theorem compare_100_001 : Cube.P = Cube.Q := rfl",
+      "report": "'Pair.compare_100_001' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_100_010",
+      "proof": "theorem compare_100_010 : Cube.P = Cube.C := rfl",
+      "report": "'Pair.compare_100_010' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_100_011",
+      "proof": "theorem compare_100_011 : Cube.P = Cube.CQ := rfl",
+      "report": "'Pair.compare_100_011' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_100_100",
+      "proof": "theorem compare_100_100 : Cube.P = Cube.P := rfl",
+      "report": "'Pair.compare_100_100' depends on axioms: [propext]"
+    },
+    {
+      "name": "compare_100_101",
+      "proof": "theorem compare_100_101 : Cube.P = Cube.PQ := rfl",
+      "report": "'Pair.compare_100_101' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_100_110",
+      "proof": "theorem compare_100_110 : Cube.P = Cube.PC := rfl",
+      "report": "'Pair.compare_100_110' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_100_111",
+      "proof": "theorem compare_100_111 : Cube.P = Cube.PCQ := rfl",
+      "report": "'Pair.compare_100_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_101_000",
+      "proof": "theorem compare_101_000 : Cube.PQ = Cube.bare := rfl",
+      "report": "'Pair.compare_101_000' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_101_001",
+      "proof": "theorem compare_101_001 : Cube.PQ = Cube.Q := rfl",
+      "report": "'Pair.compare_101_001' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_101_010",
+      "proof": "theorem compare_101_010 : Cube.PQ = Cube.C := rfl",
+      "report": "'Pair.compare_101_010' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_101_011",
+      "proof": "theorem compare_101_011 : Cube.PQ = Cube.CQ := rfl",
+      "report": "'Pair.compare_101_011' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_101_100",
+      "proof": "theorem compare_101_100 : Cube.PQ = Cube.P := rfl",
+      "report": "'Pair.compare_101_100' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_101_101",
+      "proof": "theorem compare_101_101 : Cube.PQ = Cube.PQ := rfl",
+      "report": "'Pair.compare_101_101' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "compare_101_110",
+      "proof": "theorem compare_101_110 : Cube.PQ = Cube.PC := rfl",
+      "report": "'Pair.compare_101_110' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_101_111",
+      "proof": "theorem compare_101_111 : Cube.PQ = Cube.PCQ := rfl",
+      "report": "'Pair.compare_101_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_110_000",
+      "proof": "theorem compare_110_000 : Cube.PC = Cube.bare := rfl",
+      "report": "'Pair.compare_110_000' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_110_001",
+      "proof": "theorem compare_110_001 : Cube.PC = Cube.Q := rfl",
+      "report": "'Pair.compare_110_001' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_110_010",
+      "proof": "theorem compare_110_010 : Cube.PC = Cube.C := rfl",
+      "report": "'Pair.compare_110_010' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_110_011",
+      "proof": "theorem compare_110_011 : Cube.PC = Cube.CQ := rfl",
+      "report": "'Pair.compare_110_011' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_110_100",
+      "proof": "theorem compare_110_100 : Cube.PC = Cube.P := rfl",
+      "report": "'Pair.compare_110_100' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_110_101",
+      "proof": "theorem compare_110_101 : Cube.PC = Cube.PQ := rfl",
+      "report": "'Pair.compare_110_101' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_110_110",
+      "proof": "theorem compare_110_110 : Cube.PC = Cube.PC := rfl",
+      "report": "'Pair.compare_110_110' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "name": "compare_110_111",
+      "proof": "theorem compare_110_111 : Cube.PC = Cube.PCQ := rfl",
+      "report": "'Pair.compare_110_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_000",
+      "proof": "theorem compare_111_000 : Cube.PCQ = Cube.bare := rfl",
+      "report": "'Pair.compare_111_000' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_001",
+      "proof": "theorem compare_111_001 : Cube.PCQ = Cube.Q := rfl",
+      "report": "'Pair.compare_111_001' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_010",
+      "proof": "theorem compare_111_010 : Cube.PCQ = Cube.C := rfl",
+      "report": "'Pair.compare_111_010' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_011",
+      "proof": "theorem compare_111_011 : Cube.PCQ = Cube.CQ := rfl",
+      "report": "'Pair.compare_111_011' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_100",
+      "proof": "theorem compare_111_100 : Cube.PCQ = Cube.P := rfl",
+      "report": "'Pair.compare_111_100' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_101",
+      "proof": "theorem compare_111_101 : Cube.PCQ = Cube.PQ := rfl",
+      "report": "'Pair.compare_111_101' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_110",
+      "proof": "theorem compare_111_110 : Cube.PCQ = Cube.PC := rfl",
+      "report": "'Pair.compare_111_110' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "compare_111_111",
+      "proof": "theorem compare_111_111 : Cube.PCQ = Cube.PCQ := rfl",
+      "report": "'Pair.compare_111_111' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "appeal": {
+    "exhibit_17": {
+      "proof": "theorem exhibit_17 : (17 : Nat) % 0 = 17 := rfl",
+      "report": "'ReviewerTwo.exhibit_17' does not depend on any axioms"
+    },
+    "reconstruct": {
+      "proof": "theorem reconstruct (n d : Nat) : n % d + d * (n / d) = n :=\n  Nat.mod_add_div n d",
+      "report": "'ReviewerTwo.reconstruct' depends on axioms: [propext]"
+    },
+    "forced_remainder": {
+      "proof": "theorem forced_remainder (n q r : Nat) : r + 0 * q = n ↔ r = n := by\n  rw [Nat.zero_mul, Nat.add_zero]",
+      "report": "'ReviewerTwo.forced_remainder' does not depend on any axioms"
+    },
+    "full_refund": {
+      "proof": "theorem full_refund (n : Nat) : n % 0 = n :=\n  (forced_remainder n (n / 0) (n % 0)).mp (reconstruct n 0)",
+      "report": "'ReviewerTwo.full_refund' depends on axioms: [propext]"
+    },
+    "seventeen_back": {
+      "proof": "theorem seventeen_back : (17 : Nat) / 0 * 0 + 17 % 0 = 17 := rfl",
+      "report": "'ReviewerTwo.seventeen_back' does not depend on any axioms"
+    },
+    "same_slip": {
+      "proof": "theorem same_slip : slip 17 0 = slip 17 18 := rfl",
+      "report": "'ReviewerTwo.same_slip' does not depend on any axioms"
+    },
+    "all_matching_divisors": {
+      "proof": "theorem all_matching_divisors (n d : Nat) :\n    slip n d = (0, n) ↔ d = 0 ∨ n \u003c d := by\n  constructor\n  · intro h\n    by_cases hd : d = 0\n    · exact Or.inl hd\n    · have hrem : n % d = n := congrArg Prod.snd h\n      have hlt := Nat.mod_lt n (Nat.pos_of_ne_zero hd)\n      rw [hrem] at hlt\n      exact Or.inr hlt\n  · intro h\n    cases h with\n    | inl hz =>\n      subst d\n      unfold slip\n      rw [Nat.div_zero, full_refund]\n    | inr hlt =>\n      unfold slip\n      rw [Nat.div_eq_of_lt hlt, Nat.mod_eq_of_lt hlt]",
+      "report": "'ReviewerTwo.all_matching_divisors' depends on axioms: [propext]"
+    }
+  }
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const data = JSON.parse(el('evidence').textContent);
+  const bits = i => i.toString(2).padStart(3,'0');
+  const captions = [
+    ['Just compute it', 'Both sides reduce to zero. Lean accepts reflexivity, written rfl. This one corner proves we can do the job without any of the three axioms.'],
+    ['Let a coin choose', 'Pick 17 or 137 with a Boolean. Both branches compute to zero. Function extensionality turns the two cases into one equality of functions.'],
+    ['Ask for a volunteer', 'Put the proof from 000 into a witness that the statement has a proof. Ask classical choice to pick a proof back out. A very long way to say zero.'],
+    ['Choose after the toss', 'Wrap the two-case proof from 001 in a nonemptiness witness, then use classical choice to retrieve a proof. Its history now carries C and Q.'],
+    ['Let Lean simplify', 'The simplifier brings in a general fact about division by zero. Its proof uses propositional extensionality, so the first bit lights up.'],
+    ['Prove it for everybody', 'Show that dividing any natural number by zero gives the constant zero function. Then apply that equality to 17.'],
+    ['Hire a second helper', 'The simplifier already settled the question at 100. Hand that proof to classical choice and ask it to return a proof of the same thing.'],
+    ['Summon the workshop', 'The omega tactic solves the arithmetic automatically. Its proof brings along all three standard axioms. Compare the short route at 000.']
+  ];
+  const hues = {4:'var(--peach)',2:'var(--mint)',1:'var(--blue)'};
+  const names = {4:'propext',2:'Classical.choice',1:'Quot.sound'};
+  const points = data.corners.map((_,i)=>[53+211*!!(i&4)+123*!!(i&2),274-83*!!(i&2)-155*!!(i&1)]);
+  let active=5, second=2, mode='pair', resetTimer;
+  const edges=[];
+  const vertices=[];
+  function lineBetween(line,i,j) {
+    ['x1','y1','x2','y2'].forEach((k,n)=>line.setAttribute(k, [...points[i],...points[j]][n]));
+  }
+  for (let i=0; i<8; i++) {
+    for (const mask of [4,2,1]) {
+      if(i&mask) continue;
+      const wire=document.createElementNS('http://www.w3.org/2000/svg','line');
+      lineBetween(wire,i,i|mask);
+      wire.setAttribute('stroke',hues[mask]);
+      wire.setAttribute('class','wire'+(i===2 || (i|mask)===2?' back':''));
+      el('edges').append(wire);
+      edges.push({wire,mask});
+    }
+    const btn=document.createElement('button');
+    btn.className='v';btn.textContent=bits(i);btn.dataset.index=i;
+    btn.style.left=points[i][0]/4.4+'%';btn.style.top=points[i][1]/3.1+'%';
+    btn.addEventListener('click',()=>choose(i));
+    btn.addEventListener('keydown',e=>{
+      const mask={ArrowLeft:4,ArrowRight:4,ArrowUp:1,ArrowDown:1,PageUp:2,PageDown:2}[e.key];
+      if(mask){e.preventDefault();choose(i^mask);vertices[active].focus({preventScroll:true})}
+    });
+    el('diagram').append(btn);vertices.push(btn);
+  }
+  function focusBit(mask) {
+    edges.forEach(({wire,mask:m})=>{
+      wire.classList.toggle('hot',mask===m);
+      wire.classList.toggle('low',!!mask&&mask!==m);
+    });
+  }
+  const axes=[...document.querySelectorAll('.axis')];
+  for(const b of axes){
+    const m=Number(b.dataset.bit);
+    b.addEventListener('click',()=>choose(active^m));
+    for(const key of ['mouseenter','focus'])b.addEventListener(key,()=>focusBit(m));
+    for(const key of ['mouseleave','blur'])b.addEventListener(key,()=>focusBit(0));
+  }
+  function syntax(where,src){
+    const node=typeof where==='string'?el(where):where;node.replaceChildren();
+    for (const token of src.split(/(\b(?:theorem|have|fun|by|if|then|else|rfl|simp|cases|funext|exact|omega|decide|Classical\.choice|Nat\.div_zero|\d+)\b)/g)){
+      if(!token)continue;
+      if(!/^(theorem|have|fun|by|if|then|else|rfl|simp|cases|funext|exact|omega|decide|Classical\.choice|Nat\.div_zero|\d+)$/.test(token)){
+        node.append(token);continue;
+      }
+      const span=document.createElement('span');
+      span.className=/^\d/.test(token)?'num':/^(theorem|have|fun|by|if|then|else)$/.test(token)?'kw':'tactic';
+      span.textContent=token;node.append(span);
+    }
+  }
+  function choose(i){
+    if(mode==='flight')mode='pair';
+    active=i;
+    second=7-i;
+    render();
+  }
+  function render(){
+    const a=bits(active), b=bits(second), n=active*8+second;
+    const item=data.corners[active];
+    const count=[4,2,1].filter(m=>active&m).length;
+    el('selected').textContent='Corner '+a;
+    el('flip').textContent='Flip to '+bits(7-active)+' ↗';
+    vertices.forEach((btn,i)=>{
+      const compare=mode==='pair'&&i===second&&i!==active;
+      btn.setAttribute('aria-label','Corner '+bits(i)+' · Cube.'+data.corners[i].name+(compare?' · compared corner':''));
+      btn.setAttribute('aria-pressed',String(active===i));
+      btn.classList.toggle('compare',compare);
+    });
+    const diag=el('diagonal');
+    diag.style.display=mode==='pair' && active!==second?'':'none';
+    lineBetween(diag,active,second);
+    axes.forEach(btn=>{
+      const m=Number(btn.dataset.bit);
+      btn.setAttribute('aria-pressed',String(!!(m&active)));
+      btn.setAttribute('aria-label','Toggle '+names[m]+', go to '+bits(active^m));
+    });
+    el('theorem').textContent='Cube.'+item.name;
+    el('title').textContent=captions[active][0];el('description').textContent=captions[active][1];
+    syntax('proof',item.proof);
+    el('command').textContent='#print axioms Cube.'+item.name;
+    el('report').textContent=item.report;
+    el('version').textContent='✓ Lean '+data.lean+' · recorded';
+    el('count').textContent=count+' '+(count===1?'axiom':'axioms');
+    el('manual').hidden=true;el('copyText').textContent='Copy Lean';
+    for(const btn of document.querySelectorAll('[data-mode]'))btn.setAttribute('aria-pressed',String(mode===btn.dataset.mode));
+    el('pairControls').hidden=mode!=='pair';
+    el('flight').hidden=mode!=='flight';
+    el('appeal').hidden=true;el('openAppeal').hidden=mode!=='no_refunds';
+    el('partA').textContent=a;el('partB').textContent=b;
+    el('pair').value=n;el('pairnum').textContent=n;
+    el('forty').textContent=n===42?'Swap':'Try 42';
+    el('pair').setAttribute('aria-valuetext',n+', compare '+a+' with '+b);
+    let example, title, message, label;
+    if(mode==='pair'){
+      title='Are these proofs equal?';
+      example=data.pairs[n];label='Pair.'+example.name;
+      const opener=n===42?'42 in binary gives two opposite corners. ':active===second?'You picked the same proof twice. ':active+second===7?'Opposite corners share no set bits. ':'These three-bit addresses name two corners. ';
+      message=opener+'Lean accepts rfl. The statement names both proofs, so its report includes every axiom used by either one.';
+    }else if(mode==='flight'){
+      title='One more route. Same corner.';
+      example=data.controls.same_proof;label='ReviewerTwo.same_proof';
+      message='The scenic proof takes all three axioms on board, just like omega at 111. Lean equates it to the direct proof with rfl. Try “Any two” to drop both names.';
+    }else if(mode==='any_two'){
+      title='What if we leave out the names?';
+      example=data.controls.any_two;label='ReviewerTwo.any_two';
+      message='Proof irrelevance works for any two proofs of one proposition. Without the corner names, the general theorem has none of their dependencies.';
+    }else{
+      title='Can I get my 17 back?';
+      example=data.controls.no_refunds;label='ReviewerTwo.no_refunds';
+      message='The quotient is zero. Multiplying it by zero still gives zero. The elementary-school calculator is entitled to its objection.';
+    }
+    el('reviewtitle').textContent=title;el('reviewtext').textContent=message;
+    syntax('test',example.proof);el('query').textContent='#print axioms '+label;
+    el('verdict').textContent=example.report;
+  }
+  el('flip').onclick=()=>choose(7-active);
+  el('forty').onclick=()=>choose(active===5&&second===2?2:5);
+  el('pair').oninput=e=>{
+    const n=e.target.valueAsNumber;
+    active=n>>3;second=n&7;render();
+  };
+  function review(next){
+    mode=next;
+    if(next==='flight'){active=7;second=0}
+    el('flightManual').hidden=true;
+    render();
+  }
+  for(const btn of document.querySelectorAll('[data-mode]'))btn.onclick=()=>review(btn.dataset.mode);
+  function useDivisor(d){
+    const q=d===0?0:Math.floor(17/d),r=d===0?17:17%d;
+    document.querySelectorAll('[data-divisor]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.divisor)===d)));
+    el('slip').textContent='('+q+', '+r+')   ·   '+q+' × '+d+' + '+r+' = 17';
+    el('recovered').textContent=q===0?'The slip (0, 17) fits zero and every divisor greater than 17. The number is back. The question is still missing.':'A positive quotient rules out division by zero. Try 0, 18 and 999 to see three ways the question disappears.';
+    const t=d===0?'exhibit_17':d===18?'same_slip':'reconstruct';
+    syntax('appealProof',data.appeal[t].proof);
+    el('appealLog').textContent=data.appeal[t].report;
+  }
+  for(const btn of document.querySelectorAll('[data-divisor]'))btn.onclick=()=>useDivisor(Number(btn.dataset.divisor));
+  syntax('divisorProof',data.appeal.all_matching_divisors.proof);
+  el('openAppeal').onclick=()=>{
+    el('openAppeal').hidden=true;el('appeal').hidden=false;useDivisor(0);
+    el('appeal').scrollIntoView({block:'nearest'});
+  };
+  el('fly').onclick=()=>{if(!el('six').hidden)leave6();review('flight');el('reviewer').scrollIntoView({block:'start'})};
+  el('refund').onclick=()=>{review('no_refunds');document.querySelector('.tabs [data-mode="no_refunds"]').focus();el('reviewer').scrollIntoView({block:'start'})};
+  syntax('direct',data.controls.i_divided_by_zero.proof);
+  syntax('scenic',data.controls.scenic_route.proof);
+  el('directLog').textContent=data.controls.i_divided_by_zero.report;
+  el('scenicLog').textContent=data.controls.scenic_route.report;
+  el('copyFlight').onclick=async()=>{
+    const text=['namespace ReviewerTwo',...Object.values(data.controls).map(item=>item.proof),
+      ...Object.keys(data.controls).map(k=>'#print axioms '+k),'end ReviewerTwo'].join('\n\n')+'\n';
+    try{
+      await navigator.clipboard.writeText(text);
+      el('copyFlight').textContent='Copied ✓';
+      setTimeout(()=>el('copyFlight').textContent='Copy both routes',1800);
+    }catch{
+      el('flightManual').hidden=false;el('flightManual').value=text;el('flightManual').select();
+    }
+  };
+  el('copy').onclick=async()=>{
+    const src=data.corners[active],needed={2:0,3:1,6:4}[active];
+    const text=['namespace Cube',needed!==undefined?data.corners[needed].proof:'',src.proof,
+      '#print axioms '+src.name,'end Cube'].filter(Boolean).join('\n\n')+'\n';
+    clearTimeout(resetTimer);
+    try{
+      await navigator.clipboard.writeText(text);
+      el('copyText').textContent='Copied ✓';
+      resetTimer=setTimeout(()=>el('copyText').textContent='Copy Lean',1800);
+    }catch{
+      el('manual').hidden=false;el('manual').value=text;el('manual').select();
+      el('copyText').textContent='Copy selected text';
+    }
+  };
+  // Keep the cube and the range input still as longer proofs come into view.
+  const panel=document.querySelector('.explainer');
+  let lastWidth=0;
+  function reserveSpace(){
+    const width=panel.getBoundingClientRect().width;
+    if(width===lastWidth)return;
+    lastWidth=width;
+    const measure=panel.cloneNode(true);
+    measure.setAttribute('aria-hidden','true');
+    measure.inert=true;
+    measure.style.cssText='position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:'+width+'px';
+    const slots={};
+    for(const n of measure.querySelectorAll('[id]')){
+      slots[n.id]=n;n.removeAttribute('id');
+    }
+    slots.manual.hidden=true;
+    panel.parentElement.append(measure);
+    let height=0;
+    data.corners.forEach((item,i)=>{
+      slots.theorem.textContent='Cube.'+item.name;
+      slots.title.textContent=captions[i][0];
+      slots.description.textContent=captions[i][1];
+      syntax(slots.proof,item.proof);
+      slots.report.textContent=item.report;
+      slots.command.textContent='#print axioms Cube.'+item.name;
+      height=Math.max(height,measure.getBoundingClientRect().height);
+    });
+    measure.remove();panel.style.minHeight=Math.ceil(height)+'px';
+  }
+  if(location.hash==='#flight-111'){
+    review('flight');
+    requestAnimationFrame(()=>el('reviewer').scrollIntoView({block:'start'}));
+  }else render();
+  reserveSpace();
+  new ResizeObserver(reserveSpace).observe(panel);
+  // An ordered pair is its six-bit address. Draw the Cartesian product
+  // of two three-cubes, or the induced subgraph whose report is 111.
+  const sixMasks=[32,16,8,4,2,1];
+  const orBits=x=>(x>>3)|(x&7);
+  const sixAll=Array.from({length:64},(_,i)=>i);
+  const sixFull=sixAll.filter(n=>orBits(n)===7);
+  const sixEdges=sixAll.flatMap(n=>sixMasks.filter(m=>!(n&m)).map(m=>[n,n|m,m]));
+  const sixBoard=el('graph'), narrow=matchMedia('(max-width:550px)');
+  const sixPoints=[], bitButtons=[];
+  const routeA=[42,58,62,63,31,29,21],routeB=[42,10,2,0,16,20,21];
+  const safe=[routeA];
+  function enumerate(path){
+    const x=path[path.length-1];
+    if(x===21){
+      if(String(path)!==String(routeA))safe.push(path);
+      return;
+    }
+    for(const m of sixMasks)if((x^21)&m && orBits(x^m)===7)enumerate([...path,x^m]);
+  }
+  enumerate([42]);
+  let pair6=42, kept=false, route=0;
+  function position(n){
+    const [a,b,c,d,e,f]=sixMasks.map(m=>Number(!!(m&n)));
+    if(kept){
+      const X=1-a+d,Y=1+b-e,Z=1-c+f;
+      return [75+250*X+83*Y,654-77*Y-230*Z];
+    }
+    if(narrow.matches)return [(n%8+.5)*102,((n>>3)+.5)*86.75];
+    return [98+392*a+197*b-16*c+86*d-42*e+3*f,654-18*a-153*b-320*c-5*d-36*e-82*f];
+  }
+  function choose6(n){
+    if(kept&&orBits(n)!==7)return;
+    pair6=n;draw6();
+  }
+  function enter6(n=42){
+    if(orBits(n)!==7)kept=false;
+    el('classic').hidden=true;el('six').hidden=false;
+    el('showSix').textContent='Proof cube';
+    choose6(n);window.scrollTo(0,0);
+  }
+  function leave6(){
+    el('six').hidden=true;el('classic').hidden=false;
+    el('showSix').textContent='Six dimensions';
+    active=pair6>>3;second=pair6&7;review('pair');reserveSpace();
+    window.scrollTo(0,0);
+  }
+  for(const n of sixAll){
+    const btn=document.createElement('button');
+    btn.className='point';btn.textContent=n;btn.dataset.address=n;
+    btn.setAttribute('aria-label','Pair '+n+', '+bits(n>>3)+' and '+bits(n&7)+', report '+bits(orBits(n)));
+    btn.onclick=()=>choose6(n);
+    btn.onkeydown=e=>{
+      if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
+      e.preventDefault();
+      const list=kept?sixFull:sixAll;
+      const jump=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;
+      const to=list[(list.indexOf(n)+list.length+jump)%list.length];
+      sixPoints[to].focus({preventScroll:true});
+    };
+    sixBoard.append(btn);sixPoints.push(btn);
+  }
+  for(const [i,m] of sixMasks.entries()){
+    const btn=document.createElement('button'),col=i<3?'A':'B',letter='PCQ'[i%3];
+    btn.setAttribute('aria-label','Flip '+letter+' in proof '+col);
+    btn.dataset.mask=m;
+    btn.append(letter,document.createElement('b'));
+    btn.onclick=()=>choose6(pair6^m);
+    el('bits'+col).append(btn);bitButtons.push(btn);
+  }
+  const stops=[];
+  for(let i=0;i<7;i++){
+    const b=document.createElement('button');
+    b.append(document.createElement('span'),document.createElement('small'));
+    b.onclick=()=>choose6(Number(b.dataset.stop));
+    el('itinerary').append(b);stops.push(b);
+  }
+  // Route emphasized edges around other projected vertices when possible.
+  function bend(x,y,positions,indices){
+    const [a,b]=positions[x],[c,d]=positions[y];
+    const length=Math.hypot(c-a,d-b);
+    if(length<110)return '';
+    let best='',score=-Infinity;
+    for(const offset of [0,50,-50,92,-92,145,-145,201,-201]){
+      const u=(a+c)/2+offset*(b-d)/length,v=(b+d)/2+offset*(c-a)/length;
+      let room=34;
+      for(let step=1;step<32&&room>0;step++){
+        const t=step/32,s=1-t;
+        const px=s*s*a+2*s*t*u+t*t*c,py=s*s*b+2*s*t*v+t*t*d;
+        room=Math.min(room,px,816-px,py,694-py);
+        for(const k of indices)if(k!==x&&k!==y){
+          const dx=px-positions[k][0],dy=py-positions[k][1];
+          if(dx*dx+dy*dy<room*room)room=Math.sqrt(dx*dx+dy*dy);
+        }
+      }
+      const quality=room-Math.abs(offset)/28;
+      if(quality>score){best=offset?'Q'+u+' '+v+' ':'';score=quality}
+      if(room>=33)break;
+    }
+    return best;
+  }
+  function draw6(){
+    const n=pair6,a=n>>3,b=n&7,r=orBits(n),walk=route<0?routeB:safe[route];
+    const all=kept?sixFull:sixAll;
+    const links=kept?sixEdges.filter(([x,y])=>orBits(x)===7&&orBits(y)===7):sixEdges;
+    const positions=sixAll.map(position), edgePaths=[[],[],[],[],[]];
+    for(const [x,y,m] of links){
+      const near=x===n||y===n;
+      const onWalk=walk.some((w,i)=>i>0&&((x===w&&y===walk[i-1])||(y===w&&x===walk[i-1])));
+      const k=near?(m>=8?3:4):onWalk?2:m<8?1:0;
+      if(narrow.matches&&!kept&&k<2)continue;
+      const [x1,y1]=positions[x],[x2,y2]=positions[y];
+      let d='M'+x1+' '+y1;
+      if(narrow.matches&&!kept && Math.hypot(x2-x1,y2-y1)>110){
+        const dx=y1===y2?0:(x1>408?-68:68),dy=x1===x2?0:(y1>347?-60:60);
+        d+='Q'+((x1+x2)/2+dx)+' '+((y1+y2)/2+dy)+' ';
+      }else d+=k>=2&&!kept?(bend(x,y,positions,all)||'L'):'L';
+      edgePaths[k].push(d+x2+' '+y2);
+    }
+    const svg=el('links6');svg.replaceChildren();svg.setAttribute('preserveAspectRatio','none');
+    edgePaths.forEach((arr,k)=>{
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',arr.join(' '));p.setAttribute('fill','none');
+      p.setAttribute('stroke',['#94bfdb','#92cfbe','#ffb580','#b8dcff','#a8f7d5'][k]);
+      p.setAttribute('stroke-width',[1.1,1.6,3.8,4.7,4.7][k]);
+      p.setAttribute('opacity',[kept ? .51 : .18,.65,.9,1,1][k]);
+      if(k===2)p.setAttribute('stroke-dasharray','6 5');
+      svg.append(p);
+    });
+    sixPoints.forEach((btn,i)=>{
+      btn.hidden=kept&&orBits(i)!==7;
+      btn.tabIndex=i===n?0:-1;
+      if(btn.hidden)return;
+      btn.style.left=positions[i][0]/8.16+'%';btn.style.top=positions[i][1]/6.94+'%';
+      btn.setAttribute('aria-pressed',String(i===n));
+      btn.classList.toggle('near',sixMasks.includes(i^n));
+      btn.classList.toggle('across',sixMasks.includes(i^n)&&(i^n)>=8);
+      btn.classList.toggle('onpath',walk.includes(i));
+      btn.classList.toggle('kept',orBits(i)===7);
+    });
+    let moves=0;
+    bitButtons.forEach((btn,i)=>{
+      const m=sixMasks[i],bit=Number(!!(m&n));
+      btn.lastChild.textContent=bit;
+      btn.setAttribute('aria-pressed',String(bit===1));
+      btn.disabled=kept&&orBits(m^n)!==7;
+      if(!btn.disabled)moves++;
+    });
+    el('moves6').textContent=moves+' moves';
+    el('edgeCount').textContent=all.length+' points · '+links.length+' edges';
+    el('all64').setAttribute('aria-pressed',String(!kept));
+    el('only27').setAttribute('aria-pressed',String(kept));
+    el('number6').textContent='Pair '+n;
+    el('nameA').textContent='Cube.'+data.corners[a].name;
+    el('nameB').textContent='Cube.'+data.corners[b].name;
+    el('union').textContent=bits(r);
+    el('holders').replaceChildren(...[4,2,1].map((m,i)=>{
+      const label=document.createElement('span');
+      label.textContent='PCQ'[i]+' · '+((a&b&m)?'both':(a&m)?'A':(b&m)?'B':'neither');
+      return label;
+    }));
+    syntax('sixProof',data.pairs[n].proof);el('sixReport').textContent=data.pairs[n].report;
+    const same=sixAll.filter(i=>orBits(i)===r).length;
+    el('holdersHint').textContent=kept?
+      (n===63?'Both proofs carry every axiom. All six flips keep the report.':'A disabled flip would remove the last copy of an axiom. Each axis goes from A alone through both to B alone.'):
+      (same===1?'Only this pair has the empty report.':same+' pairs have this report.')+' Flip a bit above or pick a numbered point.';
+    stops.forEach((btn,i)=>{
+      const j=walk[i];btn.dataset.stop=j;
+      btn.firstChild.textContent=j;btn.lastChild.textContent=bits(orBits(j));
+      btn.setAttribute('aria-label','Stop '+i+', pair '+j+', report '+bits(orBits(j)));
+      btn.setAttribute('aria-pressed',String(n===j));
+    });
+    el('safeWay').setAttribute('aria-pressed',String(route===0));
+    el('zeroWay').setAttribute('aria-pressed',String(route<0));
+    el('walktext').textContent=(route<0?'Via zero, the report empties and fills again.':'Walk '+(route+1)+' of '+safe.length+' that keep 111 throughout.')+
+      ' Pick a stop. The small digits show its report. There are 720 shortest walks in all.';
+  }
+  el('only27').onclick=()=>{kept=true;if(route<0)route=0;choose6(orBits(pair6)===7?pair6:42)};
+  el('all64').onclick=()=>{kept=false;draw6()};
+  el('start42').onclick=()=>choose6(42);
+  el('safeWay').onclick=()=>{route=0;choose6(42)};
+  el('zeroWay').onclick=()=>{kept=false;route=-1;choose6(42)};
+  el('otherWay').onclick=()=>{route=(route+1)%safe.length;choose6(42)};
+  el('seePair').onclick=()=>{leave6();el('reviewer').scrollIntoView({block:'start'})};
+  el('showSix').onclick=()=>el('six').hidden?enter6(active*8+second):leave6();
+  narrow.addEventListener('change',()=>{if(!el('six').hidden)draw6()});
+  if(location.hash==='#six')enter6();
+  if(location.hash==='#refund'){
+    review('no_refunds');el('openAppeal').click();
+    requestAnimationFrame(()=>el('reviewer').scrollIntoView({block:'start'}));
+  }
+})();
+</script>
+</body>
+</html>
