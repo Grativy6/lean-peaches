@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Every sufficient bit · One Edge, One Bit</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#10191e;--card:#17262d;--line:#34505b;--ink:#f1f6ef;--muted:#b0c5c8;--gold:#ffd481;--teal:#76e1cb;--coral:#ffab87}
+body{margin:0 auto;padding:36px 22px 28px;max-width:995px;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;margin-bottom:18px;font-size:14px}nav a{color:var(--teal);text-underline-offset:4px}nav a:focus-visible{outline:2px solid var(--gold)}header{margin-bottom:21px} h1,h2,p{margin:0} h1{font:500 clamp(31px,5.3vw,51px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:7px 0 11px}
+p{color:var(--muted)}.intro{max-width:80ch}
+b{color:var(--ink)} .tag{font:700 12px/1.5 system-ui;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article,details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:17px 20px}
+.cardhead,.controls,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:18px;letter-spacing:-.02em} .status{color:var(--teal);font-size:14px}
+svg{display:block;width:100%;margin:0 auto;height:auto;max-height:215px;overflow:visible}
+button,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 system-ui}
+button{padding:10px 12px;min-height:41px;background:#223840;border:1px solid #49616a;border-radius:9px}
+button:hover{background:#2b4751}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.controls button{flex:1} .controls button:first-child{color:var(--gold)}.controls button:nth-child(2){color:var(--teal)}
+.read{font-size:14px;margin:0 0 13px;text-align:center;color:var(--muted)}
+code{font:500 .96em/1.4 ui-monospace,Consolas,monospace;color:var(--ink)}
+.result{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0 0;margin-top:15px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.result b{font-size:21px;display:block;font-variant-numeric:tabular-nums;line-height:1.4}
+.result div:nth-child(2){border-inline:1px solid var(--line)}
+.result div:nth-child(2) b,.gold{color:var(--gold)}
+.row{margin:17px 0 8px;padding:0 2px}.row p{font-size:14px}.row button{flex-shrink:0;background:none}
+#take{font-size:18px;letter-spacing:-.01em}
+details{margin-top:15px} summary{font-size:16px}
+details p{margin:11px 0 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center;margin-top:12px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+tr.on{background:#243a42}
+footer{margin-top:19px;color:var(--muted);font-size:12px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}body{padding:21px 12px}article,details{padding:14px}.row{align-items:flex-start}#take{font-size:16px}.intro{font-size:15px}table{font-size:13px}.cardhead h2{font-size:17px}}
+@media(max-width:380px){body{padding:18px 9px}.controls button{padding:8px 4px;font-size:13px}h2{font-size:16px}.status{font-size:13px}td,th{padding:6px 2px}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../index.html">← Lean PEACHES</a><a href="README.md">Proof guide</a></nav>
+<div class="tag">31 &nbsp; / &nbsp; Every sufficient bit &nbsp; / &nbsp; Seven labels</div>
+<h1>What does the bit mean?</h1>
+<p class="intro">Observer <b>0</b> sees the distance row <code>0 1 1 1 2 3 3</code> and the lists of vertices <b>0–4</b>. Joining tips <b>5</b> and <b>6</b> changes the answer while leaving that reading intact. The question is whether exactly one neighbor of 0 touches a vertex of minimum degree. Try reversing the colors in just one pair.</p>
+</header>
+<main>
+<div class="cards">
+<article id="A" aria-label="Conflict pair A"></article><article id="B" aria-label="Conflict pair B"></article>
+</div>
+<div class="row"><div aria-live="polite"><h2 id="take"></h2><p id="why"></p></div><button id="reset">Reset</button></div>
+<details open>
+<summary>All four graphs under this encoding</summary>
+<table><thead><tr><th>Pair</th><th>Edge 5–6</th><th>Leaf</th><th>Flip</th><th class="gold">Sent</th><th>0 in X?</th></tr></thead><tbody id="table"></tbody></table>
+<p id="meaning"></p>
+</details>
+<details>
+<summary>How can observer 0 tell the pairs apart?</summary>
+<p>The distance row agrees across all four graphs. The named lists distinguish the two pairs. In A, vertex 1 touches 2. In B, it touches 3 instead. Observer 0 sees this list. In this example it knows which orientation to use and recovers leaf status by XORing the sent bit with the pair’s flip.</p>
+<p>When the tips are separate, they alone have minimum degree. None of 0’s neighbors touches a tip. When the tips are joined, the minimum degree is two. Exactly one of 0’s neighbors touches a degree-two vertex. This is precisely the membership test for X.</p>
+<p>Within each pair the two graphs conflict. In the full conflict graph, each has only its partner as a neighbor. Reversing the colors in either pair therefore extends to a correct encoding for every graph on these seven labels and every observer. Lean proves this in <code>Seven.pair_component</code> and <code>Seven.independent_pairs</code>.</p>
+</details>
+<details>
+<summary>What if observer 0 receives only the bit?</summary>
+<p>Read the four sent bits down the table. Suppose these are the only possible graphs and observer 0 loses its entire reading. Could it still tell whether it belongs to X?</p>
+<p id="blind"></p>
+<p>Reverse the colors of one pair to switch the result. <a style="color:var(--teal)" href="FourRows.lean">FourRows.lean</a> checks all 16 encodings with Lean alone.</p>
+</details>
+<details>
+<summary>The general rule</summary>
+<p>Connect two graphs when the same named observer sees identical data but needs different answers. A shared bit works exactly when opposite ends of every conflict get different bits. A decoder accepts when some graph consistent with the data and message has a positive answer.</p>
+<p>At radius two or more, the leaf flag is one valid coloring. Every valid encoder equals the leaf flag XOR one independent flip per connected component of the conflict graph. This counts isolated graphs too. If the decoder must remain the original degree test, only graphs where both degree tests agree everywhere may change their bits.</p>
+</details>
+</main>
+<footer>Christopher D. Pang with Hearthline · Companion to the Lean proof · Radius 2 · Labeled graphs</footer>
+<noscript>Enable JavaScript to try the switches. This file works offline.</noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+let state;
+const pos=[[64,28],[121,83],[64,138],[16,83],[202,83],[290,30],[290,136]];
+const edges=[[0,1],[0,2],[0,3],[1,2],[2,3],[1,4],[4,5],[4,6]];
+function graph(k,joined){
+ const names=k==='A'?[0,1,2,3,4,5,6]:[0,1,3,2,4,5,6];
+ const lists=Array.from({length:7},()=>[]);
+ const links=edges.concat(joined?[[5,6]]:[]);
+ for (const [u,v] of links){lists[names[u]].push(names[v]);lists[names[v]].push(names[u]);}
+ const deg=lists.map(r=>r.length),min=Math.min(...deg);
+ const yes=lists[0].filter(w=>lists[w].some(v=>deg[v]===min)).length===1;
+ const leaf=Number(min===1),flip=state[k].flip,bit=leaf^flip;
+ const data=lists[1].slice().sort().join(', ');
+ return {names,yes,leaf,flip,bit,data};
+}
+function diagram(k,g,j){
+ let svg='<svg role="img" aria-label="Pair '+k+', observer zero. Tips '+(j?'joined':'separate')+'." viewBox="-7 2 325 162">';
+ svg+='<g fill="none" stroke="#7a9da7" stroke-width="2.8" stroke-linecap="round">';
+ for(const [a,b] of edges.concat([[5,6]])){
+  const [x,y]=pos[a],[z,w]=pos[b];
+  const style=a!==5?'':j?' stroke="#ffd481" stroke-width="4"':' stroke="#77929b" stroke-dasharray="3 7" stroke-width="1.8"';
+  svg+='<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+w+'"'+style+'/>';
+ }
+ svg+='</g><path d="M242 15V151" stroke="#56747e" stroke-width="1.3" stroke-dasharray="4 5"/>';
+ svg+='<text x="249" y="87" font-size="10" fill="#b0c5c8">far</text>';
+ for(let i=0;i<7;i++){
+  const [x,y]=pos[i],color=i===0?'#ffd481':i>4?'#ffab87':'#76e1cb';
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="15.4" fill="'+(i===0?color:'#142229')+'" stroke="'+color+'" stroke-width="1.7"/>';
+  svg+='<text text-anchor="middle" x="'+x+'" y="'+(y+5)+'" font-size="15" font-weight="600" fill="'+(i===0?'#122029':color)+'">'+g.names[i]+'</text>';
+ }
+ return svg+'</svg>';
+}
+function init(){
+ state={A:{joined:0,flip:0},B:{joined:1,flip:1}};
+ for(const k of ['A','B']){
+  const el=$('#'+k);
+  el.innerHTML='<div class="cardhead"><h2>Conflict pair '+k+'</h2><span class="status"></span></div><div class="pic"></div><p class="read"></p><div class="controls"><button class="join"></button><button class="flip">Reverse colors</button></div><div class="result"></div>';
+  el.querySelector('.join').onclick=()=>{state[k].joined^=1;render()};
+  el.querySelector('.flip').onclick=()=>{state[k].flip^=1;render()};
+ }
+ render();
+}
+function render(){
+ const cur={};let table='';
+ for(const k of ['A','B']){
+  const el=$('#'+k),j=state[k].joined,g=graph(k,j);cur[k]=g;
+  el.querySelector('.status').textContent=g.flip?'Reversed':'Leaf orientation';
+  el.querySelector('.pic').innerHTML=diagram(k,g,j);
+  el.querySelector('.read').innerHTML='Neighbors of 1 are <code>{'+g.data+'}</code>';
+  el.querySelector('.join').textContent=j?'Separate tips':'Join tips';
+  el.querySelector('.flip').setAttribute('aria-pressed',String(!!g.flip));
+  el.querySelector('.result').innerHTML='<div>Has a leaf<b>'+g.leaf+'</b></div><div>Bit sent<b>'+g.bit+'</b></div><div>0 in X?<b>'+(g.yes?'Yes':'No')+'</b></div>';
+  for(const e of [0,1]){
+   const h=graph(k,e);
+   table+='<tr class="'+(e===j?'on':'')+'"><td>'+k+'</td><td>'+(e?'Joined':'Absent')+'</td><td>'+h.leaf+'</td><td>'+h.flip+'</td><td class="gold"><b class="gold">'+h.bit+'</b></td><td>'+(h.yes?'Yes':'No')+'</td></tr>';
+  }
+ }
+ $('#table').innerHTML=table;
+ const same=cur.A.bit===cur.B.bit,equal=cur.A.yes===cur.B.yes,distinct=cur.A.flip!==cur.B.flip;
+ $('#take').textContent=(same?'Same bit':'Different bits')+', '+(equal?'same answer.':'opposite answers.');
+ $('#why').textContent='Observer 0 distinguishes A from B using vertex 1’s list. The shaded rows show the displayed graphs.';
+ const word=[graph('A',0),graph('A',1),graph('B',0),graph('B',1)].map(g=>g.bit).join('');
+ $('#blind').textContent=word+(distinct?' fails. The same sent bit accompanies opposite answers in the two pairs.':' works. Both pairs use the same convention, so the bit alone tells observer 0 the answer.');
+ $('#meaning').textContent=distinct?'All four combinations of leaf status and sent bit occur. Both pairs still separate their two graphs.':'Both pairs use the '+(cur.A.flip?'complement of the leaf flag.':'leaf flag.')+' Reverse one pair to see all four combinations.';
+}
+$('#reset').onclick=init;init();
+</script>
+</body></html>

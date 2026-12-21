@@ -207,4 +207,4 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
-From the repository root, `sha256sum -c checkpoints/next-question.sources.sha256` checks this edition. Older manifests refer to their original revisions. The names and hashes let two recipients compare records. The permission to act is a separate question.
+For [Every sufficient bit](examples/every-sufficient-bit/README.md), run `sha256sum -c checkpoints/every-sufficient-bit.sources.sha256` from the repository root. The [earlier workshop manifest](checkpoints/next-question.sources.sha256) covers its own revision. The names and hashes let two recipients compare records. The permission to act is a separate question.
