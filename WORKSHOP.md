@@ -10,6 +10,12 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## What survives renaming?
+
+In [Workshop 31](examples/every-sufficient-bit/index.html) you can reverse one pair of colors without changing the other. The two pairs differ only in their vertex names. In [Workshop 32](examples/what-survives-renaming/index.html), the same graph must send the same bit under every renaming. Start at seven vertices and try to reverse just one pair. Add an eighth vertex and try again.
+
+At radius two, every graph involved in a conflict must use the same convention at seven. Independent choices return at eight and survive at every larger size. The [proof guide](examples/what-survives-renaming/README.md) explains why, and the [counting note](examples/what-survives-renaming/Relabeling.md) shows how many choices survive at seven and eight.
+
 ## Do not claim more than the layer permits
 
 The [Lean layer](CleanPeaches/Translation/Permits.lean) calls a claim supported when it holds in every state consistent with the reading and receipt. The receiver can report that claim wherever it is supported. A sound report based on the same evidence cannot make that claim anywhere else.
@@ -206,5 +212,7 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 ```
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
+
+For [Workshop 32](examples/what-survives-renaming/README.md#verification), run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` from the repository root. This includes the shared Lean sources from Workshop 31.
 
 For [Every sufficient bit](examples/every-sufficient-bit/README.md), run `sha256sum -c checkpoints/every-sufficient-bit.sources.sha256` from the repository root. The [earlier workshop manifest](checkpoints/next-question.sources.sha256) covers its own revision. The names and hashes let two recipients compare records. The permission to act is a separate question.

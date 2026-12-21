@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Survives Renaming? · Workshop 32 · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4eb;--card:#fffef9;--ink:#163a38;--fern:#116857;--muted:#465f60;--rule:#c4cfc4;--peach:#ffc68e;--rust:#9f411b;--gold:#ffd768}
+body{margin:0 auto;max-width:1030px;padding:32px 22px 28px;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5.6vw,54px);margin:8px 0 12px}
+h2{font-size:25px}p{color:var(--muted)}header p{max-width:78ch}
+small,summary,.kicker{font-size:12px;font-weight:700}.kicker{letter-spacing:.135em;text-transform:uppercase;color:var(--fern)}
+.control,.line,.controls,.legend,.answer,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.control,.answer{padding:16px 21px;border-radius:15px;background:var(--ink);color:white}
+.control{margin:20px 0 10px}
+.control label{font-size:17px;font-weight:600}output{color:var(--gold);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;min-width:30px}
+input{flex:1;min-width:70px;accent-color:var(--gold)}
+button{cursor:pointer;background:var(--card);color:var(--fern);border:1px solid var(--rule);border-radius:9px;font:650 14px system-ui;padding:10px 14px}
+button:hover{border-color:var(--fern);background:#eef7f0}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ca6429;outline-offset:3px}
+button[data-action=edge]{color:var(--rust);background:#fff3e4;border-color:#e5b388}
+button[aria-pressed=true][data-action=flip]{background:#dcf2e6;border-color:#568e7f}
+.control button{background:transparent;color:white;border-color:#7aa69b;min-width:36px;padding:7px 11px}
+.control button:hover{background:#35645d}.control button:disabled{opacity:.35;cursor:default}
+#why{padding:5px 2px;font-size:15px;color:var(--ink)}
+.legend{margin:10px 0 14px;gap:12px 20px;color:var(--muted);font-size:13px}
+.legend span:before{content:"";display:inline-block;height:11px;width:11px;border-radius:50%;background:var(--fern);margin-right:6px;vertical-align:baseline}
+.legend .gold:before{background:var(--gold);border:1px solid #876530}.legend .far:before{background:var(--peach)}.legend .linekey:before{height:0;width:19px;border-radius:0;border-top:2px dashed var(--rust);vertical-align:middle;background:none}
+article,details{border:1px solid var(--rule);background:var(--card);padding:17px 20px;border-radius:16px;margin-bottom:12px}
+.line{justify-content:space-between}.controls{gap:8px}
+.scroll{min-width:0;overflow-x:auto;scrollbar-width:thin}.draw{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,26%);gap:20px;align-items:center}
+svg{width:100%;display:block;height:auto;max-height:192px}
+.stats{align-content:center;gap:6px 10px;display:grid;grid-template-columns:auto auto;font-size:14px;line-height:1.45;border-left:1px solid var(--rule);padding-left:20px;font-variant-numeric:tabular-nums}
+.stats b{text-align:right}.sent{color:var(--fern);font-size:21px}.row{font-size:13px;color:var(--muted)}
+code{font:500 14px/1.5 ui-monospace,monospace;color:var(--ink);word-break:break-word}
+.answer{display:block;margin:14px 0}.answer strong{color:var(--gold);font-size:18px}.answer p{color:#d9ede4;font-size:15px;margin-top:3px}
+summary{font-size:16px;cursor:pointer}details p{margin-top:11px}
+footer{color:var(--muted);font-size:13px;margin:20px 0 12px}
+@media(max-width:740px){body{padding:18px 12px}.draw{display:block}.stats{grid-template-columns:1fr auto 1fr auto;border:0;border-top:1px solid var(--rule);padding:9px 0;margin:4px 0;align-items:center;gap:6px 12px}.stats b:nth-child(4n+2){padding-right:8px}.line{gap:8px}.control{gap:8px;padding:13px}.legend{gap:8px 14px}article{padding:14px}button{padding:9px 10px}.control button{padding:7px}.control label{font-size:15px}svg{max-height:172px;min-width:420px}.scroll{overflow-x:auto;scrollbar-width:thin}.row{font-size:12px}.controls{width:100%}.controls button{flex:1}h2{font-size:23px}}
+@media(max-width:390px){.control label{width:100%}.stats{font-size:13px}button{font-size:13px}.control{gap:5px}.kicker{font-size:11px}}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-bottom:19px;font-size:14px}
+a{color:var(--fern);text-underline-offset:3px}nav a:first-child{margin-right:auto}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+#count{margin:10px 0 18px;padding:4px 14px;border-left:3px solid var(--rust);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Workshop"><a href="../index.html">← Lean PEACHES</a><a href="../every-sufficient-bit/index.html">Workshop 31</a><a href="README.md">Proof guide</a></nav>
+<div class="kicker">32 · What Survives Renaming? · Radius two</div>
+<h1>Seven forces a choice. Eight sets it free.</h1>
+<p>One bit goes to every vertex. A vertex says yes if exactly one of its neighbors touches a vertex of minimum degree. Renaming the vertices must leave the sent bit unchanged. Can the two pairs use opposite conventions?</p>
+</header>
+<main>
+<div class="control"><label for="size">Vertices</label><output for="size" id="n">8</output><button id="minus" aria-label="One fewer vertex">−</button><input id="size" type="range" min="7" max="18" value="8"><button id="plus" aria-label="One more vertex">+</button><button id="reset">Reset</button></div>
+<p id="why" aria-live="polite"></p>
+<div class="legend"><span class="gold">Observer</span><span>Visible neighbor list</span><span class="far">Hidden neighbor list</span><span class="linekey">Optional edge absent</span></div>
+<article id="A" aria-label="Pair A"></article><article id="B" aria-label="Pair B"></article>
+<div class="answer" aria-live="polite"><strong id="verdict"></strong><p id="note"></p></div>
+<p id="count"></p>
+<details open><summary>How to read the two experiments</summary>
+<p>Toggle an edge. Within that pair, the named distance row and every list through radius two stay fixed, yet the correct answer switches. The broadcast must switch too. Each panel calculates the actual distances, degrees and answer from its graph.</p>
+<p>Reverse the bit convention. At seven vertices the two pairs differ only by swapping labels 2 and 3, so the conventions move together. At eight or more they can be chosen independently. Flipping a convention means reversing the entire corresponding conflict component, including all its relabelings.</p>
+<p>The two panels show example worlds. Their observers need identical readings within each pair. Readings may differ across panels. On a narrow screen, scroll a long drawing sideways to see the tips.</p>
+</details>
+<details><summary>Where do the counts come from?</summary>
+<p>A conflict occurs when an observer gets exactly the same reading in two graphs and needs opposite answers. The sent bit must switch across a conflict. It stays fixed under renaming. So the choice of whether to follow or reverse the leaf flag stays fixed through any chain of those two moves.</p>
+<p>Ignore graphs that never have a conflict. At seven vertices all remaining graphs are linked by these moves, so there are two choices. At eight they split into nine groups, each with two choices. That gives 2⁹ = 512 assignments. We display two of the groups at eight.</p>
+<p>The <a href="Relabeling.md">counting note</a> explains the enumeration. The <a href="README.md">Lean proof</a> establishes the threshold for every size independently of the counts.</p>
+</details>
+<details><summary>Why the freedom survives every longer path</summary>
+<p>In A, every possible witness to a conflict is in the five-vertex core. A witness must have degree three. Each interior vertex on the path has degree two. The fork either sees a leaf or has at least two qualifying neighbors. Neither case can witness a conflict.</p>
+<p>From the core, every core list is visible. Farther along the path the distance row leaves only one possible predecessor at each step. The two tips share a final distance. Only the edge between them is undecided. The pair therefore stays closed under all conflict steps, even in the full graph class.</p>
+<p>Every member of A has at most four degree-three vertices. The comparison graph in B has at least five. The eight-vertex example uses a separate construction. Starting at nine, both examples extend by adding vertices to a path. The slider stops at 18 for legibility. The Lean theorem has no upper limit.</p>
+</details>
+</main>
+<footer>Christopher D. Pang with Hearthline · Companion to OneEdge.Cut.sharp · 21 December 2026</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let n=8, join=[false,true], flip=[false,true];
+function example(j,on) {
+ let points=[],edges=[],hidden,o=0;
+ if(n===7){
+  points=[[81,27],[149,95],[81,163],[16,95],[241,95],[342,32],[342,158]];
+  edges=[[0,1],[0,2],[0,3],[1,2],[1,4],[2,3],[4,5],[4,6]];
+  hidden=[5,6];
+  if(j){[points[2],points[3]]=[points[3],points[2]];edges=edges.map(e=>e.map(v=>v===2?3:v===3?2:v));}
+ } else if(n===8 && j){
+  points=[[396,111],[244,28],[319,61],[256,158],[103,28],[103,158],[176,94],[23,94]];
+  edges=[[0,3],[1,2],[1,4],[2,3],[3,5],[4,6],[4,7],[5,6],[5,7],[6,7]];
+  hidden=[0,2];o=6;
+ } else {
+  points=j?[[147,22],[22,94],[110,94],[147,166],[222,94]]:[[77,26],[168,26],[22,136],[106,159],[222,94]];
+  edges=j?[[0,1],[0,2],[0,4],[1,2],[1,3],[2,3],[3,4]]:[[0,1],[0,2],[0,3],[1,4],[2,3],[3,4]];
+  const step=Math.max(46,Math.min(85,380/(n-7)));
+  for(let i=5;i<=n-3;i++){edges.push([i-1,i]);points.push([222+step*(i-4),94])}
+  const right=points.at(-1)[0]+72;
+  points.push([right,34],[right,154]); edges.push([n-3,n-2],[n-3,n-1]);
+  hidden=[n-2,n-1];
+ }
+ const adj=points.map(()=>[]);
+ for(const [a,b] of (on?edges.concat([hidden]):edges)){adj[a].push(b);adj[b].push(a)}
+ const dist=points.map(()=>-1),queue=[o];dist[o]=0;
+ for(const v of queue)for(const u of adj[v])if(dist[u]===-1){dist[u]=dist[v]+1;queue.push(u)}
+ const degree=adj.map(x=>x.length),min=Math.min(...degree);
+ const hits=adj[o].filter(w=>adj[w].some(u=>degree[u]===min));
+ const leaf=Number(min===1), bit=leaf^Number(flip[j]);
+ const view=JSON.stringify([o,dist,adj.map((r,i)=>dist[i]<=2?r:null)]);
+ return {points,edges,hidden,o,adj,dist,degree,hits,leaf,bit,view,on};
+}
+function draw(x){
+ const width=Math.max(...x.points.map(p=>p[0]))+26;
+ let s='<svg style="min-width:'+(n<=9?0:Math.round(width*.87))+'px" viewBox="-6 0 '+(width+6)+' 190" role="img" aria-label="Observer '+x.o+'. Edge '+x.hidden.join(' to ')+(x.on?' present':' absent')+'.">';
+ x.edges.concat([x.hidden]).forEach(([a,b],i)=>{
+  const p=x.points[a],q=x.points[b],opt=i===x.edges.length;
+  s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(opt?'#b84b1b':'#73948b')+'" stroke-width="'+(opt&&x.on?5:3)+'" '+(opt&&!x.on?'stroke-dasharray="5 6"':'')+'/>';
+ });
+ x.points.forEach(([a,b],i)=>{
+  const bg=i===x.o?'#ffd768':x.dist[i]>2?'#ffc68e':'#116857';
+  s+='<g><title>Vertex '+i+', degree '+x.degree[i]+', distance '+x.dist[i]+'</title><circle cx="'+a+'" cy="'+b+'" r="16" fill="'+bg+'"/><text text-anchor="middle" x="'+a+'" y="'+(b+5)+'" fill="'+(bg==='#116857'?'white':'#183433')+'" font-size="15" font-weight="600">'+i+'</text></g>';
+ });
+ return s+'</svg>';
+}
+function render(){
+ el('size').value=n;el('n').textContent=n;el('minus').disabled=n===7;el('plus').disabled=n===18;
+ el('why').textContent=n===7?'Same shape, different names. Reversing either convention reverses both.':n===8?'Two independent conventions first become possible here. Pair B uses a separate eight-vertex graph.':'Each extra vertex lengthens both paths. The two conventions remain independent.';
+ el('count').textContent=n===7?'7 vertices · Two assignments survive on graphs involved in conflicts. The two panels show the same pair with different names.':n===8?'8 vertices · 512 assignments survive on graphs involved in conflicts. The two panels let you control two of the nine independent choices.':'At least four assignments survive on graphs involved in conflicts. The proof works for every size from eight onward.';
+ for(let j=0;j<2;j++){
+  const a=el(j?'B':'A'),x=example(j,join[j]),y=example(j,!join[j]);
+  if(x.view!==y.view||x.leaf===y.leaf||(x.hits.length===1)===(y.hits.length===1)||x.bit===y.bit)throw Error('Pair check failed');
+  a.querySelector('h2').textContent='Pair '+(j?'B':'A')+' · '+(flip[j]?'reversed':'leaf flag');
+  a.querySelector('[data-action=edge]').textContent=(join[j]?'Cut ':'Join ')+x.hidden.join('–');
+  a.querySelector('[data-action=flip]').textContent=n===7?'Reverse both':'Reverse colors';
+  a.querySelector('[data-action=flip]').setAttribute('aria-pressed',String(flip[j]));
+  a.querySelector('.scroll').innerHTML=draw(x);
+  a.querySelector('.stats').innerHTML='<span>Has leaf</span><b>'+x.leaf+'</b><span>Bit sent</span><b class="sent">'+x.bit+'</b><span>Degree 3</span><b>'+x.degree.filter(v=>v===3).length+'</b><span>'+x.o+' says</span><b>'+(x.hits.length===1?'Yes':'No')+'</b>';
+  a.querySelector('.row').innerHTML='Distances from '+x.o+' in vertex order &nbsp; <code>'+x.dist.join(' ')+'</code>';
+ }
+ const same=flip[0]===flip[1];
+ el('verdict').textContent=n===7?'Only one orientation choice across both pairs.':same?'One convention, chosen twice.':'All four combinations occur.';
+ el('note').textContent=n===7?'Every graph involved in a conflict must use the same convention up to relabeling.':same?'Reverse just one pair to see why the sent bit alone need not reveal whether a leaf exists.':'Across the open and closed graphs, both 0 and 1 occur with and without a leaf. Every observer can still recover its own answer from its reading and the bit.';
+}
+for(let j=0;j<2;j++){
+ const a=el(j?'B':'A');
+ a.innerHTML='<div class="line"><h2></h2><div class="controls"><button data-action="edge"></button><button data-action="flip"></button></div></div><div class="draw"><div class="scroll"></div><div class="stats"></div></div><p class="row"></p>';
+ a.querySelector('[data-action=edge]').onclick=()=>{join[j]=!join[j];render()};
+ a.querySelector('[data-action=flip]').onclick=()=>{flip[j]=!flip[j];if(n===7)flip[1-j]=flip[j];render()};
+}
+function resize(m){if(n===7&&m>7)flip[1]=!flip[0];n=m;if(n===7)flip[1]=flip[0];render()}
+el('size').oninput=e=>resize(Number(e.target.value));
+el('minus').onclick=()=>resize(n-1);el('plus').onclick=()=>resize(n+1);
+el('reset').onclick=()=>{n=8;join=[false,true];flip=[false,true];render()};
+render();
+</script>
+</body></html>

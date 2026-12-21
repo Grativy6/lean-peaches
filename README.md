@@ -91,10 +91,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The thirty-one main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The thirty-two main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [What Survives Renaming?](examples/what-survives-renaming/README.md) | Reverse the colors at seven vertices. Both pairs move together. [Add one vertex](examples/what-survives-renaming/index.html) and try again. |
 | [Every sufficient bit](examples/every-sufficient-bit/README.md) | A 1 arrives with a leaf and without one. [Flip the colors](examples/every-sufficient-bit/index.html) and see how the observer can still decide. |
 | [Divide by zero](examples/divide-by-zero/README.md) | [Check the remainder](examples/divide-by-zero/index.html), then follow a proof through three, six and nine dimensions. |
 | [Which reading changed?](examples/handoff/README.md) | [Find the bad value](examples/handoff/index.html) when the two checks can also be wrong. |
@@ -203,7 +204,7 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-From the repository root, run `sha256sum -c checkpoints/every-sufficient-bit.sources.sha256` to check [the new chapter](checkpoints/every-sufficient-bit.sources.sha256). The [project map](MAP.md) lists earlier manifests for their own revisions.
+From the repository root, run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` to check [the new chapter](checkpoints/what-survives-renaming.sources.sha256). The [project map](MAP.md) lists earlier manifests for their own revisions.
 
 [Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 
