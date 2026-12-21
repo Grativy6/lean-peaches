@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## What did the clocks forget?
+
+[Step through two paths](examples/orchard.html) that give the same answer at gap 19. One beat earlier, a single extra reading still tells them apart. The [thirteen studies](WORKSHOP.md#thirteen-studies) follow that question through paid measurements, addresses, clocks and a collision.
+
+- [Move the point around the collision circle](examples/collision-ring/index.html). Three physical checks stay green. One more singles out the frictionless result.
+- [Try the 17-turn pace test](examples/pace-handoff/index.html) or [read the short proof](examples/clock-pocket/Nineteen.lean). It explains when a change must move the displayed fraction.
+- [Turn six arrows without moving fifty corners](examples/arrows/twelve/index.html). For five Platonic solids sharing a center and an edge length, the [unrestricted minimum](examples/arrows/README.md) lies between **10 and 12**. With the [original six directions, prescribed midpoint and relative scale](examples/arrows/twelve/SEARCH.md#claim-and-scope), it is **12**.
+
 ## Which question was asked?
 
 Two experiments give identical answers all the way to the last squared distance, **765**. [Change the label in CLEAN](https://github.com/Grativy6/clean-peaches#which-question-was-asked), [inspect the signed questions](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/which-question) and [check why the information costs differ](examples/handoff/README.md). The experiment and proof run offline.
@@ -91,7 +99,7 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. The thirty-two main experiments and [19 room studies](examples/point-and-ring/rooms/README.md) run in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 32 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
@@ -100,7 +108,7 @@ What takes a new argument?
 | [Divide by zero](examples/divide-by-zero/README.md) | [Check the remainder](examples/divide-by-zero/index.html), then follow a proof through three, six and nine dimensions. |
 | [Which reading changed?](examples/handoff/README.md) | [Find the bad value](examples/handoff/index.html) when the two checks can also be wrong. |
 | [The missing triangle](examples/handoff/DIAGONAL.md) | What did a sum lose? [Move a pair between axes](examples/handoff/diagonal.html). |
-| [Five solids, one ruler](examples/arrows/edge/README.md) | One set of thirteen arrows supports [24 drawings](examples/arrows/edge/index.html). The minimum is open. |
+| [Five solids, one ruler](examples/arrows/edge/README.md) | The original thirteen support [24 drawings](examples/arrows/edge/index.html). A [redesign with twelve](examples/arrows/twelve/README.md) does better. [Why nine fail](examples/arrows/nine/README.md). |
 | [Nine arrows, one center](examples/arrows/center/README.md) | [Watch the joints move](examples/arrows/center/index.html) without changing the center. |
 | [A chair for a dimension](examples/arrows/equal/README.md) | [Turn the fourth coordinate](examples/arrows/equal/index.html) to see why it saves one arrow. |
 | [The seventh arrow](examples/arrows/seven/README.md) | [Redesign the arrows](examples/arrows/seven/index.html) instead of deleting them. |
@@ -204,7 +212,9 @@ lean --run examples/clocks/EEEOEEE.lean 137
 
 ## Reproducibility and credit
 
-From the repository root, run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` to check [the new chapter](checkpoints/what-survives-renaming.sources.sha256). The [project map](MAP.md) lists earlier manifests for their own revisions.
+From the repository root, run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` to check [Workshop 32](checkpoints/what-survives-renaming.sources.sha256). The [project map](MAP.md) lists earlier manifests for their own revisions.
+
+Check the [new studies](checkpoints/orchard-studies.sources.sha256) and [arrow bounds](checkpoints/common-edge-bounds.sources.sha256) with the [replay guide](examples/ORCHARD.md).
 
 [Workshop checks](WORKSHOP.md#check-this-edition) · [Original source ledger](SOURCE-ORIGINS.json) · [Community attribution](upstream-notices/ATTRIBUTION.md) · [License](LICENSE)
 

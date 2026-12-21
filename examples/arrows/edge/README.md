@@ -2,9 +2,9 @@
 
 [Play with the 24 drawings](index.html) · [Which nines fail?](EXCLUSIONS.md) · [Reproduce the checks](../MAP.md)
 
-18 December 2026 · Christopher Pang with Hearthline Codex · [All four studies](../README.md)
+18 December 2026 · Christopher Pang with Hearthline Codex · [All arrow studies](../README.md)
 
-**The previous nine cannot do it. A different set of thirteen can. The minimum is between nine and thirteen inclusive.** The lower bound comes from the earlier exclusion of eight even with independent scales. The extra constraint makes the old problem harder. It does not by itself raise its minimum.
+**The unrestricted minimum is between 10 and 12.** The [exclusion of nine](../nine/PROOF.md) includes arithmetically dependent arrows. A [different design with twelve](../twelve/README.md) supplies the upper bound. Twelve is minimal in the [specified starting frame](../twelve/SEARCH.md#claim-and-scope). This page preserves the earlier thirteen-arrow construction because its 24 arrangements and removal test answer a different question.
 
 ## Try this
 
@@ -96,4 +96,4 @@ There are 84 distinct positions and 180 nonempty groups over those drawings. All
 
 ## Unresolved
 
-Can nine newly designed arrows work? See [the restrictions](EXCLUSIONS.md). The exact minimum, including the possibilities of ten, eleven and twelve, remains open in this study. A common edge settles the earlier question about disjoint vertex sets for these five solids. Requiring unique sums for *all* groups would still be an additional restriction.
+Could a redesign reach ten or eleven while keeping the common center and edge? Requiring unique sums for all groups would be another restriction. See the [full sequence of bounds](../README.md).

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The quiet point · 137 pairs of clocks</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--fruit:#ffb881;--mint:#91e6bc;--pine:#0c3330;--mono:ui-monospace,Consolas,monospace}
+main{width:min(94%,1060px);margin:12px auto 32px}
+h1{font-size:clamp(37px,5.4vw,59px);margin:18px 0 10px}
+h2{font-size:28px}header b{color:var(--leaf)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:25px;height:23px;border-radius:44% 56% 60% 40% / 44% 40% 60% 56%;background:#eb9957;position:relative;box-shadow:inset -6px -3px 0 #cc673a}
+.logo:before{content:"";position:absolute;top:-7px;left:13px;width:12px;height:7px;border-radius:90% 0;background:#28705e}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin:18px 0;align-items:stretch}
+.view .panel{margin:0;min-width:0}
+.dial{background:var(--pine);color:#fff7df;border:0;padding:18px 21px 15px}
+.sides{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px}
+.dial small{color:#bcead1;letter-spacing:.1em;font-size:12px}
+.plane{position:relative;--margin:21px;max-width:535px;margin:6px auto}
+#points{display:grid;grid-template-columns:repeat(17,1fr);grid-template-rows:repeat(17,1fr);gap:2px;aspect-ratio:1;padding:1px;margin-left:var(--margin)}
+#points button{display:grid;place-items:center;min-height:0;padding:0;border:0;background:none;border-radius:5px;color:#a5cebc}
+#points button:before{content:"";width:65%;aspect-ratio:1;display:block;border-radius:50%;background:#538779;box-shadow:inset 0 -1px 0 #75ac96}
+#points button.match{background:#285948}
+#points button.match:before{background:var(--mint);box-shadow:0 0 8px rgba(101,219,162,.35);width:74%}
+#points button.selected:before{background:var(--fruit);outline:2px solid #fff9df;outline-offset:1px;box-shadow:none}
+#points button[data-id="0"]:before{border-radius:3px}
+#points button:hover:before{background:#fff3ce}
+#points button:focus-visible{outline-color:var(--fruit);outline-offset:0}
+#ylabel{position:absolute;left:0;top:0;bottom:0;display:grid;grid-template-rows:repeat(17,1fr);text-align:right;width:calc(var(--margin) - 4px);align-items:center}
+#xlabel{display:grid;grid-template-columns:repeat(17,1fr);gap:2px;margin-left:var(--margin);text-align:center}
+#ylabel,#xlabel{font:500 11px/1 var(--mono);color:#b6d4ca}
+.inset{position:absolute;top:8%;left:14%;max-width:35%;pointer-events:none}
+.inset strong{display:block;font:500 clamp(48px,8vw,92px)/1 Georgia,serif;letter-spacing:-.04em;color:#ffeacf}
+.inset span{color:var(--mint);font-size:14px}
+#axis{margin:10px 0;text-align:right}
+.legend{border-top:1px solid #45736b;padding-top:10px;display:flex;gap:5px 16px;color:#d1e8e0;font-size:13px;flex-wrap:wrap}
+.legend i{height:10px;width:10px;display:inline-block;border-radius:50%;margin-right:5px;background:var(--fruit)}
+.legend .same{background:var(--mint)}.legend .square{border-radius:2px;background:#72a999}
+.dropdown{display:grid;gap:6px}
+select{width:100%;font-size:15px}
+#hintbox{display:flex;align-items:center;gap:9px;font-size:14px}
+input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--leaf);margin:1px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.scores div{background:#ebf3ea;padding:10px;border-radius:10px}
+.scores b{display:block;font:500 38px/1.1 Georgia,serif;color:var(--ink)}
+.scores span{font-size:13px;color:#33534d}
+.stamp{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-block:1px solid var(--line);padding:11px 0;font-size:14px}
+.stamp b{display:block;font:570 22px/1.3 var(--mono)}
+#record{color:#9e4a20;font:650 16px var(--mono);overflow-wrap:anywhere}
+#choices{font-size:14px;margin-top:6px}
+#hinted{font-size:13px;color:var(--muted)}
+#explain{font-size:15px;line-height:1.4}
+#why p{margin:8px 0}
+#message{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:5px;margin:16px 0 10px}
+.pulse{background:#e2ece0;color:#14493a;border:1px solid #bdcfc0;border-radius:9px;font:560 18px var(--mono);text-align:center;padding:10px 0 8px;position:relative}
+.pulse span{display:block;font-size:12px;color:#3c6358;margin-top:7px}
+.pulse.b{background:#eae2eb;color:#64405e;border-color:#d1c1cf}
+.pulse.b span{color:#58465b}
+.pulse.last{background:#ffd6ae;border-color:#b15624;color:#6d2e11}
+.pulse.flip:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);position:absolute;top:-5px;left:calc(50% - 4px)}
+sub{font-size:70%}
+details p{font-size:15px}
+summary{cursor:pointer;font-weight:660}
+.tools button{padding:8px 12px;font-size:14px;min-height:38px}
+#match{background:var(--leaf);color:white}
+#match:disabled{background:#547a72}
+@media(max-width:900px){.view{grid-template-columns:1fr 1fr}.inset strong{font-size:62px}.dial{padding:13px}.inset span{font-size:13px}.sides{padding:14px}.tools button{font-size:13px}.scores{margin:9px 0}.scores b{font-size:32px}.scores span{font-size:12px}.legend{font-size:12px}}
+@media(max-width:780px){main{width:min(94%,590px)}.view{grid-template-columns:1fr}.plane{max-width:520px}.inset strong{font-size:clamp(44px,13vw,78px)}#message{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:10px}.scores div{padding:10px}.stamp b{font-size:20px}.sides{gap:14px}.brand b{font-size:11px}.pulse{font-size:16px}}
+@media(max-width:460px){.plane{--margin:17px}.dial{padding:13px 10px}.dial small{font-size:10px}.inset span{font-size:11px}#xlabel,#ylabel{font-size:10px}#points{gap:1px}#xlabel{gap:1px}.legend{gap:3px 11px}.tools button{padding:7px 9px}.scores div{padding:8px}.scores span{font-size:12px}header,footer{font-size:13px}.brand{gap:6px}.logo{width:19px;height:19px}.pulse{font-size:15px;padding:7px 0}.pulse span{font-size:10px}#message{gap:9px 3px}.stamp{font-size:13px}#record{font-size:14px}}
+.mass{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.mass output{font:560 16px var(--mono)}
+.mass .tools button{min-height:39px}
+.mass p{margin-top:6px;font-size:14px}
+@media(max-width:540px){.mass output{font-size:15px}}
+#prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#prices article{border:1px solid #c0d4c9;padding:13px 16px;background:#eef4eb;border-radius:12px;min-width:0}
+#prices strong{font:500 30px/1 Georgia,serif;display:block;margin:8px 0;color:#16483e}
+#prices p{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){#prices{grid-template-columns:1fr}#prices article{padding:10px 13px}#prices strong{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true"></span><b>Lean Peaches</b></div><a href="index.html#452">Agreement 452 ↗</a></header>
+<h1>The quiet point</h1>
+<p>Seventeen turns. Every message ends on 13. One clock remembers <strong>when the last change happened</strong>. The other counts <strong>how many changes happened</strong>. Pick a point to see a message that sets both clocks.</p>
+<div class="view">
+<section class="panel dial" aria-label="Triangle of possible clock pairs">
+<small>Changes ↑</small>
+<div class="plane">
+ <div class="inset"><strong>137</strong><span>clock pairs</span></div>
+ <div id="points" role="group" aria-label="Clock readings. Use arrow keys to move."></div>
+ <div id="ylabel" aria-hidden="true"></div>
+</div>
+<div id="xlabel" aria-hidden="true"></div>
+<div id="axis"><small>Start of final run →</small></div>
+<div class="legend"><span><i></i>Selected</span><span><i class="same"></i>Same report</span><span><i class="square"></i>No change</span></div>
+</section>
+<section class="panel sides">
+<div>
+<label class="dropdown"><small>What can you see?</small>
+<select id="lens">
+<option value="pair">Both clocks · 13 shares first</option>
+<option value="reverse">Both clocks · 15 shares first</option>
+<option value="wall">Start clock alone</option>
+<option value="change">Change counter alone</option>
+<option value="dual">Start clock in both orders</option>
+<option value="true">Both exact readings</option>
+</select></label>
+<div class="scores" aria-live="polite">
+ <div><b id="total"></b><span>different reports</span></div>
+ <div><b id="same"></b><span>pairs matching yours</span></div>
+</div>
+<label id="hintbox"><input type="checkbox" id="extra"> <span id="hinttext">Add the parity of each clock</span></label>
+</div>
+<div class="stamp" aria-live="polite">
+ <div>Run starts at<b id="r"></b></div>
+ <div>Changes<b id="f"></b></div>
+ <div id="recordlabel">Reported addresses</div><div id="record"></div>
+</div>
+<p id="explain"></p>
+<div>
+<div class="tools"><button id="match">Next match</button><button id="quiet">No change</button><button id="box">Four in a box</button></div>
+<p id="choices"></p>
+</div>
+</section>
+</div>
+<section class="panel">
+<div class="row"><h2 id="witness">One message</h2><div class="tools"><button id="prev" aria-label="Previous point">←</button><output id="number"></output><button id="next" aria-label="Next point">→</button></div></div>
+<div id="message" aria-label="One witness, in chronological order"></div>
+<p id="hinted"></p>
+<div class="mass">
+<div class="row"><output id="many" aria-live="polite"></output>
+<div class="tools"><button id="different">Same clocks, new message</button><button id="peak">Try 6,435</button></div></div>
+<p id="count17"></p>
+</div>
+</section>
+<section class="panel">
+<h2>What would it take to get the message back?</h2>
+<p class="fine">Keep the selected report and the final label. Number the messages sharing that report. The largest group determines how many extra bits a fixed-width index needs. Changing the report above changes the bill.</p>
+<div id="prices"></div>
+</section>
+<details class="panel" id="why"><summary>Why 137? And what does an address hide?</summary>
+<p>If the last run of 13 starts on turn 0, the whole message is 13. That’s the quiet point. If it starts at any later turn r, the number of changes can be any integer from 1 through r. The total is 1 + (1 + 2 + … + 16) = 137. Two available labels suffice.</p>
+<p>Each writer uses agreement 452 on the same repeating track. Labels 13 and 15 take turns sharing an address between blocks. The turn clock picks the block where the last run began. The change counter picks a block by the number of flips. The slots for 13 can be identical in neighboring blocks.</p>
+<p>In one order turns 0 and 1 share the first address for 13. Reversing the order leaves turn 0 on its own. The 137 readings form 45 report groups in the first order and 37 in the other. Taking both start-clock reports together recovers the exact start. The earlier history can remain unknown.</p>
+<p>With two labels, a point at (r, f) above the quiet point has exactly C(r−1, f−1) messages. Choose the earlier f−1 changes before the last one. With 17 labels, multiply by 16 for every change. The quiet point always has just one message. The counts here describe distinguishable cases. They give no probability distribution or physical constant.</p>
+</details>
+<footer><span>Turns 0–16 · Offline</span><span><a href="CLOCKS.md">Read the argument</a> &nbsp; <a href="Triangle.lean">137 in Lean</a></span></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const mk=(tag,value,style)=>{
+  const x=document.createElement(tag)
+  if(value!==undefined)x.textContent=value
+  if(style)x.className=style
+  return x
+}
+const range=n=>Array.from({length:n},(_,i)=>i)
+const points=[{r:0,f:0}]
+for(let r=1;r<=16;r++)for(let f=1;f<=r;f++)points.push({r,f})
+const idOf=(r,f)=>r*(r-1)/2+f
+function track(which){
+  let base=0
+  const sites=[]
+  const first=(i,a)=>i+(a+17-i%17)%17
+  for(let t=0;t<=16;t++){
+    const end=t<16?(t%2?28-which:which):null
+    const next=end===null?base+16:first(base+16,end)
+    sites.push(end===13?next:first(base,13))
+    base=next
+  }
+  return sites
+}
+const A=track(13),B=track(15)
+function choose(n,k){
+  if(k<0||n<k)return 0
+  let v=1
+  for(let i=1;i<=k;i++)v=v*(n-i+1)/i
+  return v
+}
+const multiplicity=(r,f)=>r?choose(r-1,f-1):1
+// Unrank the earlier flip positions. Work backwards from the fixed 13.
+function message(r,f,z=0){
+  if(!r)return Array(17).fill(13)
+  const changes=new Set([r])
+  let q=f-1
+  for(let i=r-1;i>0;i--){
+    const size=choose(i-1,q-1)
+    if(z<size){changes.add(i);q--}
+    else z-=size
+  }
+  const word=Array(17).fill(13)
+  for(let i=16;i>0;i--)word[i-1]=changes.has(i)?28-word[i]:word[i]
+  return word
+}
+const lenses={
+  pair:{stamp:({r,f})=>[A[r],A[f]],extra:({r,f})=>[r%2,f%2],name:'Add the parity of each clock',
+    note:'This order groups 0 with 1, 2 with 3, and so on. Turn 16 stands alone. Each address can hide two adjacent readings.'},
+  reverse:{stamp:({r,f})=>[B[r],B[f]],extra:({r,f})=>[r%2,f%2],name:'Add the parity of each clock',
+    note:'The other order leaves 0 alone and groups 1 with 2, 3 with 4, and so on. The quiet point now has a report of its own.'},
+  wall:{stamp:({r})=>[A[r]],extra:({r})=>[r%2],name:'Add the parity of the start time',
+    note:'A single bit restores the exact start time. Earlier changes can still be hidden. Any sufficient two-valued signal that depends only on time and works for all labels must alternate.'},
+  change:{stamp:({f})=>[A[f]],extra:({f})=>[f%2],name:'Add the parity of the change count',
+    note:'Every start time from 0 to 16 can give the first address. One bit restores the change count. Restoring the start time in all cases needs 17 possible hints.'},
+  dual:{stamp:({r})=>[A[r],B[r]],
+    note:'The two orders never merge the same neighboring times for 13. Together they determine the start time. Neither tells how many earlier changes you made.'},
+  true:{stamp:({r,f})=>[r,f],
+    note:'These are the exact clock values. Every point has a different pair of readings. Many earlier histories can still give the same pair.'}
+}
+function report(p,key,extra){
+  const lens=lenses[key],record=lens.stamp(p).join(' · ')
+  return extra&&lens.extra?record+' / '+lens.extra(p).join(''):record
+}
+let chosen=idOf(4,2),variant=0
+let matches=[]
+function setPoint(i,focus=false){
+  if(i<0||i>=points.length)return
+  chosen=i;variant=0;render()
+  if(focus)points[i].node.focus({preventScroll:true})
+}
+function move(event,i){
+  const p=points[i]
+  let r=p.r,f=p.f
+  switch(event.key){
+    case 'Home':r=0;f=0;break
+    case 'End':r=16;f=16;break
+    case 'ArrowUp':f=Math.min(16,f+1);r=Math.max(r,f);break
+    case 'ArrowDown':f=Math.max(0,f-1);if(f===0)r=0;break
+    case 'ArrowLeft':r=Math.max(0,r-1);f=Math.min(r,f);break
+    case 'ArrowRight':r=Math.min(16,r+1);f=Math.max(1,f);break
+    default:return
+  }
+  event.preventDefault()
+  setPoint(idOf(r,f),true)
+}
+points.forEach((p,i)=>{
+  const x=mk('button')
+  x.dataset.id=i
+  x.style.gridRow=17-p.f
+  x.style.gridColumn=p.r+1
+  x.title='Start '+p.r+', changes '+p.f
+  x.setAttribute('aria-label',x.title)
+  x.onclick=()=>setPoint(i)
+  x.onkeydown=e=>move(e,i)
+  p.node=x
+  el('points').append(x)
+})
+for(let i=0;i<17;i++){
+  el('xlabel').append(mk('span',i))
+  el('ylabel').append(mk('span',16-i))
+}
+function prices(key,extra,obs){
+  const groups=new Map(),box=el('prices')
+  for(const {r,f} of points){
+    const id=report({r,f},key,extra)
+    if(!groups.has(id))groups.set(id,[0n,0n])
+    const row=groups.get(id),v=BigInt(multiplicity(r,f))
+    row[0]+=v
+    row[1]+=v*16n**BigInt(f)
+  }
+  box.replaceChildren()
+  for(let k=0;k<2;k++){
+    const last=groups.get(obs)[k]
+    const largest=[...groups.values()].reduce((a,v)=>v[k]>a?v[k]:a,0n)
+    const price=largest<=1n?0:(largest-1n).toString(2).length
+    const card=mk('article')
+    card.dataset.maximum=largest.toString()
+    card.dataset.price=price
+    card.append(mk('small',k?'17 labels':'Two labels'),
+      mk('strong',price+' extra bits'),
+      mk('p','This report covers '+last.toLocaleString('en-US')+(last===1n?' message.':' messages.')),
+      mk('p','The largest group has '+largest.toLocaleString('en-US')+'.'))
+    box.append(card)
+  }
+}
+function render(){
+  const key=el('lens').value, lens=lenses[key]
+  const extra=el('extra').checked&&!!lens.extra
+  const p=points[chosen],{r,f}=p,obs=report(p,key,extra)
+  prices(key,extra,obs)
+  const seen=new Set()
+  matches=[]
+  for(const [idx,q] of points.entries()){
+    const x=report(q,key,extra)
+    seen.add(x)
+    if(x===obs)matches.push(idx)
+    q.node.classList.toggle('match',x===obs)
+    q.node.classList.toggle('selected',idx===chosen)
+    q.node.tabIndex=idx===chosen?0:-1
+    q.node.setAttribute('aria-pressed',idx===chosen)
+  }
+  el('r').textContent=r;el('f').textContent=f
+  el('total').textContent=seen.size
+  el('same').textContent=matches.length
+  el('recordlabel').textContent=key==='true'?'Clock pair':extra?'Address / bits':'Address report'
+  el('record').textContent=obs
+  el('hintbox').hidden=!lens.extra
+  el('hinttext').textContent=lens.name||''
+  el('explain').textContent=extra&&(key==='pair'||key==='reverse')?
+    'Two parity bits resolve every rectangle. Each clock can only lose the distinction between neighbors, so odd and even tell them apart.':lens.note
+  el('match').disabled=matches.length<2
+  const times=new Set(matches.map(i=>points[i].r)).size
+  el('choices').textContent=times===1?'This report fixes the start time.':
+    times+' different start times fit this report.'
+  el('number').textContent=(chosen+1)+' of 137'
+  el('next').disabled=chosen===136
+  el('prev').disabled=chosen===0
+  const size=multiplicity(r,f)
+  el('many').textContent='Two labels · '+(variant+1).toLocaleString('en-US')+' of '+size.toLocaleString('en-US')
+  el('different').disabled=size<2
+  const exact=BigInt(size)*(16n**BigInt(f))
+  el('count17').textContent='Allow all 17 labels, still ending on 13, and this point represents '+exact.toLocaleString('en-US')+(exact===1n?' message.':' messages.')
+  const w=message(r,f,variant)
+  el('message').replaceChildren(...w.map((a,i)=>{
+    const pulse=mk('div',a,'pulse')
+    pulse.classList.toggle('b',a!==13)
+    pulse.classList.toggle('flip',i>0&&a!==w[i-1])
+    pulse.classList.toggle('last',i===r)
+    pulse.append(mk('span',i))
+    return pulse
+  }))
+  el('hinted').textContent=r===0?'The square point stands for the constant message. The final run began on turn 0.':
+    'Dots mark changes. The peach tile is the first 13 in the final uninterrupted run. Small numbers run from turn 0 through 16.'
+}
+el('different').onclick=()=>{
+  const {r,f}=points[chosen]
+  variant=(variant+1)%multiplicity(r,f);render()
+}
+el('peak').onclick=()=>setPoint(idOf(16,8))
+el('match').onclick=()=>setPoint(matches[(matches.indexOf(chosen)+1)%matches.length])
+el('quiet').onclick=()=>setPoint(0)
+el('box').onclick=()=>{el('lens').value='pair';el('extra').checked=false;setPoint(idOf(4,2))}
+el('lens').onchange=()=>{el('extra').checked=false;render()}
+el('extra').onchange=render
+el('prev').onclick=()=>setPoint(chosen-1)
+el('next').onclick=()=>setPoint(chosen+1)
+render()
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 [Question and drawing](README.md) · [Replay map](../MAP.md)
 
-These are restricted computer-assisted exclusions. They leave a gap. They also give a useful prediction about how a solution with nine chairs would have to record the dodecahedron.
+These preliminary computer-assisted exclusions reduce the nine-arrow problem to two branches. The [next study](../nine/PROOF.md) closes both.
 
 ## The previous nine, without assuming their original groups
 
@@ -83,4 +83,4 @@ Nonzero pivot minors modulo a prime lift to nonzero minors over K. Use just thes
 
 ## Unresolved
 
-There are two remaining branches. At the natural midpoint the arrows must be rationally dependent and the signed D table must have rank six. [The table generator](exclusions/sixdata.py) leaves 546 representatives after testing only lengths already fixed by linear elimination. These are parameter families, not examples satisfying the conditions. At a different center one must account for multiple midpoint words. Neither branch is exhausted here. The computer-assisted restrictions are open to independent review.
+The [table generator](exclusions/sixdata.py) leaves 546 rank-six families at the natural midpoint. Other centers can have multiple midpoint words. The [dependent-nines argument](../nine/PROOF.md) handles both. The [minimum without a fixed frame](../README.md#unresolved) remains open between 10 and 12.

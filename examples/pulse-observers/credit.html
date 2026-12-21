@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is a private bit worth? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+#opts{margin-top:17px}
+#payouts{margin-top:16px}
+.credit{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:6px 10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.credit span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.credit:not(:first-child) span:nth-child(4){font-weight:700;color:var(--leaf)}
+#story{margin-top:12px}
+#explain{margin:32px 0 10px}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin-top:16px}
+label{font-weight:620;font-size:14px}
+input[type=range]{accent-color:#0f745f;width:100%;margin:0;min-height:35px;padding:0}
+.knobs button{font-size:13px;padding:6px 10px;min-height:38px}
+#line{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));align-items:end;gap:4px;margin:20px 0 12px}
+.unit{font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.bin{height:173px;display:flex;flex-direction:column;justify-content:end}
+.space{background:#f9d2ae;position:relative}
+.give{background:#1a806b}
+.silent .space{background:#c6d5d1}
+.unit b{display:block;line-height:24px;font-size:12px}
+.unit strong{display:block;line-height:24px;font-size:13px}
+.unit.plateau b{border-top:3px solid var(--orange)}
+.unit:not(.plateau) b{border-top:3px solid transparent}
+#legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:13px;color:var(--muted)}
+#legend span::before{content:"";width:12px;height:11px;background:var(--chip);display:inline-block;margin-right:6px}
+#water{margin-top:15px}
+#table{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;align-items:end;margin-top:8px}
+.point{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:end;height:120px;font-size:12px;font-variant-numeric:tabular-nums}
+.point i{display:block;width:100%;border-radius:4px;background:#90c8b4}
+.point.current i{background:#ad4f21}
+.point.current strong{color:#a54421}
+#gain-note{margin:12px 0}
+@media(max-width:670px){.knobs{grid-template-columns:1fr}.point,.unit,.unit b,.unit strong{font-size:10px}.credit{grid-template-columns:.78fr 1fr 1fr 1.1fr;font-size:12px;gap:4px}.bin{height:145px}#table,#line{gap:3px}}
+@media(max-width:470px){.credit{font-size:11px;grid-template-columns:.7fr 1fr 1fr 1fr;gap:3px}#table,#line{gap:2px}.point,.unit,.unit b,.unit strong{font-size:10px}.point strong{font-weight:500;transform:rotate(-65deg)}.point{gap:10px}.unit strong{font-weight:500}.bin{height:118px}.point.current strong{font-weight:800}#opts button{flex:auto}.credit span{overflow-wrap:anywhere}}
+</style></head><body>
+<main>
+<header><b>Lean PEACHES · Credit</b><a href="CREDIT.md">Read the proof ↗</a></header>
+<h1>What is a private bit worth?</h1>
+<p>Skipping a release saves the energy of opening and closing the drain. If we want an exact final balance to hide <em>which</em> release was skipped, how much of that saving can we keep?</p>
+<section class="panel">
+<h3>Who can see the savings?</h3>
+<div class="tools" id="opts">
+<button data-mode="raw">Keep everything</button><button data-mode="local">Forget the first skip</button><button data-mode="flag">Remember one bit</button></div>
+<div id="payouts"></div>
+<p class="fine">Energies in femtojoules. The read costs 625.084 fJ every time. Any private diversion stays outside the shared record.</p>
+<p id="story" aria-live="polite"></p>
+</section>
+<h2 id="explain">Seventeen chances to deposit</h2>
+<p>In this separate example event 1 can contribute one unit, event 2 can contribute two, and so on. The published amount may tell how many events contributed. It must hide their positions.</p>
+<section class="panel">
+<div class="tools" id="pick"><button data-pair="16,0">One unit missing</button><button data-pair="4,3">Look after 3</button><button data-pair="4,4">Look after 4</button><button data-pair="17,0">Full memory</button></div>
+<div class="knobs">
+<div><div class="row"><label for="states">Private states</label><output id="k"></output></div>
+<input type="range" id="states" min="1" max="17" value="16"></div>
+<div><div class="row"><label for="peek">Public check after event</label><output id="r"></output></div>
+<input type="range" id="peek" min="0" max="16" value="0"></div>
+</div>
+<div class="row"><h3>Payment by contribution number</h3><label>Winning block starts at <select id="winner"></select></label></div>
+<div id="line" aria-label="Permitted credits at each successive contribution"></div>
+<div id="legend"><span style="--chip:#1a806b">Kept</span><span style="--chip:#f9d2ae">Lost to memory limit</span><span style="--chip:#c6d5d1">Silent for inspection</span><span style="--chip:#a34420">Merged block</span></div>
+<p class="fine" id="gain-note"></p>
+</section>
+<section class="panel ticket" aria-live="polite">
+<div><small id="winner-title"></small><h2 id="total"></h2><p id="desc"></p></div>
+<div><div class="line">Memory capacity <output id="bits"></output></div><div class="line">Silent credit <output id="silent"></output></div><div class="line">Additional loss to memory <output id="loss"></output></div><div class="line">Distinct winning profiles <output id="count"></output></div></div>
+</section>
+<section class="panel">
+<h3>Move the public check</h3>
+<p class="fine">Best 17-event total with this many states. Zero means no early inspection. The final balance is always visible.</p>
+<div id="table" aria-label="Best final credit for every earlier check time"></div>
+</section>
+<p class="fine">This accounting model allows no borrowing or revision of a deposit. The clock is free. The controller cannot read the running balance. A true event can deposit any amount from zero to its capacity. A false event deposits zero. The two experiments use different units.</p>
+<footer><a href="index.html">Question atlas</a><a href="OneFlag.lean">Private bit</a><a href="Plateaus.lean">Block theorem</a><a href="WatchPrice.lean">Inspection price</a><a href="MAP.md">Checks</a></footer>
+</main>
+<script id="facts" type="application/json">{"credit_pJ":[[0,0,0.6253475180085475,0.6253475180085475,0],[0,1,0.6277358741494528,0.6277344632280625,0.0000014109213902398183],[1,0,0.6277344632280625,0.6277344632280625,0],[1,1,0.6301228193689679,0.6277344632280625,0.0023883561409053207]],"ramp_words":46232,"weight_word_pairs":35248,"seventeen_groupings":65536,"cases":[[{"total":17,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1},{"total":0,"slot":0,"distinct":1}],[{"total":33,"slot":1,"distinct":2},{"total":32,"slot":1,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":48,"slot":2,"distinct":3},{"total":47,"slot":2,"distinct":2},{"total":45,"slot":2,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":62,"slot":3,"distinct":4},{"total":61,"slot":3,"distinct":3},{"total":59,"slot":3,"distinct":2},{"total":56,"slot":3,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":75,"slot":4,"distinct":5},{"total":74,"slot":4,"distinct":4},{"total":72,"slot":4,"distinct":3},{"total":69,"slot":4,"distinct":2},{"total":65,"slot":4,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":87,"slot":5,"distinct":6},{"total":86,"slot":5,"distinct":5},{"total":84,"slot":5,"distinct":4},{"total":81,"slot":5,"distinct":3},{"total":77,"slot":5,"distinct":2},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":98,"slot":6,"distinct":7},{"total":97,"slot":6,"distinct":6},{"total":95,"slot":6,"distinct":5},{"total":92,"slot":6,"distinct":4},{"total":88,"slot":6,"distinct":3},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":108,"slot":7,"distinct":8},{"total":107,"slot":7,"distinct":7},{"total":105,"slot":7,"distinct":6},{"total":102,"slot":7,"distinct":5},{"total":98,"slot":7,"distinct":5},{"total":98,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":117,"slot":8,"distinct":9},{"total":116,"slot":8,"distinct":8},{"total":114,"slot":8,"distinct":7},{"total":111,"slot":8,"distinct":6},{"total":108,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":125,"slot":9,"distinct":10},{"total":124,"slot":9,"distinct":9},{"total":122,"slot":9,"distinct":8},{"total":119,"slot":9,"distinct":7},{"total":117,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":132,"slot":10,"distinct":11},{"total":131,"slot":10,"distinct":10},{"total":129,"slot":10,"distinct":9},{"total":126,"slot":10,"distinct":8},{"total":125,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":138,"slot":11,"distinct":12},{"total":137,"slot":11,"distinct":11},{"total":135,"slot":11,"distinct":10},{"total":132,"slot":11,"distinct":10},{"total":132,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":143,"slot":12,"distinct":13},{"total":142,"slot":12,"distinct":12},{"total":140,"slot":12,"distinct":11},{"total":138,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":147,"slot":13,"distinct":14},{"total":146,"slot":13,"distinct":13},{"total":144,"slot":13,"distinct":12},{"total":143,"slot":0,"distinct":1},{"total":143,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":150,"slot":14,"distinct":15},{"total":149,"slot":14,"distinct":14},{"total":147,"slot":14,"distinct":14},{"total":147,"slot":0,"distinct":1},{"total":143,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":152,"slot":15,"distinct":16},{"total":151,"slot":15,"distinct":15},{"total":150,"slot":0,"distinct":1},{"total":147,"slot":0,"distinct":1},{"total":143,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}],[{"total":153,"slot":0,"distinct":1},{"total":152,"slot":0,"distinct":1},{"total":150,"slot":0,"distinct":1},{"total":147,"slot":0,"distinct":1},{"total":143,"slot":0,"distinct":1},{"total":138,"slot":0,"distinct":1},{"total":132,"slot":0,"distinct":1},{"total":125,"slot":0,"distinct":1},{"total":117,"slot":0,"distinct":1},{"total":108,"slot":0,"distinct":1},{"total":98,"slot":0,"distinct":1},{"total":87,"slot":0,"distinct":1},{"total":75,"slot":0,"distinct":1},{"total":62,"slot":0,"distinct":1},{"total":48,"slot":0,"distinct":1},{"total":33,"slot":0,"distinct":1},{"total":17,"slot":0,"distinct":1}]]}</script>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+const data=JSON.parse(el('facts').textContent);
+function settle(mode){
+ for(const b of el('opts').children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ const rows=data.credit_pJ;
+ let out='<div class="credit"><span>Skip</span><span>Original</span><span>Diverted</span><span>After read</span></div>';
+ for(const [i,j,credit,kept] of rows){
+  const shown=mode==='raw'?credit:mode==='local'?rows[0][2]:kept;
+  const fmt=n=>(n*1000).toFixed(5);
+  const name=i?(j?'Both':'15'):(j?'16':'None');
+  out+='<div class="credit"><span>'+name+'</span><span>'+fmt(credit)+'</span><span>'+fmt(credit-shown)+'</span><span>'+fmt(shown-.625084)+'</span></div>';
+ }
+ el('payouts').innerHTML=out;
+ put('story',mode==='raw'?'A fixed fee still leaves four distinct balances. The last five decimals let you distinguish 15 from 16.':mode==='local'?'Independent local deposits can hide the skip identity only by giving up all extra credit. Every balance is the same.':'Keep the earlier saving. If only 16 skips, it deposits an equal value. If both skip, 16 contributes nothing. The bit preserves about 2.387 fJ per skipped run before any memory bill.');
+}
+let K=16,R=0;
+const oneTo=n=>Array.from({length:n},(_,i)=>i+1);
+const arr=(k,r,p)=>oneTo(17).map(i=>{const v=i>=p&&i<=p+17-k?p:i;return v<=r?0:v});
+function draw(){
+ const p=+el('winner').value,row=data.cases[K-1][R],values=arr(K,R,p);
+ const silent=R*(R+1)/2,loss=153-silent-row.total;
+ put('winner-title',R?'Balance visible after '+R:'Final balance only');
+ put('total',row.total+' of 153 units');
+ put('bits',Math.ceil(Math.log2(K))+' bits for '+K+' states');put('silent',silent+' units');put('loss',loss+' units');put('count',row.distinct);
+ put('desc',K===16&&R===0?'The controller loses one unit. Move the merged block to decide at which count it is lost.':R?'A check at '+R+' requires the first '+R+' credits to be zero. The clock cannot say who contributed.':'Every history with the same final count gets the same amount, even if different events contributed.');
+ put('gain-note','The top numbers show successive deposits. After eight contributions the public total is '+values.slice(0,8).reduce((a,b)=>a+b,0)+'. The all-hit total is the same for every winning profile.');
+ let out='';
+ for(const i of oneTo(17)){
+  const v=values[i-1],h=i-v;
+  out+='<div class="unit '+(i<=R?'silent ':'')+(K<17&&p<=i&&i<=p+17-K?'plateau':'')+'"><strong>'+v+'</strong><div class="bin"><div class="space" style="height:'+h/17*100+'%"></div><div class="give" style="height:'+v/17*100+'%"></div></div><b>'+i+'</b></div>';
+ }
+ el('line').innerHTML=out;
+ el('table').innerHTML=data.cases[K-1].map((e,i)=>'<div class="point '+(i===R?'current':'')+'"><strong>'+e.total+'</strong><i style="height:'+e.total/153*58+'%"></i><span>'+i+'</span></div>').join('');
+}
+function choose(){
+ K=+el('states').value;R=+el('peek').value;
+ put('k',K);put('r',R||'None');
+ for(const b of el('pick').children)b.setAttribute('aria-pressed',String(b.dataset.pair===K+','+R));
+ el('winner').replaceChildren();
+ const row=data.cases[K-1][R],seen=new Set();
+ for(const p of oneTo(K).reverse()){
+   const seq=arr(K,R,p);
+   if(seq.reduce((a,b)=>a+b,0)===row.total&&!seen.has(seq.join(','))){
+     el('winner').add(new Option(K===17?'No merge':String(p),p));seen.add(seq.join(','));
+   }
+ }
+ if(seen.size!==row.distinct)throw Error('Profile count disagrees');
+ draw();
+}
+for(const b of el('opts').children)b.onclick=()=>settle(b.dataset.mode);
+for(const b of el('pick').children)b.onclick=()=>{
+ const [k,r]=b.dataset.pair.split(',');el('states').value=k;el('peek').value=r;choose()
+};
+el('states').oninput=el('peek').oninput=choose;el('winner').onchange=draw;
+settle('flag');choose();
+</script></body></html>
