@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>The cube that turned into a pentagon · PEACHES</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#113c38;--teal:#076555;--rust:#99441e;--light:#fffdf6;--edge:#d3dbcb;--dim:#42625b;--apricot:#ffb47e;--deep:#0c3532}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:0 0 20px}
+header,footer,.row,.tools,.modes,.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:16px 0;border-bottom:1px solid var(--edge);color:var(--dim);font-size:14px}
+header b{letter-spacing:.22em;color:var(--ink);font-size:13px}
+header .brand{display:flex;align-items:center;gap:10px}
+footer{border-top:1px solid var(--edge);border-bottom:0;margin-top:23px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(36px,5vw,67px)/1.08 Georgia,serif;letter-spacing:-.046em}
+h1{margin:25px 0 12px;text-wrap:balance}
+i,.rust{color:var(--rust)}
+.sub{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:800px;text-wrap:pretty}
+.tools{margin:24px 0 13px;gap:8px 18px}
+button,input{font:inherit;color:inherit;accent-color:var(--apricot)}
+button{background:var(--light);border:1px solid #b6c7b9;border-radius:32px;font-size:14px;line-height:1.25;min-height:44px;cursor:pointer;padding:10px 17px;font-weight:600}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:var(--light);border-color:var(--ink)}
+:focus-visible{outline:3px solid #d37835;outline-offset:3px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.modes,.cam{justify-content:flex-start;gap:7px}
+.tools p{font-size:14px;color:var(--dim)}
+.sheet{display:grid;grid-template-columns:1.28fr 1fr;overflow:hidden;background:var(--light);border:1px solid var(--edge);border-radius:20px}
+.stage{background:var(--deep);color:#fff9e7;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px;min-width:0;gap:8px}
+.stage .tag{color:#ffd5b3}.stage .row{font-size:13px;color:#d0ebe0}
+canvas{width:100%;display:block;aspect-ratio:1.37;min-height:290px;max-height:426px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.cam{justify-content:center;gap:8px}
+.cam button{border-color:#6f9b91;background:transparent;color:inherit;font-size:13px;min-height:40px;padding:8px 15px}
+.cam button:hover{border-color:#ffb47e}.cam button[aria-pressed=true]{background:var(--apricot);color:var(--deep);border-color:var(--apricot)}
+.spin{display:flex;align-items:center;gap:14px;font-size:13px;justify-content:center;color:#d0ebe0}
+.spin input{width:min(62%,305px);margin:0;min-height:32px}
+.note{padding:clamp(19px,3vw,32px);align-self:center}
+.note h2{font-size:clamp(29px,3.4vw,40px);margin:10px 0 12px}
+.note p{color:var(--dim);line-height:1.48;text-wrap:pretty}
+.pairs{display:grid;gap:7px;margin:20px 0 15px}
+.pairs button{display:grid;align-items:center;grid-template-columns:1fr 1.05fr 1.35fr;text-align:left;border-radius:9px;background:transparent;color:inherit;border-color:var(--edge);font-variant-numeric:tabular-nums;padding:10px 13px}
+.pairs button[aria-pressed=true]{background:#eff6ee;border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.pairs button.bad[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 3px 0 0 var(--rust);background:#fff1e2}
+.pairs button:hover{border-color:var(--ink)}
+.pairs span{font-weight:500;text-align:right}.pairs strong{font-weight:650;text-align:right;color:var(--teal)}
+.pairs .bad strong{color:var(--rust)}
+.pairs b{letter-spacing:.04em}
+#comparison{font-size:15px;min-height:3.2em}
+.detail{padding:20px 2px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+h3{font:normal 25px Georgia,serif;letter-spacing:-.03em;margin:0 0 7px}
+.detail p{color:var(--dim);font-size:15px;text-wrap:pretty}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:810px){.sheet{grid-template-columns:1fr}.detail{gap:18px;grid-template-columns:1fr}.stage{padding:16px 12px}canvas{max-height:375px}.note h2{font-size:33px}.tools{margin-top:16px}.note{padding:20px}.modes button{font-size:14px}h1{margin-top:18px}}
+@media(max-width:495px){.cam button{min-height:44px;padding:7px 11px}.modes button{padding:8px 12px}.tools p{font-size:13px}.stage .row{gap:5px}.stage .row,.spin{font-size:12px}.stage .tag{font-size:10px}.pairs button{font-size:13px}.note{padding:19px 15px}header,footer{font-size:12px}.note h2{font-size:30px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 9C9 4-1 12 5 22Q10 29 17 27Q26 29 30 19C33 10 24 5 17 9Z" fill="#fca975" stroke="#974822" stroke-width="1.2"/><path d="M17 9Q23 16 17 27" fill="none" stroke="#974822" stroke-width="1.2"/><path d="M16 8Q11 0 4 2Q7 8 16 8M17 8Q21 0 29 2Q26 8 17 8" fill="#18735a"/></svg><b>PEACHES</b></div><span>Five solids, one ruler &nbsp; / &nbsp; The dependent nines</span></header>
+<h1>The cube that turned into <i>a pentagon.</i></h1>
+<p class="sub">Our last candidate gave us five lines through the center, each exactly long enough to be a cube’s body diagonal. Could we keep just four?</p>
+<div class="tools"><div class="modes" role="group" aria-label="Geometry"><button id="five" aria-pressed="true">Last candidate</button><button id="four" aria-pressed="false">Real cube</button></div><p>Same center, radius and ruler in both drawings.</p></div>
+<div class="sheet">
+<section class="stage" aria-label="Rotate the selected shape">
+<div class="row"><span class="tag" id="axis-title">Five lines</span><span>Drag to turn · Both ends count</span></div>
+<canvas id="figure" role="img" aria-label="Five axes through a common point"></canvas>
+<div class="cam" role="group" aria-label="View"><button id="turn" aria-pressed="true">Tilted</button><button id="face" aria-pressed="false">Face on</button><button id="edge" aria-pressed="false">Edge on</button></div>
+<label class="spin">Tilt<input id="tilt" aria-label="Tilt the shape in degrees" type="range" min="-90" max="90" step="1" value="32"><output id="degrees" for="tilt">32°</output></label>
+</section>
+<section class="note">
+<div class="tag" id="ruler">Test a pair</div>
+<h2 id="answer"></h2><p id="condition"></p>
+<div class="pairs" id="pairs" role="group" aria-label="Choose a pair of lines. Each row gives the acute angle and whether it fits a cube."></div>
+<p id="comparison" aria-live="polite"></p>
+</section></div>
+<div class="detail">
+<div><h3>Where the pentagon hides</h3><p>Take one end of each line. The five labeled points lie in a plane. Face them head-on to see the regular pentagon, then turn it edge-on to see its plane separate from the center. Each side measures exactly one cube edge.</p></div>
+<div><h3>Why dropping a line can’t help</h3><p>Every line in the candidate has only two partners at the right angle. A cube needs three for each line. Even after you flip an endpoint or turn the whole picture, the angles between the lines stay the same.</p></div>
+</div>
+<footer><span>Case 10611 &nbsp; · &nbsp; One step in the exclusion of nine</span><a href="README.md">Coordinates and proof notes ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const canvas=el('figure'),ctx=canvas.getContext('2d');
+const p=(Math.sqrt(5)-1)/2, rad=Math.PI/180;
+const cap=[[1,0,-p*p],[p,p,p],[-p,p,p],[-1,0,-p*p],[0,-p*p,-1]];
+const square=[[p,p,p],[-p,p,p],[-p,-p,p],[p,-p,p]];
+const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
+const letter=i=>'ABCDE'[i], len=v=>Math.sqrt(dot(v,v));
+let cube=false, k=2, pitch=32, turn=0, hold;
+function ratio(i,j){let a=cube?square:cap;return Math.abs(dot(a[i],a[j]))/(3*p*p)}
+const angle=x=>Math.acos(Math.min(x,1))/rad;
+function paint(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,3);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const sc=Math.min(w,h)*.414/(p*Math.sqrt(3)), pitchRad=pitch*rad, yaw=(turn+(cube?45+17*Math.min(1,Math.abs(pitch)/32):108))*rad;
+ const ref=Math.hypot(1,p), O=[w/2,h/2,0];
+ function project([x,y,z]){
+   const v=cube?y:(y*p+z)/ref, t=cube?z:(y-p*z)/ref;
+   const a=x*Math.cos(yaw)-v*Math.sin(yaw), b=x*Math.sin(yaw)+v*Math.cos(yaw);
+   return [w/2+a*sc,h/2-(b*Math.cos(pitchRad)+t*Math.sin(pitchRad))*sc,
+           -b*Math.sin(pitchRad)+t*Math.cos(pitchRad)];
+ }
+ const top=(cube?square:cap).map(project), lower=top.map(([x,y,z])=>[w-x,h-y,-z]);
+ const N=top.length;
+ function stroke(a,b,color,size,dash=[]){
+   ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+   ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke();ctx.setLineDash([]);
+ }
+ function ring(a,fill,color,size){
+   ctx.beginPath();a.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+   ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=color;ctx.lineJoin='round';ctx.lineWidth=size;ctx.stroke();
+ }
+ function disk(a,size,col){
+   ctx.beginPath();ctx.arc(a[0],a[1],size,0,2*Math.PI);ctx.fillStyle=col;ctx.fill();
+ }
+ const peach='#ffb37d', mint='#7dead2', cream='#fff7de', soft='#89b6a9',ink='#0d3633';
+ const good=ratio(0,k)<.4, col=good?mint:peach;
+ ctx.beginPath();ctx.arc(...O.slice(0,2),p*Math.sqrt(3)*sc,0,2*Math.PI);
+ ctx.strokeStyle='#3c6259';ctx.setLineDash([2,6]);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
+ ring(lower,'#9debd110','#7eaea1',1.4);
+ if(cube)top.forEach((v,j)=>stroke(v,lower[(j+2)%4],soft,1.3));
+ ring(top,'#a5ffeb18',mint,2.25);
+ for(let i=0;i<N;i++){
+    if(i===0||i===k)continue;
+    stroke(lower[i],top[i],'#9dcbbda6',1,[4,4]);
+ }
+ for(let i of [0,k]){
+    stroke(lower[i],O,col,1.8,[5,4]);stroke(O,top[i],col,2.5);
+ }
+ stroke(top[0],top[k],col,3.4,good?[]:[6,4]);
+ disk(O,5.6,ink);disk(O,3.7,cream);
+ lower.forEach((a,i)=>{disk(a,5,ink);disk(a,3.2,i===0||i===k?col:soft)});
+ const labels=[];
+ const sorted=[...top.keys()].sort((i,j)=>Number(j===0||j===k)-Number(i===0||i===k));
+ for(let i of sorted){
+   let a=top[i],c=i===0||i===k?col:mint;
+   disk(a,6.5,ink);disk(a,4.7,c);
+   let t=Math.atan2(a[1]-O[1],a[0]-O[0]);
+   let options=[];
+   for(let r of [19,33,47])for(let phi of [0,1,-1,1.75,-1.75,Math.PI]){
+     const q=t+phi;
+     let x=a[0]+Math.cos(q)*r,y=a[1]+Math.sin(q)*r;
+     if(x<10||x>w-10||y<10||y>h-10)continue;
+     if(labels.some(([u,v])=>Math.hypot(x-u,y-v)<24))continue;
+     if(top.concat(lower,[O]).some(([u,v])=>Math.hypot(x-u,y-v)<15))continue;
+     options.push([x,y,r]);
+   }
+   const [x,y,r]=options[0]||[a[0]+12,a[1]-12,17];
+   if(r>20)stroke(a,[x,y],soft,1);
+   labels.push([x,y]);
+   disk([x,y],9,ink);
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 14px system-ui';ctx.fillStyle=c;ctx.fillText(letter(i),x,y);
+ }
+ el('degrees').value=Math.round(pitch)+'°';el('tilt').value=Math.round(pitch);
+ for(let [id,value] of [['turn',32],['face',0],['edge',90]])el(id).setAttribute('aria-pressed',turn===0&&pitch===value);
+}
+function choose(j){
+ k=j;
+ let r=ratio(0,j),pass=r<.4;
+ for(let e of el('pairs').children)e.setAttribute('aria-pressed',Number(e.dataset.i)===j);
+ el('comparison').textContent='A and '+letter(j)+(pass?' fit. Their absolute cosine is ⅓, exactly what two cube diagonals need.':' miss. Their absolute cosine is √5 / 3. Swapping ends leaves that value unchanged.');
+ canvas.setAttribute('aria-label',(cube?'Four cube diagonals':'Five candidate diagonals')+' through a shared center. Lines A and '+letter(j)+' form an acute angle of '+angle(r).toFixed(2)+' degrees.');
+ paint();
+}
+function setShape(real){
+ cube=real;
+ el('five').setAttribute('aria-pressed',!real);el('four').setAttribute('aria-pressed',real);
+ el('axis-title').textContent=real?'Four lines · Square':'Five lines · Pentagon';
+ el('answer').textContent=real?'All three partners fit.':'One partner short.';
+ el('ruler').textContent=real?'Cube · Compare A':'Candidate · Compare A';
+ el('condition').textContent=real?'Each body diagonal meets every other one at the same acute angle. Choose any pair below.':'Keep A and try to find three other lines that meet it at the cube angle. Choosing a different starting line gives the same result.';
+ el('pairs').replaceChildren();
+ for(let i=1;i<(cube?4:5);i++){
+    const b=document.createElement('button'),r=ratio(0,i),pass=r<.4;
+    b.className=pass?'good':'bad';b.dataset.i=i;
+    b.innerHTML='<b>A + '+letter(i)+'</b><span>'+angle(r).toFixed(2)+'°</span><strong>'+(pass?'✓ Fits':'× Misses')+'</strong>';
+    b.onclick=()=>choose(i);el('pairs').append(b);
+ }
+ choose(Math.min(k,cube?3:4));
+}
+function rotate(x,y){turn=x;pitch=Math.max(-90,Math.min(90,y));paint()}
+canvas.onpointerdown=e=>{hold=[e.pointerId,e.clientX,e.clientY,turn,pitch];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(hold&&hold[0]===e.pointerId)rotate(hold[3]+(e.clientX-hold[1])*.5,hold[4]+(e.clientY-hold[2])*.45)};
+canvas.onlostpointercapture=()=>hold=null;
+el('turn').onclick=()=>rotate(0,32);el('face').onclick=()=>rotate(0,0);el('edge').onclick=()=>rotate(0,90);
+el('tilt').oninput=e=>rotate(turn,Number(e.target.value));
+el('five').onclick=()=>setShape(false);el('four').onclick=()=>setShape(true);
+new ResizeObserver(paint).observe(canvas);setShape(false);
+</script>
+</body></html>

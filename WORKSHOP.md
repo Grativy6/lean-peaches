@@ -4,6 +4,31 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## Thirteen studies
+
+[Open the two paths](examples/orchard.html) · [Experiment index](examples/index.html) · [Study map](MAP.md)
+
+Start after sixteen holds. One path continues HCC, the other CHC. At gap 17 only one path has changed. At 18 both have changed once, but at different dates. At 19 their counts and last-change dates are identical. The histories still differ. Which question could you have answered a beat earlier?
+
+| Route | Follow the question |
+| --- | --- |
+| A paid observation | [The cost of a follow-up](examples/pulse-observers/README.md) → [One bit of warning](examples/monotone-records/README.md). A public answer can conceal what the meter had to learn internally. |
+| A permanent address | [What does the order cost?](examples/address-privacy/README.md) → [409 addresses](examples/shorter-reader/README.md). The order of the agreements changes the space required. |
+| Two clocks | [Which histories count?](examples/clock-residue/README.md) → [One more beat](examples/clock-weights/README.md) → [The quiet vote](examples/quiet-vote/README.md). Counting the readings leaves a choice of weights. The numerical fits were explored after seeing the target. |
+| The end of a record | [The nineteenth gap](examples/ring-handoff/README.md) → [When a finish becomes a stop](examples/clock-handoff/README.md) → [One beat too late](examples/hidden-rings/README.md). Compare what the writer can arrange with what a receiver can guarantee. |
+| Pace | [Did the pace change?](examples/pace-handoff/README.md) → [Nineteen in one file](examples/clock-pocket/README.md). Can the next change leave the fraction unchanged? The second proof needs only Lean 4. |
+| A collision | [The velocity ring](examples/collision-ring/README.md). Momentum, energy and separation allow a circle. Frictionless contact selects exactly one point. |
+
+### Replaying the studies
+
+The [replay index](examples/ORCHARD.md) lists the per-study controls, proof commands and dependency checks. For a short first check, run `lean examples/clock-pocket/Nineteen.lean` from the root. The [67 supporting modules](examples/room-b/MAP.md) travel with their two clients. Repeated imports in multiple tests count as shared evidence.
+
+## How many equal arrows?
+
+With one common center and edge length, the unrestricted minimum for all five Platonic solids lies between **10 and 12**. The [dependent nines](examples/arrows/nine/PROOF.md) supply the computer-assisted lower bound. The [twelve-arrow design](examples/arrows/twelve/README.md) gives the upper bound. In the [fixed six-arrow frame](examples/arrows/twelve/SEARCH.md#claim-and-scope), the minimum is **12**.
+
+[Orient the icosahedron](examples/arrows/turn/index.html), [swing the last two arrows](examples/arrows/hinge/index.html), then [turn all six new arrows](examples/arrows/twelve/index.html). The [proof map](examples/arrows/MAP.md) distinguishes the Lean results from the case analysis, construction checks and exhaustive searches.
+
 ## Three pairs
 
 The [one-file example](examples/ReadingNine.lean) counts answers on exactly three pairs. An absent reading has no matching case. That is different from a reading for which the answer is already known at a cost of zero bits.
@@ -212,6 +237,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 ```
 
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
+
+For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
 
 For [Workshop 32](examples/what-survives-renaming/README.md#verification), run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` from the repository root. This includes the shared Lean sources from Workshop 31.
 

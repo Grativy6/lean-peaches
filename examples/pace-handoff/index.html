@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the pace change? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--night:#0b3633;--hot:#ffb778;--cool:#a6eadd;--a:#e3e8ff;--fruit:#ffbb83;--grey:#546760;--mono:ui-monospace,Consolas,monospace}
+main{width:min(94%,1120px);margin-top:8px}
+header{border-bottom:1px solid var(--line)}
+header b{color:var(--leaf);display:flex;align-items:center;gap:10px;letter-spacing:.14em}
+.logo{width:25px;height:23px;border-radius:44% 56% 60% 40% / 44% 40% 60% 56%;background:#eb9957;position:relative;box-shadow:inset -6px -3px 0 #cc673a}
+.logo:before{content:"";position:absolute;top:-7px;left:13px;width:12px;height:7px;border-radius:90% 0;background:#28705e}
+h1{font-size:clamp(40px,5.2vw,64px);margin:16px 0 9px}
+h2{font-size:27px}h3{font-size:24px}
+.intro{font-size:17px;max-width:86ch}
+
+header a,footer a{font-weight:650;text-decoration-thickness:1px}
+nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+body{background:#f7f5ed}
+p{line-height:1.48}
+summary{cursor:pointer;font-weight:680;color:#275144}
+details{font-size:15px}
+details p{margin:9px 0}
+section{scroll-margin:12px}
+input[type=range]{width:100%;padding:0;min-height:35px;accent-color:#267963}
+select{font:625 14px system-ui;min-height:39px;padding:5px 9px}
+label{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:610;flex-wrap:wrap}
+h2{font-size:clamp(25px,3vw,34px);margin-top:3px}
+h3{font-size:22px}
+.muted,.caption{font-size:13.5px;color:var(--muted)}
+.eyebrow{color:#92502b;letter-spacing:.125em}
+strong{font-weight:690}
+output,.num{font-variant-numeric:tabular-nums}
+.dark{background:var(--night);color:var(--paper);border-color:transparent}
+.dark p{color:#c0dbd3}
+.dark small{color:#a0ddce}
+.dark a{color:#b2e2d8}
+.dark output{color:#ffcc99}
+.cols{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:17px}
+.cols>.panel{margin:0}
+.cardtitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+mark{background:#ffebcf;color:#803b17;padding:1px 4px;border-radius:4px}
+.short{margin:10px 0}
+.soft{color:#1b5b48;background:#e7f1e8;border-left:3px solid #31927a;padding:12px 14px;font-size:15px;line-height:1.43;border-radius:0 8px 8px 0}
+.soft.bad{color:#713d21;background:#ffebd5;border-color:#d57c3d}
+.big{font:500 clamp(35px,4.4vw,57px)/1 Georgia,serif;letter-spacing:-.03em}
+.number{font:500 29px/1.15 Georgia,serif;color:#196451}
+.barhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.mono{font-family:var(--mono)}
+main{padding-bottom:15px}
+svg text{font-variant-numeric:tabular-nums}
+@media(max-width:780px){
+  main{width:min(94%,620px)}.cols{grid-template-columns:1fr;gap:10px}
+  h1{font-size:clamp(36px,8.4vw,52px)}.intro{font-size:16px}
+  .panel{padding:16px}.tools button{font-size:13px}
+}
+@media(max-width:420px){
+  header{font-size:13px}nav{gap:12px}
+  .panel{padding:13px}.tools button{padding:7px 9px;min-height:38px}
+  .soft{font-size:14px}.big{font-size:36px}
+}
+.intro{max-width:78ch}
+.pickrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pickrow label{flex-direction:column;align-items:start;gap:3px}
+#tests{display:flex;flex:1;align-items:stretch;flex-wrap:wrap;gap:7px}
+#tests button{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:start;gap:2px 11px;border-radius:13px;font-weight:520;border:1px solid #b8c8bd;padding:9px 13px;flex:1;min-width:125px;text-align:left}
+#tests b{grid-row:1/3;font:500 31px/1 Georgia,serif}
+#tests span{font-size:14px;font-weight:700}
+#tests em{font:400 13px system-ui}
+#tests button[aria-pressed=true]{background:#ffead7;color:#793b19;border-color:#c47d51;box-shadow:inset 0 -3px #dd935d}
+.top{margin:16px 0 17px}.top h1{margin-top:10px}
+.gaze{display:grid;gap:16px;align-content:space-between}
+.ratio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;padding:0 1%}
+.ratio>div{padding:9px 0;text-align:center}
+.ratio small{display:block;margin-bottom:12px;letter-spacing:.1em}
+.ratio em{font-size:28px;font-style:normal;color:#9fccc5}
+#old{color:var(--cool)}
+#verdict{font-size:22px;color:#ffe2bc}
+#track{width:100%;display:block;overflow:visible;margin:10px 0}
+.row-rate{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pick{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+h2 small{font:630 14px system-ui;letter-spacing:0;text-transform:none}
+#all{margin-bottom:0}
+.ruler{border:1px solid #c9dcd0;background:#f0f6ee;border-radius:10px}
+#scale{display:block;width:100%;overflow:visible;margin:5px 0 9px}
+#equal{font-size:14px}
+#gauge{font-size:16px}
+#keys{margin:10px 0;gap:6px}
+#keys button{min-height:34px;padding:6px 10px}
+#q{margin-bottom:0}
+.panel .intro{font-size:15px}
+#charts{display:grid;gap:16px;grid-template-columns:1.18fr 1fr}
+#loads{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));align-items:end;gap:clamp(1px,.5vw,7px);height:145px;margin-top:13px}
+#loads span{display:grid;justify-items:center;grid-template-rows:1fr 21px;align-items:end;height:100%;font-size:12px;font-weight:590}
+#loads b{width:100%;display:flex;flex-direction:column;justify-content:flex-start;border-radius:5px 5px 0 0;position:relative;min-height:3px;background:#257362}
+#loads i{position:absolute;top:-21px;width:100%;text-align:center;color:#143a34;font:650 13px system-ui}
+#loads b.fixed{background:#c36831}
+#loads b.empty{background:#c7d5ca}
+#loads b.empty i{color:#667971;font-weight:450}
+#loads p{font:500 12px system-ui;color:#38544c}
+.under{margin-top:19px}
+.faded{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px}
+.modes{margin:11px 0}.modes>button{flex:auto}
+#binTrack{margin:6px 0 10px}
+#qline{font-size:14px}
+#binInfo{font:500 18px/1.2 Georgia,serif;color:#1d5349}
+#details{display:flex;gap:11px;align-items:center}
+#quick{margin-top:13px}
+#guard{color:#203e39;font-weight:650;font-size:15px}
+#labels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+@media(max-width:950px){
+  #tests button{min-width:27%;grid-template-columns:auto 1fr;padding:8px}
+  #tests em{display:none}#tests b{grid-row:1}
+  #tests span{font-size:13px}
+}
+@media(max-width:780px){
+  #charts{grid-template-columns:1fr}
+  .pickrow{flex-direction:column;align-items:stretch;gap:7px}
+  .pickrow label{flex-direction:row;align-items:center}.top{margin:8px 0 15px}
+  #tests button{grid-template-columns:1fr;gap:4px;text-align:center;align-content:center}
+  #tests span{font-size:12px}#tests b{font-size:26px}
+  .ratio{padding:0}#loads{margin-top:22px}
+  .gaze{gap:9px}
+}
+@media(max-width:430px){
+  #loads p{font-size:10px}#loads i{font-size:11px}
+  #tests{gap:4px}#tests button{padding:6px 2px;min-width:28%}
+  #tests span{font-size:11px}#binInfo{font-size:16px}
+  .ratio small{font-size:10px}
+}
+#engine .engineRow{display:grid;grid-template-columns:1fr 1.22fr;gap:18px;align-items:center;margin-top:10px}
+#moves{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#moves td,#moves th{padding:8px 10px;text-align:left;border-bottom:1px solid #d6e0d4}
+#moves th{font-size:13px;color:#46625c;font-weight:650}
+#moves tr.hot{background:#e7f4e9;font-weight:640}
+#moves td:last-child,#moves th:last-child{text-align:right;overflow-wrap:anywhere}
+#seeds{margin:7px 0 14px}
+#running{display:flex;align-items:baseline;gap:12px;background:#103935;color:#e1eddf;border-radius:12px;padding:13px 18px}
+#running>div{display:flex;flex-direction:column;gap:7px;flex:1}
+#running output{font:500 34px/1 Georgia,serif;color:#ffc384}
+#running span{font-size:14px}
+@media(max-width:780px){#engine .engineRow{grid-template-columns:1fr;gap:7px}#seeds button{flex:auto}}
+@media(max-width:460px){#moves td,#moves th{padding:7px 5px;font-size:13px}#moves{table-layout:fixed}#moves th:first-child{width:42px}#moves th:last-child{width:43%}}
+#originReadings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#originReadings output{display:block;color:inherit;font:500 clamp(25px,3.8vw,39px)/1.1 Georgia,serif;padding:10px 0}
+@media(max-width:580px){#originReadings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b><i class="logo" aria-hidden="true"></i> Lean PEACHES</b>
+  <nav><a href="../ring-handoff/index.html">Ring reader</a><a href="../hidden-rings/index.html">Memory lab</a><a href="README.md">Proof guide</a></nav>
+</header>
+<section class="top">
+  <h1>Did the pace change?</h1>
+  <p class="intro">One clock counts changes. The other dates the latest one. Divide the count by the date. A hold leaves this pace alone. Can a real change also leave it alone?</p>
+</section>
+<div class="pickrow">
+  <label>Observed turns<select id="turns" aria-label="Observed turns"></select></label>
+  <div id="tests" role="group" aria-label="Test a candidate final gap"></div>
+</div>
+<div class="cols">
+  <section class="panel dark gaze">
+    <div class="cardtitle"><small id="eyed">Two clocks</small><output id="difference"></output></div>
+    <div class="ratio">
+      <div><small>Before</small><output class="big" id="old"></output></div>
+      <em aria-hidden="true" id="arrow">→</em>
+      <div><small>After</small><output class="big" id="now"></output></div>
+    </div>
+    <div>
+      <svg id="track" role="img" aria-label="Illustrative chronological gaps"></svg>
+      <p class="caption" id="path"></p>
+    </div>
+    <div><h3 id="verdict"></h3><p class="short" id="why"></p></div>
+  </section>
+  <section class="panel pick">
+    <div>
+      <small class="eyebrow">The last step</small>
+      <h2 id="answer"></h2>
+      <p id="reason"></p>
+    </div>
+    <div id="choose">
+      <label>Old reading<select id="pair" aria-label="Select a previous pair of readings"></select></label>
+      <p id="all" class="short fine"></p>
+    </div>
+    <div class="soft" id="bill" aria-live="polite"></div>
+    <details><summary>What earned a stop?</summary>
+    <p>Count the starting turn. After T turns you have T − 1 gaps. Each earlier count needs a possible finish with a previous change, a hold and a final change. One all-change past forces a spare gap.</p>
+    <p>We ask every such change to alter the pace. Keep one all-quiet case alive too. Under the clock law, the smallest whole population for a finish at H is 2 raised to H − 1, plus one. This cost grows with H. Spending exactly that minimum forces all later gaps to hold.</p>
+    <p>These are added observer and budget rules. The old clocks alone allow many stopping times.</p>
+    </details>
+  </section>
+</div>
+<section class="panel" id="engine">
+ <div class="cardtitle"><small class="eyebrow" id="onTitle">The forward clock</small><a class="fine" href="PaceEngine.lean">Read the stop proof</a></div>
+ <h2>Can it stop without being told when?</h2>
+ <p>Pick the fraction that changes at gap 1. The clock remembers the table after the starting turns above. It receives no deadline or case count. Follow the amount paid by one old pattern, then change the first payment.</p>
+ <div class="engineRow">
+  <div>
+   <p class="caption">First payment</p>
+   <div class="tools" id="seeds" role="group" aria-label="Initial fraction"></div>
+   <div id="running" aria-live="polite">
+    <div><output id="finalGap"></output><span>Last change</span></div>
+    <div><output id="rest"></output><span>Left quiet</span></div>
+   </div>
+  </div>
+  <div>
+    <table id="moves">
+    <thead><tr><th>Gap</th><th>Decision</th><th>Amount per pattern</th></tr></thead>
+    <tbody></tbody>
+    </table>
+  </div>
+ </div>
+ <details class="faded"><summary>How it works</summary>
+ <p>Watch the population, using its two-clock table. Row one holds the pattern that changed at gap 1 and has held ever since. Before the mark, pay half that pattern’s current weight per old pattern.</p>
+ <p>Once a fresh one-change date appears, take the latest such date and try the next gap. If every eligible pace would move, pay the full row-one weight now. Otherwise pay half. When row one is empty, no further release is possible. This chooses the time with a specific rule. It does not minimize the population.</p>
+ <p>The first payment x determines the quiet amount 1 − 2x. At x = 1/2 no quiet case remains. This instrument allows that endpoint. The earlier minimum-population comparison requires the quiet case.</p>
+ </details>
+</section>
+<section class="panel" id="origin">
+ <div class="cardtitle"><small class="eyebrow">Same flags · different origins</small><a class="fine" href="Duration.lean">Check the join rule</a></div>
+ <h2>Do we count the starting turn?</h2>
+ <p>Keep the observed past fixed. Count elapsed gaps on the left and include the starting turn on the right. A change at gap 9 and another at the selected finish let us compare the two clocks directly.</p>
+ <div class="tools short" id="originKeys" role="group" aria-label="Last change">
+   <button id="trial18">Finish at 18</button><button id="trial19">Finish at 19</button>
+ </div>
+ <div class="cols" id="originReadings">
+   <div class="soft" id="meter0"><strong>Elapsed gaps</strong><output id="zeroLabel"></output><span id="zeroMiss"></span></div>
+   <div class="soft" id="meter1"><strong>Turns including the start</strong><output id="oneLabel"></output><span id="oneMiss"></span></div>
+ </div>
+ <p class="short" id="both"></p>
+ <details class="faded"><summary>Why use gaps for a duration?</summary>
+ <p>Join a stretch of nine gaps to another nine. The duration is eighteen gaps. Each stretch has ten turns, but the two stretches share one turn. Charging it twice gives twenty instead of nineteen. An additive duration with positive units must be proportional to elapsed gaps. Any such unit gives the same pace test.</p>
+ </details>
+</section>
+<section class="panel" id="instrument">
+  <div class="cardtitle"><small class="eyebrow">Gap 19 · precision</small><a class="fine" href="BinTrial.lean">Read the Lean tests</a></div>
+  <h2>Can a finer dial miss a change?</h2>
+  <p>The display has equal bins from 0 to 1. Compare all 170 eligible transitions at gap 19. A miss puts the old and new rates in the same bin. Try 165, then 166.</p>
+  <div id="charts">
+    <div>
+      <div class="row-rate short">
+        <label for="q">Number of bins</label><output class="number" id="qout"></output>
+      </div>
+      <input type="range" min="1" max="512" value="256" id="q" aria-label="Number of equal bins">
+      <div id="labels"><span>1 bin</span><span>512 bins</span></div>
+      <div class="tools" id="keys" role="group" aria-label="Bin presets"></div>
+      <div class="soft" id="miss" aria-live="polite"></div>
+    </div>
+    <div>
+      <div class="row-rate short"><strong id="gauge"></strong><span id="qline"></span></div>
+      <div class="ruler"><svg id="scale" role="img" aria-label="Magnified rate scale"></svg></div>
+      <p id="equal"></p>
+    </div>
+  </div>
+  <details class="faded"><summary>What do six, eight and nine bits buy?</summary>
+  <p>The first successful equal dial uses 165 bins. You can label those with eight bits. Use all 256 bins on an eight-bit dial and one pair collides. Among powers of two, 512 is the first success. Every count from 325 on also works.</p>
+  <p>If boundaries can move, 35 ordered levels suffice and are necessary. They fit in six bits. That reader gives a separate level to each exact arrival rate. It needs to know the candidate deadline and must recognize equality exactly.</p>
+  <p>A different observer gets one noisy pace and knows the deadline. The error must be strictly below 1/684. At that boundary the old 17/18 and new 18/19 can both appear as 647/684.</p>
+  </details>
+</section>
+<section class="panel">
+  <div class="cardtitle"><small class="eyebrow">Gap 19 · seventeen cases</small><a class="fine" href="FrozenPrice.lean">Read the minimum proof</a></div>
+  <h2>How many different histories are left?</h2>
+  <p>The closest change goes from 17/18 to 18/19. Seventeen cases must pay for it. Each has a single hold at one of the first 17 gaps. Preserve the weight of every individual history through the gap you choose. Then pack those cases into as few histories as possible.</p>
+  <div class="row-rate under"><label for="freeze">Protect each history through gap <output class="number" id="frozen"></output></label><strong id="left"></strong></div>
+  <input id="freeze" type="range" min="2" max="18" value="16" aria-label="Last protected gap">
+  <div class="tools" id="quick" role="group" aria-label="Protected history presets"></div>
+  <div id="loads" role="img"></div>
+  <p class="caption">The number below each bar is the gap that held. Bar heights share a scale within each setting.</p>
+  <p class="short" id="guard" aria-live="polite"></p>
+  <p class="fine">Both clock totals agree at every time. The amber case always has to stay put. Treating all seventeen cases as different histories requires more evidence.</p>
+</section>
+<footer><span>Local experiment · 19 December 2026</span><nav><a href="Pace.lean">Rules</a><a href="PaceTrial.lean">Direct check</a><a href="instruments.py">Replay in Python</a></nav></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const text=(id,value)=>{$(id).textContent=value}
+const button=(label,fn)=>{const x=document.createElement('button');x.textContent=label;x.type='button';x.onclick=fn;return x}
+const num=x=>Number(x).toLocaleString('en-US')
+const gcd=(u,v)=>v?gcd(v,u%v):u
+function frac(n,d){
+ const g=gcd(n,d)
+ return n===0?'0':n/g+'/'+d/g
+}
+function test(h){
+ const rows=[]
+ for(let f=1;f<h-1;f++)for(let r=f;r<h;r++){
+  rows.push({h,r,f,delta:(f+1)*r-f*h,den:r*h})
+ }
+ rows.sort((a,b)=>Math.abs(a.delta)*b.den-Math.abs(b.delta)*a.den || a.f-b.f || a.r-b.r)
+ return rows
+}
+function search(turns){
+ const attempts=[]
+ let h=turns
+ do{
+  const rows=test(h)
+  const ties=rows.filter(a=>a.delta===0).length
+  attempts.push({h,rows,ties})
+  if(h>turns&&!ties)break
+  h++
+ }while(h<100)
+ return attempts
+}
+function bin(q,f,r){return Math.min(q-1,Math.floor(q*f/r))}
+const target=test(19)
+function misses(q){
+ return target.filter(a=>bin(q,a.f,a.r)===bin(q,a.f+1,19))
+}
+function loadCases(k){
+ const size=2**(18-k)
+ return Array.from({length:17},(_,i)=>i===16?1:Math.max(0,Math.min(size,16-size*i)))
+}
+function sv(id,h,w=520){
+ const svg=$(id)
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ svg.replaceChildren()
+ return (tag,attr,str)=>{
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attr))node.setAttribute(k,String(v))
+  if(str!==undefined)node.textContent=str
+  svg.append(node)
+  return node
+ }
+}
+let series,turns,focus
+function lineContent(h,row){
+ const scale=$('track').clientWidth<380?340:500
+ const event=sv('track',112,scale)
+ const margin=16, pitch=(scale-2*margin)/(h-1)
+ const spot=i=>margin+pitch*(i-1)
+ const detailed=h<=(scale<400?22:28)
+ const pattern=Array.from({length:h},(_,i)=>!row||i===h-1||i+1===row.r||i<row.f-1)
+ if(row&&row.delta===0){
+    const d=h/(row.f+1)
+    for(let i=1;i<h;i++)pattern[i-1]=(i%d===0)
+ }
+ const r=row?row.r:h-1
+ const plus='#ffbf88',old='#9be4d5'
+ event('line',{x1:margin,x2:scale-margin,y1:68,y2:68,stroke:'#59897e','stroke-width':1})
+ for(let i=1;i<=h;i++){
+  const x=spot(i),y=i===h?18:i===r?27:43
+  const on=pattern[i-1],col=i===h?plus:old
+  if(on){
+   event('line',{x1:x,x2:x,y1:68,y2:y,stroke:col,'stroke-width':Math.max(1.6,Math.min(4,.22*pitch)),'stroke-linecap':'round'})
+  }
+  event('circle',{cx:x,cy:on?y:68,r:Math.max(2,Math.min(.3*pitch,5)),fill:on?col:'#0b3633',stroke:col,'stroke-width':1.4})
+  if(detailed||i===h||i===1||((i%5===0)&&(h-i)*pitch>23)){
+   event('text',{x,y:94,fill:i===h?plus:'#d1e2d8','text-anchor':'middle','font-size':detailed?12:11},i)
+  }
+ }
+ $('track').setAttribute('aria-label','Changes at gaps '+pattern.flatMap((x,i)=>x?[i+1]:[]).join(', ')+'. Other gaps hold.')
+ text('path','One possible history. Tall marks are the last two changes. A hollow dot is a hold.')
+}
+function draw(){
+ const {h,rows,ties}=focus, room=h>turns
+ const current=room?rows[+$('pair').value]:null
+ text('eyed','At gap '+h+' · '+turns+' observed turns')
+ text('old',room?current.f+'/'+current.r:(h-1)+'/'+(h-1))
+ text('now',room?(current.f+1)+'/'+h:h+'/'+h)
+ lineContent(h,current)
+ if(!room){
+   text('difference','All changes')
+   text('arrow','=')
+   text('verdict','No room for a hold')
+   text('why','A past made entirely of changes still needs a hold and a final change. Only one gap remains.')
+ }else{
+   text('difference','Distance  '+frac(Math.abs(current.delta),current.den))
+   text('arrow',current.delta>0?'↗':current.delta<0?'↘':'=')
+   text('verdict',current.delta===0?'A change the pace reader misses':current.delta>0?'The pace rises':'The pace falls')
+   text('why',current.delta===0?'The count and the date both move, but the two fractions agree. A hold would have looked the same on this dial.':'The exact rates differ. A hold would have kept the old rate. The cross products differ by '+Math.abs(current.delta)+'.')
+ }
+ text('answer',!room?'Too soon':ties?'A silent change fits':'Every change shows')
+ text('reason',!room?'After '+turns+' turns, '+(turns-1)+' gaps have already happened. Every past needs a possible mixed finish.':
+   'Of '+num(rows.length)+' eligible pairs of readings, '+(ties?num(ties)+' can leave the pace unchanged.':'none leave the pace unchanged.'))
+ $('choose').hidden=!room
+ if(room)text('all','Old count / last change date. Sorted by the absolute size of the pace change.')
+ const win=series.at(-1).h
+ $('bill').classList.toggle('bad',!room||!!ties)
+ text('bill','First qualifying gap '+win+'. The minimum is '+((1n<<BigInt(win-1))+1n).toLocaleString('en-US')+' whole cases. One stays quiet forever.')
+}
+function choose(i){
+ focus=series[i]
+ const parent=$('tests')
+ for(const [j,b] of [...parent.children].entries())b.setAttribute('aria-pressed',i===j?'true':'false')
+ $('pair').replaceChildren()
+ for(const [n,p] of focus.rows.entries())$('pair').add(new Option(p.f+' / '+p.r+'  '+(p.delta===0?'· silent':n===0?'· closest':''),n))
+ draw()
+}
+function prepare(initial=false){
+ turns=+$('turns').value
+ series=search(turns)
+ $('tests').replaceChildren(...series.map((p,i)=>{
+  const b=button('',()=>choose(i))
+  for(const [tag,v] of [['b',p.h],['span',!i?'No room':p.ties?'Same pace':'All visible'],['em',!i?'One slot short':p.ties?p.ties+' missed':'First success']]){
+    const t=document.createElement(tag)
+    t.textContent=v;b.append(t)
+  }
+  b.setAttribute('aria-label','Gap '+p.h+', '+b.children[1].textContent)
+  return b
+ }))
+ choose(initial?1:series.length-1)
+ pay()
+}
+
+function inspectBins(){
+ const q=+$('q').value,z=misses(q),x=z[0]||target[0]
+ const before=bin(q,x.f,x.r),after=bin(q,x.f+1,19)
+ text('qout',q)
+ for(const b of $('keys').children)b.setAttribute('aria-pressed',String(+b.textContent===q))
+ text('miss',z.length?z.length+' of 170 transitions missed. '+(q===256?'The old and new rates both land in bin 80.':q===166?'Try removing one bin.':'The scale shows the closest missed pair.'):'All 170 changes register. '+(q===165?'This is the first working equal-bin count.':q>=325?'Every higher count also works.':'Some finer dials miss a change.'))
+ $('miss').classList.toggle('bad',!!z.length)
+ text('gauge',x.f+'/'+x.r+'  →  '+(x.f+1)+'/19')
+ text('qline','Bin '+before+' → '+after)
+ const W=$('scale').clientWidth<370?320:435, S=sv('scale',130,W)
+ const lo=Math.max(0,Math.min(before,after)-1),hi=Math.min(q,Math.max(before,after)+2)
+ const unit=(W-24)/(hi-lo),pos=v=>12+(v-lo)*unit
+ const wide=unit>=27
+ for(let i=lo;i<hi;i++){
+    const hit=i===before||i===after
+    S('rect',{x:pos(i),y:53,width:unit,height:33,fill:hit?(before===after?'#ffe0b9':i===before?'#bde5d9':'#f8cea2'):'#fffef8',stroke:'#708a7d','stroke-width':.8})
+    if(wide)S('text',{x:pos(i+.5),y:74,'text-anchor':'middle','font-size':13,'font-weight':hit?660:430,fill:'#284f49'},i)
+ }
+ for(const [a,name,y,y1,y2,c] of [[q*x.f/x.r,'Before',18,26,53,'#115c50'],[q*(x.f+1)/19,'After',118,105,86,'#913a1c']]){
+   S('path',{d:'M '+pos(a)+' '+y1+' V '+y2,stroke:c,'stroke-width':2.6})
+   S('circle',{cx:pos(a),cy:y2,r:4.1,fill:c})
+   S('text',{x:Math.min(W-39,Math.max(38,pos(a))),y,'text-anchor':'middle','font-size':14,fill:c,'font-weight':680},name)
+ }
+ text('equal','The scale shows '+(hi-lo)+' of '+q+' bins. Boundaries belong to the bin on their right. The last bin includes 1.')
+ $('scale').setAttribute('aria-label','Old bin '+before+' and new bin '+after+' out of '+q+' bins numbered from zero.')
+}
+function fill(){
+ const k=+$('freeze').value,t=loadCases(k),top=Math.max(...t)
+ const nr=t.filter(x=>x).length
+ text('frozen',k)
+ text('left',nr+' histories · 17 cases')
+ for(const b of $('quick').children)b.setAttribute('aria-pressed',String(+b.textContent===k))
+ $('loads').replaceChildren(...t.map((v,i)=>{
+    const a=document.createElement('span'),b=document.createElement('b'),z=document.createElement('i'),c=document.createElement('p')
+    b.style.height=v?(76*v/top)+'%':'3px'
+    b.className=i===16?'fixed':v?'':'empty'
+    z.textContent=v;c.textContent=i+1;b.append(z);a.append(b,c)
+    a.title='Hold at gap '+(i+1)+' carried '+v+' of 17 cases.'
+    return a
+ }))
+ $('loads').setAttribute('aria-label','Cases for hold positions 1 through 17 are '+t.join(', ')+'.')
+ text('guard',k===18?'Every earlier history is protected through 18. Each of the seventeen has to carry exactly one case.':
+    'One case is pinned at 17. Each other history has at most '+num(2**(18-k))+' available. It takes '+(nr-1)+' more '+(nr===2?'history':'histories')+' to carry the other sixteen.')
+}
+for(let t=2;t<=49;t++)$('turns').add(new Option(t+' turns',t))
+$('turns').value=17
+$('turns').onchange=()=>prepare()
+$('pair').onchange=draw
+for(const t of [165,166,256,257,324,325,512])$('keys').append(button(t,()=>{$('q').value=t;inspectBins()}))
+for(const k of [14,15,16,17,18])$('quick').append(button(k,()=>{$('freeze').value=k;fill()}))
+$('q').oninput=inspectBins
+$('freeze').oninput=fill
+// Positive values are counted in a single common denominator.
+// A half step doubles that denominator. No deadline search appears here.
+function ahead(turns,denominator){
+ let den=BigInt(denominator),old=null,rows=[den-1n,1n]
+ const moves=[]
+ for(let step=1;step<=128;step++){
+   const active=rows.flatMap((v,i)=>v&&i?[i]:[])
+   if(step===turns-1)old=new Set(active)
+   const latest=active.at(-1)
+   let mode='before'
+   if(!rows[1])mode='empty'
+   else if(old){
+     if(active.every(x=>old.has(x)))mode='wait'
+     else{
+       mode='full'
+       for(const r of active){
+         for(let f=1;f<=r&&f<latest;f++){
+            if(f*(latest+1)===(f+1)*r)mode='tie'
+         }
+       }
+     }
+   }
+   const share=rows[1]
+   if(mode!=='full'&&mode!=='empty'){
+      den*=2n;rows=rows.map(v=>v*2n)
+   }
+   if(old)moves.push([step+1,mode,share?'1/'+den:'0'])
+   rows=rows.map(v=>v-share)
+   if(rows.some(v=>v<0n))throw Error('Unpaid row')
+   rows.push(share)
+   if(mode==='empty'){
+     const g=gcd(den,rows[0])
+     return {h:step,quiet:rows[0]?(rows[0]/g)+'/'+(den/g):'0',moves}
+   }
+ }
+ throw Error('Outside the tested range')
+}
+let seed=4
+function pay(){
+ const result=ahead(turns,seed)
+ text('onTitle','Forward run · '+turns+' observed turns')
+ text('finalGap',result.h)
+ text('rest',result.quiet)
+ const body=$('moves').tBodies[0]
+ body.replaceChildren()
+ const title={empty:'Row one empty',tie:'Same pace · half',wait:'Wait · half',full:'All visible · full'}
+ for(const [k,name,x] of result.moves){
+    const tr=body.insertRow()
+    if(name==='full')tr.className='hot'
+    for(const item of [k,title[name],x])tr.insertCell().textContent=item
+ }
+ for(const b of $('seeds').children)b.setAttribute('aria-pressed',String(+b.value===seed))
+}
+for(const n of [8,4,3,2]){
+ const b=button('1/'+n,()=>{seed=n;pay()})
+ b.value=n
+ $('seeds').append(b)
+}
+function compareOrigins(H){
+ for(const c of [0,1]){
+   const stem=c?'one':'zero',same=2*(9+c)===H+c
+   const count=test(H).filter(a=>a.f*(a.h+c)===(a.f+1)*(a.r+c)).length
+   text(stem+'Label','1/'+(9+c)+(same?' = ':' ≠ ')+'2/'+(H+c))
+   text(stem+'Miss',count?count+' previous pairs miss the change.':'Every eligible change shows.')
+   $('meter'+c).classList.toggle('bad',!!count)
+   $('trial'+(18+c)).setAttribute('aria-pressed',String(18+c===H))
+ }
+ text('both','At gap '+H+', the '+(H===18?'turn':'gap')+' reader catches every change by itself. The two readers can never both pass alone at the same eligible finish. Together they catch every event.')
+}
+$('trial18').onclick=()=>compareOrigins(18)
+$('trial19').onclick=()=>compareOrigins(19)
+compareOrigins(18)
+prepare(true)
+inspectBins()
+fill()
+window.addEventListener('resize',()=>{draw();inspectBins()})
+</script>
+</body>
+</html>

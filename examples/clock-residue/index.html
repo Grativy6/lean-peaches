@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which histories count? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--fruit:#ffb881;--mint:#91e6bc;--pine:#0c3330;--mono:ui-monospace,Consolas,monospace}
+main{width:min(94%,1060px);margin:12px auto 32px}
+h1{font-size:clamp(37px,5.4vw,59px);margin:18px 0 10px}
+h2{font-size:28px}header b{color:var(--leaf)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:25px;height:23px;border-radius:44% 56% 60% 40% / 44% 40% 60% 56%;background:#eb9957;position:relative;box-shadow:inset -6px -3px 0 #cc673a}
+.logo:before{content:"";position:absolute;top:-7px;left:13px;width:12px;height:7px;border-radius:90% 0;background:#28705e}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin:18px 0;align-items:stretch}
+.view .panel{margin:0;min-width:0}
+.dial{background:var(--pine);color:#fff7df;border:0;padding:18px 21px 15px}
+.sides{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px}
+.dial small{color:#bcead1;letter-spacing:.1em;font-size:12px}
+.plane{position:relative;--margin:21px;max-width:535px;margin:6px auto}
+#points{display:grid;grid-template-columns:repeat(17,1fr);grid-template-rows:repeat(17,1fr);gap:2px;aspect-ratio:1;padding:1px;margin-left:var(--margin)}
+#points button{display:grid;place-items:center;min-height:0;padding:0;border:0;background:none;border-radius:5px;color:#a5cebc}
+#points button:before{content:"";width:65%;aspect-ratio:1;display:block;border-radius:50%;background:#538779;box-shadow:inset 0 -1px 0 #75ac96}
+#points button.match{background:#285948}
+#points button.match:before{background:var(--mint);box-shadow:0 0 8px rgba(101,219,162,.35);width:74%}
+#points button.selected:before{background:var(--fruit);outline:2px solid #fff9df;outline-offset:1px;box-shadow:none}
+#points button[data-id="0"]:before{border-radius:3px}
+#points button:hover:before{background:#fff3ce}
+#points button:focus-visible{outline-color:var(--fruit);outline-offset:0}
+#ylabel{position:absolute;left:0;top:0;bottom:0;display:grid;grid-template-rows:repeat(17,1fr);text-align:right;width:calc(var(--margin) - 4px);align-items:center}
+#xlabel{display:grid;grid-template-columns:repeat(17,1fr);gap:2px;margin-left:var(--margin);text-align:center}
+#ylabel,#xlabel{font:500 11px/1 var(--mono);color:#b6d4ca}
+.inset{position:absolute;top:8%;left:14%;max-width:35%;pointer-events:none}
+.inset strong{display:block;font:500 clamp(48px,8vw,92px)/1 Georgia,serif;letter-spacing:-.04em;color:#ffeacf}
+.inset span{color:var(--mint);font-size:14px}
+#axis{margin:10px 0;text-align:right}
+.legend{border-top:1px solid #45736b;padding-top:10px;display:flex;gap:5px 16px;color:#d1e8e0;font-size:13px;flex-wrap:wrap}
+.legend i{height:10px;width:10px;display:inline-block;border-radius:50%;margin-right:5px;background:var(--fruit)}
+.legend .same{background:var(--mint)}.legend .square{border-radius:2px;background:#72a999}
+.dropdown{display:grid;gap:6px}
+select{width:100%;font-size:15px}
+#hintbox{display:flex;align-items:center;gap:9px;font-size:14px}
+input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--leaf);margin:1px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.scores div{background:#ebf3ea;padding:10px;border-radius:10px}
+.scores b{display:block;font:500 38px/1.1 Georgia,serif;color:var(--ink)}
+.scores span{font-size:13px;color:#33534d}
+.stamp{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-block:1px solid var(--line);padding:11px 0;font-size:14px}
+.stamp b{display:block;font:570 22px/1.3 var(--mono)}
+#record{color:#9e4a20;font:650 16px var(--mono);overflow-wrap:anywhere}
+#choices{font-size:14px;margin-top:6px}
+#hinted{font-size:13px;color:var(--muted)}
+#explain{font-size:15px;line-height:1.4}
+#why p{margin:8px 0}
+#message{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:5px;margin:16px 0 10px}
+.pulse{background:#e2ece0;color:#14493a;border:1px solid #bdcfc0;border-radius:9px;font:560 18px var(--mono);text-align:center;padding:10px 0 8px;position:relative}
+.pulse span{display:block;font-size:12px;color:#3c6358;margin-top:7px}
+.pulse.b{background:#eae2eb;color:#64405e;border-color:#d1c1cf}
+.pulse.b span{color:#58465b}
+.pulse.last{background:#ffd6ae;border-color:#b15624;color:#6d2e11}
+.pulse.flip:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);position:absolute;top:-5px;left:calc(50% - 4px)}
+sub{font-size:70%}
+details p{font-size:15px}
+summary{cursor:pointer;font-weight:660}
+.tools button{padding:8px 12px;font-size:14px;min-height:38px}
+#match{background:var(--leaf);color:white}
+#match:disabled{background:#547a72}
+@media(max-width:900px){.view{grid-template-columns:1fr 1fr}.inset strong{font-size:62px}.dial{padding:13px}.inset span{font-size:13px}.sides{padding:14px}.tools button{font-size:13px}.scores{margin:9px 0}.scores b{font-size:32px}.scores span{font-size:12px}.legend{font-size:12px}}
+@media(max-width:780px){main{width:min(94%,590px)}.view{grid-template-columns:1fr}.plane{max-width:520px}.inset strong{font-size:clamp(44px,13vw,78px)}#message{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:10px}.scores div{padding:10px}.stamp b{font-size:20px}.sides{gap:14px}.brand b{font-size:11px}.pulse{font-size:16px}}
+@media(max-width:460px){.plane{--margin:17px}.dial{padding:13px 10px}.dial small{font-size:10px}.inset span{font-size:11px}#xlabel,#ylabel{font-size:10px}#points{gap:1px}#xlabel{gap:1px}.legend{gap:3px 11px}.tools button{padding:7px 9px}.scores div{padding:8px}.scores span{font-size:12px}header,footer{font-size:13px}.brand{gap:6px}.logo{width:19px;height:19px}.pulse{font-size:15px;padding:7px 0}.pulse span{font-size:10px}#message{gap:9px 3px}.stamp{font-size:13px}#record{font-size:14px}}
+.mass{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.mass output{font:560 16px var(--mono)}
+.mass .tools button{min-height:39px}
+.mass p{margin-top:6px;font-size:14px}
+@media(max-width:540px){.mass output{font-size:15px}}
+
+#points button:before{background:#2f5851;box-shadow:none;border:1px solid #538777;width:59%}
+#points button[data-pick="1"]:before{background:#99dfbd;border:1px solid #b9f9dd}
+#points button[data-pick="2"]:before{background:#ffb776;border:2px solid #ffeaca;width:78%}
+#points button:focus-visible{outline:1px solid #f7efd3}
+#points button:hover:before{background:#fff}
+.inset{max-width:40%}.inset strong{font-size:clamp(40px,6vw,72px)}
+#test{margin-top:13px}
+#answer{font:580 clamp(23px,4vw,32px)/1.4 var(--mono);color:#143931;letter-spacing:-.04em}
+#verdict{background:#fbe8d3;color:#73361e;border-radius:11px;padding:9px 11px;margin-top:6px;font-size:14px}
+#verdict[data-match="true"]{background:#d6f0db;color:#145135}
+#ratio,#about{font:520 14px/1.5 var(--mono);overflow-wrap:anywhere}
+#about{color:#dfebde;margin:12px 0 5px}
+.fraction{margin:12px 0;display:grid;gap:4px}
+.sides p{font-size:15px}
+#putback{color:#fff;background:#13594b}
+#points button{min-width:0}
+.legend .square{background:#2f5851;border:1px solid #7ca99d;border-radius:50%}
+@media(max-width:440px){.inset strong{font-size:42px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true"></span><b>Lean Peaches</b></div><a href="../address-privacy/clocks.html">The two clocks</a></header>
+<h1>Which histories count?</h1>
+<p>Keep 17 turns and a fixed last label. One clock counts changes. The other tells when the final run began. Try adding the fraction marked Yes to the 137 possible readings. Can you get the measured inverse fine-structure constant without choosing the sample to fit it?</p>
+<div class="view">
+<section class="panel dial">
+<small>Changes ↑</small>
+<div class="plane"><div class="inset"><strong id="chosen"></strong><span>of 137 dots kept</span></div>
+<div id="points" role="group" aria-label="Choose points with arrows and space or by clicking"></div><div id="ylabel"></div></div>
+<div id="xlabel"></div><div id="axis"><small>Start of final run →</small></div>
+<div class="legend"><span><i></i>Yes</span><span><i class="same"></i>Kept, no</span><span><i class="square"></i>Excluded</span></div>
+<p id="about"></p>
+</section>
+<section class="panel sides">
+<div>
+<small>Experiment</small>
+<div class="tools" id="test"><button id="diagonal">Clocks agree</button><button id="fitA">Fit A</button><button id="fitB">Fit B</button><button id="fit17">Fit 17</button></div>
+<p id="why" style="margin:9px 0 15px"></p>
+<label class="dropdown">Give equal weight to<select id="kind"><option value="2">Messages with two labels</option><option value="17">Messages with 17 labels</option><option value="0">The 137 dots</option></select></label>
+</div>
+<div>
+<div class="fraction"><small>137 + Yes / Kept</small><output id="answer" aria-live="polite"></output><div id="ratio"></div></div>
+<div id="verdict" role="status"></div>
+<p class="fine" style="margin-top:8px" id="signs"></p>
+<p class="fine" style="margin-top:8px">The <a href="https://physics.nist.gov/cgi-bin/cuu/Value?alphinv%7Csearch_for=atomnuc">CODATA 2022</a> comparison is 137.035999177 ± 0.000000021. We use one standard uncertainty as the test band.</p>
+</div>
+<div>
+<div class="tools"><button id="putback">Restore excluded dots</button><button id="none">Exclude all</button></div>
+<p style="margin-top:10px">Click a dot to cycle through excluded, kept and Yes. Restoring excluded dots counts them as No. Use the arrows to inspect neighboring readings.</p>
+</div>
+</section>
+</div>
+<section class="panel"><h2>What changed?</h2>
+<p>All three fits were chosen after seeing the target. Fits A and B keep just six dots. Restore the excluded messages or switch alphabets. The 137 readings stay exactly where they were.</p>
+<p style="margin-top:9px">With all binary messages kept, one extra Yes moves the fraction by at least 1/65,536. The measured band lies strictly between 2,359 and 2,360 such steps. Even a perfect choice of dots cannot bridge that gap.</p><p style="margin-top:9px">Fit 17 keeps every message with seventeen labels. Its Yes cells have to switch directions along both clocks. For example, follow the row with 13 changes from start 13 through start 16. Read the result in the panel as you edit a rule.</p></section>
+<footer><a href="README.md">Read the math</a><a href="Selection.lean">Inspect the fitted examples</a><a href="MAP.md">Replay</a></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const mk=(t,s)=>{const x=document.createElement(t);if(s!==undefined)x.textContent=s;return x}
+const bin=(n,k)=>{let b=1;for(let i=1;i<=k;i++)b=b*(n-i+1)/i;return b}
+const weights=(p,k)=>k?BigInt(p.b)*BigInt(k-1)**BigInt(p.f):1n
+const cells=[]
+const id=(r,f)=>r*(r-1)/2+f
+const types=['Excluded','Kept, no','Yes']
+let focus=0,source='diagonal'
+function describe(i){
+  focus=i
+  const p=cells[i],k=+el('kind').value
+  el('about').textContent='Start '+p.r+' · '+p.f+' changes · Weight '+weights(p,k).toLocaleString('en-US')
+}
+function keyboard(e,p){
+ let {r,f}=p
+ switch(e.key){
+  case 'Home':f=r=0;break
+  case 'End':f=r=16;break
+  case 'ArrowUp':f=Math.min(f+1,16);r=Math.max(r,f);break
+  case 'ArrowDown':f=Math.max(0,f-1);if(f===0)r=0;break
+  case 'ArrowRight':r=Math.min(16,r+1);f=Math.max(1,f);break
+  case 'ArrowLeft':r=Math.max(0,r-1);f=Math.min(r,f);break
+  default:return
+ }
+ e.preventDefault();cells[id(r,f)].x.focus()
+}
+for(let r=0;r<=16;r++)for(let f=r?1:0;f<=r;f++){
+ const x=mk('button'),i=cells.length
+ const p={x,r,f,b:r?bin(r-1,f-1):1,state:1}
+ cells.push(p)
+ x.style.gridColumn=r+1;x.style.gridRow=17-f;x.dataset.id=i
+ x.onclick=()=>{p.state=(p.state+1)%3;source='custom';describe(i);draw()}
+ x.onfocus=()=>{cells.forEach(c=>c.x.tabIndex=-1);x.tabIndex=0;describe(i)}
+ x.onmouseenter=()=>describe(i);x.onkeydown=e=>keyboard(e,p)
+ x.tabIndex=i?-1:0
+ el('points').append(x)
+}
+for(let i=0;i<=16;i++){el('xlabel').append(mk('span',i));el('ylabel').append(mk('span',16-i))}
+const allEight=[[15,15],[15,13],[14,14],[14,13],[16,11],[13,12],[15,10],[12,8]]
+const samples={
+ fitA:[[12,2],[12,4],[7,3],[12,5],[16,5],[15,7]],
+ fitB:[[14,2],[12,5],[7,4],[16,5],[16,12],[16,8]]
+}
+function mode(name){
+ source=name
+ for(const p of cells)p.state=name==='diagonal'?(p.r===p.f?2:1):0
+ if(samples[name])samples[name].forEach(([r,f],i)=>cells[id(r,f)].state=i<2?2:1)
+ if(samples[name])el('kind').value='2'
+ if(name==='fit17'){
+   el('kind').value='17'
+   for(const p of cells)p.state=1
+   for(const [r,f] of allEight)cells[id(r,f)].state=2
+ }
+ focus=name==='fit17'?id(15,13):samples[name]?id(...samples[name][0]):0
+ draw()
+}
+function draw(){
+ const k=+el('kind').value
+ let y=0n,d=0n,dots=0
+ for(const p of cells){
+  const w=weights(p,k)
+  if(p.state){d+=w;dots++}
+  if(p.state===2)y+=w
+  p.x.dataset.pick=p.state
+  p.x.title='Start '+p.r+', changes '+p.f+' · '+types[p.state]
+  p.x.setAttribute('aria-label',p.x.title)
+ }
+ el('chosen').textContent=dots
+ const exact=d>0n&&35999156n*d<=y*1000000000n&&y*1000000000n<=35999198n*d
+ el('ratio').textContent=y.toLocaleString('en-US')+' / '+d.toLocaleString('en-US')
+ const rounded=d?(y*1000000000000n+d/2n)/d:0n
+ el('answer').textContent=d?(137n+rounded/1000000000000n).toString()+'.'+(rounded%1000000000000n).toString().padStart(12,'0'):'No sample'
+ el('verdict').dataset.match=exact
+ el('verdict').textContent=!d?'Keep a dot to define a denominator.':exact?'In the comparison band. Check how this sample was selected.':(y*1000000000n<35999156n*d?'Below':'Above')+' the comparison band.'
+ for(const key of ['diagonal','fitA','fitB','fit17'])el(key).setAttribute('aria-pressed',source===key)
+ el('why').textContent=source==='diagonal'?'Yes means every change happened before every repeat. All histories count.':
+ source==='fit17'?'All dots count. These eight Yes cells were fitted with 17 labels.':samples[source]?'Target-informed control. Only six dots count and two of them give Yes.':'You set the sample and the rule.'
+ const compare=(axis)=>{
+    const byStart=axis==='r'
+    let up=false,down=false
+    for(const p of cells){
+      const q=byStart?p.r<16&&p.f?cells[id(p.r+1,p.f)]:null:p.f<p.r?cells[id(p.r,p.f+1)]:null
+      if(!q)continue
+      if(p.state<q.state)up=true
+      if(p.state>q.state)down=true
+    }
+    return up&&down?'both directions':up?'only rises':down?'only falls':'constant'
+ }
+ el('signs').textContent=dots===137?'Later start · '+compare('r')+'. More changes · '+compare('f')+'.':'Filtered sample. The full-sample bounds require all 137 dots.'
+ el('putback').disabled=dots===137
+ describe(focus)
+}
+for(const key of ['diagonal','fitA','fitB','fit17','none'])el(key).onclick=()=>mode(key)
+el('putback').onclick=()=>{cells.forEach(p=>{if(!p.state)p.state=1});source='custom';draw()}
+el('kind').onchange=draw
+mode('diagonal')
+</script>
+</body>
+</html>

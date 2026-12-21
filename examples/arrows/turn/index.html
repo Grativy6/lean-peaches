@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Turn the icosahedron · PEACHES</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#113c38;--teal:#076555;--rust:#99441e;--light:#fffdf6;--edge:#d3dbcb;--dim:#42625b;--apricot:#ffb47e;--deep:#0c3532}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:0 0 20px}
+header,footer,.row,.tools,.modes,.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:16px 0;border-bottom:1px solid var(--edge);color:var(--dim);font-size:14px}
+header b{letter-spacing:.22em;color:var(--ink);font-size:13px}
+header .brand{display:flex;align-items:center;gap:10px}
+footer{border-top:1px solid var(--edge);border-bottom:0;margin-top:23px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(36px,5vw,67px)/1.08 Georgia,serif;letter-spacing:-.046em}
+h1{margin:25px 0 12px;text-wrap:balance}
+i,.rust{color:var(--rust)}
+.sub{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:800px;text-wrap:pretty}
+.tools{margin:24px 0 13px;gap:8px 18px}
+button,input{font:inherit;color:inherit;accent-color:var(--apricot)}
+button{background:var(--light);border:1px solid #b6c7b9;border-radius:32px;font-size:14px;line-height:1.25;min-height:44px;cursor:pointer;padding:10px 17px;font-weight:600}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:var(--light);border-color:var(--ink)}
+:focus-visible{outline:3px solid #d37835;outline-offset:3px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.modes,.cam{justify-content:flex-start;gap:7px}
+.tools p{font-size:14px;color:var(--dim)}
+.sheet{display:grid;grid-template-columns:1.28fr 1fr;overflow:hidden;background:var(--light);border:1px solid var(--edge);border-radius:20px}
+.stage{background:var(--deep);color:#fff9e7;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px;min-width:0;gap:8px}
+.stage .tag{color:#ffd5b3}.stage .row{font-size:13px;color:#d0ebe0}
+canvas{width:100%;display:block;aspect-ratio:1.37;min-height:290px;max-height:426px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.cam{justify-content:center;gap:8px}
+.cam button{border-color:#6f9b91;background:transparent;color:inherit;font-size:13px;min-height:40px;padding:8px 15px}
+.cam button:hover{border-color:#ffb47e}.cam button[aria-pressed=true]{background:var(--apricot);color:var(--deep);border-color:var(--apricot)}
+.spin{display:flex;align-items:center;gap:14px;font-size:13px;justify-content:center;color:#d0ebe0}
+.spin input{width:min(62%,305px);margin:0;min-height:32px}
+.note{padding:clamp(19px,3vw,32px);align-self:center}
+.note h2{font-size:clamp(29px,3.4vw,40px);margin:10px 0 12px}
+.note p{color:var(--dim);line-height:1.48;text-wrap:pretty}
+@media(max-width:810px){.sheet{grid-template-columns:1fr}.detail{gap:18px;grid-template-columns:1fr}.stage{padding:16px 12px}canvas{max-height:375px}.note h2{font-size:33px}.tools{margin-top:16px}.note{padding:20px}.modes button{font-size:14px}h1{margin-top:18px}}
+@media(max-width:495px){.cam button{min-height:44px;padding:7px 11px}.modes button{padding:8px 12px}.tools p{font-size:13px}.stage .row{gap:5px}.stage .row,.spin{font-size:12px}.stage .tag{font-size:10px}.pairs button{font-size:13px}.note{padding:19px 15px}header,footer{font-size:12px}.note h2{font-size:30px}}
+
+.stage{overflow:hidden;padding:18px;gap:6px}.stage canvas{max-height:470px;aspect-ratio:1.25;min-height:325px}
+button:hover{box-shadow:0 0 0 1px var(--teal) inset}
+.stage button:hover{box-shadow:none}button{touch-action:manipulation}
+.note{align-self:start;padding:clamp(18px,2.6vw,28px)}
+.note h2{margin:9px 0 13px;font-size:clamp(31px,3.2vw,38px);letter-spacing:-.03em}
+.note .tag{color:var(--rust)}
+.detail{margin:26px 2px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+h3{font:normal 25px Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}
+.detail p{font-size:15px;color:var(--dim);text-wrap:pretty}
+a{color:var(--teal);text-underline-offset:3px}
+fieldset{margin:19px 0 0;padding:0;border:0;min-width:0}
+legend{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:9px;padding:0}
+.controls{display:flex;flex-wrap:wrap;gap:6px}
+.controls button{min-height:44px;padding:8px clamp(9px,1.05vw,14px);border-radius:10px;font-variant-numeric:tabular-nums}
+.controls button[aria-pressed=true]{background:var(--teal);color:#fffdf6}
+#go .controls button{font-size:14px}
+#groups button{font-size:14px;padding:7px 11px}
+#groups b{margin-right:7px;display:inline-block;vertical-align:1px;border:1px solid #10443e77;width:11px;height:11px;border-radius:50%}
+.bar{margin-top:19px;background:#f4f1e6;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.bar strong{display:block;margin-bottom:4px}
+#status{color:var(--ink)}
+#legend{font-size:13px;text-align:center;color:#dcebe6;line-height:1.35;min-height:36px;margin:0 4px}
+#squares button{flex:1;white-space:nowrap}
+#squares .choices{display:flex;flex-direction:column;gap:7px}
+#squares .choices button{text-align:left;padding:10px 13px;border-radius:10px}
+.choice{display:inline-block;margin-right:8px;font-weight:500;font-family:Georgia,serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#stageTag{font-size:11px}.top span{font-size:12px;color:#cce1db}
+.top .tag{color:#ffca9f}.cam{gap:5px}.cam button{min-height:44px;padding:7px 14px}
+footer .links{display:flex;column-gap:17px;row-gap:7px;flex-wrap:wrap}
+#turns[hidden],#squares[hidden]{display:none}
+@media(max-width:875px){.sheet{grid-template-columns:1fr}.stage canvas{max-height:380px}.note h2{font-size:32px}.stage{padding:15px 14px}.tools{margin:15px 0 10px}.detail{grid-template-columns:1fr;gap:14px}}
+@media(max-width:500px){.controls button{padding:7px 9px}.stage canvas{min-height:255px;aspect-ratio:1.15}.stage{gap:4px}.top span{font-size:11px}#stageTag{font-size:10px}.cam button{padding:7px 11px;font-size:13px}.modes button{font-size:13px;padding:8px 14px}.tools p{display:none}header{padding:12px 0}h1{margin:15px 0 9px}.note{padding:16px}#legend{font-size:12px;min-height:33px}.note p{font-size:15px}.top{gap:6px}.note h2{font-size:30px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 9C9 4-1 12 5 22Q10 29 17 27Q26 29 30 19C33 10 24 5 17 9Z" fill="#fca975" stroke="#974822" stroke-width="1.2"/><path d="M17 9Q23 16 17 27" fill="none" stroke="#974822" stroke-width="1.2"/><path d="M16 8Q11 0 4 2Q7 8 16 8M17 8Q21 0 29 2Q26 8 17 8" fill="#18735a"/></svg><b>PEACHES</b></div><span>Five solids, one ruler &nbsp; / &nbsp; Six plus four</span></header>
+<h1>Turn the <i>icosahedron.</i></h1>
+<p class="sub">Six arrows give us a cube and a dodecahedron. With four more we can turn the icosahedron a quarter of the way around. What’s left for the octahedron?</p>
+<div class="tools"><div class="modes" role="group" aria-label="Experiment"><button id="turnTab" aria-pressed="true">Five turns</button><button id="squareTab" aria-pressed="false">Three squares</button></div><p>One center &nbsp; · &nbsp; One edge length &nbsp; · &nbsp; Ten equal arrows</p></div>
+<div class="sheet">
+<section class="stage" aria-label="3D drawing">
+<div class="top"><span class="tag" id="stageTag"></span><span>Drag to change your view</span></div>
+<canvas id="shape" role="img" aria-label="An icosahedron seen as three crossing rectangles"></canvas>
+<div id="legend"></div>
+<div class="cam" role="group" aria-label="Camera angle"><button id="tilt" aria-pressed="true">Tilted</button><button id="front">Side</button><button id="top">Overhead</button></div>
+</section>
+<section class="note" aria-label="What to try">
+<div id="turns">
+<div class="tag" id="turntag"></div>
+<h2 id="turntitle"></h2><p id="turncopy"></p>
+<fieldset id="go"><legend>Turn around the vertical axis</legend><div class="controls" id="stops"></div></fieldset>
+<fieldset><legend>Pick a group to see its shift</legend><div class="controls" id="groups"></div></fieldset>
+</div>
+<div id="squares" hidden>
+<div class="tag">The quarter-turn example</div>
+<h2 id="squaretitle"></h2><p id="squarecopy"></p>
+<fieldset><legend>Inspect the twelve points</legend><div class="choices">
+<button id="mid"><span class="choice">1</span> Cube edge midpoints</button>
+<button id="cross"><span class="choice">2</span> Three squares through the center</button>
+<button id="pole"><span class="choice">3</span> Try to add the missing poles</button></div></fieldset>
+<fieldset><legend>Follow one square</legend><div class="controls"><button id="s0">Coral</button><button id="s1">Mint</button><button id="s2">Lilac</button></div></fieldset>
+</div>
+<div class="bar" aria-live="polite" aria-atomic="true"><strong id="focus"></strong><span id="status"></span></div>
+</section>
+</div>
+<div class="detail">
+<div><h3>Why only five stops?</h3><p>When two corners use the same extra arrows, subtracting their positions cancels those arrows. Two nonparallel differences narrow the possible turns to a finite list. These five stops represent all 52 placements up to symmetry.</p></div>
+<div><h3>What is a shift?</h3><p>A group of extra arrows moves a copy of the six-arrow pattern. The colors show the fewest shifts needed to cover all twelve corners. Each stop gets its own attempt at choosing four equal arrows. Angles are rounded for display.</p></div>
+</div>
+<footer><span>PEACHES &nbsp; / &nbsp; The fixed six-arrow experiment</span><div class="links"><a href="README.md">Result and coordinates</a><a href="PROOF.md">Proof</a><a href="MAP.md">Replay</a></div></footer>
+</main>
+<script>
+'use strict';
+const data={"angles":[{"orbit":1,"cosine":[30,0],"sine":[0,0],"shifts":[[30,30,30,0,0,0],[-30,-30,-30,0,0,0]],"groups":[[0,1,2,3,4,5],[6,7,8,9,10,11]],"base":[[31,47,55,59,61,62],[32,16,8,4,2,1]]},{"orbit":30,"cosine":[-12,24],"sine":[-6,12],"shifts":[[-24,-12,-30,-12,24,0],[-66,-48,0,12,6,0],[6,-12,0,-12,-6,0],[-30,0,0,0,0,0],[-36,12,-30,12,-24,0],[-24,-72,-30,18,24,0],[-36,12,-30,-18,-24,0]],"groups":[[0,1],[2,9],[3,8],[5,11],[6,7],[4],[10]],"base":[[16,32],[0,12],[0,12],[8,52],[32,16],[0],[0]]},{"orbit":10,"cosine":[-10,20],"sine":[20,0],"shifts":[[-20,20,-30,0,-10,0],[-30,-40,0,10,10,0],[0,-50,0,-10,20,0],[-10,10,-30,0,-20,0]],"groups":[[0,1,5],[2,4,9],[3,8,10],[6,7,11]],"base":[[18,34,0],[1,8,13],[0,12,5],[32,16,50]]},{"orbit":6,"cosine":[-6,12],"sine":[-12,24],"shifts":[[-18,24,0,6,-18,0],[60,-30,0,-30,0,0],[-60,30,0,30,0,0],[18,-24,0,-6,18,0]],"groups":[[0,1,2,9,11],[4],[10],[3,5,6,7,8]],"base":[[22,38,50,62,52],[10],[53],[1,11,41,25,13]]},{"orbit":5,"cosine":[0,0],"sine":[30,0],"shifts":[[0,30,0,0,0,0],[0,0,30,0,0,0],[0,30,0,0,-30,0]],"groups":[[2,3,8,9],[0,1,6,7],[4,5,10,11]],"base":[[49,50,62,61],[31,47,44,28],[10,6,54,58]]}],"base":[[1,1,1,0,0,0],[0,2,1,0,-1,0],[0,0,1,0,1,0],[-1,1,1,0,0,0],[2,1,0,-1,0,0],[1,2,0,-1,-1,0],[1,0,0,-1,1,0],[0,1,0,-1,0,0],[0,1,0,1,0,0],[-1,2,0,1,-1,0],[-1,0,0,1,1,0],[-2,1,0,1,0,0],[1,1,-1,0,0,0],[0,2,-1,0,-1,0],[0,0,-1,0,1,0],[-1,1,-1,0,0,0],[1,0,2,0,0,-1],[0,1,2,0,-1,-1],[0,-1,2,0,1,-1],[-1,0,2,0,0,-1],[2,0,1,-1,0,-1],[1,1,1,-1,-1,-1],[1,-1,1,-1,1,-1],[0,0,1,-1,0,-1],[0,0,1,1,0,-1],[-1,1,1,1,-1,-1],[-1,-1,1,1,1,-1],[-2,0,1,1,0,-1],[1,0,0,0,0,-1],[0,1,0,0,-1,-1],[0,-1,0,0,1,-1],[-1,0,0,0,0,-1],[1,0,0,0,0,1],[0,1,0,0,-1,1],[0,-1,0,0,1,1],[-1,0,0,0,0,1],[2,0,-1,-1,0,1],[1,1,-1,-1,-1,1],[1,-1,-1,-1,1,1],[0,0,-1,-1,0,1],[0,0,-1,1,0,1],[-1,1,-1,1,-1,1],[-1,-1,-1,1,1,1],[-2,0,-1,1,0,1],[1,0,-2,0,0,1],[0,1,-2,0,-1,1],[0,-1,-2,0,1,1],[-1,0,-2,0,0,1],[1,-1,1,0,0,0],[0,0,1,0,-1,0],[0,-2,1,0,1,0],[-1,-1,1,0,0,0],[2,-1,0,-1,0,0],[1,0,0,-1,-1,0],[1,-2,0,-1,1,0],[0,-1,0,-1,0,0],[0,-1,0,1,0,0],[-1,0,0,1,-1,0],[-1,-2,0,1,1,0],[-2,-1,0,1,0,0],[1,-1,-1,0,0,0],[0,0,-1,0,-1,0],[0,-2,-1,0,1,0],[-1,-1,-1,0,0,0]],"center":[[0,0,0],[0,2,0],[2,0,0]],"arrows":[[[0,0,0],[2,0,0],[2,-2,0]],[[0,0,0],[2,0,0],[-2,2,0]],[[2,-2,0],[0,0,0],[2,0,0]],[[-2,2,0],[0,0,0],[2,0,0]],[[-2,0,0],[-2,2,0],[0,0,0]],[[2,0,0],[-2,2,0],[0,0,0]],[[0,0,0],[2,-2,0],[-2,0,0]],[[0,0,1],[1,0,0],[-1,0,0]],[[0,0,1],[-1,0,0],[1,0,0]],[[0,0,-1],[1,0,0],[1,0,0]]],"masks":{"Cube":[58,57,10,9,54,53,6,5],"Dodecahedron":[47,35,44,32,31,19,28,16,62,59,42,49,8,22,14,55,41,1,4,21],"Icosahedron":[700,891,802,688,888,786,652,887,801,640,884,785],"Midpoints":[818,817,696,648,890,886,769,770,644,692,885,889]}};
+const el=id=>document.getElementById(id),canvas=el('shape'),ctx=canvas.getContext('2d');
+const phi=(1+Math.sqrt(5))/2, p=phi-1, r=Math.sqrt(10-4*phi);
+const add=(a,b)=>a.map((v,i)=>v+b[i]), scale=(x,k)=>x.map(v=>k*v);
+const minus=(a,b)=>add(a,scale(b,-1)), norm=x=>Math.hypot(...x);
+const v6=x=>x.slice(0,3).map((a,i)=>a+phi*x[i+3]), val=([a,b,c])=>(a+b*phi+c*r)/2;
+const a10=data.arrows.map(v=>v.map(val)), center=data.center.map(val);
+function vertex(m){return a10.reduce((v,w,j)=>m>>j&1?add(v,w):v,scale(center,-1))}
+const cloud=name=>data.masks[name].map(vertex);
+const box=cloud('Cube'),mid=cloud('Midpoints');
+const core=[[0,1,-p],[0,1,p],[-p,0,1],[p,0,1],[1,-p,0],[1,p,0]];
+const ref=core.concat(core.map(v=>scale(v,-1)));
+const colors=['#ffaf7c','#67e6c0','#c4aeff','#ffdb78','#90c9ff','#f394b1','#d8eca0'];
+const cream='#fff8de', dark='#0c3532', soft='#80ac9f',rad=Math.PI/180;
+const stops=data.angles.map(q=>Math.atan2(v6scalar(q.sine),v6scalar(q.cosine)));
+function v6scalar([a,b]){return a+b*phi}
+const label=i=>['0°','26.57°','41.81°','63.43°','90°'][i];
+function rot(a){
+ const c=Math.cos(a),s=Math.sin(a);
+ return ref.map(([x,y,z])=>[x*c-y*s,x*s+y*c,z]);
+}
+function edges(v,len){
+ const result=[];
+ v.forEach((a,i)=>v.slice(0,i).forEach((b,j)=>{if(Math.abs(norm(minus(a,b))-len)<1e-8) result.push([i,j])}));
+ return result;
+}
+const icoEdges=edges(ref,2*p),cubeEdges=edges(box,2*p);
+const middleEdges=edges(mid,Math.SQRT2*p);
+const loops=[[0,1,6,7],[2,3,8,9],[4,5,10,11]];
+const poles=[[1,0,0],[0,0,1],[0,1,0]].map(v=>scale(v,Math.SQRT2*p));
+const text=[
+ ['Six and six.','Two opposite shifts can supply all twelve corners. The separate aligned check rules out completing the octahedron and tetrahedron together.'],
+ ['Five pairs, two singles.','Even with completely free shifts, this placement needs seven. Four extra arrows can make at most four useful shifts while leaving a chance for the other solids.'],
+ ['Four triangles.','Four shifts would cover these triangles. Every way of making those shifts with the four extra arrows breaks their equal lengths.'],
+ ['Two rings and two tips.','Four equal arrows can do this one. In all 20 cases that pass the arithmetic test, the octahedron has no opposite pair at its required radius.'],
+ ['Three golden rectangles.','The same four extra arrows make three shifts. Each puts four corners in place. Switch to Three squares to see what else these arrows give us.']
+];
+const caps=[
+ ['A familiar shape.','The twelve points at the octahedron radius sit exactly halfway along the cube edges. Joining nearest neighbors gives a cuboctahedron. The four larger points lie in your selected plane.'],
+ ['Three perfect squares.','Each line joins opposite points through the center. Every square has exactly the requested side length. But each line is perpendicular to just one of the other five.'],
+ ['Where are the poles?','Keep one square. An octahedron needs two more points directly above and below its center. Both poles land outside the list of available sums.']
+];
+let mode=0, stop=4, a=stops[4], chosen=-1, sqMode=0, sq=0, turn=-.52, tilt=.38, cam='tilt',hold=null,rotating=false,frame=0;
+const press=(id,on)=>el(id).setAttribute('aria-pressed',!!on);
+function paint(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,k=Math.min(3,devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*k)||canvas.height!==Math.round(h*k)){canvas.width=Math.round(w*k);canvas.height=Math.round(h*k)}
+ ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);
+ const size=Math.min(w,h)*.433/(mode?1.12:!rotating&&chosen>=0?1.99:1.3);
+ function project([x,y,z]){
+    let u=x*Math.cos(turn)-y*Math.sin(turn),v=x*Math.sin(turn)+y*Math.cos(turn);
+    return [w/2+u*size,h/2-(z*Math.cos(tilt)+v*Math.sin(tilt))*size,z*Math.sin(tilt)-v*Math.cos(tilt)];
+ }
+ function line(v,t,c,th=1,dash=[]){
+    ctx.strokeStyle=c;ctx.lineWidth=th;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(v[0],v[1]);ctx.lineTo(t[0],t[1]);ctx.stroke();ctx.setLineDash([]);
+ }
+ function dot(q,c,n=5,hollow=false){
+    ctx.fillStyle=hollow?dark:c;ctx.strokeStyle=hollow?c:dark;ctx.lineWidth=hollow?2.3:1.5;
+    ctx.beginPath();ctx.arc(q[0],q[1],n,0,Math.PI*2);ctx.fill();ctx.stroke();
+ }
+ function poly(V,c,alpha){
+    ctx.beginPath();V.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+    ctx.fillStyle=c+alpha;ctx.fill();
+ }
+ function arrow(v,t,c){
+    let x=t[0]-v[0],y=t[1]-v[1],s=Math.hypot(x,y);
+    if(s<18)return;
+    x/=s;y/=s;
+    line(v,[t[0]-9*x,t[1]-9*y],c,2.2);
+    for(let z of [1,-1])line([t[0]-9*x,t[1]-9*y],[t[0]-16*x+z*4*y,t[1]-16*y-z*4*x],c,2.2);
+ }
+ const O=project([0,0,0]);
+ ctx.strokeStyle='#33605a';ctx.setLineDash([2,6]);ctx.beginPath();ctx.arc(w/2,h/2,size*(mode?Math.SQRT2*p:norm(ref[0])),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+ if(!mode){
+    const info=data.angles[stop], V=rot(a).map(project),G=info.groups;
+    const ids=V.map((_,i)=>G.findIndex(g=>g.includes(i)));
+    const enabled=i=>chosen<0||ids[i]===chosen;
+    const color=i=>rotating?cream:enabled(i)?colors[ids[i]]:'#7ca598';
+    if(chosen>=0&&!rotating){
+       data.base.forEach(base=>dot(project(v6(base)),'#638e80',2));
+    }
+    line(project([0,0,-1.25]),project([0,0,1.25]),soft,1,[3,6]);
+    if(!rotating) G.forEach((g,j)=>{
+       if(chosen>=0&&chosen!==j)return;
+       if(g.length===4||g.length===5||g.length===3){
+           const vs=g.map(i=>V[i]), cx=vs.reduce((a,b)=>a+b[0],0)/g.length,cy=vs.reduce((a,b)=>a+b[1],0)/g.length;
+           vs.sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx));
+           poly(vs,colors[j],chosen>=0?'36':'1d');
+       }
+    });
+    for(let [i,j] of icoEdges) line(V[i],V[j],V[i][2]+V[j][2]>0?'#abcec2b0':'#81a99888',1.15);
+    if(!rotating) G.forEach((g,j)=>{
+       if(chosen>=0&&j!==chosen)return;
+       for(let i of g)for(let l of g)if(i<l){
+          let gap=norm(minus(ref[i],ref[l]));
+          if(g.length>4&&gap>2*p+.01)continue;
+          if(g.length===4&&gap>2.1)continue;
+          line(V[i],V[l],colors[j],2);
+       }
+    });
+    if(chosen>=0&&!rotating){
+       let col=colors[chosen];
+       G[chosen].forEach((i,t)=>{
+          const src=project(v6(data.base[info.base[chosen][t]]));
+          arrow(src,V[i],col);dot(src,col,4.5,true);
+       });
+    }
+    V.map((v,i)=>[v,i]).sort((x,y)=>x[0][2]-y[0][2]).forEach(([v,i])=>dot(v,color(i),enabled(i)?6.6:3.4));
+ } else {
+    const M=mid.map(project), B=box.map(project);
+    if(!sqMode){
+       for(let [i,j] of cubeEdges)line(B[i],B[j],soft,1.3,[4,3]);
+       for(let [i,j] of middleEdges)line(M[i],M[j],cream,M[i][2]+M[j][2]>0?1.65:.8);
+       B.forEach(v=>dot(v,soft,3.4,true));
+    }
+    for(let z of [(sq+1)%3,(sq+2)%3,sq]){
+       const V=loops[z].map(i=>M[i]),active=z===sq, c=colors[z], glow=active?c:c+'a3';
+       if(sqMode!==2||active){
+         if(active||sqMode===1){
+           poly(V,glow.slice(0,7),active?'39':'13');
+           for(let j=0;j<4;j++)line(V[j],V[(j+1)%4],glow,active?2.8:1.8);
+           if(sqMode>0)for(let j=0;j<2;j++)line(V[j],V[j+2],glow,active?1.7:1,[4,3]);
+         }
+       }
+       if(active&&sqMode===2){
+          let tips=[project(poles[z]),project(scale(poles[z],-1))];
+          line(...tips,cream,1.4,[4,4]);
+          for(let v of tips){for(let m of V)line(v,m,cream,1.4,[5,4]);dot(v,cream,8,true)}
+       }
+       V.forEach(v=>dot(v,active?c:sqMode===2?soft:sqMode?glow:cream,active?6.6:sqMode===2?3.6:5));
+    }
+    if(sqMode)dot(O,cream,3.7);
+ }
+}
+function drawMenu(){
+ press('turnTab',!mode);press('squareTab',mode);el('turns').hidden=!!mode;el('squares').hidden=!mode;
+ for(let k of ['tilt','front','top'])press(k,k===cam);
+ if(!mode){
+   let q=data.angles[stop], label4=stop===4?['b + d','c + d','a + c + d']:stop===3?['c + d','b + d','a + c + d','a + b + d']:[];
+   el('stageTag').textContent='Icosahedron  /  '+label(stop);
+   el('turntag').textContent=label(stop)+'   ·   '+q.orbit+(q.orbit===1?' placement':' placements');
+   el('turntitle').textContent=text[stop][0];el('turncopy').textContent=text[stop][1];
+   for(let i=0;i<5;i++)press('stop'+i,i===stop);
+   el('groups').replaceChildren();
+   for(let i=-1;i<q.groups.length;i++){
+      const b=document.createElement('button');
+      b.innerHTML=i<0?'All':'<b style="background:'+colors[i]+'"></b>'+(label4[i]||('Group '+(i+1)));
+      b.setAttribute('aria-pressed',chosen===i);
+      b.onclick=()=>{chosen=i;drawMenu();el('groups').children[i+1].focus({preventScroll:true});paint()};
+      el('groups').append(b);
+   }
+   el('legend').textContent=chosen<0?'Each color uses the same shift. The thin lines are icosahedron edges.':'Open dots start in the six-arrow pattern. Filled dots are the shifted corners.';
+   el('focus').textContent=chosen<0?q.groups.length+' shifts for twelve corners':(label4[chosen]||'Group '+(chosen+1))+'  ·  '+q.groups[chosen].length+(q.groups[chosen].length===1?' corner':' corners');
+   el('status').textContent=chosen<0?(stop===4?'Each rectangle has sides 1 and φ in edge units. Choose a group to trace its four starting points.':stop===3?'Two shifts supply five corners each. The other two supply the tips.':stop===0?'Take one group of six, then use the opposite shift for the other six.':'These groups show how to cover the corners before checking the lengths of the four new arrows.'):'Shift by ('+v6(q.shifts[chosen]).map(x=>(x/30).toFixed(3)).join(', ')+') in the coordinates of the proof.';
+ } else {
+   el('stageTag').textContent=['Twelve midpoints','Three squares','Two missing poles'][sqMode];
+   el('legend').textContent=['The outer dotted lines are cube edges. The inner cage is a cuboctahedron.','The dashed diagonals come in three perpendicular pairs.','Hollow circles mark the two points we need. Neither is an available sum.'][sqMode];
+   el('squaretitle').textContent=caps[sqMode][0];el('squarecopy').textContent=caps[sqMode][1];
+   el('focus').textContent=['Twelve midpoints, six opposite pairs','Exactly one perpendicular partner per line','Four corners available, two missing'][sqMode];
+   el('status').textContent=['The highlighted square has the same side length as the original cube.','A regular octahedron needs three mutually perpendicular lines through its center.','Change the square. Every time, the pole positions rotate away from the other available points.'][sqMode];
+   ['mid','cross','pole'].forEach((id,i)=>press(id,i===sqMode));
+   for(let i=0;i<3;i++)press('s'+i,i===sq);
+ }
+ canvas.setAttribute('aria-label',el('stageTag').textContent+'. '+el('legend').textContent+' '+el('focus').textContent);
+}
+function jump(i){
+ cancelAnimationFrame(frame);const last=a;stop=i;chosen=-1;drawMenu();
+ const started=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:470;
+ function move(t){
+   const v=duration?Math.max(0,Math.min((t-started)/duration,1)):1;
+   rotating=v<1;a=last+(stops[stop]-last)*v*v*(3-2*v);
+   if(!rotating)a=stops[stop];paint();
+   if(rotating)frame=requestAnimationFrame(move);
+ }
+ move(started);
+}
+function update(){drawMenu();paint()}
+for(let i=0;i<5;i++){let b=document.createElement('button');b.id='stop'+i;b.onclick=()=>jump(i);b.textContent=label(i);el('stops').append(b)}
+el('turnTab').onclick=()=>{mode=0;update()};
+el('squareTab').onclick=()=>{mode=1;update()};
+['mid','cross','pole'].forEach((id,i)=>el(id).onclick=()=>{sqMode=i;update()});
+for(let i=0;i<3;i++)el('s'+i).onclick=()=>{sq=i;update()};
+function camera(id,x,y){cam=id;turn=x;tilt=y;update()}
+el('tilt').onclick=()=>camera('tilt',-.52,.38);
+el('front').onclick=()=>camera('front',0,0);
+el('top').onclick=()=>camera('top',0,Math.PI/2);
+canvas.onpointerdown=e=>{hold=[e.pointerId,e.clientX,e.clientY,turn,tilt];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{
+ if(!hold||e.pointerId!==hold[0])return;
+ turn=hold[3]+(e.clientX-hold[1])*.009;tilt=hold[4]+(e.clientY-hold[2])*.009;cam='';for(let id of ['tilt','front','top'])press(id,false);paint()
+};
+canvas.onlostpointercapture=()=>hold=null;
+new ResizeObserver(paint).observe(canvas);
+update();
+</script></body></html>

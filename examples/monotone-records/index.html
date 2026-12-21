@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bit of warning · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--plum:#5c3854;--gold:#ffbd80;--ash:#e4eae2;--warm:#f8e5d1}
+main{width:min(94%,1010px);margin-top:10px}
+h1{font-size:clamp(35px,5.7vw,55px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--leaf)}
+header b{font-size:12px;letter-spacing:.14em}
+header button{min-height:36px;padding:6px 13px}
+nav{display:flex;gap:5px;align-items:center}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent}
+nav button[aria-pressed=true]{background:#e2ece1;color:#174b42;border:1px solid #acc5b6}
+.panel{padding:18px 21px}
+.panel.dark{background:#103837;color:#f7f2df;border-color:#103837}
+.dark p{color:#cee5dc}.dark a{color:#d5ede5}
+.dark small{color:#a5dfcb}
+.nuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nuts label,.chooser{max-width:100%;min-width:0;display:flex;align-items:center;gap:8px;font-size:14px}
+.nuts output{font:700 17px ui-monospace,monospace;min-width:22px;text-align:center}
+.nuts button,.nuts select{min-height:36px;padding:6px 11px}
+.nuts button{width:37px}
+.rail{display:grid;gap:6px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin:14px 0 13px}
+.slot{position:relative;min-height:66px;padding:5px 1px;font:500 23px Georgia,serif;color:#eefcf2;background:#25514b;border:1px solid #45756a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.slot span{font:600 11px/1 ui-monospace,monospace;color:#bdd2c7}
+.slot[data-mark="1"]{color:var(--gold);background:#3f4341;border-color:#6b6356}
+.slot[data-mark="2"]{color:#ffd9f1;background:#4c3b4b;border-color:#80627d}
+.rail button.available{background:#eefff3;border-color:#d4ffdb;color:#103736;box-shadow:inset 0 -4px 0 #acdbc5}
+.rail button.available span,.rail button.selected span{color:#336354}
+.rail button.selected,.rail button.available:hover{background:var(--gold);color:#202c26;border-color:#f7c59e;box-shadow:inset 0 -4px 0 #d68249}
+.slot.here{outline:2px solid #ffcb9d;outline-offset:1px}
+.rail button:focus-visible{outline:3px solid #ffc462;outline-offset:1px}
+.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 15px;color:#c2dfd3}
+.legend b{color:#ffbd80;font-weight:650}
+.band{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bits{display:inline-flex;gap:3px;vertical-align:middle}
+.bit,.delay{padding:4px 8px;border-radius:7px;color:#153d3b;background:#dceee2;font:620 17px/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.bit.one,.delay{background:#f8e5d1;color:#8f411e}
+.bit.hush{background:#e9e9e2;color:#646d63}
+.delay{font-size:16px;padding:5px 10px}
+.mark{font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pair{display:grid;gap:13px;grid-template-columns:1fr 1fr;margin:12px 0}
+.pair article{display:grid;align-content:start;gap:8px;margin:0;padding:16px 19px}
+.pair h3{font-size:24px}
+.pair .label{padding:3px 9px;border-radius:20px;font-size:13px;font-weight:650;color:var(--muted);background:#f0efe7}
+.pair article[data-pass="true"] .label{background:#def2e4;color:#114c3f}
+.pair article[data-pass="false"] .label{background:#f9e2d8;color:#8d391c}
+.pair .label:empty{display:none}
+.pair .trail{padding:9px 0 2px;font-weight:600;color:#295a4a;border-top:1px solid #dae3db;font-size:14px}
+.pair article[data-pass="false"] .trail{color:#913b1a}
+.cta{color:#faf6ed;background:var(--leaf);border-color:var(--leaf)}
+.cta:hover{background:#14453c}
+#note{min-height:3em}
+.rule{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
+.hint{color:var(--plum);font-size:14px}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:10px;font-size:15px}
+input[type=checkbox]{accent-color:var(--leaf);width:19px;height:19px;min-height:0;margin:0}
+#marks,#word{font:600 16px ui-monospace,monospace;cursor:text;width:22ch;color:var(--ink);padding:6px 9px}
+#word{width:36ch}
+tbody tr:last-child td{border:0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted)}
+#rows td:nth-child(3){font-weight:650;color:var(--leaf)}
+#rows tr.bad td:nth-child(3){color:var(--orange)}
+#testout{margin-top:12px}
+summary:focus-visible{outline-offset:2px}
+@media(max-width:760px){.rail{grid-template-columns:repeat(min(9,var(--cols)),minmax(0,1fr))}.slot{min-height:54px}.pair{gap:8px}.panel,.pair article{padding:14px}.rail{row-gap:8px}.pair article{gap:6px}}
+@media(max-width:580px){.pair{grid-template-columns:1fr}.rail{grid-template-columns:repeat(min(7,var(--cols)),minmax(0,1fr));gap:6px}.slot{font-size:20px;border-radius:7px}.slot span{font-size:11px}.nuts{flex-wrap:wrap}.panel{padding:13px}.brand svg{width:26px}header{gap:4px}header b{font-size:10px}nav button{padding:6px 9px;font-size:13px}#note{min-height:auto}th,td{padding:6px 3px}.pair h3{font-size:23px}}
+@media(max-width:370px){.slot{font-size:18px}.rail{gap:4px}.row{gap:8px}.panel{padding:11px}header{justify-content:center;gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" width="31" height="34" viewBox="0 0 31 34"><path d="M16 10Q19 1 29 1Q27 10 16 10" fill="#1b7463"/><path d="M15 10Q3 6 2 18Q1 29 15 33Q30 29 29 18Q28 7 15 10" fill="#eda36d"/><path d="M13 7Q21 15 15 30" fill="none" stroke="#a44930" stroke-width="2"/></svg><b>Lean Peaches</b></div>
+<nav aria-label="Experiment"><button data-page="start">First move</button><button data-page="bench">Track builder</button></nav></header>
+<section id="start">
+<h1>One bit of warning</h1>
+<p>You can write a zero in several places. Pick the wrong one and you may only find out a thousand requests later. Can you keep both endings possible?</p>
+<div class="panel">
+  <div class="row rule">
+    <div class="nuts"><span>Step limit</span><button id="minus" aria-label="Reduce step limit">−</button><output id="step"></output><button id="plus" aria-label="Increase step limit">+</button></div>
+    <div class="nuts"><label>Shared ones <select id="repeat"><option>1</option><option>3</option><option selected>17</option><option>42</option><option>1000</option></select></label></div>
+  </div>
+  <div class="row"><div id="prefix" class="band"></div><p id="length" class="fine"></p></div>
+</div>
+<div class="panel dark">
+  <div class="row"><small id="count"></small><p class="fine">Start at 0 &nbsp;·&nbsp; Stay or move right</p></div>
+  <div id="rail" class="rail" role="group" aria-label="Pick an address for the first zero"></div>
+  <div class="legend"><span>Big digits are labels. Small digits are addresses.</span><b id="choose"></b></div>
+</div>
+<div class="row">
+  <div class="tools"><button class="cta" id="bit">Give me one bit</button><button id="reset">Start over</button></div>
+  <p id="score" class="hint" aria-live="polite"></p>
+</div>
+<div id="out" class="pair" aria-live="polite"></div>
+<p id="note"></p>
+<details class="panel"><summary>Where could that one bit come from?</summary>
+<p>A helper who has seen the message can tell you to leave immediately or wait for the first change. The writer can then ignore the future. Someone still has to produce the bit. A sensor with a fixed preview can be kept waiting longer than it can see.</p>
+<p>The theorem covers every binary track with at most twice the step limit plus five levels. The example above hits the first length at which some track needs help, for step limits of at least two. The helper can use any full history, including the future. This page checks the two endings by following possible positions.</p>
+</details>
+</section>
+<section id="bench" hidden>
+<h1>Build a track</h1>
+<p>Can one live writer handle every message that fits with advance knowledge? Change a digit to move the difficulty around. Each level holds a single label.</p>
+<div class="panel">
+  <div class="tools rule"><button data-p="0">Nine levels</button><button data-p="1">Seventeen</button><button data-p="2">One ahead</button><button data-p="3">Two ahead</button><button data-p="4">No fixed preview</button><button data-p="5">Frozen repeats</button></div>
+  <div class="row"><label class="chooser">Track <input id="marks" value="010000101" maxlength="21" aria-label="Track of up to 21 labels, zero one or two" inputmode="numeric"></label>
+    <div class="nuts"><label>Step limit <select id="jump"></select></label></div>
+    <label class="chooser"><input type="checkbox" id="frozen"> Freeze repeats</label>
+  </div>
+  <p class="fine" id="status" aria-live="polite"></p>
+</div>
+<div class="panel dark">
+  <div class="row"><small id="verdict"></small><p class="fine" id="ready"></p></div>
+  <div class="rail" id="switches" aria-label="Change a label" role="group"></div>
+  <div class="legend"><span>Tap a label to cycle 0 → 1 → 2.</span><b>Outline marks the starting address.</b></div>
+</div>
+<div class="panel">
+  <div class="row"><label class="chooser">Message <input id="word" maxlength="64" inputmode="numeric" value="00101" aria-label="Message, up to 64 digits"></label><button id="clear">Clear</button></div>
+  <div id="testout" aria-live="polite"></div>
+</div>
+<details class="panel" id="policy"><summary>Inspect the writer’s choices</summary>
+<p>Each entry gives the next address. A dash means the request is unavailable or the address has no universal writer. A working writer can ignore its own history.</p>
+<table><thead><tr><th>Address</th><th>Label</th><th>Live</th><th>Read 0</th><th>Read 1</th><th>Read 2</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<p class="fine">The builder tests a live writer with no preview. The presets name the sharp examples proved in Lean. A particular message may fit even when no single writer can cover all messages.</p>
+</section>
+<footer><span>Forward only · Local experiment</span><span><a href="README.md">Study</a> &nbsp; <a href="Advice.lean">One bit</a> &nbsp; <a href="Desk.lean">Writer proof</a></span></footer>
+</main>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const mk = (tag, text, style) => {
+  const x = document.createElement(tag)
+  if(text!==undefined) x.textContent=text
+  if(style) x.className=style
+  return x
+}
+const buttons = sel => [...document.querySelectorAll(sel)]
+const range = n => Array.from({length:n},(_,i)=>i)
+function page() {
+  window.scrollTo(0,0)
+  const current = location.hash==='#bench'?'bench':'start'
+  for (const button of buttons('[data-page]')) {
+    const active=button.dataset.page===current
+    button.setAttribute('aria-pressed',active)
+    el(button.dataset.page).hidden=!active
+    button.onclick=()=>{location.hash=button.dataset.page}
+  }
+}
+window.addEventListener('hashchange',page)
+function bits(word){
+  const wrap=mk('span',undefined,'bits')
+  for (const a of word) wrap.append(mk('span',a,'bit '+(a==='1'?'one':a==='?'?'hush':'')))
+  return wrap
+}
+function rail(id,track,role){
+  const board=el(id)
+  board.style.setProperty('--cols',track.length)
+  board.replaceChildren(...[...track].map((digit,i)=>{
+    const act=role(i)
+    const x=mk(act?'button':'div',digit,'slot')
+    x.dataset.mark=digit
+    x.append(mk('span',i))
+    if(act) {
+      x.setAttribute('aria-label',(id==='rail'?'Start at ':'Cycle address ')+i+', label '+digit)
+      x.onclick=act
+    }
+    return x
+  }))
+  return [...board.children]
+}
+// Legal destinations, with zero-based addresses.
+function machine(w,s,j){
+  const I=range(w.length), letters=[...'012']
+  const moves=I.map(i=>letters.map(a=>s&&w[i]===a?[i]:
+    I.filter(k=>k>=i&&k<=i+j&&w[k]===a)))
+  const step=(Q,a)=>[...new Set(Q.flatMap(i=>moves[i][a]))].sort((u,v)=>u-v)
+  return {w,s,j,I,letters,moves,step}
+}
+function solve(w,s,j){
+  const M=machine(w,s,j),{I,letters,moves}=M
+  const match=I.map(()=>[]), live=[], plan=I.map(()=>[])
+  for(const k of [...I].reverse())
+    for(const i of I)
+      match[k][i]=letters.every(a=>moves[k][a].every(m=>m===k||
+        moves[i][a].some(b=>match[m][b])))
+  for(const i of [...I].reverse()){
+    live[i]=true
+    for(const a of letters){
+      const D=moves[i][a]
+      const p=D.find(x=>(x===i||live[x])&&D.every(k=>match[k][x]))
+      if(D.length&&p===undefined)live[i]=false
+      plan[i].push(p)
+    }
+    if(!live[i]) plan[i]=[undefined,undefined,undefined]
+  }
+  return {...M,live,plan}
+}
+function receipt(w,s,j){
+  const {live,plan}=solve(w,!!s,j)
+  return [w,+s,j,w.length&&!live[0]?'N':'Y',live.map(Number).join(''),
+    plan.flat().map(a=>a??'-').join(',')].join('|')
+}
+const endings=['00101','01111']
+let jump=6, chosen=null, helped=false
+function trail(M,first,word){
+  let Q=[first], path=[Q]
+  for(const a of word.slice(1)){
+    Q=M.step(Q,a)
+    path.push(Q)
+    if(!Q.length)break
+  }
+  const pass=!!Q.length
+  const stop=path.length
+  if(!pass)path.pop()
+  const walk=[path.at(-1)[0]]
+  for(let r=path.length-2;r>=0;r--)
+    walk.unshift(path[r].find(i=>M.moves[i][word[r+1]].includes(walk[0])))
+  return {pass,stop,walk}
+}
+function signal(M,go,word){
+  const walk=[]
+  let i=0
+  for(const a of word){
+    if(i||go||M.w[0]!==a){
+      const lo=Math.max(i,1),hi=Math.min(i+M.j,M.w.length-1)
+      let q=M.w.indexOf(a,lo)
+      if(q<0||q>hi||i>q)throw Error('signal outside the track')
+      while(q<hi&&M.w[q+1]===a)q++
+      i=q
+    }
+    walk.push(i)
+  }
+  return walk
+}
+function summarize(walk){
+  const items=[]
+  for(let i=0;i<walk.length;){
+    let j=i+1
+    while(j<walk.length&&walk[j]===walk[i])j++
+    items.push(walk[i]+(j-i>1?' × '+(j-i):''))
+    i=j
+  }
+  return items.join(' → ')
+}
+function update(){
+  const repeats=+el('repeat').value, common='00'+'1'.repeat(repeats)
+  const w='01'+'0'.repeat(2*jump)+'101',M=machine(w,false,jump)
+  const visible=helped||chosen!==null
+  el('prefix').replaceChildren(bits('00'),mk('span','1 × '+repeats,'delay'),bits('?????'))
+  el('length').textContent=(repeats+7)+' requests · '+common.length+' shown'
+  el('count').textContent=w.length+' levels · Step limit '+jump
+  el('step').value=jump
+  el('minus').disabled=jump===2
+  el('plus').disabled=jump===8
+  const slots=rail('rail',w,i=>M.moves[0][0].includes(i)?()=>{
+    chosen=i;helped=false;update();el('rail').children[i].focus({preventScroll:true})
+  }:null)
+  slots.forEach((b,i)=>{
+    if(b.tagName==='BUTTON'){
+      b.classList.add('available')
+      const on=helped?(i===0||i===jump):chosen===i
+      b.classList.toggle('selected',on)
+      b.setAttribute('aria-pressed',on)
+    }
+  })
+  el('choose').textContent=helped?'The helper chooses 0 or '+jump+'.':
+    chosen===null?'Pick a light zero to begin.':'First write at '+chosen+'. Try another light zero.'
+  el('bit').textContent=helped?'Hide the bit':'Give me one bit'
+  el('note').textContent=helped?
+    'The helper picks a different start for each ending. The same writer follows both instructions. Moving to the last zero in the first available block keeps enough room for each change.':
+    !visible?'The first two zeroes look identical. You can spend both moves crossing the track or wait where you are. We’ll reveal both possible endings after you choose.':
+    'While the ones repeat, address 1 cannot reach the next 1 at '+(2*jump+2)+'. The later copy can never move back. Try the other start or ask for one bit.'
+  el('out').replaceChildren()
+  let passed=0
+  endings.forEach((tail,t)=>{
+    const card=mk('article',undefined,'panel')
+    const top=mk('div',undefined,'row')
+    const tag=mk('span','','label')
+    top.append(mk('h3',helped?(t?'1 · Leave now':'0 · Wait'):'Ending '+(t?'B':'A')),tag)
+    card.append(top,bits(visible?tail:'?????'))
+    if(visible){
+      const first=helped?(t?jump:0):chosen
+      const r=trail(M,first,common+tail)
+      const walk=helped?signal(M,!!t,common+tail):r.walk
+      card.dataset.pass=String(r.pass)
+      if(r.pass)passed++
+      tag.textContent=r.pass?'Can finish':'Blocked at '+r.stop
+      card.append(mk('p',t?'The quick return to 1 needs the far pair of ones.':
+        'This ending needs a second pair of changes after it reaches the far 1s.','fine'))
+      card.append(mk('p',r.pass?'One route by address':'A route up to the last possible move','fine'))
+      card.append(mk('div',summarize(walk),'trail mark'))
+    }else card.append(mk('p','The last five requests stay hidden until your first move.','fine'))
+    el('out').append(card)
+  })
+  el('score').textContent=visible?passed+' of 2 endings possible · × counts repeated visits':'Both endings fit this track separately.'
+}
+function fresh(){chosen=null;helped=false;update()}
+el('reset').onclick=fresh
+el('bit').onclick=()=>{helped=!helped;chosen=null;update()}
+el('minus').onclick=()=>{jump--;fresh()}
+el('plus').onclick=()=>{jump++;fresh()}
+el('repeat').onchange=fresh
+const examples=[
+  ['010000101',2,false,'00101'],
+  ['01000000000000101',6,false,'00111100101'],
+  ['0102',2,false,'02'],
+  ['01012',2,false,'012'],
+  ['010012',2,false,'011112'],
+  ['101002',3,true,'0002']
+]
+function draw(){
+  const w=el('marks').value
+  const s=el('frozen').checked,j=+el('jump').value
+  const valid=/^[012]{1,21}$/.test(w)
+  el('status').textContent=valid?'':'Enter 1 to 21 digits from 0, 1 and 2.'
+  el('marks').setAttribute('aria-invalid',!valid)
+  if(!valid) {
+    el('switches').replaceChildren();el('rows').replaceChildren()
+    el('verdict').textContent='Waiting for a track'
+    el('ready').textContent='';el('testout').replaceChildren()
+    return
+  }
+  const M=solve(w,s,j)
+  const keys=rail('switches',w,i=>()=>{
+    el('marks').value=w.slice(0,i)+(+w[i]+1)%3+w.slice(i+1)
+    draw()
+    el('switches').children[i].focus({preventScroll:true})
+  })
+  keys[0].classList.add('here')
+  el('verdict').textContent=M.live[0]?'One live writer works':'No universal live writer'
+  el('ready').textContent=M.live.filter(Boolean).length+' of '+w.length+' addresses can handle every continuation.'
+  el('rows').replaceChildren(...M.I.map(i=>{
+    const tr=mk('tr')
+    tr.classList.toggle('bad',!M.live[i])
+    for(const v of [i,w[i],M.live[i]?'Yes':'No',...M.plan[i]])tr.append(mk('td',v??'–'))
+    return tr
+  }))
+  const word=el('word').value
+  const out=el('testout')
+  out.replaceChildren()
+  if(!/^[012]{0,64}$/.test(word)){out.textContent='Use only 0, 1 and 2 in your message.';return}
+  let Q=[0],path=[],i=0,stop=0
+  for(let k=0;k<word.length;k++){
+    Q=M.step(Q,word[k])
+    if(!Q.length){stop=k+1;break}
+    if(M.live[0]) {i=M.plan[i][word[k]];path.push(i)}
+  }
+  if(stop)out.append(mk('strong','Doesn’t fit · No route survives request '+stop+'.'))
+  else if(!word)out.append(mk('strong','The empty message fits without a move.'))
+  else {
+    out.append(mk('strong','Fits · '+(Q.length===1?'Final address is ':'Possible final addresses are ')+Q.join(', ')+'.'))
+    if(M.live[0])out.append(mk('p','The live writer visits '+summarize(path)+'.','fine mark'))
+    else out.append(mk('p','Some route works for this message. A different message could require a conflicting earlier decision.','fine'))
+  }
+}
+function preset(k){
+  const [w,j,s,word]=examples[k]
+  el('marks').value=w;el('jump').value=j;el('frozen').checked=s;el('word').value=word
+  draw()
+}
+for(const b of buttons('[data-p]'))b.onclick=()=>preset(+b.dataset.p)
+for(const n of range(22))el('jump').add(new Option(n,n))
+for(const id of ['jump','marks','frozen','word'])el(id).oninput=draw
+el('clear').onclick=()=>{el('word').value='';draw();el('word').focus()}
+page();fresh();preset(0)
+</script>
+</body>
+</html>

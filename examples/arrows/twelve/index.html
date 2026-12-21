@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Twelve arrows, one ruler · PEACHES</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#113c38;--teal:#076555;--rust:#99441e;--light:#fffdf6;--edge:#d3dbcb;--dim:#42625b;--apricot:#ffb47e;--deep:#0c3532}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:0 0 20px}
+header,footer,.row,.tools,.modes,.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:16px 0;border-bottom:1px solid var(--edge);color:var(--dim);font-size:14px}
+header b{letter-spacing:.22em;color:var(--ink);font-size:13px}
+header .brand{display:flex;align-items:center;gap:10px}
+footer{border-top:1px solid var(--edge);border-bottom:0;margin-top:23px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(36px,5vw,67px)/1.08 Georgia,serif;letter-spacing:-.046em}
+h1{margin:25px 0 12px;text-wrap:balance}
+i,.rust{color:var(--rust)}
+.sub{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:800px;text-wrap:pretty}
+.tools{margin:24px 0 13px;gap:8px 18px}
+button,input{font:inherit;color:inherit;accent-color:var(--apricot)}
+button{background:var(--light);border:1px solid #b6c7b9;border-radius:32px;font-size:14px;line-height:1.25;min-height:44px;cursor:pointer;padding:10px 17px;font-weight:600}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:var(--light);border-color:var(--ink)}
+:focus-visible{outline:3px solid #d37835;outline-offset:3px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.modes,.cam{justify-content:flex-start;gap:7px}
+.tools p{font-size:14px;color:var(--dim)}
+.sheet{display:grid;grid-template-columns:1.28fr 1fr;overflow:hidden;background:var(--light);border:1px solid var(--edge);border-radius:20px}
+.stage{background:var(--deep);color:#fff9e7;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px;min-width:0;gap:8px}
+.stage .tag{color:#ffd5b3}.stage .row{font-size:13px;color:#d0ebe0}
+canvas{width:100%;display:block;aspect-ratio:1.37;min-height:290px;max-height:426px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+
+:root{--coral:#ffad7e;--mint:#78edcc;--lilac:#c4aefa}
+body{background:var(--paper)}
+button,select{touch-action:manipulation}
+h1{font-size:clamp(40px,6.2vw,78px)}
+.sub{max-width:870px;line-height:1.45}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
+h3{margin:0;font:normal 25px Georgia,serif;letter-spacing:-.03em}
+.nav{display:flex;gap:7px;align-items:center;margin:23px 0 12px;flex-wrap:wrap}
+.nav button{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.nav button:last-child{margin-left:auto}
+.nav svg{width:25px;height:25px;flex:none}
+.nav button[aria-pressed=true] svg{color:var(--apricot)}
+.sheet{grid-template-columns:1.42fr 1fr;box-shadow:0 8px 30px #40564c08}
+.stage{padding:19px 22px}
+.stage .controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.stage .controls button{padding:9px 13px;font-size:13px;background:transparent;color:#ebfffa;border-color:#67988d}
+.stage .controls button:hover{border-color:var(--light)}
+.stage .controls button[aria-pressed=true]{background:#d1f3de;color:var(--deep);border-color:#d1f3de}
+#draw{aspect-ratio:1.33;max-height:454px;min-height:300px}
+#caption{font-size:13px;line-height:1.45;color:#d3e7df;text-align:center;max-width:540px;margin:0 auto 6px}
+.note{align-self:center;padding:clamp(18px,2.25vw,28px);min-width:0}
+#heading{margin:7px 0 12px}
+.note p,.text p{font-size:15px;line-height:1.48;color:var(--dim);text-wrap:pretty}
+#pairs{display:flex;align-items:center;gap:10px;margin:15px 0}
+.set{display:flex;flex:1;gap:0;background:#edece1;padding:3px;border-radius:12px}
+.set button{flex:1;font-size:17px;font-weight:650;border-radius:9px;background:transparent;color:#48645c;padding:4px;border:1px solid transparent}
+.set button[aria-pressed=true]{color:#10352d;background:var(--tone);border:1px solid #194c3e99;box-shadow:0 1px 2px #2e362214}
+.set button:hover{border-color:var(--dim)}
+#topview{max-height:158px;min-height:140px;width:100%;display:block;touch-action:auto;cursor:auto}
+.projection{position:relative;margin-top:9px;padding:3px 10px 8px;overflow:hidden;background:#f1f1e7;border-radius:12px}
+.projection div{text-align:center;font-size:12px;letter-spacing:.04em;color:var(--dim)}
+.play{display:flex;align-items:center;gap:10px;margin:10px 0 16px}
+.play button{background:var(--teal);border-color:var(--teal);color:#fff;font-size:14px;min-width:85px}
+.play input{min-width:0;width:100%;flex:1;accent-color:var(--teal);height:36px}
+.play output{font-size:14px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+#pick{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;margin:14px 0 6px;border-top:1px solid var(--edge);padding-top:12px}
+#pick label{font-size:14px;font-weight:600}
+select{background:var(--light);color:var(--ink);border:1px solid #a4b7ad;border-radius:9px;min-height:44px;max-width:100%;padding:5px 10px;font:inherit;font-size:14px}
+#formula{font-size:17px;font-weight:600;color:var(--ink);line-height:1.45;font-variant-numeric:tabular-nums}
+#formula b{color:var(--rust)}
+#mask{font-size:13px;line-height:1.45;color:var(--dim);margin-top:4px}
+#old{margin:15px 0}
+#old button{border-radius:9px;padding:7px 13px}
+.text{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:26px 3px}
+.text p{margin:7px 0 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer .links{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+[hidden]{display:none!important}
+details{border-top:1px solid var(--edge);padding:15px 0 0}
+summary{font:normal 25px Georgia,serif;color:var(--teal);cursor:pointer;padding:5px 0}
+details p{font-size:15px;color:var(--dim);max-width:800px;margin:11px 0 13px}
+#tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+#tiles button{padding:0;border-radius:7px;min-height:44px}
+#tl{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#info{font:normal 23px Georgia,serif}
+#detail{font-size:15px;color:var(--dim);margin-top:5px}
+@media(max-width:940px){.nav button{padding:7px 10px;gap:6px;font-size:13px}.nav button:last-child{margin:0}.sheet{grid-template-columns:1.25fr 1fr}#tiles{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:800px){.sheet,.text{grid-template-columns:1fr}.text{gap:19px}#draw{max-height:425px;min-height:275px}.note{padding:18px 22px}.stage{padding:16px}.nav{margin-top:14px}}
+@media(max-width:510px){.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nav button{font-size:14px;border-radius:10px;padding:7px 9px}.nav svg{width:22px;height:22px}header,footer{padding:12px 0;font-size:12px}h1{margin:17px 0 11px}.note{padding:19px 15px}.stage{padding:14px 11px}#tiles{grid-template-columns:repeat(4,1fr)}.stage .controls button{font-size:12px;padding:7px 9px}.stage .row{font-size:12px}.stage .tag{font-size:10px}.play{gap:7px}#draw{aspect-ratio:1.07}.set{min-width:0}#pairs{gap:6px}.set button{min-height:44px}.projection{padding-left:3px;padding-right:3px}}
+@media(max-width:370px){.nav button{font-size:12px;padding:6px}.stage .controls{gap:5px}.stage .controls button{padding:6px 7px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 9C9 4-1 12 5 22Q10 29 17 27Q26 29 30 19C33 10 24 5 17 9Z" fill="#fca975" stroke="#974822" stroke-width="1.2"/><path d="M17 9Q23 16 17 27" fill="none" stroke="#974822" stroke-width="1.2"/><path d="M16 8Q11 0 4 2Q7 8 16 8M17 8Q21 0 29 2Q26 8 17 8" fill="#18735a"/></svg><b>PEACHES</b></div><span>Geometry &nbsp; / &nbsp; Six plus six</span></header>
+<h1>Twelve arrows. <i>One ruler.</i></h1>
+<p class="sub">Five regular solids share one center and one edge length. Turn the six new arrows together. The triangle below spins, but all 50 corners stay put.</p>
+<nav class="nav" id="nav" aria-label="Choose a solid"></nav>
+<div class="sheet">
+<section class="stage" aria-label="The five solids"><div class="row"><span class="tag" id="tag"></span><span>Drag to turn the view</span></div>
+<canvas id="draw" role="img" aria-label="Regular solids with one corner highlighted"></canvas>
+<div id="caption"></div>
+<div class="controls"><button id="path">Arrow path</button><button id="face">Face the ruler</button><button id="home">Reset view</button></div>
+</section>
+<section class="note">
+<div class="tag" id="tag2"></div>
+<h2 id="heading"></h2><p id="intro"></p>
+<div id="pairs" role="group" aria-label="Choose one arrow per pair"></div>
+<div id="old" hidden><button id="six">First six only</button> <button id="again">Add all six extras</button></div>
+<div class="projection">
+<canvas id="topview" role="img" aria-label="Three horizontal components making a closed triangle"></canvas>
+<div>Sideways motion seen along the diagonal</div>
+</div>
+<div class="play">
+<button id="play">Spin</button><input type="range" min="0" max="360" step="0.25" value="0" id="phase" aria-label="Spin the six added arrows around the diagonal"><output for="phase" id="deg"></output></div>
+<div id="pick"><label for="corner">Inspect a corner</label><select id="corner"></select></div>
+<div id="reading" aria-live="polite"><div id="formula"></div><div id="mask"></div></div>
+</section>
+</div>
+<div class="text"><div><h3>Three pairs, eight choices</h3><p>The arrows in each pair have the same sideways component. Along the diagonal one goes up and its partner goes down. Take one arrow from each pair. Their sideways components close a triangle, leaving only a shift along the diagonal.</p></div>
+<div><h3>Where twelve is the minimum</h3><p>Keeping the original six directions, their midpoint and the ruler, none of the 32 eleven-arrow patterns works. Twelve does. With the first six free to change, the minimum is still somewhere from ten to twelve.</p></div></div>
+<details id="audit"><summary>Inspect the 32 eleven-arrow patterns</summary>
+<p>Each button is a way of choosing the two groups that supply the icosahedron. The search divided all allowed directions into smaller ranges until it could rule out every one. The counts below come from the first recorded search.</p>
+<div id="tiles" role="group" aria-label="Choose a pattern"></div><div id="tl"><span class="tag" id="rowtag"></span><span id="info"></span></div><p id="detail" aria-live="polite"></p>
+</details>
+<footer><span>PEACHES &nbsp; / &nbsp; Twelve arrows</span><span class="links"><a href="README.md">Construction</a><a href="SEARCH.md">Why eleven fail here</a><a href="MAP.md">Checks</a></span></footer>
+</main><script>
+'use strict';
+const data={"required":[26,24,26,24,24,24,12,10,13,9,10,12],"base":[[[0,0,0,0],[6,6,0,0],[-12,0,0,0]],[[0,0,0,0],[6,6,0,0],[12,0,0,0]],[[-12,0,0,0],[0,0,0,0],[6,6,0,0]],[[12,0,0,0],[0,0,0,0],[6,6,0,0]],[[-6,-6,0,0],[12,0,0,0],[0,0,0,0]],[[6,6,0,0],[12,0,0,0],[0,0,0,0]]],"center":[[0,0,0,0],[18,6,0,0],[6,6,0,0]],"heights":[[3,-3,3,0],[6,2,-2,0],[3,1,-1,0]],"gram":[[144,126,-54,54],[168,0,72,24],[312,54,18,6],[0,-72,0,-72],[39744,105408,13824,86400]],"solids":{"Tetrahedron":{"points":[[[-6,-2,2,0],[0,4,2,0],[6,-2,2,0]],[[0,4,2,0],[6,-2,2,0],[-6,-2,2,0]],[[6,-2,2,0],[-6,-2,2,0],[0,4,2,0]],[[0,0,-6,0],[0,0,-6,0],[0,0,-6,0]]],"groups":[[2375],[2405],[2381],[1424]],"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"faces":[[0,1,2],[0,1,3],[0,2,3],[1,2,3]]},"Octahedron":{"points":[[[0,-4,4,0],[-6,2,4,0],[6,2,4,0]],[[-6,2,4,0],[6,2,4,0],[0,-4,4,0]],[[6,2,4,0],[0,-4,4,0],[-6,2,4,0]],[[0,4,-4,0],[6,-2,-4,0],[-6,-2,-4,0]],[[6,-2,-4,0],[-6,-2,-4,0],[0,4,-4,0]],[[-6,-2,-4,0],[0,4,-4,0],[6,-2,-4,0]]],"groups":[[1615],[1639],[1645],[2480],[2456],[2450]],"edges":[[0,1],[0,2],[0,4],[0,5],[1,2],[1,3],[1,5],[2,3],[2,4],[3,4],[3,5],[4,5]],"faces":[[0,1,2],[0,1,5],[0,2,4],[0,4,5],[1,2,3],[1,3,5],[2,3,4],[3,4,5]]},"Cube":{"points":[[[12,0,0,0],[12,0,0,0],[12,0,0,0]],[[12,0,0,0],[12,0,0,0],[-12,0,0,0]],[[12,0,0,0],[-12,0,0,0],[12,0,0,0]],[[12,0,0,0],[-12,0,0,0],[-12,0,0,0]],[[-12,0,0,0],[12,0,0,0],[12,0,0,0]],[[-12,0,0,0],[12,0,0,0],[-12,0,0,0]],[[-12,0,0,0],[-12,0,0,0],[12,0,0,0]],[[-12,0,0,0],[-12,0,0,0],[-12,0,0,0]]],"groups":[[58,4090],[57,4089],[10,4042],[9,4041],[54,4086],[53,4085],[6,4038],[5,4037]],"edges":[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],"faces":[[0,1,3,2],[0,1,5,4],[0,2,6,4],[1,3,7,5],[2,3,7,6],[4,5,7,6]]},"Icosahedron":{"points":[[[0,0,0,0],[6,6,0,0],[12,0,0,0]],[[6,6,0,0],[12,0,0,0],[0,0,0,0]],[[12,0,0,0],[0,0,0,0],[6,6,0,0]],[[0,0,0,0],[6,6,0,0],[-12,0,0,0]],[[6,6,0,0],[-12,0,0,0],[0,0,0,0]],[[-12,0,0,0],[0,0,0,0],[6,6,0,0]],[[0,0,0,0],[-6,-6,0,0],[12,0,0,0]],[[-6,-6,0,0],[12,0,0,0],[0,0,0,0]],[[12,0,0,0],[0,0,0,0],[-6,-6,0,0]],[[0,0,0,0],[-6,-6,0,0],[-12,0,0,0]],[[-6,-6,0,0],[-12,0,0,0],[0,0,0,0]],[[-12,0,0,0],[0,0,0,0],[-6,-6,0,0]]],"groups":[[1351],[1381],[1357],[2747],[2730],[2750],[1348],[1365],[1345],[2744],[2714],[2738]],"edges":[[0,1],[0,2],[0,3],[0,5],[0,7],[1,2],[1,3],[1,4],[1,8],[2,4],[2,5],[2,6],[3,7],[3,8],[3,11],[4,6],[4,8],[4,9],[5,6],[5,7],[5,10],[6,9],[6,10],[7,10],[7,11],[8,9],[8,11],[9,10],[9,11],[10,11]],"faces":[[0,1,2],[0,1,3],[0,2,5],[0,3,7],[0,5,7],[1,2,4],[1,3,8],[1,4,8],[2,4,6],[2,5,6],[3,7,11],[3,8,11],[4,6,9],[4,8,9],[5,6,10],[5,7,10],[6,9,10],[7,10,11],[8,9,11],[9,10,11]]},"Dodecahedron":{"points":[[[6,6,0,0],[6,6,0,0],[6,6,0,0]],[[6,6,0,0],[6,6,0,0],[-6,-6,0,0]],[[6,6,0,0],[-6,-6,0,0],[6,6,0,0]],[[6,6,0,0],[-6,-6,0,0],[-6,-6,0,0]],[[-6,-6,0,0],[6,6,0,0],[6,6,0,0]],[[-6,-6,0,0],[6,6,0,0],[-6,-6,0,0]],[[-6,-6,0,0],[-6,-6,0,0],[6,6,0,0]],[[-6,-6,0,0],[-6,-6,0,0],[-6,-6,0,0]],[[0,0,0,0],[12,0,0,0],[18,6,0,0]],[[12,0,0,0],[18,6,0,0],[0,0,0,0]],[[18,6,0,0],[0,0,0,0],[12,0,0,0]],[[0,0,0,0],[12,0,0,0],[-18,-6,0,0]],[[12,0,0,0],[-18,-6,0,0],[0,0,0,0]],[[-18,-6,0,0],[0,0,0,0],[12,0,0,0]],[[0,0,0,0],[-12,0,0,0],[18,6,0,0]],[[-12,0,0,0],[18,6,0,0],[0,0,0,0]],[[18,6,0,0],[0,0,0,0],[-12,0,0,0]],[[0,0,0,0],[-12,0,0,0],[-18,-6,0,0]],[[-12,0,0,0],[-18,-6,0,0],[0,0,0,0]],[[-18,-6,0,0],[0,0,0,0],[-12,0,0,0]]],"groups":[[47,4079],[35,4067],[44,4076],[32,4064],[31,4063],[19,4051],[28,4060],[16,4048],[62,4094],[59,4091],[42,4074],[49,4081],[8,4040],[22,4054],[14,4046],[55,4087],[41,4073],[1,4033],[4,4036],[21,4053]],"edges":[[0,8],[0,9],[0,10],[1,9],[1,11],[1,16],[2,10],[2,12],[2,14],[3,12],[3,16],[3,17],[4,8],[4,13],[4,15],[5,11],[5,15],[5,19],[6,13],[6,14],[6,18],[7,17],[7,18],[7,19],[8,14],[9,15],[10,16],[11,17],[12,18],[13,19]],"faces":[[0,9,1,16,10],[0,8,14,2,10],[0,8,4,15,9],[1,11,17,3,16],[1,9,15,5,11],[2,10,16,3,12],[2,12,18,6,14],[3,12,18,7,17],[4,13,19,5,15],[4,8,14,6,13],[5,11,17,7,19],[6,13,19,7,18]]}}};
+const cases=[[1,27,6511136,28,0,3036588,221028,0,0,2,2,1,7,-4],[2,27,6063128,29,0,2748135,285477,0,0,2,2,1,6,-3],[3,27,12656416,31,69958,5642760,617538,0,0,2,3,0,7,-4],[4,27,11652658,29,76408,4920857,831112,0,0,2,3,0,6,-3],[5,25,6795788,32,65186,2971404,363352,0,0,3,2,0,7,-4],[6,25,6372966,29,55482,2830721,302328,0,0,3,2,0,6,-3],[7,25,78086,19,2911,34840,3340,0,0,3,2,0,3,0],[8,28,35803544,31,0,16411442,1492378,0,1,1,2,1,7,-4],[9,28,53722218,33,0,23953477,2909680,0,1,1,2,1,6,-3],[10,28,119598300,32,288359,56239997,3272842,0,1,1,3,0,7,-4],[11,28,165650614,34,549861,75456896,6820598,0,1,1,3,0,6,-3],[12,26,33973266,32,0,14876647,2112034,0,1,2,1,1,7,-4],[13,26,44288876,32,0,19705348,2441138,0,1,2,1,1,6,-3],[14,26,122125194,35,0,55664986,5399659,0,1,2,2,0,7,-4],[15,26,272761288,39,0,126021866,10360826,0,1,2,2,0,6,-3],[16,26,6782182,27,0,3159818,233321,0,1,2,2,0,3,0],[17,22,32117348,38,145797,14209351,1705574,0,1,3,1,0,7,-4],[18,22,45631684,35,194623,20437179,2186088,0,1,3,1,0,6,-3],[19,22,28911490,33,133427,13118523,1205843,0,1,3,1,0,3,0],[20,22,9630312,32,57055,4442720,317429,0,1,3,1,0,2,1],[21,21,4882164,32,0,2157485,285645,0,2,2,0,1,7,-4],[22,21,7328874,31,0,3161781,504704,0,2,2,0,1,6,-3],[23,21,5686658,29,0,2480370,365007,0,2,2,0,1,3,0],[24,21,2786900,30,0,1207202,188296,0,2,2,0,1,2,1],[25,22,29065922,33,0,12988356,1546653,0,2,2,1,0,7,-4],[26,22,191260748,38,0,91487263,4145159,0,2,2,1,0,6,-3],[27,22,4770936,30,0,2186448,201068,0,2,2,1,0,3,0],[28,22,1063768,25,0,509375,24557,0,2,2,1,0,2,1],[29,14,2673590,34,29391,1215869,93583,0,2,3,0,0,7,-4],[30,14,3632338,33,32653,1646505,139059,0,2,3,0,0,6,-3],[31,14,2424670,33,29112,1113126,72145,0,2,3,0,0,3,0],[32,14,1213372,32,19941,552393,36400,0,2,3,0,0,2,1]];
+const $=id=>document.getElementById(id);
+const plus=(...args)=>args.reduce((a,b)=>a.map((x,j)=>x+b[j]),[0,0,0]);
+const scale=(k,v)=>v.map(x=>k*x),minus=v=>scale(-1,v),diff=(x,y)=>plus(x,minus(y)),dot=(x,y)=>x.reduce((a,b,j)=>a+b*y[j],0);
+const len=x=>Math.sqrt(dot(x,x)),unit=x=>scale(1/len(x),x),cross=(a,b)=>[0,1,2].map(i=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+const evalQ=v=>(v[0]+v[1]*Math.sqrt(5)+v[2]*Math.sqrt(2)+v[3]*Math.sqrt(10));
+const read=v=>v.map(q=>evalQ(q)/12);
+const pi=Math.PI,axis=[1,1,1],U=unit([1,-1,0]),V=unit(cross(axis,U)),center=read(data.center);
+const [m,n,w,k]=data.gram.map(q=>evalQ(q)/144);
+const X=Math.sqrt(m),Y=k/(2*X),Z=Math.sqrt(n-Y*Y);
+const base=data.base.map(read),heights=data.heights.map(x=>evalQ(x)/12);
+const names=['Tetrahedron','Octahedron','Cube','Icosahedron','Dodecahedron'];
+const solidColors=['#ffb784','#6de5c0','#abe8f7','#f9d779','#ccb2ff'],ink='#0c3532',paper='#fff7e4';
+const swatches=['#ffb582','#6ae6bf','#c9aeff'];
+const pen=['#a23f1a','#026b54','#6743a4'];
+const solids=names.map((name,i)=>({...data.solids[name],name,i,points:data.solids[name].points.map(read)}));
+const origin=[0,0,0];
+function planes(t){
+ const a=[Math.cos(t),Math.sin(t),0],b=[-a[1],a[0],0],p=scale(X,a),q=plus(scale(Y,a),scale(Z,b));
+ return [p,q,minus(plus(p,q))];
+}
+function arrows(t){
+ return base.concat(...planes(t).map(([x,y],i)=>{
+   let trans=plus(scale(x,U),scale(y,V)),v=scale(heights[i],axis);
+   return [plus(trans,v),diff(trans,v)];
+ }));
+}
+const keys='123456abcdef';
+function list(id){return Array.from({length:12},(_,i)=>i).filter(i=>id&(1<<i))}
+const position=(id,t)=>plus(minus(center),...list(id).map(i=>arrows(t)[i]));
+let selected=0,idx=0,mirror=false,all=true,again=false,showPath=true,spin=208,play=false,frame,stamp=0,grip;
+const readMask=()=>{const g=solids[selected].groups[idx];return mirror?4095-g[0]:g[again?g.length-1:0]};
+const groupOf=id=>list(id).map(i=>keys[i]).join('');
+let right,up,front;
+function orient(az,tilt){
+ right=[Math.cos(az),-Math.sin(az),0];front=[Math.sin(az)*Math.cos(tilt),Math.cos(az)*Math.cos(tilt),-Math.sin(tilt)];up=cross(right,front);
+}
+function home(){orient(.66,.56)}
+function edgeView(){
+ const s=solids[selected],a=s.points[s.edges[0][0]],b=s.points[s.edges[0][1]];
+ right=unit(diff(b,a));up=unit(plus(a,b));front=cross(up,right);
+ if(mirror){right=minus(right);up=minus(up)}
+}
+function pivot(a,b){
+ const r=plus(scale(Math.cos(a),right),scale(Math.sin(a),front));
+ const d=plus(scale(Math.cos(a),front),scale(-Math.sin(a),right));
+ right=r;front=plus(scale(Math.cos(b),d),scale(-Math.sin(b),up));up=cross(right,front);
+}
+function surface(node){
+ const w=node.clientWidth,h=node.clientHeight,d=Math.min(devicePixelRatio||1,3);
+ if(node.width!==Math.round(w*d)||node.height!==Math.round(h*d)){node.width=Math.round(w*d);node.height=Math.round(h*d)}
+ const c=node.getContext('2d');
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.lineJoin='round';c.lineCap='round';c.textBaseline='middle';c.textAlign='center';
+ function line(a,b,col,width=1,dash=[]){
+  c.beginPath();c.setLineDash(dash);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=col;c.lineWidth=width;c.stroke();c.setLineDash([]);
+ }
+ function bead(a,col,r,edge='',b=1.5){
+  c.beginPath();c.arc(a[0],a[1],r,0,pi*2);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=b;c.stroke()}
+ }
+ function face(v,col){
+  c.beginPath();v.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill();
+ }
+ function arrow(a,b,col,size=9,thick=2.8){
+   const dx=b[0]-a[0],dy=b[1]-a[1],h=Math.hypot(dx,dy);
+   if(h<1.6)return;
+   const u=dx/h,v=dy/h,dd=Math.min(.65*h,size),x=b[0]-u*dd,y=b[1]-v*dd;
+   line(a,[x+u,y+v],col,thick);face([b,[x+v*dd/2,y-u*dd/2],[x-v*dd/2,y+u*dd/2]],col);
+ }
+ function text(a,s,col,font='bold 14px system-ui'){
+   c.font=font;c.fillStyle=col;c.fillText(s,a[0],a[1]);
+ }
+ return {w,h,c,line,bead,face,arrow,text};
+}
+function diagram(t){
+ const {w,h,c,line,bead,arrow,text,face}=surface($('topview'));
+ let tri=planes(t),ps=[origin,tri[0],plus(tri[0],tri[1])],mid=scale(1/3,plus(...ps));
+ const pts=ps.map(a=>diff(a,mid)).map(([x,y])=>[w/2+x*53,h/2-y*53]);
+ face(pts,'#dce6d9');
+ const letters=list(readMask()).filter(i=>i>=6);
+ for(let i=0;i<3;i++){
+   let a=pts[i],b=pts[(i+1)%3];
+   arrow(a,b,pen[i],10,2.4);
+   const x=(a[0]+b[0])/2-w/2,y=(a[1]+b[1])/2-h/2,g=Math.hypot(x,y);
+   let v=[w/2+x*(1+17/g),h/2+y*(1+17/g)];
+   const label=letters.length===3?keys[letters[i]]:['a,b','c,d','e,f'][i];
+   text(v,label,pen[i]);
+ }
+ for(const a of pts)bead(a,'#fffdf4',3.3,'#30594d',1.3);
+}
+function paint(){
+ const t=spin*pi/180;
+ $('deg').value=Math.round(spin)+'°';$('phase').value=spin;
+ const {w,h,c,line,bead,arrow,text,face}=surface($('draw'));
+ const s=solids[selected],id=readMask(),mask=id>>6,arr=arrows(t);
+ const path=[position(id&63,t)];
+ const order=mask===63?[6,8,10,7,9,11]:list(id).filter(i=>i>=6);
+ for(let i of order)path.push(plus(path.at(-1),arr[i]));
+ const aPoint=mirror?minus(s.points[idx]):s.points[idx];
+ const active=showPath&&path.length>1;
+ // A fixed envelope for the swept path keeps the zoom steady while spinning.
+ let extent=all?len(solids[4].points[0]):len(s.points[0]);
+ if(active){
+   let h0=dot(unit(axis),path[0]),radial=len(diff(path[0],scale(h0,unit(axis)))),vec=origin;
+   for(let i of order){
+      vec=plus(vec,arr[i]);
+      const d=dot(unit(axis),vec);
+      extent=Math.max(extent,Math.hypot(radial+len(diff(vec,scale(d,unit(axis)))),h0+d));
+   }
+ }
+ const sc=.438*Math.min(w,h)/extent;
+ const screen=v=>[w/2+sc*dot(v,right),h/2-sc*dot(v,up),sc*dot(v,front)];
+ const baseMark=screen(origin);
+ c.setLineDash([2,6]);c.strokeStyle='#456660';c.lineWidth=1;
+ c.beginPath();c.arc(w/2,h/2,sc*len(s.points[0]),0,2*pi);c.stroke();c.setLineDash([]);
+ const dir=scale(extent,unit(axis));
+ line(screen(minus(dir)),screen(dir),'#6c9891',1.2,[6,5]);
+ const orderS=all?solids.filter(q=>q!==s).reverse().concat(s):[s];
+ for(const q of orderS){
+   const focus=q===s,v=q.points.map(u=>screen(mirror&&focus?minus(u):u)),color=solidColors[q.i];
+   if(focus)for(const poly of q.faces){
+     const f=poly.map(i=>v[i]);
+     if(f.reduce((x,a)=>x+a[2],0)<0)face(f,color+(all?'0c':'18'));
+   }
+   for(let [i,j]of q.edges){
+     const near=v[i][2]+v[j][2]<0;
+     line(v[i],v[j],color+(focus?(near?'ff':'9f'):(near?'6d':'48')),focus?(near?2.35:1.55):1.1);
+   }
+   v.forEach((a,i)=>bead(a,focus?color:color+'cb',focus?4.7:2.8,ink,1));
+ }
+ bead(baseMark,paper,3.5,ink);
+ if(active){
+   const v=path.map(screen);line(v[0],v.at(-1),'#eaf4e3',1.35,[2,4]);
+   let used=[];
+   order.forEach((i,j)=>{
+      const a=v[j],b=v[j+1];
+      const col=swatches[(i-6)>>1];line(a,b,ink,5.5);arrow(a,b,col,12,3);
+      if(order.length===3&&Math.hypot(b[0]-a[0],b[1]-a[1])>22){
+         const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+         if(used.every(a=>Math.hypot(a[0]-m[0],a[1]-m[1])>21)){
+            bead(m,col,9.8,ink);text(m,keys[i],ink,'bold 14px Georgia');used.push(m)
+         }
+      }
+   });
+   bead(v[0],ink,5.6,paper,1.8);
+ }
+ let finish=screen(aPoint);bead(finish,ink,10,paper,2.2);bead(finish,solidColors[selected],5);
+ diagram(t);
+}
+const press=(id,yes)=>$(id).setAttribute('aria-pressed',yes?'true':'false');
+const heads=['The last four corners.','Two opposite faces.','The small cube.','Six tips at a time.','Twenty outer corners.'];
+function labels(){
+ let s=solids[selected],old=s.groups[0].length===2,id=readMask(),m=id>>6,letters=groupOf(id&(~63));
+ $('tag').textContent=(all?'All five · ':'')+(mirror?'Mirror ':'')+s.name;
+ $('tag2').textContent=s.points.length+' corners  /  '+s.edges.length+' edges  /  '+s.faces.length+' faces';
+ $('heading').textContent=mirror?'The other tetrahedron.':heads[selected];
+ $('intro').textContent=old?'The first six arrows already reach every corner. Adding all six extras changes the group but keeps the same result.':'Pick one arrow from each pair. Their sideways motion cancels. Their signs select a shift and the corners it reaches.';
+ $('pairs').hidden=old;$('old').hidden=!old;
+ $('path').disabled=old&&!again;
+ $('path').style.opacity=old&&!again?'.52':'1';
+ press('path',showPath&&(!old||again));press('all',all);
+ press('six',!again);press('again',again);
+ names.forEach((_,j)=>press('n'+j,j===selected));
+ for(let i=6;i<12;i++)press('a'+i,!!(id>>i&1));
+ $('caption').textContent=showPath&&m?'The small ring is the starting point. The large ring marks the fixed corner.':'The large ring marks the chosen corner. The dotted circle marks its radius.';
+ $('formula').replaceChildren();
+ $('formula').append(list(id&63).map(i=>keys[i]).join(' + '));
+ if(m){const b=document.createElement('b');b.textContent=' + '+list(id&(~63)).map(i=>keys[i]).join(' + ');$('formula').append(b)}
+ const n=s.groups.filter(q=>q[0]>>6===(mirror?63-m:m)).length;
+ const sh=orderSum(m).toFixed(3);
+ $('mask').textContent=old?'Group '+id+' · Two ways to reach each of these corners.':
+   'Group '+id+' · '+n+(n===1?' tip':' corners')+' · Shift '+(sh[0]==='-'?'':'+' )+sh+' on each axis.';
+ $('draw').setAttribute('aria-label',$('tag').textContent+'. '+$('formula').textContent+'. '+$('caption').textContent);
+}
+function orderSum(mask){return [0,1,2,3,4,5].reduce((v,i)=>v+(mask>>i&1?(i%2?-1:1)*heights[i>>1]:0),0)}
+function choose(j,k=0,rev=false){
+ selected=j;idx=k;mirror=rev;again=false;
+ const s=solids[j];
+ $('corner').replaceChildren(...s.groups.map((g,i)=>new Option('Corner '+(i+1)+' / '+(rev?4095-g[0]:g[0]),i)));
+ $('corner').value=String(k);labels();paint();
+}
+function pair(i){
+ const mask=(readMask()>>6)^(3<<(2*((i-6)>>1)));
+ if((readMask()>>i)&1)return;
+ for(const j of [0,1,3])for(let k=0;k<solids[j].groups.length;k++){
+    const m=solids[j].groups[k][0]>>6;
+    if(m===mask||j===0&&63-m===mask){showPath=true;choose(j,k,m!==mask);return}
+ }
+ throw Error('No group for '+mask);
+}
+function oldmode(on){
+ again=on;showPath=on;const s=solids[selected];
+ $('corner').replaceChildren(...s.groups.map((g,i)=>new Option('Corner '+(i+1)+' / '+g[again?1:0],i)));
+ $('corner').value=idx;labels();paint()
+}
+function icon(s){
+ const v=s.points.map(([x,y,z])=>[(x*.86+y*.5),(y*.86-x*.5)*.48-z*.88]);
+ const k=10.5/Math.max(...v.flat().map(Math.abs));
+ const d=s.edges.map(([a,b])=>'M'+(12+v[a][0]*k).toFixed(2)+','+(12+v[a][1]*k).toFixed(2)+'L'+(12+v[b][0]*k).toFixed(2)+','+(12+v[b][1]*k).toFixed(2)).join('');
+ return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'" stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+}
+names.forEach((name,j)=>{
+ const b=document.createElement('button');b.id='n'+j;b.innerHTML=icon(solids[j])+name;
+ b.onclick=()=>{showPath=true;choose(j)};$('nav').append(b);
+});
+const allButton=document.createElement('button');allButton.id='all';allButton.textContent='All five';allButton.onclick=()=>{all=!all;labels();paint()};$('nav').append(allButton);
+for(let i=0;i<3;i++){
+ const g=document.createElement('div');g.className='set';g.setAttribute('role','group');g.setAttribute('aria-label','Pair '+(i+1));g.style.setProperty('--tone',swatches[i]);
+ for(let j=0;j<2;j++){
+  let k=6+2*i+j,b=document.createElement('button');b.id='a'+k;b.textContent=keys[k];b.onclick=()=>pair(k);g.append(b)
+ }
+ $('pairs').append(g);
+}
+function tick(time){
+ if(!play)return;
+ spin=(spin+.027*Math.min(70,time-stamp))%360;stamp=time;paint();frame=requestAnimationFrame(tick);
+}
+function pause(){play=false;cancelAnimationFrame(frame);$('play').textContent='Spin'}
+$('play').onclick=()=>{if(play){pause();return}play=true;stamp=performance.now();$('play').textContent='Pause';frame=requestAnimationFrame(tick)};
+$('phase').oninput=e=>{pause();spin=Number(e.target.value);paint()};
+$('home').onclick=()=>{home();paint()};
+$('face').onclick=()=>{edgeView();paint()};
+$('path').onclick=()=>{showPath=!showPath;labels();paint()};
+$('six').onclick=()=>oldmode(false);$('again').onclick=()=>oldmode(true);
+$('corner').onchange=e=>{idx=Number(e.target.value);labels();paint()};
+const node=$('draw');
+node.onpointerdown=e=>{node.setPointerCapture(e.pointerId);grip=[e.pointerId,e.clientX,e.clientY]};
+node.onpointermove=e=>{
+ if(!grip||grip[0]!==e.pointerId)return;
+ pivot((e.clientX-grip[1])*.009,(e.clientY-grip[2])*.009);grip[1]=e.clientX;grip[2]=e.clientY;paint()
+};
+node.onlostpointercapture=()=>grip=null;
+function pattern(i){
+ cases.forEach((_,j)=>press('row'+j,j===i));
+ const [num,,boxes,depth,order,t,o,unresolved,a,b,c,d,k,l]=cases[i],fmt=v=>v.toLocaleString('en-US');
+ $('rowtag').textContent='Pattern '+num+' · '+unresolved+' unresolved';
+ $('info').textContent=a+' and '+b+' exclusive · '+c+' shared · '+d+' unused in these two groups';
+ $('detail').textContent='Shift length '+Math.sqrt(k+l*phi).toFixed(4)+' in search units. Of '+fmt(boxes)+' angle ranges visited, '+fmt(t)+' failed the tetrahedron test, '+fmt(o)+' failed the octahedron test and '+fmt(order)+' failed the ordering test. The remaining ranges were split into smaller ones.';
+}
+cases.forEach((q,i)=>{let b=document.createElement('button');b.textContent=q[0];b.id='row'+i;b.onclick=()=>pattern(i);$('tiles').append(b)});
+const phi=(1+Math.sqrt(5))/2;
+home();choose(0);pattern(30);
+new ResizeObserver(paint).observe(node);
+</script>
+</body></html>

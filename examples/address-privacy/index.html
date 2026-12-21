@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does the order cost? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--ochre:#faac71;--moss:#deebe1;--warm:#ffe8cd;--accent:#245e53;--mono:ui-monospace,Consolas,"Courier New",monospace}
+main{width:min(94%,1040px);margin-top:12px}
+.brand,.lineup,.tools,.control,.controls,.pair,.pager{display:flex;align-items:center;gap:8px}
+.lineup,.controls,.pager{flex-wrap:wrap}
+.tools{gap:6px}
+.logo{width:25px;height:23px;border-radius:44% 56% 60% 40% / 44% 40% 60% 56%;background:#eb9957;position:relative;box-shadow:inset -6px -3px 0 #cc673a}
+.logo:before{content:"";position:absolute;top:-7px;left:13px;width:12px;height:7px;border-radius:90% 0;background:#28705e}
+h1{margin:19px 0 8px;font-size:clamp(36px,5.2vw,56px)}
+h2{font-size:29px}h3{font-size:24px}
+.panel{padding:19px 22px}
+.pill{color:#883b19;background:var(--warm);border:1px solid #d3a37b;border-radius:9px;padding:3px 8px}
+.number{font:550 21px var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+button,select,input{font-size:14px;min-height:37px;padding:7px 12px}
+.control,.controls,label{font-size:14px}
+.control select{font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--muted)}
+.booth{background:var(--night);color:#fff8e9;border:0}
+.booth .sub{color:#cce5db}
+.booth button{color:white;background:#215551;border:1px solid #6c938a}
+.booth button:hover{background:#37756c}
+.booth .action{background:var(--ochre);border-color:var(--ochre);color:#242d24;font-weight:720}
+.booth .action:hover{background:#ffc69b}
+.booth small{color:#adedd2;letter-spacing:.11em}
+.bars{display:grid;gap:10px 20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px 0 8px}
+.cost{display:grid;gap:6px;grid-template-columns:1fr auto;align-items:end;margin-top:10px}
+.cost b{font:500 40px/1 Georgia,serif;letter-spacing:-.03em}
+.cost .sub{font-size:14px}
+.rule{padding:7px 0 12px;border-bottom:1px solid #4f7970;margin-bottom:8px}
+.bar{width:100%;height:9px;background:#375b58;border-radius:12px;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--ochre);border-radius:12px}
+#other i{background:#84d6bd}
+#shared,#labels,.ledger{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:5px}
+#shared{gap:4px;margin:12px 0}
+#shared button{border-radius:8px;min-width:0;font:550 18px var(--mono);padding:6px 0;line-height:1}
+#shared button.selected{background:#f8b980;border-color:#f8b980;color:#213b34}
+#shared button b{font-size:11px;color:#c1e1d4;display:block;font-weight:450;margin-bottom:6px}
+#shared button.selected b{color:#473212}
+#choice{margin:7px 0 13px;font-weight:580;color:#fbebda;font-size:15px}
+#shared button:focus-visible{outline-color:#ffbd8c}
+#labels{margin:13px 0}
+#labels button{display:grid;gap:6px;justify-items:center;border-radius:9px;padding:10px 0;font:520 18px var(--mono);background:#f8f8ee;border:1px solid #b3c9bc;color:var(--ink)}
+#labels .tag{color:var(--muted);font-size:13px}
+#labels .track{position:relative;width:75%;height:7px;background:#d2ded3;border-radius:5px;overflow:hidden}
+#labels i{display:block;height:100%;background:var(--leaf)}
+#labels button.on{background:#165748;color:white;border-color:#165748}
+#labels button.on .tag{color:white}
+#labels button.on i{background:var(--ochre)}
+#labels button.bad{border-color:#b94728;background:#ffead4;color:#682807}
+#labels button.bad span{color:#682807}
+#labels button.bad i{background:#c45023}
+.pager{justify-content:space-between;margin:10px 0 5px}
+#costline{color:#d5eadf}.result{border-radius:10px;background:var(--moss);margin-top:13px;padding:10px 12px;font-size:15px;color:#164436}
+.result.bad{background:#fce6d0;color:#813518}
+#token{font:540 16px var(--mono);width:12ch;cursor:text}
+input[type=range]{accent-color:#176050;width:min(38vw,280px);padding:0;border:0;min-height:32px}
+.primary{background:#145f50;color:white}
+.controls button{padding:6px 10px}
+.ledger{margin:9px 0 13px}
+.cell{background:#edf2e9;border:1px solid #c7d7ca;border-radius:8px;text-align:center;padding:8px 0;font:500 17px var(--mono)}
+.cell span{display:block;margin-top:4px;font-size:12px;color:#4b665d}
+.cell.marked{background:var(--warm);border:1px solid #da7c41}
+.cell.marked span{color:#834321}
+.cell.edge{border-color:#145f50;background:#d6efe3}
+details p{margin-top:10px;font-size:15px}
+summary{font-weight:630;cursor:pointer}
+#detail small{color:#216653}
+@media(max-width:800px){#labels,#shared,.ledger{grid-template-columns:repeat(min(9,var(--k)),minmax(0,1fr))}.panel{padding:16px}.cost b{font-size:34px}.cost .sub{font-size:13px}}
+@media(max-width:570px){#labels,#shared,.ledger{grid-template-columns:repeat(min(6,var(--k)),minmax(0,1fr))}.bar{height:7px}.panel{padding:13px}.bars{gap:12px}.cost{grid-template-columns:1fr;align-items:start;gap:4px}.cost b{font-size:33px}.cost .sub{font-size:12px;line-height:1.3}.controls{gap:7px}.controls button{font-size:13px}.row{gap:10px}header b{letter-spacing:.05em}.brand{gap:6px}.fine{font-size:14px}select{padding:6px 8px}.tools button{font-size:13px;padding:7px 10px}input[type=range]{width:42vw}.ledger{gap:4px}.control{flex-wrap:wrap}h2{font-size:26px}.cell{font-size:16px}#labels button{font-size:17px}.logo{width:20px;height:20px}}
+@media(max-width:350px){#labels,#shared,.ledger{grid-template-columns:repeat(min(5,var(--k)),minmax(0,1fr))}.bars{gap:5px}.controls{width:100%;justify-content:flex-start}.cell span{font-size:11px}}
+@media(max-width:510px){.adjust{display:grid;grid-template-columns:auto 1fr auto 2ch;width:100%}.adjust label{grid-column:1/-1}.adjust input[type=range]{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"></span><b>Lean Peaches</b></div>
+<div class="controls">
+<label class="control">Labels <select id="k"></select></label><label class="control">Turns <select id="m"></select></label>
+</div>
+</header>
+<h1>What does the order cost?</h1>
+<p>Each turn offers a slot for every label. The last slot can double as the first slot of the next turn. That gives an observer one fewer way to tell histories apart. Reverse the plan and see what changes.</p>
+<section class="panel booth" aria-label="Order experiment">
+<div class="row rule"><small>One permanent reader</small>
+<div class="tools"><button id="back" class="action">Reverse order ⇄</button><button id="worst">Longest route</button></div></div>
+<div id="live">
+<div class="bars" aria-live="polite"><div class="cost" id="now"></div><div class="cost" id="other"></div></div>
+<div id="choice"></div>
+<div class="row"><small>Label shared at each boundary</small><span class="sub">Pick a boundary to trace it below</span></div>
+<div id="shared" role="group" aria-label="Inspect a boundary"></div>
+<p id="costline" class="sub"></p>
+</div>
+<p id="blocked" hidden class="sub">No route fits these limits. Adjust the agreement below.</p>
+</section>
+<section class="panel">
+<div class="row"><h2>Set the privacy limits</h2>
+<div class="tools"><button id="friends">Two favorites</button><button id="crowd">Add a third</button><button id="clear">Clear limits</button></div></div>
+<p class="fine">The top number is the label. The bottom number caps how many different final addresses may reveal it. A lower cap gives that label more privacy. The bar shows how many boundaries it needs.</p>
+<div id="labels" aria-label="Choose a label"></div>
+<div class="row">
+<div class="controls adjust"><label for="cap" id="which"></label><button id="down" aria-label="Lower the limit">−</button><input type="range" id="cap" min="1"><button id="up" aria-label="Raise the limit">+</button><output class="number" id="value"></output></div>
+<span id="total" class="sub"></span>
+</div>
+<div role="status" id="result" class="result"></div>
+<div class="pager">
+<label class="control">Agreement number <input id="token" inputmode="numeric" type="text" maxlength="12"></label>
+<div class="tools"><button id="apply" class="primary">Load</button><button id="another">Next</button></div>
+<span class="sub" id="max"></span></div>
+<p class="sub" id="help">Each number selects one allocation that uses all boundaries. Several orders can share one number.</p>
+</section>
+<section class="panel" id="detail">
+<div class="row"><h2>Two consecutive turns</h2><div class="tools"><button id="prev">← Earlier</button><button id="next">Later →</button></div></div>
+<p class="fine" id="caption"></p>
+<div id="two"></div>
+<p class="sub">Each box shows a label above its address. The peach pair is one shared address. Teal marks the joins to neighboring turns. Unused addresses are omitted.</p>
+</section>
+<details class="panel"><summary>Where the three sizes come from</summary>
+<div id="why"></div>
+<p>Every message has the chosen number of turns. Each turn can request any label, the address never decreases, and repeats stay put. An observer sees only the final address. Counts measure distinguishable cases without assigning probabilities. The reader here repeats labels from zero in ascending order.</p>
+<p>The privacy cap applies to all messages ending in that label. The sharing order belongs to the layout. It specifies which label sits at the join between consecutive groups of addresses. It does not dictate what anyone actually requests.</p>
+</details>
+<footer><a href="clocks.html">Explore the 137 clock pairs →</a><span><a href="README.md">Read the math</a> &nbsp; <a href="MAP.md">Replay</a> &nbsp; <a href="Direction.lean">529 and 321</a></span></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const mk=(tag,text,style)=>{
+  const x=document.createElement(tag)
+  if(text!==undefined)x.textContent=text
+  if(style)x.className=style
+  return x
+}
+const indices=n=>Array.from({length:n},(_,i)=>i)
+const sum=v=>v.reduce((x,y)=>x+y,0)
+const fmt=n=>n.toLocaleString('en-US')
+const bits=n=>Math.ceil(Math.log2(n))
+const cost=n=>fmt(n)+' addresses · '+bits(n)+' bits'
+const memo=new Map()
+function width(cap,k,n){
+  if(n<0)return 0
+  if(!k)return Number(n===0)
+  const key=cap+'-'+k+'-'+n
+  if(!memo.has(key))memo.set(key,sum(indices(cap+1).map(x=>width(cap,k-1,n-x))))
+  return memo.get(key)
+}
+function number(counts){
+  let n=sum(counts),id=0,cap=Math.ceil(n/2)
+  for(const [i,a] of counts.entries()){
+    for(let x=0;x<a;x++)id+=width(cap,counts.length-1-i,n-x)
+    n-=a
+  }
+  return id
+}
+function decode(k,n,id){
+  const cap=Math.ceil(n/2),f=[]
+  if(!Number.isSafeInteger(id)||id<0||id>=width(cap,k,n))throw Error('Unknown profile')
+  for(let i=k-1;i>=0;i--){
+    for(let x=0;x<=cap;x++){
+      const count=width(cap,i,n-x)
+      if(id<count){f.push(x);n-=x;break}
+      id-=count
+    }
+  }
+  return f
+}
+// Allocate spare joins to the smallest counts, then select the largest
+// remaining count other than the last label. Ties use the smaller label.
+function arrange(min,n){
+  const rest=[...min],v=[],I=indices(rest.length)
+  if(sum(min)>n||Math.max(...min)>Math.ceil(n/2))return null
+  for(let t=sum(min);t<n;t++)rest[rest.indexOf(Math.min(...rest))]++
+  for(let t=0;t<n;t++){
+    const x=I.filter(a=>a!==v.at(-1)).sort((a,b)=>rest[b]-rest[a]||a-b)[0]
+    if(!rest[x])throw Error('No legal next label')
+    rest[x]--
+    v.push(x)
+  }
+  return v
+}
+function tally(k,v){const xs=Array(k).fill(0);for(const i of v)xs[i]++;return xs}
+function build(k,v){
+  const align=(x,a)=>x+(a+k-x%k)%k
+  let start=0
+  const blocks=[]
+  for(const end of [...v,null]){
+    const next=end===null?start+k-1:align(start+k-1,end)
+    const block=indices(k).map(a=>a===end?next:align(start,a)).sort((a,b)=>a-b)
+    blocks.push(block)
+    start=next
+  }
+  return {blocks,size:start+1}
+}
+const reverse=w=>[...w].reverse()
+function worst(k,n){return indices(n).map(i=>((k-2-2*i)%k+k)%k)}
+function bounds(k,n){
+  return {compact:(n+1)*(k-1)+1,ordered:n*2*(k-1)+k,free:(n+2+Math.floor((n-1)/2))*k-2}
+}
+let K=17,N=16,budget=[],plan=[],selected=0,t=0
+function reset(kind){
+  K=+el('k').value;N=+el('m').value-1
+  let c=Array(K).fill(0)
+  t=0
+  if(kind==='worst'){
+    plan=worst(K,N)
+    c=tally(K,plan)
+    selected=plan[0]
+  }else{
+    plan=null
+    selected=K-4
+    if(kind==='pair'||kind==='third'){
+      c[K-4]=Math.floor(N/2)
+      c[K-2]=Math.ceil(N/2)
+      if(kind==='third'){
+        selected=K-3;c[selected]=1
+      }
+    }
+  }
+  budget=c.map(x=>N+1-x)
+  paint()
+}
+function cap(x){
+  budget[selected]=Math.max(1,Math.min(N+1,x))
+  plan=null;t=0;paint()
+}
+function assign(next){
+  const m=width(Math.ceil(N/2),K,N)
+  const text=el('token').value.trim()
+  let id=Number(text)
+  if(next)id=(Number.isSafeInteger(id)&&id>=0?id+1:0)%m
+  if((!next&&!/^\d+$/.test(text))||!Number.isSafeInteger(id)||id<0||id>=m){
+    el('help').textContent='Use a whole number from 0 to '+fmt(m-1)+'.'
+    return
+  }
+  budget=decode(K,N,id).map(x=>N+1-x)
+  selected=budget.indexOf(Math.min(...budget))
+  plan=null;t=0;paint()
+}
+function price(id,size,limit){
+  const box=el(id)
+  const bar=mk('div',undefined,'bar'),fill=mk('i')
+  fill.style.width=(100*size/limit)+'%';bar.append(fill)
+  box.replaceChildren(mk('span',id==='now'?'This order':'The reverse','sub'),
+    mk('b',size),bar,mk('span',cost(size),'sub'))
+}
+function trace(){
+  const a=plan[t]
+  const {blocks}=build(K,plan)
+  const root=el('two')
+  root.replaceChildren()
+  el('prev').disabled=t===0
+  el('next').disabled=t===N-1
+  el('caption').textContent='Label '+a+' closes turn '+(t+1)+' and opens turn '+(t+2)+' at address '+blocks[t].at(-1)+'.'
+  for(const i of [t,t+1]){
+    const row=mk('div',undefined,'ledger')
+    row.style.setProperty('--k',K)
+    root.append(mk('small','Turn '+(i+1)),row)
+    for(const p of blocks[i]){
+      const at=mk('div',p%K,'cell')
+      at.append(mk('span',p))
+      if(p===blocks[t].at(-1))at.classList.add('marked')
+      else if((i>0&&p===blocks[i][0])||(i<N&&p===blocks[i].at(-1)))at.classList.add('edge')
+      row.append(at)
+    }
+  }
+  ;[...el('shared').children].forEach((x,i)=>{
+    x.classList.toggle('selected',i===t)
+    x.setAttribute('aria-pressed',i===t)
+  })
+}
+function order(){
+  const {compact,ordered}=bounds(K,N)
+  const priceA=build(K,plan).size,priceB=build(K,reverse(plan)).size
+  price('now',priceA,ordered);price('other',priceB,ordered)
+  const diff=priceA-priceB
+  el('choice').textContent=diff>0?'Reversing saves '+fmt(diff)+' addresses. The privacy limits stay the same.':
+    diff<0?'This order saves '+fmt(-diff)+' addresses. The privacy limits stay the same.':
+    'Both orders use the same amount of space.'
+  const board=el('shared')
+  board.style.setProperty('--k',N)
+  board.replaceChildren(...plan.map((v,i)=>{
+    const x=mk('button')
+    x.append(mk('b',i+1),v)
+    x.setAttribute('aria-label','Boundary '+(i+1)+' shares label '+v)
+    x.onclick=()=>{t=i;trace();el('detail').scrollIntoView({block:'nearest'})}
+    return x
+  }))
+  el('costline').textContent='A custom reader for just this plan needs '+cost(compact)+'. Small numbers mark boundaries.'
+  trace()
+}
+function paint(){
+  const min=budget.map(c=>N+1-c),b=Math.ceil(N/2),needed=sum(min)
+  const labels=el('labels')
+  labels.style.setProperty('--k',K)
+  labels.replaceChildren(...budget.map((c,i)=>{
+    const x=mk('button')
+    x.setAttribute('aria-pressed',i===selected)
+    x.setAttribute('aria-label','Label '+i+', cap '+c+', needs '+min[i]+' joins')
+    x.classList.toggle('on',i===selected)
+    x.classList.toggle('bad',min[i]>b)
+    const row=mk('span',undefined,'track'),line=mk('i')
+    line.style.width=(100*Math.min(1,min[i]/b))+'%'
+    row.append(line)
+    x.append(mk('span',i,'tag'),row,c)
+    x.onclick=()=>{selected=i;paint();labels.children[i].focus({preventScroll:true})}
+    return x
+  }))
+  el('which').textContent='Cap for label '+selected
+  el('value').textContent=budget[selected]
+  el('cap').max=N+1;el('cap').value=budget[selected]
+  el('down').disabled=budget[selected]===1
+  el('up').disabled=budget[selected]===N+1
+  el('total').textContent=needed+' of '+N+' boundaries requested'
+  plan=plan||arrange(min,N)
+  const fails=[]
+  if(needed>N)fails.push('The group asks for '+(needed-N)+' more than fit.')
+  if(Math.max(...min)>b)fails.push('Label '+min.indexOf(Math.max(...min))+' needs '+Math.max(...min)+' joins. Its maximum is '+b+'.')
+  el('result').classList.toggle('bad',!plan)
+  el('result').textContent=plan?
+    'Fits. Each label can reuse at most '+b+' of '+N+' boundaries.'+
+    (needed<N?' The extra '+(N-needed)+' are spread among labels with the fewest joins.':' Every boundary is assigned.'):
+    fails.join(' ')+' Raise a cap to release a boundary.'
+  el('live').hidden=el('detail').hidden=!plan
+  el('blocked').hidden=!!plan
+  el('back').disabled=!plan
+  el('token').value=plan?number(tally(K,plan)):''
+  el('max').textContent='0 through '+fmt(width(b,K,N)-1)
+  el('help').textContent='A number identifies the filled allocation. Loading it sets every cap to the achieved value. It can have several orders.'
+  const q=bounds(K,N)
+  el('why').replaceChildren(
+    mk('p','One plan with a custom reader needs '+cost(q.compact)+'. Each turn after the first reuses exactly one address.'),
+    mk('p','A repeating reader able to serve every feasible set of caps needs '+cost(q.free)+' if the order is free. Trying both directions always gives a route within this limit.'),
+    mk('p','Any fixed reader serving every prescribed order needs at least '+cost(q.ordered)+'. This repeating reader reaches the bound. The bars above measure the specific plan and its reversal.'))
+  if(plan)order()
+}
+for(let i=4;i<=17;i++)el('k').add(new Option(i,i))
+for(let i=2;i<=17;i++)el('m').add(new Option(i,i))
+el('k').value=17;el('m').value=17
+el('k').onchange=el('m').onchange=el('worst').onclick=()=>reset('worst')
+el('friends').onclick=()=>reset('pair')
+el('crowd').onclick=()=>reset('third')
+el('clear').onclick=()=>reset('clear')
+el('prev').onclick=()=>{if(t>0){t--;trace()}}
+el('next').onclick=()=>{if(t+1<N){t++;trace()}}
+el('cap').oninput=()=>cap(+el('cap').value)
+el('down').onclick=()=>cap(budget[selected]-1)
+el('up').onclick=()=>cap(budget[selected]+1)
+el('back').onclick=()=>{plan=reverse(plan);t=N-1-t;order()}
+el('token').onkeydown=e=>{if(e.key==='Enter')assign(false)}
+el('apply').onclick=()=>assign(false)
+el('another').onclick=()=>assign(true)
+reset(location.hash==='#452'?'pair':'worst')
+</script>
+</body>
+</html>

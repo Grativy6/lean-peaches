@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the clocks forget? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4eb;color:#173e37;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1110px;padding:24px clamp(16px,4.5vw,48px) 50px;margin:auto}
+nav,.row,.links,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav,footer{padding:7px 0 16px;border-bottom:1px solid #b8c8bc}
+nav span,.label,article>span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 35px/1.06 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(44px,6.3vw,70px);margin:33px 0 14px}
+h3{font-size:26px;margin:.6rem 0}a{color:#006354;text-underline-offset:4px}a:hover{color:#9a3e14}a:focus-visible,button:focus-visible{outline:3px solid #ea8742;outline-offset:3px}
+.intro{max-width:76ch;color:#435f57;font-size:18px}
+.lab{margin:26px 0;background:#0c3735;color:#fff7e2;padding:clamp(16px,3.3vw,33px);border-radius:20px}
+.lab h2{font-size:clamp(28px,3vw,33px)}.lab .label{color:#93e8ce}
+.lab p{color:#e1eee7;max-width:82ch}.lab a,.lab a:hover{color:#ffba81}
+.switch{display:flex;gap:7px;flex-wrap:wrap}
+button{font:600 15px system-ui,sans-serif;padding:9px 14px;border:1px solid #8bb5a7;border-radius:20px;color:#fff8eb;background:transparent;cursor:pointer}
+button[aria-pressed=true]{background:#ffc593;border-color:#ffc593;color:#2b2f26}
+#beats{margin:24px 0;display:grid;gap:13px}
+.track{display:grid;grid-template-columns:80px minmax(0,1fr) 155px;gap:14px;align-items:center}
+.events{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px}
+.events i{background:#1f5550;color:#e7fbef;border:1px solid transparent;border-radius:6px;text-align:center;font:600 15px/40px system-ui}
+.events .then{opacity:.48}.events .current{border-color:white}.events .flip{background:#ffc593;color:#3b3229}
+.result{font-variant-numeric:tabular-nums;color:#b9ecda;font-size:15px}
+#answer{margin:18px 0 7px}.chapter{margin:39px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+article{display:flex;flex-direction:column;align-items:flex-start;padding:22px;background:#fffdf6;border:1px solid #c9d4c9;border-radius:16px}
+article>span{color:#984316}article p{color:#436258;font-size:15px;margin:3px 0 15px}.links{width:100%;margin-top:auto;justify-content:flex-start;gap:18px;font-size:14px}.links a:first-child{font-weight:700}
+#collision-ring{grid-column:1/-1;background:#fce3c9}footer{border-bottom:0;border-top:1px solid #b8c8bc;padding-top:20px;font-size:14px}
+@media(max-width:760px){.track{grid-template-columns:1fr auto;gap:6px}.events{grid-column:1/-1;grid-row:2}.result{grid-column:2;grid-row:1}.events i{font-size:12px;line-height:28px}.events{gap:2px}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}article{padding:17px}.links{gap:12px}.row{align-items:flex-start}.intro{font-size:16px}.events{gap:1px}.events i{border-radius:4px;font-size:11px}button{padding:8px 11px}}
+</style>
+<main>
+<nav><a href="index.html">← Lean PEACHES</a><span>13 studies · Offline</span></nav>
+<h1>What did the clocks forget?</h1>
+<p class="intro">One clock records the last gap where something changed. The other counts all the changes. Can you reconstruct the order from their two readings?</p>
+<section class="lab" aria-labelledby="demo">
+<div class="row"><h2 id="demo">Two paths, one finish</h2><div class="switch" aria-label="Read through gap"><button data-gap="16">16</button><button data-gap="17">17</button><button data-gap="18">18</button><button data-gap="19">19</button></div></div>
+<p style="margin-top:15px">Press a gap number to move the reading time. H means hold, C means change. The first sixteen gaps are identical. A dash means no change has occurred yet.</p>
+<div id="beats"></div>
+<div class="label" id="answer" role="status"></div><p id="why"></p>
+<p style="margin-top:16px"><a href="hidden-rings/index.html">Hear the two histories →</a></p>
+</section>
+<section class="chapter"><h2>How much does the reader learn?</h2><div class="cards">
+<article id="pulse-observers"><span>01</span><h3>The cost of a follow-up</h3><p>Eight histories give 256 possible questions. Which ones can a reader afford to answer, and what else must it learn?</p><div class="links"><a href="pulse-observers/index.html">Try the meter →</a><a href="pulse-observers/MAP.md">Proof map</a></div></article>
+<article id="monotone-records"><span>02</span><h3>One bit of warning</h3><p>A writer can only move forward. Give it a few steps of advance warning, then try a single bit from someone who sees the ending.</p><div class="links"><a href="monotone-records/index.html">Build a track →</a><a href="monotone-records/MAP.md">Proof map</a></div></article>
+<article id="address-privacy"><span>03</span><h3>What does the order cost?</h3><p>The same labels can occupy 529 addresses or 321. Reverse the order in which the agreements share space.</p><div class="links"><a href="address-privacy/index.html">Change the order →</a><a href="address-privacy/MAP.md">Proof map</a></div></article>
+<article id="shorter-reader"><span>04</span><h3>A reader with 409 addresses</h3><p>Allow each agreement to choose a sharing order while keeping one reader fixed. The construction uses 409 addresses. Its optimality is open.</p><div class="links"><a href="shorter-reader/README.md">Read the construction →</a><a href="shorter-reader/MAP.md">Proof map</a></div></article>
+</div></section>
+<section class="chapter"><h2>Which assumptions fix the clock?</h2><div class="cards">
+<article id="clock-residue"><span>05</span><h3>Which histories count?</h3><p>Keep the same 137 clock readings and change the weights. Try to manufacture a numerical fit after seeing the target.</p><div class="links"><a href="clock-residue/index.html">Try the triangle →</a><a href="clock-residue/MAP.md">Proof map</a></div></article>
+<article id="clock-weights"><span>06</span><h3>One more beat</h3><p>Ask what symmetry and conservation force if at least one more change is still to come.</p><div class="links"><a href="clock-weights/index.html">Move the deadline →</a><a href="clock-weights/MAP.md">Proof map</a></div></article>
+<article id="quiet-vote"><span>07</span><h3>The quiet vote</h3><p>Compare two clocks with identical pasts. Which part of the quiet share must stay quiet forever?</p><div class="links"><a href="quiet-vote/index.html">Compare the futures →</a><a href="quiet-vote/MAP.md">Proof map</a></div></article>
+<article id="ring-handoff"><span>08</span><h3>The nineteenth gap</h3><p>Turn a circular record. Find the first boundary that can be recovered without picking a favorite starting position.</p><div class="links"><a href="ring-handoff/index.html">Turn the record →</a><a href="ring-handoff/MAP.md">Proof map</a></div></article>
+</div></section>
+<section class="chapter"><h2>What can happen after the last reading?</h2><div class="cards">
+<article id="clock-handoff"><span>09</span><h3>When a finish becomes a stop</h3><p>Choose among finishing times, clock laws and population sizes together. Find out why the cheapest finish is 19 in this model.</p><div class="links"><a href="clock-handoff/README.md">Work through the cost →</a><a href="clock-handoff/MAP.md">Proof map</a></div></article>
+<article id="hidden-rings"><span>10</span><h3>One beat too late</h3><p>A maker chooses compatible histories. A reader has to allow every compatible choice. Hear when the two tasks come apart.</p><div class="links"><a href="hidden-rings/index.html">Hear the exchange →</a><a href="hidden-rings/MAP.md">Proof map</a></div></article>
+<article id="pace-handoff"><span>11</span><h3>Did the pace change?</h3><p>The clocks report a count and a date. Can a real change leave the displayed fraction untouched?</p><div class="links"><a href="pace-handoff/index.html">Move the clocks →</a><a href="pace-handoff/MAP.md">Proof map</a></div></article>
+<article id="clock-pocket"><span>12</span><h3>Nineteen in one file</h3><p>Follow the pace calculation in a small proof that runs with Lean alone.</p><div class="links"><a href="clock-pocket/Nineteen.lean">Inspect the proof →</a><a href="clock-pocket/MAP.md">Proof map</a></div></article>
+</div></section>
+<section class="chapter"><h2>Where else does this happen?</h2><div class="cards">
+<article id="collision-ring"><span>13</span><h3>The ring inside the collision</h3><p>Momentum, energy and separation allow a circle of outgoing velocities. Which one needs no sideways impulse?</p><div class="links"><a href="collision-ring/index.html">Move the point →</a><a href="collision-ring/MAP.md">Proof map</a></div></article>
+</div></section>
+<footer><a href="morning-2026-12-19.html">Five earlier experiments together</a><a href="arrows/twelve/index.html">Twelve arrows, one ruler →</a><a href="../WORKSHOP.md#thirteen-studies">Guide and checks</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('[data-gap]')
+function readAt(gap){
+ for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.gap)===gap))
+ const panel=document.getElementById('beats')
+ panel.replaceChildren()
+ for(const [id,tail] of [['A','HCC'],['B','CHC']]){
+  const track=document.createElement('div'),name=document.createElement('strong'),time=document.createElement('div'),out=document.createElement('span')
+  track.className='track';time.className='events';out.className='result';name.textContent='Path '+id
+  let last=0,total=0
+  for(const [i,ch] of Array.from('H'.repeat(16)+tail).entries()){
+   const slot=document.createElement('i')
+   if(i<gap&&ch==='C'){last=i+1;total++}
+   slot.textContent=i<gap?ch:'·'
+   slot.className=i>=gap?'then':(ch==='C'?'flip ':'')+(i+1===gap?'current':'')
+   time.append(slot)
+  }
+  out.textContent='Last '+(last||'—')+'  ·  Count '+total
+  track.append(name,time,out);panel.append(track)
+ }
+ document.getElementById('answer').textContent='Through gap '+gap
+ document.getElementById('why').textContent=[
+  'Both readings agree. The paths have the same history so far.',
+  'B has changed once. A is still holding.',
+  'The counts agree. The last-change dates still tell the paths apart.',
+  'Both changed at gap 19. Both counts are two. Only the histories tell you who changed first.'
+ ][gap-16]
+}
+buttons.forEach(b=>b.onclick=()=>readAt(Number(b.dataset.gap)))
+readAt(19)
+</script>
+</html>

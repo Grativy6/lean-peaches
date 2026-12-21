@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The nineteenth gap · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+:root{--night:#0b3633;--hot:#ffb778;--cool:#a6eadd;--a:#e3e8ff;--fruit:#ffbb83;--grey:#546760;--mono:ui-monospace,Consolas,monospace}
+main{width:min(94%,1120px);margin-top:8px}
+header{border-bottom:1px solid var(--line)}
+header b{color:var(--leaf);display:flex;align-items:center;gap:10px;letter-spacing:.14em}
+.logo{width:25px;height:23px;border-radius:44% 56% 60% 40% / 44% 40% 60% 56%;background:#eb9957;position:relative;box-shadow:inset -6px -3px 0 #cc673a}
+.logo:before{content:"";position:absolute;top:-7px;left:13px;width:12px;height:7px;border-radius:90% 0;background:#28705e}
+h1{font-size:clamp(40px,5.2vw,64px);margin:16px 0 9px}
+h2{font-size:27px}h3{font-size:24px}
+.intro{font-size:17px;max-width:86ch}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 12px}
+.demos button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 13px;color:var(--ink);background:#fdfcf6;border-radius:13px;border-color:#a9c0ae;text-align:left;line-height:1.25;min-height:72px;padding:10px 17px}
+.demos button[aria-pressed=true]{background:#f9e1c8;border-color:#ab562b;color:#71391e;box-shadow:inset 0 -3px #df905d}
+.demos button b{font:500 36px/1 Georgia,serif;letter-spacing:-.03em;grid-row:1/3}
+.demos button span{font-size:16px}
+.demos button i{font:450 13px system-ui}
+.demos button:hover{border-color:#a66c47}
+.lens{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.panel{padding:18px 21px}
+.lens>.panel{margin:0;min-width:0}
+.stage{background:var(--night);color:#fff8e8;border:0;display:flex;flex-direction:column;justify-content:center}
+.stage small{color:#add8c9;letter-spacing:.135em}
+.stage .row{gap:6px}
+#ring{display:block;width:100%;margin:auto;max-height:510px;min-height:0;overflow:visible;touch-action:manipulation}
+#ring .target{cursor:pointer;outline:none}
+.target .outline{stroke:transparent;fill:transparent;stroke-width:2.2}
+.target:focus-visible .outline,.target:hover .outline{stroke:#fff1ce}
+#ring text{text-anchor:middle;pointer-events:none}
+.legend,.toggle,.tag,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.legend{font-size:13px;padding:10px 0 0;border-top:1px solid #426860;color:#d4e7df;justify-content:space-around}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid var(--cool);margin-right:4px;vertical-align:baseline}
+.legend i.on{background:var(--cool)}
+.legend i.seam{border:0;background:var(--hot);border-radius:3px;transform:rotate(45deg)}
+.summary{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.headerline{font-size:13px;font-weight:620;color:var(--leaf)}
+#common{font-size:15px}
+.twin{border-radius:12px;padding:13px 14px;background:#eef0f5}
+.twin.b{background:#e4f2e9}
+.twin h3{font-size:19px;letter-spacing:-.02em}
+.twin output{font-size:15px}
+.twin p,.lineinfo{font-size:14px}
+.twin p{margin-top:4px}
+.sequence{display:flex;align-items:center;justify-content:start;gap:3px;margin:11px 0}
+.sequence span{display:grid;place-items:center;flex:1 0 0;max-width:30px;min-width:0;height:26px;font:600 13px var(--mono);border-radius:5px;color:#42675c;border:1px solid #c2d6ca;background:#fdfcf6}
+.sequence span.active{color:white;background:#216656;border-color:#216656}
+.sequence span.offered{outline:2px solid #e69659;outline-offset:-2px}
+.sequence span.pin{background:#904823;color:white}
+.toggle,.controls label{font-size:14px;gap:7px}
+input[type=checkbox]{min-height:0;width:19px;height:19px;margin:0;accent-color:#165a49}
+select,button{font-size:14px;min-height:38px;padding:8px 12px}
+label{display:inline-flex;align-items:center;gap:6px}
+.cta{background:#17624f;color:white}
+.cta:hover{background:#0c483a}
+#result{padding:12px 14px;border:1px solid #c0d7c5;background:#e5f4e6;border-radius:11px;font-size:15px;line-height:1.37}
+#result.warn{background:#ffebd5;color:#733a1e;border-color:#e7c8ad}
+#result strong{display:block;margin-bottom:4px}
+.tools{gap:5px}
+.census{background:var(--paper);margin-top:14px}
+.census h2{margin:0}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.boxes>div{padding:13px 16px;background:#ecf2e8;border-radius:12px}
+.boxes output{display:block;font:550 clamp(27px,3.5vw,38px)/1.25 Georgia,serif;color:#115445;font-variant-numeric:tabular-nums}
+.boxes span{font-size:14px;color:var(--muted)}
+.rail{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.rail button{font:550 14px var(--mono);padding:8px;min-width:36px}
+.rail button[data-bad=true]:not([aria-pressed=true]){background:#fff0e0;border-color:#ddac8a;color:#884420}
+#price{font-size:16px;color:#124f45}
+.note{border-block:1px solid var(--line);padding:12px 0;margin:13px 0}
+#sum{font-size:16px}
+details summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin-top:10px}
+footer{font-size:14px}
+@media(max-width:900px){.panel{padding:16px}.demos button{padding:10px;gap:3px 9px}.demos button span{font-size:14px}.demos button i{font-size:12px}.summary{gap:10px}.twin{padding:11px}.sequence{gap:2px}.legend{gap:7px;font-size:12px}.lens{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools button{font-size:13px}}
+@media(max-width:780px){main{width:min(94%,600px)}.lens{grid-template-columns:1fr}.demos{gap:7px}.demos button{grid-template-columns:1fr;text-align:center;align-items:start;grid-template-rows:auto auto}.demos button b{font-size:31px;grid-row:auto}.demos button i{display:none}.stage{padding:16px}.summary{gap:13px}.boxes{grid-template-columns:1fr 1fr}.boxes>div:last-child{grid-column:1/-1}.rail{gap:5px}.rail button{flex-grow:1;padding:7px}.legend{gap:4px 9px}.sequence{gap:3px}h2{font-size:26px}.intro{font-size:16px}}
+@media(max-width:475px){.panel{padding:13px}.demos{gap:5px;margin:14px 0 10px}.demos button{padding:8px 3px;border-radius:10px}.demos button span{font-size:12px}.demos button b{font-size:27px}.boxes>div{padding:10px}.boxes span{font-size:13px}.lens{gap:10px}.twin{padding:10px}.sequence{gap:1px}.sequence span{font-size:12px}.toggle{font-size:13px}.legend{font-size:11px}header b{letter-spacing:.055em}.logo{width:20px;height:19px}.logo:before{left:10px}header,footer{font-size:13px}.stage small{font-size:11px}.twin h3{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b><span class="logo"></span>Lean Peaches</b><a href="README.md">Read the argument</a></header>
+<h1>Who gets to mark the ring?</h1>
+<p class="intro">Seventeen turns leave sixteen gaps on record. Extend the record, ending on a change. Can two readers point to the same change before a hold, even if they start counting in different places?</p>
+<section class="demos" aria-label="Test the three lengths">
+<button id="case17"><b>17</b><span>No room to pause</span><i>All changes so far</i></button>
+<button id="case18"><b>18</b><span>Too many answers</span><i>The alternating beat</i></button>
+<button id="case19"><b>19</b><span>One answer</span><i>A second hold breaks the tie</i></button>
+</section>
+<div class="lens">
+<section class="stage panel">
+<div class="row"><small id="size"></small><small>Clockwise →</small></div>
+<svg id="ring" viewBox="0 0 540 540" role="group" aria-label="Change the pattern by selecting a numbered gap"></svg>
+<div class="legend"><span><i class="on"></i>Change</span><span><i></i>Hold</span><span><i class="seam"></i>Best boundary</span><span>A, B · End marks</span></div>
+</section>
+<section class="panel summary">
+<div><div id="common" class="headerline"></div><h2 id="title"></h2><p id="why"></p></div>
+<div class="twin"><div class="row"><h3 id="aName"></h3><output id="aOut"></output></div>
+<div class="sequence" id="aWord"></div><p id="aMsg"></p></div>
+<div class="twin b"><div class="row"><h3 id="bName"></h3><output id="bOut"></output></div>
+<div class="sequence" id="bWord"></div><p id="bMsg"></p></div>
+<div class="tools"><button class="cta" id="step">Move B →</button><button id="fix">Flip penultimate gap</button></div>
+<label class="toggle"><input type="checkbox" id="pin"> Break ties by the first local position</label>
+<div id="result" role="status"></div>
+<p class="lineinfo">Tap any numbered gap except A to switch it. The numbers stay fixed for you. The two readers see only their own pattern, beginning at their end mark.</p>
+</section>
+</div>
+<section class="panel census">
+<div class="row"><h2>Try every pattern</h2><div class="controls">
+<label>Ring size <select id="count"></select></label>
+<button id="hole">One hold</button><button id="zero">One change</button></div></div>
+<div class="boxes">
+<div><output id="words"></output><span>Mixed words ending in a change</span></div>
+<div><output id="bad"></output><span>Words with tied answers</span></div>
+<div><output id="classes"></output><span>Distinct rings up to rotation</span></div>
+</div>
+<p id="universal"></p>
+<div class="note">
+<p id="sum"></p>
+<div id="rail" class="rail" role="group" aria-label="Change count"></div>
+<p class="fine" style="margin-top:8px">Pick a change count to load a worst case. Peach buttons admit a tie. A count in green is selected.</p>
+</div>
+<p id="price"></p>
+</section>
+<details class="panel">
+<summary>What did the reader actually do?</summary>
+<p>For each change immediately before a hold, look around the ring starting there. Write a change as 1 and a hold as 0. Keep the smallest binary word and every position that gives it. If two positions produce the same winning view, taking the first on a local dial can give different physical answers. Try that switch on the alternating beat.</p>
+<p>To pass the clock experiment, every sixteen-gap past must have at least one mixed continuation. The reader must also work on every mixed ending. Allowing a writer to discard endings changes that promise. Changing a gap in this experiment changes the input itself.</p>
+<p>The ring is a way of comparing records. It adds a new symmetry to the clock model. A last change and a permanently repeating motion would be different requirements.</p>
+</details>
+<footer><span>Clock workshop · Local experiment</span><span><a href="CODES.md">The cost of a mark</a> · <a href="MAP.md">Verification</a></span></footer>
+</main>
+<script type="application/json" id="data">[{"h":2,"words":1,"classes":1,"ambiguous":0,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}}]},{"h":3,"words":3,"classes":2,"ambiguous":0,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":2,"classes":1,"ambiguous":0,"ties":1,"price":2,"counts":{"1":2}}]},{"h":4,"words":7,"classes":4,"ambiguous":1,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":3,"classes":2,"ambiguous":1,"ties":2,"price":null,"counts":{"1":2,"2":1}},{"f":3,"words":3,"classes":1,"ambiguous":0,"ties":1,"price":3,"counts":{"1":3}}]},{"h":5,"words":15,"classes":6,"ambiguous":0,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":4,"classes":2,"ambiguous":0,"ties":1,"price":3,"counts":{"1":4}},{"f":3,"words":6,"classes":2,"ambiguous":0,"ties":1,"price":4,"counts":{"1":6}},{"f":4,"words":4,"classes":1,"ambiguous":0,"ties":1,"price":4,"counts":{"1":4}}]},{"h":6,"words":31,"classes":12,"ambiguous":4,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":5,"classes":3,"ambiguous":1,"ties":2,"price":null,"counts":{"1":4,"2":1}},{"f":3,"words":10,"classes":4,"ambiguous":1,"ties":3,"price":null,"counts":{"1":9,"3":1}},{"f":4,"words":10,"classes":3,"ambiguous":2,"ties":2,"price":null,"counts":{"1":8,"2":2}},{"f":5,"words":5,"classes":1,"ambiguous":0,"ties":1,"price":5,"counts":{"1":5}}]},{"h":7,"words":63,"classes":18,"ambiguous":0,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":6,"classes":3,"ambiguous":0,"ties":1,"price":4,"counts":{"1":6}},{"f":3,"words":15,"classes":5,"ambiguous":0,"ties":1,"price":5,"counts":{"1":15}},{"f":4,"words":20,"classes":5,"ambiguous":0,"ties":1,"price":6,"counts":{"1":20}},{"f":5,"words":15,"classes":3,"ambiguous":0,"ties":1,"price":6,"counts":{"1":15}},{"f":6,"words":6,"classes":1,"ambiguous":0,"ties":1,"price":6,"counts":{"1":6}}]},{"h":8,"words":127,"classes":34,"ambiguous":7,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":7,"classes":4,"ambiguous":1,"ties":2,"price":null,"counts":{"1":6,"2":1}},{"f":3,"words":21,"classes":7,"ambiguous":0,"ties":1,"price":6,"counts":{"1":21}},{"f":4,"words":35,"classes":10,"ambiguous":3,"ties":4,"price":null,"counts":{"1":32,"2":2,"4":1}},{"f":5,"words":35,"classes":7,"ambiguous":0,"ties":1,"price":7,"counts":{"1":35}},{"f":6,"words":21,"classes":4,"ambiguous":3,"ties":2,"price":null,"counts":{"1":18,"2":3}},{"f":7,"words":7,"classes":1,"ambiguous":0,"ties":1,"price":7,"counts":{"1":7}}]},{"h":9,"words":255,"classes":58,"ambiguous":3,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":8,"classes":4,"ambiguous":0,"ties":1,"price":5,"counts":{"1":8}},{"f":3,"words":28,"classes":10,"ambiguous":1,"ties":3,"price":null,"counts":{"1":27,"3":1}},{"f":4,"words":56,"classes":14,"ambiguous":0,"ties":1,"price":7,"counts":{"1":56}},{"f":5,"words":70,"classes":14,"ambiguous":0,"ties":1,"price":8,"counts":{"1":70}},{"f":6,"words":56,"classes":10,"ambiguous":2,"ties":3,"price":null,"counts":{"1":54,"3":2}},{"f":7,"words":28,"classes":4,"ambiguous":0,"ties":1,"price":8,"counts":{"1":28}},{"f":8,"words":8,"classes":1,"ambiguous":0,"ties":1,"price":8,"counts":{"1":8}}]},{"h":10,"words":511,"classes":106,"ambiguous":16,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":9,"classes":5,"ambiguous":1,"ties":2,"price":null,"counts":{"1":8,"2":1}},{"f":3,"words":36,"classes":12,"ambiguous":0,"ties":1,"price":7,"counts":{"1":36}},{"f":4,"words":84,"classes":22,"ambiguous":4,"ties":2,"price":null,"counts":{"1":80,"2":4}},{"f":5,"words":126,"classes":26,"ambiguous":1,"ties":5,"price":null,"counts":{"1":125,"5":1}},{"f":6,"words":126,"classes":22,"ambiguous":6,"ties":2,"price":null,"counts":{"1":120,"2":6}},{"f":7,"words":84,"classes":12,"ambiguous":0,"ties":1,"price":9,"counts":{"1":84}},{"f":8,"words":36,"classes":5,"ambiguous":4,"ties":2,"price":null,"counts":{"1":32,"2":4}},{"f":9,"words":9,"classes":1,"ambiguous":0,"ties":1,"price":9,"counts":{"1":9}}]},{"h":11,"words":1023,"classes":186,"ambiguous":0,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":10,"classes":5,"ambiguous":0,"ties":1,"price":6,"counts":{"1":10}},{"f":3,"words":45,"classes":15,"ambiguous":0,"ties":1,"price":8,"counts":{"1":45}},{"f":4,"words":120,"classes":30,"ambiguous":0,"ties":1,"price":9,"counts":{"1":120}},{"f":5,"words":210,"classes":42,"ambiguous":0,"ties":1,"price":9,"counts":{"1":210}},{"f":6,"words":252,"classes":42,"ambiguous":0,"ties":1,"price":10,"counts":{"1":252}},{"f":7,"words":210,"classes":30,"ambiguous":0,"ties":1,"price":10,"counts":{"1":210}},{"f":8,"words":120,"classes":15,"ambiguous":0,"ties":1,"price":10,"counts":{"1":120}},{"f":9,"words":45,"classes":5,"ambiguous":0,"ties":1,"price":10,"counts":{"1":45}},{"f":10,"words":10,"classes":1,"ambiguous":0,"ties":1,"price":10,"counts":{"1":10}}]},{"h":12,"words":2047,"classes":350,"ambiguous":37,"brute":true,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":11,"classes":6,"ambiguous":1,"ties":2,"price":null,"counts":{"1":10,"2":1}},{"f":3,"words":55,"classes":19,"ambiguous":1,"ties":3,"price":null,"counts":{"1":54,"3":1}},{"f":4,"words":165,"classes":43,"ambiguous":5,"ties":4,"price":null,"counts":{"1":160,"2":4,"4":1}},{"f":5,"words":330,"classes":66,"ambiguous":0,"ties":1,"price":10,"counts":{"1":330}},{"f":6,"words":462,"classes":80,"ambiguous":12,"ties":6,"price":null,"counts":{"1":450,"2":9,"3":2,"6":1}},{"f":7,"words":462,"classes":66,"ambiguous":0,"ties":1,"price":11,"counts":{"1":462}},{"f":8,"words":330,"classes":43,"ambiguous":10,"ties":4,"price":null,"counts":{"1":320,"2":8,"4":2}},{"f":9,"words":165,"classes":19,"ambiguous":3,"ties":3,"price":null,"counts":{"1":162,"3":3}},{"f":10,"words":55,"classes":6,"ambiguous":5,"ties":2,"price":null,"counts":{"1":50,"2":5}},{"f":11,"words":11,"classes":1,"ambiguous":0,"ties":1,"price":11,"counts":{"1":11}}]},{"h":13,"words":4095,"classes":630,"ambiguous":0,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":12,"classes":6,"ambiguous":0,"ties":1,"price":7,"counts":{"1":12}},{"f":3,"words":66,"classes":22,"ambiguous":0,"ties":1,"price":9,"counts":{"1":66}},{"f":4,"words":220,"classes":55,"ambiguous":0,"ties":1,"price":10,"counts":{"1":220}},{"f":5,"words":495,"classes":99,"ambiguous":0,"ties":1,"price":11,"counts":{"1":495}},{"f":6,"words":792,"classes":132,"ambiguous":0,"ties":1,"price":11,"counts":{"1":792}},{"f":7,"words":924,"classes":132,"ambiguous":0,"ties":1,"price":12,"counts":{"1":924}},{"f":8,"words":792,"classes":99,"ambiguous":0,"ties":1,"price":12,"counts":{"1":792}},{"f":9,"words":495,"classes":55,"ambiguous":0,"ties":1,"price":12,"counts":{"1":495}},{"f":10,"words":220,"classes":22,"ambiguous":0,"ties":1,"price":12,"counts":{"1":220}},{"f":11,"words":66,"classes":6,"ambiguous":0,"ties":1,"price":12,"counts":{"1":66}},{"f":12,"words":12,"classes":1,"ambiguous":0,"ties":1,"price":12,"counts":{"1":12}}]},{"h":14,"words":8191,"classes":1180,"ambiguous":64,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":13,"classes":7,"ambiguous":1,"ties":2,"price":null,"counts":{"1":12,"2":1}},{"f":3,"words":78,"classes":26,"ambiguous":0,"ties":1,"price":10,"counts":{"1":78}},{"f":4,"words":286,"classes":73,"ambiguous":6,"ties":2,"price":null,"counts":{"1":280,"2":6}},{"f":5,"words":715,"classes":143,"ambiguous":0,"ties":1,"price":12,"counts":{"1":715}},{"f":6,"words":1287,"classes":217,"ambiguous":15,"ties":2,"price":null,"counts":{"1":1272,"2":15}},{"f":7,"words":1716,"classes":246,"ambiguous":1,"ties":7,"price":null,"counts":{"1":1715,"7":1}},{"f":8,"words":1716,"classes":217,"ambiguous":20,"ties":2,"price":null,"counts":{"1":1696,"2":20}},{"f":9,"words":1287,"classes":143,"ambiguous":0,"ties":1,"price":13,"counts":{"1":1287}},{"f":10,"words":715,"classes":73,"ambiguous":15,"ties":2,"price":null,"counts":{"1":700,"2":15}},{"f":11,"words":286,"classes":26,"ambiguous":0,"ties":1,"price":13,"counts":{"1":286}},{"f":12,"words":78,"classes":7,"ambiguous":6,"ties":2,"price":null,"counts":{"1":72,"2":6}},{"f":13,"words":13,"classes":1,"ambiguous":0,"ties":1,"price":13,"counts":{"1":13}}]},{"h":15,"words":16383,"classes":2190,"ambiguous":18,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":14,"classes":7,"ambiguous":0,"ties":1,"price":8,"counts":{"1":14}},{"f":3,"words":91,"classes":31,"ambiguous":1,"ties":3,"price":null,"counts":{"1":90,"3":1}},{"f":4,"words":364,"classes":91,"ambiguous":0,"ties":1,"price":12,"counts":{"1":364}},{"f":5,"words":1001,"classes":201,"ambiguous":1,"ties":5,"price":null,"counts":{"1":1000,"5":1}},{"f":6,"words":2002,"classes":335,"ambiguous":4,"ties":3,"price":null,"counts":{"1":1998,"3":4}},{"f":7,"words":3003,"classes":429,"ambiguous":0,"ties":1,"price":13,"counts":{"1":3003}},{"f":8,"words":3432,"classes":429,"ambiguous":0,"ties":1,"price":14,"counts":{"1":3432}},{"f":9,"words":3003,"classes":335,"ambiguous":6,"ties":3,"price":null,"counts":{"1":2997,"3":6}},{"f":10,"words":2002,"classes":201,"ambiguous":2,"ties":5,"price":null,"counts":{"1":2000,"5":2}},{"f":11,"words":1001,"classes":91,"ambiguous":0,"ties":1,"price":14,"counts":{"1":1001}},{"f":12,"words":364,"classes":31,"ambiguous":4,"ties":3,"price":null,"counts":{"1":360,"3":4}},{"f":13,"words":91,"classes":7,"ambiguous":0,"ties":1,"price":14,"counts":{"1":91}},{"f":14,"words":14,"classes":1,"ambiguous":0,"ties":1,"price":14,"counts":{"1":14}}]},{"h":16,"words":32767,"classes":4114,"ambiguous":127,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":15,"classes":8,"ambiguous":1,"ties":2,"price":null,"counts":{"1":14,"2":1}},{"f":3,"words":105,"classes":35,"ambiguous":0,"ties":1,"price":11,"counts":{"1":105}},{"f":4,"words":455,"classes":116,"ambiguous":7,"ties":4,"price":null,"counts":{"1":448,"2":6,"4":1}},{"f":5,"words":1365,"classes":273,"ambiguous":0,"ties":1,"price":13,"counts":{"1":1365}},{"f":6,"words":3003,"classes":504,"ambiguous":21,"ties":2,"price":null,"counts":{"1":2982,"2":21}},{"f":7,"words":5005,"classes":715,"ambiguous":0,"ties":1,"price":14,"counts":{"1":5005}},{"f":8,"words":6435,"classes":810,"ambiguous":35,"ties":8,"price":null,"counts":{"1":6400,"2":32,"4":2,"8":1}},{"f":9,"words":6435,"classes":715,"ambiguous":0,"ties":1,"price":15,"counts":{"1":6435}},{"f":10,"words":5005,"classes":504,"ambiguous":35,"ties":2,"price":null,"counts":{"1":4970,"2":35}},{"f":11,"words":3003,"classes":273,"ambiguous":0,"ties":1,"price":15,"counts":{"1":3003}},{"f":12,"words":1365,"classes":116,"ambiguous":21,"ties":4,"price":null,"counts":{"1":1344,"2":18,"4":3}},{"f":13,"words":455,"classes":35,"ambiguous":0,"ties":1,"price":15,"counts":{"1":455}},{"f":14,"words":105,"classes":8,"ambiguous":7,"ties":2,"price":null,"counts":{"1":98,"2":7}},{"f":15,"words":15,"classes":1,"ambiguous":0,"ties":1,"price":15,"counts":{"1":15}}]},{"h":17,"words":65535,"classes":7710,"ambiguous":0,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":16,"classes":8,"ambiguous":0,"ties":1,"price":9,"counts":{"1":16}},{"f":3,"words":120,"classes":40,"ambiguous":0,"ties":1,"price":12,"counts":{"1":120}},{"f":4,"words":560,"classes":140,"ambiguous":0,"ties":1,"price":13,"counts":{"1":560}},{"f":5,"words":1820,"classes":364,"ambiguous":0,"ties":1,"price":14,"counts":{"1":1820}},{"f":6,"words":4368,"classes":728,"ambiguous":0,"ties":1,"price":15,"counts":{"1":4368}},{"f":7,"words":8008,"classes":1144,"ambiguous":0,"ties":1,"price":15,"counts":{"1":8008}},{"f":8,"words":11440,"classes":1430,"ambiguous":0,"ties":1,"price":15,"counts":{"1":11440}},{"f":9,"words":12870,"classes":1430,"ambiguous":0,"ties":1,"price":16,"counts":{"1":12870}},{"f":10,"words":11440,"classes":1144,"ambiguous":0,"ties":1,"price":16,"counts":{"1":11440}},{"f":11,"words":8008,"classes":728,"ambiguous":0,"ties":1,"price":16,"counts":{"1":8008}},{"f":12,"words":4368,"classes":364,"ambiguous":0,"ties":1,"price":16,"counts":{"1":4368}},{"f":13,"words":1820,"classes":140,"ambiguous":0,"ties":1,"price":16,"counts":{"1":1820}},{"f":14,"words":560,"classes":40,"ambiguous":0,"ties":1,"price":16,"counts":{"1":560}},{"f":15,"words":120,"classes":8,"ambiguous":0,"ties":1,"price":16,"counts":{"1":120}},{"f":16,"words":16,"classes":1,"ambiguous":0,"ties":1,"price":16,"counts":{"1":16}}]},{"h":18,"words":131071,"classes":14600,"ambiguous":283,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":17,"classes":9,"ambiguous":1,"ties":2,"price":null,"counts":{"1":16,"2":1}},{"f":3,"words":136,"classes":46,"ambiguous":1,"ties":3,"price":null,"counts":{"1":135,"3":1}},{"f":4,"words":680,"classes":172,"ambiguous":8,"ties":2,"price":null,"counts":{"1":672,"2":8}},{"f":5,"words":2380,"classes":476,"ambiguous":0,"ties":1,"price":15,"counts":{"1":2380}},{"f":6,"words":6188,"classes":1038,"ambiguous":32,"ties":6,"price":null,"counts":{"1":6156,"2":27,"3":4,"6":1}},{"f":7,"words":12376,"classes":1768,"ambiguous":0,"ties":1,"price":16,"counts":{"1":12376}},{"f":8,"words":19448,"classes":2438,"ambiguous":56,"ties":2,"price":null,"counts":{"1":19392,"2":56}},{"f":9,"words":24310,"classes":2704,"ambiguous":10,"ties":9,"price":null,"counts":{"1":24300,"3":9,"9":1}},{"f":10,"words":24310,"classes":2438,"ambiguous":70,"ties":2,"price":null,"counts":{"1":24240,"2":70}},{"f":11,"words":19448,"classes":1768,"ambiguous":0,"ties":1,"price":17,"counts":{"1":19448}},{"f":12,"words":12376,"classes":1038,"ambiguous":64,"ties":6,"price":null,"counts":{"1":12312,"2":54,"3":8,"6":2}},{"f":13,"words":6188,"classes":476,"ambiguous":0,"ties":1,"price":17,"counts":{"1":6188}},{"f":14,"words":2380,"classes":172,"ambiguous":28,"ties":2,"price":null,"counts":{"1":2352,"2":28}},{"f":15,"words":680,"classes":46,"ambiguous":5,"ties":3,"price":null,"counts":{"1":675,"3":5}},{"f":16,"words":136,"classes":9,"ambiguous":8,"ties":2,"price":null,"counts":{"1":128,"2":8}},{"f":17,"words":17,"classes":1,"ambiguous":0,"ties":1,"price":17,"counts":{"1":17}}]},{"h":19,"words":262143,"classes":27594,"ambiguous":0,"brute":false,"rows":[{"f":1,"words":1,"classes":1,"ambiguous":0,"ties":1,"price":1,"counts":{"1":1}},{"f":2,"words":18,"classes":9,"ambiguous":0,"ties":1,"price":10,"counts":{"1":18}},{"f":3,"words":153,"classes":51,"ambiguous":0,"ties":1,"price":13,"counts":{"1":153}},{"f":4,"words":816,"classes":204,"ambiguous":0,"ties":1,"price":15,"counts":{"1":816}},{"f":5,"words":3060,"classes":612,"ambiguous":0,"ties":1,"price":16,"counts":{"1":3060}},{"f":6,"words":8568,"classes":1428,"ambiguous":0,"ties":1,"price":16,"counts":{"1":8568}},{"f":7,"words":18564,"classes":2652,"ambiguous":0,"ties":1,"price":17,"counts":{"1":18564}},{"f":8,"words":31824,"classes":3978,"ambiguous":0,"ties":1,"price":17,"counts":{"1":31824}},{"f":9,"words":43758,"classes":4862,"ambiguous":0,"ties":1,"price":17,"counts":{"1":43758}},{"f":10,"words":48620,"classes":4862,"ambiguous":0,"ties":1,"price":18,"counts":{"1":48620}},{"f":11,"words":43758,"classes":3978,"ambiguous":0,"ties":1,"price":18,"counts":{"1":43758}},{"f":12,"words":31824,"classes":2652,"ambiguous":0,"ties":1,"price":18,"counts":{"1":31824}},{"f":13,"words":18564,"classes":1428,"ambiguous":0,"ties":1,"price":18,"counts":{"1":18564}},{"f":14,"words":8568,"classes":612,"ambiguous":0,"ties":1,"price":18,"counts":{"1":8568}},{"f":15,"words":3060,"classes":204,"ambiguous":0,"ties":1,"price":18,"counts":{"1":3060}},{"f":16,"words":816,"classes":51,"ambiguous":0,"ties":1,"price":18,"counts":{"1":816}},{"f":17,"words":153,"classes":9,"ambiguous":0,"ties":1,"price":18,"counts":{"1":153}},{"f":18,"words":18,"classes":1,"ambiguous":0,"ties":1,"price":18,"counts":{"1":18}}]}]</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const records=JSON.parse(el('data').textContent)
+const seq=n=>Array.from({length:n},(_,i)=>i)
+const fmt=n=>n.toLocaleString('en-US')
+const gcd=(x,y)=>y?gcd(y,x%y):x
+const examples={17:'1'.repeat(17),18:'01'.repeat(9),19:'01'.repeat(8)+'001'}
+let bits=[],b=0,kind=18
+function scan(input,start){
+ const h=input.length
+ const pattern=seq(h).map(i=>input[(i+start)%h])
+ const views=[]
+ for(let j=0;j<h;j++){
+   if(pattern[j]&&!pattern[(j+1)%h]){
+     const code=pattern.slice(j).concat(pattern.slice(0,j)).join('')
+     views.push({j,code})
+   }
+ }
+ const best=views.reduce((x,v)=>x===null||v.code<x?v.code:x,null)
+ const offsets=views.filter(v=>v.code===best).map(v=>v.j)
+ return {pattern,offsets,positions:offsets.map(j=>(j+start)%h)}
+}
+function next(mark){
+ for(let i=1;i<=bits.length;i++)if(bits[(mark+i)%bits.length])return (mark+i)%bits.length
+ return 0
+}
+function load(s,special=null){
+ bits=[+s.at(-1),...[...s.slice(0,-1)].map(Number)]
+ b=next(0);kind=special
+ el('count').value=bits.length
+ el('pin').checked=false
+ draw()
+}
+function toggle(i){
+ if(i===0)return
+ bits[i]=1-bits[i]
+ if(!bits[b]||b===0)b=next(0)
+ kind=null
+ draw()
+}
+function svg(tag,attrs,content){
+ const x=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v)
+ if(content!==undefined)x.textContent=content
+ return x
+}
+const at=(i,r)=>{
+ const t=i*(2*Math.PI)/bits.length
+ return [270+r*Math.sin(t),270-r*Math.cos(t)]
+}
+function ring(A,B,force){
+ const s=el('ring'),h=bits.length,marks=A.positions
+ s.replaceChildren()
+ for(const r of [139,201,232])s.append(svg('circle',{cx:270,cy:270,r,fill:'none',stroke:r===201?'#609589':'#255853','stroke-width':r===201?2:1,'stroke-dasharray':r===139?'2 6':'none'}))
+ for(let i=0;i<h;i++){
+   const [x,y]=at(i,201),g=svg('g',{transform:'translate('+x+' '+y+')','data-gap':i||h})
+   const active=!!bits[i]
+   g.append(svg('circle',{class:'outline',r:27}),svg('circle',{r:21,fill:active?'#a6eadd':'#103d3b',stroke:active?'#b1f1d9':'#80aba1','stroke-width':1.6}))
+   g.append(svg('text',{y:6,fill:active?'#10352e':'#d3e8de','font-size':17,'font-weight':660},i||h))
+   const [tx,ty]=at(i+.5,147),[wx,wy]=at(i+.5,157)
+   s.append(svg('line',{x1:tx,y1:ty,x2:wx,y2:wy,stroke:'#48796e','stroke-width':1.6}))
+   if(i!==0){
+     g.setAttribute('role','button');g.setAttribute('tabindex','0')
+     g.setAttribute('class','target');g.setAttribute('aria-label','Gap '+i+', '+(active?'change':'hold')+'. Toggle this gap.')
+     g.setAttribute('aria-pressed',active)
+     g.onclick=()=>toggle(i)
+     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(i);s.querySelector('[data-gap="'+i+'"]').focus({preventScroll:true})}}
+   }
+   s.append(g)
+   if(i===0||i===b){
+     const [ax,ay]=at(i,250)
+     const name=i===0?(b===0?'A B':'A'):'B'
+     s.append(svg('rect',{x:ax-(name.length>1?22:15),y:ay-14,width:name.length>1?44:30,height:28,rx:10,fill:i===0?'#e3e8ff':'#c2f5db'}))
+     s.append(svg('text',{x:ax,y:ay+6,'font-weight':750,fill:'#163f37','font-size':17},name))
+   }
+   if(marks.includes(i)){
+     const [a,c]=at(i+.5,201)
+     s.append(svg('rect',{x:a-7,y:c-7,width:14,height:14,fill:'#ffb778',rx:3,transform:'rotate(45 '+a+' '+c+')'}))
+   }
+ }
+ const tie=marks.length>1, bad=force&&tie&&A.positions[0]!==B.positions[0]
+ const top=bad?'LOCAL TIE BREAK':tie?'TIED POSITIONS':marks.length?'BOTH POINT TO':'MISSING'
+ const middle=bad?'Split':tie?marks.length:marks.length?'Gap '+(marks[0]||h):'A hold'
+ const sentence=bad?'Two physical answers':tie?'One repeated view':marks.length?'Before the hold':'No eligible boundary'
+ for(const [y,size,fill,font,content] of [[222,15,'#b4dcd2','system-ui',top],[292,60,'#ffc48d','Georgia,serif',middle],[329,18,'#e1f1e9','system-ui',sentence]])
+   s.append(svg('text',{x:270,y,fill,'font-size':size,'font-family':font,'font-weight':y===222?700:450,'letter-spacing':y===222?1.6:0},content))
+}
+function receipt(key,dial,reading,takeFirst){
+ const h=bits.length,size=reading.offsets.length
+ el(key+'Name').textContent='Reader '+key.toUpperCase()+' · end '+(dial||h)
+ const chooses=size===1||takeFirst&&size>0
+ const label=chooses?'Gap '+(reading.positions[0]||h):size?size+' tied':'No mark'
+ el(key+'Out').textContent=label
+ const line=el(key+'Word')
+ line.replaceChildren(...reading.pattern.map((x,i)=>{
+   const node=document.createElement('span')
+   node.classList.toggle('active',!!x)
+   node.classList.toggle('offered',reading.offsets.includes(i))
+   node.classList.toggle('pin',chooses&&i===reading.offsets[0])
+   node.textContent=x
+   node.title='Offset '+i+' · Physical gap '+((dial+i)%h||h)
+   return node
+ }))
+ el(key+'Msg').textContent=!size?'There is no change followed by a hold.':
+   chooses?'Local offset '+reading.offsets[0]+'. Count clockwise from this end.':
+   'Tied offsets '+reading.offsets.join(', ')+'.'
+}
+function describe(h,f,A){
+ const info=records[h-2],row=info.rows[f-1]
+ el('words').textContent=fmt(info.words)
+ el('bad').textContent=fmt(info.ambiguous)
+ el('classes').textContent=fmt(info.classes)
+ const coverage=h>=18
+ let claim=coverage?'There’s room to extend every sixteen-gap past.':'Some sixteen-gap pasts cannot reach a mixed ending here.'
+ if(h<17)claim='This ring is too short to extend a sixteen-gap past.'
+ el('universal').textContent=claim+' '+(info.ambiguous?'Some mixed words defeat a single shared answer.':'Every mixed word admits one shared answer.')+(coverage&&!info.ambiguous?' Both requirements pass.':'')
+ el('sum').textContent=f<h?f+' changes · '+fmt(row.words)+' possible marked words · '+fmt(row.ambiguous)+' with ties.':
+   'All changes. Try a mixed ring by choosing a count below.'
+ el('rail').replaceChildren(...info.rows.map(r=>{
+   const v=document.createElement('button')
+   v.textContent=r.f
+   v.title=r.f+' changes, at worst '+r.ties+' positions'
+   v.setAttribute('aria-pressed',r.f===f)
+   v.dataset.bad=r.ambiguous>0
+   v.onclick=()=>{
+     const d=gcd(h,r.f),part='1'.repeat(r.f/d)+'0'.repeat((h-r.f)/d),rooted=part.repeat(d)
+     load(rooted.slice(1)+rooted[0])
+     el('ring').scrollIntoView({block:'nearest'})
+   }
+   return v
+ }))
+ let msg=''
+ if(!row)msg='A completely uniform ring has no change-to-hold boundary. It is outside the message-price test.'
+ else if(row.ties===1){
+   const n=row.price,ct=Math.ceil(Math.log2(n))
+   msg='At this count a single answer always exists. A sender who sees the whole ring needs '+n+' possible '+(n===1?'message':'messages')+' ('+ct+' '+(ct===1?'bit':'bits')+') in the worst case. The two clocks supply the length and change count.'
+ }else{
+   msg='Up to '+row.ties+' positions can tie at this count. Even the entire word cannot force a unique answer in the tied cases. '+(A.positions.length===1?'This particular word has a unique answer.':'This word has '+A.positions.length+' tied positions.')
+ }
+ el('price').textContent=msg
+}
+function draw(){
+ const h=bits.length,f=bits.reduce((x,y)=>x+y,0)
+ const A=scan(bits,0),B=scan(bits,b),ties=A.positions.length
+ if(ties<=1)el('pin').checked=false
+ const forced=el('pin').checked
+ el('pin').disabled=ties<=1
+ el('step').disabled=f<=1
+ for(const k of [17,18,19])el('case'+k).setAttribute('aria-pressed',kind===k)
+ el('size').textContent=h+' gaps · '+f+' '+(f===1?'change':'changes')
+ el('common').textContent='Both clock reports · last change '+h+', total '+f
+ el('title').textContent=!ties?'Where could a hold go?':ties>1?'Which copy is the original?':'The same boundary, two views'
+ el('why').textContent=!ties?'Try a past made entirely of changes. The terminal change leaves no hold between them.':
+   ties>1?'The same winning pattern appears more than once. Try breaking ties by the first position each reader sees.':
+   'At each boundary, read clockwise from the change. The smallest binary reading occurs once. Move B and see which physical gap wins.'
+ ring(A,B,forced)
+ receipt('a',0,A,forced)
+ receipt('b',b,B,forced)
+ let head,body
+ if(!ties){head='No mixed ending';body=h===17?'For this sixteen-gap prefix, the sole remaining gap has to be a change.':'Use a hold in any editable gap to make a boundary.'}
+ else if(ties===1){
+   head='Agreement on gap '+(A.positions[0]||h)
+   body=b===0?'Only one changed position exists, so the two readers share a mark.':
+   'The starting marks differ. Both readers point to the same place on this ring.'
+ }else if(!forced){head='A shared list is possible';body='Neither reader can uniquely distinguish the '+ties+' copies. An honest list keeps all of them.'}
+ else if(A.positions[0]===B.positions[0]){head='This pair happens to agree';body='A different starting mark can still split the answers. Move B again.'}
+ else{head='The shortcut fails';body='A picks gap '+(A.positions[0]||h)+' and B picks gap '+(B.positions[0]||h)+'. Both followed exactly the same local rule.'}
+ el('result').classList.toggle('warn',ties!==1)
+ el('result').replaceChildren(mk('strong',head),document.createTextNode(body))
+ describe(h,f,A)
+}
+function mk(tag,text){const x=document.createElement(tag);x.textContent=text;return x}
+for(const h of [17,18,19])el('case'+h).onclick=()=>load(examples[h],h)
+for(const r of records)el('count').add(new Option(r.h,r.h))
+el('count').onchange=()=>{
+ const h=+el('count').value
+ if(examples[h])load(examples[h],h)
+ else load('0'.repeat(h-1)+'1')
+}
+el('step').onclick=()=>{b=next(b);draw()}
+el('pin').onchange=draw
+el('fix').onclick=()=>toggle(bits.length-1)
+el('hole').onclick=()=>load('0'+'1'.repeat(bits.length-1))
+el('zero').onclick=()=>load('0'.repeat(bits.length-1)+'1')
+load(examples[18],18)
+</script>
+</body>
+</html>

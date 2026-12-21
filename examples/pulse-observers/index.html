@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can the meter ask? · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b36;--pale:#f8f5ed;--leaf:#106b5a;--night:#103736;--orange:#a34420;--line:#c8d7cc;--paper:#fffefa;--muted:#4b645e}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(94%,990px);margin:17px auto 40px}
+header,footer,.row,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px}
+header,footer{padding:12px 0;border-bottom:1px solid #b7c9bc;font-size:14px}
+footer{border-block:1px solid #b7c9bc 0;margin-top:18px}
+header b,small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:740}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 clamp(35px,5.6vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em}
+h1{margin:21px 0 10px}h2{font-size:30px;margin:7px 0 10px}h3{font-size:24px}
+p{color:var(--muted);max-width:86ch}a{color:var(--leaf);text-underline-offset:4px}
+.fine{font-size:14px}output,.nums{font-variant-numeric:tabular-nums}output{font-weight:655}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,25px);margin:16px 0}
+.tools{justify-content:start;gap:6px}button,select,input{background:var(--paper);color:#135846;border:1px solid #91afa3;cursor:pointer;border-radius:10px;font:625 14px system-ui;min-height:43px;padding:8px 12px;min-width:0;max-width:100%}button{border-radius:23px}
+button[aria-pressed=true]{background:#145f50;color:white;border-color:#145f50}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #b96333;outline-offset:3px}
+.ticket{background:var(--night);color:#fffef4;display:grid;grid-template-columns:1.17fr 1fr;gap:18px 28px;border:0}
+.ticket p{color:#cfe6dc;font-size:15px}.ticket small,.ticket output{color:#a0efcf}
+.ticket.orange small,.ticket.orange output{color:#ffc499}
+.line{font-size:14px;padding:7px 0;border-bottom:1px solid #557a70}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){.ticket{grid-template-columns:1fr;gap:12px}.panel{padding:15px}button{padding:8px 11px;font-size:13px}.line{gap:5px 8px}h2{font-size:26px}.tools button{flex:auto}}
+@media(max-width:430px){header b{font-size:11px}.panel{padding:12px}.ticket{padding:15px}.line{font-size:13px}.fine{font-size:13px}}
+.presets{margin:18px 0 12px}
+.key{border-radius:7px;color:#144c40;background:#e5f2e8;font:700 13px ui-monospace,monospace;padding:4px 8px}
+.matrix{display:grid;grid-template-columns:minmax(100px,1fr) repeat(4,1fr);align-items:center;gap:8px;margin:15px 0}
+.matrix span{font-size:14px;font-weight:620;text-align:center}
+.matrix .left{text-align:left;color:var(--muted)}
+.matrix button{border-radius:9px}
+.matrix [data-error=yes]{outline:2px solid #bd4d25;outline-offset:2px}
+.matrix button[aria-pressed=false]{background:#f0f2ed;color:#5b726a;border-color:#dbe1db}
+.matrix button[aria-pressed=true]{background:#146452}
+.stripe{padding:2px 0 12px}
+#tree{width:100%;display:block;margin:13px 0}
+#tree text{font:600 13px system-ui;fill:#143b35}
+#tree .end{fill:#fffefa}
+#tree .arc{font-size:12px;fill:#4a625c}
+#tree .focus{stroke:#aa461a;stroke-width:2.5}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.stops button{border-radius:10px;line-height:1.3;padding:10px 5px;font-size:13px}
+#route{display:block;margin:10px 0 0;min-height:21px;font-size:14px}
+#forced{background:#faebdd;border-radius:9px;margin-top:14px;padding:12px;color:#69351c;font-size:15px}
+#keys{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:15px 0}
+#keys button{padding:4px;border-radius:7px;font:600 14px ui-monospace,monospace}
+#keys button:not([aria-pressed=true])[data-extra=yes]{background:#ffe5ce;color:#843c1a}
+#keys button:not([aria-pressed=true])[data-follow=yes][data-extra=no]{background:#daeee9}
+#keys button[data-extra=yes]{text-decoration:underline;text-underline-offset:3px}
+#keys button[data-follow=yes]{border:2px solid #125e53}
+#fade{font-size:14px}
+#treeNotes{padding:8px 0;color:#254f43}
+#mapkey{margin-top:10px}
+@media(max-width:720px){.stops{grid-template-columns:repeat(3,1fr)}#keys{grid-template-columns:repeat(4,1fr)}.matrix{gap:6px;grid-template-columns:1.23fr repeat(4,1fr)}.matrix span{font-size:12px}.matrix button{padding:6px 2px}.stops button{font-size:12px}}
+@media(max-width:460px){.matrix{grid-template-columns:1.5fr repeat(4,1fr);gap:5px}.matrix span{font-size:11px}.matrix button{font-size:12px}.matrix .left{overflow-wrap:anywhere}#tree text{font-size:11px}.stops{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Lean PEACHES · Pulse 17</b><a href="README.md">Read the proof ↗</a></header>
+<h1>What can the meter ask?</h1>
+<p>Eight histories reach the bucket. Choose which ones should get a Yes. The meter sees only the final level. Every comparison costs energy.</p>
+<div class="tools presets">
+<button data-preset="00110">A hidden reason</button>
+<button data-preset="10110">A third question</button>
+<button data-preset="00011">Did 16 skip?</button>
+<button data-preset="source">Which source?</button>
+<button data-preset="01100">Both released?</button>
+</div>
+<section class="panel">
+<div class="row"><h3>Required answers</h3><span class="key" id="word"></span></div>
+<div class="matrix" id="grid">
+<span class="left">Skipped →</span><span>None</span><span>15</span><span>16</span><span>Both</span>
+</div>
+<p class="fine">Each button sets one answer. Any affordable reader must give the same answer to both sources within each skip pattern. In the first column it can tell the sources apart.</p>
+</section>
+<section class="panel ticket" id="status" aria-live="polite">
+<div><small id="kind"></small><h2 id="title"></h2><p id="why"></p></div>
+<div>
+<div class="line">Fixed questions <output id="fixed"></output></div>
+<div class="line">Fewest rounds, worst path <output id="depth"></output></div>
+<div class="line">Fewest internal questions <output id="nodes"></output></div>
+<div class="line">Paths the reader must distinguish <output id="leaves"></output></div>
+</div>
+</section>
+<section id="circuit" class="panel">
+<div class="row"><h3>Follow a reading</h3><span class="fine" id="paid"></span></div>
+<p id="treeNotes" class="fine">Each question asks whether the level exceeds the mark. A left turn means No. A right turn means Yes.</p>
+<div class="stops" id="stops"></div>
+<svg id="tree" role="img" aria-label="Questions for the selected answer table"></svg>
+<output id="route"></output>
+<p id="forced"></p>
+</section>
+<section class="panel">
+<div class="row"><h3>All 32 affordable questions</h3><span class="fine">Out of 256 answer tables</span></div>
+<p id="mapkey" class="fine">Read the five answers from lowest to highest level. The order is skip 15, larger drops with no skips, smaller drops with no skips, skip 16, both skipped.</p>
+<div id="keys"></div>
+<p class="fine" id="fade">Eight outlined questions require a follow-up. The four underlined ones force the reader to distinguish an extra pair of histories internally.</p>
+</section>
+<p class="fine">Each threshold must satisfy the single-test clearance rule. Only the chosen path is charged. One test leaves the level unchanged. The bill excludes other computation. No joint error probability is claimed. Displayed prices are for the minimum-depth witness, which need not be the cheapest.</p>
+<footer><a href="credit.html">What is a private bit worth? →</a><a href="Menus.lean">Fixed lists</a><a href="MustAsk.lean">Extra distinction</a><a href="DepthBound.lean">Optimality</a><a href="PublicTrail.lean">Privacy</a><a href="MAP.md">Replay</a></footer>
+</main>
+<script id="facts" type="application/json">{"cells":[["0.329067593740385","0.329085199962824","0.627734463228063"],["0.417400335009029","0.417434189022412","0.625347518008547"],["0.417813310314269","0.417847164327652","0.625347518008547"],["1.02366561921522","1.02368423497909","0.627735874149453"],["1.02736403439709","1.02736476586528","0.630122819368968"]],"threshold_minima":["0.0000114959367072416","0.623818554020846","2.44303472934374e-7","0.00662165189778554"],"threshold_marks":["0.37","0.41762375","0.7","1.0255"],"price_micro":[80,625000,4,50000],"fixed_whole_pJ":"0.630451946158811","ordered_trees":51,"feasible_trees":29,"questions":{"10000":{"changes":"1000","forced":"1000","depth":1,"fixed":true,"minimum_peak_pJ":"0.0000114959367072416","flat_pJ":"0.0000114959367072416","plan":"a01","paths":["0","1","1","1","1"],"fees":[80,80,80,80,80]},"10001":{"changes":"1001","forced":"1001","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00663314783449279","plan":"a0d14","paths":["0","10","10","10","11"],"fees":[80,50080,50080,50080,50080]},"10010":{"changes":"1011","forced":"1011","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00663339213796572","plan":"ca01d34","paths":["00","01","01","10","11"],"fees":[84,84,84,50004,50004]},"10011":{"changes":"1010","forced":"1010","depth":2,"fixed":true,"minimum_peak_pJ":"0.0000117402401801759","flat_pJ":"0.0000117402401801759","plan":"a0c13","paths":["0","10","10","11","11"],"fees":[80,84,84,84,84]},"10100":{"changes":"1110","forced":"1110","depth":2,"fixed":true,"minimum_peak_pJ":"0.623830049957553","flat_pJ":"0.623830294261026","plan":"ba01c23","paths":["00","01","10","11","11"],"fees":[625080,625080,625004,625004,625004]},"10101":{"changes":"1111","forced":"1111","depth":3,"fixed":false,"minimum_peak_pJ":"0.623830294261026","flat_pJ":"0.630451946158811","plan":"ca0b12d34","paths":["00","010","011","10","11"],"fees":[84,625084,625084,50004,50004]},"10110":{"changes":"1101","forced":"1111","depth":3,"fixed":false,"minimum_peak_pJ":"0.623830294261026","flat_pJ":"0.630451701855338","plan":"ca0b12d34","paths":["00","010","011","10","11"],"fees":[84,625084,625084,50004,50004]},"10111":{"changes":"1100","forced":"1100","depth":2,"fixed":true,"minimum_peak_pJ":"0.623830049957553","flat_pJ":"0.623830049957553","plan":"a0b12","paths":["0","10","11","11","11"],"fees":[80,625080,625080,625080,625080]},"11000":{"changes":"0100","forced":"0100","depth":1,"fixed":true,"minimum_peak_pJ":"0.623818554020846","flat_pJ":"0.623818554020846","plan":"b02","paths":["0","0","1","1","1"],"fees":[625000,625000,625000,625000,625000]},"11001":{"changes":"0101","forced":"0111","depth":2,"fixed":false,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.630440205918631","plan":"cb02d34","paths":["00","00","01","10","11"],"fees":[625004,625004,625004,50004,50004]},"11010":{"changes":"0111","forced":"0111","depth":2,"fixed":false,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.630440450222104","plan":"cb02d34","paths":["00","00","01","10","11"],"fees":[625004,625004,625004,50004,50004]},"11011":{"changes":"0110","forced":"0110","depth":2,"fixed":true,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.623818798324319","plan":"b0c23","paths":["0","0","10","11","11"],"fees":[625000,625000,625004,625004,625004]},"11100":{"changes":"0010","forced":"0010","depth":1,"fixed":true,"minimum_peak_pJ":"2.44303472934374e-7","flat_pJ":"2.44303472934374e-7","plan":"c03","paths":["0","0","0","1","1"],"fees":[4,4,4,4,4]},"11101":{"changes":"0011","forced":"0011","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00662189620125848","plan":"c0d34","paths":["0","0","0","10","11"],"fees":[4,4,4,50004,50004]},"11110":{"changes":"0001","forced":"0001","depth":1,"fixed":true,"minimum_peak_pJ":"0.00662165189778554","flat_pJ":"0.00662165189778554","plan":"d04","paths":["0","0","0","0","1"],"fees":[50000,50000,50000,50000,50000]},"11111":{"changes":"0000","forced":"0000","depth":0,"fixed":true,"minimum_peak_pJ":"0","flat_pJ":"0","plan":"0","paths":["","","","",""],"fees":[0,0,0,0,0]},"00000":{"changes":"0000","forced":"0000","depth":0,"fixed":true,"minimum_peak_pJ":"0","flat_pJ":"0","plan":"0","paths":["","","","",""],"fees":[0,0,0,0,0]},"00001":{"changes":"0001","forced":"0001","depth":1,"fixed":true,"minimum_peak_pJ":"0.00662165189778554","flat_pJ":"0.00662165189778554","plan":"d04","paths":["0","0","0","0","1"],"fees":[50000,50000,50000,50000,50000]},"00010":{"changes":"0011","forced":"0011","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00662189620125848","plan":"c0d34","paths":["0","0","0","10","11"],"fees":[4,4,4,50004,50004]},"00011":{"changes":"0010","forced":"0010","depth":1,"fixed":true,"minimum_peak_pJ":"2.44303472934374e-7","flat_pJ":"2.44303472934374e-7","plan":"c03","paths":["0","0","0","1","1"],"fees":[4,4,4,4,4]},"00100":{"changes":"0110","forced":"0110","depth":2,"fixed":true,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.623818798324319","plan":"b0c23","paths":["0","0","10","11","11"],"fees":[625000,625000,625004,625004,625004]},"00101":{"changes":"0111","forced":"0111","depth":2,"fixed":false,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.630440450222104","plan":"cb02d34","paths":["00","00","01","10","11"],"fees":[625004,625004,625004,50004,50004]},"00110":{"changes":"0101","forced":"0111","depth":2,"fixed":false,"minimum_peak_pJ":"0.623818798324319","flat_pJ":"0.630440205918631","plan":"cb02d34","paths":["00","00","01","10","11"],"fees":[625004,625004,625004,50004,50004]},"00111":{"changes":"0100","forced":"0100","depth":1,"fixed":true,"minimum_peak_pJ":"0.623818554020846","flat_pJ":"0.623818554020846","plan":"b02","paths":["0","0","1","1","1"],"fees":[625000,625000,625000,625000,625000]},"01000":{"changes":"1100","forced":"1100","depth":2,"fixed":true,"minimum_peak_pJ":"0.623830049957553","flat_pJ":"0.623830049957553","plan":"a0b12","paths":["0","10","11","11","11"],"fees":[80,625080,625080,625080,625080]},"01001":{"changes":"1101","forced":"1111","depth":3,"fixed":false,"minimum_peak_pJ":"0.623830294261026","flat_pJ":"0.630451701855338","plan":"ca0b12d34","paths":["00","010","011","10","11"],"fees":[84,625084,625084,50004,50004]},"01010":{"changes":"1111","forced":"1111","depth":3,"fixed":false,"minimum_peak_pJ":"0.623830294261026","flat_pJ":"0.630451946158811","plan":"ca0b12d34","paths":["00","010","011","10","11"],"fees":[84,625084,625084,50004,50004]},"01011":{"changes":"1110","forced":"1110","depth":2,"fixed":true,"minimum_peak_pJ":"0.623830049957553","flat_pJ":"0.623830294261026","plan":"ba01c23","paths":["00","01","10","11","11"],"fees":[625080,625080,625004,625004,625004]},"01100":{"changes":"1010","forced":"1010","depth":2,"fixed":true,"minimum_peak_pJ":"0.0000117402401801759","flat_pJ":"0.0000117402401801759","plan":"a0c13","paths":["0","10","10","11","11"],"fees":[80,84,84,84,84]},"01101":{"changes":"1011","forced":"1011","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00663339213796572","plan":"ca01d34","paths":["00","01","01","10","11"],"fees":[84,84,84,50004,50004]},"01110":{"changes":"1001","forced":"1001","depth":2,"fixed":true,"minimum_peak_pJ":"0.00662189620125848","flat_pJ":"0.00663314783449279","plan":"a0d14","paths":["0","10","10","10","11"],"fees":[80,50080,50080,50080,50080]},"01111":{"changes":"1000","forced":"1000","depth":1,"fixed":true,"minimum_peak_pJ":"0.0000114959367072416","flat_pJ":"0.0000114959367072416","plan":"a01","paths":["0","1","1","1","1"],"fees":[80,80,80,80,80]}}}</script>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x;
+const facts=JSON.parse(el('facts').textContent),tags=['Skip 15','Both · large','Both · small','Skip 16','Skip both'];
+const desc=['15 skipped','Both released, larger drops','Both released, smaller drops','16 skipped','Both skipped'];
+const conditions=['no skip','skip 15','skip 16','both skipped'], order=[2,0,3,4,1,0,3,4];
+let answer=[],word='',focus=2,current=null;
+for(let i=0;i<8;i++){
+ if(i%4===0){const s=document.createElement('span');s.className='left';s.textContent=i===0?'Smaller drops':'Larger drops';el('grid').append(s)}
+ const b=document.createElement('button');b.id='g'+i;b.setAttribute('aria-label',(i<4?'Smaller':'Larger')+' drops, '+conditions[i%4]);
+ b.onclick=()=>{answer[i]=1-answer[i];focus=order[i];show()};el('grid').append(b);
+}
+for(const k of Object.keys(facts.questions).sort()){
+ const row=facts.questions[k],b=document.createElement('button');b.textContent=k;b.dataset.word=k;
+ b.dataset.extra=row.forced!==row.changes?'yes':'no';b.dataset.follow=row.fixed?'no':'yes';
+ b.onclick=()=>set(k);el('keys').append(b);
+}
+for(const [k,title] of tags.entries()){
+ const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-label',desc[k]);b.dataset.cell=k;
+ b.onclick=()=>{focus=k;draw()};el('stops').append(b)
+}
+function set(s){
+ answer=s==='source'?[0,0,0,0,1,1,1,1]:order.map(n=>+s[n]);show()
+}
+function money(x){return (+x/1e6).toFixed(6)+' pJ'}
+function draw(){
+ if(!current)return;
+ for(const b of el('stops').children)b.setAttribute('aria-pressed',String(+b.dataset.cell===focus));
+ const svg=el('tree'),w=svg.clientWidth;if(!w)return;
+ const small=w<540,dy=small?70:72,path=current.paths[focus];
+ const bw=small?Math.min(76,w/3.1):100,bh=small?30:35;
+ const least=small?Math.min(42,w/5-3):68;
+ let i=0,n=0;
+ function parse(pre){
+  const name=current.plan[i++],k='abcd'.indexOf(name);
+  if(k<0)return {pre,k,who:+name,leaf:n++};
+  const a=parse(pre+'0'),b=parse(pre+'1');return {pre,k,a,b};
+ }
+ const root=parse(''),marks=facts.threshold_marks;
+ const h=current.depth*dy+57;svg.style.height=h+'px';
+ function position(u){
+  u.y=26+dy*u.pre.length;
+  if(u.k<0)u.x=n===1?w/2:least/2+3+u.leaf*(w-least-6)/(n-1);
+  else{position(u.a);position(u.b);u.x=(u.a.x+u.b.x)/2}
+  u.x=Math.max((u.k<0?least:bw)/2+2,Math.min(w-(u.k<0?least:bw)/2-2,u.x));
+ }
+ position(root);
+ let links='',nodes='';
+ function render(v){
+  const lit=path.startsWith(v.pre);
+  const width=v.k<0?least:bw;
+  if(v.k>=0)for(const [edge,child] of [[0,v.a],[1,v.b]]){
+    const start=v.y+bh/2,stop=child.y-bh/2,mid=(start+stop)/2;
+    const highlight=path.startsWith(child.pre);
+    links+='<path d="M'+v.x+' '+start+' L'+child.x+' '+stop+'" fill="none" stroke="'+(highlight?'#ae491c':'#9fb6aa')+'" stroke-width="'+(highlight?3:1.4)+'"/>';
+    const x=(v.x+child.x)/2;
+    links+='<circle cx="'+x+'" cy="'+mid+'" r="9" fill="#fffefa"/><text x="'+x+'" y="'+(mid+4)+'" text-anchor="middle" class="arc">'+edge+'</text>';
+    render(child);
+  }
+  const txt=v.k<0?(word[v.who]==='1'?'Yes':'No'):marks[v.k];
+  const fill=v.k<0?(word[v.who]==='1'?'#166e5a':'#4b645e'):(lit?'#f9e8d5':'#e6f2ea');
+  nodes+='<rect x="'+(v.x-width/2)+'" y="'+(v.y-bh/2)+'" width="'+width+'" height="'+bh+'" rx="9" fill="'+fill+'" class="'+(lit?'focus':'')+'"/>';
+  nodes+='<text x="'+v.x+'" y="'+(v.y+4)+'" text-anchor="middle" class="'+(v.k<0?'end':'')+'">'+txt+'</text>';
+ }
+ render(root);svg.innerHTML=links+nodes;
+ const fee=current.fees[focus],cash=facts.cells[focus][2];
+ put('paid','Peak · '+money(Math.max(...current.fees)));
+ put('route',desc[focus]+' · '+(path?'bits '+path:'no checks')+' · '+money(fee)+' spent of '+Number(cash).toFixed(6)+' pJ');
+ const extra=current.changes!==current.forced;
+ put('forced',extra?'An extra distinction is unavoidable. Both released with smaller drops and just 16 skipped get the same public answer. Their paths must differ so that no path pays for both expensive tests.':
+ 'This plan splits adjacent cells exactly where your answer changes. Even equal answers can have distinct paths when another answer lies between them.');
+}
+function show(){
+ const bad=[1,2,3].filter(i=>answer[i]!==answer[i+4]);
+ word=bad.length?'':[1,4,0,2,3].map(i=>answer[i]).join('');
+ current=word?facts.questions[word]:null;
+ for(let i=0;i<8;i++){
+   const b=el('g'+i);b.textContent=answer[i]?'Yes':'No';b.setAttribute('aria-pressed',String(!!answer[i]));b.dataset.error=bad.includes(i%4)?'yes':'no'
+ }
+ for(const b of el('keys').children)b.setAttribute('aria-pressed',String(b.dataset.word===word));
+ for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===word||b.dataset.preset==='source'&&answer.join('')==='00001111'));
+ el('circuit').hidden=!current;el('status').classList.toggle('orange',!current);
+ put('word',word||'No five-cell code');
+ if(!current){
+   put('kind','Outside the budget');put('title','The sources are too close.');
+   put('why','The answers disagree for '+bad.map(i=>conditions[i]).join(', ')+'. Even on the nominal runs, no funded comparison can make the first split.');
+   put('fixed','Impossible');for(const key of ['depth','nodes','leaves'])put(key,'—');return;
+ }
+ const n=[...current.forced].filter(x=>x==='1').length;
+ put('kind','Within budget');put('title',current.depth===0?'A constant answer.':current.fixed?'A fixed list works.':'A follow-up is essential.');
+ put('why',current.fixed?'The required distinctions fit a single checklist. The tree below minimizes the number of comparisons on its longest path.':'A fixed list would have to spend more than 0.6304 pJ, beyond the smallest battery. The tree pays for only one of the two expensive cuts on each path.');
+ put('fixed',current.fixed?'Affordable':'Too expensive');put('depth',current.depth);put('nodes',n);put('leaves',n+1);draw();
+}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>set(b.dataset.preset);
+new ResizeObserver(draw).observe(el('tree'));set('00110');
+</script></body></html>

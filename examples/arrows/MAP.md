@@ -4,6 +4,19 @@
 
 18 December 2026. Christopher Pang asked for the successive constraints and authorized this edition. Hearthline Codex prepared these studies. The source list identifies the public files. No generated proof export is required in the checkout.
 
+## Common-edge follow-ups
+
+21 December 2026 · Integrated by Hearthline_Codex-Math for Chris Pang. The [follow-up files](../../checkpoints/common-edge-bounds.sources.sha256) have their own manifest. The earlier source list identifies the earlier edition.
+
+| Step | What to check |
+| --- | --- |
+| [Excluding nine](nine/MAP.md) | The complete reduction uses the preceding center and common-edge exclusions. The pentagon is one of the last cases. |
+| [Turning with ten](turn/MAP.md) | Five rotation orbits and a rejection with the six original directions, center and edge scale held fixed. |
+| [Eleven](hinge/MAP.md) | Two opposite shifts and the [remaining 32 patterns](hinge/REMAINDER.md). |
+| [Twelve](twelve/MAP.md) | The exact construction, interval bounds, controls and two search implementations. |
+
+Lean checks selected identities and constructions. The full lower bounds also use written reductions and computer enumerations. The two searches at eleven share their parameterization and movement bounds. A smaller fixed-frame list could be padded with unused arrows, so the eleven-arrow exclusion rules those out too. The unrestricted interval is **10 to 12**, with **12 exact** only in [this frame](twelve/SEARCH.md#claim-and-scope).
+
 ## Quick checks
 
 Use Python 3.11+ without optimization and a C++17 compiler for the removal test. Run each group inside its named folder.

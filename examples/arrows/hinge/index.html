@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Eleven arrows and a hinge · PEACHES</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#113c38;--teal:#076555;--rust:#99441e;--light:#fffdf6;--edge:#d3dbcb;--dim:#42625b;--apricot:#ffb47e;--deep:#0c3532}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:0 0 20px}
+header,footer,.row,.tools,.modes,.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:16px 0;border-bottom:1px solid var(--edge);color:var(--dim);font-size:14px}
+header b{letter-spacing:.22em;color:var(--ink);font-size:13px}
+header .brand{display:flex;align-items:center;gap:10px}
+footer{border-top:1px solid var(--edge);border-bottom:0;margin-top:23px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(36px,5vw,67px)/1.08 Georgia,serif;letter-spacing:-.046em}
+h1{margin:25px 0 12px;text-wrap:balance}
+i,.rust{color:var(--rust)}
+.sub{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:800px;text-wrap:pretty}
+.tools{margin:24px 0 13px;gap:8px 18px}
+button,input{font:inherit;color:inherit;accent-color:var(--apricot)}
+button{background:var(--light);border:1px solid #b6c7b9;border-radius:32px;font-size:14px;line-height:1.25;min-height:44px;cursor:pointer;padding:10px 17px;font-weight:600}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:var(--light);border-color:var(--ink)}
+:focus-visible{outline:3px solid #d37835;outline-offset:3px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.modes,.cam{justify-content:flex-start;gap:7px}
+.tools p{font-size:14px;color:var(--dim)}
+.sheet{display:grid;grid-template-columns:1.28fr 1fr;overflow:hidden;background:var(--light);border:1px solid var(--edge);border-radius:20px}
+.stage{background:var(--deep);color:#fff9e7;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px;min-width:0;gap:8px}
+.stage .tag{color:#ffd5b3}.stage .row{font-size:13px;color:#d0ebe0}
+canvas{width:100%;display:block;aspect-ratio:1.37;min-height:290px;max-height:426px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.cam{justify-content:center;gap:8px}
+.cam button{border-color:#6f9b91;background:transparent;color:inherit;font-size:13px;min-height:40px;padding:8px 15px}
+.cam button:hover{border-color:#ffb47e}.cam button[aria-pressed=true]{background:var(--apricot);color:var(--deep);border-color:var(--apricot)}
+.spin{display:flex;align-items:center;gap:14px;font-size:13px;justify-content:center;color:#d0ebe0}
+.spin input{width:min(62%,305px);margin:0;min-height:32px}
+.note{padding:clamp(19px,3vw,32px);align-self:center}
+.note h2{font-size:clamp(29px,3.4vw,40px);margin:10px 0 12px}
+.note p{color:var(--dim);line-height:1.48;text-wrap:pretty}
+@media(max-width:810px){.sheet{grid-template-columns:1fr}.detail{gap:18px;grid-template-columns:1fr}.stage{padding:16px 12px}canvas{max-height:375px}.note h2{font-size:33px}.tools{margin-top:16px}.note{padding:20px}.modes button{font-size:14px}h1{margin-top:18px}}
+@media(max-width:495px){.cam button{min-height:44px;padding:7px 11px}.modes button{padding:8px 12px}.tools p{font-size:13px}.stage .row{gap:5px}.stage .row,.spin{font-size:12px}.stage .tag{font-size:10px}.pairs button{font-size:13px}.note{padding:19px 15px}header,footer{font-size:12px}.note h2{font-size:30px}}
+
+.stage{overflow:hidden;padding:18px;gap:6px}.stage canvas{max-height:470px;aspect-ratio:1.25;min-height:325px}
+button:hover{box-shadow:0 0 0 1px var(--teal) inset}
+.stage button:hover{box-shadow:none}button{touch-action:manipulation}
+.note{align-self:start;padding:clamp(18px,2.6vw,28px)}
+.note h2{margin:9px 0 13px;font-size:clamp(31px,3.2vw,38px);letter-spacing:-.03em}
+.note .tag{color:var(--rust)}
+fieldset{margin:19px 0 0;padding:0;border:0;min-width:0}
+legend{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:9px;padding:0}
+.controls{display:flex;flex-wrap:wrap;gap:6px}
+.controls button{min-height:44px;padding:8px clamp(9px,1.05vw,14px);border-radius:10px;font-variant-numeric:tabular-nums}
+.controls button[aria-pressed=true]{background:var(--teal);color:#fffdf6}
+#go .controls button{font-size:14px}
+#groups button{font-size:14px;padding:7px 11px}
+#groups b{margin-right:7px;display:inline-block;vertical-align:1px;border:1px solid #10443e77;width:11px;height:11px;border-radius:50%}
+.bar{margin-top:19px;background:#f4f1e6;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.bar strong{display:block;margin-bottom:4px}
+#status{color:var(--ink)}
+#legend{font-size:13px;text-align:center;color:#dcebe6;line-height:1.35;min-height:36px;margin:0 4px}
+#squares button{flex:1;white-space:nowrap}
+#squares .choices{display:flex;flex-direction:column;gap:7px}
+#squares .choices button{text-align:left;padding:10px 13px;border-radius:10px}
+.choice{display:inline-block;margin-right:8px;font-weight:500;font-family:Georgia,serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#stageTag{font-size:11px}.top span{font-size:12px;color:#cce1db}
+.top .tag{color:#ffca9f}.cam{gap:5px}.cam button{min-height:44px;padding:7px 14px}
+footer .links{display:flex;column-gap:17px;row-gap:7px;flex-wrap:wrap}
+#turns[hidden],#squares[hidden]{display:none}
+@media(max-width:875px){.sheet{grid-template-columns:1fr}.stage canvas{max-height:380px}.note h2{font-size:32px}.stage{padding:15px 14px}.tools{margin:15px 0 10px}.detail{grid-template-columns:1fr;gap:14px}}
+@media(max-width:500px){.controls button{padding:7px 9px}.stage canvas{min-height:255px;aspect-ratio:1.15}.stage{gap:4px}.top span{font-size:11px}#stageTag{font-size:10px}.cam button{padding:7px 11px;font-size:13px}.modes button{font-size:13px;padding:8px 14px}.tools p{display:none}header{padding:12px 0}h1{margin:15px 0 9px}.note{padding:16px}#legend{font-size:12px;min-height:33px}.note p{font-size:15px}.top{gap:6px}.note h2{font-size:30px}}
+
+.detail{margin:26px 2px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+h3{font:normal 25px Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}
+.detail p{font-size:15px;color:var(--dim);text-wrap:pretty}
+a{color:var(--teal);text-underline-offset:3px}
+.sheet{grid-template-columns:1.19fr 1fr}.sheet .note{padding:clamp(16px,2.25vw,29px);align-self:center}
+#shape{max-height:420px;aspect-ratio:1.34}#legend{min-height:24px}
+#turnangle{color:var(--apricot);font:500 16px system-ui;font-variant-numeric:tabular-nums}
+#shapeMenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}
+#shapeMenu button{font-size:14px;padding:9px 10px;text-align:left;border-radius:9px;display:flex;align-items:center;justify-content:space-between}
+#shapeMenu span{font-size:13px;font-weight:400}
+#shapeMenu button:nth-child(1){border-left:4px solid #49bfa2}#shapeMenu button:nth-child(2){border-left:4px solid #be91e7}#shapeMenu button:nth-child(3){border-left:4px solid #e6ad4e}#shapeMenu button:nth-child(4){border-left:4px solid #f38b59}
+.rails{padding:0 5px}
+.rails input{display:block;margin:0;width:100%;height:36px}
+.rails .top{font-size:14px;color:#def2e8}
+#demo .note p{font-size:15px}
+.bar{min-height:98px}
+.bar p{font-size:14px!important}
+.bar strong{letter-spacing:.05em;font-size:14px}
+.bar .tag{margin-bottom:5px}
+#challenge{margin-top:14px}
+#challenge button{font-size:14px;padding:9px 13px}
+#chooser{min-height:42px;border-radius:9px;background:#fffdf7;max-width:100%;font-size:14px}
+#chooserWrap{margin-top:12px}
+#chooserWrap[hidden],#challenge[hidden]{display:none}
+#solid{font-size:clamp(27px,2.8vw,36px);line-height:1.12}
+@media(max-width:885px){.sheet,.detail{grid-template-columns:1fr}.detail{gap:17px}#shape{min-height:260px;max-height:360px}}
+@media(max-width:490px){#shapeMenu button{font-size:13px;padding:8px 7px}#shapeMenu span{font-size:12px}#shapeMenu{gap:6px;margin:12px 0}.modes button{font-size:13px;padding:8px 11px}.sheet .stage{gap:2px;padding:12px}#legend{min-height:34px}.top span{font-size:11px}.cam button{font-size:12px;padding:7px 10px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 9C9 4-1 12 5 22Q10 29 17 27Q26 29 30 19C33 10 24 5 17 9Z" fill="#fca975" stroke="#974822" stroke-width="1.2"/><path d="M17 9Q23 16 17 27" fill="none" stroke="#974822" stroke-width="1.2"/><path d="M16 8Q11 0 4 2Q7 8 16 8M17 8Q21 0 29 2Q26 8 17 8" fill="#18735a"/></svg><b>PEACHES</b></div><span>Five solids, one ruler &nbsp; / &nbsp; Six plus five</span></header>
+<h1>Eleven arrows <i>and a hinge.</i></h1>
+<p class="sub">Swing two equal arrows and all 46 corners of four regular solids stay put. Can any angle bring the four corners of a tetrahedron into place?</p>
+<div class="tools"><div class="modes" role="group" aria-label="Display"><button id="single" aria-pressed="true">One solid</button><button id="all" aria-pressed="false">All four</button><button id="find" aria-pressed="false">Find the fifth</button></div><p>One center &nbsp; · &nbsp; One edge length</p></div>
+<div id="demo" class="sheet">
+<section class="stage">
+<div class="top"><span id="stageTag" class="tag">Octahedron</span><span>Drag to turn the view</span></div>
+<canvas id="shape" role="img" aria-label="Two rotating arrows add to a fixed sum"></canvas>
+<p id="legend"></p>
+<div class="rails"><div class="top"><label for="phase">Swing arrows d and e</label><output id="turnangle" for="phase">0°</output></div><input id="phase" type="range" min="0" max="360" step="any" value="0"></div>
+<div class="cam"><button id="play">Play swing</button><button id="camera">Reset view</button><button id="hide" aria-pressed="true">Show hinge</button></div>
+</section>
+<section class="note">
+<div class="tag" id="tag"></div>
+<h2 id="solid"></h2>
+<p id="story"></p>
+<div id="shapeMenu" role="group" aria-label="Follow one solid"></div>
+<div id="chooserWrap" class="row"><label for="chooser">Inspect a corner</label><select id="chooser"></select></div>
+<div id="challenge" hidden><div class="row"><button id="prev">← Previous hit</button><button id="next">Next hit →</button></div></div>
+<div class="bar" aria-live="polite"><div class="tag" id="masktitle"></div><strong id="labels"></strong><p id="labelnote"></p></div>
+</section></div>
+<div class="detail">
+<div><h3>What the hinge protects</h3><p>The two moving arrows d and e always add to the same vector. Each of the 46 selected groups contains both arrows or leaves both out. The octahedron uses them together for one face, the icosahedron for six of its corners.</p></div>
+<div><h3>What a hit means</h3><p>Choose <b>Find the fifth</b> to visit the 332 angles where a moving point crosses the tetrahedron’s sphere. Its complement lands directly opposite. A tetrahedron can use only one of them. This rules out the whole swing in this particular construction.</p></div>
+</div>
+<footer><span>PEACHES &nbsp; / &nbsp; Eleven-arrow experiment</span><div class="links"><a href="README.md">Coordinates and groups</a><a href="PROOF.md">Proof</a><a href="MAP.md">Replay</a></div></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const masks={Cube:[58,57,10,9,54,53,6,5],Dodecahedron:[47,35,44,32,31,19,28,16,62,59,42,49,8,22,14,55,41,1,4,21],Icosahedron:[221,222,1831,1835,1843,252,1826,1825,216,212,204,1795],Octahedron:[335,359,365,1712,1688,1682]};
+const names=['Cube','Dodecahedron','Icosahedron','Octahedron'];
+const stories=[
+'Three pairs of the starting directions supply a cube. This corner uses only the first six arrows.',
+'The same six arrows also supply twenty corners at a larger radius. The side length stays exactly the same.',
+'Two groups move six corners each. One group uses a and b. The other uses c, d and e, so the eleventh arrow helps from the start.',
+'Three points move together to make a face. The opposite group makes the other face. All six corners stay fixed while d and e swing.'
+];
+const cols=['#57d8c0','#d4b8ff','#fbd280','#ff996d'],mint='#74ebc6',cream='#fff6de',peach='#ffac77',ink='#0c3532';
+const cvs=el('shape'),ctx=cvs.getContext('2d');
+const pi=Math.PI,rad=pi/180,sq=Math.sqrt;
+const sum=(...vs)=>vs.reduce((a,b)=>a.map((v,i)=>v+b[i]),[0,0,0]), times=(k,v)=>v.map(a=>k*a),neg=v=>times(-1,v),sub=(a,b)=>sum(a,neg(b)),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),len=a=>sq(dot(a,a)),unit=a=>times(1/len(a),a),cross=(a,b)=>[0,1,2].map(i=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+const p=(sq(5)-1)/2,L=1+p*p,T=1.5*p*p,q=(Math.SQRT2*p-L)/3,x=3*(1+q)/8,y=3*(q-1)/4,r=sq((L-2*x*x-y*y)/2);
+const a=[x+r,x-r,y],b=sub([1,1,-1],a),c=sub([q,q,q],a);
+const W=neg(sum(a,b,c)),U=times(.5,W),R=L-dot(U,U),A=times(sq(R),unit(cross(W,[1,0,0]))),B=times(sq(R),unit(cross(W,A)));
+const O=[0,0,0],center=[0,1+p,1];
+const fixed=[[0,1,-p],[0,1,p],[-p,0,1],[p,0,1],[-1,p,0],[1,p,0],a,b,c];
+const Tvec=t=>sum(times(Math.cos(t),A),times(Math.sin(t),B));
+const arrows=t=>fixed.concat([sum(U,Tvec(t)),sub(U,Tvec(t))]);
+const point=(arr,id)=>arr.reduce((v,w,j)=>id>>j&1?sum(v,w):v,neg(center));
+const letter=i=>'123456abcde'[i];
+const display=m=>Array.from({length:11},(_,i)=>i).filter(i=>m>>i&1).map(letter).join(' + ');
+const hits=[];
+for(let i=0;i<512;i++){
+ const k=sum(point(fixed,i),U),g=dot(k,k)+R-T,m=dot(A,k),n=dot(B,k),z=-g/(2*Math.hypot(m,n));
+ if(!(Math.abs(z)<1))continue;
+ for(let h of [1,-1]){
+   const t=(Math.atan2(n,m)+h*Math.acos(z)+2*pi)%(2*pi);
+   hits.push({t,id:i+512,k});
+ }
+}
+hits.sort((a,b)=>a.t-b.t);
+const shapes=names.map((name,i)=>{
+ let positions=masks[name].map(id=>point(arrows(0),id)),edges=[];
+ positions.forEach((v,k)=>positions.slice(0,k).forEach((w,l)=>{if(Math.abs(len(sub(v,w))-2*p)<1e-8)edges.push([k,l])}));
+ return {positions,edges,name,i};
+});
+let angle=35*rad,mode=0,index=3,corner=3,hit=0,paused=true,show=true,frame,prevTime=0,az=2.5,alt=-.9,hold;
+function press(id,active){el(id).setAttribute('aria-pressed',!!active)}
+function paint(){
+ const w=cvs.clientWidth,h=cvs.clientHeight,dpr=Math.min(devicePixelRatio||1,3);
+ if(cvs.width!==Math.round(w*dpr)||cvs.height!==Math.round(h*dpr)){cvs.width=Math.round(w*dpr);cvs.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const s=shapes[index],alpha=hits[hit],target=sum(alpha.k,Tvec(angle));
+ const extent=mode===2?sq(R)+len(alpha.k):Math.max(show?1.23:0,mode?Math.sqrt(3):len(s.positions[0]));
+ const size=Math.min(w,h)*.435/extent;
+ function project([x,y,z]){
+    const u=x*Math.cos(az)-y*Math.sin(az),v=x*Math.sin(az)+y*Math.cos(az);
+    return [w/2+u*size,h/2-(z*Math.cos(alt)+v*Math.sin(alt))*size,z*Math.sin(alt)-v*Math.cos(alt)];
+ }
+ function line(a,b,c,n=1,dash=[]){
+    ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=n;
+    ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);
+ }
+ function bead(a,c,n=4,ring=false){
+    ctx.beginPath();ctx.arc(a[0],a[1],n,0,2*pi);ctx.fillStyle=ring?ink:c;ctx.fill();ctx.lineWidth=ring?2.6:1.3;ctx.strokeStyle=ring?c:ink;ctx.stroke();
+ }
+ function trail(ctr,u,v,c,width=1){
+   ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=width;
+   for(let i=0;i<=128;i++){
+      const j=i*pi/64,pt=project(sum(ctr,times(Math.cos(j),u),times(Math.sin(j),v)));
+      if(i)ctx.lineTo(...pt);else ctx.moveTo(...pt);
+   }
+   ctx.stroke();
+ }
+ function arrow(source,end,col,label){
+   const x=end[0]-source[0],y=end[1]-source[1],m=Math.hypot(x,y);
+   if(m<2)return;
+   const u=x/m,v=y/m;
+   line(source,end,ink,5.5);line(source,end,col,2.7);
+   for(let i of [-1,1])line(end,[end[0]-u*10+i*5*v,end[1]-v*10-i*5*u],col,3);
+   let pt=[(source[0]+end[0])/2-12*v,(source[1]+end[1])/2+12*u];
+   bead(pt,col,10);ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 14px Georgia';ctx.fillText(label,...pt);
+ }
+ let origin=project(O), end=project(W), hinge=project(sum(U,Tvec(angle)));
+ ctx.lineJoin='round';
+ if(mode!==2){
+   const order=mode===1?[0,1,2,3].filter(j=>j!==index).concat(index):[index];
+   for(let j of order){
+     const data=shapes[j],V=data.positions.map(project),main=j===index;
+     data.edges.forEach(([m,n])=>{
+       const front=V[m][2]+V[n][2]>=0;
+       line(V[m],V[n],cols[j]+(main?front?'ff':'a8':'58'),main?(front?2.4:1.65):1.15);
+     });
+     V.forEach((v,i)=>{
+       if(main&&i===corner)bead(v,cream,10.5,true);
+       bead(v,main&&index===3&&i>=3?'#ffdea2':cols[j],main?5.4:3.6);
+     });
+   }
+ }else{
+   let S=sq(T),G=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,S*size);
+   G.addColorStop(0,'#8de2c00d');G.addColorStop(1,'#8de2c02e');ctx.fillStyle=G;ctx.strokeStyle='#94e6c7';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(w/2,h/2,size*S,0,2*pi);ctx.fill();ctx.stroke();
+   for(let i=0;i<3;i++){
+      const dirs=[[S,0,0],[0,S,0],[0,0,S]];
+      trail(O,dirs[i],dirs[(i+1)%3],'#94e6c755');
+   }
+   for(let j of [1,-1]){
+      trail(times(j,alpha.k),A,B,j>0?peach:'#daaaff',1.55);
+      const v=project(times(j,target));line(v,origin,cream,1.5,[5,5]);bead(v,j>0?peach:'#daaaff',6.5);
+      if(Math.abs(len(target)-S)<1e-7)bead(v,cream,10.8,true);
+      if(Math.abs(len(target)-S)<1e-7)bead(v,j>0?peach:'#daaaff',6.5);
+   }
+ }
+ if(show){
+   trail(U,A,B,'#8adec682',1.25);
+   line(origin,end,'#d4f8e7',1,[3,5]);
+   arrow(origin,hinge,mint,'d');arrow(hinge,end,'#fdebaf','e');bead(end,'#e7f9df',4);
+ }
+ bead(origin,cream,3.8);
+ el('phase').value=angle/rad;
+ el('turnangle').value=(angle/rad).toFixed(3)+'°';
+ if(mode===2){
+    const delta=len(target)-sq(T);
+    let snapped=Math.abs(delta)<1e-7;
+    el('masktitle').textContent=snapped?'Sphere hit '+(hit+1)+' of '+hits.length:'Following hit '+(hit+1);
+    el('labelnote').textContent=snapped?'Two opposite points touch the sphere. A tetrahedron could use only one.':'The selected point is '+Math.abs(delta).toFixed(4)+' units '+(delta>0?'outside':'inside')+' the sphere.';
+ }
+}
+function controls(){
+ const s=shapes[index],m=masks[s.name][corner],test=mode===2;
+ press('single',!mode);press('all',mode===1);press('find',test);press('hide',show);
+ el('hide').textContent=show?'Hide hinge':'Show hinge';
+ el('play').textContent=paused?'Play swing':'Pause';
+ el('stageTag').textContent=test?'The tetrahedron sphere':mode?'Four solids · 46 corners':s.name;
+ el('tag').textContent=test?'One family · One full turn':s.name+' · '+s.positions.length+' corners';
+ el('solid').textContent=test?'Two points at a time.':mode?'One center, four solids.':['The first eight.','Twenty on the outside.','Six and six.','Two opposite faces.'][index];
+ el('story').textContent=test?'Each loop traces a group containing just one moving arrow. Step through the crossings, or move the slider to follow that pair away from the sphere.':stories[index];
+ el('legend').textContent=test?'Peach and lilac trace opposite groups. Mint marks the target sphere.':show?'The moving arrows d and e share a fixed sum. The ring marks your chosen corner.':'The white ring marks your chosen corner.';
+ cvs.setAttribute('aria-label',el('stageTag').textContent+'. '+el('legend').textContent);
+ el('chooserWrap').hidden=test;el('shapeMenu').style.display=test?'none':'grid';el('challenge').hidden=!test;
+ for(let i=0;i<4;i++)press('kind'+i,i===index);
+ if(test){
+    el('labels').textContent=display(hits[hit].id);
+ }else{
+    el('masktitle').textContent='Corner '+(corner+1)+' · Group '+m;
+    el('labels').textContent=display(m);
+    el('labelnote').textContent=m&512?'Both moving arrows are included, so their motions cancel.':'Neither moving arrow is used here.';
+ }
+ paint();
+}
+function pick(i){
+ index=i;corner=i===3?3:i===2?2:0;
+ el('chooser').replaceChildren(...masks[names[i]].map((m,j)=>new Option('Corner '+(j+1)+' / '+m,j)));
+ el('chooser').value=corner;controls();
+}
+function change(j){
+ paused=true;cancelAnimationFrame(frame);el('play').textContent='Play swing';angle=j;paint();
+}
+function visit(i){
+ hit=(i+hits.length)%hits.length;mode=2;show=false;change(hits[hit].t);controls();
+}
+function tick(time){
+ if(paused)return;
+ angle=(angle+Math.min(60,time-prevTime)*.00045)%(2*pi);prevTime=time;
+ paint();frame=requestAnimationFrame(tick);
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button');b.id='kind'+i;b.innerHTML=name+' <span>'+shapes[i].positions.length+'</span>';b.onclick=()=>pick(i);el('shapeMenu').append(b);
+});
+el('play').onclick=()=>{
+ if(!paused){change(angle);return}
+ paused=false;prevTime=performance.now();el('play').textContent='Pause';frame=requestAnimationFrame(tick);
+};
+el('phase').oninput=e=>change(Number(e.target.value)*rad);
+el('camera').onclick=()=>{az=2.5;alt=-.9;paint()};
+el('hide').onclick=()=>{show=!show;controls()};
+el('single').onclick=()=>{if(mode===2)show=true;mode=0;controls()};
+el('all').onclick=()=>{if(mode===2)show=true;mode=1;controls()};
+el('find').onclick=()=>visit(hit);el('prev').onclick=()=>visit(hit-1);el('next').onclick=()=>visit(hit+1);
+el('chooser').onchange=e=>{corner=Number(e.target.value);controls()};
+cvs.onpointerdown=e=>{hold=[e.pointerId,e.clientX,e.clientY,az,alt];cvs.setPointerCapture(e.pointerId)};
+cvs.onpointermove=e=>{if(!hold||hold[0]!==e.pointerId)return;az=hold[3]+.009*(e.clientX-hold[1]);alt=hold[4]+.009*(e.clientY-hold[2]);paint()};
+cvs.onlostpointercapture=()=>hold=null;
+new ResizeObserver(paint).observe(cvs);pick(3);
+</script></body></html>
