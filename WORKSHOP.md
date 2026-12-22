@@ -35,6 +35,16 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Returning Witness
+
+> The pronoun changed. The witness didn’t.
+
+In [Workshop 36](examples/returning-witness/README.md), Chris says, “You used to need more steering.” Hearthline later says, “I used to need more steering.” What evidence did the return add to the original claim?
+
+[Try the two desks](examples/returning-witness/index.html). In **Phantom witness**, each desk can point to the other for a second witness. Both pass the local rule. Break the loop, then try **Fresh receipt**. Which change gives the second witness a traceable origin?
+
+[Lean proof](examples/returning-witness/ReturningWitness.lean) · [Replay](examples/returning-witness/README.md#replay) · [Earlier experiment on shared sources](examples/two-readings/README.md)
+
 ## The Truthful Cherry-Picker
 
 In [Workshop 35](examples/cherry-picker/index.html), A passes and B fails. Keep those rows public and withhold C and D. Save **Failures mod 2**. Change C and D from two passes to two failures. The same report and saved bit fit both histories, yet the reported rate goes from an understatement to an overstatement.
@@ -261,6 +271,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 36](examples/returning-witness/README.md#replay), run `sha256sum -c checkpoints/returning-witness.sources.sha256` and `sh examples/returning-witness/check.sh` from the repository root. The script runs the Lean replay and the Python enumeration.
 
 For [Workshop 35](examples/cherry-picker/README.md#replay), run `sha256sum -c checkpoints/cherry-picker.sources.sha256` and `sh examples/cherry-picker/check.sh` from the repository root. Run `python3 -B examples/cherry-picker/controls.py` for an independent finite check.
 
