@@ -35,6 +35,20 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Cost of Remembering
+
+> Can you remember that you charged once and still charge twice for the same thing?
+
+[Workshop 41](examples/cost-of-remembering/README.md) picks up the question left by [The Price of Honesty](#the-price-of-honesty). A Boolean credit can certify a one-charge budget on a graph. How much information must a listener keep to decide what to do next?
+
+[Compare two histories](examples/cost-of-remembering/index.html). One has seen A. The other has seen B. Offer C next. Both answers agree. Now click **Find a difference**. The counts still match. Which answer changed?
+
+For a deterministic listener with only its retained state and the next ID, the minimum depends on the promise. Preventing a second charge costs zero bits if the listener always declines. Requiring some charge to be possible costs one bit for any nonempty set of IDs. Requiring a charge on every first eligible offer and none on repeats costs exactly one bit per independent ID.
+
+Open **When can the listener remember less?** A view supplied each turn can take over the whole job if and only if two histories with the same view always agree on which IDs have appeared.
+
+[Lean proof](examples/cost-of-remembering/TheCostOfRemembering.lean) · [Proof map](examples/cost-of-remembering/README.md#proof-map) · [Replay](examples/cost-of-remembering/README.md#replay) · [Source digests](checkpoints/cost-of-remembering.sources.sha256)
+
 ## The Price of Honesty
 
 > What gives the listener permission to charge again?
@@ -323,6 +337,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 41](examples/cost-of-remembering/README.md#replay), run `sha256sum -c checkpoints/cost-of-remembering.sources.sha256` and `sh examples/cost-of-remembering/check.sh` from the repository root. The independent checks enumerate small listeners over all finite histories and test bit masks for zero through eight IDs.
 
 For [Workshop 40](examples/price-of-honesty/README.md#replay), run `sha256sum -c checkpoints/price-of-honesty.sources.sha256` and `sh examples/price-of-honesty/check.sh` from the repository root. The finite checks compare the cycle test against reachable costs and independently enumerate credit assignments in the bounded cases.
 
