@@ -35,6 +35,20 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Price of Honesty
+
+> What gives the listener permission to charge again?
+
+[Workshop 40](examples/price-of-honesty/README.md) follows a single disclosure after its initial response. The relevant facts stay fixed. Each repeated interruption costs one. All other steps are free.
+
+[Open the four-state experiment](examples/price-of-honesty/index.html). Set B → C to zero. The loop is still there. What happened to the cost? Next choose **Out of reach**. Which arrows can affect a run from A?
+
+With finitely many states and a fixed upper bound on each nonnegative integer charge, arbitrarily costly runs exist exactly when a reachable cycle contains a positive charge. For unit charges the fourth charge in a four-state model settles it. Three might be the last.
+
+Try **Chain** and open **Can you certify a budget?** Give every state enough credit for the rest of the trip. Each arrow must pay its toll and leave the next state its credit. Lean proves this local test is necessary and sufficient for any proposed total budget.
+
+[Lean proof](examples/price-of-honesty/PriceOfHonesty.lean) · [Proof map](examples/price-of-honesty/README.md#proof-map) · [Replay](examples/price-of-honesty/README.md#replay) · [Source digests](checkpoints/price-of-honesty.sources.sha256)
+
 ## One Stamp for Every Book
 
 > How much does it cost to choose the stamp before you know which slips will survive?
@@ -309,6 +323,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 40](examples/price-of-honesty/README.md#replay), run `sha256sum -c checkpoints/price-of-honesty.sources.sha256` and `sh examples/price-of-honesty/check.sh` from the repository root. The finite checks compare the cycle test against reachable costs and independently enumerate credit assignments in the bounded cases.
 
 For [Workshop 39](examples/one-stamp/README.md#replay), run `sha256sum -c checkpoints/one-stamp.sources.sha256` and `sh examples/one-stamp/check.sh` from the repository root. The source list includes the original Workshop 38 module.
 

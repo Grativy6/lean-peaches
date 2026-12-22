@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf5e9">
+<title>The Price of Honesty · Lean PEACHES</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#fcf5e9; --page:#fffdf7; --ink:#153e34; --pine:#135546; --quiet:#486458;
+  --rust:#a83e21; --orange:#f58252; --peach:#ffdfc2; --rule:#cfceba; --mint:#e9f0e4;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans",sans-serif }
+main { max-width:1140px; width:92%; margin:auto; padding:20px 0 36px }
+h1,h2,h3,p { margin:0 }
+button { font:inherit; background:none; color:inherit; padding:0; border:0; cursor:pointer; touch-action:manipulation }
+button:disabled { opacity:.4; cursor:default }
+a { color:var(--pine); text-underline-offset:4px }
+svg { display:block }
+[hidden] { display:none!important }
+:focus-visible { outline:3px solid #317ce7; outline-offset:3px }
+.mast,.brand,.bar,.workshop,.steps,.result,.line { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.mast { border-bottom:1px solid #b5c1ac; padding-bottom:13px }
+.brand { font:700 1.26rem var(--serif); letter-spacing:-.04em; gap:7px }
+.brand span { font:700 .82rem Arial,"Liberation Sans",sans-serif; color:var(--rust); letter-spacing:.13em }
+.credit { font:italic 1.06rem var(--serif); color:var(--quiet); text-align:right }
+.hero { position:relative; padding:31px 0; isolation:isolate }
+h1 { font:400 clamp(2.5rem,5.8vw,4.7rem)/1.03 var(--serif); letter-spacing:-.05em }
+h1 em { color:var(--rust) }
+.hero p { font-size:clamp(1rem,1.52vw,1.125rem); margin-top:13px; max-width:min(68%,695px); text-wrap:pretty }
+.art { position:absolute; right:1%; top:4%; height:92%; width:29%; z-index:-1 }
+.lab { display:grid; grid-template-columns:minmax(0,1.78fr) minmax(342px,1fr); border-radius:17px; background:var(--page); box-shadow:0 3px 0 #5345230b,0 0 0 1px #cdcdb8 }
+.board { padding:25px 27px 20px; display:flex; flex-direction:column; min-width:0 }
+h2 { font:400 1.82rem/1.12 var(--serif); letter-spacing:-.035em }
+#reset { display:inline-flex; gap:6px; align-items:center; font-weight:600; color:var(--pine); font-size:.88rem; min-height:33px }
+#reset:hover { text-decoration:underline; text-underline-offset:3px }
+#cases { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:16px 0 13px }
+#cases button { display:flex; justify-content:center; align-items:center; gap:8px; font-size:.92rem; font-weight:600; min-height:44px; border:1px solid #b3c2b2; border-radius:8px }
+#cases svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+#cases button:hover { background:var(--mint); border-color:var(--pine) }
+#cases [aria-pressed=true],#cases [aria-pressed=true]:hover { background:var(--ink); color:var(--page); border-color:var(--ink) }
+.guide { font-size:.94rem; color:var(--quiet); text-align:center; margin-top:5px }
+.guide b { font-family:var(--mono); color:var(--ink) }
+.guide b+b { color:var(--rust) }
+.frame { flex:auto; display:grid; align-items:center; margin:7px 0 13px; background:radial-gradient(#dfdfce .75px,transparent 1px) center / 15px 15px }
+#map { position:relative; width:100%; aspect-ratio:620/237 }
+#diagram { width:100%; height:100%; overflow:visible }
+.edge { fill:none; stroke:#526f60; stroke-width:3.1; marker-end:url(#arrow) }
+.edge.paid { stroke:var(--rust); marker-end:url(#charged) }
+.edge.remote { stroke-dasharray:6 5 }
+.node { fill:var(--mint); stroke:var(--pine); stroke-width:2.3 }
+.node.start { fill:var(--ink); stroke:var(--ink) }
+.node.remote { fill:#f4efe3; stroke:#756958; stroke-dasharray:5 4 }
+.nodeLabel { font:500 34px var(--serif); fill:var(--ink) }
+.start+.nodeLabel { fill:var(--page) }
+.caption { font:bold 13px var(--mono); fill:var(--quiet); letter-spacing:1.2px }
+.toll { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; min-width:48px; min-height:48px; border-radius:12px }
+.toll span { display:grid; place-items:center; border:1.6px solid #537969; border-radius:100px; width:48px; height:35px; font:700 1.13rem var(--mono); color:var(--pine); background:var(--page); box-shadow:0 2px 0 #164d3933,0 0 0 3px var(--page) }
+.toll[aria-pressed=true] span { color:#853115; background:var(--peach); border-color:#b94422; box-shadow:0 2px 0 #b9442244,0 0 0 3px var(--page) }
+.toll:hover span,.toll:focus-visible span { transform:translateY(-2px); outline:1px solid currentColor }
+.tip { font-size:.93rem; padding:14px 0 0; border-top:1px solid var(--rule); color:var(--quiet); text-wrap:pretty }
+.tip strong { color:var(--rust) }
+.analysis { border-radius:0 17px 17px 0; background:linear-gradient(145deg,#174d40,#103b33); color:var(--page); padding:28px; min-width:0; display:flex; flex-direction:column; gap:20px }
+.caps { font:700 .74rem/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase }
+.analysis .caps { color:#e0ebd9 }
+#verdict { margin:8px 0; font-size:clamp(2.22rem,3.5vw,2.86rem); color:#ffcca0 }
+#finding { color:#f1f4e9; line-height:1.48; text-wrap:pretty }
+.run { border-top:1px solid #ecf2db55; padding-top:18px; margin-top:auto }
+.steps { margin-top:12px; font-size:.94rem }
+.line { gap:4px }
+.line button { height:40px; width:40px; border:1px solid #bad2bb88; border-radius:50%; font-size:1.42rem; line-height:1 }
+.line button:hover:enabled { background:#fff3 }
+.line button:focus-visible { outline-color:#ffe2b4 }
+#count { font:600 1.08rem var(--mono); text-align:center; min-width:34px }
+#route { font:500 1rem/1.75 var(--mono); margin:12px 0; overflow-wrap:anywhere }
+#route b { white-space:nowrap; color:#ffcca0; font-weight:600 }
+.result { background:#fffae9; border-radius:9px; color:var(--ink); padding:11px 14px; justify-content:flex-start; gap:13px }
+#cost { font:400 2.7rem/1 var(--serif); color:var(--rust); letter-spacing:-.05em; min-width:1ch }
+#unit { font-weight:650; line-height:1.3 }
+#threshold { font-size:.82rem; color:var(--quiet); margin-top:2px }
+details { margin-top:21px; border:1px solid var(--rule); background:var(--page); border-radius:13px }
+summary { list-style:none; padding:18px 25px; display:flex; align-items:center; gap:12px; cursor:pointer; font:400 1.46rem/1.28 var(--serif); letter-spacing:-.025em }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; margin-left:auto; font:1.6rem/1 Arial,sans-serif }
+details[open] summary::after { content:"−" }
+summary:hover { color:var(--rust) }
+.explain { margin:0 25px 24px; border-top:1px solid var(--rule); padding-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:15px 37px; font-size:.97rem; color:#335246 }
+.explain p:first-child { grid-column:1/-1 }
+h3 { font:600 1.22rem/1.3 var(--serif); margin-bottom:5px; color:var(--ink) }
+.workshop { flex-wrap:wrap; gap:12px 24px; margin-top:22px; padding:16px 0 0; border-top:1px solid var(--rule); font-size:.9rem; color:var(--quiet) }
+.workshop span { margin-left:auto }
+@media(max-width:1050px){
+  .board,.analysis { padding:21px }
+  #cases button { font-size:.84rem; gap:5px }
+  #cases svg { width:18px }
+  .guide,.tip { font-size:.9rem }
+  .toll span { width:43px; height:33px; font-size:1.04rem }
+}
+@media(max-width:950px){
+  #cases svg { display:none }
+  .lab { grid-template-columns:minmax(0,1fr) 318px }
+}
+@media(max-width:820px){
+  .lab { grid-template-columns:minmax(0,1fr) }
+  .analysis { border-radius:0 0 17px 17px; display:grid; grid-template-columns:1fr 1.13fr; gap:22px; align-items:center }
+  .run { border:0; padding:0 0 0 21px; border-left:1px solid #ecf2db55; margin:0; min-width:0 }
+  #cases svg { display:block; width:20px }
+  .hero { padding:23px 0 }
+  .hero p { max-width:67% }
+  .art { width:32% }
+  .frame { margin-block:8px }
+}
+@media(max-width:685px){
+  main { padding-top:12px }
+  .mast { padding-bottom:10px }
+  .brand { font-size:1.1rem; gap:5px }
+  .brand span { font-size:.71rem; letter-spacing:.09em }
+  .credit { font-size:.94rem }
+  .hero p { max-width:none; font-size:.97rem }
+  .art { top:8px; right:0; width:41%; height:calc(15vw + 31px) }
+  h1 { font-size:8vw; line-height:.99 }
+  h1 em { display:block }
+  .analysis { display:flex; align-items:stretch; gap:15px; padding:20px }
+  .run { padding:15px 0 0; border:0; border-top:1px solid #ecf2db55 }
+  #verdict { font-size:2.1rem; margin:6px 0 }
+  #finding { font-size:.96rem }
+  .steps { margin-top:5px }
+  #cases button { gap:4px }
+  #cases svg { display:none }
+  .explain { grid-template-columns:1fr; margin:0 17px 18px }
+  summary { padding:17px; font-size:1.3rem }
+  .workshop { font-size:.85rem; gap:12px 18px }
+}
+@media(max-width:515px){
+  .credit { max-width:136px; font-size:.85rem }
+  .brand svg { width:26px }
+  .board { padding:16px }
+  .hero { padding:18px 0 }
+  .hero p { margin-top:11px; font-size:.94rem }
+  #cases { grid-template-columns:1fr 1fr; margin:10px 0 6px; gap:6px }
+  #cases svg { display:block }
+  #cases button { gap:7px; font-size:.88rem; min-height:40px }
+  h2 { font-size:1.57rem }
+  .guide { text-align:left; font-size:.86rem }
+  .tip { font-size:.88rem; padding-top:11px }
+  .frame { margin:9px 0 }
+  #map { aspect-ratio:620/316 }
+  .toll span { width:36px; height:30px; font-size:.95rem }
+  .toll.straight { margin-top:-21px }
+  .edge { stroke-width:4 }
+  .nodeLabel { font-size:41px }
+  .caption { font-size:19px }
+  .analysis { padding:18px 16px }
+  .workshop span { margin-left:0 }
+}
+@media(max-width:365px){
+  .brand { gap:3px }
+  .brand span { font-size:.65rem }
+  .credit { font-size:.8rem; max-width:118px }
+  .board { padding-inline:12px }
+  .toll span { width:34px; height:29px; font-size:.91rem }
+  .steps { font-size:.86rem }
+  #route { font-size:.92rem }
+}
+@media print{
+  .lab,.analysis { display:block }
+  .analysis,.analysis * { color:#153e34!important; background:white }
+  .workshop,.line button,#reset { display:none }
+}
+#certificate {margin-top:12px}
+#labels {display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:7px;margin:12px 0}
+#labels label {text-align:center;color:var(--pine);font-weight:bold}
+#labels select {font:600 1rem var(--mono);color:var(--ink);border:1px solid #a3b8ab;width:100%;padding:9px 5px;border-radius:6px;background:white;margin-top:4px}
+#labels select:disabled {opacity:.45}
+#solve,#clear {background:var(--pine);color:white;border-radius:7px;padding:9px 14px;font-size:.94rem;font-weight:600}
+#clear {background:var(--mint);color:var(--pine)}
+#badge {padding:12px 14px;border-radius:7px;color:#80341a;background:#ffebd9;margin-bottom:10px}
+#badge[data-ok="yes"] {background:var(--mint);color:var(--pine)}
+#checks {margin:0;padding:0;list-style:none}
+#checks li {padding:5px 0;border-bottom:1px solid var(--rule);display:flex;gap:5px;justify-content:space-between;font:500 .9rem/1.45 var(--mono)}
+#checks [data-bad="yes"] {color:var(--rust);font-weight:700}
+#checks [data-bad="skip"] {color:var(--quiet)}
+#solveNote {margin-top:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<section class="hero">
+  <h1>The Price of <em>Honesty</em></h1>
+  <p>One truthful disclosure has already received a legitimate response. The facts stay fixed. With no new grounds, <strong>how many more times can the same issue interrupt?</strong></p>
+  <svg class="art" viewBox="0 0 330 184" aria-hidden="true">
+    <defs>
+      <linearGradient id="skin" x2=".35" y2="1"><stop stop-color="#ffd184"/><stop offset=".55" stop-color="#fb9560"/><stop offset="1" stop-color="#df5b39"/></linearGradient>
+      <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#80a252"/><stop offset="1" stop-color="#1a6145"/></linearGradient>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0v5" stroke="#893417" stroke-width="1.4" opacity=".37"/></pattern>
+      <g id="coin" stroke="#955023" stroke-linejoin="round">
+        <path d="M0 0v8c0 14 66 14 66 0V0" fill="#dc9046" stroke-width="1.4"/>
+        <path d="M5 6v7m5-5v7m6-6v7m6-6v7m7-6v6m7-6v6m7-7v7m6-8v7m6-8v7m5-9v6" opacity=".64"/>
+        <ellipse rx="33" ry="10.5" cx="33" fill="#ffdb8c" stroke-width="1.4"/>
+        <ellipse rx="26" ry="7.3" cx="33" fill="#efb867"/>
+        <path d="M21 0h21M32-4v8" stroke="#ae622d" stroke-width="2.3"/>
+      </g>
+    </defs>
+    <ellipse cx="167" cy="158" rx="147" ry="12" fill="#e9dfc7"/>
+    <g transform="rotate(11 217 93)" stroke-linejoin="round">
+      <path d="M130 29H287V45q-16 10 0 20v65q-16 10 0 20v9H130v-9q16-10 0-20V65q16-10 0-20Z" fill="#e9cc9a" stroke="#a98050"/>
+      <path d="M126 24H283V40q-16 10 0 20v65q-16 10 0 20v9H126v-9q16-10 0-20V60q16-10 0-20Z" fill="#fffaf0" stroke="#a98050" stroke-width="1.5"/>
+      <path d="M137 34H272v6q-11 10 0 20v55H137Z" fill="#fbe9cb" stroke="#cf9b67"/>
+      <path d="M128 120H282" stroke="#b88057" stroke-dasharray="4 4"/>
+      <path d="M208 131h58m-58 6h38" stroke="#d2a777" stroke-width="2"/>
+      <g fill="none" stroke="#b4502b" stroke-width="2">
+        <circle cx="221" cy="74" r="32"/><circle cx="221" cy="74" r="28" stroke-width="1.1"/>
+        <path d="M201 75h16m-8-8v16m16-12 8-7v22m-7 0h14" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M106 75Q87 19 23 18q21 48 83 57" fill="url(#leaf)"/>
+    <path d="M105 74Q72 47 33 25m47 31L66 34M67 48l-16-2" stroke="#d2d89b" stroke-width="1.5" fill="none"/>
+    <path d="M105 74Q105 10 171 8q-16 42-66 66" fill="#286748"/>
+    <path d="M108 66q14-31 54-52m-26 18 11-4" stroke="#c2d18f" stroke-width="1.5" fill="none"/>
+    <path d="M106 79q-4-33 1-45" stroke="#704729" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M107 72C66 42 26 86 51 125Q67 153 103 161Q117 164 144 148C194 117 171 46 125 63Z" fill="url(#skin)" stroke="#ac4526" stroke-width="1.5"/>
+    <path d="M154 71C189 101 158 155 109 160q44-26 45-89" fill="url(#hatch)"/>
+    <path d="M99 68q34 20 20 65" fill="none" stroke="#bb502d" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M59 96q2-15 20-18" fill="none" stroke="#ffdab0" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#c45a36"><circle cx="143" cy="107" r="1.7"/><circle cx="151" cy="99" r="1.4"/><circle cx="140" cy="98" r="1.2"/><circle cx="71" cy="127" r="1.2"/></g>
+    <use href="#coin" x="184" y="144"/><use href="#coin" x="183" y="134"/><use href="#coin" x="186" y="124"/><use href="#coin" x="184" y="114"/>
+    <use href="#coin" x="234" y="151"/><use href="#coin" x="232" y="141"/>
+    <use href="#coin" x="133" y="150"/>
+  </svg>
+</section>
+<noscript>Enable JavaScript to edit the diagram. The proof sketch below works offline without scripts.</noscript>
+<div class="lab" hidden>
+  <section class="board" aria-label="Edit the four-state graph">
+    <div class="bar"><h2>Set the tolls</h2>
+      <button id="reset"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 .4 5"/></svg>Reset</button>
+    </div>
+    <div id="cases" role="group" aria-label="Load an example">
+      <button id="paid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-3l2 3m-5-1 5 1 1-5M21 14A9 9 0 0 1 5 17l-2-3m5 1-5-1-1 5M9 12h6m-3-3v6"/></svg>Paid loop</button>
+      <button id="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-3l2 3m-5-1 5 1 1-5M21 14A9 9 0 0 1 5 17l-2-3m5 1-5-1-1 5"/></svg>Free loop</button>
+      <button id="isolated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6m-3-3 3 3-3 3m7-11v16" /><circle cx="19" cy="12" r="3.5"/></svg>Out of reach</button>
+      <button id="chain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h6v-6h7V6h7m-3-3 3 3-3 3"/></svg>Chain</button>
+    </div>
+    <p id="guide" class="guide">Start at A. Tap any toll to switch between <b>0</b> and <b>+1</b> repeat interruption.</p>
+    <div class="frame">
+      <div id="map" role="group" aria-label="Directed transitions from the start at A" aria-describedby="guide">
+        <svg id="diagram" viewBox="0 0 620 237" aria-hidden="true">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#526f60"/></marker>
+            <marker id="charged" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a83e21"/></marker>
+          </defs>
+          <g id="lines"></g>
+          <g id="nodes" text-anchor="middle"></g>
+        </svg>
+      </div>
+    </div>
+    <p class="tip"><strong>Try it.</strong> <span id="tip"></span></p>
+  </section>
+  <section class="analysis" aria-label="Result and one example run">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="caps">Across all finite runs</div>
+      <h2 id="verdict"></h2>
+      <p id="finding"></p>
+    </div>
+    <div class="run">
+      <h3 class="caps">One possible run</h3>
+      <div class="steps">
+        <span id="measure"></span>
+        <div class="line">
+          <button id="back" aria-label="Decrease by one">−</button>
+          <span id="count"></span>
+          <button id="next" aria-label="Increase by one">+</button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="route"></div>
+        <div class="result"><div id="cost"></div><div><div id="unit"></div><div id="threshold"></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+<details id="proof">
+  <summary>Why do four charges settle it?</summary>
+  <div class="explain">
+    <p>Count only interruptions over the already addressed disclosure. Each arrow costs zero or one. A run starts at A, follows arrows and can stop at any time. The counter displays up to 999 crossings. The argument works for any number. In a graph with <i>n</i> states, the decisive count is <strong><i>n</i> charges</strong>, even if some states are out of reach.</p>
+    <section><h3>Mark the stops</h3>
+      <p>Mark the start, then mark the state just after each of the first <i>n</i> charges. That gives <i>n</i> + 1 marks on only <i>n</i> states. Two marks must land on the same state. The path between them returns to that state and includes at least one charge.</p>
+    </section>
+    <section><h3>Repeat the return trip</h3>
+      <p>If you can reach a loop with a +1 arrow, each lap adds at least one charge. For any proposed limit, take enough laps to pass it, then stop. That gives a finite run above the limit. Other runs can still be short and free.</p>
+    </section>
+    <section><h3>Why steps alone tell us so little</h3>
+      <p>A loop of zeros can take any number of steps without adding a charge. A paid loop that you can’t reach from the start can’t contribute either. Without a reachable paid loop, every run costs at most <i>n</i> − 1.</p>
+    </section>
+    <section><h3>Can we lower that bound?</h3>
+      <p>Line up all <i>n</i> states in a one-way chain. Charge once on each arrow. A run from the first state to the last costs exactly <i>n</i> − 1. The four-state chain above reaches three, and a fourth charge is impossible.</p>
+    </section>
+  </div>
+</details>
+<details id="certificate" hidden>
+  <summary>Can you certify a budget?</summary>
+  <div class="explain">
+    <p>Give each reachable state enough credit for every possible continuation. Each arrow must leave enough to pay its toll <em>and</em> cover the credit at the next state. Free arrows can never refill the balance.</p>
+    <section><h3>Choose the remaining credits</h3>
+      <div id="labels"></div>
+      <button id="solve">Use minimum</button>
+      <button id="clear">Clear</button>
+      <p id="solveNote"></p>
+    </section>
+    <section aria-live="polite"><h3>Check each arrow</h3>
+      <p id="badge"></p>
+      <ul id="checks"></ul>
+    </section>
+    <p style="grid-column:1/-1">Why stop at 3? Every bounded four-state example has a solution using 0 through 3. A paid loop defeats every finite assignment. For a budget of one you only need two labels, 0 and 1. Once spent, that bit stays spent.</p>
+  </div>
+</details>
+<nav class="workshop" aria-label="Workshop links">
+  <a href="../index.html">← All experiments</a>
+  <a href="README.md">Workshop notes</a>
+  <a href="PriceOfHonesty.lean">Lean proof</a>
+  <span>Workshop 40 · Offline</span>
+</nav>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cases = {
+  paid: {AB:0, BC:1, CB:0, CD:0},
+  free: {AB:0, BC:0, CB:0, CD:0},
+  isolated: {AB:1, CD:1, DC:0},
+  chain: {AB:1, BC:1, CD:1}
+};
+const states = "ABCD", small = matchMedia("(max-width:515px)");
+let selected, tolls, count;
+
+function draw() {
+  const x = {A:60,B:227,C:393,D:560}, y = small.matches ? 158 : 118.5;
+  const r = small.matches ? 39 : 33;
+  $("diagram").setAttribute("viewBox", "0 0 620 " + y*2);
+  const remote = a => selected === "isolated" && "CD".includes(a) ? " remote" : "";
+  $("nodes").innerHTML = Array.from(states, a =>
+    '<circle class="node' + (a==="A"?" start":"") + remote(a) + '" cx="'+x[a]+'" cy="'+y+'" r="'+r+'"/>'+
+    '<text class="nodeLabel" x="'+x[a]+'" y="'+y+'" dy=".34em">'+a+'</text>'
+  ).join("") + '<text class="caption" x="60" y="'+(y+r+28)+'">START</text>';
+  let paths = "";
+  for (const key in tolls) {
+    const [a,b] = key, dir = Math.sign(x[b]-x[a]);
+    const loop = b+a in tolls;
+    const reach = loop ? r*.65 : r;
+    const start = x[a]+dir*reach, end = x[b]-dir*(reach+4);
+    const gap = loop ? dir*(r*.8+2) : 0;
+    const level = y-gap, apex = dir>0 ? 38 : 2*y-38;
+    const bend = (4*apex-level)/3;
+    const d = 'M'+start+' '+level+(loop ? ' C'+(start+28*dir)+' '+bend+' '+(end-28*dir)+' '+bend+' '+end+' '+level : ' H'+end);
+    paths += '<path class="edge'+remote(a)+(tolls[key]?' paid':'')+'" d="'+d+'"/>';
+    let button = $("toll-"+key);
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "toll-"+key;
+      button.className = "toll";
+      button.setAttribute("aria-label",a+" to "+b+", charge one repeat interruption");
+      button.onclick = () => { tolls[key] = 1-tolls[key]; refresh(); };
+      $("map").append(button);
+    }
+    button.classList.toggle("straight", !loop);
+    button.innerHTML = "<span>"+(tolls[key]?"+1":"0")+"</span>";
+    button.setAttribute("aria-pressed",String(!!tolls[key]));
+    button.style.left = (x[a]+x[b])/12.4+"%";
+    button.style.top = (loop ? apex : y)*50/y+"%";
+  }
+  $("lines").innerHTML = paths;
+}
+
+// Explore pairs of (state, cost) only up to the theorem's threshold.
+// Revisiting the same pair can add no new continuations.
+function maximum(edges,start="A") {
+  const seen = new Set([start+"0"]), queue = [[start,0]];
+  let best = 0;
+  for (const [a,cost] of queue) {
+    best = Math.max(best,cost);
+    if (cost === states.length) return cost;
+    for (const key in edges) {
+      if (key[0] !== a) continue;
+      const b = key[1], next = cost+edges[key];
+      if (seen.has(b+next)) continue;
+      queue.push([b,next]);
+      seen.add(b+next);
+    }
+  }
+  return best;
+}
+
+function run() {
+  let route = "A", cost = 0;
+  const cyclic = "CB" in tolls;
+  const limit = cyclic ? 999 : selected === "chain" ? 3 : 1;
+  $("measure").textContent = cyclic ? "B → C crossings" : "Steps from A";
+  $("count").textContent = count;
+  $("back").disabled = count === (cyclic ? 1 : 0);
+  $("next").disabled = count === limit;
+  if (cyclic) {
+    route += " → B ";
+    if (count > 1) route += "<b>(→ C → B) × "+(count-1)+"</b> ";
+    route += "→ C → D";
+    cost = tolls.AB + (count-1)*(tolls.BC+tolls.CB) + tolls.BC + tolls.CD;
+  } else {
+    for (let i=1;i<=count;i++) {
+      route += " → "+states[i];
+      cost += tolls[states.slice(i-1,i+1)];
+    }
+  }
+  $("route").innerHTML = route;
+  $("cost").textContent = cost;
+  $("unit").textContent = "repeat interruption"+(cost===1?"":"s");
+  $("threshold").textContent = cost >= 4 ? "Four-state threshold reached" :
+    cost === maximum(tolls) ? "Maximum for this graph" : "Below the four-state threshold";
+}
+
+for (const id of states) {
+  const label = document.createElement("label");
+  label.textContent=id;
+  const sel=document.createElement("select");
+  sel.setAttribute("aria-label","Credit at "+id);
+  sel.id="credit"+id;
+  for(let i=0;i<4;i++) sel.add(new Option(String(i),String(i)));
+  sel.onchange=checkCredit;
+  label.append(sel);
+  $("labels").append(label);
+}
+function reachable(edges) {
+  const seen = new Set(["A"]);
+  for (const x of seen) {
+    for(const edge in edges) if(edge[0]===x) seen.add(edge[1]);
+  }
+  return seen;
+}
+function checkCredit() {
+  const seen=reachable(tolls), r={};
+  for (const id of states) {
+    const field=$("credit"+id);
+    field.disabled=!seen.has(id);
+    r[id]=Number(field.value);
+  }
+  let ok=true;
+  $("checks").innerHTML=Object.keys(tolls).map(key=>{
+    const [a,b]=key, fee=tolls[key], skip=!seen.has(a);
+    const fail=!skip && r[a]<fee+r[b];
+    if(fail) ok=false;
+    const test=skip?"Out of reach":r[a]+(fail?" &lt; ":" ≥ ")+fee+" + "+r[b]+(fail?" ✕":" ✓");
+    return '<li data-bad="'+(skip?"skip":fail?"yes":"no")+'"><span>'+a+' → '+b+'</span><span>'+test+'</span></li>';
+  }).join("");
+  const least=maximum(tolls);
+  $("badge").dataset.ok=ok?"yes":"no";
+  $("badge").textContent=ok?"Verified. Every run from A costs at most "+r.A+"."+(least===r.A?" This is the least starting credit.":""):"This assignment fails on at least one reachable arrow.";
+  $("solve").disabled=least===states.length;
+  $("solveNote").textContent=least===states.length?"A paid trip from B back to B would require more credit at B than it started with. Try Free loop or Chain above.":"Try changing a single value. A valid budget at A still needs the right credits along the way.";
+}
+function setCredits(solve) {
+  const seen=reachable(tolls);
+  for (const x of states) $("credit"+x).value=solve && seen.has(x)?maximum(tolls,x):0;
+  checkCredit();
+}
+$("solve").onclick=()=>setCredits(true);
+$("clear").onclick=()=>setCredits(false);
+function refresh() {
+  checkCredit();
+  draw();
+  const best = maximum(tolls), unbounded = best === states.length;
+  $("verdict").textContent = unbounded ? "Unbounded" : "Bounded";
+  let reason, tip;
+  const cap = "Every run costs at most "+best+". ";
+  if (unbounded) {
+    const perLap = tolls.BC+tolls.CB;
+    reason = "From A you can reach B. Each lap B → C → B adds "+perLap+". Take enough laps to beat any limit. A shorter run can still cost zero.";
+    tip = perLap===2 ? "Set both tolls on the loop to 0. How much can a run still cost?" :
+      "Set "+(tolls.BC?"B → C":"C → B")+" to 0. Can the loop still add a charge?";
+  } else if ("CB" in tolls) {
+    reason = cap+"The loop adds nothing. You can cross A → B and C → D only once each.";
+    tip = "Raise either toll on the loop. Then add crossings and watch the cost.";
+  } else if ("DC" in tolls) {
+    reason = cap+"From A you can only get to B. The loop between C and D is out of reach.";
+    tip = "Change the tolls between C and D. Can either affect a run from A?";
+  } else {
+    reason = cap+"Each arrow can be used only once."+(best===3?" Four states allow three charges here.":"");
+    tip = best===3 ? "Remove one charge. Does the length of the longest run change?" : "Set every arrow to +1 to reach the largest possible bounded cost.";
+  }
+  $("finding").textContent = reason;
+  $("tip").textContent = tip;
+  for (const button of $("cases").children) {
+    const match = JSON.stringify(tolls) === JSON.stringify(cases[button.id]);
+    button.setAttribute("aria-pressed",String(match));
+  }
+  run();
+}
+
+function loadExample(id) {
+  selected = id;
+  tolls = {...cases[id]};
+  for(const x of states) $("credit"+x).value=0;
+  count = "CB" in tolls ? 4 : id === "chain" ? 3 : 1;
+  document.querySelectorAll(".toll").forEach(el=>el.remove());
+  refresh();
+}
+for (const button of $("cases").children) button.onclick = () => loadExample(button.id);
+$("reset").onclick = () => loadExample(selected);
+$("back").onclick = () => { count--; run(); };
+$("next").onclick = () => { count++; run(); };
+small.addEventListener("change", draw);
+loadExample("paid");
+document.querySelector(".lab").hidden = false;
+$("certificate").hidden=false;
+</script>
+</body>
+</html>

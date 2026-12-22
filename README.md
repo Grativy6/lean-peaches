@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## The Price of Honesty
+
+> Do not make honesty expensive.
+
+A listener promises never to interrupt twice in a row. Can one disclosure still cost someone a hundred interruptions? [Try the two-way loop](examples/price-of-honesty/index.html) and change one toll.
+
+[Workshop 40](examples/price-of-honesty/README.md) starts after the initial response, with no new evidence. In a system of *n* states, each transition costs zero or one. If any run reaches *n* charges, possible totals have no upper bound. Otherwise the most a run can cost is *n* − 1. A chain reaches that ceiling.
+
 ## One Stamp for Every Book
 
 Three slips survive. Their IDs are 11, 3 and 8. The stand saved **6**. The surviving slips give **4**. You know something is missing. Could it be one slip? Forty-two? A hundred and thirty-seven?
@@ -135,10 +143,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 39 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 40 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The Price of Honesty](examples/price-of-honesty/README.md) | [Set the tolls](examples/price-of-honesty/index.html). Can a single interruption every other turn defeat every finite budget? |
 | [One Stamp for Every Book](examples/one-stamp/README.md) | [Try the stamp](examples/one-stamp/index.html). Can a rule chosen in advance detect every loss while leaving the count open for every surviving book? |
 | [Closing Time](examples/closing-time/README.md) | [Turn the dial](examples/closing-time/index.html). Can you certify a shortage while leaving the number missing open? |
 | [The Lawmarker](examples/lawmarker/README.md) | [Change one writer](examples/lawmarker/index.html). Would 7 still pass if the applicant’s edits disappeared? |
@@ -254,6 +263,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 40](examples/price-of-honesty/README.md#replay) uses Lean 4.24.0 and Python 3. Run `sh examples/price-of-honesty/check.sh` to replay the [proof](examples/price-of-honesty/PriceOfHonesty.lean) and check every zero-or-one cost graph with up to three states and every starting point.
 
 [Workshop 39](examples/one-stamp/README.md#replay) reuses Workshop 38. Run `sh examples/one-stamp/check.sh` with Lean 4.24.0 and Python 3 to replay the [five-mark proof](examples/one-stamp/FiveMarks.lean) and [the rule without a loss limit](examples/one-stamp/NoLimit.lean).
 
