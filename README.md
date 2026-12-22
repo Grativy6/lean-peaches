@@ -12,6 +12,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## One Stamp for Every Book
+
+Three slips survive. Their IDs are 11, 3 and 8. The stand saved **6**. The surviving slips give **4**. You know something is missing. Could it be one slip? Forty-two? A hundred and thirty-seven?
+
+In [Workshop 39](examples/one-stamp/README.md), the same evidence fits **every positive loss count** when the stamp can hold any natural number. [Try the experiment](examples/one-stamp/index.html) and open **What if we never set a loss limit?** Change the survivors and try again. The rule stays fixed.
+
 ## Closing Time
 
 The peach stand closes with two receipts. Did two sales take place, or did four sales leave two receipts? [Try the closing dial](examples/closing-time/index.html). Switch from **Two stops** to **Three stops** without changing a single sale.
@@ -129,10 +135,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 38 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 39 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [One Stamp for Every Book](examples/one-stamp/README.md) | [Try the stamp](examples/one-stamp/index.html). Can a rule chosen in advance detect every loss while leaving the count open for every surviving book? |
 | [Closing Time](examples/closing-time/README.md) | [Turn the dial](examples/closing-time/index.html). Can you certify a shortage while leaving the number missing open? |
 | [The Lawmarker](examples/lawmarker/README.md) | [Change one writer](examples/lawmarker/index.html). Would 7 still pass if the applicant’s edits disappeared? |
 | [The Returning Witness](examples/returning-witness/README.md) | [Break the loop](examples/returning-witness/index.html). Can both desks agree about a witness who supplied no receipt? |
@@ -247,6 +254,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 39](examples/one-stamp/README.md#replay) reuses Workshop 38. Run `sh examples/one-stamp/check.sh` with Lean 4.24.0 and Python 3 to replay the [five-mark proof](examples/one-stamp/FiveMarks.lean) and [the rule without a loss limit](examples/one-stamp/NoLimit.lean).
 
 [Workshop 38](examples/closing-time/README.md#replay) uses Lean 4.24.0 with Std and Python 3. Run `sh examples/closing-time/check.sh` to replay the [proof](examples/closing-time/ClosingTime.lean) and check every minimum marking on up to three sale IDs.
 
