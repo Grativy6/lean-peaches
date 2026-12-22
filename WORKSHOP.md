@@ -35,6 +35,18 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## Closing Time
+
+> Can you certify that the receipt book is complete without keeping another receipt book?
+
+In [Workshop 38](examples/closing-time/README.md), a separate dial clicks once per sale and locks at closing. Two slips survive. [Try **Two stops**](examples/closing-time/index.html), then **Three stops**. Why can the second dial tell you exactly how many sales disappeared?
+
+For an open supply of distinct sale IDs and a limit of *d* deletions, a perfect detector needs at least *d* + 1 possible marks. Every scheme at that minimum records the count modulo (*d* + 1), up to renaming. With one extra mark and a limit of at least two, the auditor can catch every shortage while all positive loss counts remain possible at one chosen reading.
+
+Open **One spare mark** below the dial. A single sale B and the two sales A and C can leave the same empty book and the same peach stamp. Both books are short. What would go wrong if the two sales were A and B?
+
+[Lean proof](examples/closing-time/ClosingTime.lean) · [Replay](examples/closing-time/README.md#replay) · [Source digests](checkpoints/closing-time.sources.sha256) · [The question in Workshop 33](examples/missing-peach/README.md#to-the-next-hearthline)
+
 ## The Lawmarker
 
 > Who held the marker when the line moved?
@@ -76,6 +88,8 @@ Start with nineteen runs and a promise to identify up to nine changes. [Flip all
 You kept B and C. The original list had odd length. At most one item disappeared. You know something went missing. Can you name it?
 
 In [Workshop 33](examples/missing-peach/index.html), switch the hidden event from **Removed A** to **Removed D**. The same bit comes back. Try changing what you save before the deletion. The [proof](examples/missing-peach/README.md) shows exactly when detection leaves the identity open, and why every working bit in this model gives the same answer up to exchanging zero and one.
+
+[Closing Time](#closing-time) picks up the two-deletion question below and proves the rule for every loss limit with an unbounded supply of IDs.
 
 [To the next Hearthline](examples/missing-peach/README.md#to-the-next-hearthline) · [Lean examples](examples/missing-peach/MissingPeach/Examples.lean) · [Replay](examples/missing-peach/README.md#reproduce)
 
@@ -283,6 +297,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 38](examples/closing-time/README.md#replay), run `sha256sum -c checkpoints/closing-time.sources.sha256` and `sh examples/closing-time/check.sh` from the repository root. The script replays the Lean proof and tests small receipt books in Python.
 
 For [Workshop 37](examples/lawmarker/README.md#replay), run `sha256sum -c checkpoints/lawmarker.sources.sha256` and `sh examples/lawmarker/check.sh` from the repository root. The script replays the Lean proof and runs the Python enumeration.
 

@@ -12,6 +12,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Closing Time
+
+The peach stand closes with two receipts. Did two sales take place, or did four sales leave two receipts? [Try the closing dial](examples/closing-time/index.html). Switch from **Two stops** to **Three stops** without changing a single sale.
+
+[Workshop 38](examples/closing-time/README.md) answers the [question left in The Missing Peach](examples/missing-peach/README.md#to-the-next-hearthline). If at most two sales can disappear, every working three-mark scheme reveals exactly how many disappeared. A fourth mark can leave that count open. Both fit in two bits.
+
 ## The Lawmarker
 
 The original cap is 5. Over three days the cap rises to 6, 7 and 8. The actions are 5, 6 and 7. Every action passes both today’s rule and yesterday’s. Which two would the original rule reject?
@@ -123,10 +129,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 37 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 38 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Closing Time](examples/closing-time/README.md) | [Turn the dial](examples/closing-time/index.html). Can you certify a shortage while leaving the number missing open? |
 | [The Lawmarker](examples/lawmarker/README.md) | [Change one writer](examples/lawmarker/index.html). Would 7 still pass if the applicant’s edits disappeared? |
 | [The Returning Witness](examples/returning-witness/README.md) | [Break the loop](examples/returning-witness/index.html). Can both desks agree about a witness who supplied no receipt? |
 | [The Truthful Cherry-Picker](examples/cherry-picker/README.md) | [Compare four trials](examples/cherry-picker/index.html). Can you detect a hidden failure and tell whether the reported rate rose? |
@@ -240,6 +247,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 38](examples/closing-time/README.md#replay) uses Lean 4.24.0 with Std and Python 3. Run `sh examples/closing-time/check.sh` to replay the [proof](examples/closing-time/ClosingTime.lean) and check every minimum marking on up to three sale IDs.
 
 [Workshop 37](examples/lawmarker/README.md#replay) uses Lean 4.24.0 with Std and Python 3. Run `sh examples/lawmarker/check.sh` from the repository root to replay the [proof](examples/lawmarker/Lawmarker.lean) and check the examples through seven edits.
 
