@@ -35,6 +35,12 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The warning bit
+
+Start with nineteen runs and a promise to identify up to nine changes. [Flip all nineteen](examples/warning-bit/index.html). The complement of every legal answer now needs the common warning. The tenth change takes the width from eighteen bits to nineteen.
+
+[Workshop 34](examples/warning-bit/README.md) asks the same question for every run count at each limit through nine. [Compare 19 and 27](examples/warning-bit/index.html#puzzle) to see when reading farther can save one observation. The [proof map](examples/warning-bit/MAP.md) separates the counting theorem, the bit reader and the executable checks.
+
 ## The Missing Peach
 
 You kept B and C. The original list had odd length. At most one item disappeared. You know something went missing. Can you name it?

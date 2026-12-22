@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Only nine · Claim Window</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#183b35;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(94%,1030px);padding-bottom:50px}
+nav,.row,.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}
+nav{padding:19px 0;border-bottom:1px solid #c2cfc6}
+nav b{font:600 23px Georgia}small,label{font:650 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p{margin:0}h1,h2{font:500 34px/1.1 Georgia;letter-spacing:-.03em}
+h1{font-size:clamp(40px,6.4vw,71px);margin:26px 0 12px}
+h1 em{color:#116152}
+p{margin:10px 0}header p{max-width:850px;font-size:18px}
+.grid{display:grid;grid-template-columns:.91fr 1.1fr;gap:16px;margin:18px 0}
+section{padding:clamp(15px,2.2vw,25px);background:#fffef8;border:1px solid #ccd5cc;border-radius:17px;min-width:0}
+#result{background:#103b34;color:#fffbf2;border-color:#103b34}
+#result h2{color:#ffbc88;margin:7px 0}
+input,button{font:inherit;color:inherit;background:#fffef8;max-width:100%;min-height:39px;border:1px solid #98ada1;border-radius:9px;padding:6px 14px}
+button{cursor:pointer;font-size:14px;font-weight:620}button:hover{border-color:#164236}
+button[aria-pressed=true]{background:#135846;color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #d36d2f;outline-offset:2px}
+input{width:100%;font:26px Georgia;margin:5px 0 12px}
+.tools{justify-content:flex-start;gap:6px}
+.tools button{flex:auto}
+code,output{display:block;font:600 16px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#result code{color:#c5e9d9}
+output{padding-top:10px}
+#result p,section p,footer{font-size:15px}
+.scale{height:25px;border-radius:5px;background:#ecddcc;margin:13px 0;position:relative;overflow:hidden}
+.scale b{display:block;width:93.79883%;height:100%;background:#226755}
+.scale:after{content:"";height:100%;position:absolute;right:0;top:0;width:3px;background:#9e4227}
+.ledger{display:grid;grid-template-columns:1fr 1.17fr;gap:20px;align-items:start;margin-top:20px}
+#branches{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+#branches button{padding:5px}
+table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed;margin-top:8px}
+td{height:42px;text-align:center;font:600 14px ui-monospace,monospace;background:#edf3ec;border-radius:5px}
+td.special{background:#b9dfca}td.bad{background:#ffca9f;color:#702d12}
+#grade{font-weight:660}#grade.bad{color:#8a3313}
+#change{border-color:#c97a43;background:#ffe6cf;color:#742e10}
+#change[aria-pressed=true]{background:#8a3313;color:white}
+footer{margin-top:18px;color:#4c675d}
+@media(max-width:710px){.grid,.ledger{grid-template-columns:1fr}td{font-size:12px;height:34px}h2{font-size:28px}.tools button{padding:5px 10px}#branches button{font-size:12px}input{min-width:0}}
+</style>
+<main>
+<nav><b>🍑 Claim Window</b><small>Four swaps &nbsp; / &nbsp; Proof companion</small><a style="color:#165d4b;font-weight:650" href="../index.html">All ten limits ↗</a></nav>
+<header><h1>Four swaps. <em>Only nine.</em></h1>
+<p>With four changes allowed, nine is the only run count where reporting a broken promise costs a whole extra bit. Try a number, then inspect the argument that covers infinitely many others.</p></header>
+<div class="grid">
+<section><label for="n">Number of runs</label><input id="n" inputmode="numeric" maxlength="120" value="9">
+<div class="tools"><button data-n="4">4</button><button data-n="8">8</button><button data-n="9">9</button><button data-n="10">10</button><button data-n="342">342</button><button data-n="1000000000000">10¹²</button></div>
+<p>Count each subset with zero through four changes. Reserve one more outcome only if a fifth is possible.</p></section>
+<section id="result" aria-live="polite"><small>Legal answers</small><h2 id="count"></h2><code id="parts"></code><output id="cost"></output><p id="why"></p></section>
+</div>
+<section>
+<small>The unbounded step</small>
+<h2>Too small to be a nonzero multiple</h2>
+<p>The proof turns a hypothetical large solution into six polynomials. Two different exponent lists must have the same compressed record. For those lists, five integer differences are each divisible by 2,048 times a shared scale. Their magnitudes are at most 1,921 times that scale.</p>
+<div class="scale"><b></b></div>
+<div class="row"><b>1,921 · upper bound</b><b>2,048 · first positive multiple</b></div>
+<p>Each difference must vanish. Interpolating a polynomial of degree at most four at those five points forces equal products at all four roots. Now the twelve cases below force the exponent lists to be identical. That contradicts how they were chosen.</p>
+</section>
+<div class="grid" style="display:block">
+<section><small>Check the contradiction</small><h2>Four roots, three residues</h2>
+<div class="ledger">
+<div><p>Choose the remainders of a hypothetical large solution modulo 4 and modulo 3. They select a certificate. The matrix records the six polynomials in columns.</p>
+<div id="branches" role="group" aria-label="Remainders modulo four and three"></div>
+<p>A records the exponents of two in its first three rows and the odd-part measurements in its last three. B must turn A into 1,024 times the identity modulo 2,048. That recovers every exponent’s parity. Remove those low bits and repeat.</p>
+<button id="change" aria-pressed="false">Alter one entry of B</button></div>
+<div><div class="tools" id="choices"><button data-view="a">A</button><button data-view="b">B</button><button data-view="product">B × A mod 2,048</button></div>
+<table aria-label="Selected six by six matrix"><tbody id="body"></tbody></table><p id="grade" aria-live="polite"></p><p id="detail"></p></div>
+</div></section></div>
+<footer>Offline arithmetic check. The reader recomputes the integer table entries and matrix identities. The Lean proof separately justifies the infinite reduction. The altered entry is a local test. It never changes the proof files.</footer>
+</main>
+<script>
+'use strict'
+const cert={"seeds": [53467076, 433247241, 401540690, 185486819], "certificates": [[[[[6, 4, 1, 13, 3, 1], [1, 2, 5, 2, 3, 1], [7, 8, 3, 4, 3, 1]], [[951, 733, 417, 1567, 2027, 0], [1822, 246, 1094, 2040, 1756, 0], [1250, 1857, 1556, 476, 525, 0]], [[1683, 2219, 3973, 15949, 3421, 1], [1111, 9399, 15351, 11809, 1263, 1], [2201, 12037, 8655, 4335, 11157, 1]], [[[1024, 0], [512, 1536], [512, 0]], [[0, 1024], [1536, 0], [512, 1024]], [[1024, 1024], [1024, 0], [0, 1024]], [[0, 0], [512, 1536], [1536, 0]], [[0, 1024], [1536, 1024], [512, 0]], [[0, 0], [1024, 512], [0, 1024]]]], [[[6, 4, 1, 13, 1, 1], [1, 2, 5, 2, 5, 1], [7, 8, 3, 4, 3, 1]], [[951, 733, 417, 1567, 721, 0], [1822, 246, 1094, 2040, 526, 0], [1250, 1857, 1556, 476, 548, 0]], [[1683, 2219, 3973, 15949, 6085, 1], [1111, 9399, 15351, 11809, 9751, 1], [2201, 12037, 8655, 4335, 3599, 1]], [[[0, 1536], [256, 1024], [1792, 0]], [[0, 1024], [1536, 0], [512, 1024]], [[768, 128], [1856, 1152], [1472, 1536]], [[1024, 1536], [256, 1024], [768, 0]], [[256, 896], [192, 896], [1600, 1536]], [[1024, 512], [1280, 1024], [768, 1024]]]], [[[6, 4, 1, 13, 5, 1], [1, 2, 5, 2, 2, 1], [7, 8, 3, 4, 5, 1]], [[951, 733, 417, 1567, 1127, 0], [1822, 246, 1094, 2040, 1233, 0], [1250, 1857, 1556, 476, 256, 0]], [[1683, 2219, 3973, 15949, 4691, 1], [1111, 9399, 15351, 11809, 12347, 1], [2201, 12037, 8655, 4335, 1023, 1]], [[[1024, 0], [512, 1536], [512, 0]], [[0, 0], [1024, 1024], [1024, 1024]], [[1024, 1024], [1024, 0], [0, 1024]], [[0, 0], [512, 1536], [1536, 0]], [[0, 0], [1024, 0], [1024, 0]], [[0, 1024], [512, 1536], [512, 1024]]]]], [[[[4, 1, 10, 1, 1, 1], [1, 2, 5, 2, 2, 1], [7, 8, 3, 4, 4, 1]], [[73, 1260, 1029, 13, 1805, 0], [1822, 246, 1094, 2040, 1272, 0], [1250, 1857, 1556, 476, 1628, 0]], [[2149, 11985, 7221, 3179, 14443, 1], [1111, 9399, 15351, 11809, 14881, 1], [2201, 12037, 8655, 4335, 751, 1]], [[[512, 1024], [768, 0], [768, 0]], [[0, 1024], [1536, 1024], [512, 0]], [[512, 1024], [768, 1536], [768, 1024]], [[312, 360], [832, 856], [904, 920]], [[712, 664], [704, 1704], [632, 104]], [[1024, 0], [512, 1536], [1536, 1024]]]], [[[4, 1, 10, 1, 4, 1], [1, 2, 5, 2, 4, 1], [7, 8, 3, 4, 4, 1]], [[73, 1260, 1029, 13, 222, 0], [1822, 246, 1094, 2040, 42, 0], [1250, 1857, 1556, 476, 1651, 0]], [[2149, 11985, 7221, 3179, 7337, 1], [1111, 9399, 15351, 11809, 5753, 1], [2201, 12037, 8655, 4335, 3517, 1]], [[[512, 1024], [768, 0], [768, 0]], [[0, 1024], [1536, 1024], [512, 0]], [[512, 1024], [768, 1536], [768, 1024]], [[1024, 1024], [1536, 512], [1536, 1024]], [[1024, 1024], [0, 1024], [1024, 1024]], [[1024, 0], [512, 1536], [1536, 1024]]]], [[[4, 1, 10, 1, 4, 1], [1, 2, 5, 2, 1, 1], [7, 8, 3, 4, 6, 1]], [[73, 1260, 1029, 13, 1449, 0], [1822, 246, 1094, 2040, 749, 0], [1250, 1857, 1556, 476, 1359, 0]], [[2149, 11985, 7221, 3179, 795, 1], [1111, 9399, 15351, 11809, 12821, 1], [2201, 12037, 8655, 4335, 6285, 1]], [[[1280, 1280], [768, 1792], [0, 1792]], [[1536, 1536], [1536, 512], [1024, 1536]], [[768, 1792], [768, 768], [512, 256]], [[0, 0], [1536, 1536], [512, 0]], [[1024, 1024], [0, 1024], [1024, 1024]], [[1024, 0], [512, 1536], [1536, 1024]]]]], [[[[4, 1, 10, 1, 2, 1], [6, 4, 1, 13, 3, 1], [7, 8, 3, 4, 3, 1]], [[73, 1260, 1029, 13, 502, 0], [951, 733, 417, 1567, 240, 0], [1250, 1857, 1556, 476, 193, 0]], [[2149, 11985, 7221, 3179, 14153, 1], [1683, 2219, 3973, 15949, 959, 1], [2201, 12037, 8655, 4335, 3835, 1]], [[[512, 512], [1024, 0], [512, 1536]], [[0, 1024], [0, 1024], [0, 0]], [[1024, 0], [1024, 0], [0, 1024]], [[512, 512], [0, 0], [1536, 1536]], [[1024, 0], [0, 1024], [1024, 0]], [[512, 512], [0, 1024], [512, 512]]]], [[[4, 1, 10, 1, 5, 1], [6, 4, 1, 13, 1, 1], [7, 8, 3, 4, 3, 1]], [[73, 1260, 1029, 13, 967, 0], [951, 733, 417, 1567, 982, 0], [1250, 1857, 1556, 476, 216, 0]], [[2149, 11985, 7221, 3179, 12755, 1], [1683, 2219, 3973, 15949, 7223, 1], [2201, 12037, 8655, 4335, 10913, 1]], [[[1792, 0], [1024, 1792], [1280, 1536]], [[1536, 0], [0, 1536], [512, 0]], [[0, 0], [1024, 1024], [1024, 1024]], [[768, 0], [0, 768], [1280, 1536]], [[1536, 1024], [0, 512], [512, 0]], [[256, 1024], [0, 256], [768, 512]]]], [[[4, 1, 10, 1, 5, 1], [6, 4, 1, 13, 5, 1], [7, 8, 3, 4, 5, 1]], [[73, 1260, 1029, 13, 146, 0], [951, 733, 417, 1567, 1388, 0], [1250, 1857, 1556, 476, 1972, 0]], [[2149, 11985, 7221, 3179, 6105, 1], [1683, 2219, 3973, 15949, 11473, 1], [2201, 12037, 8655, 4335, 4017, 1]], [[[1988, 1784], [896, 1484], [1212, 1696]], [[504, 1808], [256, 232], [1288, 704]], [[1440, 192], [0, 224], [608, 1280]], [[1220, 1272], [1920, 1228], [956, 1696]], [[404, 1880], [1408, 828], [236, 288]], [[1552, 992], [1536, 560], [2032, 1152]]]]], [[[[4, 1, 10, 1, 1, 1], [6, 4, 1, 13, 4, 1], [1, 2, 5, 2, 2, 1]], [[73, 1260, 1029, 13, 484, 0], [951, 733, 417, 1567, 1809, 0], [1822, 246, 1094, 2040, 1406, 0]], [[2149, 11985, 7221, 3179, 8945, 1], [1683, 2219, 3973, 15949, 15675, 1], [1111, 9399, 15351, 11809, 10711, 1]], [[[0, 0], [1024, 1024], [1024, 512]], [[1792, 1536], [1024, 768], [1280, 512]], [[0, 1024], [1024, 0], [1024, 1024]], [[0, 0], [0, 1024], [0, 512]], [[1280, 1536], [1024, 1280], [1792, 1536]], [[0, 1024], [0, 1024], [1024, 1536]]]], [[[4, 1, 10, 1, 4, 1], [6, 4, 1, 13, 2, 1], [1, 2, 5, 2, 4, 1]], [[73, 1260, 1029, 13, 949, 0], [951, 733, 417, 1567, 503, 0], [1822, 246, 1094, 2040, 176, 0]], [[2149, 11985, 7221, 3179, 8587, 1], [1683, 2219, 3973, 15949, 2963, 1], [1111, 9399, 15351, 11809, 8895, 1]], [[[1024, 0], [1024, 0], [0, 512]], [[0, 1024], [0, 1024], [0, 0]], [[1024, 1024], [1024, 1024], [0, 1024]], [[1024, 0], [0, 0], [1024, 512]], [[1024, 0], [0, 1024], [1024, 0]], [[0, 1024], [0, 1024], [1024, 1536]]]], [[[4, 1, 10, 1, 4, 1], [6, 4, 1, 13, 6, 1], [1, 2, 5, 2, 1, 1]], [[73, 1260, 1029, 13, 128, 0], [951, 733, 417, 1567, 909, 0], [1822, 246, 1094, 2040, 883, 0]], [[2149, 11985, 7221, 3179, 7681, 1], [1683, 2219, 3973, 15949, 3477, 1], [1111, 9399, 15351, 11809, 13891, 1]], [[[1792, 512], [0, 768], [256, 1024]], [[1536, 0], [0, 512], [512, 1024]], [[1024, 1024], [1024, 1024], [0, 1024]], [[256, 1536], [1024, 1280], [768, 0]], [[1536, 1024], [0, 1536], [512, 1024]], [[256, 512], [1024, 1280], [1792, 1024]]]]]]}
+const $=id=>document.getElementById(id)
+const width=x=>x===1n?0:(x-1n).toString(2).length
+const f=x=>x**4n-2n*x**3n+11n*x**2n+14n*x+24n
+const mod=(x,m)=>(x%m+m)%m
+function run(){
+ const value=$('n').value.trim()
+ for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',String(b.dataset.n===value))
+ if(!/^[0-9]{1,120}$/.test(value)){for(const id of ['count','parts','cost','why'])$(id).textContent='';$('count').textContent='Enter a nonnegative integer';return}
+ const n=BigInt(value),parts=[1n]
+ for(let j=1n;j<=4n;j++)parts.push(parts.at(-1)*(n+1n-j)/j)
+ const m=parts.reduce((a,b)=>a+b)
+ if(24n*m!==f(n))throw Error('Count mismatch')
+ const plain=width(m),guard=width(m+BigInt(n>4n))
+ if((guard>plain)!==(n===9n))throw Error('Disagreement with the theorem')
+ $('count').textContent=m.toLocaleString('en-US')
+ $('count').style.fontSize=n>1000000n?'20px':''
+ $('count').style.overflowWrap='anywhere'
+ $('parts').textContent=n<1000000n?parts.join(' + '):'Verified against the quartic identity'
+ $('cost').textContent='Promise '+plain+' bits  →  With warning '+guard+' bits'
+ $('why').textContent=n<=4n?'The count is a power of two, but a fifth change is impossible.':guard>plain?'The first 256 messages use every eight-bit label. A fifth change needs a 257th label.':'A warning fits in an unused label. There are '+(2n**BigInt(plain)-m).toLocaleString('en-US')+' spare labels before adding it.'
+ $('why').style.overflowWrap='anywhere'
+}
+function test(i,j,broken){
+ const [v,e,c,back]=cert.certificates[i][j],s=cert.seeds.map(BigInt)
+ const a=v.concat(e),b=back.map(row=>row.map(t=>t[0]).concat(row.map(t=>t[1])))
+ if(broken)b[0][0]++
+ const product=b.map(row=>row.map((_,k)=>row.reduce((acc,x,l)=>acc+x*a[l][k],0)%2048))
+ const roots=s.filter((_,k)=>i!==k),p=s[i]+(1n<<28n)*mod(BigInt(j)-s[i],3n)
+ let good=0
+ for(const [k,x] of roots.entries()){
+   const vals=[[-1n,2n],[3n,0n],[4n,1n],[9n,0n],[p,BigInt(j)]].map(([y,t])=>{
+      const q=t**3n+t*t*x+t*x*x+x**3n-2n*(t*t+t*x+x*x)+11n*(t+x)+14n
+      if((y-t)%3n)throw Error('Fractional generator')
+      return f(t)/3n+(y-t)/3n*q
+   }).concat(2n)
+   for(let h=0;h<6;h++){
+     const u=BigInt(c[k][h]),power=1n<<BigInt(v[k][h])
+     if(power<=16384n&&mod(vals[h],power*16384n)===u*power&&u%2n===1n&&u*u%16384n===25n**BigInt(e[k][h])%16384n)good++
+   }
+ }
+ const wrong=product.flat().filter((x,m)=>x!==(m%7===0?1024:0)).length
+ return {a,b,product,good,wrong}
+}
+let which=0,view='product',mutant=false
+function render(){
+ const data=test(Math.floor(which/3),which%3,mutant)
+ for(const [k,b] of Array.from($('branches').children).entries())b.setAttribute('aria-pressed',String(k===which))
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view))
+ $('change').textContent=mutant?'Restore original B':'Alter one entry of B'
+ $('change').setAttribute('aria-pressed',String(mutant))
+ const body=$('body');body.replaceChildren()
+ data[view].forEach((row,i)=>{
+   const tr=body.insertRow()
+   row.forEach((n,j)=>{const td=tr.insertCell();td.textContent=n
+    if(view==='product')td.className=n!==(i===j?1024:0)?'bad':i===j?'special':''
+    if(view==='b'&&i===0&&j===0&&mutant)td.className='bad'
+   })
+ })
+ const ok=data.good===18&&!data.wrong
+ $('grade').className=ok?'':'bad'
+ $('grade').textContent=(ok?'Pass':'Rejected')+' · '+data.good+'/18 local entries · '+(36-data.wrong)+'/36 product entries'
+ $('detail').textContent=ok?'The product preserves precisely the parity check needed for this branch.':'This certificate cannot justify the parity step. Restore B to check the original again.'
+}
+$('n').oninput=run
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{$('n').value=b.dataset.n;run()}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;render()}
+for(let i=0;i<12;i++){
+ const r=Math.floor(i/3),a=i%3,b=document.createElement('button')
+ const z=test(r,a,false)
+ if(z.wrong||z.good!==18||test(r,a,true).wrong===0)throw Error('Certificate control')
+ b.textContent=r+' mod 4 · '+a+' mod 3';b.onclick=()=>{which=i;render()};$('branches').append(b)
+}
+$('change').onclick=()=>{mutant=!mutant;view='product';render()}
+run();render()
+</script>
+</html>

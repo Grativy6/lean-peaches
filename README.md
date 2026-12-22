@@ -12,6 +12,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## When does a warning need its own bit?
+
+At seventeen runs, a report can name any subset of up to eight swaps in sixteen bits. What if a ninth run changes? [Flip all seventeen](examples/warning-bit/eight/index.html) and watch the warning take the first label that no longer fits.
+
+[Workshop 34](examples/warning-bit/README.md) proves every case for limits zero through nine. [Try the nineteen-run puzzle](examples/warning-bit/index.html#puzzle) or [inspect the combined Lean theorem](examples/warning-bit/AllLimits.lean).
+
 ## What did the clocks forget?
 
 [Step through two paths](examples/orchard.html) that give the same answer at gap 19. One beat earlier, a single extra reading still tells them apart. The [thirteen studies](WORKSHOP.md#thirteen-studies) follow that question through paid measurements, addresses, clocks and a collision.
@@ -99,10 +105,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 33 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 34 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The warning bit](examples/warning-bit/README.md) | Nine swaps in nineteen runs fill eighteen bits. [Try the next swap](examples/warning-bit/index.html) and see why telling two counts apart is a different task. |
 | [The Missing Peach](examples/missing-peach/README.md) | B and C survived. One bit proves a deletion. [Switch which label disappeared](examples/missing-peach/index.html) and see why that bit can’t name it. |
 | [What Survives Renaming?](examples/what-survives-renaming/README.md) | Reverse the colors at seven vertices. Both pairs move together. [Add one vertex](examples/what-survives-renaming/index.html) and try again. |
 | [Every sufficient bit](examples/every-sufficient-bit/README.md) | A 1 arrives with a leaf and without one. [Flip the colors](examples/every-sufficient-bit/index.html) and see how the observer can still decide. |
