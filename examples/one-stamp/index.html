@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf5e9">
+<title>One Stamp for Every Book · Lean PEACHES</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#faf5e9;--sheet:#fffdf6;--ink:#163d35;--quiet:#4d655b;--line:#d6d2bb;
+  --green:#155848;--mint:#deece2;--orange:#ad4024;--blush:#ffebd5;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans","DejaVu Sans",sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #1976af;outline-offset:3px}
+button:disabled{cursor:default;opacity:.43}
+b,strong{font-weight:650}
+i,em{font-family:var(--serif)}
+svg{display:block;flex:none}
+main{width:min(1120px,92%);margin:0 auto;padding:20px 0 34px}
+.mast,.brand,.hero,.line,.actions,.rulebar,.casehead,.compare,.toggle,.bottom,.tracehead,.pager,.tag{display:flex;align-items:center}
+.mast,.line,.rulebar,.casehead,.bottom,.tracehead{justify-content:space-between;gap:10px}
+.mast{border-bottom:1px solid #b7c0ac;padding-bottom:14px}
+.brand{font:700 1.26rem var(--serif);letter-spacing:-.04em;gap:7px}
+.brand span{font:700 .82rem Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:var(--orange);letter-spacing:.13em}
+.credit{font:italic 1.06rem var(--serif);color:var(--quiet);text-align:right}
+.hero{position:relative;isolation:isolate;padding:30px 0 29px;min-height:198px}
+.hero>div{width:100%}
+h1{font:400 clamp(2rem,5.35vw,4.1rem)/1.03 var(--serif);letter-spacing:-.047em;max-width:68%}
+h1 em{color:var(--orange);white-space:nowrap}
+.hero p{font-size:clamp(1rem,1.5vw,1.14rem);line-height:1.48;margin-top:15px;max-width:min(640px,64vw)}
+.art{position:absolute;right:0;top:0;width:31%;height:100%;z-index:-1}
+.grid{display:grid;grid-template-columns:minmax(290px, .87fr) minmax(0,2fr);align-items:start;gap:22px}
+.controls,.ledger,.theory, .invalid{background:var(--sheet);border-radius:14px;border:1px solid #cecbb6;box-shadow:0 3px 0 #54432609;min-width:0}
+.controls{padding:23px}
+h2{font:normal 1.82rem/1.12 var(--serif);letter-spacing:-.035em}
+.label,.smallcaps{font-weight:650}
+.smallcaps{font:700 .72rem/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.label{font-size:.96rem;display:block}
+.setting{margin-top:21px}
+.hint{font-size:.86rem;line-height:1.38;color:var(--quiet);margin-top:8px}
+#bounds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:9px 0 24px}
+#bounds button{font:600 1.05rem var(--mono);background:#fffdf8;min-height:42px;border:1px solid #aebdac;border-radius:7px}
+#bounds button:hover,.actions button:hover{background:#f0f4e8;border-color:var(--green)}
+#bounds [aria-pressed=true],#bounds [aria-pressed=true]:hover{color:#fffaf0;background:var(--ink);border-color:var(--ink)}
+textarea{display:block;width:100%;font:1.12rem/1.55 var(--mono);background:#fffefa;resize:vertical;padding:10px 12px;border-radius:7px;border:1px solid #99ac9d;margin-top:9px;min-height:52px}
+textarea::placeholder{color:var(--quiet);font-size:.95rem;font-style:italic}
+textarea[aria-invalid=true]{border-color:var(--orange)}
+#error{font-weight:550;color:var(--orange);overflow-wrap:anywhere}
+.actions{gap:8px;margin:14px 0 23px}
+.actions button,.toggle,.next,.previous{font-weight:600;font-size:.87rem;min-height:39px;border:1px solid #b9c4b5;border-radius:7px;padding:8px 11px;display:inline-flex;gap:7px;align-items:center;justify-content:center}
+.actions button{flex:auto}
+.rulebar{padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--quiet)}
+.link{font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9cb8aa;padding:4px 0}
+.link:hover{text-decoration-color:currentColor}
+.ledger{overflow:hidden}
+.head{display:flex;align-items:center;gap:clamp(16px,2.3vw,36px);color:#fffdf2;padding:22px 27px;background:linear-gradient(118deg,#164a40,#0f3d36)}
+.compare{gap:clamp(11px,1.7vw,24px)}
+.sealbox{text-align:center;min-width:max-content}
+.sealbox .smallcaps{font-size:.695rem;letter-spacing:.07em;color:#e1eadc;margin-top:9px}
+.seal{display:inline-flex;align-items:center;justify-content:center;min-width:74px;height:53px;padding:0 12px;border:3px double currentColor;border-radius:15px 9px 15px 9px;letter-spacing:-.045em;font:700 1.85rem/1 var(--mono)}
+#saved{color:#ffd0a8;transform:rotate(-4deg)}
+#now{color:#eef5db;transform:rotate(3deg)}
+.compare b{font:2.2rem/1 var(--serif);color:#becbaf;margin-top:-20px}
+.verdict{border-left:1px solid #e2dfbb55;padding:4px 0 4px clamp(16px,2.3vw,36px);flex:auto}
+.verdict h2{font-size:clamp(1.55rem,2.55vw,2rem)}
+#finding{margin-top:5px;font-size:.97rem;line-height:1.4;color:#e1ebdd}
+.cases{padding:21px 26px 0}
+.casehead{margin-bottom:6px}
+.casehead h2{font-size:1.55rem}
+.tag{gap:6px;font-size:.84rem;color:#735242}
+.tag::before{content:"";background:var(--blush);border:1px dashed var(--orange);width:16px;height:16px;border-radius:4px}
+.row{display:grid;width:100%;grid-template-columns:74px minmax(0,1fr) 65px;align-items:center;gap:12px;min-height:61px;border-bottom:1px solid #dadbc8;padding:10px 0}
+.lost{color:var(--quiet);font-weight:550;font-size:.91rem}
+.tickets{display:flex;flex-wrap:wrap;min-width:0;gap:5px;align-items:center;max-height:14rem;overflow:auto;padding:1px}
+.ticket{font:600 .975rem/1.4 var(--mono);text-align:center;min-width:35px;max-width:100%;padding:5px 8px;border:1px solid #c4d2be;box-shadow:0 2px 0 #6e76540b;background:#eef3e9;border-radius:5px;overflow-wrap:anywhere}
+.ticket.fresh{background:var(--blush);border:1px dashed #c36942;color:#903413}
+.mini{font:700 1.065rem var(--mono);width:max-content;margin-left:auto;min-width:49px;text-align:center;padding:4px 7px;color:var(--orange);border:3px double currentColor;border-radius:10px 6px 10px 6px;transform:rotate(-3deg)}
+.bottom{padding:16px 26px 19px;flex-wrap:wrap}
+.toggle{color:#fffdf5;background:var(--green);border-color:var(--green);padding:9px 14px}
+.toggle:hover,.next:hover{background:#0c4135}
+#switch{font-size:.92rem;min-height:38px}
+.invalid{padding:3.5rem 2rem;text-align:center}
+.invalid p{margin:15px auto 0;color:var(--quiet);max-width:34ch}
+.trace{border-top:1px solid #b3c6b2;background:#eff4e9;padding:19px 26px 24px}
+.tracehead{flex-wrap:wrap}
+.tracehead .smallcaps{color:var(--green)}
+.pager{gap:7px}
+.pager button{min-height:35px;padding:6px 10px}
+.next{background:var(--green);color:white;border-color:var(--green)}
+.previous:hover:enabled{border-color:var(--green)}
+.trace h3,.theory h3{font:600 1.15rem/1.3 var(--serif);margin:12px 0 5px}
+.trace p,.theory p{color:#314f43;font-size:.97rem;line-height:1.55}
+.trace p{overflow-wrap:anywhere}
+.row.chosen{border-radius:4px;background:#eff4e9;box-shadow:12px 0 #eff4e9,-12px 0 #eff4e9}
+.theory{margin-top:21px}
+summary{display:flex;align-items:center;gap:14px;font:normal 1.44rem/1.26 var(--serif);letter-spacing:-.02em;padding:19px 23px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{margin-left:auto;font:400 1.6rem/1 Arial,"Liberation Sans","DejaVu Sans",sans-serif;content:"+"}
+details[open] summary::after{content:"−"}
+summary:hover{color:var(--orange)}
+.explain{margin:0 23px 23px;display:grid;grid-template-columns:1fr 1fr;gap:15px 35px}
+.explain section{border-top:1px solid var(--line);min-width:0}
+.explain p+p{margin-top:8px}
+code{font:.94em var(--mono);color:#843a23;overflow-wrap:anywhere}
+footer{padding:18px 0 0;color:var(--quiet);font-size:.83rem;text-align:center}
+@media(max-width:1000px){
+  .grid{gap:16px}.controls{padding:18px}.cases,.head,.trace,.bottom{padding-inline:17px}
+  .head{gap:16px}.verdict{padding-left:16px}.compare{gap:10px}.seal{height:46px;min-width:65px;font-size:1.55rem}
+  .sealbox .smallcaps{font-size:.63rem;letter-spacing:.01em}.hero{min-height:176px}
+  .row{grid-template-columns:56px minmax(0,1fr) 55px;gap:7px}.actions button{padding-inline:8px}
+}
+@media(max-width:825px){
+  .grid{grid-template-columns:minmax(0,1fr)}.controls{display:grid;grid-template-columns:.8fr 1fr;gap:0 24px}
+  .controls h2{display:none}.setting{margin:0}.actions{margin:12px 0 0;gap:12px}
+  .rulebar{align-self:end;grid-area:2/1;padding:8px 0 0}.editor{grid-area:1/2}
+  .hero p{max-width:65%}.hero{padding-block:25px}.sealbox .smallcaps{font-size:.69rem;letter-spacing:.06em}
+  .compare{gap:15px}.head{padding-inline:24px;gap:26px}.verdict{padding-left:26px}
+  .cases,.trace,.bottom{padding-inline:24px}.row{grid-template-columns:70px minmax(0,1fr) 65px;gap:10px}
+}
+@media(max-width:660px){
+  main{padding-top:12px}
+  .brand{font-size:1.12rem;gap:5px}.brand span{font-size:.72rem;letter-spacing:.085em}
+  .credit{font-size:.94rem}.mast{padding-bottom:10px}
+  h1{font-size:clamp(2.26rem,7.85vw,3rem);line-height:1.03}h1 em{display:block}
+  .hero{padding:22px 0 19px;min-height:0}.art{top:5px;height:calc(15.7vw + 30px);width:39%}
+  .hero p{max-width:none;margin-top:12px;font-size:.96rem}
+  .controls{display:block;padding:16px}
+  #bounds{margin:7px 0 14px}.actions{gap:8px}.rulebar{margin-top:12px}.hint{font-size:.83rem}
+  .casehead{flex-wrap:wrap;gap:4px 12px}.casehead h2{font-size:1.35rem}.tag{font-size:.78rem}
+  .head{gap:14px;padding:16px}.verdict{padding-left:14px}.compare{gap:8px}
+  .sealbox .smallcaps{font-size:.6rem;letter-spacing:.02em}.verdict h2{font-size:1.42rem}#finding{font-size:.89rem}
+  .cases,.trace,.bottom{padding-inline:16px}.row{grid-template-columns:50px minmax(0,1fr) 49px;gap:6px}
+  .lost{font-size:.82rem}.ticket{font-size:.89rem;padding:4px 6px;min-width:29px}
+  .mini{font-size:.94rem;min-width:43px;padding:4px}
+  .toggle{padding:8px 10px}.theory{margin-top:16px}summary{font-size:1.27rem;padding:17px}
+  .explain{grid-template-columns:1fr;margin:0 17px 19px}
+}
+@media(max-width:475px){
+  .credit{font-size:.85rem;max-width:135px}.brand svg{width:27px}.brand{gap:4px}
+  h1{font-size:8vw}.art{height:calc(17vw + 29px);width:37%}
+  .head{flex-direction:column;gap:0;padding-top:18px}.compare{gap:28px}
+  .seal{min-width:68px;height:43px}.sealbox .smallcaps{font-size:.68rem;letter-spacing:.06em}
+  .verdict{border:0;padding:14px 0 0;text-align:center}#finding{margin-top:3px}
+  .bottom{gap:6px 10px;padding:12px 14px}.toggle,#switch{font-size:.83rem}
+  .trace{padding-top:14px}.tracehead{gap:8px}.trace h3{font-size:1.1rem}
+  #switch{margin-left:auto}.smallcaps{font-size:.66rem}
+  .trace p,.theory p{font-size:.93rem}
+}
+@media(max-width:355px){.actions button{font-size:.8rem}.bottom{justify-content:center}#switch{margin:auto}.rulebar{font-size:.82rem}.brand{flex-wrap:wrap;gap:3px}.brand span{font-size:.66rem}}
+@media print{.art,.toggle,.link,.actions,.pager{display:none}body{background:white}.head,.head *{color:#163d35!important}.grid{display:block}.ledger{margin-top:1rem}}
+#without {margin-top:12px}
+#without .output {display:block;font:600 1.05rem/1.45 var(--mono);margin:.8rem 0;padding:12px 14px;background:#e9f0e4;color:var(--green);border-radius:8px}
+#without input {width:100%;accent-color:var(--green);margin-top:15px;cursor:pointer}
+.jumps {display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.jumps button {padding:7px 11px;font:600 1rem var(--mono)}
+.jumps button:hover {border-color:var(--green)}
+#suffix {max-height:12rem;overflow:auto;font:.85rem/1.55 var(--mono);color:#6f3520;overflow-wrap:anywhere;padding:9px 0}
+#without summary {overflow-wrap:anywhere}
+.workshop{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:22px;padding:16px 0 5px;border-top:1px solid var(--line);font-size:.9rem;color:var(--quiet)}
+.workshop a{color:var(--green);text-underline-offset:3px}
+@media print{.workshop{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<section class="hero">
+  <div>
+    <h1>One Stamp <em>for Every Book</em></h1>
+    <p>The peach stand saves a stamp at closing. It catches every shortage. Could one fixed rule leave <strong>every positive loss count</strong> possible, whatever slips survive?</p>
+  </div>
+  <svg class="art" viewBox="0 0 352 203" aria-hidden="true">
+    <defs>
+      <linearGradient id="fruit" x2=".42" y2="1"><stop stop-color="#ffcd88"/><stop offset=".65" stop-color="#f58a58"/><stop offset="1" stop-color="#de5e3c"/></linearGradient>
+      <linearGradient id="wood"><stop stop-color="#8e4028"/><stop offset=".35" stop-color="#dc8860"/><stop offset=".85" stop-color="#974129"/><stop offset="1" stop-color="#733322"/></linearGradient>
+      <pattern id="hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0v6" stroke="#8d4529" stroke-width="1" opacity=".28"/></pattern>
+    </defs>
+    <ellipse cx="182" cy="168" rx="151" ry="13" fill="#e4dcc3"/>
+    <g transform="rotate(9 220 135)" stroke-linejoin="round">
+      <path d="M110 155l61-74 152 18-55 84z" fill="#b6ac93" stroke="#837963"/>
+      <path d="M108 145l65-79 150 24-58 83z" fill="#e3d4b2" stroke="#a79e84"/>
+      <path d="M107 150l56-90 155 32-55 83z" fill="#fffaf0" stroke="#aa9e82"/>
+      <path d="M174 59l151 21-53 88-157-20Z" fill="#fffef7" stroke="#a89c7a"/>
+      <path d="M190 71l111 16M184 79l72 10M181 87l63 9M175 95l61 9M169 104l52 8M165 112l53 8M159 120l50 8M154 129l47 7" fill="none" stroke-width="2" stroke="#dfd9bc"/>
+      <g stroke="#ab4c34" fill="none" transform="rotate(-12 260 124) skewX(-12) translate(27 0)" stroke-width="2.5">
+        <ellipse cx="258" cy="122" rx="30" ry="25"/><ellipse cx="258" cy="122" rx="26" ry="21" stroke-width="1.2"/>
+        <path d="M257 116C244 109 236 128 257 135C278 130 273 111 257 116Z M257 116q6 10 0 19m-1-18q-3-10-10-9m11 5q4-10 13-6-4 6-13 6" stroke-width="2"/>
+      </g>
+    </g>
+    <g transform="translate(74 9) rotate(-8 74 96)" stroke="#643a2c" stroke-linejoin="round">
+      <path d="M28 115q6-9 98 1l-1 23q-44 12-97 0z" fill="#2d5145"/>
+      <path d="M21 102h111v26q-53 13-111-1z" fill="url(#wood)" stroke-width="1.6"/>
+      <ellipse cx="76.5" cy="102" rx="55.5" ry="10" fill="#e8ad76" stroke-width="1.5"/>
+      <path d="M66 61q-1 29-16 35-5 8 26 8t27-8Q86 86 86 61Z" fill="url(#wood)" stroke-width="1.4"/>
+      <path d="M60 62q-14-28-10-40C54 2 98 2 102 21q4 14-11 41Q76 69 60 62Z" fill="url(#wood)" stroke-width="1.5"/>
+      <path d="M86 64q22-35 12-49 14 10-6 48M80 102l5-32q0 20 15 29" fill="url(#hatch)" stroke="none"/>
+      <path d="M57 62q19 4 37 0v7q-17 5-37 0Z" fill="#dbaa50" stroke-width="1.5"/>
+      <path d="M60 39q-7-19 12-24M73 77l-4 15M31 112q24 5 47 4" stroke="#ffcc94" stroke-linecap="round" stroke-width="3.5" fill="none" opacity=".78"/>
+      <path d="M76 130q27 0 54-5M30 118q21 4 42 4M92 121q21-1 34-4" stroke="#743325" fill="none" opacity=".7"/>
+    </g>
+    <g stroke-linejoin="round">
+      <path d="M68 112Q34 97 18 60q38-2 50 52" fill="#387455"/>
+      <path d="M68 112Q48 71 16 91q22 22 52 21" fill="#659452"/>
+      <path d="M72 115Q57 90 26 66m4 27q19 1 41 20" stroke="#c9d49b" stroke-width="1.6" fill="none"/>
+      <path d="M65 118q10-24 28-29" stroke="#6d3f28" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M65 111C28 87 5 140 45 167Q57 175 73 177C128 160 115 91 65 111Z" fill="url(#fruit)" stroke="#b45633" stroke-width="1.5"/>
+      <path d="M64 111q26 12 7 61" stroke="#bd5736" stroke-width="2" fill="none"/>
+      <path d="M35 128q4-14 19-13" stroke="#ffdfab" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M75 173Q112 135 95 115q33 33-20 58" fill="url(#hatch)"/>
+      <g fill="#c35e39"><circle cx="88" cy="132" r="1.4"/><circle cx="93" cy="137" r="1.4"/><circle cx="87" cy="141" r="1"/><circle cx="94" cy="126" r="1"/></g>
+    </g>
+  </svg>
+</section>
+<noscript>Enable JavaScript to change the book and calculate its stamps. Everything runs in this page.</noscript>
+<div class="grid">
+  <section class="controls" aria-label="Set up the book">
+    <h2>Your sales book</h2>
+    <div class="setting">
+      <div class="label" id="limit">Loss limit <i>d</i></div>
+      <div role="group" aria-labelledby="limit" id="bounds">
+        <button data-d="2" aria-pressed="false">2</button>
+        <button data-d="3" aria-pressed="true">3</button>
+        <button data-d="4" aria-pressed="false">4</button>
+        <button data-d="5" aria-pressed="false">5</button>
+        <button data-d="6" aria-pressed="false">6</button>
+      </div>
+    </div>
+    <div class="editor">
+      <label for="ids" class="label">Surviving sale IDs</label>
+      <textarea id="ids" rows="1" spellcheck="false" autocomplete="off" placeholder="Empty book" aria-describedby="guide error">11, 3, 8</textarea>
+      <p class="hint" id="guide">Use different whole numbers, separated by commas or spaces. Zero is fine.</p>
+      <p id="error" class="hint" role="alert"></p>
+    </div>
+    <div class="actions">
+      <button id="random">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h2q2 0 4 3m4 5q1 2 4 2h2m-3-3 3 3-3 3M2 15h2q3 0 6-5t6-5h2m-3-3 3 3-3 3"/></svg>
+        Random book
+      </button>
+      <button id="empty">Empty book</button>
+    </div>
+    <div class="rulebar"><span id="capacity"></span><button class="link" id="inspect" aria-controls="rule">Inspect rule</button></div>
+  </section>
+
+  <section class="ledger" id="ledger" aria-label="Compare possible original sales books">
+    <div class="head" aria-live="polite" aria-atomic="true">
+      <div class="compare">
+        <div class="sealbox"><span class="seal" id="saved"></span><div class="smallcaps">Saved stamp</div></div>
+        <b aria-label="differs from">≠</b>
+        <div class="sealbox"><span class="seal" id="now"></span><div class="smallcaps">On survivors</div></div>
+      </div>
+      <div class="verdict"><h2>Loss detected</h2><p id="finding"></p></div>
+    </div>
+    <div class="cases">
+      <div class="casehead"><h2 id="caseTitle">Possible originals</h2><span class="tag">Missing slips</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="bottom">
+      <button id="traceButton" class="toggle" aria-expanded="false" aria-controls="trace">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 4h5M2 8h5M2 12h5M9 8h5m-3-3 3 3-3 3"/></svg>
+        <span>Step through</span>
+      </button>
+      <button class="link" id="switch"></button>
+    </div>
+    <div id="trace" class="trace" hidden>
+      <div class="tracehead">
+        <div id="position" class="smallcaps"></div>
+        <div class="pager">
+          <button id="back" class="previous">Back</button>
+          <button id="next" class="next">Next →</button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true"><h3 id="stepTitle"></h3><p id="stepBody"></p></div>
+    </div>
+  </section>
+  <div class="invalid" id="invalid" hidden>
+    <h2>Check the sale IDs</h2>
+    <p>Each slip needs its own number. The stamps will return as soon as the book is valid.</p>
+  </div>
+</div>
+<details id="rule" class="theory">
+  <summary>How can one rule work for every book?</summary>
+  <div class="explain">
+    <section><h3 id="ruleTitle"></h3><div id="method"></div></section>
+    <section><h3>Why every shortage shows</h3><div id="detection"></div></section>
+    <section><h3>Why all the counts can fit</h3><div id="witness"></div></section>
+    <section>
+      <h3>Could the saved stamp itself be constant?</h3>
+      <p>No. Take a book carrying that stamp and let it survive intact. If a longer book with the same stamp could shrink to it, a loss would look exactly like no loss.</p>
+      <p>For <strong>each surviving book</strong>, there is <strong>some saved reading</strong> consistent with every positive loss count up to the limit. Other readings can reveal the count exactly. Only the rule stays fixed.</p>
+    </section>
+  </div>
+</details>
+<details id="without" class="theory">
+  <summary>What if we never set a loss limit?</summary>
+  <div class="explain">
+    <section>
+      <h3>Keep the survivors above</h3>
+      <p>Switch to one rule with as many marks as we need. Change the number of missing slips and watch the saved number stay put.</p>
+      <input type="range" min="1" max="250" value="42" id="losses" aria-label="Number of missing slips">
+      <div class="jumps" id="jumps"><button>1</button><button>2</button><button>42</button><button>137</button><button>250</button></div>
+      <output id="unlimited" for="losses ids" class="output" aria-live="polite"></output>
+      <p id="explanation"></p>
+      <details><summary>Inspect the added IDs</summary><div id="suffix" tabindex="0"></div></details>
+    </section>
+    <section>
+      <h3>The infinite dial</h3>
+      <p>Number each ID from 1 within its block between consecutive powers of two. IDs 4, 5, 6, 7 get tags 1, 2, 3, 4. Start again at 8. Give ID 0 tag 1.</p>
+      <p>If the last tag is <i>k</i> and the book ends in <i>k</i> matching tags, stamp twice the length before that block. Otherwise stamp twice the full length plus one.</p>
+      <p>To hide <i>k</i> losses, append <i>k</i> fresh IDs with tag <i>k</i>. Every original gets twice the surviving length. No intact version of the survivors can get that number.</p>
+      <p>The slider stops at 250 for display. The proof works for every positive integer. A fixed finite set of marks cannot even detect every unbounded loss.</p>
+    </section>
+  </div>
+</details>
+<footer>The stamp is kept separately. Slips may disappear anywhere in the book. The rest stay in order. The upper experiment allows up to <i>d</i> losses. The lower one removes that limit.</footer>
+<nav class="workshop" aria-label="Workshop links">
+<a href="../index.html">← All experiments</a>
+<a href="README.md">Workshop notes</a>
+<a href="FiveMarks.lean">Why five marks?</a>
+<a href="NoLimit.lean">No loss limit</a>
+<span>Workshop 39 · Offline</span>
+</nav>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let d = 3, exact = false, step = 0;
+let survivor = [], examples = [], mine, alternative, steps;
+
+function parseBook(input) {
+  const trimmed = input.trim();
+  if (!trimmed) return [];
+  const parts = trimmed.split(",");
+  if (parts.some(s => !s.trim())) throw Error("Enter a number on each side of every comma.");
+  const book = [], seen = new Set();
+  for (const item of trimmed.split(/[,\s]+/)) {
+    if (!/^\d+$/.test(item)) throw Error("Use digits only. Separate IDs with commas or spaces.");
+    const id = BigInt(item);
+    if (seen.has(id)) throw Error("ID " + id + " appears twice. Give each slip a different ID.");
+    seen.add(id);
+    book.push(id);
+  }
+  return book;
+}
+
+// The rule uses only the given book and the selected loss limit.
+function mark(book, limit) {
+  const n = book.length;
+  if (limit === 2) {
+    const even = book.reduce((count, x) => count + Number(x % 2n === 0n), 0);
+    const total = n + even;
+    return {text:String(total % 5), even, total};
+  }
+  const tag = id => Number(id % BigInt(limit)) + 1;
+  const k = n ? tag(book[n - 1]) : 0;
+  const special = k > 0 && n >= k && book.slice(-k).every(id => tag(id) === k);
+  const text = special ? "S" + ((n - k) % (2 * limit)) : "O" + (n % (limit + 1));
+  return {text, special, k};
+}
+
+function makeOriginal(k, unique) {
+  const mod = BigInt(d);
+  let id = survivor.reduce((a, x) => x > a ? x : a, -1n) + 1n;
+  const extra = [];
+  for (let j = 0; j < k; j++) {
+    // For the second reading use two even IDs, or end with tags 1, 2.
+    const remainder = d === 2 ? (unique || k === 1 ? 0 : 1)
+      : unique ? Number(j === k - 1) : k - 1;
+    id += (BigInt(remainder) + mod - id % mod) % mod;
+    extra.push(id++);
+  }
+  return {k, extra, stamp:mark(survivor.concat(extra), d)};
+}
+
+function rowHTML({k, extra, stamp}) {
+  const ticket = (id, missing) => '<span class="ticket' + (missing ? ' fresh' : '') + '"' +
+    (missing ? ' aria-label="Missing ID ' + id + '"' : '') + '>' + id + '</span>';
+  return '<div class="row" data-lost="' + k + '"><span class="lost">' + k + ' lost</span>' +
+    '<div class="tickets">' + survivor.map(x => ticket(x, false)).join("") +
+    extra.map(x => ticket(x, true)).join("") + '</div><span class="mini" aria-label="Saved stamp ' +
+    stamp.text + '">' + stamp.text + '</span></div>';
+}
+
+function explanation() {
+  const count = d === 2 ? 5 : 3 * d + 1;
+  $("capacity").textContent = count + " possible marks";
+  $("ruleTitle").textContent = "The fixed rule for d = " + d;
+  if (d === 2) {
+    $("method").innerHTML = "<p>Give each odd sale ID 1 point and each even ID 2 points. Add up the points and save the remainder after division by 5. An empty book scores 0.</p><p>Five marks are the minimum for detecting all losses while allowing both positive counts on some reading for each surviving book.</p>";
+    $("detection").innerHTML = "<p>Removing one slip takes away 1 or 2 points. Removing two takes away 2, 3 or 4. None of these differences is divisible by 5, so the saved stamp always differs from the new stamp after a loss.</p>";
+    $("witness").innerHTML = "<p>Append one new even ID to the survivors. Or append two new odd IDs. Each option adds exactly 2 points. Both original books have the same stamp, and deleting the appended slips returns the very same survivors.</p><p>Adding 4 points instead requires two even IDs. This second reading pins down the count.</p>";
+  } else {
+    $("method").innerHTML = `<p>For a book of length <i>n</i>, give each ID the tag <code>1 + (ID mod ${d})</code>. Read the last tag <i>k</i>. If there are at least <i>k</i> slips and the last <i>k</i> tags all equal <i>k</i>, save the special mark <code>S((n − k) mod ${2*d})</code>.</p>
+    <p>Otherwise save the ordinary mark <code>O(n mod ${d+1})</code>. The empty book gets O0. “Mod” means the remainder after division. This gives ${2*d} special and ${d+1} ordinary marks.</p>`;
+    $("detection").innerHTML = `<p>Ordinary marks differ after 1 to ${d} losses because length changes by less than ${d+1}. The letters distinguish ordinary from special.</p>
+    <p>For two special books, suppose the longer loses <i>r</i> slips. Call the old and new final tags <i>k</i> and <i>j</i>. Matching marks would make <code>r − k + j</code> a multiple of ${2*d}. It lies strictly between −${2*d} and ${2*d}, so it must be zero. Then <code>r = k − j &lt; k</code>. At least one slip in the old final block remains, so the last tag is still <i>k</i>. That forces <i>j = k</i> and zero losses.</p>`;
+    $("witness").innerHTML = `<p>Start with any surviving book, even an empty one. For each <i>k</i> from 1 to ${d}, append <i>k</i> fresh IDs carrying tag <i>k</i>. There are always enough such numbers above the largest ID. All these originals get the same S mark because subtracting <i>k</i> gives the surviving length every time.</p>
+    <p>For a contrasting reading, append ${d} slips ending in tags 1 and 2. That makes the original ordinary, so its length remainder reveals the exact count.</p>`;
+  }
+}
+
+function describe(book, stamp) {
+  const n = book.length;
+  if (!n) return "An empty book has stamp " + stamp.text + ".";
+  if (d === 2) {
+    return `There are ${n - stamp.even} odd and ${stamp.even} even IDs. Their total is ${stamp.total} points. Dividing by 5 leaves remainder ${stamp.text}.`;
+  }
+  const k = stamp.k;
+  const what = `The last ID, ${book[n-1]}, has tag 1 + (${book[n-1]} mod ${d}) = ${k}. `;
+  if (stamp.special) return what + (k === 1 ? "The last slip alone qualifies." : `All of the final ${k} slips have this tag.`) +
+     ` The stamp is S((${n} − ${k}) mod ${2*d}) = ${stamp.text}.`;
+  return what + (n < k ? `The book has fewer than ${k} slips.` : `The last ${k} tags differ.`) +
+     ` The stamp is O(${n} mod ${d + 1}) = ${stamp.text}.`;
+}
+
+function buildSteps(rows) {
+  const result = [{title:"Stamp the survivors", body:describe(survivor, mine) + " Compare this with the closing stamp, " +
+    rows[0].stamp.text + ". They differ, so at least one slip vanished."}];
+  rows.forEach(({k, extra, stamp}, index) => {
+    const ids = extra.join(", ");
+    const body = describe(survivor.concat(extra), stamp) + " Remove " +
+      (k === 1 ? "slip " : "slips ") + ids + " and the surviving book is exactly what you entered.";
+    result.push({index, title:k + (k === 1 ? " missing slip fits" : " missing slips fit") + " the evidence", body});
+  });
+  const answer = exact ? (d === 2 ?
+    "The difference is 4 points modulo 5. One slip can contribute at most 2 points. Two even slips contribute exactly 4." :
+    `An ordinary mark gives the original length modulo ${d + 1}. The possible lengths from ${survivor.length} to ${survivor.length+d} have different remainders. Only ${survivor.length+d} matches, so ${d} slips are missing.`) :
+    `All ${d} books have closing stamp ${rows[0].stamp.text}. Each gives the same survivors after the highlighted slips disappear. Zero losses would require stamp ${mine.text}, so every positive count up to ${d} fits and zero cannot.`;
+  result.push({title:exact ? "Only one count fits" : "The same evidence fits every row", body:answer});
+  return result;
+}
+
+function displayStep() {
+  const current = steps[step];
+  $("position").textContent = `Step ${step + 1} of ${steps.length}`;
+  $("stepTitle").textContent = current.title;
+  $("stepBody").textContent = current.body;
+  $("back").disabled = step === 0;
+  $("next").textContent = step === steps.length - 1 ? "Start over" : "Next →";
+  document.querySelectorAll(".row").forEach((row, index) => {
+    row.classList.toggle("chosen", !$("trace").hidden && current.index === index);
+  });
+}
+
+function showReading() {
+  const rows = exact ? [alternative] : examples;
+  const saved = rows[0].stamp.text;
+  $("saved").textContent = saved;
+  $("now").textContent = mine.text;
+  $("finding").textContent = exact ? `Exactly ${d} slips are missing.` :
+   (d === 2 ? "Either 1 or 2 slips could be missing." : `Anywhere from 1 to ${d} slips could be missing.`);
+  $("switch").textContent = (exact ? "Back to stamp " : "Try saved stamp ") +
+    (exact ? examples[0].stamp.text : alternative.stamp.text) + " →";
+  $("caseTitle").textContent = exact ? "One possible original" : "Possible originals";
+  $("rows").innerHTML = rows.map(rowHTML).join("");
+  step = 0;
+  steps = buildSteps(rows);
+  displayStep();
+}
+
+function openMark(book) {
+  const code = id => id === 0n ? 1n : id - (1n << BigInt(id.toString(2).length - 1)) + 1n;
+  const n = book.length;
+  if (n) {
+    const k = code(book[n-1]);
+    if (k <= BigInt(n) && book.slice(-Number(k)).every(id => code(id) === k)) return 2*(n-Number(k));
+  }
+  return 2*n+1;
+}
+function noLimit() {
+  if ($("invalid").hidden === false) return;
+  const k = Number($("losses").value);
+  const e = BigInt(survivor.reduce((a,x) => a+x, BigInt(k)).toString(2).length);
+  const extra = Array.from({length:k},(_, i) => (1n << (e + BigInt(i))) + BigInt(k-1));
+  const saved = openMark(survivor.concat(extra)), now = openMark(survivor);
+  $("unlimited").textContent = k+" lost · Saved "+saved+" ≠ Current "+now;
+  $("explanation").textContent = "The original has "+(survivor.length+k)+" slips. Remove the final "+k+" and "+survivor.length+" remain. Each added ID carries tag "+k+".";
+  $("suffix").textContent = extra.join(", ");
+  $("suffix").scrollTop = 0;
+}
+$("losses").addEventListener("input",noLimit);
+$("jumps").addEventListener("click",event => {
+  if(event.target.tagName !== "BUTTON") return;
+  $("losses").value = event.target.textContent;
+  noLimit();
+});
+function refresh() {
+  try {
+    survivor = parseBook($("ids").value);
+  } catch (err) {
+    $("error").textContent = err.message;
+    $("ids").setAttribute("aria-invalid","true");
+    $("ledger").hidden = true;
+    $("invalid").hidden = false;
+    $("without").hidden = true;
+    return;
+  }
+  $("ids").removeAttribute("aria-invalid");
+  $("error").textContent = "";
+  $("ledger").hidden = false;
+  $("invalid").hidden = true;
+  $("without").hidden = false;
+  noLimit();
+  mine = mark(survivor, d);
+  examples = Array.from({length:d}, (_, i) => makeOriginal(i + 1, false));
+  alternative = makeOriginal(d, true);
+  showReading();
+}
+
+$("ids").addEventListener("input",refresh);
+$("bounds").addEventListener("click", event => {
+  if (!event.target.dataset.d) return;
+  d = Number(event.target.dataset.d);
+  for (const el of $("bounds").children) el.setAttribute("aria-pressed",String(el === event.target));
+  explanation();
+  refresh();
+});
+$("random").addEventListener("click", () => {
+  const items = new Set(), size = 2 + Math.floor(Math.random() * 4);
+  while (items.size < size) items.add(Math.floor(Math.random()*40));
+  $("ids").value = [...items].join(", ");
+  refresh();
+});
+$("empty").addEventListener("click", () => {
+  $("ids").value = "";
+  refresh();
+});
+$("switch").addEventListener("click", () => {
+  exact = !exact;
+  showReading();
+});
+$("traceButton").addEventListener("click", () => {
+  $("trace").hidden = !$("trace").hidden;
+  $("traceButton").setAttribute("aria-expanded",String(!$("trace").hidden));
+  $("traceButton").querySelector("span").textContent = $("trace").hidden ? "Step through" : "Close steps";
+  displayStep();
+  if (!$("trace").hidden) $("trace").scrollIntoView({block:"nearest"});
+});
+$("next").addEventListener("click", () => {
+  step = (step + 1) % steps.length;
+  displayStep();
+});
+$("back").addEventListener("click", () => {
+  if (step > 0) step--;
+  displayStep();
+});
+$("inspect").addEventListener("click", () => {
+  $("rule").open = true;
+  $("rule").querySelector("summary").focus({preventScroll:true});
+  $("rule").scrollIntoView({block:"nearest"});
+});
+explanation();
+refresh();
+</script>
+</body>
+</html>

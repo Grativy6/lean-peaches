@@ -35,6 +35,18 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## One Stamp for Every Book
+
+> How much does it cost to choose the stamp before you know which slips will survive?
+
+[Workshop 39](examples/one-stamp/README.md) changes the order of two choices in [Closing Time](#closing-time). With at most two losses, four marks suffice if you can design the rule around a particular surviving book. To give **every** survivor a reading that could mean either one loss or two, while always detecting a loss, you need exactly **five**. That extra mark costs an extra bit in fixed-width storage.
+
+[Try the stamp](examples/one-stamp/index.html) with a limit of three. For the default survivors, the saved mark S3 permits one, two or three missing slips. Switch to O2. What can you conclude now?
+
+Open **What if we never set a loss limit?** The second rule uses a natural number for the stamp. Toggle between 42 and 137 missing slips. Both books leave the same three slips and the same saved number. How large a loss could you rule out?
+
+[Five-mark minimum](examples/one-stamp/FiveMarks.lean) · [Bounds for larger limits](examples/one-stamp/README.md#the-conditions-on-the-table) · [No loss limit](examples/one-stamp/NoLimit.lean) · [Replay](examples/one-stamp/README.md#replay)
+
 ## Closing Time
 
 > Can you certify that the receipt book is complete without keeping another receipt book?
@@ -297,6 +309,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 39](examples/one-stamp/README.md#replay), run `sha256sum -c checkpoints/one-stamp.sources.sha256` and `sh examples/one-stamp/check.sh` from the repository root. The source list includes the original Workshop 38 module.
 
 For [Workshop 38](examples/closing-time/README.md#replay), run `sha256sum -c checkpoints/closing-time.sources.sha256` and `sh examples/closing-time/check.sh` from the repository root. The script replays the Lean proof and tests small receipt books in Python.
 
