@@ -12,6 +12,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## The Returning Witness
+
+Chris tells Hearthline. Hearthline tells Chris. Each can now cite the other. [Try the two desks](examples/returning-witness/index.html) and see how both can pass a local check for a witness neither can trace.
+
+[Workshop 36](examples/returning-witness/README.md) follows one claim through a network of relays. It proves when a return brings home a new source and exactly when circular references can support a phantom witness in a finite network.
+
 ## Can a true report inflate the pass rate?
 
 Four trials ran. The published rows show one pass and one failure. [Change the two withheld outcomes](examples/cherry-picker/index.html) while the published rate stays at 50%. What would a reviewer have to save before anyone chose the rows?
@@ -111,10 +117,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 35 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 36 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The Returning Witness](examples/returning-witness/README.md) | [Break the loop](examples/returning-witness/index.html). Can both desks agree about a witness who supplied no receipt? |
 | [The Truthful Cherry-Picker](examples/cherry-picker/README.md) | [Compare four trials](examples/cherry-picker/index.html). Can you detect a hidden failure and tell whether the reported rate rose? |
 | [The warning bit](examples/warning-bit/README.md) | Nine swaps in nineteen runs fill eighteen bits. [Try the next swap](examples/warning-bit/index.html) and see why telling two counts apart is a different task. |
 | [The Missing Peach](examples/missing-peach/README.md) | B and C survived. One bit proves a deletion. [Switch which label disappeared](examples/missing-peach/index.html) and see why that bit can’t name it. |
@@ -226,6 +233,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 36](examples/returning-witness/README.md#replay) uses Lean 4.24.0 with Std and Python 3. Run `sh examples/returning-witness/check.sh` from the repository root for the [proof](examples/returning-witness/ReturningWitness.lean) and exhaustive checks on up to three desks.
 
 [Workshop 35](examples/cherry-picker/README.md#replay) uses Lean 4.24.0 with Std. Run `sh examples/cherry-picker/check.sh` from the repository root to replay the [proof](examples/cherry-picker/CherryPicker.lean) and four-trial example.
 

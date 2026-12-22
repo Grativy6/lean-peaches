@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Returning Witness · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#143933;font:16px/1.48 system-ui,sans-serif;--pine:#0a6559;--ink:#143933;--rule:#cbd6c9;--soft:#43615a;--paper:#fffef9;--red:#883915}
+main{max-width:1020px;margin:auto;padding:24px clamp(14px,4vw,43px) 32px}
+header,footer,.bar,.byline,.line,.brand,.presets,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.bar,.line{justify-content:space-between}header{padding-bottom:15px;border-bottom:1px solid #adbbb3}
+.brand{font-weight:730;letter-spacing:-.025em}a{color:var(--pine);text-underline-offset:3px}
+.label,.small{font-size:11px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--pine)}
+h1,h2,p,blockquote{margin:0}h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.09}
+h1{font-size:clamp(37px,6.2vw,62px);margin:26px 0 12px}h2{font-size:clamp(24px,3vw,30px)}p{color:var(--soft)}.intro{font-size:17px;max-width:77ch}
+button,input,summary,label{cursor:pointer}button{border:1px solid #b0c3ba;background:var(--paper);border-radius:10px;padding:10px 14px;min-height:43px;color:var(--ink);font:inherit;font-size:14px;font-weight:650}
+button:hover{border-color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+button[aria-pressed="true"]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #ca581e;outline-offset:3px}
+.presets{margin:22px 0 16px;gap:8px}
+.presets .label{margin-right:6px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 174px minmax(0,1fr);align-items:stretch}
+article,.solve{background:var(--paper);border:1px solid var(--rule);padding:19px;border-radius:18px;min-width:0}
+.byline{flex-wrap:nowrap;gap:12px}
+.stamp{flex-shrink:0;display:grid;place-items:center;border-radius:50%;width:43px;height:43px;font:24px Georgia;background:#d9ece1;color:#0b564b}
+#h .stamp{background:#fbe1c6;color:var(--red)}
+blockquote{font-size:20px;letter-spacing:-.016em;line-height:1.28;margin:13px 0 14px}
+.toggle{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.27;min-height:42px;border-top:1px solid #e1e7df;padding:7px 0}
+input{accent-color:var(--pine);margin:0;width:19px;height:19px;flex-shrink:0}
+.line{font-size:14px;gap:5px;padding-top:9px}.line.first{border-top:1px solid var(--rule);margin-top:4px}
+[data-yes="1"]{color:var(--pine)}[data-yes="0"]{color:var(--red)}
+.links{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.links label{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:650;text-align:center;padding:4px 0;width:100%}
+.links svg{width:100%;height:26px;flex-basis:100%;stroke:var(--pine);fill:none;stroke-width:2.4}
+.links label:has(input:not(:checked)) svg{stroke:#94a39b;stroke-dasharray:5 6}
+.links label:has(input:not(:checked)) path:last-child{display:none}
+.links .small{letter-spacing:.08em;color:var(--soft);text-align:center}
+.verdict{border-radius:17px;margin-top:15px;padding:21px 23px;background:#102f31;color:#fffbef}
+.verdict p{color:#e1ece6;margin-top:8px}.verdict .small{color:#a4ebcd;display:block;margin-bottom:6px}
+.verdict[data-kind="warning"] .small{color:#ffc89a}
+.solve{margin:15px 0 18px}.solve p{margin:9px 0 13px;font-size:15px;max-width:82ch}
+.choices{gap:8px}.choices button{font-weight:550}
+details{padding:6px 1px 18px}summary{color:var(--pine);font-weight:700}details p{margin-top:12px;max-width:78ch}
+footer{border-top:1px solid #adbbb3;padding-top:17px;font-size:14px;color:var(--soft)}
+@media(max-width:850px){.board{grid-template-columns:minmax(0,1fr) 138px minmax(0,1fr)}article{padding:14px}.links label{font-size:12px}.stamp{width:35px;height:35px;font-size:21px}.line{font-size:13px}}
+@media(max-width:690px){.board{grid-template-columns:1fr}.links{flex-direction:row;gap:9px;margin:9px 0}.links .small{display:none}.links svg{display:none}.links label{background:#e6ebe1;min-height:43px;padding:6px 2px;border-radius:11px;font-size:13px}.presets .label{width:100%}.presets{gap:6px}.presets button{font-size:13px;padding:8px 10px}.intro{font-size:16px}.verdict,.solve{padding:16px}.stamp{width:34px;height:34px}blockquote{margin:8px 0}.line{font-size:14px}.toggle{min-height:39px}.label,.small{font-size:10px}header{gap:7px}h1{margin-top:19px}.choices button{width:100%;text-align:left}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="brand"><svg width="36" height="33" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean PEACHES</div>
+<span class="label">Workshop 36 · Circular references</span>
+</header>
+<h1>The Returning Witness</h1>
+<p class="intro">Chris made the original observation. Hearthline repeated it. In the opening case, both desks list a <strong>second witness</strong>. Can either trace that witness to a direct record?</p>
+<noscript>This experiment requires JavaScript. The workshop notes include the two-desk example.</noscript>
+<div class="presets" role="group" aria-label="Examples">
+<span class="label">Try a case</span>
+<button id="phantom" data-case="001111">Phantom witness</button>
+<button data-case="001100">One witness</button>
+<button data-case="001011">Break the loop</button>
+<button data-case="011111">Fresh receipt</button>
+</div>
+<section class="board" aria-label="Two desks checking the second witness">
+<article aria-labelledby="chris">
+<div class="byline"><span class="stamp" aria-hidden="true">C</span><h2 id="chris">Chris</h2></div>
+<blockquote>“You used to need more steering.”</blockquote>
+<label class="toggle"><input type="checkbox" id="direct0" aria-label="Chris has a direct receipt for the second witness">Has a direct receipt for #2</label>
+<label class="toggle"><input type="checkbox" id="credit0" checked aria-label="Chris lists the second witness">Lists witness #2</label>
+<div class="line first">Local check <strong id="local0"></strong></div>
+<div class="line">Trace to receipt <strong id="trace0"></strong></div>
+</article>
+<div class="links" role="group" aria-label="Report directions">
+<label><input type="checkbox" id="send0" checked aria-label="Chris sends to Hearthline">Chris sends
+<svg viewBox="0 0 174 26" aria-hidden="true" preserveAspectRatio="none"><path d="M0 13H170"/><path d="M158 4l12 9-12 9"/></svg></label>
+<span class="small">Report paths</span>
+<label><svg viewBox="0 0 174 26" aria-hidden="true" preserveAspectRatio="none"><path d="M174 13H4"/><path d="M16 4L4 13l12 9"/></svg>
+<input type="checkbox" id="send1" checked aria-label="Hearthline sends to Chris">Hearthline sends</label>
+</div>
+<article id="h" aria-labelledby="hearthline">
+<div class="byline"><span class="stamp" aria-hidden="true">H</span><h2 id="hearthline">Hearthline</h2></div>
+<blockquote>“I used to need more steering.”</blockquote>
+<label class="toggle"><input type="checkbox" id="direct1" aria-label="Hearthline has a direct receipt for the second witness">Has a direct receipt for #2</label>
+<label class="toggle"><input type="checkbox" id="credit1" checked aria-label="Hearthline lists the second witness">Lists witness #2</label>
+<div class="line first">Local check <strong id="local1"></strong></div>
+<div class="line">Trace to receipt <strong id="trace1"></strong></div>
+</article>
+</section>
+<section class="verdict" aria-live="polite" aria-atomic="true">
+<span class="small" id="status"></span>
+<h2 id="headline"></h2>
+<p id="reason"></p>
+</section>
+<section class="solve">
+<h2 id="howMany"></h2>
+<p>A desk passes if it lists #2 exactly when it has a direct receipt or receives a report listing #2. Choose an entry below to load a ledger that passes both local checks.</p>
+<div id="choices" class="choices" role="group" aria-label="Locally consistent ledgers"></div>
+</section>
+<details><summary>Why can both answers pass?</summary>
+<p>Start with no direct receipt and both paths open. If each desk lists #2, each can cite the other. If neither lists #2, both agree there is no source to cite. Either ledger satisfies the local rule.</p>
+<p>To trace the evidence, start only at desks holding receipts for #2. Follow every outgoing path. A desk reached this way can give a finite chain back to a receipt. A missing trace leaves the witness unverified.</p>
+<p>For a fixed witness in a finite network, a local solution is unique exactly when every cycle is reachable from some receipt for that witness. Different cycles may use different receipts. In this experiment, both receipts refer to the same candidate #2.</p>
+<p>Hearing a retelling is evidence that somebody said it. That is a different claim from the original observation.</p>
+</details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop notes</a><a href="ReturningWitness.lean">Lean proof</a><span>Christopher D. Pang with Hearthline</span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const fields = ['direct0','direct1','send0','send1','credit0','credit1'].map(el);
+const presets = Array.from(document.querySelectorAll('[data-case]'));
+function choose(s) {
+  fields.forEach((input,i) => input.checked = s[i] === '1');
+  render();
+}
+function mark(id, yes, t, f) {
+  el(id).dataset.yes = yes ? '1' : '0';
+  el(id).textContent = yes ? t : f;
+}
+function render() {
+  const bits = fields.map(i => i.checked);
+  const signature = bits.map(Number).join('');
+  const direct = bits.slice(0,2), send = bits.slice(2,4), reports = bits.slice(4);
+  const desks = [0,1], names = ['Chris','Hearthline'];
+  const required = (q,i) => direct[i] || (send[1-i] && q[1-i]);
+  const passes = (q,i) => required(q,i) === q[i];
+  const alternatives = [[false,false],[false,true],[true,false],[true,true]]
+    .filter(q => desks.every(i => passes(q,i)));
+  const seen = new Set(desks.filter(i => direct[i]));
+  const pending = [...seen];
+  while (pending.length) {
+    const i = pending.pop(), next = 1-i;
+    if (send[i] && !seen.has(next)) {seen.add(next); pending.push(next);}
+  }
+  presets.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.case === signature)));
+  desks.forEach(i => {
+    mark('local'+i,passes(reports,i),'Pass','Fail');
+    mark('trace'+i,seen.has(i),direct[i] ? 'Direct' : 'Via '+names[1-i],'None');
+  });
+  const bad = desks.filter(i => !passes(reports,i));
+  let title, detail;
+  if (bad.length) {
+    title = bad.length === 2 ? 'Both entries fail the local rule.' : names[bad[0]]+' fails the local rule.';
+    detail = bad.map(i => names[i]+(reports[i] ? ' lists #2 without a receipt or an incoming report listing #2.' :
+      ' omits #2 despite '+(direct[i] ? 'holding a direct receipt.' : 'receiving a report listing #2.'))).join(' ');
+  } else if (reports.some((v,i) => v && !seen.has(i))) {
+    title = 'Both pass. Neither can trace witness #2.';
+    detail = 'Chris cites Hearthline. Hearthline cites Chris. Try “Break the loop” and then “Fresh receipt” to see which change gives the second witness a traceable source.';
+  } else if (seen.size === 0) {
+    title = 'Only the original witness has support.';
+    detail = alternatives.length === 2 ? 'Both desks omit #2. Now list #2 at both desks. The local checks will still pass.' :
+      'Neither desk has a receipt for #2. Without a complete loop, the two desks cannot keep #2 on the ledger just by citing each other.';
+  } else if (seen.size === 1) {
+    const i = [...seen][0];
+    title = 'Only '+names[i]+' can trace #2.';
+    detail = 'The receipt stays at one desk. Turn on the path from '+names[i]+' and update the other ledger to pass both checks.';
+  } else {
+    title = 'Both can trace the second witness.';
+    detail = direct.every(Boolean) ? 'The two receipts identify the same witness #2. Count that witness once.' :
+      names[direct.indexOf(true)]+' holds the receipt. The other desk can follow the report back to it. This report carries a second source.';
+  }
+  el('status').textContent = (2-bad.length)+' of 2 local checks pass · '+seen.size+' of 2 desks can trace #2';
+  el('headline').textContent = title;
+  el('reason').textContent = detail;
+  el('status').parentElement.dataset.kind = bad.length || seen.size < reports.filter(Boolean).length ? 'warning' : 'ok';
+  el('howMany').textContent = alternatives.length === 1 ? 'One ledger passes both checks' : 'Two different ledgers pass both checks';
+  const choices = el('choices');
+  choices.dataset.count = String(alternatives.length);
+  const restoreFocus = choices.contains(document.activeElement);
+  choices.replaceChildren();
+  for (const q of alternatives) {
+    const b = document.createElement('button');
+    const selected = desks.every(i => q[i] === reports[i]);
+    b.textContent = q.every(Boolean) ? 'Both list #2' : q.some(Boolean) ? 'Only '+names[q.indexOf(true)]+' lists #2' : 'Neither lists #2';
+    b.setAttribute('aria-pressed',String(selected));
+    b.addEventListener('click',() => choose(signature.slice(0,4)+q.map(Number).join('')));
+    choices.appendChild(b);
+    if (selected && restoreFocus) b.focus({preventScroll:true});
+  }
+}
+presets.forEach(b => b.addEventListener('click',() => choose(b.dataset.case)));
+fields.forEach(i => i.addEventListener('change',render));
+choose('001111');
+</script>
+</body></html>
