@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf5e9">
+<title>The Cost of Remembering · Lean PEACHES</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#fcf5e9; --page:#fffdf7; --ink:#153e34; --pine:#135546; --quiet:#486458;
+  --rust:#a53d20; --peach:#ffdfc2; --rule:#cfceba; --mint:#e9f0e4;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans",sans-serif }
+main { width:92%; max-width:1140px; margin:auto; padding:20px 0 36px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:400 1.86rem/1.12 var(--serif); letter-spacing:-.035em }
+p { text-wrap:pretty }
+svg { display:block }
+button { border:0; padding:0; color:inherit; background:none; font:inherit; cursor:pointer; touch-action:manipulation }
+button:disabled { opacity:.48; cursor:default }
+a { color:var(--pine); text-underline-offset:4px }
+:focus-visible { outline:3px solid #2877d2; outline-offset:3px }
+[hidden] { display:none!important }
+.row,.brand,.workshop,button,.stepper { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.mast { border-bottom:1px solid #b5c1ac; padding-bottom:13px }
+.brand { font:700 1.26rem var(--serif); letter-spacing:-.04em; gap:7px }
+.brand span { font:700 .82rem Arial,"Liberation Sans",sans-serif; color:var(--rust); letter-spacing:.13em }
+.credit { font:italic 1.06rem var(--serif); color:var(--quiet); text-align:right }
+.hero { position:relative; isolation:isolate; padding:31px 0 }
+h1 { font-size:clamp(2.5rem,5.7vw,4.6rem); line-height:1.03; letter-spacing:-.05em }
+h1 em { color:var(--rust) }
+.hero p { font-size:clamp(1rem,1.52vw,1.125rem); margin-top:13px; max-width:min(67%,692px) }
+.art { position:absolute; right:1%; top:3%; width:29%; height:94%; z-index:-1 }
+.lab { display:grid; grid-template-columns:minmax(0,1.78fr) minmax(329px,1fr); background:var(--page); box-shadow:0 3px 0 #5345230b,0 0 0 1px #cdcdb8; border-radius:17px }
+.board { padding:21px 28px 24px; display:flex; flex-direction:column; min-width:0 }
+#reset,#find { color:var(--pine); font-size:.9rem; font-weight:600; min-height:39px; gap:6px }
+#reset:hover,#find:enabled:hover { text-decoration:underline; text-underline-offset:3px }
+.guide,.count { color:var(--quiet); font-size:.94rem }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:7% }
+.histories { margin:17px 0 20px; position:relative }
+.histories::after { content:""; position:absolute; border-left:1px dashed #a4ad99; height:100%; left:50% }
+h3 { font:600 1.25rem/1.3 var(--serif); letter-spacing:-.018em }
+.count { font:500 .83rem var(--mono) }
+.cards,#next { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:9px; margin-top:10px }
+.cards button { position:relative; min-height:76px; border:1px solid #a8b9a7; border-radius:7px; background:linear-gradient(#f4f5e9 0 21%,#bfcab6 21% 22.5%,var(--page) 22.5% 82%,#e1e1cd 82% 84%,var(--page) 84%); box-shadow:0 3px 0 #dfe3d5; justify-content:center; font:400 2.15rem/1 var(--serif) }
+.cards button::before { content:""; position:absolute; width:6px; height:6px; border-radius:50%; border:1px solid #9aab99; top:5%; left:calc(50% - 4px); background:var(--paper) }
+.cards button[aria-pressed=true] { color:var(--page); background:linear-gradient(#226656 0 21%,#608d74 21% 22.5%,var(--pine) 22.5% 82%,#608d74 82% 84%,var(--pine) 84%); border-color:var(--ink); box-shadow:0 3px 0 #123e32 }
+.cards button[aria-pressed=true]::after { content:""; position:absolute; right:5px; bottom:4px; width:10px; height:5px; border:solid #ffcc99; border-width:0 0 2px 2px; transform:rotate(-47deg) }
+.cards button:hover { border-color:var(--pine); transform:translateY(-2px) }
+.probe { margin-top:auto; padding-top:11px; border-top:1px solid var(--rule) }
+#next { display:flex; justify-content:center; gap:8px; margin-top:6px }
+#next button,.stepper button { width:44px; height:44px; flex:none; border-radius:50%; justify-content:center; font:600 1.23rem/1 var(--serif); border:1px solid #a2b5a7 }
+#next button:hover { background:var(--mint); border-color:var(--ink) }
+#next [aria-pressed=true],#next [aria-pressed=true]:hover { background:var(--peach); color:#8e3217; border:2px solid var(--rust); box-shadow:0 2px 0 #c6653c }
+.fork { width:100%; height:31px; color:#819880; margin:6px 0 }
+.fork path { vector-effect:non-scaling-stroke }
+.answer { border-radius:9px; padding:10px 13px; background:var(--mint); color:var(--pine); text-align:center }
+.answer[data-charge=true] { background:#ffe5ce; color:#8a3219 }
+.answer strong { display:block; font:400 1.72rem/1.1 var(--serif); letter-spacing:-.025em }
+.answer span { display:block; margin-top:3px; font-size:.91rem }
+.analysis { background:linear-gradient(140deg,#174f41,#103b33); color:var(--page); border-radius:0 17px 17px 0; display:flex; flex-direction:column; padding:28px; gap:18px; min-width:0 }
+.caps { font:700 .75rem/1.4 var(--mono); letter-spacing:.11em; text-transform:uppercase; color:#e4ebd8 }
+#verdict { font-size:clamp(2.1rem,3.4vw,2.72rem); color:#ffcca0; margin:8px 0 }
+#finding { color:#f1f4e9 }
+.memory { margin-top:auto; border-top:1px solid #ecf2db55; padding-top:16px }
+.stepper { gap:5px }
+.stepper button { width:39px; height:39px; font:400 1.38rem/1 Arial,sans-serif; border-color:#bad2bb88 }
+.stepper button:hover:enabled { background:#fff3 }
+.stepper button:focus-visible { outline-color:var(--peach) }
+#n { font:600 1.12rem var(--mono); width:28px; text-align:center }
+.totals { display:grid; grid-template-columns:1fr 1fr; background:var(--page); color:var(--ink); text-align:center; border-radius:10px; margin:13px 0; padding:12px 0; font-size:.87rem }
+.totals div+div { border-left:1px solid var(--rule) }
+.totals b { display:block; font:400 2.52rem/1.1 var(--serif); letter-spacing:-.03em; color:var(--rust) }
+.memory p { font-size:.92rem; color:#e5eedf }
+details { margin-top:20px; background:var(--page); border:1px solid var(--rule); border-radius:13px }
+summary { list-style:none; display:flex; align-items:center; gap:12px; cursor:pointer; font:400 1.48rem/1.28 var(--serif); letter-spacing:-.025em; padding:17px 25px }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; margin-left:auto; font:1.6rem/1 Arial,sans-serif }
+details[open] summary::after { content:"−" }
+summary:hover { color:var(--rust) }
+.explain { margin:0 25px 22px; border-top:1px solid var(--rule); padding-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px 34px; font-size:.97rem; color:#335246 }
+.explain h3 { margin-bottom:5px; color:var(--ink) }
+.explain em { color:var(--rust) }
+.workshop { flex-wrap:wrap; gap:12px 24px; margin-top:22px; padding:16px 0 0; border-top:1px solid var(--rule); font-size:.9rem; color:var(--quiet) }
+.workshop span { margin-left:auto }
+@media(max-width:1050px) {
+  .board,.analysis { padding:21px }
+  .cards { gap:6px }
+  .answer { padding-inline:5px }
+  #next { gap:6px }
+}
+@media(max-width:870px) {
+  .lab { grid-template-columns:minmax(0,1fr) }
+  .analysis { border-radius:0 0 17px 17px; display:grid; grid-template-columns:1fr 1.12fr; align-items:center; gap:24px }
+  .memory { border:0; padding:0 0 0 21px; border-left:1px solid #ecf2db55; margin:0 }
+  .hero { padding:23px 0 }
+  .art { width:31% }
+  .cards { gap:9px }
+}
+@media(max-width:685px) {
+  main { padding-top:12px }
+  .mast { padding-bottom:10px }
+  .brand { font-size:1.1rem; gap:5px }
+  .brand span { font-size:.71rem; letter-spacing:.09em }
+  .credit { font-size:.94rem }
+  h1 { font-size:8vw; line-height:.99 }
+  h1 em { display:block }
+  .art { top:8px; right:0; width:41%; height:calc(15vw + 31px) }
+  .hero p { max-width:none; font-size:.97rem }
+  .analysis { display:flex; align-items:stretch; gap:15px; padding:20px }
+  .memory { padding:15px 0 0; border:0; border-top:1px solid #ecf2db55 }
+  #verdict { font-size:2.1rem; margin:6px 0 }
+  #finding { font-size:.96rem }
+  .explain { grid-template-columns:1fr; margin:0 17px 18px }
+  summary { padding:17px; font-size:1.3rem }
+  .workshop { font-size:.85rem; gap:12px 18px }
+  .cards { gap:5px }
+}
+@media(max-width:515px) {
+  .credit { max-width:136px; font-size:.85rem }
+  .brand svg { width:26px }
+  .hero { padding:18px 0 }
+  .hero p { margin-top:11px; font-size:.94rem }
+  .board { padding:14px 15px 17px }
+  h2 { font-size:1.5rem }
+  h3 { font-size:1.13rem }
+  .guide { font-size:.87rem }
+  .count { font-size:.76rem }
+  .histories { margin:12px 0 17px }
+  .cards { margin-top:6px; gap:8px 4px }
+  .cards button { min-height:58px; font-size:1.59rem }
+  .cards button::before { width:4px; height:4px; left:calc(50% - 3px) }
+  .cards button[aria-pressed=true]::after { width:8px; height:4px; right:3px; bottom:3px }
+  #reset,#find { font-size:.82rem }
+  .probe { padding-top:7px }
+  #next { margin-top:3px; gap:4px }
+  #next button { width:min(10vw,42px); height:min(10vw,42px); font-size:1.09rem }
+  .fork { height:23px }
+  .answer strong { font-size:1.45rem }
+  .answer span { font-size:.79rem }
+  .analysis { padding:18px 16px }
+  .workshop span { margin-left:0 }
+}
+@media(max-width:365px) {
+  .brand { gap:3px }
+  .brand span { font-size:.65rem }
+  .credit { font-size:.8rem; max-width:118px }
+  .board { padding-inline:11px }
+  h2 { font-size:1.37rem }
+  .answer span { font-size:.76rem }
+  #next { gap:2px }
+  #find svg { display:none }
+  #next button { width:9.7vw; height:9.7vw }
+}
+@media print {
+  .analysis,.analysis * { color:var(--ink)!important; background:white }
+  .workshop,#reset,#find,.stepper button { display:none }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast row">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<section class="hero">
+  <h1>The Cost of <em>Remembering</em></h1>
+  <p>A listener must charge each ID on its first eligible offer and decline every repeat. <strong>Can it get by with a count?</strong> Try the same next ID after two different histories.</p>
+  <svg class="art" viewBox="0 0 332 183" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <radialGradient id="fuzz" cx=".32" cy=".18" r=".86"><stop stop-color="#ffdc8c"/><stop offset=".64" stop-color="#ff9662"/><stop offset="1" stop-color="#d95732"/></radialGradient>
+      <linearGradient id="leaf" x2="1" y2=".5"><stop stop-color="#96a653"/><stop offset="1" stop-color="#2b6844"/></linearGradient>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v5" stroke="#963614" stroke-width="1.4" opacity=".45"/></pattern>
+    </defs>
+    <ellipse cx="162" cy="159" rx="149" ry="12" fill="#e8dec4"/>
+    <g transform="rotate(-9 190 83)">
+      <rect x="133" y="20" width="102" height="129" rx="8" fill="#d6c799" stroke="#9b824e"/>
+      <rect x="130" y="16" width="102" height="129" rx="8" fill="#f6f6da" stroke="#637e59" stroke-width="1.6"/>
+      <path d="M131 41H231M131 113H231M143 122h73m-73 9h55" fill="none" stroke="#acbb91" stroke-width="1.5"/>
+      <circle cx="181" cy="29" r="5" fill="#dddbba" stroke="#75895c"/>
+      <text x="181" y="98" text-anchor="middle" font-size="62" font-family="Georgia,Liberation Serif,serif" fill="#265c48">A</text>
+    </g>
+    <g transform="rotate(13 252 100)">
+      <rect x="204" y="35" width="104" height="128" rx="8" fill="#e9bd8b" stroke="#b7784d"/>
+      <rect x="201" y="31" width="104" height="128" rx="8" fill="#fff7e4" stroke="#aa6a3a" stroke-width="1.6"/>
+      <path d="M202 55H304M202 129H304M214 139h76m-76 9h51" fill="none" stroke="#deb27f" stroke-width="1.5"/>
+      <circle cx="253" cy="43" r="5" fill="#eadbbc" stroke="#ad724b"/>
+      <text x="253" y="113" text-anchor="middle" font-size="62" font-family="Georgia,Liberation Serif,serif" fill="#b04927">B</text>
+      <path d="M278 143l6 5 12-17" stroke="#286346" stroke-width="4" fill="none"/>
+    </g>
+    <path d="M86 74Q26 70 8 19Q70 22 86 74Z" fill="url(#leaf)" stroke="#54733a"/>
+    <path d="M80 69Q62 49 17 24m25 15 15 2m-1 8-14-3m30 15-8-13" stroke="#dbde97" stroke-width="1.3" fill="none"/>
+    <path d="M87 70Q82 18 129 6Q128 44 87 70Z" fill="#236448"/>
+    <path d="M90 63Q98 39 124 13M101 39l-1-10m5 5 9-5" stroke="#a9c385" stroke-width="1.4" fill="none"/>
+    <path d="M87 76Q87 47 76 36" stroke="#74452b" stroke-width="5" fill="none"/>
+    <path d="M87 72C50 47 17 78 34 118Q49 152 92 163C125 157 158 132 155 97Q149 47 102 65Z" fill="url(#fuzz)" stroke="#a84325" stroke-width="1.7"/>
+    <path d="M143 71Q162 129 91 162C142 150 174 102 143 71" fill="url(#hatch)"/>
+    <path d="M77 67Q113 84 99 136" stroke="#b34a28" stroke-width="2.5" fill="none"/>
+    <path d="M44 97Q46 83 61 78" stroke="#ffe6b7" stroke-width="5" fill="none"/>
+    <g fill="#bc5434"><circle cx="125" cy="96" r="1.6"/><circle cx="130" cy="103" r="1.3"/><circle cx="119" cy="104" r="1.2"/><circle cx="62" cy="126" r="1.4"/><circle cx="71" cy="131" r="1.1"/></g>
+  </svg>
+</section>
+<noscript>Enable JavaScript to compare histories. You can read the proof below without scripts.</noscript>
+<div class="lab" hidden>
+  <section class="board" aria-labelledby="compare">
+    <div class="row"><h2 id="compare">Compare two histories</h2>
+      <button id="reset"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 .4 5"/></svg>Reset</button>
+    </div>
+    <p class="guide">Tap a card to mark or unmark an ID as already seen.</p>
+    <div class="pair histories">
+      <div><div class="row"><h3>Left</h3><span class="count" id="leftCount"></span></div>
+        <div class="cards" id="left" role="group" aria-label="IDs seen on the left"></div></div>
+      <div><div class="row"><h3>Right</h3><span class="count" id="rightCount"></span></div>
+        <div class="cards" id="right" role="group" aria-label="IDs seen on the right"></div></div>
+    </div>
+    <div class="probe">
+      <div class="row"><h3>Next ID for both</h3>
+        <button id="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>Find a difference</button>
+      </div>
+      <div id="next" role="group" aria-label="Choose the same next ID for both histories"></div>
+      <svg class="fork" viewBox="0 0 600 31" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M300 0v5q0 8-9 8H148q-9 0-9 9v7m161-24q0 8 9 8h143q9 0 9 9v7M133 23l6 6 6-6m310 0 6 6 6-6"/>
+      </svg>
+      <div class="pair" aria-live="polite" aria-atomic="true">
+        <div class="answer" id="leftResult"><strong id="leftAnswer"></strong><span id="leftReason"></span></div>
+        <div class="answer" id="rightResult"><strong id="rightAnswer"></strong><span id="rightReason"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="analysis" aria-label="Results and memory cost">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="caps">Can one state cover both?</div>
+      <h2 id="verdict"></h2>
+      <p id="finding"></p>
+    </div>
+    <div class="memory">
+      <div class="row"><strong>Possible IDs</strong>
+        <div class="stepper"><button id="less" aria-label="Remove the last possible ID">−</button>
+          <span id="n"></span><button id="more" aria-label="Add another possible ID">+</button></div>
+      </div>
+      <div class="totals" aria-live="polite" aria-atomic="true">
+        <div><b id="states"></b>Minimum states</div>
+        <div><b id="bits"></b>Minimum bits</div>
+      </div>
+      <p>Each independent ID doubles the possible sets of seen IDs. One bit per ID covers all of them, including the empty set.</p>
+    </div>
+  </section>
+</div>
+<details id="proof">
+  <summary>Why does each ID cost one bit?</summary>
+  <div class="explain">
+    <section><h3>Try the same offer twice</h3>
+      <p>In one episode with no resets, a deterministic listener sees only its state and the next ID. Every offer here is eligible. Deciding whether a charge is warranted lies outside the model.</p>
+    </section>
+    <section><h3>Find a difference</h3>
+      <p>After A and after B, the count is one. Offer A next. It’s a repeat on the left and new on the right. A listener in the same state with the same input would give the same answer both times.</p>
+    </section>
+    <section><h3>Count the sets</h3>
+      <p>Any two different sets of seen IDs differ on at least one ID. Offering it forces different answers. All 2<sup><i>n</i></sup> sets can occur, so the listener needs at least 2<sup><i>n</i></sup> states for <i>n</i> independent IDs.</p>
+    </section>
+    <section><h3>Build the listener</h3>
+      <p>Start with <i>n</i> zero bits. If the offered ID’s bit is zero, charge and set it to one. If it’s one, decline. This uses exactly <i>n</i> bits, regardless of order or the number of repeats.</p>
+    </section>
+  </div>
+</details>
+<details id="promises">
+  <summary>When can the listener remember less?</summary>
+  <div class="explain">
+    <section><h3>Stay quiet · <em>0 bits</em></h3>
+      <p>Promise only never to charge the same ID twice. Always declining keeps that promise with just one state.</p>
+    </section>
+    <section><h3>Allow a charge · <em>1 bit</em></h3>
+      <p>With at least one ID, also require a charge to be possible. One shared allowance works. Spend it on the first offer, then decline even new IDs. A charge must change the state or an immediate repeat would be charged again.</p>
+    </section>
+    <section><h3>Charge every first offer · <em><i>n</i> bits</em></h3>
+      <p>The experiment requires a charge for each new ID and prohibits a second charge for it. One shared allowance fails as soon as a second distinct ID arrives.</p>
+    </section>
+    <section><h3>Supply the history · <em>0 extra private bits</em></h3>
+      <p>For that same rule, a fresh external view suffices exactly when any two histories with the same view agree on which IDs have appeared. Someone still has to supply that information. The listener needn’t retain the words or order.</p>
+    </section>
+  </div>
+</details>
+<nav class="workshop" aria-label="Workshop links">
+  <a href="../index.html">← All experiments</a>
+  <a href="README.md">Workshop notes</a>
+  <a href="TheCostOfRemembering.lean">Lean proof</a>
+  <span>Workshop 41 · Offline</span>
+</nav>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const alphabet = "ABCDEFGH";
+const sides = ["left", "right"];
+let ids, seen, next;
+
+function render() {
+  const differences = ids.filter(id => seen.left.has(id) !== seen.right.has(id));
+  for (const side of sides) {
+    const history = seen[side], repeat = history.has(next);
+    for (const id of ids) $(side+"-"+id).setAttribute("aria-pressed", String(history.has(id)));
+    $(side+"Count").textContent = history.size+" seen";
+    $(side+"Answer").textContent = repeat ? "Decline" : "Charge";
+    $(side+"Reason").textContent = next + (repeat ? " repeats" : " is new") + " on the " + side;
+    $(side+"Result").dataset.charge = String(!repeat);
+  }
+  for (const id of ids) $("next-"+id).setAttribute("aria-pressed", String(next === id));
+  $("find").disabled = !differences.length;
+  $("find").onclick = () => {
+    next = differences[(differences.indexOf(next)+1) % differences.length];
+    render();
+  };
+  const equalCounts = seen.left.size === seen.right.size;
+  let verdict, finding;
+  if (!differences.length) {
+    verdict = "Yes, same set";
+    finding = "Both histories contain exactly the same IDs. Every next offer gets the same answer on both sides. Change a card on just one side to separate them.";
+  } else if (differences.includes(next)) {
+    verdict = "Two states needed";
+    finding = (equalCounts ? "The counts match, but " : "Here ") + next + " appears only on the " +
+      (seen.left.has(next) ? "left" : "right") + ". The same input requires two different answers. A listener in one state couldn’t give both.";
+  } else {
+    verdict = "Still two states";
+    finding = "Both sides " + (seen.left.has(next) ? "decline " : "charge ") + next +
+      ". Another ID appears on just one side. Try “Find a difference” to see which offer forces different answers.";
+  }
+  $("verdict").textContent = verdict;
+  $("finding").textContent = finding;
+}
+
+function setSize(n) {
+  ids = Array.from(alphabet.slice(0,n));
+  if (!ids.includes(next)) next = ids[0];
+  for (const side of sides) {
+    for (const id of seen[side]) if (!ids.includes(id)) seen[side].delete(id);
+  }
+  for (const group of [...sides,"next"]) {
+    const rack = $(group);
+    rack.replaceChildren();
+    rack.style.setProperty("--cols", n > 4 ? Math.ceil(n/2) : n);
+    for (const id of ids) {
+      const button = document.createElement("button");
+      button.id = group+"-"+id;
+      button.textContent = id;
+      button.setAttribute("aria-label", group === "next" ? "Offer "+id+" next" : id+" seen on the "+group);
+      button.onclick = () => {
+        if (group === "next") next = id;
+        else if (seen[group].has(id)) seen[group].delete(id);
+        else seen[group].add(id);
+        render();
+      };
+      rack.append(button);
+    }
+  }
+  $("n").textContent = $("bits").textContent = n;
+  $("states").textContent = 2**n;
+  $("less").disabled = n === 1;
+  $("more").disabled = n === alphabet.length;
+  render();
+}
+function reset() {
+  seen = {left:new Set("A"), right:new Set("B")};
+  next = "A";
+  setSize(4);
+}
+$("reset").onclick = reset;
+$("less").onclick = () => setSize(ids.length-1);
+$("more").onclick = () => setSize(ids.length+1);
+reset();
+document.querySelector(".lab").hidden = false;
+</script>
+</body>
+</html>
