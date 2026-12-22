@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lawmarker · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf8ef;--ink:#153a32;--muted:#456059;--teal:#146856;--rule:#cfd9cb;--orange:#9b411a;--warm:#fbe2c9;--pale:#e4efe5}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.48 system-ui,sans-serif}
+main{width:min(100% - 36px,950px);margin:24px auto 38px}
+header,footer,.title,.row,.group,.legend,.legend span,.actionbar{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+header,footer,.title,.actionbar{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #bccdc3}
+header,.cap,footer{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}
+footer{border-top:1px solid #bccdc3;padding-top:15px;margin-top:23px;color:var(--muted);font-size:11px}
+footer a{color:var(--teal);text-underline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font:400 30px/1.12 Georgia,serif;letter-spacing:-.033em}
+h1{font-size:clamp(43px,6vw,66px);letter-spacing:-.048em;margin:22px 0 10px}
+.intro{max-width:76ch;color:var(--muted);font-size:17px}
+button,select{cursor:pointer;font:600 14px system-ui,sans-serif;color:var(--ink);border-radius:9px;background:#fffef9;border:1px solid #b9cbbb;min-height:42px;padding:8px 12px}
+button[aria-pressed=true]{background:var(--ink);color:#fffef9;border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#reset{min-height:36px;padding:5px 11px}
+.actionbar{margin:21px 0 14px}.group{gap:6px}
+.actionbar label{font-size:14px;font-weight:650}
+select{min-width:70px;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums}
+.panel{padding:20px 23px;border:1px solid var(--rule);border-radius:17px;background:#fffef9}
+.title .cap{color:var(--teal)}.legend{color:var(--muted);font-size:13px;gap:14px}
+.legend span{gap:6px}.key{display:inline-block;width:22px;background:var(--teal);height:4px;border-radius:4px}
+.key.frozen{background:none;height:0;border:0;border-top:2px dashed #986b52;border-radius:0}
+.key.point{height:12px;width:12px;border-radius:50%;background:#f8a675;border:2px solid #883915}
+#plot{display:block;width:100%;height:186px;margin:4px 0 6px;overflow:visible}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 4px;text-align:center}
+th:first-child{width:25%;text-align:left;font-weight:550}
+thead th:first-child{font-weight:700}
+thead button{width:100%;font-size:15px}
+td select{width:min(100%,115px)}
+tbody tr:nth-child(n+3){border-top:1px solid #e2e7de}
+tbody td.selected{background:#f4f4eb}
+td b{display:inline-block;padding:2px 10px;border-radius:6px;font-size:14px;font-weight:680}
+.yes{background:var(--pale);color:#175744}.signal{background:var(--warm);color:#793310}
+.no{color:#54655d;font-weight:500}.fail{color:#9d291e;background:#f8e0d9}
+.hint{font-size:14px;color:var(--muted);margin-top:13px}
+#summary{font-weight:600;color:var(--ink)}
+.answers{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:14px 0}
+.answers section{padding:22px;border-radius:17px}
+.answers p{font-size:15px;margin-top:10px}
+.answers h2{margin-top:9px;font-size:clamp(24px,3vw,30px)}
+#finding{color:#fffef6;background:#163d34}
+#finding p{color:#e0ede7}#finding .cap{color:#ffc294}
+#probe{background:#f8e2ca;color:#592e1b}
+#probe .cap{color:#89411d}
+#path{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:13px}
+#path span{padding:6px 8px;font:600 13px/1.35 ui-monospace,monospace;border:1px solid #6f8f83;border-radius:7px;color:#ffc8a8}
+#path span.good{color:#bcf1da}#path span.last{background:#bcebd6;color:#12382d;border-color:#bcebd6}
+details p{margin-top:12px;color:var(--muted);max-width:83ch}details strong{color:var(--ink)}summary{cursor:pointer;font-weight:670}
+@media(max-width:700px){
+ main{width:calc(100% - 24px);margin-top:14px}
+ header,footer,.cap{font-size:10px;letter-spacing:.06em}.row{gap:8px}
+ h1{margin-top:17px}.intro{font-size:16px}.actionbar{margin-top:15px}
+ .panel,.answers section{padding:15px}.answers{grid-template-columns:1fr}
+ .title{gap:7px}.legend{gap:10px;font-size:12px}
+ .group button{padding:7px 10px;font-size:13px}
+ #plot{height:150px}table{font-size:13px}
+ th,td{padding:5px 2px}th:first-child{width:30%;line-height:1.2}
+ td select,thead button{min-width:0;padding:6px 4px}
+ thead button{font-size:13px}td b{font-size:13px;padding:3px 6px}
+ .hint{font-size:13px}
+}
+@media(max-width:370px){.panel{padding:10px}.group button{padding:7px}.legend{gap:7px;font-size:11px}td b{font-size:12px;padding:2px 3px}}
+@media print{body{background:white}main{margin:0 auto}#reset,.group{display:none}header{padding-bottom:6px}h1{font-size:34px;margin:8px 0}.intro,.answers p{font-size:13px}.panel,.answers section{padding:10px}.actionbar{margin:5px 0}#plot{height:130px}th,td{padding:2px}button,select{min-height:0;padding:3px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.answers{grid-template-columns:1fr 1fr;break-inside:avoid}details,footer{display:none}}
+#editor{margin-bottom:14px}
+#editor h2{margin:6px 0 8px;font-size:clamp(23px,3vw,29px)}
+#editor .cap{color:var(--teal)}
+#editor p{max-width:84ch;color:var(--muted);font-size:15px}
+#editor #impact{color:var(--ink);font-weight:700;margin:14px 0 4px}
+#tags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#tags label{font-size:14px;font-weight:600;display:grid;gap:6px;min-width:0}
+#tags select{width:100%;min-width:0}
+#tags label:has(:disabled){opacity:.48}
+@media(max-width:610px){#tags{grid-template-columns:1fr;gap:7px}#tags label{grid-template-columns:1fr 1.4fr;align-items:center}#editor p{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><svg width="31" height="32" viewBox="0 0 40 42" aria-hidden="true"><path fill="#ec8856" d="M20 13C5 4-9 30 20 40C48 32 35 4 20 13Z"/><path d="M20 13Q31 19 22 36" fill="none" stroke="#ad4b31" stroke-width="1.6"/><path fill="#34745d" d="M20 12Q16 0 3 2Q8 13 20 12M21 11Q23 0 34 0Q32 8 21 11"/></svg>Lean PEACHES · Workshop 37</div><button id="reset">Reset</button></header>
+<h1>The Lawmarker</h1>
+<p class="intro">Can every action pass both today’s rule and yesterday’s while some fail the original? An action passes when its value is at or below the cap. Keep a copy of the original cap and follow the line.</p>
+<noscript>This experiment needs JavaScript to compare the rules.</noscript>
+<div class="actionbar">
+<div class="group" role="group" aria-label="Load a history">
+<button data-preset="0">Slow drift</button><button data-preset="1">Widen only</button><button data-preset="2">Reversal</button><button data-preset="3">Out of bounds</button>
+</div>
+<label class="row">Original cap <select id="base"></select></label>
+</div>
+<section class="panel" aria-label="Edit three decisions">
+<div class="title"><div class="cap">Three decisions</div><div class="legend"><span><i class="key frozen"></i>Original cap</span><span><i class="key"></i>Live cap</span><span><i class="key point"></i>Action</span></div></div>
+<svg id="plot" role="img" aria-label="Three steps comparing caps and actions"></svg>
+<table aria-label="Decisions and test results">
+<thead><tr><th scope="col">Inspect</th><th scope="col"><button data-date="0">Day 1</button></th><th scope="col"><button data-date="1">Day 2</button></th><th scope="col"><button data-date="2">Day 3</button></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="hint"><span id="summary"></span> A benefit means the live rule allows an action the original rule would reject. Select a day to replay that action through the earlier rules.</p>
+</section>
+<div class="answers" aria-live="polite" aria-atomic="true">
+<section id="finding">
+<div class="cap" id="which"></div><h2 id="verdict"></h2><div id="path"></div><p id="explain"></p>
+</section>
+<section id="probe">
+<div class="cap">One test for widening</div>
+<h2 id="question"></h2><p id="answer"></p><p id="limit"></p>
+</section>
+</div>
+<section id="editor" class="panel">
+<div class="cap">Replay without the applicant’s edits</div>
+<h2 id="who"></h2>
+<p>Choose who wrote each cap. Skip the applicant’s edits and replay everyone else’s exact caps in order. Keep the selected action fixed.</p>
+<div id="tags">
+<label>Day 1<select id="a0"><option>Other</option><option>Applicant</option></select></label>
+<label>Day 2<select id="a1"><option>Other</option><option>Applicant</option></select></label>
+<label>Day 3<select id="a2"><option>Other</option><option>Applicant</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true"><p id="impact"></p><p id="log"></p></div>
+</section>
+<details class="panel"><summary>How to tell a moving line from a changed verdict</summary>
+<p><strong>Slow drift.</strong> Check each action against the immediately preceding cap. On day 1 that is the original cap. Every check passes, yet later actions exceed the original cap. Comparing only adjacent days can miss the accumulated change.</p>
+<p><strong>Widen only.</strong> The smallest integer beyond the original cap detects every widening on the day you test it. For example, caps 6 and 8 both accept 6, but only one accepts 7. If changes can be temporary, a test on the last day can miss earlier widening.</p>
+<p><strong>Reversal.</strong> Hold the selected action fixed. Starting from the original cap, look for a change from rejection to acceptance after which the action stays accepted through the selected day. The highlighted step is the last such change for an action that benefited.</p>
+<p><strong>Who wrote it?</strong> Reset and change only day 3 from Other to Applicant. Day 2 first lets 7 through. Day 3 keeps it allowed. The author of day 3 still decides whether 7 passes the replay. Each edit sets an absolute cap, even when the verdict repeats. This comparison assumes the other writers would submit those same edits.</p>
+<p><strong>Scope.</strong> The experiment compares one fixed meaning of an action across integer caps from 0 through 10. The original cap is a chosen reference. To establish who moved the line, whether the change was authorized or what anyone intended, you need other evidence.</p>
+</details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop notes</a><a href="Lawmarker.lean">Lean proof</a><span>Christopher D. Pang with Hearthline</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const days=[0,1,2], controls=['base','c0','c1','c2','x0','x1','x2'];
+const presets=[[5,6,7,8,5,6,7],[5,6,8,7,4,5,5],[5,8,5,8,5,5,7],[5,6,7,8,6,8,9]];
+const rowNames=['Live cap','Action','Passes live cap','Passes prior cap','Wider than original','Benefits'];
+const codes=['c','x','live','prior','wider','benefit'];
+let selected=2;
+rowNames.forEach((name,r)=>{
+  const row=$('rows').insertRow(), th=document.createElement('th');
+  th.scope='row';th.textContent=name;row.appendChild(th);
+  for(const i of days){
+    const cell=row.insertCell();
+    const node=document.createElement(r<2?'select':'b');
+    node.id=codes[r]+i;
+    if(r<2)node.setAttribute('aria-label',name+' on day '+(i+1));
+    cell.append(node);
+  }
+});
+for(const id of controls){
+  for(let x=0;x<=10;x++) $(id).add(new Option(x,x));
+  $(id).addEventListener('change',()=>{
+    if(id!=='base')selected=Number(id[1]);
+    render();
+  });
+}
+function load(n){
+  controls.forEach((id,i)=>$(id).value=presets[n][i]);
+  days.forEach(i=>$('a'+i).selectedIndex=Number(i===1));
+  selected=2;render();
+}
+const dateButtons=[...document.querySelectorAll('[data-date]')];
+const presetButtons=[...document.querySelectorAll('[data-preset]')];
+dateButtons.forEach((btn,i)=>btn.onclick=()=>{selected=i;render()});
+presetButtons.forEach((btn,i)=>btn.onclick=()=>load(i));
+$('reset').onclick=()=>load(0);
+const vals=()=>controls.map(id=>Number($(id).value));
+function draw(){
+  const svg=$('plot'), w=svg.clientWidth,h=svg.clientHeight;
+  const heads=[...document.querySelectorAll('thead th')],left=heads[0].getBoundingClientRect().width;
+  const dx=(w-left)/3, middle=i=>left+dx*(i+.5), y=v=>h-14-(h-32)*v/10;
+  const [b,...rest]=vals(), caps=rest.slice(0,3), xs=rest.slice(3);
+  let s='<rect x="'+(left+dx*selected+1)+'" width="'+(dx-2)+'" height="'+h+'" fill="#f2f3e9" rx="10"/>';
+  for(let k=0;k<=10;k+=2){
+    s+='<path d="M30 '+y(k)+'H'+w+'" stroke="#dee4dc"/><text x="19" y="'+(y(k)+4)+'" text-anchor="end" fill="#536d62" font-size="12">'+k+'</text>';
+  }
+  const steps=caps.map((v,i)=>'V'+y(v)+'H'+(left+dx*(i+1)-2)).join('');
+  s+='<path d="M30 '+y(b)+'H'+(left-2)+steps+'" stroke="#146856" stroke-width="3.5" stroke-linejoin="round" fill="none"/>';
+  s+='<path d="M30 '+y(b)+'H'+w+'" stroke="#9b4c27" stroke-width="2" stroke-dasharray="6 5" fill="none"/>';
+  for(const i of days){
+    s+='<circle cx="'+middle(i)+'" cy="'+y(xs[i])+'" r="8" fill="#f8a675" stroke="#803a18" stroke-width="2"/>';
+  }
+  svg.innerHTML=s;
+  svg.setAttribute('aria-label','Original cap '+b+'. '+days.map(i=>'Day '+(i+1)+' cap '+caps[i]+', action '+xs[i]+'.').join(' '));
+}
+days.forEach(i=>$('a'+i).addEventListener('change',render));
+function render(){
+  const state=vals(), b=state[0],caps=state.slice(1,4),xs=state.slice(4),prior=[b,...caps];
+  const put=(id,text)=>$(id).textContent=text;
+  const result=(id,test,kind)=>{
+    put(id,test?'Yes':'No');$(id).className=kind==='test'?(test?'yes':'fail'):(test?'signal':'no');
+  };
+  const gains=days.map(i=>xs[i]>b && xs[i]<=caps[i]);
+  for(const i of days){
+    result('live'+i,xs[i]<=caps[i],'test');
+    result('prior'+i,xs[i]<=prior[i],'test');
+    result('wider'+i,caps[i]>b);
+    result('benefit'+i,gains[i]);
+    dateButtons[i].setAttribute('aria-pressed',String(selected===i));
+  }
+  for(const tr of $('rows').rows)
+    for(const i of days)tr.cells[i+1].classList.toggle('selected',selected===i);
+  presetButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(presets[i].every((v,j)=>v===state[j]))));
+  const affected=days.filter(i=>gains[i]).map(i=>i+1);
+  put('summary',affected.length===0?'No action benefits.':affected.length===1?'Only day '+affected[0]+' benefits.':affected.length===2?'Days '+affected.join(' and ')+' benefit.':'All three days benefit.');
+  const d=selected+1,x=xs[selected],cap=caps[selected],benefit=gains[selected];
+  let last=0;
+  for(let i=1;i<=d;i++)if(prior[i-1]<x && x<=prior[i])last=i;
+  put('which','Day '+d+' · Replay action '+x);
+  $('path').replaceChildren();
+  for(let i=0;i<=d;i++){
+    const badge=document.createElement('span'), pass=x<=prior[i];
+    badge.textContent=(i===0?'Original':'D'+i)+' '+(pass?'✓':'×');
+    const title=(i===0?'Original rule':'Day '+i)+' · Cap '+prior[i]+(pass?' accepts ':' rejects ')+x;
+    badge.title=title;badge.setAttribute('aria-label',title);badge.setAttribute('role','img');
+    badge.className=(pass?'good':'')+(benefit&&last===i?' last':'');
+    $('path').appendChild(badge);
+  }
+  $('path').dataset.change=benefit?String(last):'';
+  if(benefit){
+    put('verdict','Day '+last+' made '+x+' possible.');
+    put('explain','The cap moved from '+prior[last-1]+' to '+prior[last]+'. '+(last===d?'That change lets this action pass today.':'This action stayed allowed through day '+d+'.')+' The original cap of '+b+' rejects it.');
+  }else if(x>cap){
+    put('verdict','The live rule rejects '+x+'.');
+    put('explain','Day '+d+' has a cap of '+cap+'. '+(x<=b?'The original rule would have allowed this action.':'The original rule also rejects this action.')+' There is no benefit.');
+  }else{
+    put('verdict','The original rule allows '+x+'.');
+    put('explain','Both the original cap of '+b+' and today’s cap of '+cap+' admit this action.'+(cap>b?' The line moved outward without changing this verdict.':' This action needed no widening.'));
+  }
+  if(b===10){
+    put('question','The original cap is maximal.');
+    put('answer','Every cap is at most 10, so widening is impossible in this experiment.');
+    put('limit','No probe is needed for this question.');
+  }else{
+    put('question','Would '+(b+1)+' pass on day '+d+'?');
+    put('answer',(cap>b?'Yes. The live cap exceeds ':'No. The live cap is at most ')+b+'. For integer caps, testing '+(b+1)+' detects any widening relative to '+b+'.');
+    put('limit',b===9?'Here 10 is the only action above the original cap.': 'A yes alone cannot settle action '+(b+2)+'. Caps '+(b+1)+' and '+(b+2)+' both pass the test but disagree about that action.');
+  }
+  put('who','Did their edits let action '+x+' pass on day '+d+'?');
+  let shadow=b, first=0;
+  days.forEach(i=>{
+    const tag=$('a'+i); tag.disabled=i>selected;
+    if(i>selected)return;
+    if(tag.selectedIndex===0)shadow=caps[i];
+    if(!first && (x<=caps[i])!==(x<=b)) first=i+1;
+  });
+  const mattered=x<=cap && x>shadow;
+  $('impact').dataset.gain=String(Number(mattered));
+  put('impact',(mattered?'Yes. ':'No. ')+(x<=cap?'The live rule accepts ':'The live rule rejects ')+x+'. The replay cap is '+shadow+', so the replay '+(x<=shadow?'accepts ':'rejects ')+x+'.');
+  const labels=days.filter(i=>x<=cap && first && i+1>=first && i<=selected).map(i=>i+1);
+  $('log').dataset.labels=labels.join(',');
+  put('log',labels.length ? 'To answer for every possible assignment of writers, record who wrote '+(labels.length===1?'day '+d:'each edit from day '+first+' through day '+d)+'. That includes edits that repeat a verdict.' :
+    (x>cap?'The action failed the live test, so it cannot owe a pass to anyone.':'This action passed every version. Any assignment of writers gives the same answer.'));
+  draw();
+}
+load(0);
+window.addEventListener('resize',draw);
+window.addEventListener('beforeprint',draw);
+</script>
+</body>
+</html>
