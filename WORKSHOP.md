@@ -35,6 +35,14 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Truthful Cherry-Picker
+
+In [Workshop 35](examples/cherry-picker/index.html), A passes and B fails. Keep those rows public and withhold C and D. Save **Failures mod 2**. Change C and D from two passes to two failures. The same report and saved bit fit both histories, yet the reported rate goes from an understatement to an overstatement.
+
+Switch to **Failures mod 3**. Now flip just one of the two withheld results. The reviewer knows exactly how many failures are missing. Can they name the trial?
+
+[Why three values are necessary](examples/cherry-picker/README.md) · [Lean proof](examples/cherry-picker/CherryPicker.lean) · [Four-trial example](examples/cherry-picker/Demo.lean) · [Replay](examples/cherry-picker/README.md#replay)
+
 ## The warning bit
 
 Start with nineteen runs and a promise to identify up to nine changes. [Flip all nineteen](examples/warning-bit/index.html). The complement of every legal answer now needs the common warning. The tenth change takes the width from eighteen bits to nineteen.
@@ -253,6 +261,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 35](examples/cherry-picker/README.md#replay), run `sha256sum -c checkpoints/cherry-picker.sources.sha256` and `sh examples/cherry-picker/check.sh` from the repository root. Run `python3 -B examples/cherry-picker/controls.py` for an independent finite check.
 
 For [Workshop 33](examples/missing-peach/README.md#reproduce), run `sha256sum -c checkpoints/missing-peach.sources.sha256` from the repository root. Run `sh examples/missing-peach/check.sh` to build and audit the standalone Lean 4.24.0 project.
 
