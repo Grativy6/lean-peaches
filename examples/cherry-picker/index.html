@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Truthful Cherry-Picker · Workshop 35 · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183931;--pine:#0a6559;--rust:#99391e;--line:#c7d2c8;--soft:#49615c;--paper:#fffefa;--mint:#deefe6;--peach:#f9e3d5}
+body{margin:0;background:#f6f4eb;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 36px,930px);margin:24px auto 50px}
+a{color:var(--pine);text-underline-offset:3px}
+header,footer,.line,.modes,.verdicts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1px solid #a4b6ae;padding-bottom:15px}
+header a{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;font-weight:750}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.04em}
+h1{font-size:clamp(38px,6.7vw,64px);margin:24px 0 12px}
+h2{font-size:clamp(26px,4vw,32px)}
+.lead{max-width:74ch;color:var(--soft);font-size:17px}
+.eyebrow{font:700 12px/1.35 ui-monospace,monospace;color:var(--pine);letter-spacing:.08em;text-transform:uppercase}
+button{font:inherit;font-size:15px;padding:9px 14px;border:1px solid #adbbb0;border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;margin-top:18px;padding:clamp(15px,3vw,24px)}
+.sub{margin-top:7px;color:var(--soft);font-size:15px}
+.trials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.trial{text-align:center}
+.outcome{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;background:var(--mint);color:#104c42;border-color:transparent;padding:14px 6px;font-weight:650}
+.outcome.fail{background:var(--peach);color:#832f1c}
+.outcome b{font:400 28px/1 Georgia,serif}
+.trial label{display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;font-size:14px;cursor:pointer}
+input{width:18px;height:18px;accent-color:var(--pine);margin:0}
+.trial label:has(:disabled){color:var(--soft);cursor:default}
+.modes{gap:7px;margin-top:15px}
+.modes button{font-weight:600}
+.rates{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;gap:12px;flex-wrap:wrap}
+.rate{font-variant-numeric:tabular-nums;font-weight:650}
+.stamp{background:#112e31;color:#f9f6e8;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-radius:11px;margin:14px 0;gap:12px}
+.stamp .eyebrow{display:block;color:#a7dcd1;font-size:11px;margin-bottom:4px}
+#published{font:500 17px/1.4 ui-monospace,monospace;letter-spacing:.02em}
+#tag{font-weight:650;color:#ffd1ac}
+.verdicts{align-items:stretch;gap:12px}
+.verdicts p{flex:1 1 180px;color:var(--soft);font-size:14px}
+.verdicts strong{display:block;font:400 26px/1.25 Georgia,serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:650;margin:20px 0 7px}
+th,td{text-align:right;border-top:1px solid #dce2d9;padding:9px 4px}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-family:ui-monospace,monospace}
+#explain{color:var(--soft);margin-top:12px}
+details{margin:20px 0 24px}summary{cursor:pointer;font-weight:650;color:var(--pine)}
+details p{margin-top:9px;max-width:78ch}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:620px){.trials{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}main{width:calc(100% - 24px);margin-top:16px}header{gap:5px}.eyebrow{font-size:11px}.modes button{flex:1 1 auto;font-size:14px;padding:8px}th,td{font-size:13px}#published{font-size:15px}.verdicts p{flex-basis:120px}.verdicts strong{font-size:22px}#reset{font-size:14px;padding:7px 11px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../index.html"><svg width="36" height="34" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean PEACHES</a><span class="eyebrow">Workshop 35 · Selective reporting</span></header>
+<h1>The Truthful Cherry-Picker</h1>
+<p class="lead">Four trials ran. A passed and B failed. With C and D withheld, the report says 50%. Change the results of C and D. Can the reviewer tell which way the omissions moved the rate?</p>
+<section class="panel" aria-labelledby="one">
+<div class="line"><h2 id="one">The full experiment</h2><button id="reset" type="button">Reset</button></div>
+<p class="sub">Select an outcome to flip it. Withhold up to two results. Every published outcome stays true.</p>
+<div class="trials" id="trials"></div>
+<div class="rates"><span>Actual pass rate　<span class="rate" id="full"></span></span><span>Published pass rate　<span class="rate" id="reported"></span></span></div>
+</section>
+<section class="panel" aria-labelledby="two">
+<h2 id="two">What can the reviewer prove?</h2>
+<p class="sub">Choose what an independent observer saves from all four trials before the reporter picks any rows.</p>
+<div class="modes" role="group" aria-label="Record saved before selection">
+<button type="button" data-d="1">Nothing</button>
+<button type="button" data-d="2">Failures mod 2</button>
+<button type="button" data-d="3">Failures mod 3</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="stamp">
+<div><span class="eyebrow">Published rows</span><span id="published"></span></div>
+<div><span class="eyebrow">Saved record</span><span id="tag"></span></div>
+</div>
+<div class="verdicts">
+<p>Was any failure hidden?<strong id="hidden"></strong></p>
+<p>Did the pass rate rise?<strong id="up"></strong></p>
+</div>
+<table>
+<caption id="count"></caption>
+<thead><tr><th scope="col">Withheld results</th><th scope="col">Full rate</th><th scope="col">Hidden failures</th></tr></thead>
+<tbody id="cases"></tbody>
+</table>
+<p id="explain"></p>
+</div>
+</section>
+<details><summary>Why does the remainder work?</summary>
+<p>The observer saves the remainder after dividing the total failures by three. Subtract the visible failures and take the remainder again. With at most two omissions the result is exactly the number of hidden failures.</p>
+<p>Try hiding one pass and one failure while the report stays at 50%. The reviewer can recover the count with three record values, even when two different assignments of C and D still fit.</p>
+<p>Two values can never cover every report here. Start with four passes, then fail A, then fail B as well. Pick any two of these batches and hide just the slots where they differ. Both publish the same rows. Only the batch with more failures has an inflated rate. All three batches therefore need distinct records.</p>
+<p>A higher rate alone cannot establish intent. A separate theorem asks whether a fixed rule would withhold a failure and publish a pass in the same circumstances.</p>
+</details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Argument and replay</a><a href="CherryPicker.lean">Lean proof</a><span>Christopher D. Pang with Hearthline</span></footer>
+</main>
+<script>
+"use strict";
+const names = ["A","B","C","D"];
+const el = id => document.getElementById(id);
+const word = b => b ? "Pass" : "Fail";
+const percent = (a,b) => (100*a/b).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+const verdict = list => list.every(Boolean) ? "Yes" : list.some(Boolean) ? "Undetermined" : "No";
+let actual, withheld, d;
+const trialButtons = [], boxes = [];
+names.forEach((id,i) => {
+  const cell = document.createElement("div");
+  cell.className = "trial";
+  const result = document.createElement("button");
+  result.type = "button";
+  result.addEventListener("click", () => {actual[i]=!actual[i]; render();});
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.setAttribute("aria-label","Withhold trial "+id);
+  box.addEventListener("change", () => {withheld[i]=box.checked; render();});
+  const label = document.createElement("label");
+  label.append(box,"Withhold");
+  cell.append(result,label);
+  el("trials").append(cell);
+  trialButtons.push(result);
+  boxes.push(box);
+});
+const controls = Array.from(document.querySelectorAll("[data-d]"));
+controls.forEach(button => button.addEventListener("click", () => {
+  d=Number(button.dataset.d);
+  render();
+}));
+function review(report, mod, saved) {
+  const fits = [];
+  const shown = report.filter(v => v !== null);
+  const visiblePass = shown.filter(Boolean).length;
+  for (let bits=0;bits<16;bits++) {
+    const row=names.map((_,i) => Boolean(bits & (1<<i)));
+    if (!report.every((v,i) => v === null || v === row[i])) continue;
+    const pass=row.filter(Boolean).length;
+    if ((4-pass)%mod !== saved) continue;
+    const omitted=names.flatMap((id,i) => report[i] === null ? [id+" "+word(row[i])] : []);
+    const failures=4-pass-(shown.length-visiblePass);
+    fits.push({omitted,pass,failures,up:4*visiblePass>pass*shown.length});
+  }
+  return fits.sort((a,b) => b.pass-a.pass);
+}
+function render() {
+  const gaps=withheld.filter(Boolean).length;
+  const report=actual.map((v,i) => withheld[i] ? null : v);
+  const totalPass=actual.filter(Boolean).length;
+  const shownPass=report.filter(Boolean).length;
+  const saved=(4-totalPass)%d;
+  const fits=review(report,d,saved);
+  trialButtons.forEach((btn,i) => {
+    btn.className="outcome"+(actual[i] ? "" : " fail");
+    btn.setAttribute("aria-label","Trial "+names[i]+", "+word(actual[i])+". Flip outcome.");
+    const letter=document.createElement("b");
+    letter.textContent=names[i];
+    btn.replaceChildren(letter,word(actual[i]));
+    boxes[i].checked=withheld[i];
+    boxes[i].disabled=gaps===2 && !withheld[i];
+  });
+  controls.forEach(b => b.setAttribute("aria-pressed",String(Number(b.dataset.d)===d)));
+  el("full").textContent=percent(totalPass,4);
+  el("reported").textContent=percent(shownPass,4-gaps);
+  el("published").textContent=report.map((v,i) => names[i]+" "+(v===null?"—":word(v))).join(" · ");
+  el("tag").textContent=d===1?"None":saved+" (mod "+d+")";
+  el("hidden").textContent=verdict(fits.map(c => c.failures>0));
+  el("up").textContent=verdict(fits.map(c => c.up));
+  el("count").textContent=fits.length===1?"1 batch fits the evidence":fits.length+" batches fit the evidence";
+  el("cases").replaceChildren(...fits.map(c => {
+    const row=document.createElement("tr");
+    for (const t of [c.omitted.join(", ") || "None",percent(c.pass,4),c.failures]) {
+      const td=document.createElement("td");
+      td.textContent=t;
+      row.append(td);
+    }
+    return row;
+  }));
+  const visibleFailures=4-gaps-shownPass;
+  let note;
+  if (!gaps) note="All results are visible. The two rates must agree.";
+  else if (d===1) note="Every assignment of the withheld outcomes fits the report.";
+  else if (d===2 && new Set(fits.map(c=>c.failures)).size>1)
+    note="Zero and two hidden failures give the same parity. The reviewer cannot distinguish them.";
+  else {
+    const n=((saved-visibleFailures)%d+d)%d;
+    note="Hidden failures = ("+saved+" − "+visibleFailures+") mod "+d+" = "+n+".";
+    if (fits.length>1) note+=" Both assignments give the same count.";
+  }
+  el("explain").textContent=note;
+}
+function reset() {
+  actual=[true,false,true,true];
+  withheld=[false,false,true,true];
+  d=1;
+  render();
+}
+el("reset").addEventListener("click",reset);
+reset();
+</script>
+</body>
+</html>

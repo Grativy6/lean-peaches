@@ -12,6 +12,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Can a true report inflate the pass rate?
+
+Four trials ran. The published rows show one pass and one failure. [Change the two withheld outcomes](examples/cherry-picker/index.html) while the published rate stays at 50%. What would a reviewer have to save before anyone chose the rows?
+
+[Workshop 35](examples/cherry-picker/README.md) proves the minimum number of record values and classifies every scheme at that minimum. A separate test asks whether a reporting rule would treat a pass and a failure differently in the same circumstances.
+
 ## When does a warning need its own bit?
 
 At seventeen runs, a report can name any subset of up to eight swaps in sixteen bits. What if a ninth run changes? [Flip all seventeen](examples/warning-bit/eight/index.html) and watch the warning take the first label that no longer fits.
@@ -105,10 +111,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 34 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 35 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The Truthful Cherry-Picker](examples/cherry-picker/README.md) | [Compare four trials](examples/cherry-picker/index.html). Can you detect a hidden failure and tell whether the reported rate rose? |
 | [The warning bit](examples/warning-bit/README.md) | Nine swaps in nineteen runs fill eighteen bits. [Try the next swap](examples/warning-bit/index.html) and see why telling two counts apart is a different task. |
 | [The Missing Peach](examples/missing-peach/README.md) | B and C survived. One bit proves a deletion. [Switch which label disappeared](examples/missing-peach/index.html) and see why that bit can’t name it. |
 | [What Survives Renaming?](examples/what-survives-renaming/README.md) | Reverse the colors at seven vertices. Both pairs move together. [Add one vertex](examples/what-survives-renaming/index.html) and try again. |
@@ -219,6 +226,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 35](examples/cherry-picker/README.md#replay) uses Lean 4.24.0 with Std. Run `sh examples/cherry-picker/check.sh` from the repository root to replay the [proof](examples/cherry-picker/CherryPicker.lean) and four-trial example.
 
 [Workshop 33](examples/missing-peach/README.md#reproduce) has its own Lean 4.24.0 project. Check the [source digests](checkpoints/missing-peach.sources.sha256) and run `sh examples/missing-peach/check.sh` from the repository root.
 
