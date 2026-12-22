@@ -99,10 +99,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 32 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 33 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The Missing Peach](examples/missing-peach/README.md) | B and C survived. One bit proves a deletion. [Switch which label disappeared](examples/missing-peach/index.html) and see why that bit can’t name it. |
 | [What Survives Renaming?](examples/what-survives-renaming/README.md) | Reverse the colors at seven vertices. Both pairs move together. [Add one vertex](examples/what-survives-renaming/index.html) and try again. |
 | [Every sufficient bit](examples/every-sufficient-bit/README.md) | A 1 arrives with a leaf and without one. [Flip the colors](examples/every-sufficient-bit/index.html) and see how the observer can still decide. |
 | [Divide by zero](examples/divide-by-zero/README.md) | [Check the remainder](examples/divide-by-zero/index.html), then follow a proof through three, six and nine dimensions. |
@@ -211,6 +212,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 33](examples/missing-peach/README.md#reproduce) has its own Lean 4.24.0 project. Check the [source digests](checkpoints/missing-peach.sources.sha256) and run `sh examples/missing-peach/check.sh` from the repository root.
 
 From the repository root, run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` to check [Workshop 32](checkpoints/what-survives-renaming.sources.sha256). The [project map](MAP.md) lists earlier manifests for their own revisions.
 

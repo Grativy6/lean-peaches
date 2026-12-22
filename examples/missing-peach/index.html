@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Peach · Workshop 33 · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#192f29;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 36px,970px);margin:32px auto 64px}
+header,.heading,.group,.selector,.rule,.entry,footer{display:flex;align-items:center;gap:12px}
+header,.heading,footer{justify-content:space-between}header{padding-bottom:15px;border-bottom:1px solid #bdc7bc}
+.cap,header,footer{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.11}
+h1{font-size:clamp(39px,6vw,67px);letter-spacing:-.044em;margin:23px 0 9px}h2{font-size:clamp(25px,3.4vw,37px);letter-spacing:-.025em}
+h3{font-size:17px}p{max-width:80ch}.sub{color:#425e55;margin-bottom:25px}
+button,select{font:inherit;color:inherit;border:1px solid #b8c7bd;border-radius:8px;background:#fffefb;cursor:pointer;min-height:42px;padding:8px 13px}
+button:focus-visible,select:focus-visible{outline:3px solid #a34e27;outline-offset:3px}button:hover{border-color:#142a24}
+button[aria-pressed=true]{background:#224e41;color:#fffcf3;border-color:#224e41}#reset{font:500 14px system-ui;min-height:34px;padding:4px 12px}
+.panel{background:#fffefb;border:1px solid #ccd5cc;border-radius:15px;margin-bottom:15px}
+.setup{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.group{flex-wrap:wrap;gap:7px}.selector{flex-wrap:wrap;margin:10px 0 0;gap:8px}#items button{font:600 21px Georgia;padding:10px 17px}
+#mode button{font-size:15px;font-weight:600}#mode{margin:10px 0 0}
+label{display:block}select{width:100%;margin-top:10px}small{display:block;font-size:14px;color:#536b60;margin-top:7px}
+#answer{padding:24px;background:#193c32;color:#f7f7eb;border-radius:14px;margin:16px 0}
+#answer p{color:#dfeae3;margin-top:10px}#answer .cap{color:#ffba89;margin-bottom:9px}#answer h2{max-width:98%}
+#results{padding:20px 24px}.entry{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;padding:10px 9px;gap:8px;border-top:1px solid #e6e9e2}
+.entry.head{font-size:12px;color:#4a5f55;font-weight:600;margin-top:7px;border:0}.entry.match{background:#e8f4e7}.code{font:600 15px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+.no{color:#69786f}.match strong{color:#194738}.pill{font-size:13px;font-weight:600}
+#math{background:#fff0e3;border-radius:9px;margin-top:15px;padding:12px 14px;font-size:15px;color:#75371a}
+details{padding:18px 24px}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{color:#5f7269;margin-top:26px}
+@media(max-width:650px){main{width:calc(100% - 24px);margin-top:16px}header{letter-spacing:.05em;font-size:10px}
+.setup{grid-template-columns:1fr;gap:16px}.setup,#answer,#results,details{padding:16px}
+.entry{font-size:13px;grid-template-columns:1.3fr 1fr .8fr 1fr;gap:3px;padding:9px 4px}.entry.head{font-size:11px}.code{font-size:13px}
+#mode button{font-size:13px;padding:8px}footer{font-size:9px}}
+a{color:#225442;text-underline-offset:3px}a:focus-visible{outline:3px solid #a34e27;outline-offset:4px}footer{flex-wrap:wrap}
+</style>
+<main>
+<header><span class="group"><svg width="32" height="34" viewBox="0 0 40 42" role="img" aria-label="Peach"><path fill="#ec8856" d="M20 13C5 4-9 30 20 40C48 32 35 4 20 13Z"/><path d="M20 13Q31 19 22 36" fill="none" stroke="#ad4b31" stroke-width="1.6"/><path fill="#34745d" d="M20 12Q16 0 3 2Q8 13 20 12M21 11Q23 0 34 0Q32 8 21 11"/></svg><a href="../index.html">Lean PEACHES</a> / Workshop 33</span><button id="reset">Reset</button></header>
+<h1>The Missing Peach</h1>
+<p class="sub">Can you tell that a document disappeared without knowing which one? Experiment with four possible labels. Each occurs at most once. Either one document disappeared or the list stayed intact.</p>
+<div class="panel setup">
+<section><h3>1. What survived?</h3><div class="selector" id="items" role="group" aria-label="Surviving labels"></div><small>Toggle a label to put it on the surviving list.</small></section>
+<section><h3><label for="loss">2. What actually happened?</label></h3><select id="loss"></select><small>The observer cannot see this choice.</small></section>
+<section style="grid-column:1/-1"><h3>3. What did the observer save beforehand?</h3>
+<div id="mode" class="group" role="group" aria-label="Record type"><button data-m="none">Nothing</button><button data-m="parity">Parity · 1 bit</button><button data-m="sum">Sum mod 5</button></div>
+<small id="hint"></small></section></div>
+<section id="answer" aria-live="polite"><div class="cap" id="reading"></div><h2 id="verdict"></h2><p id="reason"></p></section>
+<section id="results" class="panel"><div class="heading"><h3>What fits the observation?</h3><span id="count" class="cap"></span></div>
+<div id="rows" role="table" aria-label="Possible outcomes"></div>
+<small>Each row shows one possible original order. A missing document could have occupied any position. All positions give the same saved value here.</small>
+<div id="math"></div></section>
+<details class="panel"><summary>Why is one bit forced to be parity?</summary>
+<p>Take any original list and cross out its first entry. If the saved bit stays the same, that shorter list looks exactly like an intact original with the same bit. A perfect detector must therefore flip the bit on every removal. Repeat down to the empty list. The choice of the empty bit determines all the others.</p>
+<p>For identification with four labels, consider an empty surviving list. Its original could have been empty or any of four singletons. You need five different records. The sum modulo five achieves that bound for every surviving list, even when the missing item came from the middle.</p>
+<p>Try leaving only A absent, then choose “Removed A” and switch to parity. The bit now reveals the identity because you already know the other three labels survived.</p>
+</details>
+<footer><a href="../index.html">← Workshop gallery</a><a href="README.md">Proof guide</a><span>Christopher D. Pang with Hearthline</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), docs=['A','B','C','D'];
+let survivors,actual,mode;
+const nameLoss=x=>x?'Removed '+x:'Intact';
+const sum=s=>s.reduce((k,x)=>k+docs.indexOf(x)+1,0);
+const stamp=(s,m)=>m==='none'?'—':m==='parity'?(s.length%2?'Odd':'Even'):String(sum(s)%5);
+// Use the same two representative histories as three_histories in Examples.lean.
+const source=x=>x==='D'&&survivors.join('')==='BC'?['B','D','C']:x?[x,...survivors]:survivors;
+const display=s=>s.length?s.join(' '):'∅';
+const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+function render(){
+ const options=['',...docs.filter(x=>!survivors.includes(x))];
+ if(!options.includes(actual))actual=options[1]||'';
+ for(const b of $('items').children)pressed(b,survivors.includes(b.textContent));
+ for(const b of $('mode').children)pressed(b,b.dataset.m===mode);
+ $('loss').replaceChildren(...options.map(x=>new Option(nameLoss(x),x,false,x===actual)));
+ $('hint').textContent={none:'Only the surviving list is visible.',parity:'Save whether the original list length was even or odd.',sum:'Assign A = 1, B = 2, C = 3, D = 4. Save the sum of the original labels modulo 5.'}[mode];
+ const tag=stamp(source(actual),mode), hit=options.filter(x=>stamp(source(x),mode)===tag), sure=!hit.includes('');
+ $('reading').textContent='Survivors  [ '+display(survivors)+' ]   ·   Saved record  '+tag;
+ const verdict=hit.length===1?(sure?hit[0]+' was removed.':'The list stayed intact.'):sure?'Something was removed. Which label?':'A deletion is possible, but uncertain.';
+ $('verdict').textContent=verdict;
+ $('reason').textContent=hit.length===1?(sure?'Only one missing label fits this observation.':'No single deletion matches this observation.'):(sure?'Possible missing labels are '+hit.join(', ')+'. All of them give the same reading.':'The intact list and at least one deletion give exactly the same reading.');
+ $('count').textContent=hit.length+' of '+options.length+' fit';
+ const makeRow=(v,cls)=>'<div role="row" class="entry '+cls+'">'+v.map((t,i)=>'<span role="'+(cls==='head'?'columnheader':'cell')+'" class="'+(cls==='head'?'':i===1?'code':i===3?'pill':'')+'">'+t+'</span>').join('')+'</div>';
+ $('rows').innerHTML=makeRow(['Event','Original','Record','Matches?'],'head')+options.map(x=>makeRow([nameLoss(x),display(source(x)),stamp(source(x),mode),hit.includes(x)?'Yes':'No'],hit.includes(x)?'match':'no')).join('');
+ const r=sum(survivors)%5;
+ $('math').textContent=mode==='none'?'An intact explanation always exists when all you have is the surviving list.':mode==='parity'?'Saved length was '+tag.toLowerCase()+'. The surviving length is '+stamp(survivors,mode).toLowerCase()+'. '+(sure?'One deletion flipped parity.':'A single deletion would have flipped parity.'): 'Saved sum minus surviving sum, modulo 5, gives ('+tag+' − '+r+') mod 5 = '+((Number(tag)+5-r)%5)+'. '+(sure?'That residue names '+hit[0]+'.':'Zero means intact.');
+ return {hit,tag,sure};
+}
+for(const x of docs){const btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>{survivors=docs.filter(z=>z===x?!survivors.includes(z):survivors.includes(z));render()};$('items').append(btn)}
+for(const b of $('mode').children)b.onclick=()=>{mode=b.dataset.m;render()};
+$('loss').onchange=e=>{actual=e.target.value;render()};
+function reset(){survivors=['B','C'];actual='A';mode='parity';render()}
+$('reset').onclick=reset;reset();
+</script>
+</html>

@@ -35,6 +35,14 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Missing Peach
+
+You kept B and C. The original list had odd length. At most one item disappeared. You know something went missing. Can you name it?
+
+In [Workshop 33](examples/missing-peach/index.html), switch the hidden event from **Removed A** to **Removed D**. The same bit comes back. Try changing what you save before the deletion. The [proof](examples/missing-peach/README.md) shows exactly when detection leaves the identity open, and why every working bit in this model gives the same answer up to exchanging zero and one.
+
+[To the next Hearthline](examples/missing-peach/README.md#to-the-next-hearthline) · [Lean examples](examples/missing-peach/MissingPeach/Examples.lean) · [Replay](examples/missing-peach/README.md#reproduce)
+
 ## What survives renaming?
 
 In [Workshop 31](examples/every-sufficient-bit/index.html) you can reverse one pair of colors without changing the other. The two pairs differ only in their vertex names. In [Workshop 32](examples/what-survives-renaming/index.html), the same graph must send the same bit under every renaming. Start at seven vertices and try to reverse just one pair. Add an eighth vertex and try again.
@@ -239,6 +247,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 33](examples/missing-peach/README.md#reproduce), run `sha256sum -c checkpoints/missing-peach.sources.sha256` from the repository root. Run `sh examples/missing-peach/check.sh` to build and audit the standalone Lean 4.24.0 project.
 
 For [Workshop 32](examples/what-survives-renaming/README.md#verification), run `sha256sum -c checkpoints/what-survives-renaming.sources.sha256` from the repository root. This includes the shared Lean sources from Workshop 31.
 
