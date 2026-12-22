@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f3e7">
+<title>Closing Time · Lean PEACHES</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f3e7; --ink:#183a34; --soft:#52645b; --line:#d6d1be;
+  --rust:#a73b20; --white:#fffdf5; --green:#185548;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1110px,94vw);margin:auto;padding:20px 0 36px}
+h1,h2,h3,p,figure{margin:0}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{background:none;cursor:pointer;border:0;padding:0;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #2769aa;outline-offset:3px}
+.mark,.mast,.intro,.examples,.setting,.control,.reprint,.rule,.verdict{display:flex;align-items:center}
+.mast,.setting,.reprint{justify-content:space-between;gap:8px}
+.mast{font-size:.91rem;border-bottom:1px solid #b7bfac;padding-bottom:13px}
+.mark{gap:8px}
+.mark strong{font:700 1.18rem var(--serif);letter-spacing:-.03em}
+.mark b{letter-spacing:.05em;font:700 .91rem -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--rust)}
+.credit{color:var(--soft);font-family:var(--serif);font-style:italic;font-size:1.04rem}
+.intro{padding:22px 0;gap:clamp(24px,5vw,90px)}
+h1{font:normal clamp(4rem,7.6vw,6.25rem)/1 var(--serif);letter-spacing:-.063em;flex:none}
+h1 em{color:var(--rust);font-weight:400}
+.intro p{font-size:clamp(.98rem,1.45vw,1.115rem);max-width:55ch;line-height:1.5}
+.examples{gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.eyebrow{font:700 .731rem/1.35 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.examples span{margin-right:6px}
+.examples button{min-height:38px;border-radius:22px;padding:6px 16px;font-size:.9rem;font-weight:500;border:1px solid #a9b5a5;background:#fff9}
+.examples button:hover{border-color:var(--green);background:#edf2e6}
+.examples [aria-pressed=true],.examples [aria-pressed=true]:hover{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.examples .reset{margin-left:auto;border-color:transparent;background:none;display:flex;gap:6px;align-items:center;padding-inline:8px}
+.layout{display:grid;grid-template-columns:1.88fr 1fr;gap:20px}
+.audit,.setup{border-radius:17px;border:1px solid #cfcdb9;background:var(--white);box-shadow:0 3px 0 #5443260a}
+.audit{overflow:hidden}
+.display{
+  position:relative;isolation:isolate;color:var(--white);display:grid;grid-template-columns:1fr 1fr;
+  align-items:end;padding:23px clamp(20px,3vw,50px) 21px;gap:12px;
+  background:radial-gradient(ellipse at 38% 0%,#286355,#0f4339 83%);
+}
+.display:before{content:"";position:absolute;inset:9px;border:1px solid #d0c69455;z-index:-1;border-radius:10px 10px 5px 5px}
+.display:after{content:"";position:absolute;inset:0;z-index:-2;background-image:repeating-linear-gradient(125deg,#fff0 0 2px,#fff1 3px);opacity:.2}
+.display figure{display:flex;align-items:center;gap:9px;flex-direction:column;min-width:0;justify-content:end}
+figcaption{display:flex;align-items:center;gap:7px;font:normal 1.07rem var(--serif)}
+figcaption b{font:700 1.12rem var(--mono);color:#ffd298}
+.book{isolation:isolate;width:min(100%,223px);height:220px;position:relative;filter:drop-shadow(1px 5px 4px #001d1877)}
+.book:before,.receipt{position:absolute;inset:4px 3px 4px;background:#e6dabc;transform:rotate(2deg);z-index:-1}
+.book:before{content:""}
+.receipt{transform:rotate(-2deg);color:#40392a;background:linear-gradient(120deg,#fffef5,#fbf2dc);padding:13px 16px 15px;display:flex;flex-direction:column;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,conic-gradient(from -45deg at bottom,black 90deg,#0000 0) bottom/10px 6px repeat-x}
+.shop{align-self:center;display:flex;gap:5px;align-items:center;font:italic bold 1.28rem/1 var(--serif);letter-spacing:-.03em}
+.slip-label{text-align:center;font-size:.665rem;padding:6px 0;border-bottom:1px dashed #958a71}
+#slips{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:4px 6px}
+#slips span{background:#e8e4ce;padding:2px 3px;font:bold .89rem/1.2 var(--mono);text-align:center;border-radius:3px}
+#slips .copy{box-shadow:inset 0 0 0 1px #b24523;color:var(--rust);background:transparent}
+#slips small{grid-column:1/-1;font:.85rem var(--mono);text-align:center;color:#75644b}
+.slip-total{border-top:1px dashed #958a71;padding-top:6px;font:700 .8rem var(--mono);text-align:center}
+.dial{width:min(100%,222px);height:auto;display:block;filter:drop-shadow(2px 5px 4px #001f1a9a)}
+#needle{transform-origin:120px 120px;transition:transform .48s cubic-bezier(.22,.95,.37,1.18)}
+#numbers{font:700 24px var(--serif)}
+.readout{padding:21px 26px}
+.verdict{align-items:baseline;gap:13px;margin:3px 0 11px}
+.verdict h2{font:normal 2.12rem/1.2 var(--serif);letter-spacing:-.035em;color:var(--rust)}
+.verdict h2[data-kind="Complete"]{color:var(--green)}
+.verdict p{font-size:.966rem}
+.match-grid{display:flex;gap:6px;align-items:stretch}
+.match-grid .rowheads{font-size:.8125rem;color:var(--soft);min-width:105px;flex-shrink:0;justify-items:start}
+.match-grid>div{display:grid;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;gap:5px;min-height:61px}
+.option{flex:1;max-width:74px;background:#f1efe5;color:#60675f;border:1px solid transparent;border-radius:7px;font:400 .94rem var(--mono)}
+.option b{font-size:1.03rem}
+.option.match{background:#dfeade;color:#184d3d;border-color:#4e8162}
+.option.match span{font-weight:700}
+.explain{font-size:.852rem;color:var(--soft);margin-top:11px}
+.setup{display:flex;flex-direction:column}
+.block{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1}
+.block+.block{border-top:1px solid #d8cebb;background:#fff4e5;border-radius:0 0 17px 17px;flex:1.18}
+.block h2{font:normal 1.65rem/1.15 var(--serif);letter-spacing:-.034em}
+.block p,.reprint{font-size:.9rem;color:var(--soft)}
+.block .hint{font-size:.84rem}
+.setting label,.reprint label{font-weight:550;font-size:.948rem;line-height:1.25;color:var(--ink)}
+.setting i{font:italic 1.075rem var(--serif);color:var(--soft)}
+.control{flex:none;gap:2px;border:1px solid #cccdbb;border-radius:8px;background:#fffdf8;padding:1px}
+.control button{font-size:1.27rem;line-height:1;display:grid;place-items:center;width:36px;min-height:36px;border-radius:6px}
+.control button:enabled:hover,.control button:enabled:active{background:#e1eadb}
+.control input{width:32px;appearance:textfield;border:none;background:none;text-align:center;font:bold 1.125rem var(--mono);padding:4px 0}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.reprint{min-height:33px}
+.reprint input{width:21px;height:21px;flex:none;margin:4px 0;cursor:pointer}
+.reprint label{flex:1;cursor:pointer;font-weight:400;line-height:1.4}
+.reprint input:disabled+label{color:var(--soft)}
+.truth{font-size:.9rem;background:#f3e8d5;border-radius:7px;padding:10px 12px}
+.truth.broken{background:#ffdfc7;color:#812c17}
+.rule{margin:22px 0 0;gap:23px;border-top:1px solid #aeb7a6;padding:19px 0 0}
+.rule h2{font:italic 2.1rem var(--serif);white-space:nowrap;letter-spacing:-.04em}
+.rule p{max-width:78ch;font-size:.94rem}
+#guarantee{font:bold .79rem/1.45 var(--mono);margin-left:auto;max-width:20ch;color:var(--green);text-align:right}
+#guarantee.fails{color:var(--rust)}
+details{border-block:1px solid var(--line);margin-top:20px;padding:0 4px}
+summary{padding:15px 0;cursor:pointer;font:normal 1.32rem/1.25 var(--serif);letter-spacing:-.02em}
+summary:hover{color:var(--rust)}
+details p{max-width:78ch;font-size:.95rem;margin-bottom:16px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px;max-width:685px}
+.cases div{display:grid;gap:7px;border:1px dashed #bcb295;background:var(--white);border-radius:10px;padding:14px;font-size:.92rem}
+.cases strong{display:flex;gap:8px;align-items:center;font:normal 1.26rem var(--serif)}
+.cases span{font:bold .86rem var(--mono);color:var(--rust)}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+  .display{padding-left:19px;padding-right:19px;gap:9px}
+  .block{padding:17px 16px}
+  .readout{padding:20px 18px}
+  .verdict{display:block}
+  .verdict h2{margin-bottom:6px}
+  .examples button{padding-inline:12px}
+  .match-grid{gap:3px}
+  .match-grid .rowheads{min-width:92px}
+  .intro{gap:25px}
+  .intro p{font-size:.95rem}
+  .receipt{padding-inline:11px}
+}
+@media(max-width:800px){
+  main{max-width:670px}
+  .intro{display:block;padding:18px 0}
+  h1{font-size:clamp(3.5rem,12vw,5rem);margin-bottom:10px}
+  .intro p{max-width:none}
+  .examples .eyebrow{display:none}
+  .examples button{font-size:.83rem;padding-inline:10px}
+  .examples{gap:6px}
+  .layout{display:block}
+  .setup{display:grid;grid-template-columns:1fr 1fr;margin-top:15px}
+  .block{justify-content:start;gap:14px}
+  .block+.block{border:0;border-left:1px solid var(--line);border-radius:0 17px 17px 0}
+  .rule{flex-wrap:wrap;gap:12px}
+  .rule p{order:3}
+}
+@media(max-width:630px){
+  main{padding-top:13px;width:93vw}
+  .mast{padding-bottom:10px}
+  .mark{gap:4px}
+  .mark strong{font-size:1rem}
+  .mark b{font-size:.74rem}
+  .mark svg{width:31px}
+  .credit{font-size:.84rem;text-align:right;max-width:17ch}
+  .examples{display:grid;grid-template-columns:repeat(2,1fr) 42px;margin-bottom:13px}
+  .examples .reset{grid-column:3;grid-row:1/3;display:grid;padding:4px 1px;justify-items:center}
+  .examples button{padding:5px 3px}
+  .display{padding:19px 13px 17px;gap:9px;align-items:end}
+  .display:before{inset:6px}
+  .book{height:clamp(161px,43vw,207px);width:min(97%,200px)}
+  .receipt{padding:8px 8px 11px}
+  .shop{font-size:1.03rem}
+  .shop svg{display:none}
+  .slip-label{font-size:.58rem;padding:3px 0}
+  #slips{gap:3px}
+  #slips span{font-size:.75rem;padding:1px 0}
+  .slip-total{padding-top:4px;font-size:.713rem}
+  figcaption{gap:4px;font-size:.95rem}
+  figcaption b{font-size:1rem}
+  .readout{padding:16px}
+  .verdict{margin-bottom:13px}
+  .verdict h2{font-size:1.85rem;margin-bottom:2px}
+  .verdict p{font-size:.94rem}
+  .setup{display:flex}
+  .block{gap:9px;padding:17px}
+  .block+.block{border-radius:0 0 17px 17px;border-top:1px solid #d8cebb;border-left:0}
+  .control button{width:42px;min-height:40px}
+  .control input{width:35px}
+  .rule h2{font-size:1.8rem}
+  .match-grid .rowheads{font-size:.75rem;min-width:76px}
+  .match-grid span,.match-grid b{font-size:.855rem}
+}
+@media(max-width:380px){
+  .examples button{font-size:.76rem}
+  .readout{padding:13px 11px}
+  .slip-total{font-size:.635rem;letter-spacing:-.02em}
+  .book{height:168px}
+  .slip-label{letter-spacing:.03em}
+  .cases{grid-template-columns:1fr}
+  .display figure{align-self:stretch;justify-content:space-between}
+  .dial{margin-block:auto}
+  .match-grid{gap:2px}
+  .option.match .check{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  main{width:100%;padding:0}
+  .examples,.control button{display:none}
+  .display{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .layout{display:grid;grid-template-columns:1.6fr 1fr}
+  .setup{display:flex;margin:0}
+  .rule,.audit,.setup{break-inside:avoid}
+}
+
+details+details{margin-top:0;border-top:none}
+#demofamily{max-width:780px;margin-bottom:16px}
+#demofamily div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px;border-top:1px solid var(--line)}
+#demofamily code{font:600 .89rem/1.65 var(--mono);color:var(--rust);overflow-wrap:anywhere}
+#demofamily span{font:600 .76rem var(--mono);color:var(--soft)}
+#demofamily div:nth-child(odd){background:var(--white)}
+#bookcopy{overflow-wrap:anywhere}
+#bookcopy b{font-family:var(--mono)}
+@media(max-width:480px){#demofamily div{grid-template-columns:1fr auto}#demofamily code{grid-column:1/-1}}
+.workshop{display:flex;justify-content:space-between;gap:12px 22px;align-items:center;flex-wrap:wrap;margin-top:24px;font-size:.9rem;color:var(--soft)}
+.workshop a{color:var(--green);text-underline-offset:3px}
+@media print{.workshop{display:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="peach" viewBox="0 0 64 64">
+      <path d="M34 23Q23 3 5 5Q9 23 34 23M34 18Q36 0 56 2Q53 17 34 18" fill="#2b6249"/>
+      <path d="M35 29Q30 17 35 7" stroke="#6f4428" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M31 22C12 10 1 26 7 40C11 50 22 57 34 61C49 55 57 47 59 37C63 23 49 12 31 22Z" fill="#f09052" stroke="#b94726" stroke-width="1.8"/>
+      <path d="M32 22Q54 30 34 60Q46 53 50 41Q53 26 32 22" fill="#cf4d2b"/>
+      <path d="M12 34Q12 26 19 25" stroke="#ffd69b" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+<main>
+  <header class="mast">
+    <div class="mark"><svg width="39" height="39" aria-hidden="true"><use href="#peach"/></svg><strong>Lean <b>PEACHES</b></strong></div>
+    <span class="credit">Christopher D. Pang with Hearthline</span>
+  </header>
+  <div class="intro">
+    <h1>Closing <em>Time</em></h1>
+    <p>At the peach stand, a separate dial starts at 0 and clicks once per new sale, wrapping back to 0. It locks at closing. Then receipts can go missing. Can you tell if the book is complete?</p>
+  </div>
+  <nav class="examples" aria-label="Try a closing shift">
+    <span class="eyebrow">Try a shift</span>
+    <button data-case="two" type="button">Two stops</button>
+    <button data-case="three" type="button">Three stops</button>
+    <button data-case="reprint" type="button">Reprint trap</button>
+    <button data-case="broken" type="button">Broken promise</button>
+    <button class="reset" type="button" id="reset"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7A7.5 7.5 0 1 1 3 14M3 2v5h5"/></svg>Reset</button>
+  </nav>
+  <div class="layout">
+    <section class="audit" aria-labelledby="audit-label">
+      <div class="display">
+        <figure>
+          <div class="book">
+            <div class="receipt">
+              <div class="shop"><svg width="24" height="24" aria-hidden="true"><use href="#peach"/></svg>Peach Stand</div>
+              <div class="eyebrow slip-label">Sale IDs on file</div>
+              <div id="slips"></div>
+              <div class="slip-total" id="slipTotal"></div>
+            </div>
+          </div>
+          <figcaption><b id="distinct"></b><span id="idLabel"></span></figcaption>
+        </figure>
+        <figure>
+          <svg class="dial" aria-hidden="true" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="metal" x2=".95" y2="1">
+                <stop stop-color="#ba803b"/><stop offset=".22" stop-color="#fff3c8"/><stop offset=".42" stop-color="#c2934e"/><stop offset=".72" stop-color="#926330"/><stop offset=".85" stop-color="#ffdfa0"/><stop offset="1" stop-color="#a97939"/>
+              </linearGradient>
+              <radialGradient id="enamel"><stop stop-color="#fffef1"/><stop offset=".88" stop-color="#f7e8bf"/><stop offset="1" stop-color="#d6bd83"/></radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="117" fill="url(#metal)" stroke="#624727" stroke-width="2"/>
+            <circle cx="120" cy="120" r="111" fill="none" stroke="#704a28"/>
+            <circle cx="120" cy="120" r="104" fill="url(#enamel)" stroke="#523c24" stroke-width="3"/>
+            <circle cx="120" cy="120" r="97" stroke="#795e39" fill="none" stroke-width=".8"/>
+            <circle cx="120" cy="120" r="53" stroke="#c1AD81" fill="none" stroke-width=".9"/>
+            <g id="numbers" text-anchor="middle" fill="#213d35"></g>
+            <g id="needle">
+              <path d="M120 49L127 119L124 146L116 146L113 119Z" fill="#a2361c" stroke="#762b1e" stroke-linejoin="round"/>
+              <path d="M120 53L120 124L114 119Z" fill="#e76530"/>
+            </g>
+            <circle cx="120" cy="120" r="13" fill="url(#metal)" stroke="#755029" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="6" fill="#564122"/>
+            <path d="M116 122L124 118" stroke="#e0b672" stroke-width="1.6"/>
+          </svg>
+          <figcaption>Closing dial <b id="reading"></b></figcaption>
+        </figure>
+      </div>
+      <div class="readout">
+        <div class="eyebrow" id="audit-label">Auditor’s verdict under the promise</div>
+        <div class="verdict"><h2 id="status"></h2><p id="summary"></p></div>
+        <div class="match-grid" aria-hidden="true" id="matches"></div>
+        <p class="explain" id="explain"></p>
+        <p class="sr" id="accessible" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+    <aside class="setup" aria-label="Change the experiment">
+      <section class="block">
+        <h2>The audit</h2>
+        <p>The model allows any number of sales. This demo shows up to six surviving IDs. The auditor sees only the dial and genuine slips. Repeated IDs count once.</p>
+        <div class="setting">
+          <label for="d">Loss limit <i>d</i></label>
+          <div class="control"><button type="button" aria-label="Decrease loss limit">−</button><input id="d" type="number" min="0" max="6" step="1" value="2" inputmode="numeric"><button type="button" aria-label="Increase loss limit">+</button></div>
+        </div>
+        <div class="setting">
+          <label for="m">Dial stops <i>m</i></label>
+          <div class="control"><button type="button" aria-label="Decrease dial stops">−</button><input id="m" type="number" min="1" max="8" step="1" value="3" inputmode="numeric"><button type="button" aria-label="Increase dial stops">+</button></div>
+        </div>
+        <p class="hint" id="promise"></p>
+      </section>
+      <section class="block">
+        <h2>Behind the counter</h2>
+        <div class="setting">
+          <label for="survivors">Surviving IDs</label>
+          <div class="control"><button type="button" aria-label="Decrease surviving IDs">−</button><input id="survivors" type="number" min="0" max="6" step="1" value="2" inputmode="numeric"><button type="button" aria-label="Increase surviving IDs">+</button></div>
+        </div>
+        <div class="setting">
+          <label for="lost">Actual losses</label>
+          <div class="control"><button type="button" aria-label="Decrease actual losses">−</button><input id="lost" type="number" min="0" max="9" step="1" value="2" inputmode="numeric"><button type="button" aria-label="Increase actual losses">+</button></div>
+        </div>
+        <div class="reprint">
+          <input id="copy" type="checkbox"><label for="copy" id="copyText">Reprint the first ID</label>
+        </div>
+        <div class="truth" id="truth"></div>
+      </section>
+    </aside>
+  </div>
+  <footer class="rule">
+    <h2>m ≥ d + 1</h2>
+    <p>With at least <i>d</i> + 1 stops, losing 1 through <i>d</i> distinct IDs puts the book out of step with the dial. With fewer stops, losing exactly <i>m</i> IDs hides a full turn.</p>
+    <div id="guarantee"></div>
+  </footer>
+  <details>
+    <summary>One spare mark · Can you detect a loss without knowing how many?</summary>
+    <p>Suppose at most two IDs were lost. Replace the dial with a stamp. The till normally stamps the remainder of the original sale count divided by three. It uses a fourth mark, a peach, for the single sale B and for every pair that excludes B.</p>
+    <div class="cases">
+      <div><strong><svg width="27" height="27" aria-hidden="true"><use href="#peach"/></svg>Sale B</strong>Peach stamp · Empty book<span>1 missing ID</span></div>
+      <div><strong><svg width="27" height="27" aria-hidden="true"><use href="#peach"/></svg>Sales A and C</strong>Peach stamp · Empty book<span>2 missing IDs</span></div>
+    </div>
+    <p><strong>Both books are short.</strong> The empty book would earn a 0, yet the auditor sees a peach. Nothing in that evidence distinguishes one loss from two.</p>
+    <p>Why does this stamp catch every permitted loss? Two numbered counts one or two apart have different remainders. And no peach-stamped pair can shrink to B, because neither sale is B.</p>
+    <p><strong>Both schemes fit in two bits.</strong> With three available marks, every correct detector reveals the number missing. Giving the unused fourth mark a job lets the auditor settle completeness and still leave this count open.</p>
+  </details>
+  <details>
+    <summary>How many losses can one peach leave open?</summary>
+    <p>This second stamp experiment uses the loss limit and the surviving IDs above. Choose this particular book in advance. The till will stamp a peach on each of the original books below. Every other original gets its count modulo (<i>d</i> + 1).</p>
+    <p id="bookcopy"></p>
+    <div id="demofamily"></div>
+    <p id="surprise"></p>
+    <p>Each row adds a fresh group of IDs to the same book. No row can shrink to another by deletion alone. Change the loss limit or the surviving IDs above to build another example. The guarantee covers every book, but the ambiguity is designed for this particular reading.</p>
+  </details>
+  <nav class="workshop" aria-label="Workshop links">
+    <a href="../index.html">← All experiments</a>
+    <a href="README.md">Workshop notes</a>
+    <a href="ClosingTime.lean">Lean proof</a>
+    <span class="eyebrow">Workshop 38 · Offline</span>
+  </nav>
+  <noscript>This experiment needs JavaScript enabled. It runs entirely offline.</noscript>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fields = ["d","m","survivors","lost"].map(byId);
+const ids = ["R7K","B4Q","W2L","Y9V","H8A","C3N"];
+const shifts = {
+  two:     [2,2,2,2,false],
+  three:   [2,3,2,2,false],
+  reprint: [2,3,2,1,true],
+  broken:  [2,3,2,3,false]
+};
+const sale = n => n === 1 ? "sale" : "sales";
+const list = items => items.length === 1 ? String(items[0]) :
+    items.slice(0,-1).join(", ") + " or " + items[items.length - 1];
+
+// The audit has access only to the book, the closing reading and the agreed settings.
+function audit(slips, reading, d, m) {
+  const count = new Set(slips).size;
+  const rows = Array.from({length:d+1}, (_,missing) => ({
+    missing, predicted:(count+missing)%m
+  }));
+  const fits = rows.filter(row => row.predicted === reading).map(row => row.missing);
+  const kind = !fits.length ? "Inconsistent" : fits[0] !== 0 ? "Short" :
+      fits.length === 1 ? "Complete" : "Ambiguous";
+  return {count,rows,fits,kind};
+}
+
+let oldStops, angle=0;
+function drawDial(m,reading) {
+  let marks="";
+  for (let k=0;k<m;k++) {
+    const a=2*Math.PI*k/m, x=120+81*Math.sin(a), y=120-81*Math.cos(a);
+    marks += '<path d="M120 26v5" stroke="#715834" stroke-width="2" transform="rotate('+(360*k/m)+' 120 120)"/>';
+    marks += '<text x="'+x+'" y="'+(y+8)+'" fill="'+(k===reading?"#a2361c":"#173d34")+'">'+k+'</text>';
+  }
+  byId("numbers").innerHTML=marks;
+  const next=360*reading/m;
+  angle=oldStops===m ? next+360*Math.round((angle-next)/360) : next;
+  oldStops=m;
+  byId("needle").style.transform="rotate("+angle+"deg)";
+  byId("reading").textContent=reading;
+}
+
+function showFamily(count, d) {
+  byId("bookcopy").innerHTML="Chosen book · <b>"+(ids.slice(0,count).join(" · ")||"empty")+"</b>";
+  byId("demofamily").innerHTML=Array.from({length:d},(_,j)=>{
+    const k=j+1;
+    const extra=Array.from({length:k},(_,i)=>String.fromCharCode(65+j)+(i+1));
+    return '<div><code>Book + '+extra.join(' · ')+'</code><span>'+k+' missing</span><svg width="27" height="27" role="img" aria-label="Peach stamp"><use href="#peach"/></svg></div>';
+  }).join("");
+  byId("surprise").textContent=d===0 ? "No loss is allowed. There are no short books to hide." :
+    d===1 ? "Here a peach can only mean one loss. Try a loss limit of 2 or more." :
+    "Keep only the chosen book and the peach stamp. A loss is certain, yet every count from 1 to "+d+" fits. This scheme has "+(d+2)+" possible marks. With only "+(d+1)+", every universally correct detector would reveal the exact count.";
+}
+
+function render() {
+  const [d,m,survivors,lost]=fields.map(f=>Number(f.value));
+  const checkbox=byId("copy");
+  checkbox.disabled=survivors===0;
+  if (!survivors) checkbox.checked=false;
+  byId("copyText").textContent=survivors ? "Reprint the first ID ("+ids[0]+")" : "No surviving ID to reprint";
+  const copy=checkbox.checked;
+  const slips=ids.slice(0,survivors);
+  if(copy) slips.push(slips[0]);
+  const total=survivors+lost, reading=total%m;
+  const {count,rows,fits,kind}=audit(slips,reading,d,m);
+
+  for (const f of fields) {
+    f.previousElementSibling.disabled=Number(f.value)<=Number(f.min);
+    f.nextElementSibling.disabled=Number(f.value)>=Number(f.max);
+  }
+  const values=[d,m,survivors,lost,copy];
+  document.querySelectorAll("[data-case]").forEach(button=>{
+    const active=shifts[button.dataset.case].every((v,i)=>v===values[i]);
+    button.setAttribute("aria-pressed",String(active));
+  });
+
+  byId("slips").innerHTML=slips.map((s,i)=>i<count?"<span>"+s+"</span>":'<span class="copy">'+s+' ↺</span>').join("") || "<small>Book empty</small>";
+  byId("slipTotal").textContent=slips.length+(slips.length===1?" slip":" slips")+(copy?" · 1 copy":"");
+  byId("distinct").textContent=count;
+  byId("idLabel").textContent=count===1?"distinct ID":"distinct IDs";
+  drawDial(m,reading);
+  showFamily(count,d);
+
+  const verdict = {
+    Complete:"Only zero missing sales fit the dial.",
+    Short:fits.length===1 ? "Exactly "+fits[0]+" "+sale(fits[0])+(fits[0]===1?" is":" are")+" missing." :
+        "The book is missing "+list(fits)+" sales.",
+    Ambiguous:"The book could be complete or missing "+list(fits.slice(1))+" "+sale(fits.at(-1))+".",
+    Inconsistent:"No loss within the limit fits this dial reading."
+  }[kind];
+  byId("status").textContent=kind;
+  byId("status").dataset.kind=kind;
+  byId("summary").textContent=verdict;
+  byId("matches").innerHTML='<div class="rowheads"><span>Missing IDs</span><span>Dial result</span></div>'+
+    rows.map(({missing,predicted})=>{
+      const match=predicted===reading;
+      return '<div class="option'+(match?" match":"")+'"><b>'+missing+'</b><span>'+predicted+(match?'<span class="check">✓</span>':"")+'</span></div>';
+    }).join("");
+  byId("explain").textContent="Start at 0 and count "+count+" plus each possible loss, wrapping every "+m+" "+(m===1?"click":"clicks")+". A ✓ marks a match.";
+  byId("promise").textContent=d===0?"The promise is that no distinct IDs were lost.":
+    "The promise is that at most "+d+" distinct "+(d===1?"ID was":"IDs were")+" lost.";
+
+  let note=total+" "+sale(total)+" before loss. ";
+  if(lost>d) note+="Promise broken. "+(kind==="Complete"?"The dial hides the loss.":kind==="Inconsistent"?"The auditor can spot the conflict.":"The true loss is outside the audit’s range.");
+  else if(copy) note+=slips.length===total && lost>0 ? "Counting slips would hide the loss." : "A reprint adds a slip without a click.";
+  else note+="The promise holds.";
+  byId("truth").classList.toggle("broken",lost>d);
+  byId("truth").textContent=note;
+  byId("guarantee").classList.toggle("fails",m<=d);
+  byId("guarantee").textContent=d===0?"No loss allowed":m>d?"Every promised loss is detectable":m+" lost "+(m===1?"ID can":"IDs can")+" go undetected";
+  byId("accessible").textContent=count+" distinct IDs. Dial reads "+reading+". "+kind+". "+verdict+
+    " Matching losses under the promise: "+(fits.length?list(fits):"none")+". "+note+" "+byId("guarantee").textContent+".";
+}
+
+function applyShift(name) {
+  const shift=shifts[name];
+  fields.forEach((field,index)=>{field.value=shift[index]});
+  byId("copy").checked=shift[4];
+  render();
+}
+for (const field of fields) {
+  field.previousElementSibling.addEventListener("click",()=>{field.stepDown();render()});
+  field.nextElementSibling.addEventListener("click",()=>{field.stepUp();render()});
+  field.addEventListener("input",()=>{
+    if(field.value!=="") {
+      field.value=Math.max(Number(field.min),Math.min(Number(field.max),Math.round(Number(field.value))));
+      render();
+    }
+  });
+  field.addEventListener("blur",()=>{
+    if(field.value===""){field.value=field.min;render()}
+  });
+  field.addEventListener("focus",()=>field.select());
+}
+byId("copy").addEventListener("change",render);
+document.querySelectorAll("[data-case]").forEach(button=>button.addEventListener("click",()=>applyShift(button.dataset.case)));
+byId("reset").addEventListener("click",()=>applyShift("three"));
+applyShift("three");
+</script>
+</body>
+</html>
