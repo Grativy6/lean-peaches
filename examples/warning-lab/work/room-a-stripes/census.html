@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The two stripes, counted exactly · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+.switch{justify-content:flex-start;gap:5px;margin:18px 0 14px}
+.switch button{min-width:126px}
+button{touch-action:manipulation}
+[hidden]{display:none!important}
+.census{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px}
+figure,.panel{margin:0;background:var(--white);border:1px solid var(--line);border-radius:15px;padding:clamp(14px,2vw,21px);min-width:0}
+figure h2{font-size:1.42rem}
+figcaption{color:var(--muted);font-size:.86rem;line-height:1.4}
+.ruler,#grid{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+.ruler{margin-top:12px;grid-template-rows:18px;font-size:.78rem;color:var(--muted)}
+.ruler span{white-space:nowrap;justify-self:center;font-weight:720}
+.ruler span:first-of-type{justify-self:start}
+.ruler span:last-of-type{justify-self:end}
+#grid{margin:6px 0 10px;grid-auto-rows:6px}
+#grid button,.swatch{border-radius:1.5px;padding:0;min-height:0;border:0}
+#grid button{position:relative}
+#grid button:hover,#grid button:focus-visible,#grid button[aria-pressed=true]{z-index:1;outline:2px solid #092d23;outline-offset:1px}
+#grid button[aria-pressed=true]{border-radius:1px;box-shadow:0 0 0 3px var(--white)}
+#grid .clear,.clear{background:#dbe7dd}#grid .loss,.loss{background:#16654f}#grid .rescued,.rescued{background:#fca665}#grid .missed,.missed{background:#4c61a6}
+#cursor{margin-top:8px;position:sticky;top:2px;background:var(--white);font-size:.9rem;font-weight:650;z-index:3}
+.again{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+.again p{margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px;margin-top:12px;font-size:.8rem}
+.legend span{display:flex;gap:6px;align-items:center}
+.swatch{display:inline-block;width:11px;height:11px}
+.pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+label{font-weight:650;font-size:.92rem}
+input{max-width:100%;width:104px}
+#start{width:160px}
+.warn{font-size:.9rem;color:var(--clay)}
+.warn:not(:empty){margin-top:7px}
+#out,.finding{padding:16px;border-radius:10px;margin:14px 0;background:var(--light)}
+#out.warm,.finding.warm{background:var(--peach);color:var(--clay)}
+#out.cool,.finding.cool{background:var(--sky);color:var(--blue)}
+#verdict{margin-top:8px}
+#count{font-size:1.93rem;margin:7px 0 4px}
+#out .tag,.finding .tag{color:inherit;letter-spacing:.06em}
+#trace{min-height:3.7em}
+h3{font-size:1.36rem;line-height:1.23}
+.quick{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+.quick .group{gap:5px;margin:7px 0 12px}
+.quick button{padding:7px 10px;min-height:37px}
+.quick .rescue[aria-pressed=true]{background:var(--peach);color:var(--clay);border-color:var(--clay)}
+.quick .outside[aria-pressed=true]{background:var(--blue)}
+.little{font-size:.9rem;color:var(--muted)}
+.ink{font-weight:660;color:var(--ink)}
+.lesson{margin:16px 0 12px;padding:15px 0 0;border-top:1px solid var(--line)}
+.lesson p{max-width:83ch;margin-top:7px}
+.grid2{display:grid;grid-template-columns:1fr 1.18fr;gap:22px}
+#starts{display:grid;gap:7px;margin-top:12px}
+#starts button,.heads{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:10px;text-align:right}
+#starts button{padding:10px 16px}
+#starts button span:first-child,.heads span:first-child{text-align:left}
+.heads{padding:0 16px;margin-top:15px;font-weight:680;color:var(--muted);font-size:.81rem}
+#strip{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;list-style:none;padding:0;margin:15px 0 9px}
+#strip li{display:grid;place-items:center;color:var(--muted);font-size:.78rem;min-height:23px;background:#eeeee7;border-radius:5px}
+#strip li.good{background:var(--light);color:var(--leaf)}
+#strip li.stop{background:var(--clay);color:var(--white);font-weight:700}
+#claim{font-size:1.5rem;margin:7px 0}
+.finding,#trace,.wide{overflow-wrap:anywhere}
+#nearby{gap:5px;margin-top:10px}
+#nearby button{padding:7px 9px;font-size:.87rem;min-height:37px}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+@media(max-width:870px){.census{gap:15px;grid-template-columns:1fr 1fr}.grid2{grid-template-columns:minmax(270px,.8fr) 1.2fr;gap:13px}#start{width:120px}.quick button{padding:7px}.panel,figure{padding:14px}#grid{grid-auto-rows:6px}.ruler,#grid{gap:1.5px}}
+@media(max-width:735px){.census,.grid2{grid-template-columns:1fr}#trace{min-height:0}.census .panel,.grid2 .panel:nth-child(2){grid-row:1}.census .panel{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.quick{border:0;padding:0;margin-top:4px}.quick button{font-size:.85rem}.census .panel .pick{grid-column:1 / -1}#grid{grid-auto-rows:5px;gap:2px}}
+@media(max-width:550px){.census .panel{display:block}main{padding-top:14px}h1{font-size:2.25rem}.quick{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.quick .group{margin-bottom:8px}#grid{gap:1px}.ruler{gap:1px}.panel{padding:14px}.intro{font-size:.97rem}#out{padding:12px;margin:12px 0}#count{font-size:1.7rem}.quick h3{font-size:1.17rem}}
+@media(max-width:390px){.switch button{font-size:.85rem;min-width:0;padding:8px}form{gap:5px}#start{width:98px}input{width:85px}.quick button{padding:6px 5px}header .brand{font-size:.69rem}header{font-size:.8rem}#strip{gap:3px}.panel{padding:12px}.finding{padding:12px}.quick .group{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><span class="fruit"></span>CLEAN PEACHES</span><a href="CENSUS.md">Proof and limits ↗</a></header>
+<h1>The two stripes, counted exactly</h1>
+<p class="intro">Of the 2,047 allowances from 2 through 2,048, <strong>127 lose exactly two roots</strong> and <strong>1,920 keep them all</strong>. Two endings explain most of the losses. Nine cases show where the rule breaks.</p>
+<div class="switch" role="group" aria-label="View">
+<button id="record" aria-pressed="true" aria-controls="short">Original census</button>
+<button id="wall" aria-pressed="false" aria-controls="long">44 in a row</button>
+</div>
+<section class="census" id="short" aria-label="Look up a root count">
+<figure>
+<h2>Remainder on division by 32</h2>
+<p id="cursor"></p>
+<div class="ruler" aria-hidden="true"><span style="grid-column:1">0</span><span style="grid-column:15">14</span><span style="grid-column:28">27</span><span style="grid-column:32">31</span></div>
+<div id="grid" role="group" aria-label="Allowances 2 through 2048. Use arrow keys to move by 1 or 32."></div>
+<figcaption>Each row adds 32. Pick any cell, or move with the arrow keys. The last cell is 2,048.</figcaption>
+<div class="legend"><span><i class="swatch clear"></i>Full</span><span><i class="swatch loss"></i>Lost two</span><span><i class="swatch rescued"></i>False alarm</span><span><i class="swatch missed"></i>Missed pair</span></div>
+</figure>
+<div class="panel">
+<form class="pick" id="pick"><label for="allow">Allowance k</label><input id="allow" value="59" inputmode="numeric" aria-describedby="shortErr"><button type="submit">Count</button></form>
+<div>
+<p class="warn" role="alert" id="shortErr"></p>
+<div id="out" aria-live="polite">
+<p class="tag" id="channel"></p><h2 id="count"></h2>
+<p id="verdict"></p>
+</div>
+<p id="trace" class="little"></p>
+</div>
+<div class="quick">
+<h3>The nine exceptions</h3>
+<p class="little" style="margin-top:7px">Five false alarms inside the stripes</p>
+<div id="alarms" class="group"></div>
+<p class="little">Four losses outside them</p>
+<div id="surprises" class="group"></div>
+<p class="little">Compare two routes</p>
+<div id="sample" class="group"></div>
+<div class="again"><h3>The pattern returns</h3>
+<p class="little">Add the same power of two to every allowance. The entire pattern of missing counts returns for a set of exponents of <a href="BundleEcho.lean">density one</a>. Individual shifts can fail.</p></div>
+</div>
+</div>
+</section>
+<section id="long" class="grid2" hidden aria-label="Explore the longest full blocks">
+<div class="panel">
+<h2>Six possible endings</h2>
+<p class="little" style="margin-top:9px">A run of 44 full allowances can start only in these six classes. Each occurs arbitrarily late. Choose a row to visit its earliest example.</p>
+<div class="heads"><span>Start mod 16,384</span><span>First start</span></div>
+<div id="starts"></div>
+</div>
+<div class="panel">
+<form id="try" class="pick"><label for="start">Start s</label><input id="start" value="6063" inputmode="numeric" aria-describedby="longErr"><button type="submit">Check</button></form>
+<p class="warn" id="longErr" role="alert"></p>
+<div class="finding" aria-live="polite" id="finding"><div class="tag" id="tag"></div>
+<h3 id="claim"></h3><p id="why"></p></div>
+<ol id="strip" aria-label="Offsets zero through 43"></ol>
+<p class="little" id="key"></p>
+<div class="group" id="nearby"><button data-start="47">47</button><button data-start="6063">6,063</button><button data-start="14255">14,255</button><button data-start="22447">22,447</button><button data-start="38831">38,831</button></div>
+</div>
+</section>
+<section class="lesson" id="lesson"><h3 id="headline"></h3><p class="little" id="story"></p></section>
+<footer><a href="RUNS.md">How transfers work</a><a href="RETURN.md">Room A</a><a href="BundleExact.lean">Lean theorem</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#census-controls">Receipts</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const lost=new Map([[14,[10,7]],[27,[10,7]],[29,[18,12]],[46,[10,7]],[78,[138,10]],[91,[10,7]],[110,[10,7]],[123,[10,7]],[142,[10,7]],[155,[10,7]],[174,[10,7]],[187,[138,8]],[206,[138,8]],[219,[10,7]],[238,[10,7]],[251,[10,7]],[270,[10,7]],[283,[10,7]],[302,[10,7]],[315,[138,8]],[334,[138,8]],[347,[10,7]],[366,[10,7]],[379,[10,7]],[398,[10,7]],[411,[10,7]],[430,[10,7]],[443,[394,9]],[462,[394,9]],[475,[10,7]],[494,[10,7]],[507,[10,7]],[526,[10,7]],[539,[10,7]],[558,[10,7]],[571,[138,9]],[603,[10,7]],[622,[10,7]],[635,[10,7]],[654,[10,7]],[667,[10,7]],[686,[10,7]],[699,[138,8]],[718,[138,8]],[731,[10,7]],[750,[10,7]],[763,[10,7]],[782,[10,7]],[795,[10,7]],[814,[10,7]],[827,[138,8]],[846,[138,8]],[859,[10,7]],[878,[10,7]],[891,[10,7]],[910,[10,7]],[923,[10,7]],[942,[10,7]],[974,[394,9]],[987,[10,7]],[1006,[10,7]],[1012,[18,12]],[1019,[10,7]],[1038,[10,7]],[1051,[10,7]],[1053,[18,12]],[1070,[10,7]],[1102,[138,9]],[1115,[10,7]],[1134,[10,7]],[1147,[10,7]],[1166,[10,7]],[1179,[10,7]],[1198,[10,7]],[1211,[138,8]],[1230,[138,8]],[1243,[10,7]],[1262,[10,7]],[1275,[10,7]],[1294,[10,7]],[1307,[10,7]],[1326,[10,7]],[1339,[138,8]],[1358,[138,8]],[1371,[10,7]],[1390,[10,7]],[1403,[10,7]],[1422,[10,7]],[1435,[10,7]],[1454,[10,7]],[1467,[394,9]],[1486,[394,10]],[1499,[10,7]],[1518,[10,7]],[1531,[10,7]],[1550,[10,7]],[1563,[10,7]],[1582,[10,7]],[1595,[138,9]],[1614,[138,9]],[1627,[10,7]],[1646,[10,7]],[1659,[10,7]],[1678,[10,7]],[1691,[10,7]],[1710,[10,7]],[1723,[138,8]],[1742,[138,8]],[1755,[10,7]],[1774,[10,7]],[1787,[10,7]],[1806,[10,7]],[1819,[10,7]],[1838,[10,7]],[1851,[138,8]],[1870,[138,8]],[1883,[10,7]],[1902,[10,7]],[1915,[10,7]],[1934,[10,7]],[1947,[10,7]],[1966,[10,7]],[1998,[906,10]],[2011,[10,7]],[2030,[10,7]],[2036,[4114,13]],[2043,[10,7]]])
+const blocks=[[14,7,10,7],[27,6,10,7],[29,12,18,12],[46,6,10,7],[78,13,138,10],[123,7,10,7],[187,9,138,8],[206,9,138,8],[315,9,138,8],[334,9,138,8],[443,10,394,9],[462,11,394,9],[571,10,138,9],[974,11,394,9],[1012,11,18,12],[1053,11,18,12],[1102,11,138,9],[1486,12,394,10],[1614,11,138,9],[1998,13,906,10],[2036,14,4114,13],[4046,14,1930,11],[4174,14,1162,11],[6222,13,138,10],[8142,13,906,10],[2126,16,2186,12],[18510,15,138,11],[10318,15,138,11],[26702,17,138,12],[59470,17,138,12],[92238,19,4234,13],[125006,18,138,13],[14286,17,2954,12],[30670,15,906,11],[47054,18,7050,13],[79822,19,2954,13],[112590,17,2954,12]]
+blocks.push(...[[22478,15,906,11],[38862,16,906,12]])
+const firsts=new Map([[2095,34863],[6063,6063],[10287,223279],[12207,12207],[12335,12335],[14255,178095]])
+const alarms=[59,590,955,1083,1979],surprises=[29,1012,1053,2036]
+const original=k=>[14,27].includes(k%32)
+const state=k=>lost.has(k)?(original(k)?'loss':'missed'):(original(k)?'rescued':'clear')
+let picked=59
+function setup(){
+ let html=''
+ for(let k=2;k<=2048;k++){
+  const type=state(k)
+  html+='<button data-k="'+k+'" tabindex="-1" '+(k===2?'style="grid-column:3" ':'')+'class="'+type+'" title="'+fmt(k)+'" aria-label="'+fmt(k)+', '+(lost.has(k)?'two missing':'full')+'"></button>'
+ }
+ $('grid').innerHTML=html
+ for(const [id,list,type] of [['alarms',alarms,'rescue'],['surprises',surprises,'outside'],['sample',[14,78,2048],'']]){
+  $(id).innerHTML=list.map(k=>'<button class="'+type+'" data-jump="'+k+'">'+fmt(k)+'</button>').join('')
+ }
+ $('starts').innerHTML=[...firsts].map(([r,k])=>'<button data-first="'+k+'"><span>'+fmt(r)+'</span><span>'+fmt(k)+'</span></button>').join('')
+}
+function census(k){
+ const old=$('grid').children[picked-2]
+ old.setAttribute('aria-pressed','false');old.tabIndex=-1
+ picked=k
+ const cell=$('grid').children[k-2]
+ cell.tabIndex=0;cell.setAttribute('aria-pressed','true')
+ $('shortErr').textContent='';$('allow').value=k;$('allow').removeAttribute('aria-invalid')
+ document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.jump===k))
+ const t=state(k)
+  $('cursor').textContent='k = '+fmt(k)+' · '+fmt(k-(lost.has(k)?2:0))+' roots · '+(lost.has(k)?'two missing':'full')
+ $('channel').textContent='k = '+fmt(k)+' · remainder '+k%32
+ $('out').className=t==='rescued'?'warm':t==='missed'?'cool':''
+ $('count').textContent=fmt(k-(lost.has(k)?2:0))+' distinct roots'
+ if(lost.has(k)){
+  const [a,d]=lost.get(k)
+  $('verdict').textContent=(original(k)?'The stripe prediction is correct.':'The stripes missed this pair.')+' Two roots are missing.'
+  const location='address '+fmt(a)+' at depth '+d+'.'
+  $('trace').textContent=(a===10||a===18?'The pair disappears directly at ':'The pair moves from address '+(k===2036?'18':'10')+' and disappears at ')+location+' The exact count rules out any further loss.'
+ }else{
+  $('verdict').textContent=t==='rescued'?'False alarm. The predicted loss never happens.':'This allowance has its full count.'
+  $('trace').textContent=t==='rescued'?'The pair moves from address 10 to 138 and eventually separates. A check of the whole polynomial rules out a loss elsewhere.':'The certificate supplies a separate 2-adic root for every place. A larger allowance with the same ending can still lose roots.'
+ }
+}
+function active(s){
+ const r=Number(s%16384n),first=firsts.get(r)
+ if(first&&s===BigInt(first))return {r,first,kind:'full'}
+ for(let j=0;j<44;j++){
+  const mod=Number((s+BigInt(j))%128n)
+  if([14,27,46,91,110,123].includes(mod))return {r,first,j,a:10,d:7,kind:'blocked'}
+ }
+ for(const j of [12,31]){
+  const k=s+BigInt(j)
+  for(const [n,e,a,d] of blocks)if(k%(1n<<BigInt(e))===BigInt(n))return {r,first,j,a,d,kind:'blocked'}
+ }
+ return {r,first,kind:'unknown'}
+}
+function block(s){
+ const {r,first,j,a,d,kind}=active(s)
+ $('longErr').textContent='';$('start').removeAttribute('aria-invalid');$('start').value=s.toString()
+ $('tag').textContent='Start mod 16,384 = '+fmt(r)
+ $('finding').className='finding '+(kind==='blocked'?'warm':kind==='unknown'?'cool':'')
+ document.querySelectorAll('[data-first]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.first===first))
+ document.querySelectorAll('[data-start]').forEach(el=>el.setAttribute('aria-pressed',BigInt(el.dataset.start)===s))
+ if(kind==='full'){
+  $('claim').textContent='All 44 counts are full'
+  $('why').textContent=fmt(s)+' through '+fmt(s+43n)+' is the first full block with this ending.'+(s===6063n?' It is also the earliest overall.':'')
+  $('key').textContent='Each green position is a checked full count. No run of 45 can be full.'
+ }else if(kind==='blocked'){
+  $('claim').textContent='A pair is missing at '+fmt(s+BigInt(j))
+  $('why').textContent='Offset '+j+' loses at least two roots at address '+fmt(a)+', depth '+d+'. '+(!first?'This starting residue is excluded.':s<BigInt(first)?'The first full block with this ending starts at '+fmt(first)+'.':r===6063&&s%65536n!==6063n?'A full block with these 14 low bits also needs remainder 6,063 modulo 65,536.':'Other starts with this ending can be full.')
+  $('key').textContent='One marked offset rules out the block. Gray positions make no claim.'
+ }else{
+  $('claim').textContent='This start needs its own check'
+  $('why').textContent='The ending permits a full block. Its earliest example starts at '+fmt(first)+'. The ending alone cannot decide this later start.'
+  $('key').textContent='The short tests are inconclusive at this start. Gray positions make no claim.'
+ }
+ $('strip').innerHTML=Array.from({length:44},(_,n)=>'<li class="'+(kind==='full'?'good':n===j?'stop':'')+'">'+n+'</li>').join('')
+}
+function show(which){
+ $('short').hidden=!which;$('long').hidden=which
+ $('record').setAttribute('aria-pressed',which);$('wall').setAttribute('aria-pressed',!which)
+ $('headline').textContent=which?'Where the two stripes come from':'Why 44 is the limit'
+ $('story').textContent=which?'At address 10, allowances ending in 14 or 27 modulo 32 reach a special split. Three quarters lose a pair there. The rest pass it onward. The counts here concern distinct roots of k! times the sum of the binomial polynomials through k, over the 2-adic integers.':'Six remainders modulo 128 force a loss at address 10. The longest gap between them runs from 46 to 91, leaving 44 possible positions in between. So a full block must start at 47 modulo 128. Two further positions inside the block narrow the possibilities to six endings modulo 16,384.'
+}
+$('grid').onclick=e=>{if(e.target.dataset.k)census(+e.target.dataset.k)}
+$('grid').onkeydown=e=>{
+ const n={ArrowUp:-32,ArrowDown:32,ArrowLeft:-1,ArrowRight:1}[e.key]
+ if(!n)return
+ e.preventDefault()
+ if(picked+n<2||picked+n>2048)return
+ census(picked+n)
+ $('grid').children[picked-2].focus()
+}
+$('pick').onsubmit=e=>{
+ e.preventDefault()
+ const v=$('allow').value.trim()
+ if(!/^[1-9][0-9]{0,3}$/.test(v)||+v<2||+v>2048){
+  $('shortErr').textContent='Enter a whole allowance from 2 to 2048. The previous count stays visible.'
+  $('allow').setAttribute('aria-invalid','true')
+ }else census(+v)
+}
+$('try').onsubmit=e=>{
+ e.preventDefault()
+ const v=$('start').value.trim()
+ if(!/^(0|[1-9][0-9]{0,79})$/.test(v)){
+  $('longErr').textContent='Use 0 or a positive integer of up to 80 digits, without commas. The previous result stays visible.'
+  $('start').setAttribute('aria-invalid','true')
+ }else block(BigInt(v))
+}
+$('record').onclick=()=>show(true)
+$('wall').onclick=()=>show(false)
+setup()
+document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>census(+el.dataset.jump))
+document.querySelectorAll('[data-start],[data-first]').forEach(el=>el.onclick=()=>block(BigInt(el.dataset.start||el.dataset.first)))
+census(59);block(6063n);show(true)
+</script>
+</body>
+</html>

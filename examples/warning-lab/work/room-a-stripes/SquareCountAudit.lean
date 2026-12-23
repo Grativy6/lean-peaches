@@ -1,0 +1,33 @@
+import CountBlocks
+
+#print axioms Stripes.SquareTest.den_size
+#print axioms Stripes.SquareTest.strong_slope
+#print axioms Stripes.SquareTest.strong_weight
+#print axioms Stripes.SquareTest.two_spare
+#print axioms Stripes.SquareTest.term_room
+#print axioms Stripes.SquareTest.sharper_term
+#print axioms Stripes.SquareTest.sharper_sum
+#print axioms Stripes.SquareTest.harmonic_low
+#print axioms Stripes.SquareTest.tighter_order
+#print axioms Stripes.SquareTest.strong_factors
+#print axioms Stripes.SquareTest.cost_one
+#print axioms Stripes.SquareTest.cost_two
+#print axioms Stripes.SquareTest.coefficients
+#print axioms Stripes.SquareTest.integral
+#print axioms Stripes.SquareTest.Trace.paid
+#print axioms Stripes.SquareTest.keep_more
+#print axioms Stripes.SquareTest.Trace.sharp
+#print axioms Stripes.SquareTest.short_order
+#print axioms Stripes.SquareTest.pair_order
+#print axioms Stripes.SquareTest.same_target
+#print axioms Stripes.SquareTest.Trace.container
+#print axioms Stripes.SquareTest.one_offset
+#print axioms Stripes.SquareTest.possible
+#print axioms Stripes.SquareTest.inject
+#print axioms Stripes.SquareTest.by_side
+#print axioms Stripes.SquareTest.union
+#print axioms Stripes.SquareTest.together
+#print axioms Stripes.SquareTest.all_second
+#print axioms Stripes.SquareTest.full_band
+#print axioms Stripes.SquareTest.broad_bound
+#print axioms Stripes.SquareTest.polynomial

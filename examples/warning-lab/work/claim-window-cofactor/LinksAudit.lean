@@ -1,0 +1,31 @@
+import SeventeenLinks
+
+#print axioms Window.Cofactor.reject953_511_checked
+#print axioms Window.Cofactor.reject953_442_checked
+#print axioms Window.Cofactor.modPrime103
+#print axioms Window.Cofactor.reject103_56_checked
+#print axioms Window.Cofactor.reject103_46_checked
+#print axioms Window.Cofactor.modPrime613
+#print axioms Window.Cofactor.reject613_65_checked
+#print axioms Window.Cofactor.reject613_547_checked
+#print axioms Window.Cofactor.modPrime3673
+#print axioms Window.Cofactor.reject3673_1151_checked
+#print axioms Window.Cofactor.reject3673_2521_checked
+#print axioms Window.Cofactor.modPrime38737
+#print axioms Window.Cofactor.reject38737_38736_checked
+#print axioms Window.Cofactor.modPrime5441
+#print axioms Window.Cofactor.reject5441_2989_checked
+#print axioms Window.Cofactor.reject5441_5440_checked
+#print axioms Window.Cofactor.reject5441_2452_checked
+#print axioms Window.Cofactor.next_factor
+#print axioms Window.Cofactor.need_base
+#print axioms Window.Cofactor.force17
+#print axioms Window.Cofactor.force68
+#print axioms Window.Cofactor.force204
+#print axioms Window.Cofactor.force612
+#print axioms Window.Cofactor.force1836
+#print axioms Window.Cofactor.force3672
+#print axioms Window.Cofactor.chain
+#print axioms Window.Cofactor.equivalence
+#print axioms Window.Cofactor.two_bases
+#print axioms Window.Cofactor.missing17

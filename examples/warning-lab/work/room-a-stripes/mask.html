@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which digit could you skip? · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+
+.intro{max-width:83ch}
+form{margin:16px 0 11px;gap:7px}form label{font-weight:660}#m{width:105px}#alert{font-size:.9rem;color:var(--clay);font-weight:650}#alert:not(:empty){margin-bottom:10px}
+.group{gap:5px}.group button{min-height:35px;padding:7px 12px;font-size:.87rem}
+#overview{background:var(--ink);border-radius:14px;display:grid;grid-template-columns:1.4fr 1fr;padding:14px 20px;gap:18px;color:white;margin:12px 0}
+#overview strong{color:#ffdaa5;display:block;font:500 1.82rem/1.24 Georgia,serif}#overview p{font-size:.89rem;margin-top:5px}
+#overview article+article{border-left:1px solid #5a7973;padding-left:18px}
+#panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:17px 19px}
+.line{gap:9px}.line h2{font-size:1.5rem}
+#read{font-size:.93rem;margin:9px 0 0}
+#grid{display:grid;gap:6px;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:14px 0}
+#grid button{border:0;background:transparent;border-radius:6px;display:grid;grid-template-rows:23px 32px 32px;min-width:0;padding:0}
+#grid .end{box-shadow:0 0 0 1px var(--muted)}
+#grid small,#grid span{display:grid;place-items:center}
+#grid small{color:var(--muted);font:620 .75rem/1 system-ui}
+#grid span{font:650 1.14rem/1 Consolas,monospace}
+#grid span:first-of-type{background:#fff0e4;color:var(--clay)}
+#grid span:last-child{background:var(--light);color:var(--leaf);border-radius:0 0 6px 6px}
+#grid button:hover,#grid button[aria-pressed=true]{outline:2px solid var(--leaf);outline-offset:1px}
+#grid button[aria-pressed=true] small{color:white;background:var(--ink);border-radius:6px 6px 0 0}
+#grid button[aria-pressed=true] span:first-of-type{background:#ffc693}
+#grid button[aria-pressed=true] span:last-child{background:#9bd5ae}
+#grid button:focus-visible{outline:3px solid #bc561c;outline-offset:2px}
+#outcome{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+#outcome article{background:var(--peach);color:var(--clay);border-radius:9px;padding:11px 14px}
+#outcome article+article{background:var(--light);color:var(--ink)}
+#outcome p{font-size:.9rem;margin-top:3px}
+#why{font-weight:620;margin-bottom:3px}
+summary{font-weight:650;color:var(--leaf);cursor:pointer}
+details{font-size:.92rem;margin-top:11px}
+code{display:block;overflow-wrap:anywhere;font-size:.84rem;color:var(--muted);margin-top:5px}
+details p{margin-top:8px}
+#rule{margin:19px 0 16px}#rule p{margin-top:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:12px}
+@media(min-width:791px) and (max-width:1030px){#grid:has(button:nth-child(21)){grid-template-columns:repeat(14,minmax(0,1fr))}}
+@media(max-width:790px){#grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+ #grid button{grid-template-rows:21px 28px 28px}}
+@media(max-width:610px){main{padding-top:18px}
+ #grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #overview,#outcome{grid-template-columns:1fr;gap:8px}
+ #overview article+article{border-left:0;border-top:1px solid #5a7973;padding:8px 0 0}
+ #overview,#panel{padding:13px}#overview strong{font-size:1.54rem}
+ #grid span{font-size:1rem}.group button{padding:6px 10px}
+}
+@media(max-width:450px){
+ #grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #grid small{font-size:.7rem}#grid button{grid-template-rows:20px 25px 25px}
+ #panel .group button{padding:6px 9px;font-size:.82rem}#grid .end small{font-size:.66rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i class="fruit" aria-hidden="true"></i>Clean Peaches · Room A</div><a href="FROM-EIGHT.md">Proof and limits</a></header>
+<h1>Which digit could you skip?</h1>
+<p class="intro">Append m zeros to a positive binary multiplier, then take the next number too. A short test can certify that both allowances keep every 2-adic root. Pick any numbered position to see two multipliers that differ only there.</p>
+<form id="form" novalidate><label for="m">Zeros m</label><input id="m" value="91" inputmode="numeric" aria-describedby="alert"><button type="submit">Compare</button>
+<div class="group" role="group" aria-label="Width presets"><button type="button" id="record" data-m="28">28</button><button type="button" data-m="91">91</button><button type="button" data-m="316">316</button><button type="button" id="wall" data-m="1045">1,045</button></div></form>
+<p id="alert" role="alert"></p>
+<section id="overview" aria-live="polite">
+<article><strong id="budget"></strong><p id="ignored"></p></article>
+<article><strong id="certified"></strong><p>certified · <span id="words"></span></p></article>
+</section>
+<section id="panel">
+<div class="line"><h2 id="j"></h2><div class="group" role="group" aria-label="Choose a part of the reading">
+<button id="head">Digit 3</button><button id="last">End of prefix</button><button id="tail">Parity</button></div></div>
+<p id="read"></p>
+<p class="hint">Count from the left in m padded positions. The upper row is A. The lower row is B.</p>
+<div id="grid" role="group" aria-label="Test one digit"></div>
+<div aria-live="polite">
+<div id="outcome">
+<article><b>A · Needs another check</b><p id="first"></p></article>
+<article><b>B · Both allowances full</b><p id="second"></p></article>
+</div>
+<p id="why"></p><p id="full" class="hint"></p>
+</div>
+<details><summary>Show the two multipliers</summary><p>Multiplier A</p><code id="A"></code><p>Multiplier B</p><code id="B"></code></details>
+</section>
+<section id="rule"><h2>Why does each position matter?</h2>
+<p>Choose any position and a new example pair appears. A reader that always ignores that position must give the same answer on A and B. This proves a minimum for a fixed set of digits that reproduces this test. A different rule could have a different cost.</p>
+<p>For every m from 28 onward, more than 31 in 32 multipliers from 1 through 2<sup>m−1</sup> are certified. The page computes the exact share for widths 28 through 2,048. An inconclusive answer never establishes a missing root.</p>
+<details><summary>How the test works</summary>
+<p>Call the first ten bits an ordinary binary number, using zero for the first position. An odd multiplier needs further checking if this value is 128–132, 256–265 or 384–397. The upper endpoint of the range is even.</p>
+<p>Either parity also needs further checking if digits 5–13 are all zero, or if an all-zero run spans positions s+1 through 2s+6 for any s from 5 to ⌊log₂ m⌋. Otherwise both allowances are full. The proof excludes all smaller samples before applying this test.</p>
+</details></section>
+<footer><a href="FROM-EIGHT.md">The eight cases</a><a href="MaskCount.lean">Coverage</a><a href="ExactReading.lean">Minimum cost</a><a href="half.html">Longer checks</a><a href="RETURN.md">Room A</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const pow=n=>1n<<BigInt(n)
+let width,choice
+function terms(m){
+ const p=Math.floor(Math.log2(m)),H=p===4?13:2*p+6
+ return {p,H}
+}
+function digits(m,t){
+ const {p,H}=terms(m)
+ return (t>>BigInt(m-H)&(pow(H-1)-1n)).toString(2).padStart(H-1,'0')+String(t&1n)
+}
+function inspect(p,word){
+ // Read only the chosen positions, with no access to hidden middle digits.
+ const code='0'+word.slice(0,-1)
+ const prefix=parseInt(code.slice(0,10),2)
+ const isFront=(prefix>=128&&prefix<133)||(prefix>=256&&prefix<266)||(prefix>=384&&prefix<398)
+ if(word.at(-1)==='1'&&isFront)return {open:true,reason:'Odd, with leading value '+prefix+' in the first test.',kind:'head'}
+ for(let s=4;s<=p;s++){
+   const end=s===4?13:2*s+6
+   if(!code.slice(s,end).includes('1'))return {open:true,reason:'Digits '+(s+1)+' to '+end+' are all zero.',kind:'blank'}
+ }
+ return {open:false,reason:'No possible sample passes the digit conditions.',kind:'none'}
+}
+function makePair(m,j){
+ const {p,H}=terms(m)
+ let a
+ if(j<=4||j===m){
+   a=BigInt(j===2?257:129)*pow(m-10)-1n
+ }else{
+   const s=Math.min(j-1,p),last=s===4?13:2*s+6
+   a=pow(m-1)-2n-pow(m-s)+pow(m-last)
+ }
+ return [a,a^pow(m-j)]
+}
+function coverage(p){
+ // Count words by the length of their current run of zeros.
+ let totals=new Map()
+ for(let n=0;n<512;n++){
+   const run=n?(n&-n).toString(2).length-1:10
+   const w=Math.floor(n/128),ways=(w>0&&247*(n%128)<1152*w)?1:2
+   totals.set(run,(totals.get(run)||0)+ways)
+ }
+ const H=p===4?13:2*p+6
+ for(let end=11;end<=H;end++){
+   const next=new Map()
+   for(const [n,value] of totals){
+     next.set(0,(next.get(0)||0)+value)
+     if(end===13&&n+1>=9)continue
+     if(end>=16&&end%2===0&&n+1>=end/2+3)continue
+     next.set(n+1,value)
+   }
+   totals=next
+ }
+ return [...totals.values()].reduce((a,b)=>a+b,0)
+}
+function setPair(m,j,focus=false){
+ const {p,H}=terms(m)
+ width=m;choice=j
+ $('m').value=m;$('m').removeAttribute('aria-invalid');$('alert').textContent=''
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',String(+b.dataset.m===m))
+ const [x,y]=makePair(m,j),a=digits(m,x),b=digits(m,y)
+ const ra=inspect(p,a),rb=inspect(p,b)
+ if(!(ra.open&&!rb.open))throw Error('pair mismatch')
+ const count=coverage(p)
+ $('budget').textContent=H+' of '+fmt(m)+' digits'
+ $('certified').textContent=(count/2**H*100).toFixed(2)+'%'
+ $('words').textContent=fmt(count)+' of '+fmt(2**H)+' readings'
+ $('read').textContent='Read positions 2 through '+H+' and the last digit, position '+fmt(m)+'.'
+ $('ignored').textContent='Position 1 and the '+fmt(m-H-1)+' middle positions are omitted.'
+ $('j').textContent='Only digit '+fmt(j)+' changes'
+ $('first').textContent=ra.reason
+ $('second').textContent=rb.reason
+ $('why').textContent=j===m?'Changing the last digit makes B even. The first test only keeps odd multipliers.':
+   j<=4?'The change moves B outside the three ranges in the first test.':
+   'B breaks the only all-zero window in A. Both multipliers are even.'
+ $('full').textContent=m<=511?'The separate full check through 511 zeros settles both examples. A and B actually keep all their roots.':
+   'This width is beyond the complete finite check. A stays open under this rule.'
+ $('A').textContent=String(x);$('B').textContent=String(y)
+ $('grid').replaceChildren()
+ $('grid').style.setProperty('--n',H)
+ for(let i=0;i<H;i++){
+   const pos=i===H-1?m:i+2
+   const el=document.createElement('button')
+   el.className=i===H-1?'end':''
+   el.setAttribute('aria-label','Choose position '+pos+'. A has '+a[i]+', B has '+b[i])
+   el.setAttribute('aria-pressed',String(j===pos))
+   el.dataset.position=pos
+   el.innerHTML='<small>'+pos+'</small><span>'+a[i]+'</span><span>'+b[i]+'</span>'
+   el.onclick=()=>setPair(m,pos,true)
+   $('grid').append(el)
+ }
+ if(focus)$('grid').querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const v=$('m').value.trim()
+ if(!/^\d+$/.test(v)||+v<28||+v>2048){
+    $('alert').textContent='Choose a whole number from 28 through 2,048. The previous comparison remains below.'
+    $('m').setAttribute('aria-invalid','true')
+    return
+ }
+ setPair(+v,choice===width?+v:Math.min(choice,terms(+v).H))
+}
+for(const el of document.querySelectorAll('[data-m]'))el.onclick=()=>{
+ const m=+el.dataset.m
+ setPair(m,choice===width?m:Math.min(choice,terms(m).H))
+}
+$('tail').onclick=()=>setPair(width,width)
+$('head').onclick=()=>setPair(width,3)
+$('last').onclick=()=>setPair(width,terms(width).H)
+setPair(91,12)
+</script>
+</body>
+</html>

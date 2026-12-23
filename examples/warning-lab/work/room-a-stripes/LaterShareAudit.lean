@@ -1,0 +1,40 @@
+import LaterDensity
+
+#print axioms Stripes.Share.site
+-- bit is axiom-free and used by specific.
+#print axioms Stripes.Share.identifies
+#print axioms Stripes.Share.supply
+#print axioms Stripes.Share.cost_bound
+#print axioms Stripes.Share.specific
+#print axioms Stripes.Share.only_one
+#print axioms Stripes.Share.beyond_initial
+#print axioms Stripes.Share.divided_first
+#print axioms Stripes.Share.sizes
+#print axioms Stripes.Share.member
+#print axioms Stripes.Share.count
+#print axioms Stripes.Share.recognizes
+#print axioms Stripes.Share.members
+#print axioms Stripes.Share.cost_error
+#print axioms Stripes.Share.outside_range
+#print axioms Stripes.Share.before_stop
+#print axioms Stripes.Share.union_words
+#print axioms Stripes.Share.disjoint
+#print axioms Stripes.Share.discrepancy
+#print axioms Stripes.Share.step
+#print axioms Stripes.Share.positive
+#print axioms Stripes.Share.monotone
+#print axioms Stripes.Share.more
+#print axioms Stripes.Share.next_width
+#print axioms Stripes.Share.shrink
+#print axioms Stripes.Share.gap
+#print axioms Stripes.Share.upper
+#print axioms Stripes.Share.bounded
+#print axioms Stripes.Share.enclosure
+#print axioms Stripes.Share.density
+#print axioms Stripes.Share.scaled
+#print axioms Stripes.Share.spacing
+#print axioms Stripes.Share.tiny_aux
+#print axioms Stripes.Share.tiny
+#print axioms Stripes.Share.separate_ratio
+#print axioms Stripes.Share.excludes
+#print axioms Stripes.Share.irrational

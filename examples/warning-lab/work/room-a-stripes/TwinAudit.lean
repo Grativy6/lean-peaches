@@ -1,0 +1,31 @@
+import TwinWeight
+
+#print axioms Stripes.Stride.crosses
+#print axioms Stripes.Stride.cross_count
+#print axioms Stripes.Stride.only
+#print axioms Stripes.Stride.unique_peak
+#print axioms Stripes.Stride.jump_sum
+#print axioms Stripes.Stride.plus_step
+#print axioms Stripes.Stride.minus_step
+#print axioms Stripes.Stride.input_ge
+#print axioms Stripes.Stride.plus_law
+#print axioms Stripes.Stride.minus_law
+#print axioms Stripes.Stride.twin_law
+#print axioms Stripes.Stride.times_order
+#print axioms Stripes.Stride.index_cost
+#print axioms Stripes.Stride.Law.move
+#print axioms Stripes.Stride.Law.stays
+#print axioms Stripes.Stride.Law.difference
+#print axioms Stripes.Stride.Law.interval
+#print axioms Stripes.Stride.peak_zero
+#print axioms Stripes.Stride.middle
+#print axioms Stripes.Stride.extra
+#print axioms Stripes.Stride.unequal
+#print axioms Stripes.Stride.quadratic_wins
+#print axioms Stripes.Stride.equal_add
+#print axioms Stripes.Stride.tied
+#print axioms Stripes.Stride.correction_identity
+#print axioms Stripes.Stride.transfer_error
+#print axioms Stripes.Stride.unmatched
+#print axioms Stripes.Stride.centred
+#print axioms Stripes.Stride.one_exact

@@ -1,0 +1,42 @@
+import ExponentsAudit
+import ReaderResult
+
+#print axioms Window.Exponents.pool_pos
+#print axioms Window.Exponents.pool_free
+#print axioms Window.Exponents.join_late
+#print axioms Window.Exponents.restore
+#print axioms Window.Exponents.masked
+#print axioms Window.Exponents.original_power
+#print axioms Window.Exponents.fake
+#print axioms Window.Exponents.round_trip
+#print axioms Window.Exponents.lifted
+#print axioms Window.Exponents.collide
+#print axioms Window.Exponents.in_tags
+#print axioms Window.Exponents.short_pair
+#print axioms Window.Exponents.short_exponent
+#print axioms Window.Exponents.distinction
+#print axioms Window.Exponents.too_short
+#print axioms Window.Exponents.read37
+#print axioms Window.Exponents.position37
+#print axioms Window.Exponents.pair37
+#print axioms Window.Exponents.read33
+#print axioms Window.Exponents.first_exp
+#print axioms Window.Exponents.first_pair
+#print axioms Window.Exponents.first_count
+#print axioms Window.Exponents.first_position
+#print axioms Window.Exponents.works
+#print axioms Window.Exponents.recover
+#print axioms Window.Exponents.reading
+#print axioms Window.Exponents.seven_again
+#print axioms Window.Exponents.difference
+#print axioms Window.Exponents.criterion
+#print axioms Window.Exponents.need_common
+#print axioms Window.Exponents.same_record
+#print axioms Window.Exponents.full_test
+#print axioms Window.Exponents.blind
+#print axioms Window.Exponents.main
+#print axioms Window.Exponents.direct
+#print axioms Window.Exponents.all_costs
+#print axioms Window.Exponents.full_contract
+#print axioms Window.Exponents.shared_errors
+#print axioms Window.Exponents.one_label

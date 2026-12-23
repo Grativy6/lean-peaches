@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first step out · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+[hidden]{display:none!important}
+h1{font-size:clamp(2.5rem,5.2vw,4rem)}
+.intro p{max-width:555px}
+.tools{border-block:1px solid var(--line);padding:11px 0}
+.chip{padding:5px 11px;background:#e5eddf;color:var(--pine);font-size:.8rem;font-weight:670;border-radius:100px}
+.chip.off{background:#ffe7ce;color:#95411b}
+input[type=number]{box-sizing:border-box;width:94px;min-height:38px;padding:6px 9px;font-weight:700;background:var(--card);border:1px solid #aabfad;border-radius:9px}
+input[type=range]{min-width:80px;flex:1;accent-color:var(--pine);height:27px}
+#lane{font-size:.84rem;font-weight:650;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:15px 0 12px}
+.grid>*{min-width:0}
+h2{font-size:1.85rem;margin:9px 0}
+h3{font-size:1.5rem;margin:5px 0}
+p+p,summary+p{margin-top:9px}
+.night{color:#fff8ea;background:#143f36;border-color:#143f36}
+.night .small,.night .label{color:#c8dacf}
+.night h2{color:var(--honey)}
+.label{color:#47675b}
+.alt{font-family:Georgia,serif;font-size:1.38rem}
+#plot{width:100%;display:block;margin:6px 0 4px}
+#plot text,#dots text{font-family:system-ui,sans-serif;font-size:13px}
+#range{width:100%}
+#prev,#next{font-size:1.15rem;padding:0 12px}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:690}
+.wrap{overflow-wrap:anywhere}
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:12px}
+.prices strong{font-size:1.18rem}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.result{border-radius:12px;padding:14px 16px;margin:12px 0;background:#ffffff10;border:1px solid #ffffff27}
+.result .label{font-size:.66rem}
+.result strong{font-weight:650}
+.result b{display:block;font:400 1.9rem/1.2 Georgia,serif;color:var(--honey);overflow-wrap:anywhere}
+.result .row{align-items:start}
+.result .row+div{margin-top:11px}
+#verify{margin:9px 0;background:var(--honey);color:#4d371c;border:1px solid var(--honey)}
+#verify:hover{background:#ffc583}
+#verify:disabled{opacity:1;color:#173c35;background:var(--mint);border-color:var(--mint)}
+#testText{font-size:.9rem}
+#verdict{margin-top:8px}
+.band{margin-top:12px}
+.bandTop{margin-bottom:4px}
+.bits{display:flex;gap:3px;flex-wrap:wrap;margin-top:9px}
+.bits button{flex:1;min-height:29px;min-width:21px;font-size:.8rem;padding:2px;border-radius:5px}
+.bits button.on{background:#cbe2cd;border-color:#acd1b7}
+.bits button[aria-pressed=true]{outline:2px solid #bc6126;outline-offset:0;background:#ffd7a9;color:#5e3218;border-color:#ffefcd}
+.bits button:hover{border-color:#244e42}
+#plot .picked{stroke:#bf5b28;fill:#ffbc82}
+.subtle{margin-top:9px}
+#dials{margin-top:11px;gap:6px}
+#dots{display:block;width:100%}
+details{margin:12px 0}
+.inspect{font: .86rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:12px}
+.inspect b{font:650 .87rem system-ui,sans-serif;display:block;margin:8px 0 4px}
+.counter{padding:11px 14px;border-radius:11px;background:#e6eddf;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:right;border-bottom:1px solid var(--line);font-size:.93rem;padding:8px 5px}
+th:first-child,td:first-child{text-align:left}
+abbr{cursor:help}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.intro p{max-width:640px}}
+@media(max-width:845px){.grid{grid-template-columns:1fr}.tools{justify-content:flex-start}.intro p{max-width:690px}main{padding:13px 16px}}
+@media(max-width:555px){main{padding:10px}.brand{font-size:.65rem}header .small{display:none}.card,details{padding:14px}.intro{margin:12px 0 15px}.intro p{font-size:.95rem}h2{font-size:1.55rem}.tools button{padding:6px 10px}.row,.flex{gap:7px}.result .row{display:block}.result .row>div+div{margin-top:10px}.prices{display:block}.prices>div+div{margin-top:5px}.prices strong{font-size:1.02rem}#plot text{font-size:15px}.bits{gap:4px}.bits button{min-width:25px}.band{margin-top:14px}.chip{font-size:.75rem}th,td{padding:6px 2px;font-size:.82rem}}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div><span class="small">Warning bit lab &nbsp; / &nbsp; Offline study</span></header>
+<div class="intro"><h1>The first step out</h1><p>Every extra zero we ask of a count pins down another bit of the row number. When does the smallest surviving row get too big to fit?</p></div>
+<div class="row tools">
+<div class="flex"><label for="k"><b>Swaps allowed</b></label><input type="number" id="k" value="17" min="9" max="1023" step="2">
+<button id="run" class="primary">Inspect</button></div>
+<div class="flex" id="jump"><button data-k="11">11</button><button data-k="17">17</button><button data-k="23">23</button><button data-k="63">63</button><button data-k="1023">1,023</button></div>
+</div>
+<p id="invalid" role="alert" class="counter" hidden>Pick an odd number from 9 to 1,023. The proof also covers 5 and 7 by their earlier complete results.</p>
+<div id="experiment" class="grid">
+<section class="card">
+<div class="row"><div class="label">01 &nbsp; Choose the precision</div><span class="chip" id="state"></span></div>
+<h2 id="title"></h2>
+<p class="small" id="lane"></p>
+<svg viewBox="0 0 510 192" id="plot" role="img" aria-label="Smallest compatible multiplier compared with the limit"></svg>
+<div class="row"><button id="prev" aria-label="Previous step">−</button><input type="range" id="slider" min="0" value="0" max="1" aria-label="Extra bits observed"><button id="next" aria-label="Next step">+</button></div>
+<div class="row small" id="dials"><button id="zero">Start</button><button id="before">Last fit</button><button id="end">First exit</button></div>
+<hr>
+<div class="row"><span class="label">New bits, earliest first</span><span id="rangeTag" class="small"></span></div>
+<div class="bits" id="ribbon" aria-label="Jump to a bit"></div>
+<p class="small subtle">Choose a bit to replay that step. A 1 adds a new power of two. A 0 keeps the previous multiplier.</p>
+</section>
+<section class="card night" aria-live="polite">
+<div class="label">02 &nbsp; Try both choices</div>
+<h2 id="headline"></h2>
+<p id="result"></p>
+<div class="result">
+<div class="row"><div><div class="label">Smallest x</div><b id="small"></b></div><div><div class="label">Ceiling</div><b id="cap"></b></div></div>
+<div><span id="n"></span></div>
+</div>
+<p id="verdict"></p>
+<button id="verify">Check both counts</button>
+<p id="testText" class="small"></p>
+</section>
+</div>
+<section id="exception" class="grid" hidden>
+<div class="card">
+<div class="label">01 &nbsp; An exception at eleven</div>
+<h2>Three pass the looser test</h2>
+<p>Let x be odd. At 11 swaps the rows here have 8x − 1 runs. Try two possible size bounds and keep the requirement of at least 22 trailing zeros.</p>
+<div class="flex" id="limits"><button data-l="2">Allow twice the LCM</button><button data-l="1">Use the LCM</button></div>
+<table><thead><tr><th>Row</th><th>Multiplier</th><th>Zeros</th><th>Fits?</th></tr></thead><tbody id="elevenRows"></tbody></table>
+<p id="which" class="small"></p></div>
+<div class="card night"><div class="label">02 &nbsp; Test the actual count</div><h2 id="outcomes"></h2><p>Row 23 is the halfway hit. The other two counts have enough zero bits, yet each has more than one nonzero bit.</p><div class="result" id="wrong"></div>
+<p class="small">Lean checked every odd multiplier through 6,930. This small case needs its own argument because its comparison changes direction.</p></div>
+</section>
+<details id="exact"><summary>See the exact integers</summary><div id="receipt" class="inspect"></div></details>
+<section class="card band">
+<div class="row bandTop"><div><span class="label">The quarter-block exception</span><h2>Who waited one bit longer?</h2></div><div class="flex" id="pickQ"><button data-q="11">11 swaps</button><button data-q="23">23 swaps</button><button data-q="47">47 swaps</button></div></div>
+<div class="grid"><div><p>Compare the counts for multipliers x and y after multiplying each count by the other multiplier. At a quarter block the first prediction is always early.</p>
+<div class="flex" style="margin-top:14px"><label for="pair">Pair</label><select id="pair"></select><button id="link">Inspect this allowance</button></div>
+<p class="counter" id="wait"></p><p id="reason" class="small"></p></div>
+<div><svg id="dots" role="img" aria-label="Extra zero bits for fifteen pairs" viewBox="0 0 410 170"></svg><p class="small" id="summary"></p></div></div>
+</section>
+<details><summary>Where does the limit come from?</summary>
+<p>At k swaps there is one message per subset of up to k labeled runs. With more than k runs, reserving one message for all larger subsets costs another bit exactly if the count was a power of two. At 2k + 1 runs that count is 2<sup>2k</sup>. Any later hit needs at least 2k trailing zeros.</p>
+<p>Write L for the least common multiple of 1 through k and q for the largest power of two through k. Earlier results put n + 1 among the divisors of L for later hits in this range. We are testing the rows with n + 1 = qx and x odd. They have x ≤ L/q. At the quarter block, where k + 1 = 3q/2, the halfway row already occupies the class ending in 11 in binary. From 23 swaps onward its only remaining rival must end in 01.</p>
+<p>Start with x = 1. The count at that reference row has q − 1 trailing zeros. Each step asks for one more zero. The low bits of x are forced. The first exit is exact for this class and size limit. Other tests, including the remaining odd divisors, can reject a row earlier.</p>
+</details>
+<footer class="small">Lean covers every odd allowance from 5 through 1,023 and every run count. A later hit would require n + 1 to divide L/2. Whether any such hit exists remains open in general. This page checks examples locally and works offline.</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__
+const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v
+const fmt=n=>n.toLocaleString('en-US')
+const power=d=>1n<<BigInt(d), bits=x=>x.toString(2).length
+const short=v=>v.toString().length<=11?fmt(v):fmt(bits(v))+' bits'
+function gcd(a,b){while(b){const r=a%b;a=b;b=r}return a}
+function depth(x){if(x===0n)return Infinity;return bits(x & -x)-1}
+function count(n,k){
+ let s=1n,c=1n
+ for(let j=1n;j<=BigInt(k);j++){c=c*(n+1n-j)/j;s+=c}
+ return s
+}
+function pressed(attr,value){
+ document.querySelectorAll('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset[attr])===value))
+}
+function scaled(n,k,z){
+ let f=1n
+ for(let j=2n;j<=BigInt(k);j++)f*=j
+ const mod=f*power(z)
+ let a=1n,total=1n
+ for(let j=1n;j<=BigInt(k);j++){
+   a=a*(n+1n-j)%mod
+   total=(j*total+a)%mod
+ }
+ return total===0n
+}
+let row,step
+function cell(k){
+ const u=Math.floor(Math.log2(k)),q=2**u,r=(k+1-q)/2
+ const [finish,hx]=data.proofs[(k-9)/2-(k>11?1:0)]
+ const e=(4*r===q||2*r===q)?2*u-3:2*depth(BigInt(r))
+ let L=1n
+ for(let i=2n;i<=BigInt(k);i++)L=L/gcd(L,i)*i
+ return {k,u,q,r,e,start:q-1-u-e,finish,x:BigInt('0x'+hx),cap:L/BigInt(q)}
+}
+function low(i){return row.x%power(row.start+i)}
+function jumps(i){return Number(low(i)>low(i-1))}
+function number(x){return x*BigInt(row.q)-1n}
+function frac(x,c){return Number(x*10000n/c)/10000}
+function graph(i){
+ const {cap,finish}=row
+ let first=Math.max(0,Math.min(i-6,finish-12)),last=Math.min(first+12,finish)
+ if(finish<=12)first=0
+ const X=j=>22+464*(j-first)/(last-first)
+ const Y=j=>157-106*Math.sqrt(Math.min(1.55,frac(low(j),cap)))
+ const ceil=51
+ let svg='<rect x="0" width="510" y="3" height="160" rx="10" fill="#f3f2e6"/><rect x="0" width="510" y="4" height="47" fill="#ffe6ce" rx="9"/><path d="M0 51H510" stroke="#9e522e" stroke-dasharray="5 5" stroke-width="1.6"/><text x="12" y="24" fill="#8b3f19" font-weight="700">Over the ceiling</text>'
+ let path='M'+X(first)+' '+Y(first)
+ for(let j=first+1;j<=last;j++)path+='H'+X(j)+'V'+Y(j)
+ svg+='<path d="'+path+'" stroke="#24624e" stroke-width="2.7" fill="none"/>'
+ for(let j=first;j<=last;j++){
+   let x=X(j),y=Y(j),color=j===finish?'#af4f25':'#236150'
+   if(j===i)svg+='<path d="M'+x+' 6V163" stroke="#bc5e29" stroke-dasharray="2 4" stroke-width="1.5"/>'
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(j===i?7:4)+'" fill="'+color+'" stroke="'+(j===i?'#ffbe84':'white')+'" stroke-width="'+(j===i?4:1.2)+'"/>'
+   if(last<100||j===i||Math.abs(j-i)>1&&j%2===0)
+     svg+='<text x="'+x+'" y="184" fill="'+color+'" text-anchor="middle" font-weight="'+(i===j?800:500)+'">'+j+'</text>'
+ }
+ $('plot').innerHTML=svg
+ const lo=Math.max(1,Math.min(finish-11,i-5)),hi=Math.min(finish,lo+11)
+ set('rangeTag',lo+'–'+hi+' of '+finish)
+ const bitsView=$('ribbon')
+ const keepFocus=bitsView.contains(document.activeElement)
+ bitsView.replaceChildren()
+ for(let j=lo;j<=hi;j++){
+   const b=document.createElement('button')
+   b.textContent=jumps(j)
+   b.className=jumps(j)?'on':''
+   b.setAttribute('aria-pressed',j===i)
+   b.setAttribute('aria-label','Step '+j+', bit '+b.textContent)
+   b.onclick=()=>show(j)
+   bitsView.append(b)
+ }
+ if(keepFocus)bitsView.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
+function show(j){
+ const {k,u,e,q,r,start,finish,x,cap}=row
+ step=Math.max(0,Math.min(j,finish))
+ const current=low(step),out=current>cap,z=q-1+step,bit=step?jumps(step):0
+ if((step===finish)!==out)throw Error('wrong exit '+k)
+ $('slider').max=finish
+ $('slider').value=step
+ $('prev').disabled=step===0
+ $('next').disabled=out
+ set('state',out?'Outside':'Fits the size limit')
+ $('state').classList.toggle('off',out)
+ set('title','Step '+step+' of '+finish)
+ set('lane','Multiplier vs ceiling · square-root scale, capped at 155%')
+ graph(step)
+ const amount=start+step
+ set('small',short(current))
+ set('cap',short(cap))
+ set('n',current<10000000000n?'Row '+fmt(number(current))+' = '+q+' × '+fmt(current)+' − 1':'Row '+q+'x − 1 needs '+fmt(bits(number(current)))+' digits in binary.')
+ set('headline',!step?'Start at one':out?'The smallest is too big':bit?'A 1 moves us up':'A 0 holds our place')
+ set('result',!step?'The reference count is 2 to the power '+(q-1)+'. It fixes the first '+start+(start===1?' bit.':' bits.'):'Ask for '+fmt(z)+' trailing zeros. The next bit must be '+bit+', fixing '+fmt(amount)+' bits in all.')
+ set('verdict',out?'Even the smallest compatible x exceeds the limit. Later steps cannot bring it back under.':step===finish-1?'One step left. The current x still fits. Can it survive another required zero?':'The size test still admits this x. The full count must also be a power of two.')
+ $('verify').disabled=false
+ set('verify',step?'Check both counts':'Check starting count')
+ set('testText','Row numbers are computed from '+q+'x − 1.'+(4*r===q?' This quarter block uses multipliers ending in 01.':''))
+ const values=[['Allowance k',k],['Largest power q',q],['Initial low bits',start],['Size limit L / q',cap],['Smallest multiplier x',current],['Row qx − 1',number(current)],['Zeros requested',z],['Zeros needed at halfway',2*k],['Bits fixed in x',amount],['First exit step',finish],['Last fit',low(finish-1)],['First multiplier outside',x]]
+ $('receipt').innerHTML=values.map(([label,v])=>'<b>'+label+'</b>'+v).join('')
+}
+function verify(){
+ const {q,k,start}=row,z=q-1+step
+ const a=low(step?step-1:step),b=step?a+power(start+step-1):a
+ const pass=scaled(number(a),k,z),other=step&&scaled(number(b),k,z)
+ if((step&&pass===other)||(pass?a:b)!==low(step))throw Error('count mismatch')
+ set('testText',step?'At '+fmt(z)+' zeros, bit 0 '+(pass?'passes':'fails')+' and bit 1 '+(other?'passes':'fails')+'. Both counts were recomputed in this page.':'The count at row '+fmt(q-1)+' is divisible by 2 raised to '+z+'.')
+ set('verify',step?'Both counts checked':'Start checked')
+ $('verify').disabled=true
+}
+function eleven(scale){
+ pressed('l',scale)
+ const cap=3465*scale
+ $('elevenRows').innerHTML=data.eleven.map(([x,z])=>'<tr><td>'+fmt(8*x-1)+'</td><td>'+fmt(x)+'</td><td>'+z+'</td><td>'+(x<=cap?'Yes':'No')+'</td></tr>').join('')
+ set('which','Using '+(scale===1?'L':'2L')+' the multiplier ceiling is '+fmt(cap)+'.')
+ set('outcomes',scale===1?'Only halfway fits':'Two false leads')
+ $('wrong').innerHTML=data.eleven.map(([x,z,s])=>'<p class="small">Row '+fmt(8*x-1)+' · '+z+' trailing zeros</p><p class="wrap">'+fmt(BigInt(s))+'</p>').join('')
+ $('receipt').innerHTML=data.eleven.map(([x,z,s])=>'<b>Row '+fmt(8*x-1)+'</b>'+s).join('')
+}
+function pick(k){
+ const ok=Number.isInteger(k)&&k>=9&&k<=1023&&k%2
+ $('k').value=Number.isFinite(k)?k:''
+ $('k').setAttribute('aria-invalid',!ok)
+ $('invalid').hidden=!!ok
+ $('exception').hidden=k!==11
+ $('experiment').hidden=!ok||k===11
+ $('exact').hidden=!ok
+ pressed('k',k)
+ if(!ok)return
+ if(k===11){eleven(2);quarter(11);return}
+ row=cell(k)
+ if([23,47].includes(k))quarter(k)
+ show(row.finish)
+}
+$('prev').onclick=()=>show(step-1)
+$('next').onclick=()=>show(step+1)
+$('before').onclick=()=>show(row.finish-1)
+$('end').onclick=()=>show(row.finish)
+$('zero').onclick=()=>show(0)
+$('slider').oninput=e=>show(+e.target.value)
+$('run').onclick=()=>pick(+$('k').value)
+$('k').onkeydown=e=>{if(e.key==='Enter')pick(+e.target.value)}
+$('verify').onclick=verify
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k))
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>eleven(+b.dataset.l))
+const pairs=[]
+for(let x=3;x<=11;x+=2)for(let y=1;y<x;y+=2){
+ $('pair').add(new Option('x = '+x+',  y = '+y,pairs.length))
+ pairs.push([x,y])
+}
+let qk=23
+function quarter(k){
+ pressed('q',k)
+ qk=k
+ const u=Math.floor(Math.log2(k)),q=2**u,t=u-2
+ const i=$('pair').selectedIndex
+ const scores=pairs.map(([x,y])=>{
+    const A=count(BigInt(q*x-1),k),B=count(BigInt(q*y-1),k)
+    const actual=depth(BigInt(y)*A-BigInt(x)*B)
+    const predicted=u+2*t+depth(BigInt(x-y))
+    const gap=actual-predicted
+    if(gap<1||(gap===1)!==((x+y+(u===3?2:0))%4===2))throw Error('quarter')
+    return {x,y,actual,predicted,gap}
+ })
+ const sel=scores[i]
+ set('wait','Predicted '+sel.predicted+' trailing zeros. Measured '+sel.actual+'. That is '+sel.gap+' extra '+(sel.gap===1?'bit.':'bits.'))
+ set('reason',(k===11?'At 11 swaps, different endings':'Here, matching endings')+' modulo four give exactly one extra zero. This pair ends in '+(sel.x%4===3?'11':'01')+' and '+(sel.y%4===3?'11':'01')+' in binary.')
+ let svg=''
+ scores.forEach(({gap,x,y},j)=>{
+  const h=23+88*gap/Math.max(...scores.map(a=>a.gap)),left=j*27+6
+  svg+='<rect x="'+left+'" y="'+(139-h)+'" width="20" height="'+h+'" fill="'+(gap===1?'#2c7057':'#f2a069')+'" stroke="'+(j===i?'#17362a':'none')+'" stroke-width="2.5" rx="4"><title>'+x+' and '+y+' · '+gap+' extra</title></rect><text x="'+(left+10)+'" y="'+(132-h)+'" text-anchor="middle" fill="#164437">'+gap+'</text>'
+  if(j===i)svg+='<path fill="#113f35" d="M'+(left+10)+' 145l-7 9h14Z"/>'
+ })
+ $('dots').innerHTML=svg
+ set('summary','Each bar is one pair. Green means one extra zero. Across the six tested quarter blocks, '+data.pairs[2]+' pairs waited one bit and '+(data.pairs[1]-data.pairs[2])+' waited longer.')
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quarter(+b.dataset.q))
+$('pair').onchange=()=>quarter(qk)
+$('link').onclick=()=>{pick(qk);$('k').focus()}
+quarter(23)
+pick(17)
+</script></body></html>

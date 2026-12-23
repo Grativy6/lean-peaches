@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One possible rival · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+[hidden]{display:none!important}
+nav{padding:4px;border-radius:13px;background:#ebeddf;border:1px solid var(--line);gap:3px}
+nav button{flex:1;background:transparent;border:1px solid transparent;font-size:.96rem}
+nav button[aria-pressed=true]{background:var(--card);border:1px solid #ccd2c3;color:var(--pine);box-shadow:0 2px 4px #62480812}
+h1{font-size:clamp(2.6rem,5.1vw,4rem)}
+.intro p{max-width:540px}
+.flex{gap:8px}
+.tools{margin:18px 0}
+.tools label,summary{font-weight:680}
+h2{font-size:1.8rem}
+p+p,h2+p,p+.flex{margin-top:8px}
+.board{display:grid;grid-template-columns:1.15fr 1fr;gap:13px}
+.card{min-width:0}
+.card h2{margin:5px 0 8px}
+.label,.stamp{color:var(--sub)}
+.stamp{font-size:.78rem;font-weight:670;display:inline-block;padding:5px 10px;border-radius:30px;background:var(--soft)}
+.stamp.copper,.copper{color:var(--red);background:#ffead5}
+.ribbon{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between}
+.big{font:400 clamp(2.4rem,5vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.045em}
+.night{background:#123f35;color:#fbf8ef;border-color:#123f35}
+.night .small,.night .label{color:#c4ddcc}
+.night h2{color:#ffcf9d;font-size:2.1rem}
+.value{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.line{height:17px;background:#ebece2;border-radius:4px;overflow:hidden;margin:4px 0 14px;display:flex}
+.line i{background:#34745e;display:block;border-radius:4px}
+.line i.orange{background:#f19b60}
+.split{margin:18px 0 11px}
+.split .row{gap:4px}
+.rack{display:grid;gap:5px;margin:11px 0 12px;grid-template-columns:repeat(auto-fit,minmax(39px,1fr))}
+.rack button{padding:6px 4px;min-width:0;border-radius:7px;font:600 .86rem system-ui}
+.rack button.pass{background:var(--mint);border-color:#73957e}
+.rack button[aria-pressed=true]{color:white;background:var(--pine);outline:2px solid var(--peach);outline-offset:1px}
+.rack button.focus{background:#ffdfb8;color:var(--red)}
+.box{padding:13px 15px;border-radius:11px;background:#eef1e6;margin:14px 0 10px}
+.box.copper{background:#ffead5}
+.night .box{background:#ffffff12}
+.meter{margin:17px 0 5px;display:grid;grid-template-columns:repeat(var(--units),1fr);gap:3px;height:44px}
+.meter i{border-radius:3px;background:#ffffff12;border:1px solid #76a491}
+.meter .paid{background:var(--peach);border-color:var(--peach)}
+#meterLabel{margin-bottom:14px}
+details{margin-top:13px}
+summary{cursor:pointer}
+summary+p{margin-top:10px}
+footer{margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+input[type=range]{width:100%;margin:7px 0 16px;accent-color:var(--pine);height:24px}
+input[type=number]{width:135px;max-width:100%;background:var(--card);border:1px solid #aec0ae;border-radius:9px;padding:6px 9px;font-size:1.1rem}
+output{font-weight:650}
+.outcome{margin:15px 0 6px}
+#sum{font:1rem/1.5 ui-monospace,monospace;color:var(--honey);margin-bottom:15px}
+.wash{background:#ebefdf}
+#scales{margin:14px 0 10px;display:grid;grid-template-columns:repeat(15,1fr);gap:5px;align-items:end;height:168px}
+#scales button{padding:3px 0;border-radius:6px 6px 1px 1px;background:#437c65;color:white;min-height:26px;border:0;font-size:.8rem}
+#scales button[aria-pressed=true]{background:var(--peach);color:var(--ink);border:1px solid #ca7c42}
+#scales button:hover{background:var(--honey);color:var(--ink)}
+#rawPair{max-height:190px;overflow:auto;font:14px/1.55 ui-monospace,monospace}
+@media(max-width:890px){.board{grid-template-columns:1fr}.intro p{max-width:680px}nav button{font-size:.9rem}main{padding:14px 16px}}
+@media(max-width:530px){main{padding:10px}.brand{font-size:.65rem}.card,details{padding:15px}header .small{display:none}button,select{padding:7px 10px}nav button{padding:8px 3px;font-size:.8rem}.tools{margin:14px 0}#scales{gap:3px}#scales button{font-size:.7rem}.meter{gap:2px}.rack{gap:7px}.intro p{font-size:.95rem}.line{height:14px}.ribbon{gap:4px 10px}h2{font-size:1.55rem}}
+</style>
+</head><body>
+<main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div><span class="small">Warning bit lab &nbsp; / &nbsp; Offline study</span></header>
+<div class="intro"><h1>One possible rival</h1><p>Allow k swaps. At 2k + 1 runs, one overflow warning always costs an extra bit. Can it happen again? Try rows outside the usual divisor list.</p></div>
+<nav aria-label="Experiment">
+<button data-view="rivals" aria-pressed="true">Find a rival</button>
+<button data-view="parity" aria-pressed="false">Flip the parity</button>
+<button data-view="space" aria-pressed="false">Save the row</button>
+</nav>
+<section id="rivals">
+<div class="row tools">
+<div class="flex"><label for="k">Swaps allowed</label><select id="k"></select></div>
+<div class="flex" id="jump"><button data-t="3">15</button><button data-t="4">31</button><button data-t="5">63</button><button data-t="17">262,143</button></div>
+</div>
+<div class="board">
+<div class="card">
+<div class="ribbon"><span class="label">01 &nbsp; Split the odd part</span><span class="stamp" id="scope"></span></div>
+<h2 id="splitTitle"></h2><p id="splitDesc" class="small"></p>
+<div class="split" id="bars"></div>
+<p class="small">Bar lengths show the number of binary digits.</p>
+<div class="box" id="rule"></div>
+<div id="smallChoice">
+<p class="small" id="pick"></p>
+<div class="rack" id="slots" aria-label="Complement positions"></div>
+<p class="small" id="key"></p>
+</div>
+</div>
+<div class="card night" aria-live="polite">
+<div class="label" id="stage"></div><h2 id="call"></h2>
+<p id="math"></p><div class="box" id="work"></div>
+<div id="depth"><div class="meter" id="zeroes" aria-hidden="true"></div><div class="row small" id="meterLabel"></div>
+<p class="small">Count of allowed histories</p><p class="value" id="sum"></p></div>
+<p id="conclusion"></p><p class="small" id="boundary"></p>
+</div></div>
+<details><summary>Why start with a divisor list?</summary>
+<p>With <i>n</i> labeled runs and at most <i>k</i> swaps, count one message for each permitted set. Add one shared message for all larger sets. For <i>n &gt; k</i>, that last message increases the minimum fixed width exactly when the original count is a power of two.</p>
+<p>The first hit is <i>n = 2k + 1</i>. For odd <i>k ≥ 5</i>, any later hit has <i>n + 1</i> dividing twice the least common multiple L of 1 through <i>k</i>. Every one that misses L must have <i>k = 2<sup>t+1</sup> − 1</i> and <i>n + 1 = (k + 1)x</i> for odd <i>x</i>. At most one such row can win for each allowance. This experiment tests that branch.</p>
+<p>Write P for L with its factors of two removed, and set R = 2<sup>k−3t</sup>. A rival requires <i>x</i> dividing P with <i>x = 1 + Rw</i> for odd <i>w</i>. Its complementary divisor <i>r = P/x</i> must share P’s low bits and fit under the upper part. Starting at 63 swaps P &lt; R², so the low part alone gives the only possible <i>r</i>.</p>
+</details>
+</section>
+<section id="parity" hidden>
+<div class="flex tools"><label for="pk">Swaps allowed</label><select id="pk"></select>
+<button id="toggle">Flip y by one</button><button class="warm" id="three">Try 3 swaps</button></div>
+<div class="board">
+<div class="card"><span class="label">01 &nbsp; Pick two multipliers</span><h2>Which comparisons work?</h2>
+<p id="pattern"></p>
+<div class="box">
+<label for="x" class="row"><b>Multiplier x</b><output id="lx" for="x"></output></label><input type="range" min="1" max="18" value="3" id="x">
+<label for="y" class="row"><b>Multiplier y</b><output id="ly" for="y"></output></label><input type="range" min="1" max="18" value="5" id="y">
+</div>
+<p class="small">Move the sliders to recompute the counts here. Two rows with different sizes are compared after taking their multipliers into account.</p></div>
+<div class="card night" aria-live="polite">
+<span class="label">02 &nbsp; Count the trailing zero bits</span>
+<h2 id="parityCall"></h2><div class="big" id="parityAmount"></div>
+<div class="box" id="equation"></div><p id="why"></p>
+</div></div>
+<details><summary>See the exact counts and the comparison</summary>
+<p>Let A and B be the two counts. To remove the two multipliers, compare yA with xB. For different multipliers the predicted number of trailing binary zeros of |yA − xB| is 3t plus the trailing zeros of x, y and |x − y| combined.</p>
+<div class="box value" id="rawPair"></div><p class="small" id="checks"></p>
+</details>
+</section>
+<section id="space" hidden>
+<div class="flex tools"><label for="ak">Odd allowance</label><input type="number" min="5" max="393215" step="2" value="262143" id="ak">
+<button data-a="5">5</button><button data-a="63">63</button><button data-a="3073">3,073</button><button data-a="262143">262,143</button></div>
+<div class="board"><div class="card">
+<span class="label">01 &nbsp; Extra bits saved as the allowance grows</span>
+<h2>Each doubling helps</h2>
+<div id="scales" aria-label="Additional savings after d doublings"></div>
+<div class="row small"><span>0 doublings</span><span>14 doublings</span></div>
+<p class="small outcome">Choose a bar for the first odd allowance at that scale. Heights count extra bits beyond the first five, with a small base for the label.</p>
+</div><div class="card night" aria-live="polite"><span class="label">02 &nbsp; Ordinary binary row address</span>
+<h2 id="bitsCall"></h2><div class="big" id="saved"></div>
+<div class="box" id="bitsCalc"></div><p id="bitsScope"></p></div></div>
+<details><summary>What do those bits buy?</summary>
+<p>For odd allowances of at least five, the row number <i>n</i> of any warning hit fits in <i>2k − 6</i> bits. Take off another <i>d + ⌊d²/4⌋</i> whenever <i>12 × 2<sup>d</sup> ≤ k</i>. The older <i>2k − 1</i> bound also covered three swaps, where row 23 really needs five bits.</p>
+<p>This is a sufficient length for writing the actual row number in binary, including the halfway row. Encoding just the index in a list could take fewer bits. The machine’s message size for a chosen row is a separate question.</p></details>
+</section>
+<footer class="small">For every odd allowance from 5 through 524,285, Lean confines all later hits to the ordinary divisor list. Whether any of those rows win remains open in general. The three largest splits have direct arithmetic checks only.</footer>
+</main>
+<script>
+'use strict'
+const data={"rows":[{"t":2,"k":7,"e":1,"count":27,"width":8,"pool":{"bits":7,"exact":"105"},"bottom":{"bits":1,"exact":"1"},"upper":{"bits":6,"exact":"52"},"smaller":false,"status":"lean","d":0,"gain":0,"bits":8,"records":[{"index":0,"r":1,"remainder":0,"x":105,"ok":false},{"index":1,"r":3,"remainder":0,"x":35,"ok":true,"n":279,"zeros":9,"power":false,"ways":"24836515933696"},{"index":2,"r":5,"remainder":0,"x":21,"ok":false},{"index":3,"r":7,"remainder":0,"x":15,"ok":true,"n":119,"zeros":8,"power":false,"ways":"59678427904"},{"index":4,"r":9,"remainder":6,"x":null,"ok":false},{"index":5,"r":11,"remainder":6,"x":null,"ok":false},{"index":6,"r":13,"remainder":1,"x":null,"ok":false},{"index":7,"r":15,"remainder":0,"x":7,"ok":true,"n":55,"zeros":8,"power":false,"ways":"235764992"},{"index":8,"r":17,"remainder":3,"x":null,"ok":false},{"index":9,"r":19,"remainder":10,"x":null,"ok":false},{"index":10,"r":21,"remainder":0,"x":5,"ok":false},{"index":11,"r":23,"remainder":13,"x":null,"ok":false},{"index":12,"r":25,"remainder":5,"x":null,"ok":false},{"index":13,"r":27,"remainder":24,"x":null,"ok":false},{"index":14,"r":29,"remainder":18,"x":null,"ok":false},{"index":15,"r":31,"remainder":12,"x":null,"ok":false},{"index":16,"r":33,"remainder":6,"x":null,"ok":false},{"index":17,"r":35,"remainder":0,"x":3,"ok":true,"n":23,"zeros":9,"power":false,"ways":"390656"},{"index":18,"r":37,"remainder":31,"x":null,"ok":false},{"index":19,"r":39,"remainder":27,"x":null,"ok":false},{"index":20,"r":41,"remainder":23,"x":null,"ok":false},{"index":21,"r":43,"remainder":19,"x":null,"ok":false},{"index":22,"r":45,"remainder":15,"x":null,"ok":false},{"index":23,"r":47,"remainder":11,"x":null,"ok":false},{"index":24,"r":49,"remainder":7,"x":null,"ok":false},{"index":25,"r":51,"remainder":3,"x":null,"ok":false},{"index":26,"r":53,"remainder":52,"x":null,"ok":false}]},{"t":3,"k":15,"e":6,"count":11,"width":16,"pool":{"bits":16,"exact":"45045"},"bottom":{"bits":6,"exact":"53"},"upper":{"bits":10,"exact":"703"},"smaller":false,"status":"lean","d":0,"gain":0,"bits":24,"records":[{"index":0,"r":53,"remainder":48,"x":null,"ok":false},{"index":1,"r":117,"remainder":0,"x":385,"ok":false},{"index":2,"r":181,"remainder":157,"x":null,"ok":false},{"index":3,"r":245,"remainder":210,"x":null,"ok":false},{"index":4,"r":309,"remainder":240,"x":null,"ok":false},{"index":5,"r":373,"remainder":285,"x":null,"ok":false},{"index":6,"r":437,"remainder":34,"x":null,"ok":false},{"index":7,"r":501,"remainder":456,"x":null,"ok":false},{"index":8,"r":565,"remainder":410,"x":null,"ok":false},{"index":9,"r":629,"remainder":386,"x":null,"ok":false},{"index":10,"r":693,"remainder":0,"x":65,"ok":true,"n":1039,"zeros":17,"power":false,"ways":"1244614310189375024175244361990144"}]},{"t":4,"k":31,"e":19,"count":17,"width":32,"pool":{"bits":43,"exact":"4512611027925"},"bottom":{"bits":18,"exact":"248789"},"upper":{"bits":24,"exact":"8607122"},"smaller":false,"status":"lean","d":1,"gain":1,"bits":55,"records":[{"index":0,"r":248789,"remainder":16491,"x":null,"ok":false},{"index":1,"r":773077,"remainder":551986,"x":null,"ok":false},{"index":2,"r":1297365,"remainder":619440,"x":null,"ok":false},{"index":3,"r":1821653,"remainder":1286407,"x":null,"ok":false},{"index":4,"r":2345941,"remainder":1147263,"x":null,"ok":false},{"index":5,"r":2870229,"remainder":2551377,"x":null,"ok":false},{"index":6,"r":3394517,"remainder":1229431,"x":null,"ok":false},{"index":7,"r":3918805,"remainder":1262690,"x":null,"ok":false},{"index":8,"r":4443093,"remainder":1394847,"x":null,"ok":false},{"index":9,"r":4967381,"remainder":3693237,"x":null,"ok":false},{"index":10,"r":5491669,"remainder":2268914,"x":null,"ok":false},{"index":11,"r":6015957,"remainder":5586483,"x":null,"ok":false},{"index":12,"r":6540245,"remainder":5484050,"x":null,"ok":false},{"index":13,"r":7064533,"remainder":6348048,"x":null,"ok":false},{"index":14,"r":7588821,"remainder":2097306,"x":null,"ok":false},{"index":15,"r":8113109,"remainder":2444817,"x":null,"ok":false},{"index":16,"r":8637397,"remainder":2965275,"x":null,"ok":false}]},{"t":5,"k":63,"e":48,"count":1,"width":64,"pool":{"bits":84,"exact":"18472920064106597929865025"},"bottom":{"bits":46,"exact":"39332467330881"},"upper":{"bits":36,"exact":"65628995799"},"smaller":true,"status":"lean","d":2,"gain":3,"bits":117,"live":false},{"t":6,"k":127,"e":109,"count":1,"width":128,"pool":{"bits":177,"exact":null},"bottom":{"bits":109,"exact":"425355977465117145419726279611983"},"upper":{"bits":68,"exact":"160739992035595980741"},"smaller":true,"status":"lean","d":3,"gain":5,"bits":243,"live":false},{"t":7,"k":255,"e":234,"count":1,"width":256,"pool":{"bits":355,"exact":null},"bottom":{"bits":233,"exact":null},"upper":{"bits":121,"exact":"2359356836720234818420312750886702273"},"smaller":true,"status":"lean","d":4,"gain":8,"bits":496,"live":false},{"t":8,"k":511,"e":487,"count":1,"width":512,"pool":{"bits":734,"exact":null},"bottom":{"bits":487,"exact":null},"upper":{"bits":247,"exact":null},"smaller":true,"status":"lean","d":5,"gain":11,"bits":1005,"live":false},{"t":9,"k":1023,"e":996,"count":1,"width":1024,"pool":{"bits":1469,"exact":null},"bottom":{"bits":996,"exact":null},"upper":{"bits":473,"exact":null},"smaller":true,"status":"lean","d":6,"gain":15,"bits":2025,"live":false},{"t":10,"k":2047,"e":2017,"count":1,"width":2048,"pool":{"bits":2934,"exact":null},"bottom":{"bits":2016,"exact":null},"upper":{"bits":917,"exact":null},"smaller":true,"status":"lean","d":7,"gain":19,"bits":4069,"live":false},{"t":11,"k":4095,"e":4062,"count":1,"width":4096,"pool":{"bits":5913,"exact":null},"bottom":{"bits":4061,"exact":null},"upper":{"bits":1851,"exact":null},"smaller":true,"status":"lean","d":8,"gain":24,"bits":8160,"live":false},{"t":12,"k":8191,"e":8155,"count":1,"width":8192,"pool":{"bits":11784,"exact":null},"bottom":{"bits":8153,"exact":null},"upper":{"bits":3629,"exact":null},"smaller":true,"status":"lean","d":9,"gain":29,"bits":16347,"live":false},{"t":13,"k":16383,"e":16344,"count":1,"width":16384,"pool":{"bits":23659,"exact":null},"bottom":{"bits":16343,"exact":null},"upper":{"bits":7315,"exact":null},"smaller":true,"status":"lean","d":10,"gain":35,"bits":32725,"live":false},{"t":14,"k":32767,"e":32725,"count":1,"width":32768,"pool":{"bits":47215,"exact":null},"bottom":{"bits":32725,"exact":null},"upper":{"bits":14490,"exact":null},"smaller":true,"status":"lean","d":11,"gain":41,"bits":65487,"live":false},{"t":15,"k":65535,"e":65490,"count":1,"width":65536,"pool":{"bits":94433,"exact":null},"bottom":{"bits":65490,"exact":null},"upper":{"bits":28943,"exact":null},"smaller":true,"status":"lean","d":12,"gain":48,"bits":131016,"live":false},{"t":16,"k":131071,"e":131023,"count":1,"width":131072,"pool":{"bits":189107,"exact":null},"bottom":{"bits":131023,"exact":null},"upper":{"bits":58084,"exact":null},"smaller":true,"status":"lean","d":13,"gain":55,"bits":262081,"live":false},{"t":17,"k":262143,"e":262092,"count":1,"width":262144,"pool":{"bits":378019,"exact":null},"bottom":{"bits":262091,"exact":null},"upper":{"bits":115927,"exact":null},"smaller":true,"status":"lean","d":14,"gain":63,"bits":524217,"live":false},{"t":18,"k":524287,"e":524233,"count":1,"width":524288,"pool":{"bits":756638,"exact":null},"bottom":{"bits":524232,"exact":null},"upper":{"bits":232405,"exact":null},"smaller":true,"status":"survey","d":15,"gain":71,"bits":1048497,"live":false},{"t":19,"k":1048575,"e":1048518,"count":1,"width":1048576,"pool":{"bits":1512546,"exact":null},"bottom":{"bits":1048516,"exact":null},"upper":{"bits":464028,"exact":null},"smaller":true,"status":"survey","d":16,"gain":80,"bits":2097064,"live":false},{"t":20,"k":2097151,"e":2097091,"count":1,"width":2097152,"pool":{"bits":3025617,"exact":null},"bottom":{"bits":2097087,"exact":null},"upper":{"bits":928526,"exact":null},"smaller":true,"status":"survey","d":17,"gain":89,"bits":4194207,"live":false}],"matchingPairs":648,"crossFailures":648}, get=id=>document.getElementById(id), set=(id,v)=>get(id).textContent=v
+const fmt=n=>Number(n).toLocaleString('en-US')
+const opts=(id,v,label)=>get(id).add(new Option(label,v))
+const unit=(n,word)=>fmt(n)+' '+word+(n===1?'':'s')
+document.querySelectorAll('nav button').forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(el=>{
+    let picked=button===el
+    el.setAttribute('aria-pressed',picked)
+    get(el.dataset.view).hidden=!picked
+  })
+ }
+})
+function pick(t){
+ const row=data.rows.find(r=>r.t===t)
+ get('k').value=t
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t))
+ const k=fmt(row.k), small=!!row.records
+ const half=fmt(2*row.k+1)
+ set('scope',row.status==='lean'?'Lean result':'Integer example')
+ get('scope').classList.toggle('copper',row.status!=='lean')
+ set('splitTitle','Keep the last '+unit(row.e,'bit'))
+ set('splitDesc','Strip the twos from the LCM of 1 through '+k+'. '+(row.pool.exact?'The odd part is '+BigInt(row.pool.exact).toLocaleString('en-US')+'.':'The odd part has '+unit(row.pool.bits,'bit')+'.'))
+ const bar=(part,name,side)=>{
+    const width=100*part.bits/Math.max(row.bottom.bits,row.upper.bits)
+    let label=part.exact?BigInt(part.exact).toLocaleString('en-US'):unit(part.bits,'bit')
+    return '<div class="row"><b>'+name+'</b><span class="value">'+label+'</span></div><div class="line"><i class="'+side+'" style="width:'+width+'%"></i></div>'
+ }
+ get('bars').innerHTML=bar(row.bottom,'Low part','orange')+bar(row.upper,'Upper part','green')
+ get('smallChoice').hidden=!small
+ set('rule',small?'Start r at '+fmt(row.bottom.exact)+' and step by '+fmt(2**row.e)+'. This partner must divide the odd part and stay at or below '+fmt(row.upper.exact)+'.':'The partner r must equal the low part. It cannot exceed the upper part.')
+ set('boundary','The halfway hit is row '+half+'. This test leaves rows where n + 1 divides the LCM to a separate argument.')
+ get('slots').replaceChildren()
+ get('depth').hidden=true
+ if(!small){
+    if(!row.smaller)throw Error('This display expects a measured high < low split')
+    set('stage','02   Check the only possible partner')
+    set('call','Too large to fit')
+    set('math','Here the low part needs '+unit(row.bottom.bits,'bit')+'. The upper part has only '+unit(row.upper.bits,'bit')+'.')
+    set('work','The partner exceeds its budget by '+unit(row.bottom.bits-row.upper.bits,'binary digit')+'. No division or binomial sum is needed.')
+    set('conclusion',row.status==='lean'?'Lean rules out every later hit outside the ordinary list at '+k+' swaps.':'This larger example also fails the size test in direct arithmetic. It lies beyond the checked Lean table.')
+    return
+ }
+ const passed=row.records.filter(x=>x.ok)
+ set('pick','Test any of the '+row.count+' positions. Start counting at zero.')
+ set('key',passed.length?unit(passed.length,'position')+' passed the first test. Choose a highlighted index to check the count.':'All '+row.count+' positions fail before a count is needed.')
+ function inspect(v){
+    const R=2**row.e
+    document.querySelectorAll('#slots button').forEach(btn=>{
+      const chosen=Number(btn.textContent)===v.index
+      btn.setAttribute('aria-pressed',chosen)
+      btn.classList.toggle('focus',chosen&&v.ok)
+    })
+    set('stage','02   Position '+v.index+'  /  partner '+fmt(v.r))
+    get('depth').hidden=!v.ok
+    set('math',fmt(row.bottom.exact)+' + '+v.index+' × '+fmt(R)+' = '+fmt(v.r)+'.')
+    if(!v.ok){
+       set('call',v.remainder?'A remainder survives':'The wrong low bits')
+       set('work',fmt(row.pool.exact)+' ÷ '+fmt(v.r)+(v.remainder?' leaves '+fmt(v.remainder)+'.':' gives x = '+fmt(v.x)+'. Then (x − 1) ÷ '+fmt(R)+' is even.'))
+       set('conclusion',v.remainder?'The partner must divide the odd part exactly. This position is out.':'We need x − 1 to be an odd multiple of '+fmt(R)+'. This position is out.')
+       return
+    }
+    set('call','Row '+fmt(v.n)+' passes step one')
+    set('work',fmt(row.pool.exact)+' ÷ '+fmt(v.r)+' gives x = '+fmt(v.x)+'. It passes the low-bit test. Now check row '+row.width+' × '+v.x+' − 1.')
+    const need=2*row.k
+    get('zeroes').style.setProperty('--units',need)
+    get('zeroes').innerHTML=Array.from({length:need},(_,j)=>'<i class="'+(j<v.zeros?'paid':'')+'"></i>').join('')
+    get('meterLabel').innerHTML='<span>'+v.zeros+' trailing zeros</span><span>'+need+' needed</span>'
+    set('sum',BigInt(v.ways).toLocaleString('en-US'))
+    set('conclusion',unit(need-v.zeros,'zero')+' short. A winning count would have to be a power of two at least as large as the halfway count.')
+ }
+ for(const v of row.records){
+    const btn=document.createElement('button')
+    btn.textContent=v.index
+    btn.className=v.ok?'pass':''
+    btn.setAttribute('aria-label','Position '+v.index+(v.ok?' passed the first test':' failed the first test'))
+    btn.onclick=()=>inspect(v)
+    get('slots').append(btn)
+ }
+ inspect(passed[0]||row.records[0])
+}
+for(const r of data.rows)opts('k',r.t,fmt(r.k)+(r.status==='lean'?'':' · survey'))
+get('k').onchange=e=>pick(+e.target.value)
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(+b.dataset.t))
+pick(3)
+
+const zeros=v=>v===0n?null:(v & -v).toString(2).length-1
+function count(n,k){
+ let s=1n,c=1n
+ for(let i=1;i<=k;i++){c=c*BigInt(n-i+1)/BigInt(i);s+=c}
+ return s
+}
+function pair(){
+ const k=+get('pk').value,t=Math.log2(k+1)-1,x=+get('x').value,y=+get('y').value
+ const n=(k+1)*x-1,r=(k+1)*y-1
+ const A=count(n,k),B=count(r,k),D=BigInt(y)*A-BigInt(x)*B
+ set('lx',x+'  ·  row '+fmt(n))
+ set('ly',y+'  ·  row '+fmt(r))
+ set('pattern','At '+k+' swaps, multiply '+fmt(k+1)+' by x or y and subtract one to get the two row numbers.')
+ set('rawPair','A = '+A+'  ·  B = '+B+'  ·  yA − xB = '+D)
+ if(x===y){
+   set('parityCall','Same row twice')
+   set('parityAmount','Difference 0')
+   set('equation','There is no last nonzero bit to find.')
+   set('why','The equality holds trivially. Choose two different multipliers to measure an exact number of zeros.')
+   return
+ }
+ const terms=[3*t,zeros(BigInt(x)),zeros(BigInt(y)),zeros(BigInt(Math.abs(x-y)))]
+ const predicted=terms.reduce((a,b)=>a+b),actual=zeros(D)
+ if((actual===predicted)!==(t===1||(x+y)%2===0))throw Error('Parity mismatch')
+ set('parityCall',actual===predicted?'The count matches':'Extra powers of two')
+ set('parityAmount',fmt(actual)+' vs '+fmt(predicted))
+ set('equation','Measured '+actual+' trailing zeros. The formula gives '+terms.join(' + ')+' = '+predicted+'.')
+ set('why',t===1?'Three swaps are exceptional. Every pair works, even across parities.':(x+y)%2===0?'The multipliers share a parity. The formula is exact for every such pair.':'One multiplier is even and one is odd. The difference has '+unit(actual-predicted,'extra zero')+'. For this allowance every mixed pair misses.')
+}
+for(let t=1;t<=9;t++)opts('pk',2**(t+1)-1,fmt(2**(t+1)-1))
+get('pk').value='15'
+get('pk').onchange=get('x').oninput=get('y').oninput=pair
+get('toggle').onclick=()=>{get('y').value=+get('y').value===18?17:+get('y').value+1;pair()}
+get('three').onclick=()=>{get('pk').value='3';get('x').value='3';get('y').value='4';pair()}
+set('checks','The bundled integer survey checked '+data.matchingPairs+' same-parity pairs. All matched. Of 729 mixed pairs, '+data.crossFailures+' missed. The general theorem covers every positive t.')
+pair()
+
+const gain=d=>d+Math.floor(d*d/4)
+function address(){
+ const k=+get('ak').value
+ const ok=Number.isInteger(k)&&k>=5&&k<=393215&&k%2===1
+ get('ak').setAttribute('aria-invalid',!ok)
+ let d=0
+ if(ok)while(12*2**(d+1)<=k)d++
+ document.querySelectorAll('#scales button').forEach((b,i)=>b.setAttribute('aria-pressed',ok&&d===i))
+ if(!ok){
+   set('bitsCall','Use an odd allowance')
+   set('saved','5 to 393,215')
+   set('bitsCalc','The chart covers fourteen doublings. The proof works beyond this display range.')
+   set('bitsScope','')
+   return
+ }
+ const saved=5+gain(d)
+ set('bitsCall',unit(saved,'bit')+' saved')
+ set('saved',unit(2*k-1-saved,'bit')+' suffice')
+ set('bitsCalc','Before, '+unit(2*k-1,'bit')+'. Take off five, then another '+fmt(gain(d))+' after '+unit(d,'doubling')+'.')
+ set('bitsScope',k===5?'Row 11 is 1011 in binary. Three bits fail right here, so the fixed five-bit gain is sharp.':'This upper bound covers every hit, including row '+fmt(2*k+1)+'. Exact minimum length at this allowance may be smaller.')
+}
+function goK(k){get('ak').value=k;address()}
+for(let d=0;d<=14;d++){
+ const b=document.createElement('button')
+ b.textContent=gain(d)
+ b.style.height=(26+gain(d)*2)+'px'
+ b.title=unit(d,'doubling')+' · save '+unit(gain(d),'more bit')
+ b.setAttribute('aria-label',b.title)
+ b.onclick=()=>goK(d?12*2**d+1:5)
+ get('scales').append(b)
+}
+get('ak').oninput=address
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>goK(+b.dataset.a))
+address()
+</script></body></html>

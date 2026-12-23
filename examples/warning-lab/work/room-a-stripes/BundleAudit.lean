@@ -1,0 +1,34 @@
+import BundleEcho
+
+#print axioms Stripes.Bundle.checked
+#print axioms Stripes.Bundle.join
+#print axioms Stripes.Bundle.scale_bound
+#print axioms Stripes.Bundle.sum_bound
+#print axioms Stripes.Bundle.pole_bound
+#print axioms Stripes.Bundle.base_bound
+#print axioms Stripes.Bundle.coefficient_cost
+#print axioms Stripes.Bundle.segment_bound
+#print axioms Stripes.Bundle.unpack
+#print axioms Stripes.Bundle.bounded_difference
+#print axioms Stripes.Bundle.read_digits
+#print axioms Stripes.Bundle.read_eval
+#print axioms Stripes.Bundle.eval_disk
+#print axioms Stripes.Bundle.eval_word
+#print axioms Stripes.Bundle.pole_charge
+#print axioms Stripes.Bundle.base_charge
+#print axioms Stripes.Bundle.total_price
+#print axioms Stripes.Bundle.expected
+#print axioms Stripes.Bundle.accepted_check
+#print axioms Stripes.Bundle.leaf_count
+#print axioms Stripes.Bundle.certified_cover
+#print axioms Stripes.Bundle.lower_count
+#print axioms Stripes.Bundle.initial
+#print axioms Stripes.Bundle.exact_from
+#print axioms Stripes.Bundle.exact_census
+#print axioms Stripes.Bundle.exact_count
+#print axioms Stripes.Bundle.full_6063
+#print axioms Stripes.Bundle.maximum_length
+#print axioms Stripes.Bundle.repeats_iff
+#print axioms Stripes.Bundle.exact_recurrence
+#print axioms Stripes.Bundle.longest_recurrence
+#print axioms Stripes.Bundle.every_modulus

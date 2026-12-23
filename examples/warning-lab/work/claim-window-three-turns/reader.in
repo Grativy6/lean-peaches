@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three paths to no · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:1100px}h1{font-size:clamp(2.45rem,5.2vw,3.85rem)}
+h2{font-size:1.64rem}h3{font-size:1.25rem}
+.intro p{max-width:450px}.intro{gap:15px;margin:22px 0}
+p+p{margin-top:10px}sup{line-height:0}.green{background:#123d35;color:var(--paper);padding:21px;border-radius:18px}
+.green .small,.green .label{color:#c3dcc9}.green h2{color:var(--paper)}
+small, .small{font-size:.86rem}button{touch-action:manipulation}button:active{transform:translateY(1px)}
+.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.stack>.card:last-child{flex:1}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.note,.mint{border-radius:12px;padding:11px 14px;background:#faebd5;color:#713913;font-size:.94rem}
+.mint{background:#e3eee2;color:#204c3b}.pill{background:#e5efe3;color:#125247;display:inline-block;padding:4px 10px;border-radius:100px;font-size:.81rem;font-weight:680}
+.bar{margin:14px 0 0;border-top:1px solid var(--line);padding:14px 0 0}
+.green .bar{border-color:#487368}.mt{margin-top:14px}.mb{margin-bottom:12px}.just{margin-top:6px}
+.big{font:normal 2.57rem/1.08 Georgia,serif;color:var(--red);letter-spacing:-.038em}
+.warmth{color:#ffbb83}.mono,code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+
+
+header{gap:12px}button{touch-action:manipulation}
+.intro p{max-width:503px}.intro h1{font-size:clamp(2.5rem,5.3vw,3.6rem)}
+h2{font-size:1.54rem}h3{font-size:1.24rem}
+.split{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+header button{padding:8px 12px;font-size:.86rem}
+.band,.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices button{flex:1;padding:9px 10px;white-space:nowrap}
+.green small,.green .sub,.green .small{color:#d3e6d9}
+.green button{background:#244e43;color:#fff;border-color:#5e8779}
+.green button:hover{background:#326754}
+.green button[aria-pressed=true],.green .primary{color:#4c260e;background:#ffc297;border-color:#ffc297}
+.green .primary:hover{background:#ffb684}
+#drawing{margin:13px -7px 5px}
+#drawing svg{width:100%;height:auto;display:block;overflow:visible}
+small,#story{font-size:.86rem}
+#story{line-height:1.48;min-height:4.7em}
+#whichQ{color:#fcce9f}
+.caption{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.metric{font:normal clamp(1.8rem,3.1vw,2.5rem)/1.1 Georgia,serif;letter-spacing:-.038em}
+.stats{display:grid;grid-template-columns:1fr 1.1fr;gap:8px}
+.stats div{padding:12px;background:var(--soft);border-radius:11px}
+.stats span{display:block}
+.detail{line-height:1.4}
+.pill.fail,.fail{color:#883313;background:#ffe2ce}
+.col{display:grid;gap:6px}
+.entry{border:1px solid #cbd7c9;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;background:#eff6e9}
+.entry.out{background:#f6eee2;border-color:#e0c8b7}
+.entry b{font-size:.95rem}
+.entry strong{font:1.31rem Georgia,serif}
+.entry.out strong{text-decoration:line-through;color:#8d442b}
+.marker{border-radius:50%;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;font-weight:700;background:#b5dcbe;color:#193e30}
+.out .marker{background:#f1d3b8;color:#893c17}
+.micro{font-size:.77rem;font-weight:630}
+#answer{min-height:3.05em}
+.block{padding:11px 13px;background:#e9efe3;border-radius:10px}
+.green .block{background:#224e43}
+.receipt{font:500 .94rem/1.5 ui-monospace,Consolas,monospace;user-select:all;word-break:break-all}
+summary{cursor:pointer;font-weight:650}details{margin-top:13px}summary+p{margin-top:11px}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:11px;font-size:.82rem;color:var(--sub)}
+.score{font:normal 1.7rem/1.18 Georgia,serif;display:block}
+.backdrop{margin:15px 0;padding:14px;border-radius:12px;background:#235345}
+.backdrop .score{color:#ffce9f}
+#p1 .split,#p2 .split{grid-template-columns:1.12fr 1fr}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.both>div{background:#e8eee1;border-radius:11px;min-width:0;padding:11px}
+.green .both>div{background:#245144}
+#grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:13px 0}
+#grid span{font-size:.8rem;font-weight:620;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;line-height:1.4;min-height:56px;padding:3px}
+#grid strong{font-size:1rem}
+#grid .match,#grid .miss{border-radius:7px;padding:8px 4px}
+#grid .match{background:#dcf0d6}
+#grid .miss{background:#fbe2d2;color:#8d3314}
+#grid .match small,#grid .miss small{font-size:.74rem;color:inherit}
+#grid .picked{outline:2px solid #1a5d4c;outline-offset:-2px}
+#grid .miss.picked{outline-color:#9d3b1d}
+#grid .thead{min-height:23px}
+#p1 .caption{letter-spacing:.04em}
+#joint{min-height:4.5em}
+#sharedVerdict{min-height:4em}
+#p1 .block strong{font-size:1.2rem}
+button:disabled{cursor:default}
+input[type=range]{width:100%;accent-color:var(--pine);height:21px;cursor:pointer;display:block;margin:11px 0}
+.green input[type=range]{accent-color:#ffbb89}
+#quick{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#quick select{flex:1}
+#sieve{display:flex;align-items:end;gap:4px;height:93px;border-bottom:1px solid var(--line);margin-top:14px}
+#sieve button{flex:1;border:0;border-radius:5px 5px 0 0;min-height:6px;padding:0;background:#93bfa1;position:relative}
+#sieve button[aria-pressed=true]{background:#175343}
+#sieve button:hover{background:#2e795e}
+#sieve button:last-child{background:#de7f54}
+#sieve button:last-child[aria-pressed=true]{background:#98350d}
+#labelStep{min-height:5.8em}
+#moreMath div+div{margin-top:10px}
+a{color:var(--pine)}
+@media(max-width:920px){.split,#p1 .split,#p2 .split{grid-template-columns:1fr}main{max-width:735px}.intro p{max-width:100%}header nav{width:100%;gap:6px}header nav button{flex:1}.intro{gap:8px;margin:15px 0}.intro h1{font-size:2.55rem}#answer,#story,#labelStep,#sharedVerdict,#joint{min-height:0}.stack{gap:11px}}
+@media(max-width:545px){main{padding:12px 12px 21px}header nav button{padding:6px 4px;font-size:.8rem}.card,.green,details{padding:14px}.intro h1{font-size:2.22rem}.intro p{font-size:.93rem}.choices{gap:5px}.choices button{font-size:.82rem;padding:7px 6px}#handles button{flex-basis:29%}#drawing svg text{font-size:22px}#drawing{margin:15px -6px 6px}h2{font-size:1.39rem}.stats div,.both>div{padding:10px}.score{font-size:1.45rem}.green .label,.label{font-size:.66rem}.entry b{font-size:.82rem}.micro{font-size:.73rem}}
+@media(max-width:380px){header nav button{font-size:.74rem}.choices button{font-size:.76rem}#grid strong{font-size:.93rem}.both small{font-size:.78rem}.big{font-size:2.05rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Experiments"><button id="tab0">01 &nbsp; Copy 18</button><button id="tab1">02 &nbsp; Copy 17</button><button id="tab2">03 &nbsp; Inspect</button></nav></header>
+<section id="p0">
+<div class="intro"><h1>Three paths to no</h1><p>One extra label survives every prime check from 17 through 11,502. How many answers could it give at 11,503? That depends on how much of the earlier evidence you keep.</p></div>
+<div class="split">
+<div class="stack">
+<div class="green">
+<div class="row"><span class="label">Follow the last extra label</span><span id="progress" class="pill"></span></div>
+<h2 class="mt" id="whichQ"></h2>
+<div id="drawing" role="img" aria-label="Three continuations of copy 18"></div>
+<div class="choices" role="group" aria-label="Last prime allowed" id="handles"></div>
+<div class="row bar"><h3 id="headline"></h3><button class="primary" id="advance"></button></div>
+<p class="small just" id="story" aria-live="polite"></p></div>
+<div class="card">
+<div class="row"><h2>What does a label remember?</h2></div>
+<p class="mt small">We’re looking for a count that equals 2<sup>b</sup>. Write P for the least common multiple of 1 through 70. The old label is the remainder of b modulo P. Start at 16 and add 18 copies of P to get the extra label <i>z</i> at 71.</p>
+<div class="block receipt mt">b = z + M × j &nbsp; · &nbsp; M = 71P</div>
+<p class="small mt">Adding M keeps the label. A turn is the remainder of j modulo 3. At prime 11,503, the answer repeats every three steps. Follow turns 0, 1 and 2 to see where each fails.</p>
+</div>
+</div>
+<div class="card">
+<div class="label">Power remainders at 11,503</div>
+<div class="stats mt">
+<div><span class="metric" id="count"></span><small id="countLabel">possible answers</small></div>
+<div><span class="metric" id="cost"></span><small>to name one</small></div>
+</div>
+<div class="col mt" id="outcomes"></div>
+<p id="answer" class="small mt"></p>
+<div class="bar"><h2>Can we say no yet?</h2>
+<p class="mt">Across all 11,503 row classes, the count gives 7,242 different remainders. None of the three answers is among them.</p>
+<p class="note mt">You can reject this label using the 11,503 table without knowing which of the three answers it would give.</p>
+<div class="flex mt"><button id="classCheck">Check all 11,503 rows</button><button data-go="1" class="primary">Try copy 17 →</button></div>
+<p id="testClasses" class="small mt" aria-live="polite"></p>
+</div></div></div>
+<details><summary>What exactly did we earn at 71?</summary>
+<p>There are n labeled runs. Identify every subset of up to 16 swaps and give all larger subsets one shared warning. The warning costs an extra bit exactly when n exceeds 16 and S(n) = Σ C(n,j) for j from 0 through 16 equals an exact power of two.</p>
+<p>Ask whether S(n) and 2<sup>b</sup> have the same remainder at each prime greater than 16 through a chosen cutoff. Both n and b must stay fixed. At 11,502, exactly 19 exponent labels modulo M can pass. At 11,503 only 0 through 16 and 32 survive. This is the least such cutoff for all LCM endpoints from 71 through 82. A surviving label still needs a separate check for true equality.</p>
+<p>The display keeps only the extra label and the fact that all earlier tests passed. Extra bits here name the possible power remainder at 11,503. Once no record survives, that naming question has no input.</p>
+</details>
+</section>
+<section id="p1" hidden>
+<div class="intro"><h1>Copy 17</h1><p>Hold the row at <b>11,505,874</b>. The two checks below can both show green if they choose different exponents. Link their turns to make them answer the same question.</p></div>
+<div class="split"><div class="green">
+<div class="row"><div class="label">One row · two prime tests</div><span class="pill" id="agree"></span></div>
+<div class="choices mt"><button id="apart">Separate turns</button><button id="together">One shared turn</button></div>
+<div id="machines"></div>
+<div class="bar"><h2 id="jointTitle"></h2><p class="small just" id="joint" aria-live="polite"></p></div>
+<button id="restart" class="mt">Restore both greens</button>
+</div>
+<div class="card">
+<div class="label">What if the row could change?</div>
+<h2 class="just">All possible answers</h2>
+<p class="small just">A check mark means some row has that power remainder. Each column uses one prime. Each line uses one turn.</p>
+<div id="grid"></div>
+<p class="note" id="sharedVerdict">The first test needs turn 2. The second needs turn 0 or 1. There’s no common turn, even if we let each test pick its own row.</p>
+<p class="small mt">This comparison isolates two primes at copy 17. The full cutoff on the first tab is about copy 18.</p>
+</div></div>
+<details><summary>Why does switching turns matter?</summary>
+<p>For this copy, use 16 + 17P instead of 16 + 18P. The prime 1,621 accepts the original row at turn 2. The prime 11,503 accepts the very same row at turn 0. These exponents have the same label. They are different numbers.</p>
+<p>Both power readings repeat after three turns. To test one exponent against the two primes, its turn must be the same in both columns. Trying all three turns is exhaustive.</p></details>
+</section>
+<section id="p2" hidden>
+<div class="intro"><h1>Check the record</h1><p>Each turn comes with one concrete run count and exponent. Check them against the whole earlier prefix, then ask the first prime that rules out the turn.</p></div>
+<div class="split"><div class="green"><div class="label">Copy 18 · one record per turn</div>
+<div class="choices mt" id="choices"></div><div class="row mt"><h2 id="recordTitle"></h2><span id="readStatus" class="pill"></span></div>
+<div class="small just" id="recordSize"></div>
+<div class="bar"><div class="row"><b id="readingAt"></b><span class="small" id="readIndex"></span></div>
+<input type="range" min="0" value="0" id="primeSlider" aria-label="Choose a prime test">
+<div class="both mt"><div><small>Count leaves</small><strong id="countRes" class="score"></strong></div><div><small>Power leaves</small><strong id="powRes" class="score"></strong></div></div>
+<div class="choices mt"><button id="before">Last pass</button><button id="after">First failure</button></div>
+<p id="recordText" class="small mt"></p>
+</div>
+<div class="bar"><button id="verify" class="primary">Recheck the whole record</button>
+<p class="small mt" id="cert" aria-live="polite"></p></div>
+</div>
+<div class="card">
+<div class="label">Where copy 18 came from</div>
+<h2 class="mt">1,260 new positions</h2>
+<p class="small just">Each of the 18 old labels gains 70 new copies. Watch the additional candidates disappear as we add the relevant primes. The last step checks every continuation.</p>
+<div id="sieve" role="group" aria-label="Additional prime tests"></div>
+<div class="row just small"><span>First relevant test</span><span>11,503</span></div>
+<div class="row mt"><button id="prevGate" aria-label="Previous test">←</button><b id="gate"></b><button id="nextGate" aria-label="Next test">→</button></div>
+<p class="block mt small" id="labelStep"></p>
+<p class="small mt">The chart starts with the old label restriction supplied. It uses a logarithmic height scale. The cutoff proof also establishes that earlier restriction from the prime tests themselves.</p>
+</div></div>
+<details id="moreMath"><summary>Exact inputs and scope</summary>
+<p>The proofs use integers. This page rebuilds the count from its sixteen binomial steps and computes the proposed power modulo each prime using Fermat’s theorem. The large exponents never have to be expanded into powers of two.</p>
+<div class="label">P · LCM through 70</div><div id="P" class="receipt"></div>
+<div class="label">M · LCM through 71</div><div id="M" class="receipt"></div>
+<div class="label">z · Copy 18 of label 16</div><div id="z" class="receipt"></div>
+<div class="label">Row n · decimal</div><div id="row" class="receipt" style="max-height:150px;overflow:auto"></div>
+<div class="label">Exponent b · decimal</div><div id="exp" class="receipt" style="max-height:130px;overflow:auto"></div>
+<p>The example records are false leads. The count is odd and greater than one. The proof also gives arbitrarily large false records in every surviving turn.</p></details>
+</section>
+<footer>Clean Peaches &nbsp; · &nbsp; Claim Window &nbsp; / &nbsp; 16 swaps &nbsp; · &nbsp; 23 December 2026 &nbsp; · &nbsp; Offline</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__,$=id=>document.getElementById(id),put=(id,x)=>$(id).textContent=x
+const fmt=n=>n.toLocaleString('en-US'),press=(b,t)=>b.setAttribute('aria-pressed',String(t))
+const tabs=['paths','pair','inspect']
+function pane(i){tabs.forEach((_,j)=>{$('p'+j).hidden=i!==j;press($('tab'+j),j===i)})}
+function go(i){pane(i);location.hash=tabs[i]}
+function openPage(){pane(Math.max(0,tabs.indexOf(location.hash.slice(1))))}
+tabs.forEach((v,j)=>$('tab'+j).onclick=()=>go(j))
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);$('tab'+b.dataset.go).focus();scrollTo(0,0)})
+window.addEventListener('hashchange',openPage)
+function button(root,id,title,fn){
+ const b=document.createElement('button');b.type='button';b.id=id;b.textContent=title;b.onclick=fn;$(root).appendChild(b);return b
+}
+const M=BigInt(data.M),z=BigInt(data.z),qs=data.primes
+function ways(n){
+ let s=1n,c=1n
+ for(let j=1n;j<=16n;j++){c=c*(n-j+1n)/j;s+=c}
+ return s
+}
+function power(b,p){
+ const q=BigInt(p);return Number((1n<<(b%(q-1n)))%q)
+}
+const costs=[162,163,1621,11502,11503],stops=[11503,163,1621],remainders=data.panels[11503].values
+let at=0
+function drawing(q){
+ const X=[205,355,505],Y=[56,116,176],cut=[2,0,1]
+ let svg='<svg viewBox="0 0 592 213" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="system-ui,sans-serif">'
+ const cursor=q<163?133:q===163?205:q===1621?355:q===11502?453:505
+ svg+='<rect x="'+(cursor-7)+'" y="33" width="14" height="161" rx="7" fill="#ffc787" opacity=".15"/>'
+ for(let j=0;j<3;j++){
+   const x=X[j],used=q>=[163,1621,11503][j]
+   svg+='<path d="M'+x+' 33v161" stroke="'+(used?'#a9c6ad':'#789a8b')+'" stroke-dasharray="4 5"/><text x="'+x+'" y="22" text-anchor="middle" font-size="19" fill="'+(used?'#ffcd9e':'#c2d9c6')+'">'+['163','1,621','11,503'][j]+'</text>'
+ }
+ for(let i=0;i<3;i++){
+   const y=Y[i],live=q<stops[i],end=live?552:X[cut[i]],clr=live?'#b9e9bd':'#ffba8b'
+   svg+='<path d="M45 116C91 116 72 '+y+' 124 '+y+' H'+end+'" fill="none" stroke="'+clr+'" stroke-width="4"/>'
+   svg+='<circle cx="124" cy="'+y+'" r="17" fill="'+clr+'"/><text x="124" y="'+(y+6)+'" text-anchor="middle" font-size="18" font-weight="730" fill="#143b33">'+i+'</text>'
+   if(!live)svg+='<path d="M'+(end+18)+' '+y+' H552" stroke="#638979" stroke-dasharray="5 6" stroke-width="1.5"/><circle cx="'+end+'" cy="'+y+'" r="14" fill="#683b2a" stroke="'+clr+'" stroke-width="2"/><path d="M'+(end-6)+' '+(y-6)+'l12 12m-12 0l12 -12" stroke="#ffe7c7" stroke-width="3"/>'
+   else svg+='<path d="M542 '+(y-8)+'l11 8 -11 8" stroke="#b9e9bd" stroke-width="4" stroke-linecap="round" fill="none"/>'
+ }
+ svg+='<circle cx="41" cy="116" r="30" fill="#ffbc89" stroke="#173f32" stroke-width="2"/><text x="41" y="124" font-size="25" text-anchor="middle" font-family="Georgia,serif" fill="#43301d">18</text></svg>'
+ $('drawing').innerHTML=svg
+ $('drawing').setAttribute('aria-label','Turns still possible through '+q+': '+(stops.map((u,j)=>q<u?String(j):'').filter(Boolean).join(', ')||'none'))
+}
+function paths(j){
+ at=j;const q=costs[j],possible=stops.filter(t=>t>q).length
+ costs.forEach((v,k)=>press($('q'+v),k===j))
+ put('progress',fmt(qs.filter(p=>p<=q).length)+' prime tests')
+ put('whichQ','Checks through '+fmt(q))
+ drawing(q)
+ put('count',possible);put('countLabel',possible===1?'possible answer':'possible answers');put('cost',['—','0 bits','1 bit','2 bits'][possible])
+ $('outcomes').innerHTML=remainders.map((v,i)=>'<div class="entry '+(stops[i]<=q?'out':'')+'"><div class="flex"><span class="marker">'+i+'</span><strong>'+fmt(v)+'</strong></div><span class="micro">'+(q<stops[i]?'Possible':'Out at '+fmt(stops[i]))+'</span></div>').join('')
+ put('headline',['Three possible turns','Turn 1 drops out','Only turn 0 remains','One step before the answer','The last path closes'][j])
+ put('advance',['Ask 163','Ask 1,621','Go to 11,502','Ask 11,503','Start again'][j])
+ put('story',[
+ 'The first 31 tests allow all three turns. For each turn, one pair of numbers passes every check so far.',
+ 'At prime 163, turn 1 needs remainder 62. No row has it. Turns 0 and 2 can still pass all earlier tests together with this one.',
+ 'At 1,621, turn 2 needs remainder 5. No row can produce it. We already know what the power will leave at 11,503.',
+ 'A single incorrect count has passed all 1,381 tests. Its exponent forces the answer 10,441 at the next prime.',
+ 'The 1,382nd prime test needs remainder 10,441. None of the 11,503 row classes gives it. Copy 18 is gone. The original 18 labels survive.'
+ ][j])
+ put('answer',[
+ 'Three answers need three different names. One binary digit only gives two.',
+ 'A single bit can distinguish 10,441 from 10,178.',
+ 'No extra bits. The earlier passes force 10,441.',
+ 'No extra bits. The power must leave 10,441. The actual count still has to agree.',
+ 'No surviving record. There is no answer left to name.'
+ ][j])
+}
+costs.forEach((q,i)=>button('handles','q'+q,fmt(q),()=>paths(i)))
+$('advance').onclick=()=>paths((at+1)%5)
+$('classCheck').onclick=()=>{
+ const seen=new Set()
+ for(let i=0n;i<11503n;i++)seen.add(Number(ways(i)%11503n))
+ const found=remainders.filter(y=>seen.has(y)).length
+ put('testClasses',fmt(seen.size)+' distinct remainders. '+found+' of the three targets found. Every further run count repeats one of these classes.')
+}
+const paired=[1621,11503],held=ways(BigInt(data.common))
+let picks=[2,0],linked=false
+paired.forEach((q,i)=>{
+ const box=document.createElement('div')
+ box.className='backdrop'
+ box.innerHTML='<div class="row"><b>Prime '+fmt(q)+'</b><span class="pill" id="verdict'+i+'"></span></div><div id="ops'+i+'" class="choices mt"></div><div class="both mt"><div><small>Row leaves</small><b class="score" id="res'+i+'"></b></div><div><small>Power needs</small><b class="score" id="need'+i+'"></b></div></div>'
+ $('machines').appendChild(box)
+ for(let j=0;j<3;j++)button('ops'+i,'choose'+i+j,'Turn '+j,()=>{if(linked)picks=[j,j];else picks[i]=j;compare()})
+})
+function compare(){
+ press($('apart'),!linked);press($('together'),linked)
+ let score=0
+ paired.forEach((q,i)=>{
+   const v=Number(held%BigInt(q)),p=power(BigInt(data.twin)+M*BigInt(picks[i]),q)
+   if(p!==data.other[q].values[picks[i]])throw Error('wrong reading')
+   put('res'+i,fmt(v));put('need'+i,fmt(p))
+   put('verdict'+i,v===p?'Pass':'Fail')
+   $('verdict'+i).classList.toggle('fail',v!==p)
+   if(v===p)score++
+   for(let j=0;j<3;j++)press($('choose'+i+j),picks[i]===j)
+ })
+ put('agree',score+' / 2 pass')
+ const same=picks[0]===picks[1]
+ put('jointTitle',same?'Same turn, at least one failure':score===2?'Two greens, two exponents':'Different turns')
+ put('joint',same?'Both primes now see turn '+picks[0]+'. Try all three. Neither the fixed row nor any new row can make both tests pass at one turn.':'The two tests see different turns of copy 17. The same label can hide the switch between two exponents.')
+ let grid='<span class="thead">Turn</span><span class="thead">1,621</span><span class="thead">11,503</span>'
+ for(let j=0;j<3;j++){
+   grid+='<span>'+j+'</span>'
+   paired.forEach((q,i)=>{
+    const cell=data.other[q],xs=cell.available[j],ok=xs.length>0
+    grid+='<span class="'+(ok?'match':'miss')+(picks[i]===j?' picked':'')+'"><strong>'+(ok?'✓':'×')+' '+fmt(cell.values[j])+'</strong><small>'+(ok?'Row '+fmt(xs[0]):'No row')+'</small></span>'
+   })
+ }
+ $('grid').innerHTML=grid
+}
+$('together').onclick=()=>{linked=true;picks[1]=picks[0];compare()}
+$('apart').onclick=()=>{linked=false;compare()}
+$('restart').onclick=()=>{linked=false;picks=[2,0];compare()}
+let branch=0,headN,headB,total
+data.records.forEach((r,i)=>button('choices','br'+i,'Turn '+i,()=>loadRow(i)))
+function compareAt(p){
+ const q=BigInt(p)
+ return [Number(total%q),power(headB,p)]
+}
+function primeRead(){
+ const k=+$('primeSlider').value,q=qs[k],r=data.records[branch],v=compareAt(q)
+ put('readingAt','Prime '+fmt(q));put('readIndex',fmt(k+1)+' of '+fmt(r.through+1))
+ put('countRes',fmt(v[0]));put('powRes',fmt(v[1]))
+ const ok=v[0]===v[1]
+ put('readStatus',ok?'Pass':'Fail');$('readStatus').classList.toggle('fail',!ok)
+ put('recordText',ok?'Both sides give the same remainder here. This one test cannot tell them apart.':'This turn needs '+fmt(v[1])+'. None of the '+fmt(q)+' row classes can give it.')
+}
+function loadRow(i){
+ branch=i
+ const r=data.records[i]
+ headN=BigInt(r.n);headB=BigInt(r.b);total=ways(headN)
+ if(headB%M!==z||headB/M%3n!==BigInt(i)||total<=1n||!(total%2n))throw Error('record mismatch')
+ data.records.forEach((_,j)=>press($('br'+j),j===i))
+ put('recordTitle',fmt(r.through)+' tests before the cut')
+ put('recordSize','A '+fmt(r.rowBits)+'-bit run count and a '+fmt(r.exponentBits)+'-bit exponent.')
+ $('primeSlider').max=r.through;$('primeSlider').value=r.through-1
+ put('row',headN.toString());put('exp',headB.toString())
+ put('cert','The count is odd and greater than 1. It cannot be any power of two.')
+ primeRead()
+}
+$('primeSlider').oninput=primeRead
+$('before').onclick=()=>{$('primeSlider').value=data.records[branch].through-1;primeRead()}
+$('after').onclick=()=>{$('primeSlider').value=data.records[branch].through;primeRead()}
+$('verify').onclick=()=>{
+ const r=data.records[branch]
+ let i=0
+ for(;i<=r.through;i++){
+   const a=compareAt(qs[i]);if(a[0]!==a[1])break
+ }
+ if(i!==r.through||qs[i]!==r.cap+1)throw Error('prefix disagreement')
+ put('cert','Rechecked '+fmt(i)+' matching primes on this same pair. First failure at '+fmt(qs[i])+'.')
+ $('after').click()
+}
+for(const id of ['P','M','z'])put(id,data[id])
+const steps=data.path.concat([[11503,0]])
+let cursor=0
+steps.forEach(([q,n],i)=>{
+ const b=button('sieve','check'+i,'',()=>chart(i))
+ b.style.height=(7+90*Math.log1p(n)/Math.log1p(steps[0][1]))+'%'
+ b.title=fmt(q)+' · '+fmt(n)+' remaining';b.setAttribute('aria-label',b.title)
+})
+function chart(i){
+ cursor=i
+ const [q,n]=steps[i]
+ steps.forEach((_,j)=>press($('check'+j),i===j))
+ put('gate',fmt(q)+' · '+n+' left')
+ $('prevGate').disabled=!i;$('nextGate').disabled=i===steps.length-1
+ put('labelStep',n===0?'This prime sees three continuations. All fail, leaving the original eighteen labels.':n===1?'Only copy 18 of label 16 remains among the new positions in this family. It survives until 11,503.':'This prime eliminates '+fmt((i?steps[i-1][1]:1260)-n)+' more of the new positions. Another '+fmt(n)+' remain after this step.')
+}
+$('prevGate').onclick=()=>chart(cursor-1);$('nextGate').onclick=()=>chart(cursor+1)
+paths(0);compare();loadRow(0);chart(17);openPage()
+</script></body></html>

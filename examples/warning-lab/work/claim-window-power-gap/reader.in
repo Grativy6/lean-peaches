@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A power beyond the square · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+body{background:linear-gradient(#edf3e4,#faf6eb 400px)}
+main{max-width:1110px}
+header{padding:4px 0 12px}
+nav{background:#e1ebd9;padding:4px;border-radius:16px;gap:3px}
+nav button{background:none;border:0}
+nav [aria-pressed=true]{box-shadow:0 2px 4px #27503115}
+h1{font-size:clamp(2.55rem,4.7vw,3.44rem)}
+h2{font-size:1.57rem}
+h3{font-size:1.34rem}
+.intro{margin:20px 0 18px;align-items:end;gap:15px}
+.intro p{max-width:450px;font-size:.96rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:15px}
+.card{padding:20px 22px;min-width:0}
+.dark{background:#103e36;color:#fffaf0;border-color:#103e36}
+.dark .label,.dark small,.dark .small{color:#c6e1d2}
+.dark button{color:#fffaf0;background:#245248;border-color:#537a69}
+.dark button[aria-pressed=true],.dark .warm{background:var(--peach);color:#4e270d;border-color:var(--peach)}
+.dark button:hover{border-color:var(--peach)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:4px 0 13px}
+.choose{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.choose button{padding:7px 12px}
+input[type=number]{padding:7px 8px;border:1px solid #adc7b4;background:var(--card);color:var(--ink);max-width:135px;border-radius:9px;font-weight:670}
+input[type=range]{cursor:pointer;min-width:80px;flex:1;accent-color:var(--peach)}
+.big{font:400 clamp(2.1rem,3.3vw,2.82rem)/1.12 Georgia,serif;letter-spacing:-.035em}
+sup{font-size:.65em;line-height:0}
+.label{margin-bottom:7px}
+.row .label{margin-bottom:0}
+.dark .big{color:#ffbd87}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+.stats div{padding:10px 13px;border:1px solid var(--line);border-radius:10px}
+dt{font-size:.68rem;margin-bottom:6px}
+.stats dd{font-size:1.72rem}
+.card p{font-size:.93rem;margin-top:7px}
+.note{padding:14px 15px;border-radius:12px;margin:13px 0;background:#dfeddc}
+.note[data-off=true]{background:#ffe3cc;color:var(--red)}
+.note p{font-size:.9rem}
+details{margin:12px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:9px}
+#binary{width:100%;display:block;margin:9px 0}
+#byteStage{margin-top:22px;border-radius:13px;padding:14px 16px;background:#1e5045}
+#size{font-size:1.2rem;color:#fce2bd}
+#below{margin-top:12px}
+.download{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+#decimal{display:block;word-break:break-all;line-height:1.55;font:14px ui-monospace,monospace;max-height:280px;overflow:auto;padding:14px 3px 5px}
+#replay{background:#f5ecd8;padding:15px;border-radius:13px}
+#delta{color:#763903}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:14px}
+.explain article{border-top:2px solid var(--pine);padding-top:10px}
+.explain h3{font-size:1.21rem}
+.explain p{font-size:.88rem;color:var(--sub)}
+.explain button{margin-top:10px}
+footer{padding-top:8px;color:var(--sub);font-size:.82rem}
+#plot{isolation:isolate;display:flex;gap:clamp(1px,.15vw,3px);height:247px;position:relative;margin:3px 0 13px;padding:14px 0}
+#plot:before{content:"";position:absolute;inset:14px 0;border-block:1px solid #477468;background:linear-gradient(transparent 49.6%,#c2d8cb 49.6% 50.3%,transparent 50.3%);z-index:-1}
+#plot button{flex:1;min-width:0;position:relative;background:transparent;border:0;padding:0;border-radius:0;display:block}
+#plot button i{position:absolute;left:0;right:0;min-height:1px;background:#acd9bd;border-radius:3px 3px 0 0}
+#plot button i.negative{background:var(--peach);border-radius:0 0 3px 3px}
+#plot button[aria-pressed=true]{outline:1px dashed #f9edaf;outline-offset:2px;background:#ffffff13}
+#plot button[aria-pressed=true] i{background:#fff09c}
+#plot button:hover{background:#b8ded429}
+#plot.dense{gap:0}
+#plot.dense button i{border-radius:0}
+#qsize,#end{min-width:3.5em;text-align:right}
+.legend{font-size:.82rem;margin-top:7px}
+.legend i{display:inline-block;width:10px;height:10px;background:#acd9bd;border-radius:2px;margin-right:4px}
+.legend i.minus{background:var(--peach)}
+#selected{margin-top:16px}
+#selected b{display:block;font:1.5rem Georgia,serif}
+#selected .row{margin-top:12px}
+#intervals{margin-top:16px}
+.lane{display:grid;grid-template-columns:2fr 3fr 1fr;gap:8px;align-items:center;border-top:1px solid #37685d;padding:9px 0;font-size:.88rem}
+.lane .track{border-radius:7px;overflow:hidden;height:32px;background:#305c50;position:relative}
+.lane .track span{height:100%;position:absolute;left:0;top:0;background:#91caae}
+.lane .track i{height:100%;position:absolute;background:#ffad75;top:0;width:3px}
+.lane .track small{position:absolute;top:6px;right:9px;color:#fdf8e7}
+.lane .track[data-hit=true] small{color:var(--ink)}
+.lane b{text-align:right;font-weight:680}
+#sumLine{font:1.1rem Georgia,serif}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{padding:16px}.intro p{max-width:680px}}
+@media(max-width:800px){main{padding:12px}.grid,.explain{grid-template-columns:1fr}.intro{gap:10px;margin:17px 0}
+header{justify-content:center}nav{width:100%}nav button{font-size:.81rem;padding:7px 5px;flex:1}
+#plot{height:200px}.card,details{padding:15px}#byteStage{padding:12px}}
+@media(max-width:430px){.intro h1{font-size:2.32rem}.card h2{font-size:1.4rem}.choose button{padding:6px 9px;min-height:34px;font-size:.84rem}
+.bar{margin-top:7px}nav button{font-size:.78rem}.stats div{padding:9px 10px}.stats dd{font-size:1.39rem}
+.lane{font-size:.79rem;grid-template-columns:1.6fr 2fr 1fr}input[type=number]{max-width:110px}
+#byteStage .big{font-size:2rem}#plot.dense button{margin:0}
+}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Claim Window &nbsp; / &nbsp; Warning bit</div>
+<nav aria-label="Experiments"><button id="tabSize">The new bound</button><button id="tabPool">Five intervals</button><button id="tabGrid">Rounding</button></nav>
+</header>
+<section id="sizePane">
+<div class="intro"><h1>A power beyond<br>the square</h1>
+<p>Set a swap limit k. The first overflow warning to cost a bit comes at 2k + 1 runs. How large a k does our proof need to rule out a second hit through your chosen multiple of k²?</p></div>
+<div class="grid"><article class="card dark">
+<div class="bar"><h2>Choose the multiplier</h2><input type="number" id="mult" min="1" max="1000000" value="17" aria-label="Multiplier"></div>
+<div class="choose" id="examples"><button>1</button><button>4</button><button>17</button><button>42</button><button>63</button><button>64</button><button>137</button><button>1000</button></div>
+<div id="byteStage">
+<div class="label">An actual value of k</div>
+<div class="row"><div class="big" id="kvalue"></div><b id="size"></b></div>
+<svg id="binary" viewBox="0 0 500 125" role="img" aria-label="Bytes of the selected allowance"></svg>
+<small id="fileKey"></small>
+</div>
+<div class="choose" id="below"><button id="at">At the threshold</button><button id="prev">One below</button></div>
+<div class="download"><button id="save" class="warm">Save integer</button><small>Unsigned · Big-endian</small></div>
+</article>
+<article class="card">
+<div class="label">Requested window</div><h2 id="asked"></h2>
+<dl class="stats"><div><dt>Bit length of k</dt><dd id="bits"></dd></div><div><dt>Level needed</dt><dd id="level"></dd></div></dl>
+<div id="covered" class="note" aria-live="polite"><h3 id="outTitle"></h3><p id="outText"></p></div>
+<div id="replay"><div class="label">Sufficient bit length of k</div><div class="math" id="old"></div>
+<div class="big" id="delta"></div><p id="bytesNote"></p></div>
+<p class="small">A sufficient threshold can be higher than necessary. The saved file contains only the chosen integer. The companion kit contains the proof.</p>
+</article></div>
+<details><summary>Inspect the exact decimal value of k</summary><p id="decInfo"></p><code id="decimal"></code></details>
+<section class="card">
+<h2>How did the exponent change?</h2>
+<div class="explain"><article><h3>1 · The width question</h3><p>A hit means the number of allowed subsets is exactly a power of two and a violation is possible. Earlier work showed that any later hit eventually outruns every fixed multiple of k².</p></article>
+<article><h3>2 · Count together</h3><p>Prime factors limit which exponent could work. Our old estimate charged for rounding in each interval separately. Adding signed errors first can make the bill smaller.</p><button class="warm" id="seePool">Meet 137 →</button></article>
+<article><h3>3 · Control the drift</h3><p>Sometimes all those errors point the same way. We use the changing slope of a reciprocal curve to bound when that can happen. The new exponent is 2 + 1/512.</p><button class="warm" id="seeGrid">Watch a block →</button></article></div>
+</section>
+<details><summary>The rule in ordinary counts</summary><p>For n labeled runs, give each subset of up to k swaps a distinct fixed-width report. Every larger subset shares one additional message. This last answer raises the price precisely when n &gt; k and S = Σ choose(n, j), for j from 0 through k, is a power of two. At n = 2k + 1 exactly one subset of each complementary pair qualifies.</p>
+<p>For any positive k a later hit requires k<sup>1025</sup> &lt; (2<sup>62</sup> n)<sup>512</sup>. Replace 62 by 24 if n ≥ 2<sup>511</sup> or k ≥ 2<sup>279</sup>. Replace it by 18 if k ≥ 2<sup>8192</sup>. The separate staircase gives a stronger bound at the beginning of each step. All earlier results for individual allowances still apply.</p>
+<p>This study does not rule out later hits beyond its ranges. The actual price can rise again, for example at k = 3 and n = 23.</p></details>
+</section>
+<section id="poolPane" hidden>
+<div class="intro"><h1>Five intervals,<br>one expected count</h1><p>In the last 60 integers, count multiples of 137, twice 137, and so on up to five times 137. A multiple counts once for every test it passes. Can the rounding errors cancel?</p></div>
+<div class="grid">
+<article class="card dark">
+<div class="bar"><h2 id="rangeText"></h2><output id="end"></output></div>
+<div class="bar"><label for="n">End n</label><input id="n" type="range" min="60" max="16440" step="1" value="959"></div>
+<div class="choose" id="snap"></div>
+<div class="legend"><span><i></i>Actual</span><span><i class="minus"></i>Length ÷ spacing</span></div>
+<div id="intervals"></div>
+</article>
+<article class="card">
+<div class="label">Total over the five tests</div>
+<div class="big" id="actual"></div>
+<div class="note"><h3 id="stepLabel"></h3><p id="exampleText"></p></div>
+<dl class="stats"><div><dt>Sum of distances</dt><dd id="absolute"></dd></div><div><dt>Signed error</dt><dd id="signed"></dd></div></dl>
+<p class="bodycopy">The five estimates always add up to one.</p>
+<p id="sumLine">(60 + 30 + 20 + 15 + 12) / 137 = 1</p>
+<p id="poolWhy"></p>
+</article></div>
+<details open><summary>Why count these intervals?</summary><p>For a fixed j this is the number of multiples of 137 in ((n − 60)/j, n/j]. The endpoints move together as j changes. The proof uses many more j and many different moduli. This small example lets you check the endpoints and see why cancellation has to be earned.</p></details>
+</section>
+<section id="gridPane" hidden>
+<div class="intro"><h1>A block of<br>rounding errors</h1>
+<p>Choose a block length q. Read q³ divided by each consecutive integer starting at q². Take twice the fractional part of each answer and subtract one. How much bias survives the whole block?</p></div>
+<div class="grid">
+<article class="card dark">
+<div class="bar"><h2>Block length</h2><output id="qsize"></output></div>
+<div class="bar"><label for="q">q</label><input id="q" type="range" min="2" max="137" value="17"><div class="choose" id="blocks"><button>17</button><button>42</button><button>90</button><button>137</button></div></div>
+<div id="plot" role="group" aria-label="Select an error bar"></div>
+<div class="legend"><span><i></i>Above the midpoint</span><span><i class="minus"></i>Below the midpoint</span></div>
+</article>
+<article class="card">
+<div class="label">A bound on the absolute signed sum</div>
+<div class="big">At most 9</div>
+<p>The same bound applies to all the block lengths here. It also applies to any block satisfying the slope and curvature tests in the proof.</p>
+<dl class="stats"><div><dt>Add magnitudes</dt><dd id="gross"></dd></div><div><dt>Signed sum</dt><dd id="net"></dd></div></dl>
+<div class="note" id="selected"><span class="label">Selected division</span><b id="fraction"></b><p id="roundDetail"></p><div class="row"><button id="before">← Previous</button><span id="t"></span><button id="after">Next →</button></div></div>
+</article></div>
+<details open><summary>Why the example starts at a square</summary><p>At the first position, the slope is exactly −1/q. Its tangent samples all q evenly spaced fractions. The true quotient at offset t is q − t/q + t² / (q(q² + t)). The extra term measures the curve’s departure from that line.</p>
+<p>In the general argument, a whole-number crossing still costs a full jump in the fractional part. The proof handles this by separating the integer parts before estimating their sum. Short repeating slopes need a separate count.</p></details>
+</section>
+<footer>Lean Peaches · 90 checked results · The demonstrations use finite inputs</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s
+const fmt=n=>n.toLocaleString('en-US'),set=(b,s)=>b.setAttribute('aria-pressed',String(s))
+const sign=n=>n===0?'0':n>0?'+'+n:'−'+Math.abs(n)
+const hashKeys=['Size','Pool','Grid']
+function tab(name){
+  for(const k of hashKeys){
+    $(k.toLowerCase()+'Pane').hidden=k!==name
+    set($('tab'+k),k===name)
+  }
+  window.scrollTo(0,0)
+}
+for(const k of hashKeys)$('tab'+k).onclick=()=>tab(k)
+$('seeGrid').onclick=()=>tab('Grid')
+$('seePool').onclick=()=>tab('Pool')
+let smaller=false,t=17,bytes
+function showSize(){
+  let s=1
+  while(4**s<=t)s++
+  const u=1024*(s+8),old=1928+242*s,bitLen=u+Number(!smaller)
+  const k=(1n<<BigInt(u))-BigInt(smaller),decimal=k.toString()
+  if(k.toString(2).length!==bitLen)throw Error('bit length')
+  bytes=new Uint8Array(Math.ceil(bitLen/8)).fill(smaller?255:0)
+  if(!smaller)bytes[0]=1
+  if(BigInt('0x'+Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join(''))!==k)throw Error('encoding')
+  $('kvalue').innerHTML='2<sup>'+fmt(u)+'</sup>'+(smaller?' − 1':'')
+  say('size',fmt(bytes.length)+' bytes')
+  for(const b of $('examples').children)set(b,+b.textContent===t)
+  set($('at'),!smaller);set($('prev'),smaller)
+  say('fileKey',smaller?'Every byte is FF. All the stored bits are ones.':'The orange bar is 01, followed by '+fmt(bytes.length-1)+' bytes of 00.')
+  say('save','Save k · '+fmt(bytes.length)+' bytes')
+  const rows=bytes.length/128|0,xx=488/128,yy=115/rows
+  let svg='<defs><pattern id="tile" width="'+xx+'" height="'+yy+'" patternUnits="userSpaceOnUse"><rect width="'+(xx-.95)+'" height="'+(yy-1.6)+'" rx="0.85" fill="'+(smaller?'#ffc291':'#88b29c')+'"/></pattern></defs>'
+  svg+='<g transform="translate(10,6)"><rect width="488" height="115" fill="url(#tile)"/>'
+  if(!smaller)svg+='<rect x="-9" width="6" height="115" rx="2" fill="#ffad75"/>'
+  svg+='</g>'
+  $('binary').innerHTML=svg
+  $('binary').setAttribute('aria-label',rows+' rows of 128 bytes each'+(smaller?' all FF':', plus a highlighted leading 01 byte'))
+  say('asked','0 ≤ n ≤ '+(t===1?'':fmt(t))+'k²')
+  say('bits',fmt(bitLen));say('level',s)
+  $('covered').dataset.off=String(smaller)
+  say('outTitle',smaller?'One bit short for this step':'Only halfway wins.')
+  say('outText',smaller?
+    'The preceding step rules out a later hit for n below '+fmt(4**(s-1))+'k². This bound leaves the rest of the chosen window open.':
+    'The only hit is 2k + 1. Any later hit would need at least '+fmt(4**s)+'k² runs. That clears your whole window.')
+  $('old').innerHTML='Earlier proof &nbsp; 2<sup>'+fmt(old)+'</sup> bits'
+  say('delta','Now '+fmt(u+1)+' bits')
+  say('bytesNote','The old requirement took '+fmt((1n<<BigInt(old)).toString().length)+' decimal digits just to write the number of bits. This file stores the actual k.')
+  say('decInfo',fmt(decimal.length)+' decimal digits · '+fmt(rows)+' full rows of 128 bytes'+(smaller?'':', plus 01 at the front'))
+  say('decimal',decimal)
+}
+function choose(x){t=x;smaller=false;$('mult').value=x;showSize()}
+$('mult').oninput=e=>{const v=+e.target.value;if(Number.isInteger(v)&&v>=1&&v<=1000000){t=v;smaller=false;showSize()}}
+$('mult').onchange=e=>choose(Math.max(1,Math.min(1000000,Math.round(+e.target.value||1))))
+for(const b of $('examples').children)b.onclick=()=>choose(+b.textContent)
+$('at').onclick=()=>{smaller=false;showSize()}
+$('prev').onclick=()=>{smaller=true;showSize()}
+$('save').onclick=()=>{
+  const a=document.createElement('a')
+  const u=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}))
+  a.href=u;a.download='k'+t+(smaller?'-below':'')+'.bin';a.click()
+  setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+function intervals(){
+ const n=+$('n').value
+ say('rangeText',fmt(n-59)+' through '+fmt(n));say('end','n = '+fmt(n))
+ for(const el of $('snap').children)set(el,+el.dataset.value===n)
+ let sum=0,gross=0
+ $('intervals').replaceChildren()
+ for(let j=1;j<=5;j++){
+    const step=137*j,ref=60/step
+    const actual=Math.floor(n/step)-Math.floor((n-60)/step)
+    sum+=actual;gross+=Math.abs(actual-ref)
+    const row=document.createElement('div')
+    row.className='lane'
+    row.innerHTML='<span>Every '+step+'</span><div class="track" data-hit="'+(actual===1)+'"><span style="width:'+(actual*100)+'%"></span><i style="left:'+(ref*100)+'%"></i><small>'+actual+'</small></div><b>'+sign(+(actual-ref).toFixed(3))+'</b>'
+    row.title=actual+' minus '+60/j+'/137'
+    $('intervals').append(row)
+ }
+ say('actual',sum+' found')
+ say('absolute',gross.toFixed(3));say('signed',sign(sum-1))
+ say('stepLabel',sum===1?'The errors cancel.':sum===5?'All five round up.':sum===0?'All five round down.':'The errors partially cancel.')
+ say('exampleText',sum===1?'One positive error covers the four negative ones. The total is exact even though all five estimates miss.':
+   sum===5?'This window contains a multiple of 8,220. One integer passes every test.':
+   sum===0?'This window contains no multiple of 137. Every test is empty.':
+   'Some tests count a multiple and some miss. The signed total keeps their directions.')
+ say('poolWhy','The number on the right of each row is its error. Try 8,279, then move the endpoint one place to 8,280.')
+}
+for(const [n] of data.intervals){
+ const b=document.createElement('button');b.textContent=fmt(n);b.dataset.value=n
+ b.onclick=()=>{$('n').value=n;intervals()};$('snap').append(b)
+}
+$('n').oninput=intervals
+let offset=1
+function bar(t,focus=false){
+ const q=+$('q').value,N=q**3,j=q*q+t,v=N%j
+ offset=t
+ say('fraction',fmt(N)+' ÷ '+fmt(j))
+ say('roundDetail','The fractional part is '+v+'/'+j+'. Its centered error is '+(2*v/j-1).toFixed(5)+'.')
+ say('t','t = '+t)
+ $('before').disabled=t===0;$('after').disabled=t===q-1
+ Array.from($('plot').children).forEach((b,i)=>{b.tabIndex=i===t?0:-1;set(b,i===t)})
+ if(focus)$('plot').children[t].focus({preventScroll:true})
+}
+function draw(){
+ const q=+$('q').value,N=q**3
+ say('qsize',q+' steps')
+ for(const b of $('blocks').children)set(b,+b.textContent===q)
+ $('plot').replaceChildren();$('plot').classList.toggle('dense',q>47)
+ let net=0,abs=0
+ for(let i=0;i<q;i++){
+    const j=q*q+i,e=2*(N%j)/j-1
+    net+=e;abs+=Math.abs(e)
+    const b=document.createElement('button')
+    b.innerHTML='<i class="'+(e<0?'negative':'')+'" style="height:'+Math.abs(e)*50+'%;'+(e<0?'top':'bottom')+':50%"></i>'
+    b.title='t = '+i+' · '+e.toFixed(5);b.setAttribute('aria-label',b.title)
+    b.onclick=()=>bar(i,true)
+    b.onkeydown=ev=>{
+      const z={ArrowLeft:-1,ArrowRight:1}[ev.key]
+      if(z){ev.preventDefault();bar((i+z+q)%q,true)}
+    }
+    $('plot').append(b)
+ }
+ const example=data.blocks[q-2]
+ if(example[0]!==q||Math.abs(example[1]-net)>1e-9||Math.abs(example[2]-abs)>1e-9)throw Error('block mismatch')
+ say('net',net.toFixed(4));say('gross',abs.toFixed(4))
+ bar(Math.min(offset,q-1))
+}
+$('q').oninput=draw
+for(const b of $('blocks').children)b.onclick=()=>{$('q').value=b.textContent;draw()}
+$('before').onclick=()=>bar(Math.max(0,offset-1))
+$('after').onclick=()=>bar(Math.min(+$('q').value-1,offset+1))
+showSize();draw();intervals()
+tab(hashKeys.find(k=>location.hash==='#'+k.toLowerCase())||'Size')
+</script></body></html>

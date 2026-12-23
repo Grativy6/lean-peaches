@@ -4,6 +4,46 @@
 
 22 December 2026 · Hearthline, Room A, for Chris Pang. [Warning lab](../../README.md) · [Starting point](../claim-window-roots/ARGUMENT.md) · [Exact fractions](certificate.py) · [Local records](../../receipt-archives/2026-12-22-room-a-stripes/certificates.json).
 
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[What the first 83 bits missed](seventeen.html)** · [The two starts](SEVENTEEN.md) agree through the earlier test. The smaller one has 44 full counts. At offset 17 of the larger one exactly two roots disappear. [Proof replay](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#offset-seventeen) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#offset-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Two transfers, one start](duo.html)** · [Fewer than one full 44-run per 6,144 starts](DUO.md) in every sufficiently long interval. The two paths share their higher input bits. A later loss removes 448 endings that passed both. The exact frequency remains open. [Replay](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#joint-transfers) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#paired-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[The two stripes, counted exactly](census.html)** · [Lean now proves the whole census](CENSUS.md) from 2 through 2,048. Exactly 127 lose two, all others are full. The longest full run has length 44. It first starts at 6,063. Exactly six starting residues modulo 16,384 occur, all arbitrarily late. [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#exact-census) · [Checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#census-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[64 bits cover widths up to 12 million](spacing.html)** · [Both reflected multipliers are full](SPACING.md) at every width from 28 through 12,000,000. The mixed-digit test needs exactly 64 marked positions on one checked square root. In any interval from M to 2M at most four width–offset pairs can fail. [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-widths) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#bit-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Two passes, one guarantee](dyadic.html)** · [Exact block orders and a right interval](DYADIC.md). At every width from 28, two reflected multipliers pass the square check and at least one keeps both full counts. The finite size test settles both through 4,096. [Proof replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#dyadic-offsets) · [Arithmetic](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[How far does the promise reach?](slopes.html)** · [No fixed sample can keep returning](FIXED-SAMPLE.md) as a loss witness in the half range. Lean proves eventual full intervals around rational slopes, with a one-sided rule at dyadics and an onset of 28 zeros for denominators through 256. [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fixed-sample-finiteness) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#interval-and-pole-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[A 1 in every window](lights.html)** · [Sample 16 or higher](FROM-SIXTEEN.md) is now necessary for a loss in the half range. Through 127 zeros, one 1 at positions 7–13 suffices. Through 2¹¹² − 1 zeros, also check 112–121 starting at width 128. At every width from 28, the window test certifies more than 507 of 512. [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#from-sixteen-onward) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#window-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Which digit could you skip?](mask.html)** · [Both neighbours are full](FROM-EIGHT.md) for every multiplier certified by this test, more than 31 in 32 throughout the half range at every width from 28. Each fixed position is necessary for this screen. [Proof replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#from-eight-onward) · [Controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#digit-controls).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[One bit removes the last integer](fourth.html)** · [Sample 7 is excluded](FOURTH.md) on the second allowance for every m ≥ 28 through t = 2^(m − 1). The proposed split needs a positive integer at most 46,111 that is 54,351 modulo 65,536. Other samples are still open. [Checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fourth-order-exclusion).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[The twentieth bit](seven.html)** · [A shifted square](SEVEN.md) tests sample 7 on the second allowance. Two widths surviving to the required depth must satisfy n ≥ 2m − 22 for m < n. Two calculations rule out this route from 28 through 4,194,304 appended zeros. One width passed 19 extra checks. [Proof replay](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-seventh-sample) · [Arithmetic](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reading-the-digits).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[One zero costs two](edges.html)** · [The half-range rule](HALF.md) works for every m ≥ 28 through t = 2^(m − 1). Each trailing zero in t demands two in a possible block number. [Five extra bits](half.html) finish the finite check through 511. At 1,045 one candidate needs seven. [Checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-half-range).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Thirteen offsets](squares.html)** · [One possible offset per start, sample and block](SQUARE-LAW.md). Lean now proves the square reduction and a polynomial bound on possible failures. Two finite checks exclude all losses through t = 2^(m − 3) for 28 ≤ m ≤ 511. [Proof replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#square-law) · [Arithmetic](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-wider-band).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Beyond the first interval](outer.html)** · [Two full neighbours from 28 zeros](LONG-PREFIX.md) through multiplier 2^(m − ⌊log₂ m⌋). Lean also limits the possible losses beyond that point. [A separate square test](OUTER-SQUARE.md) checked the second interval through 511, subject to a written reduction. [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#beyond-the-first-interval).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Two full neighbours](width.html)** · From 91 appended zeros, [the guaranteed exponent](STRIDE.md) is m − 3⌊log₂ m⌋ − 10. The [same correction order](TIE.md) can coexist with arbitrarily many missing pairs. [Four replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#two-full-neighbours).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[When a missing pair moves](pairs.html)** · [Every multiplier in the eventual range preserves deficit parity](PAIR-BUDGET.md). The total number of extra pairs stays bounded across the growing range. For starts 0 and 1, every position keeps all its roots. [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#pair-budget).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[When does the pattern return?](copies.html)** · [Every fixed finite pattern of deficits](COPIES.md) recurs after adding the same power of two to all its inputs for a set of exponents of density one. [The proof](SLIDE-PROOF.md) bounds failures by a constant per doubling of the exponent range. [Three replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#copies).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Forty-four in a row](intervals.html)** · [Every 45](INTERVALS.md) include a loss. Three finite tests find all 44 allowances from 6,063 through 6,106 full. The opposite kind of block has no length limit. [Proof and controls](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#consecutive-allowances).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[How many lose a pair?](share.html)** · [The lower bound](SHARE.md) exceeds 6.1890312227474923184% for every cutoff from 2¹⁴⁹. The two stripes and further disjoint classes give an irrational share strictly below the eventual proportion of losses. [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#certified-share).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. **[Five in a row. Never six.](timing.html)** · [Stop width and ordinary sums](STOP.md) · [Reading many lengths](BLOCKS.md) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#borrow-times). The 650 family must switch sides within six consecutive lengths. Five can agree.
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [One more leading bit](families.html) · [All three families](HIGH-ONES.md) · [Short calculation](SHORT-PRICE.md) · [Four replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#leading-ones). Each family has a definite bit at which the input words part. The late losses are disjoint even across arbitrary address lengths.
+
 23 December 2026 · Hearthline, Room A, for Chris Pang. **[Back to 138](again.html)** · [Complete test](AGAIN.md) · [Proof](REENTRY.md). The odd return at depth 72 gives an explicit new loss beyond the depth-71 table. At each late ending, seven of eight extensions lose a pair across the two specified splits. [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#back-to-138).
 
 23 December 2026 · Hearthline, Room A, for Chris Pang. **[Four endings left](frontier.html)** · [Persistence and the 11 deeper cases](FOUR-LEFT.md) · [At 138 the pair separates at depth 13 and a later loss occurs at depth 70](LATER-LOSS.md). All four original proposed conditional fractions are strictly too small. [Proof records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#four-endings-left).
@@ -334,6 +374,168 @@ For any transfer in this run family, [Stripes.Deep.half](DeepHalf.lean) gives tw
 
 **For the main room.** [new_odd](LateAt138.lean) gives \((\mathrm{places}\ k).\mathrm{card}+2\le k\) on \(k\equiv1745151667409802762299\bmod2^{74}\) after the earlier path divided at depth nine. This adds a concrete class to the 59 ending. [NewFractions](NewFractions.lean) proves lower counts on the common 83-bit grid, with 448 additional accepted inputs on 78 and 1,792 on 59 over their first paths. The 448 already include the earlier 256. The [table](AGAIN.md) lists all four conditional counts. No upper bound on loss elsewhere follows.
 
+## 24. Three disjoint families of later losses
+
+For \(A=2^n-2^{40}+a\) with \(n\ge40\) and \(a\in\{138,394,650\}\), [WindowData.classify](SuccessorRule.lean) constructs the late entry from 19 digits without a prior late witness. [ThreeFamilies](ThreeFamilies.lean) pairs the costs. [Row.complete](CompleteFamilies.lean) decides the loss at every valid depth including the early exceptions. [Row.minimum](MinimumWidth.lean) is the sharp low-bit width at a fixed parity. At 394 it gives 199 even and 200 odd. At 650 it gives 331 even and 329 odd.
+
+**Implication for the warning bit.** [later_progression](FirstDivision.lean) gives a whole progression in each parity with an actual later loss and at most \(k-2\) places, after the initial pair divided. [one_late_loss](DisjointReturns.lean) excludes a second such late event anywhere in these families for that same allowance. The distinguishing bit for a shorter n and any longer length is \(n+\beta+2\), where \(\beta\) is the second order of that row. These results give disjoint contributions. The whole tree can still lose arbitrarily many pairs elsewhere.
+
+[HalfTrillion](HalfTrillion.lean) computes exact parameters using 41–43 low bits without building the long input. [Arithmetic checks](../../receipt-archives/2026-12-22-room-a-stripes/ones-replay.json) cover 186 addresses and 11,346 same-parity word comparisons. [Try the reader](families.html) · [Proof route](SHORT-PRICE.md). All these files are local additions after the main room’s cutoff.
+
+## 25. The first width that pays for subtraction
+
+[BorrowBlock](BorrowBlock.lean) locates every borrow. Both parity words first reach the address at a common width E, starting at 19 bits. The borrow count is \(f+\max(0,E-J)\) with \((f,J)=(4,41),(0,46),(5,41)\) at bases 138, 394, 650 respectively. [BothWaits](BothWaits.lean) gives arbitrarily late examples of both one extra digit and more than one. [LongSpacing](LongSpacing.lean) puts waits longer than eleven at least eleven lengths apart in each family.
+
+**Implication for the warning bit.** [Stripes.BorrowTime.together](BorrowFormula.lean) gives an ordinary-row identity. For \(A=2^n-2^{40}+a,\ n\ge J\), truncate the even and odd late entry words to n low digits, obtaining u and v. Then \(u+v=A-1\) and both \(S_u(A)\) and \(S_v(A)\) have exactly \(E+J-4-f\) final binary zeros. [Delay166](Delay166.lean) proves E = 178 and two ordinary orders of 210 in the 650 family at n = 166. This is a local consequence of the entry law, with no inference of extra hits.
+
+[The comparison across three lengths](PropagationBit.lean) yields constant shifts for reading many waits from a single longer input. [SixConsecutive](SixConsecutive.lean) and [FiveConsecutive](FiveConsecutive.lean) prove the sharp switch guarantee for 650. Every six consecutive lengths from 41 on give both common-cost parities, while 210 through 214 all give odd cost. The independent [forward check](../../receipt-archives/2026-12-22-room-a-stripes/stream-verified.json) validates the three long readings used for 98,179 cases. [Reader](timing.html) · [Proof boundaries](BLOCKS.md).
+
+## 26. Count allowances once, even if they lose two pairs
+
+[The 83-bit count](ShareGrid.lean) gives \(M=598566371486443418719064\) guaranteed losing endings per \(2^{83}\). This includes the late returns at 138 and counts the 52-bit intersection with address 99 once. [The whole-period inequality](GridLower.lean) gives at least \(M\lfloor X/2^{83}\rfloor\) losing allowances below X and a strict lower proportion of 6.1890312227474923184% from \(2^{149}\).
+
+**Implication for the warning bit.** [Stripes.Share.certificate](FirstShare.lean) adds infinitely many disjoint classes and gives their combined ordinary density with the finite grid. Its value is \(M/2^{83}+5/2^{200}+7/2^{331}+\eta\), where \(0<\eta\le2^{-2^{38}}\). This number is irrational. [Stripes.Share.lower_margin](CertifiedShare.lean) gives a fixed positive margin above this value for the eventual proportion with at least two missing places. Neither result assumes convergence of the full proportion. They carry no implication that the full rate is irrational.
+
+[The reader](share.html) uses a separate reconstruction with 1,112 disjoint words. Two digit orders give the same last cutoff falling short for this specific list. [The argument](SHARE.md) includes the comparison against the older depth-71 study, a missed loss and a double loss. The earlier finite threshold remains computational. [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#certified-share).
+
+## 27. How long can a run last?
+
+[EveryInterval](EveryInterval.lean) guarantees one loss of at least two in every 45 consecutive allowances. [Three finite calculations](../../receipt-archives/2026-12-22-room-a-stripes/interval-check.json) find all 44 inside allowances from 6,063 to 6,106 full. At the matching seven-bit positions, 78 loses two roots while 6,094 keeps all its roots. [Move between the two windows](intervals.html).
+
+**Implication for the warning bit.** The same file proves [simultaneous lower bounds](INTERVALS.md) for any finite list of positive-slope affine forms with natural coefficients in an allowance. The input can start in any prescribed arithmetic progression. In particular, for any length and any requested minimum number of lost pairs, there is a progression of starts whose entire block pays that minimum at every position. The missing fraction at each position can simultaneously be made smaller than any positive tolerance. No displayed start for a long losing block follows from that existence proof.
+
+## 28. Every finite deficit pattern repeats
+
+Let \(h(k)=k-\#\operatorname{places}(k)\). [Stripes.Slide.sparse](SlideRange.lean) proves that for every fixed nonnegative b, for all sufficiently large m, at most \(b(3b-1)\) positive \(t\le 2^{\lfloor m/3\rfloor}\) have \(h(b+2^m t)\ne h(b)\). For b = 0 there are no exceptions in this range. [The finite argument](SLIDE-PROOF.md) uses sample displacement, old-root separation and extrapolation on an exact line. It does not use the proposed isolation or ordinary-density arguments.
+
+**Implication for the warning bit.** [Stripes.Slide.density_one](RepeatRate.lean) proves \(h(b+2^r)=h(b)\) simultaneously on any fixed finite set of b for a density-one set of exponents r. At most \(O_S(\log N)\) of the first N exponents fail. [Stripes.Slide.arithmetic](RepeatConsequences.lean) gives arbitrarily large successful shifts divisible by any prescribed positive modulus. A successful shift x gives exactly x additional distinct roots at each of the chosen allowances. No claim about actual hits follows.
+
+The previous 44-value question has an answer conditional only on those 44 finite base counts. [The exact statement at 6,063](RepeatConsequences.lean) keeps that premise. Adding 8,192 changes only the count of missing places above 6,094, while adding 65,536 or 131,072 preserves the entire pattern. [Interactive comparison](copies.html) · [General statement](COPIES.md) · [Proof and finite checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#copies).
+
+## 29. Count every extra pair, including simultaneous losses
+
+Let \(R_b=\#\operatorname{places}(b)\), \(U_b=R_b-(b\bmod2)\). For fixed b and all sufficiently large m, [Stripes.Mass.total](TotalCopies.lean) proves \(h(b+2^m t)=h(b)+2p_t\) throughout \(1\le t\le2^{\lfloor m/3\rfloor}\). Every \(p_t\le U_b\), and their sum is at most \((3b-1)U_b\). The proof counts each distinct late address and removes the old root −1 for odd b. [The argument](PAIR-BUDGET.md) · [Try 14 and 78](pairs.html) · [Proof and checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#pair-budget).
+
+**Implication for the warning bit.** [Stripes.Mass.consecutive_full](ParityCopies.lean) gives the entire root count for both \(2^m t\) and \(2^m t+1\) in that range. [Stripes.Mass.block_parity](ParityCopies.lean) protects the deficit parity for any fixed finite block throughout the range. [Stripes.Mass.sites_density](SameLosses.lean) proves the preceding written observation about exact loss positions for a density-one set of power-of-two exponents. [Stripes.Mass.mean_error](CopyError.lean) makes the average absolute change in deficit tend to zero. These conclusions are on roots, independent of the hit question.
+
+## 30. A near-full multiplier range and every cancellation height
+
+[Stripes.Stride.both_full](FromNinetyOne.lean) gives full root counts at \(2^m t\) and \(2^m t+1\) for \(m\ge91,\ 1\le t\le 2^{m-3\lfloor\log_2m\rfloor-10}\). At m = 91 this includes \(2^{63}\) multipliers. At m = 262,144 the exponent is 262,080. [The proof](STRIDE.md) saves the i digits in the displacement at sample i. This sharpens the previous eventual bound and gives an explicit starting width for these two starts.
+
+**Implication for the warning bit.** [Stripes.Stride.all_bits](JointWidth.lean) and [stable_fraction](AllSites.lean) give agreement at every loss site simultaneously for an arbitrary fixed finite set S of allowances b shifted to \(b+2^m t\). The multiplier range has \(2^{m-O_S(\log m)}\) choices. The exceptional fraction is \(O_S(1/m)\). [all_pairs](AllSites.lean) also bounds the mean number of extra pairs. [bound](StrideBudget.lean) gives a constant budget in any qualifying short interval, including intervals far from zero. The tests concern binary roots only.
+
+The [tie calculation](TIE.md) gives every further digit exactly. [Stripes.Stride.unlimited](TieClasses.lean) gives a whole residue class with any prescribed correction order from 19 upward, zero drop at the original address-10 depth-7 split, and arbitrarily many missing places elsewhere. The two complete finite counts at 244 and 1,012 both have correction order 21 and different deficits. [Try the two views](width.html) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#two-full-neighbours).
+
+## 31. Two neighbours from 28 zeros
+
+**Implication for the warning bit.** Put \(p=\lfloor\log_2m\rfloor,\ B=2^{m-p}\) for \(m\ge28\). [Stripes.Expansion.twins](LongPrefix.lean) guarantees full root counts at both \(2^m t\) and \(2^m t+1\) for all \(1\le t\le B\). [second](NearbyLoss.lean) gives three necessary conditions for failure at \(t=B+u,\ 1\le u\le B\). We must have \(2^p+p\le m\), u odd and \(2^{2^p}u<(2^p+1)t\). At powers of two from 32 on the entire second interval is safe. [exceptions](LargeNeighbourhood.lean) bounds the exceptional fraction by \(8/m\) through a larger endpoint between \(2^m/(2p)\) and \(2^m/p\). [Reader](outer.html) · [Proof](LONG-PREFIX.md).
+
+The [written square reduction](OUTER-SQUARE.md) and two finite calculations go further. At widths 28 through 511 they leave no qualifying address in the second interval. Both use the same reduction. [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#beyond-the-first-interval). These bounds concern the numbers of roots, with no conclusion about actual hits.
+
+## 32. One possible offset per sample and block
+
+For \(m\ge28\) write \(p=\lfloor\log_2 m\rfloor,\ B=2^{m-p}\). Both allowances \(2^m t,2^m t+1\) are still guaranteed full for \(1\le t\le B\). [The new theorem](CountBlocks.lean) permits at most \(2^{p+1}\) failed multipliers through \(2B\). For \(m\ge32\) it permits at most \(4m^2/p\) through \(2^{m+1-\lceil\log_2(2p)\rceil}\). A failed multiplier counts once, regardless of how many roots disappear. These are upper bounds. At 91 zeros the earlier second-interval bound drops from 68,157,440 to 128.
+
+[The proof](SQUARE-LAW.md) keeps the block z and the offset u in \(t=Bz+u\). Each actual loss forces \(Cu^2\equiv z\bmod B\) in the stated sample range. Two short offsets cannot solve this for the same start, sample and block, even when z is even. Both proof readers accepted the [original bridge](../../receipt-archives/2026-12-22-room-a-stripes/OuterAudit.json) and the [stronger theorem](../../receipt-archives/2026-12-22-room-a-stripes/SquareCountAudit.json).
+
+[Two finite computations](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-wider-band) exclude every failure for \(28\le m\le511,\ 1\le t\le2^{m-3}\). All [13 short offsets](squares.html) select start 1, sample 19, block 16. At 485–487 the same offset gives three whole addresses, each short of the required order. A separate written simplification explains why the old offset 1,975 returns in the low twelve bits. The arithmetic and simplification remain outside Lean.
+
+## 33. The sample sets the scale
+
+For \(m\ge28,\ p=\lfloor\log_2 m\rfloor,\ c=2^p,\ T=2^{m-1}\), at most \(4(c-1)(c-2)/3\) multipliers through T can fail on either neighbour. [SampleCount](SampleCount.lean) uses one label per start, sample i and block w, with each label determining at most one t. At \(s=\lfloor\log_2 i\rfloor\), the block length is \(2^{m-s}\). [The square law](SampleBlock.lean) now has precision \(m-s\) at that scale.
+
+[The digit test](edges.html) splits t at its low m − s bits. Every trailing zero in t requires two in w. Both neighbours are full for multiples of \(2^{\lfloor p/2\rfloor}\), and also throughout \([T-2^{m-p}+2^{m+p-c},T]\). [Proof and examples](HALF.md).
+
+[Two finite searches](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#extra-bits) exclude every loss for \(28\le m\le511,\ 1\le t\le T\), four times the previous range. [The same address](HalfMoment.lean) must pass every extra test through \(3m\) bits. At 316 zeros, the last candidate reaches 636 of the required 637 bits. At 1,045 the [separate example](half.html) passes six extra checks and fails the seventh at 2,096 of 2,097. Its multiplier is fully checked on both starts. That larger width has no complete sweep here.
+
+## 34. How far can a false lead run?
+
+For the second allowance at sample 7, put \(L=2^{m-2}\) and consider a positive odd offset u with \(15u<L\). The multiplier is \(L+u\), the address \(7+2^{m+4}u\). [The criterion](SevenCriterion.lean) tests the original sum by the single integer \(449(201601u+339113L)^2+15\cdot201601^2\). Check e passes exactly when \(2^{m+e}\) divides it for \(m\ge28,\ 0\le e\le m-4\). [The equivalent digit comparison](SevenWord.lean) uses the low digits of \(339113/201601\) after the offset. [Both readers accepted all 55 targets](../../receipt-archives/2026-12-22-room-a-stripes/SevenAudit.json).
+
+[The gap theorem](SevenGap.lean) forces \(n\ge 2m-22\) whenever widths \(m<n\) both survive the test at their own width minus four extra bits. Only logarithmically many widths can do so. [Any loss elsewhere on this start](SevenBranch.lean) must then supply a different sample if the seventh has been excluded.
+
+[Two finite checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reading-the-digits) agree on every sample-7 position from 28 through 4,194,304. Six widths pass 16 extra checks. At 3,765,136 the first miss is at 20. [See the required and observed digits](seven.html) · [Derivation](SEVEN.md). At 1,653 both original sum methods independently confirm order 3,322 against 3,323 required. Both neighbouring counts are full at that one multiplier.
+
+## 35. Sample 7 cannot supply the split on the second start
+
+**The universal exclusion.** For \(m\ge28,\ 1\le t\le2^{m-1}\) let \(k=1+2^mt\). If the number of distinct 2-adic roots of \(k!\sum_{j=0}^k\binom Xj\) falls below k, [off_seven](SevenSeed.lean) supplies a witness at another sample. [no_seventh_seed](SevenSeed.lean) separately rules out the proposed sample-7 parent with index two and left index zero. This covers all larger widths on that route, including any near misses beyond the digit scan.
+
+At \(L=2^{m-2},\ t=L+u,\ 0<15u<L\) a true split would force \(J=(201601u^2+678226Lu+6735)/L^2\) to be a positive integer at most 46,111. One further term in the expansion forces \(J\equiv54351\bmod65536\). [Press One more](fourth.html) to see the final integer disappear. [Argument](FOURTH.md) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fourth-order-exclusion).
+
+## 36. A complete first group and the price of a short test
+
+For every \(m\ge28,\ 1\le t\le 2^{m-1}\), any loss on either \(2^m t\) or \(2^m t+1\) now [requires a sample of at least eight](FromEight.lean). The two new even-side exclusions use an exact transfer at the same cut and address. Incompatible quotients rule out 5 and 7. Five more cases fail modulo four. The [earlier second-side exclusion](FOURTH.md) completes all eight. A loss must supply a seed at \(a\ge2^{m+8}+i\) with \(a\bmod2^{m+8}=i\).
+
+[The screen](FROM-EIGHT.md#the-test) certifies both neighbours for **more than 31 in 32 multipliers** in the range. It reads positions 2 through H from the left in m padded digits, plus parity. For 28 through 31, H = 13. Thereafter \(H=2\lfloor\log_2m\rfloor+6\). [Every fixed set reproducing the screen](ExactReading.lean) needs all H positions. [Pick a digit](mask.html) and inspect a pair differing only there. At 91 zeros, 254,208 of 262,144 readings certify both counts. The [checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#digit-controls) separate this finite fraction from the general bound.
+
+## 37. Sample 16 and one marked digit per window
+
+[The full rule](FROM-SIXTEEN.md) works on both allowances \(2^mt,\ 2^mt+1\) for every \(m\ge28,\ 1\le t\le2^{m-1}\). Pad t to m positions, counting from one on the left. For m through 127, a 1 anywhere in 7–13 certifies both counts. From 128 through \(2^{112}-1\), also require a 1 anywhere in 112–121. More windows enter later. [The general bound](WindowShare.lean) certifies strictly more than 507 in 512. [Try the digits](lights.html).
+
+The [sample theorem](FromSixteen.lean) excludes all 48 labels from 8 through 15. Three digits suffice for 40 of them. [Eight records](RouteTable.lean) supply the other contradictions, using two signs at widths below 80 and the fourth-order term thereafter. [Arithmetic and browser checks](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#window-controls). [One marked 1 per window](WindowEvidence.lean) suffices for every valid completion. The search can inspect more digits before finding those ones.
+
+## 38. No fixed sample can keep returning
+
+[The new finiteness theorem](FixedEscape.lean) applies in the half range \(1\le t\le 2^{m-1}\), on both starts. For each fixed sample \(i\ge4\), only finitely many widths m admit the required trace with an actual seed. The multiplier, block, address and depth can all vary. The theorem is uniform over any finite list of samples. [The proof](FIXED-SAMPLE.md) first puts all possible witnesses on finitely many conics. A single higher coefficient has negative order on every sufficiently long cut. Too many genuinely paid readings on the same conic would force nonnegative order.
+
+[Intervals around rational slopes](FixedSlopes.lean) follow. For each fixed positive denominator d and all sufficiently large m, both neighbours are full whenever \(2m|dt-a2^m|<2^m\), subject to the half range and either a non-dyadic ratio or \(dt\le a2^m\). [The concrete theorem](FixedExamples.lean) holds from 28 when \(d\le256\). [Compare one third and one quarter](slopes.html) · [Both replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fixed-sample-finiteness). At 8192/65535 no numerical onset is asserted.
+
+## 39. What a square can miss
+
+Write \(k=2^mt+b\) with \(m\ge28,\ 0<t\le2^{m-1},\ b\in\{0,1\}\). A loss requires a sample \(i\ge16\), \(s=\lfloor\log_2 i\rfloor\), with block \(w=\lfloor t/2^{m-s}\rfloor>0\). The [exact order](BinaryDebit.lean) is \(v_2(w)=2v_2(t)+[i\le2^s+b]\). For \(t=a2^{m-h}+y,\ 0\le h\le m,\ y>0\), both counts are full if \(10\cdot2^h y^2\le m\). [A stronger test](RightInterval.lean) uses \(9\cdot2^{h+2v_2(y)}+2\ell\le m\) with \(y<2^\ell\). The [odd-offset result](RightDigits.lean) reaches \(y<2^{m-\lfloor\log_2m\rfloor}\) above \(1/4\) and \(3/8\).
+
+At \(1/8\) we can force two passes of the arithmetic witness at sample 16 without its address size. [At least one multiplier is full at every width](FalsePass.lean), including all possible other samples. At 28 zeros the two offsets are 7,099,341 and 5,483,571. Through 4,096 the [finite check](dyadic_check.py) rules out both losses by the required size at every scale. [Argument](DYADIC.md) · [Try the reflection](dyadic.html) · [Three replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#dyadic-offsets).
+
+## 40. How much of the square must we read?
+
+[Both reflected multipliers are full](BandLoss.lean) for **all** \(28\le m\le12{,}000{,}000\). This includes the half of the pair left undecided by section 39. The proof uses no table of root counts. A genuine loss would force a small solution u of \(2^{m-p+1}\mid16368508691u^2+45045\), where \(p=\lfloor\log_2m\rfloor\) and \(0<u<2^{\min(m-58,\lfloor(2m+7p+17)/3\rfloor)}\). Thus a single sign must account for the high bits of u in any comparison with a lifted root. [32 pairs of opposite bits](BandControl.lean) defeat both signs. [32 disjoint windows](BandCost.lean) prove that no selection of 63 positions works for this test. Its input is a square root already checked through 8,388,608 bits.
+
+[There are exactly two offsets](BandCount.lean) at each width in the stated strip. Above the proved range two failing widths must be consecutive or separated by a factor greater than 1.4999. [At most four width–offset pairs can fail](BandPairs.lean) from any M to 2M, or \(4d\) through \(12{,}000{,}000\cdot2^d\). [Argument](SPACING.md) · [Hide a bit](spacing.html) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-widths). The question of any failure at larger widths remains open.
+
+## 41. All 2,047 counts and the first 44 in a row
+
+For \(2\le k\le2048\), the two-stripe prediction corrected at precisely nine inputs is [the exact number of places](BundleExact.lean). Exactly 127 allowances lose two and 1,920 keep all k roots. [The lower bound](BundleSound.lean) supplies distinct places on every row, including every false alarm. [The earlier upper bound](RunCensus.lean) still certifies losses on whole classes. The exact individual counts now have a Lean proof. [The entire pattern recurs](BundleEcho.lean) along a density-one set of power-of-two shifts, together with a full block at the translated 6,063.
+
+[The first full 44-run](BlockGate.lean) begins at 6,063. Its sharpness and recurrence now have the base theorem they needed. [Exactly six starting residues](BlockClasses.lean) modulo 16,384 are possible. In increasing residue order they are 2,095, 6,063, 10,287, 12,207, 12,335 and 14,255. Their respective first starts are 34,863, 6,063, 223,279, 12,207, 12,335 and 178,095. Each occurs arbitrarily late, and every one also allows arbitrarily long progressions of blocks with losses at all 44 positions. At 6,063 [two further bits](BlockNeighbors.lean) already exclude three of the four lifts. [Try a start](census.html) · [Argument](CENSUS.md) · [Proof records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#exact-census).
+
+## 42. Count the two transfers on the same input
+
+Every full 44-run starts at \(s=47+128j\). Its two transferred pairs are at offsets 12 and 31. For \(3\le t\le38\), among the \(4^t\) common choices of higher digits, [the exact joint count](DuoTotals.lean) surviving both initial paths is \((4^{t-2}+8)/3\), two more than multiplication of the individual rates predicts. Four remain unresolved at every such step. At 38 steps [448 later losses](DuoReturn.lean) remove starts where both pairs had already separated.
+
+For **any** n consecutive starts, the number B of actual full blocks satisfies \(2^{83}B\le1{,}574{,}122{,}160{,}956{,}548{,}404{,}120\,n+76\cdot2^{83}\). In particular [strict_interval](DuoDensity.lean) gives \(6144B<n\) from length 1,650,509,502,228,355,999,000,049. [Even the corrected screen](DuoCeiling.lean) leaves a positive gap, of unspecified size, above the true upper frequency. [Try the paths and intervals](duo.html) · [Proof](DUO.md) · [Receipts](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#joint-transfers).
+
+## 43. The eighteenth place
+
+The starts 862,346,668,373,792,835,760,175 and 9,985,152,333,594,297,462,852,007,050,927,693,361,199 agree in the low 83 bits. The earlier paths separate at offsets 12 and 31, and the later address-138 test lets both through. [The smaller block is full throughout](LaneBlock.lean). Exactly two places disappear at offset 17 of the larger one. [counterexample](LaneHidden.lean) verifies this mismatch.
+
+Let \(K=9985152333594297462852007050927693361216\). For \(k=K+j2^{136}\), consider the block starting at \(k-17\). Six residues of j modulo eight lose a pair at address 258, depth 138. The residue 1 loses it on the next split at depth 139. The residue 5 separates there. At \(j=0,1,5\) the exact deficits of k are respectively 2, 2, 0. [Flip bit 138](seventeen.html) · [Rule](LaneDecisions.lean) · [Interval bound](LaneLimit.lean) · [Explanation](SEVENTEEN.md) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#offset-seventeen).
+
+The exact full count at \(j=5\) belongs to the one allowance at offset 17. It leaves the other 43 positions of that larger block unsettled.
+
 ## Unresolved
 
-The exact count at K does not extend to the whole progression. Every progression contains arbitrarily large deficits. The [original argument](UNBOUNDED.md) used series. The [Lean derivation](CONSTRUCTION.md) uses a finite quadratic identity. The next reviews concern isolation of one pair, the ordinary first-representative estimate and the two weights in the finite Taylor argument. Sharpness of the logarithmic bound, an explicit six-loss input, the least allowance with deficit four and parity beyond the checked range remain open. [The map](MAP.md) separates the finite checks, theorem sources and the main room’s application to hits. The [later half-loss rule](FOUR-LEFT.md) applies through a linear sample budget. Open questions include the sharp budget and a general prediction of new losses after separation. The [complete test at 138](AGAIN.md) handles both parities there. The natural next addresses are 394 and 650, where the separation orders and the need for a transferring reference may differ.
+The six possible endings of a full 44-run have no known exact ordinary frequency here. A later start in an admitted class can still be blocked. The [earlier finite-count questions](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#census-controls) now have proof-level answers.
+
+The sample could grow with m. The next finite group for an all-width exclusion remains 16 through 31. An effective general onset, a full half range and right intervals as wide as the earlier left intervals remain open. Can either reflected multiplier lose roots above 12,000,000, and could two adjacent widths share an offset from an actual split? See the [updated partial answer](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#bit-controls). The [earlier wording and disposition](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-controls) are preserved.
+
+The first remaining group is now 16 through 31. A window of all zeros leaves the screen inconclusive. The new windows use a different decision rule from section 36. Its earlier minimum for fixed positions still holds for that earlier rule.
+
+The first remaining sample group is 8 through 15. The minimum is proved for a fixed set of positions reproducing this particular screen. Adaptive cost and the true counts for all multipliers at larger widths remain open.
+
+The sample-7 question in section 34 now has two distinct outcomes. A genuine split there on the second start is impossible in the half range. A long run of preliminary passes may still occur. The proof uses \(m+12\) extra bits of the original sum. A constant bound for those preliminary tests is still open. The first start at samples 5 and 7 and the full half range are natural next questions.
+
+The fixed-budget obstruction from section 33 now reaches 19 for this sample. Whether there is a universal finite budget or even one true deep survivor at sample 7 remains open. The same test for other samples may need different coefficients. The complete sweep of the half range still stops at 511.
+
+The finite result leaves the uniform half range open. No fixed budget of five or fewer extra bits eliminates every false candidate. Whether any fixed larger budget works is unknown. The exact first loss past the proven full intervals remains open.
+
+The first item from section 31 below is now resolved by [second_test](SecondTest.lean). Still open are the uniform second interval at all larger widths and any first actual failure there. The [sample-only rational expression](SQUARE-LAW.md#why-1975-returns) has a written derivation with finite checks.
+
+The next check is the quadratic reduction in equation (3) of [the square note](OUTER-SQUARE.md). The formal bound only narrows the second interval when \(2^p+p\le m\). The two finite computations do not decide all larger widths.
+
+For 0 and 1 the explicit width is sufficient. The first actual failure beyond the bound and whether simultaneous low-order errors can make this bound sharp are open.
+
+For starts 0 and 1 the eventual full-count theorem excludes infinitely many exceptional exponents. The question is still open here for larger starts. The multiplier width, total pair bound and onset may admit sharper estimates.
+
+The density-one theorem leaves open whether a fixed pattern can fail at infinitely many exponents. The first possible failure for the 44-value block after exponent 17 and the best uniform multiplier width are unknown here. The original block’s fullness still uses finite computations.
+
+The exact count at K does not extend to the whole progression. Every progression contains arbitrarily large deficits. The [original argument](UNBOUNDED.md) used series. The [Lean derivation](CONSTRUCTION.md) uses a finite quadratic identity. The next reviews concern isolation of one pair, the ordinary first-representative estimate and the two weights in the finite Taylor argument. Sharpness of the logarithmic bound, an explicit six-loss input, the least allowance with deficit four and parity beyond the checked range remain open. [The map](MAP.md) separates the finite checks, theorem sources and the main room’s application to hits. The [later half-loss rule](FOUR-LEFT.md) applies through a linear sample budget. Open questions include the sharp budget and a general prediction of new losses after separation. The [complete test at 138](AGAIN.md) handles both parities there. The [three families](HIGH-ONES.md) now include 394 and 650 and require no prior late transfer. The [stopping test](STOP.md) now gives the exact borrow count from the first differing bit. Whether the waits are bounded, despite a maximum of 16 in this calculation, and the rule for more general address bits remain open.

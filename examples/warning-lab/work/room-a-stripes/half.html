@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would five more bits do it? · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+
+h1{margin-top:21px}.intro{max-width:81ch}
+.line{margin:18px 0 6px}
+.group button{padding:9px 16px}
+#scope{margin:0 0 13px}
+#counts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;padding:15px 19px;border-radius:12px;gap:16px}
+#counts strong{display:block;color:#ffdda6;font:500 1.9rem/1.22 Georgia,serif}
+#counts div{font-size:.9rem}
+#counts div+div{border-left:1px solid #557c70;padding-left:20px}
+#stage{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:12px}
+#stage .line{margin:0 0 12px}
+#digits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:9px 0 17px}
+#digits button{min-width:0;padding:9px 0;font-size:1rem}
+button:disabled{cursor:default;opacity:.5}
+#status{padding:16px 18px;border-radius:10px}
+#status.passes{background:var(--sky);color:var(--blue)}
+#status.fails{background:var(--peach);color:var(--clay)}
+#status .line{margin:0 0 7px}
+#score{font:500 1.85rem/1.18 Georgia,serif}
+#decision{font-weight:680}
+#words,#explain{font-size:.92rem}
+#ticks{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:14px 0 6px}
+#ticks span{height:17px;border-radius:3px}
+.paid{background:var(--leaf)}
+.owed{background:repeating-linear-gradient(-45deg,#f5b679 0 5px,#ffe3cd 5px 9px);border:1px solid #b9652f}
+details{margin-top:13px}summary{font-weight:620;color:var(--leaf);cursor:pointer}
+details p{margin-top:10px;font-size:.93rem}
+code{display:block;overflow-wrap:anywhere;line-height:1.4;font-size:.88rem;color:var(--muted)}
+table{width:100%;max-width:560px;border-collapse:collapse;margin:7px 0;font-size:.91rem}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:5px 8px}tr.chosen{background:var(--light);font-weight:700}
+#sweep{padding:19px 0;margin-top:20px;border-top:1px solid var(--line)}
+#sweep p{margin-top:8px}
+#ladder{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:8px;margin:12px 0 15px}
+#ladder div{text-align:center;font-size:.82rem;color:var(--muted)}
+#ladder strong{font-size:1.15rem;color:var(--ink)}
+#ladder i{display:block;background:#407965;height:calc(2px + var(--n)*2px);border-radius:5px 5px 0 0;margin:2px auto 5px;max-width:112px}
+#ladder div:last-child i{background:var(--clay)}
+footer{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:640px){
+ main{padding-top:16px}
+ #counts{gap:9px;padding:13px}#counts div+div{padding-left:10px}
+ #counts strong{font-size:1.39rem}#counts div{font-size:.78rem}
+ #stage{padding:13px}#status{padding:13px}
+ .group{gap:6px}.group button{padding:8px 13px}
+ #digits{gap:4px}#digits button{min-height:38px}
+ #stage h2{font-size:1.42rem}
+ #ladder{gap:5px}#ladder div{font-size:.76rem}
+ #ticks{gap:3px}th,td{padding:4px;font-size:.82rem}
+}
+@media(max-width:390px){
+ #counts{grid-template-columns:1.36fr 1fr 1fr;gap:5px;padding:12px 10px}
+ #counts div+div{padding-left:7px}
+ #counts strong{font-size:1.19rem}
+ #digits{grid-template-columns:repeat(4,1fr)}
+ th,td{font-size:.74rem;padding:4px 3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i class="fruit" aria-hidden="true"></i>Clean Peaches · Room A</div><a href="HALF.md">Read the argument</a></header>
+<h1>Would five more bits do it?</h1>
+<p class="intro">Could either of two neighbouring allowances lose roots? Five extra bits settled every case in our finite check. Choose 1,045 zeros and press <b>One more</b> twice. Watch what happens at the same address.</p>
+<div class="line"><h2>Choose a width m</h2>
+<div class="group" role="group" aria-label="Appended zeros">
+<button data-m="41">41</button><button data-m="79">79</button><button data-m="316" id="record">316</button><button data-m="1045" id="wall">1,045</button>
+</div></div>
+<p class="hint" id="scope"></p>
+<section id="counts" aria-label="One multiplier at the chosen width, both allowances">
+<div><strong id="total"></strong>possible labels</div>
+<div><strong id="size"></strong>fit this multiplier</div>
+<div><strong>1</strong>passes the square</div>
+</section>
+<section id="stage">
+<div class="line"><h2>Sample 7 · Extra bits</h2><div class="group">
+<button id="back">One fewer</button><button id="next">One more</button>
+</div></div>
+<div id="digits" role="group" aria-label="Number of extra bits"></div>
+<div id="status" aria-live="polite">
+<div class="line"><strong id="score"></strong><span id="decision"></span></div>
+<p id="words"></p><div id="ticks" aria-hidden="true"></div>
+<p class="hint">The last 16 required powers of two. Green marks those supplied.</p>
+<p id="explain"></p>
+</div>
+<details><summary>Why this address? Inspect the numbers</summary>
+<p>Append m zeros to multiplier t. The two allowances are 2<sup>m</sup>t and 2<sup>m</sup>t + 1. A loss means fewer distinct 2-adic roots than the allowance. Each possible loss needs a start b, sample i and block w. Here only the second start at sample 7 and block 1 passes the square test.</p>
+<table><thead><tr><th>Start b</th><th>i</th><th>w</th><th>Bits / need</th><th>Whole?</th></tr></thead><tbody id="rows"></tbody></table>
+<p>The offset u is the small positive solution of 449u² + 15 ≡ 0 modulo 2<sup>m−2</sup> with 15u &lt; 2<sup>m−2</sup>.</p><code id="off"></code>
+<p>Multiplier t = 2<sup>m−2</sup> + u</p><code id="mult"></code>
+<p>Address a = 7 + 2<sup>m+4</sup>u</p><code id="addr"></code>
+<p>This page computes the four examples offline using short fractions. The browser test compares each displayed order with the full coefficient in the <a href="../../receipt-archives/2026-12-22-room-a-stripes/half-seven.json">case record</a>. The final test uses the backwards recurrence in the <a href="HALF.md">argument</a>.</p>
+</details>
+</section>
+<section id="sweep">
+<h2>How many candidates were left?</h2>
+<p>For 28 through 511 zeros, two calculations covered every t from 1 through 2<sup>m−1</sup>. Of 286 whole addresses, 30 passed the initial sum. Here is how many still passed as the requirement rose.</p>
+<div id="ladder" aria-label="Addresses left after each extra bit">
+<div><strong>30</strong><i style="--n:30"></i>0 bits</div>
+<div><strong>16</strong><i style="--n:16"></i>1 bit</div>
+<div><strong>7</strong><i style="--n:7"></i>2 bits</div>
+<div><strong>2</strong><i style="--n:2"></i>3 bits</div>
+<div><strong>1</strong><i style="--n:1"></i>4 bits</div>
+<div><strong>0</strong><i style="--n:0"></i>5 bits</div>
+</div>
+<p class="hint">Lean proves the necessary tests at every width from 28 onward. The finite sweep and the four examples use exact arithmetic outside Lean. The example at 1,045 concerns one multiplier.</p>
+</section>
+<footer><a href="HALF.md">Proof and bounds</a><a href="squares.html">Sample 19</a><a href="half_seven.py">Four examples</a><a href="half_verify.py">Independent replay</a><a href="RETURN.md">Room A</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const pow=n=>1n<<BigInt(n)
+function order(n){
+  if(n===0n)throw Error('zero')
+  return (n&-n).toString(2).length-1
+}
+// The finite coefficients at the necessary precision are compared
+// with these six pairs of short fractions by the half-page test. See HALF.md.
+// Each entry is the absolute numerator and odd denominator.
+const prices=[
+ [[106,3],[79,1],[2507,15],[5161,15],[146686,105],[59131,21]],
+ [[46,25],[6,1],[2095,147],[449,15],[48038,405],[23966,105]]
+]
+function inputs(m){
+  // At the second start, sample 7 in block 1, the equation is
+  // 449 u^2 + 15 = 0 modulo 2^(m-2).
+  const B=pow(m-2)
+  let r=1n
+  for(let bit=3;bit<m-2;bit++)if((449n*r*r+15n)&pow(bit))r+=pow(bit-1)
+  const u=r*4n<B?r:B/2n-r
+  if(u<=0n||15n*u>=B||(449n*u*u+15n)%B!==0n)throw Error('bad root')
+  const t=B+u,k=1n+t*pow(m),a=7n+u*pow(m+4)
+  const c=2**Math.floor(Math.log2(m)),routes=[]
+  for(let b=0;b<2;b++)for(let i=4;i<2*c;i++){
+    const s=Math.floor(Math.log2(i)),scale=pow(m-s),S=BigInt(1+b*i)
+    const lo=t*(pow(i)-S)/(scale*pow(i))+1n
+    const hi=(t-1n)/scale
+    for(let w=lo;w<=hi&&w<pow(s-1);w++){
+      const offset=t-scale*w
+      const [num,den]=prices[b][i-4]
+      const bits=Math.min(m-s,order(BigInt(num)*offset*offset+BigInt(den)*w))
+      const whole=offset*pow(m+i)%S===0n
+      routes.push([b,i,Number(w),bits,m-s,whole])
+    }
+  }
+  const left=routes.filter(z=>z[3]===z[4]&&z[5])
+  if(left.length!==1||left[0][0]!==1||left[0][1]!==7||left[0][2]!==1)throw Error('other route')
+  return {m,u,t,k,a,routes,labels:4*(c-1)*(c-2)/3}
+}
+function measure({m,k,a},e){
+  // Clear every denominator in the backwards recursion. We only ask
+  // if v_2 is below the requested threshold and how far below.
+  const end=4*m+e,need=2*m+e
+  let cost=0
+  for(let j=0;j<=end;j++)cost+=order(BigInt(j+1)*(a-BigInt(j)))
+  const mask=pow(cost+need)-1n
+  let P=0n,Q=1n
+  for(let j=BigInt(end);j>=0n;j--){
+    P=((j+1n)*Q-2n*(k-j)*(a-j)*P)&mask
+    Q=(j+1n)*(a-j)*Q&mask
+  }
+  if(order(Q)!==cost)throw Error('denominator')
+  return P===0n?null:order(P)-cost
+}
+let item,step=0
+const cache=new Map()
+function extra(e){
+  step=e
+  const {m}=item,id=m+'-'+e,need=2*m+e
+  if(!cache.has(id))cache.set(id,measure(item,e))
+  const paid=cache.get(id),ok=paid===null
+  for(const b of $('digits').children)b.setAttribute('aria-pressed',String(+b.textContent===e))
+  $('back').disabled=e===0;$('next').disabled=e===7
+  $('words').textContent='Sum through j = '+fmt(4*m+e)+' · '+fmt(need)+' powers of two needed'
+  $('score').textContent=(ok?'At least '+fmt(need):fmt(paid))+' of '+fmt(need)
+  $('status').className=ok?'passes':'fails'
+  $('decision').textContent=ok?'Still possible at this check':'Rejected · '+fmt(need-paid)+' short'
+  $('explain').textContent=ok?'This reading alone leaves the question open. Try one more bit.':
+    'A genuine loss would pass every check. This address was the last candidate for this multiplier.'
+  $('ticks').replaceChildren()
+  for(let j=0;j<16;j++){
+    const el=document.createElement('span')
+    el.className=ok||j<16+paid-need?'paid':'owed'
+    $('ticks').append(el)
+  }
+}
+function show(m,e){
+  item=inputs(m)
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',String(+b.dataset.m===m))
+  $('scope').textContent=m<=511?'In the complete check from 28 through 511 zeros.':'One chosen multiplier at 1,045 zeros. Other multipliers here remain outside the finite check.'
+  $('total').textContent=fmt(item.labels);$('size').textContent=item.routes.length
+  $('mult').textContent=String(item.t);$('addr').textContent=String(item.a);$('off').textContent=String(item.u)
+  $('rows').replaceChildren()
+  for(const [b,i,w,h,n,whole] of item.routes){
+    const tr=document.createElement('tr')
+    if(h===n&&whole)tr.className='chosen'
+    for(const value of [b,i,w,(h===n?'≥ ':'')+fmt(h)+' / '+fmt(n),whole?'Yes':'No']){
+      const td=document.createElement('td');td.textContent=value;tr.append(td)
+    }
+    $('rows').append(tr)
+  }
+  extra(e)
+}
+for(let j=0;j<=7;j++){
+  const el=document.createElement('button');el.textContent=j
+  el.setAttribute('aria-label',j+' extra '+(j===1?'bit':'bits'))
+  el.onclick=()=>extra(j);$('digits').appendChild(el)
+}
+$('back').onclick=()=>extra(step-1);$('next').onclick=()=>extra(step+1)
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>show(+b.dataset.m,step)
+show(316,5)
+</script>
+</body>
+</html>

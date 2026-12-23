@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forty-four in a row · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+
+.intro{max-width:84ch}#picks{margin:18px 0 16px;gap:6px}#picks button{min-height:35px;padding:7px 10px;font-size:.86rem}
+#chooser{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:14px;align-items:center}
+input{width:100%;padding:0;accent-color:var(--leaf);cursor:pointer}
+#strips{padding:16px clamp(12px,2.5vw,24px);background:var(--white);border-radius:14px;border:1px solid var(--line)}
+.track{margin:8px 0;display:grid;gap:2px;grid-template-columns:repeat(46,minmax(0,1fr))}
+.track button{min-width:0;min-height:36px;padding:0;border:0;border-radius:4px;background:#cce5d6;font-weight:760;font-size:1rem}
+.track button.drops{background:#f6b280;color:#582907}
+.track button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);background:var(--leaf);color:white}
+.track button.drops[aria-pressed=true]{background:#964016}
+.track button:hover{outline:2px solid var(--leaf)}.scale{display:flex;justify-content:space-between}
+.scale strong{font-size:.94rem}.scale span{font-size:.85rem;color:var(--muted)}
+.line{margin-top:13px}.key{display:inline-block;border-radius:3px;background:#cce5d6;width:12px;height:12px;margin-right:6px}.key.drop{background:#f6b280}
+#comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 10px}
+article{border-radius:12px;background:var(--light);padding:15px 18px}
+article.missing{background:var(--peach);color:var(--clay)}
+article strong{display:block;font:500 1.9rem/1.17 Georgia,serif;letter-spacing:-.015em;margin:5px 0}
+.missing .tag,.missing .hint{color:var(--clay)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}.path span{font-size:.85rem;color:inherit;display:grid;text-align:center;border:1px solid #8faf9f;min-width:39px;padding:3px 5px;border-radius:5px}.path span:last-child{color:white;background:var(--leaf);border-color:transparent}.missing .path span:last-child{background:var(--clay)}.path small{font-size:.72rem}.pathname{margin-top:10px;font-size:.8rem}
+#explain{padding:14px 18px;border-radius:10px;background:var(--ink);color:white}#explain strong{color:#ffdfaf}
+#rule{margin:23px 0 12px}#rule p{margin-top:8px;max-width:85ch}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--leaf)}
+details p{margin:8px 0}footer{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+@media(max-width:680px){#comparison{grid-template-columns:1fr;gap:8px}.track{gap:1px}.track button{font-size:.8rem}.scale span{font-size:.78rem}#picks button{font-size:.8rem;padding:7px 9px}.line{gap:4px}article{padding:12px 16px}article strong{font-size:1.65rem}}
+@media(max-width:440px){.scale{display:grid;grid-template-columns:auto auto;gap:2px}.scale span{grid-column:1/3;grid-row:2}.scale strong+span+strong{text-align:right}.track button{font-size:0;border-radius:1px}header{gap:3px}#chooser{gap:8px}h1{font-size:2.1rem}main{padding-top:16px}}
+.track button.drops{font-size:0}
+.track button.drops::after{content:"";display:block;height:2px;width:60%;margin:auto;background:currentColor}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="fruit" aria-hidden="true"></span>Clean Peaches &nbsp; / &nbsp; Room A</div><span>Binary roots &nbsp; · &nbsp; 23 December 2026</span></header>
+<h1>Forty-four in a row</h1>
+<p class="intro">Every 45 consecutive allowances include one that loses at least two roots. Can the other 44 keep them all? Compare two stretches with identical last seven bits, column for column.</p>
+<nav class="group" id="picks" aria-label="Try a column">
+<button id="left" data-i="0">Left edge</button><button id="record" data-i="32">Where they differ</button><button id="wall" data-i="13">Try 59</button><button id="right" data-i="45">Right edge</button>
+</nav>
+<section id="strips" aria-label="The two stretches">
+<div class="scale"><strong>46</strong><span>One loss inside the two edges</span><strong>91</strong></div>
+<div class="track" id="early"></div>
+<div class="track" id="late"></div>
+<div class="scale"><strong>6,062</strong><span>All 44 inside keep every root</span><strong>6,107</strong></div>
+<div class="line"><div class="hint group"><span><i class="key"></i>All roots</span><span><i class="key drop"></i>Two missing</span></div><label for="index" id="label" class="hint">Same last seven bits</label></div>
+<div id="chooser"><button id="prev" aria-label="Previous column">←</button><input aria-label="Column" type="range" min="0" max="45" value="32" id="index"><button id="next" aria-label="Next column">→</button></div>
+</section>
+<section aria-live="polite" aria-atomic="true">
+<div id="comparison"><article id="a"></article><article id="b"></article></div>
+<p id="explain"></p>
+</section>
+<section id="rule">
+<h2>Why 45 works everywhere</h2>
+<p>Read the remainder of the allowance after division by 128. At <b>14, 27, 46, 91, 110 and 123</b> a split at address 10 loses a pair. The widest gap goes from 46 to 91. There are only 44 numbers in between. Lean proves the guarantee for every starting point.</p>
+<p>The opposite extreme has no fixed length limit. Choose any block length and any number of missing pairs. Lean proves there are infinitely many starts where every allowance in that block loses at least that many pairs.</p>
+</section>
+<details><summary>How were these two stretches checked?</summary>
+<p>Each allowance k gives a polynomial of degree k. We count distinct roots in the 2-adic integers. Each disk is split into an even and an odd child until its local degree is zero or one. The counts and depths on the cards come from these full trees.</p>
+<p>For 6,062 through 6,107 a second search uses the original branch test, raising its allowance guard to 6,107 in memory. It visited 15,223,208 nodes with zero undecided branches. A third calculation pruned the degree tree. All three agreed. These are finite checks. Lean proves the 45 guarantee and the existence of arbitrarily long losing blocks.</p>
+</details>
+<footer><a href="INTERVALS.md">Argument and evidence</a><a href="EveryInterval.lean">Lean</a><a href="share.html">How many lose a pair?</a><a href="README.md">Study</a></footer>
+</main><script>
+'use strict'
+const rows=[
+[46,44,103,9,6062,6060,12133,16],
+[47,47,95,7,6063,6063,12165,21],
+[48,48,97,7,6064,6064,12135,15],
+[49,49,99,7,6065,6065,12139,15],
+[50,50,109,10,6066,6066,12155,17],
+[51,51,115,10,6067,6067,12151,15],
+[52,52,109,9,6068,6068,12157,17],
+[53,53,111,10,6069,6069,12163,18],
+[54,54,127,11,6070,6070,12179,20],
+[55,55,111,7,6071,6071,12181,21],
+[56,56,113,7,6072,6072,12157,16],
+[57,57,117,8,6073,6073,12161,16],
+[58,58,121,8,6074,6074,12173,17],
+[59,59,127,10,6075,6075,12175,17],
+[60,60,127,9,6076,6076,12171,16],
+[61,61,123,8,6077,6077,12167,16],
+[62,62,131,9,6078,6078,12165,15],
+[63,63,127,8,6079,6079,12165,16],
+[64,64,127,6,6080,6080,12163,14],
+[65,65,129,7,6081,6081,12175,16],
+[66,66,133,8,6082,6082,12173,16],
+[67,67,139,10,6083,6083,12175,15],
+[68,68,139,8,6084,6084,12181,16],
+[69,69,145,9,6085,6085,12191,18],
+[70,70,153,10,6086,6086,12189,17],
+[71,71,151,9,6087,6087,12189,16],
+[72,72,155,10,6088,6088,12189,16],
+[73,73,147,8,6089,6089,12183,15],
+[74,74,153,8,6090,6090,12201,17],
+[75,75,151,9,6091,6091,12203,21],
+[76,76,175,15,6092,6092,12199,16],
+[77,77,161,9,6093,6093,12209,16],
+[78,76,169,11,6094,6094,12223,18],
+[79,79,169,11,6095,6095,12225,17],
+[80,80,165,9,6096,6096,12213,18],
+[81,81,165,8,6097,6097,12209,17],
+[82,82,167,9,6098,6098,12215,15],
+[83,83,175,10,6099,6099,12221,16],
+[84,84,171,8,6100,6100,12219,16],
+[85,85,181,10,6101,6101,12217,16],
+[86,86,189,10,6102,6102,12245,22],
+[87,87,183,10,6103,6103,12227,16],
+[88,88,179,8,6104,6104,12225,16],
+[89,89,193,14,6105,6105,12233,17],
+[90,90,193,10,6106,6106,12245,24],
+[91,89,185,9,6107,6105,12225,15]
+]
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+let selected=32
+const paths={78:[138,138,138],6094:[138,394,906,906,906],59:[138,138],6075:[138,394]}
+function card(id,k,n,v,d){
+ const article=$(id)
+ article.classList.toggle('missing',k!==n)
+ article.innerHTML='<div class="tag">Allowance '+fmt(k)+'</div><strong>'+fmt(n)+' of '+fmt(k)+' roots</strong><div class="hint">'+fmt(v)+' disks checked · max depth '+d+'</div>'
+ if(paths[k]){
+   const head='<div class="pathname">Depth above address · '+(k===n?'pair separates':'pair lost')+'</div>'
+   const nodes=paths[k].map((a,i)=>'<span><small>'+String(i+8)+'</small><b>'+a+'</b></span>')
+   article.innerHTML+=head+'<div class="path">'+nodes.join(' → ')+'</div>'
+ }
+}
+function show(i){
+ if(!Number.isInteger(i)||i<0||i>=rows.length)return
+ selected=i
+ const [k,n,v,d,x,m,w,e]=rows[i]
+ $('index').value=String(i)
+ $('index').setAttribute('aria-valuetext','Allowances '+k+' and '+x)
+ $('prev').disabled=i===0;$('next').disabled=i===45
+ for(const btn of document.querySelectorAll('[data-i]')){
+   const on=Number(btn.dataset.i)===i
+   btn.setAttribute('aria-pressed',String(on))
+   if(btn.closest('.track'))btn.tabIndex=on?0:-1
+ }
+ $('label').textContent='Same last seven bits · '+k.toString(2).padStart(7,'0')
+ card('a',k,n,v,d);card('b',x,m,w,e)
+ const edge=i===0||i===45
+ $('explain').innerHTML=i===32?'<strong>Same transfer, different result.</strong> Both pass a pair from address 10 to 138. At depth 10 the pair disappears for 78. For 6,094 it reaches 906 and separates at depth 12. The full walk finds every root.':
+ edge?'<strong>Both edges lose a pair.</strong> Each allowance in this column triggers the split at address 10, depth 7.':
+ i===13?'<strong>Neither loses a pair.</strong> Both transfer the pair at address 10. Each full walk accounts for every root.':
+ '<strong>Both keep every root.</strong> The counts come from the individual trees. Seven bits alone cannot guarantee this result.'
+}
+for(const [track,base] of [['early',0],['late',4]]){
+ rows.forEach((r,i)=>{
+   const btn=document.createElement('button'),k=r[base],n=r[base+1]
+   btn.dataset.i=i;btn.className=k===n?'full':'drops'
+   btn.title=fmt(k)+' · '+fmt(n)+' roots'
+   btn.setAttribute('aria-label',btn.title)
+   btn.textContent=n===k?'':'−'
+   btn.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();show(selected+(e.key==='ArrowRight'?1:-1));$(track).children[selected].focus()
+    }
+   }
+   $(track).append(btn)
+ })
+}
+for(const b of document.querySelectorAll('[data-i]'))b.onclick=()=>show(Number(b.dataset.i))
+$('index').oninput=e=>show(Number(e.target.value))
+$('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1)
+show(32)
+</script></body></html>
