@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Who Goes First?
+
+> I meant “read all my posts.” I typed “was all my posts.” Can I still find out what the first answer would have been?
+
+[Try the six orders](examples/who-goes-first/index.html). Choose **Six orders → Swap the first two**. Every question gets the same score alone and after either of the others. Then one answer changes when you ask it third.
+
+[Workshop 44](examples/who-goes-first/README.md) proves what a later reply can tell you about a missing first reply. The overlay experiment asks how many ideas one wording adds while keeping the original summary visible.
+
 ## Chain or Cut
 
 > We know the model learned the idea. Did it use it this time?
@@ -168,10 +176,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 43 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 44 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Who Goes First?](examples/who-goes-first/README.md) | [Swap two questions](examples/who-goes-first/index.html). Can a change in order hide until the third answer? |
 | [Chain or Cut](examples/chain-or-cut/README.md) | [Try an audit](examples/chain-or-cut/index.html). How much evidence settles whether an earlier source contributed to a result? |
 | [The Other Bit](examples/other-bit/README.md) | [Swap the ends and middle](examples/other-bit/index.html). When does knowing the four amounts suffice to pick the cooler drum? |
 | [The Cost of Remembering](examples/cost-of-remembering/README.md) | [Find a difference](examples/cost-of-remembering/index.html). When do two histories with equal counts require opposite answers? |
@@ -291,6 +300,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 44](examples/who-goes-first/README.md#recheck-the-work) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/who-goes-first/check.sh` to replay the [proof](examples/who-goes-first/WhoGoesFirst.lean) and check all 32,768 binary response tables.
 
 [Workshop 43](examples/chain-or-cut/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/chain-or-cut/check.sh` to replay the [proof](examples/chain-or-cut/ChainOrCut.lean) and check all 81 partial records.
 

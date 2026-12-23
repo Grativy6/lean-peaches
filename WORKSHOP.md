@@ -35,6 +35,18 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## Who Goes First?
+
+> If I fix a typo in the same conversation, what can I learn about the reply I missed?
+
+In [Workshop 44](examples/who-goes-first/README.md), the three wordings are *read*, *was trained on* and *was*. [Open the experiment](examples/who-goes-first/index.html) and choose **Keep the summary**. Two of five features are now shared by assumption. Try marking one of the other three absent from the original. Which counts survive?
+
+Choose **Six orders → Swap the first two**. One feature appears only after *was → trained on → read*. Reversing the first two makes it disappear. All the two-question tests agree with a world where that feature never appears. This is an invented example with fixed starting conditions.
+
+**Middle step → Drop and restore** keeps all three replies fixed and changes the route through them. See why restoring an idea can look like an extra addition.
+
+[Lean proof](examples/who-goes-first/WhoGoesFirst.lean) · [Replay](examples/who-goes-first/README.md#recheck-the-work) · [Source digests](checkpoints/who-goes-first.sources.sha256)
+
 ## Chain or Cut
 
 > Could the result have come from somewhere else?
@@ -363,6 +375,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 44](examples/who-goes-first/README.md#recheck-the-work), run `sha256sum -c checkpoints/who-goes-first.sources.sha256` and `sh examples/who-goes-first/check.sh` from the repository root. The Python check enumerates all 32,768 binary response tables and all 64 ways to select runs from the six orders.
 
 For [Workshop 43](examples/chain-or-cut/README.md#replay), run `sha256sum -c checkpoints/chain-or-cut.sources.sha256` and `sh examples/chain-or-cut/check.sh` from the repository root. The independent Python control searches every possible next question.
 
