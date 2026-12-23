@@ -35,6 +35,18 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Quiet Room
+
+> Six chairs. Nobody spoke. Did anyone feel free to?
+
+[Open Workshop 52](examples/the-quiet-room/index.html). Let one person speak on a second opportunity. Assume only the pressure changed and fear had blocked anyone who felt it. Compare what follows with and without a promise that everybody felt alike.
+
+In **Private tally**, two people report fear, two report no fear and two pass. Allow one mistake. How many people might be afraid? How many different states must be present? Now allow two mistakes and see which claims survive.
+
+In **Earn two**, start with A and B. Add C. Ask each card whether it separates A from B. Suddenly you can split the splits. [The proof](examples/the-quiet-room/EarnTwo.lean) uses the very same definition of one as [Before One](examples/before-one/README.md).
+
+[Guide](examples/the-quiet-room/README.md) · [Room proof](examples/the-quiet-room/TheQuietRoom.lean) · [One cut in six chairs](examples/the-quiet-room/TwoVoices.lean) · [Replay](examples/the-quiet-room/README.md#replay)
+
 ## Before One
 
 > How much evidence do you need to count to one?
@@ -449,6 +461,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 52](examples/the-quiet-room/README.md#replay), run `sha256sum -c checkpoints/the-quiet-room.sources.sha256` and `sh examples/the-quiet-room/check.sh` from the repository root. The checks cover public silence, private tallies, signal loss and counting by splits or presence tests.
 
 For [Workshop 51](examples/before-one/README.md#replay), run `sha256sum -c checkpoints/before-one.sources.sha256` and `sh examples/before-one/check.sh` from the repository root. The Python checks include all 8,190 occupancy patterns on boards of one through twelve sites.
 

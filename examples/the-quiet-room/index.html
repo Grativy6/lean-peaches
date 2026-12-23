@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Quiet Room · Lean PEACHES</title>
+<style>
+:root{--pine:#153f37;--ink:#1b3832;--paper:#f7f3e8;--terra:#99431f;--sun:#ffba84;--aqua:#a3daca;--line:#c9c9b5;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 44% 5%,#fffdf6,transparent 70%),var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:0 auto;padding:24px 0}
+header,footer,nav,.row,.picks,.meter,.band,.dots{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand,.cap,small,.num,code{font:600 12px/1.4 'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase}
+.brand{display:flex;gap:10px;align-items:center;font-size:14px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.stat{font:normal 68px/1.05 var(--serif);letter-spacing:-.045em}
+h1{margin:23px 0 8px;font-size:clamp(42px,6.8vw,73px)}
+header small, .cap{color:var(--terra)}
+.intro{font:normal 21px/1.4 var(--serif);color:#435951}
+nav{gap:12px;margin:23px 0 18px}
+button,summary,input{cursor:pointer}
+button{color:inherit;font:inherit;background:none;border:1px solid var(--line);border-radius:9px;padding:9px 16px;transition:transform .15s}
+nav button{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600}
+.num{font-size:12px;font-weight:400;letter-spacing:0}
+button:hover{background:#37675712}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d56e2c;outline-offset:3px}
+nav button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff9e8}
+nav button[aria-pressed=true] .num{color:var(--sun)}
+article{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:22px;background:#fffdf7;box-shadow:0 8px 28px #5b53210a}
+.panel,.reading{min-width:0;padding:clamp(22px,3.05vw,36px)}
+.panel{background:radial-gradient(ellipse at 50% 28%,#28574c,#10352f);color:#fffbef;border-radius:21px 6px 6px 21px;display:flex;flex-direction:column}
+.panel .cap,.panel b{color:var(--sun)}
+h2{font-size:clamp(27px,3vw,36px);margin:9px 0 11px;letter-spacing:-.026em}
+.hint{font-size:15px;color:#dae9df}
+#play{flex:1;display:flex;flex-flow:column;justify-content:center}
+.grid{max-width:434px;width:100%;margin:18px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:9px 2px;border-radius:14px;border-color:#ffffff35;color:#ddeae1;font-size:14px;font-weight:600;background:#00120f12}
+.tile svg{display:block;height:65px;width:100%;margin-bottom:5px}
+.tile[data-v='1']{background:#593a25;border-color:var(--sun);color:var(--sun)}
+.tile[data-v='2']{background:#134b43;border-color:var(--aqua);color:var(--aqua)}
+.tile:hover,.picks button:hover,.dots button:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.picks{gap:8px;justify-content:center;flex-wrap:wrap}
+.picks button{border-color:#ffffff70;border-radius:30px;padding:6px 17px;line-height:1.4;font-size:14px}
+.stat{display:block;margin:9px 0 6px;font-size:clamp(35px,5.4vw,60px);font-variant-numeric:lining-nums tabular-nums;color:var(--pine)}
+#find{font:21px/1.35 var(--serif)}
+.part{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+.part p{margin-top:5px;font-size:15px}
+.rule{background:#f7ecdf;padding:14px 16px;border-radius:10px;margin-top:20px;color:#653a26;font:17px/1.39 var(--serif)}
+.meter{gap:9px;justify-content:center;margin-bottom:14px;font-size:14px;flex-wrap:wrap}
+input{accent-color:var(--sun);max-width:45%}output{font-size:17px;font-weight:700;color:var(--sun)}
+.band{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:17px 0;font-weight:600;text-align:center}
+.band span{padding:6px 0;border-radius:6px;border:1px dashed var(--line);color:#76736c}
+.band .yes{background:var(--pine);color:white;border:1px solid var(--pine)}
+.dots{margin:24px auto;justify-content:center;gap:10px}
+.dots button{width:clamp(36px,5vw,56px);aspect-ratio:1;padding:0;border-radius:50%;border:1.5px dashed #adc5bf;color:#c5d9d4;font-weight:bold}
+.dots button[aria-pressed=true]{background:var(--sun);color:#483628;border-color:var(--sun);border-style:solid}
+#cuts{min-height:168px;margin-bottom:15px;display:grid;gap:7px;grid-template-columns:repeat(3,1fr);align-content:center;text-align:center}
+#cuts div{font:600 16px monospace;padding:7px 0;border:1px solid #ffffff40;border-radius:6px;letter-spacing:1px;color:var(--aqua)}
+#cuts div:only-child,#cuts p{grid-column:1/-1;font-size:22px}
+#cuts i{color:#fffc;font-style:normal}
+details{padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
+summary{font-weight:600;line-height:1.5}
+details p{margin:10px 0;max-width:80ch}
+code{letter-spacing:0;text-transform:none;color:var(--terra);font-size:13px;overflow-wrap:anywhere}
+footer{font-size:13px;margin-top:19px;color:#4e6458;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:800px){main{max-width:600px}article{grid-template-columns:1fr}.panel{border-radius:20px 20px 5px 5px}nav{gap:6px;justify-content:space-between}nav button{flex:1;padding:9px 3px;gap:4px;font-size:14px}.tile svg{height:50px}.grid{margin:15px auto}.tile{font-size:13px}.dots button{width:clamp(36px,11vw,52px)}.panel,.reading{padding:21px}.num{display:none}}
+@media(max-width:470px){header small,.cap{font-size:11px}.brand{font-size:12px;gap:5px}.intro{font-size:18px}.picks button{padding:5px 11px}.panel,.reading{padding:18px}nav{margin:18px 0 12px}nav button{font-size:13px}.tile svg{height:46px}.grid{gap:6px}#cuts div{font-size:12px;letter-spacing:0}#cuts{gap:4px}.dots{gap:7px}header small{text-align:right}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+footer a{color:var(--ink);text-underline-offset:3px}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 40 42" width="32" height="34" aria-hidden="true"><path d="M20 14Q17 5 24 1M21 8Q30 0 39 8Q30 15 21 8" stroke="#205445" fill="#3a6e5c" stroke-width="2"/><path d="M20 14C37 4 46 32 20 40C-6 32 2 4 20 14Z" fill="#f6a375" stroke="#863e29" stroke-width="1.7"/><path d="M20 14Q30 22 20 37" stroke="#b95632" fill="none" stroke-width="1.7"/></svg>Lean Peaches</div><small>Hearthline Workshop</small></header>
+<h1>The Quiet Room</h1>
+<p class="intro">Nobody spoke. What would let you tell whether anyone was afraid to?</p>
+<nav aria-label="Experiments">
+<button id="silence" aria-pressed="true"><span class="num">01</span>Same silence</button>
+<button id="tally" aria-pressed="false"><span class="num">02</span>Private tally</button>
+<button id="two" aria-pressed="false"><span class="num">03</span>Earn two</button>
+</nav>
+<article>
+<section class="panel">
+<div class="cap" id="eyebrow"></div><h2 id="question"></h2>
+<p class="hint" id="hint"></p>
+<div id="play">
+<div class="grid" id="grid"></div>
+<div class="meter" id="meter" hidden><label for="errors">Possible mistakes</label><input type="range" min="0" max="6" value="1" id="errors"><output id="err" for="errors">1</output></div>
+<div id="points" hidden><div class="dots" id="dots"></div>
+<div class="cap">All distinct splits</div><div id="cuts"></div></div>
+</div>
+<div class="picks" id="picks"></div>
+</section>
+<section class="reading" aria-live="polite" aria-atomic="true">
+<div class="cap" id="label"></div><div class="stat" id="stat"></div><p id="find"></p><div class="band" id="band" hidden></div>
+<div class="part"><div class="cap" id="tag1"></div><p id="first"></p></div>
+<div class="part"><div class="cap" id="tag2"></div><p id="second"></p></div>
+<div class="rule" id="lesson"></div>
+</section>
+</article>
+<details open><summary>What did we assume?</summary><div id="assume"></div></details>
+<details><summary>What if the room can silence the test, too?</summary>
+<p>Imagine a record made of signals. A protected signal always arrives when present. Any collection of other signals may disappear together. Nothing can be added.</p>
+<p>Perfect distinction is possible exactly when every pair of ideal records from opposite cases differs somewhere protected. That place can vary from pair to pair. When two records agree everywhere protected, erase all optional signals and compare what is left.</p>
+<code>QuietRoom.Erasure.protection_iff</code></details>
+<details><summary>How do the two questions meet?</summary>
+<p>Count which answers to “Were you afraid to speak?” are actually represented. Each state needs a person to witness it. Two possible explanations of a quiet room can still leave only one state present in the real room.</p>
+<p>Try the six-chair example in Private tally. Two answers each way with one possible mistake guarantee witnesses on both sides. The state of each individual can still be uncertain.</p>
+<code>TwoVoices.same_return · TwoVoices.earn_both · TwoVoices.six_chairs · TwoVoices.one_cut_tally</code></details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop 52 notes</a><a href="TheQuietRoom.lean">Room proof</a><a href="EarnTwo.lean">Earn two</a><a href="TwoVoices.lean">Two voices</a><a href="Verification.txt">Verification</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const write=(id,t)=>$(id).textContent=t;
+const modes=['silence','tally','two'], names='ABCDE';
+let mode=0, rooms=[[1,0,0,0,0,0],[1,1,2,2,0,0],[1,1,0,0,0]];
+const intro=[
+['Six chairs · public silence','Lift the pressure','Tap a chair to choose who speaks when the pressure lifts. Everyone was silent the first time.'],
+['Six anonymous slips','Were you afraid to speak?','Tap each slip to cycle through afraid, unafraid and pass. Set the maximum number of mistaken answers.'],
+['Five possible sites','Find a second split','Tap a site to fill or empty it. Keep both sides of a split occupied. Ignore empty sites and swaps of left and right.']];
+const assumptions=[
+'<p>Hold the issue, people and willingness to speak fixed. Suppose fear blocks speech and the second opportunity removes only that block. Someone with nothing to raise can stay quiet either way. Changing the topic can produce the same new voice without any prior fear.</p><p>“Peaceful” means nobody fears speaking about this issue. People may still disagree. A promise that everybody feels alike is additional information.</p><code>QuietRoom.quiet_iff · endpoint_promise_iff · everyone_iff · changed_topic</code>',
+'<p>This is a separate experiment. Each person supplies exactly one slip, including passes. A pass is compatible with either state. The error limit is supplied independently. No sampling or independence assumptions enter the count.</p><p>With an independent guarantee that everybody feels alike, more than twice as many answers as possible mistakes are necessary and sufficient to decide correctly on every allowed tally. A tally that rules out both extremes breaks that guarantee under the error limit.</p><code>QuietRoom.Tally.range_iff · threshold · TwoVoices.earn_both</code>',
+'<p>Sites and their equality come first. Any binary division of the sites is available. We put the first occupied site on the left to avoid counting the same split twice. Read the cards from left to right, one row at a time. Each card is identified by the pairs of occupied sites it separates.</p><p>Limited tests change the problem. If each test lights up when any occupied site is inside its region, and all subsets start possible, a consistent record earns two exactly when the dark tests leave two sites and each has a lit test that only it can explain.</p><code>BeforeOne.one_iff · EarnTwo.two_iff_one_cut · EarnTwo.two_iff_unsplit · EarnTwo.earned_two_iff</code>'];
+function art(v){
+  const chair='<rect x="19" y="23" width="32" height="25" rx="7"/><path d="M24 48v6m22-6v6m-28 6-2 9m36-9 2 9M18 53h34q7 0 6 7H12q0-7 6-7Z"/><path d="M28 30v11m7-11v11m7-11v11" opacity=".65"/>';
+  const voice='<path d="M35 14V3M24 16l-6-9m28 9 6-9" stroke-width="3"/>';
+  const slip='<rect x="12" y="7" width="46" height="56" rx="4"/><path d="M21 17h27M21 23h14" opacity=".5"/><text x="35" y="51" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="25" text-anchor="middle">'+['–','Y','N'][v]+'</text>';
+  return '<svg viewBox="0 0 70 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">'+(mode===0?chair+(v?voice:''):slip)+'</svg>';
+}
+const presets=[
+ [['Nobody',[0,0,0,0,0,0]],['One voice',[1,0,0,0,0,0]],['Everybody',[1,1,1,1,1,1]]],
+ [['Six chairs',[1,1,2,2,0,0],1],['All pass',[0,0,0,0,0,0],1],['Exact count',[1,1,2,2,2,2],0]],
+ [['One',[1,0,0,0,0]],['Two',[1,1,0,0,0]],['Three',[1,1,1,0,0]]]];
+function setup(m){
+ mode=m;
+ modes.forEach((id,i)=>$(id).setAttribute('aria-pressed',i===m));
+ ['eyebrow','question','hint'].forEach((id,i)=>write(id,intro[m][i]));
+ $('assume').innerHTML=assumptions[m];
+ $('points').hidden=m!==2;$('grid').hidden=m===2;
+ $('meter').hidden=$('band').hidden=m!==1;
+ const parent=m===2?$('dots'):$('grid');
+ parent.replaceChildren();
+ rooms[m].forEach((_,i)=>{
+   const b=document.createElement('button');b.className=m===2?'dot':'tile';
+   b.onclick=()=>{rooms[m][i]=(rooms[m][i]+1)%(m===1?3:2);render()};
+   parent.appendChild(b);
+ });
+ $('picks').replaceChildren();
+ for(const [label,row,e] of presets[m]){
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{rooms[m]=row.slice();if(e!==undefined)$('errors').value=e;render()};
+  $('picks').appendChild(b);
+ }
+ render();
+}
+function read(...texts){['label','stat','find','tag1','first','tag2','second','lesson'].forEach((id,i)=>write(id,texts[i]))}
+function render(){
+ const row=rooms[mode],n=row.filter(Boolean).length;
+ row.forEach((v,i)=>{
+  const b=$(mode===2?'dots':'grid').children[i];
+  if(mode===2){
+    b.textContent=names[i];b.setAttribute('aria-label','Site '+names[i]);b.setAttribute('aria-pressed',!!v);return;
+  }
+  const name=mode===0?['Quiet','Speaks'][v]:['Pass','Afraid','Unafraid'][v];
+  b.dataset.v=v;b.innerHTML=art(v)+name;
+  b.setAttribute('aria-label',(mode===0?'Chair ':'Slip ')+(i+1)+', '+name);
+  if(mode===0)b.setAttribute('aria-pressed',!!v);
+ });
+ if(mode===0){
+  let count=2**(6-n);
+  read('Possible fear patterns',String(count),
+   n===6?'All six had been afraid to speak.':n===0?'Anywhere from zero to six could have been afraid.':'Anywhere from '+n+' to six could have been afraid.',
+   'If everybody felt alike',n?'One returning voice rules out a room free of fear. That leaves everyone afraid.':'Both extremes fit. Nobody may have had anything to say.',
+   'If people can differ',n===6?'Every chair supplied a witness. Only one explanation remains.':(n===0?'All six stayed quiet.':n+(n===1?' person spoke under protection.':' people spoke under protection.'))+' '+(6-n===1?'The silent person could have felt either way.':'Each silent person could have felt either way.'),
+   'A voice that returns tells you about its owner. Extending that to everyone takes an extra premise or a witness from every chair.');
+ }else if(mode===1){
+  const y=row.filter(v=>v===1).length,s=n-y,e=+$('errors').value;
+  const lo=Math.max(0,y-e),hi=6-Math.max(0,s-e);
+  write('err',e);
+  $('band').innerHTML=Array.from({length:7},(_,i)=>'<span class="'+(i>=lo&&i<=hi?'yes':'')+'">'+i+'</span>').join('');
+  read('Possible number afraid',lo===hi?String(lo):lo+' to '+hi,
+   y+' afraid · '+s+' unafraid · '+(6-n)+' pass',
+   'States represented',lo>0&&hi<6?'Exactly two. Both counts exceed the error limit. Each side has at least one true witness.':hi===0?'Only one. Everyone is unafraid.':lo===6?'Only one. Everyone is afraid.':'Either one or two. At least one unanimous room and at least one mixed room fit.',
+   'If everybody felt alike',lo>0&&hi<6?'The promise fails. Neither extreme fits this tally.':lo>0?'Only the all-afraid endpoint fits.':hi<6?'Only the fear-free endpoint fits.':'Both extremes fit this tally.',
+   'Subtract up to '+e+' from each reported count to get its guaranteed minimum. Every total in the highlighted range is possible.');
+ }else{
+  const pts=Array.from(names).filter((_,i)=>row[i]);
+  let parts=[];
+  for(let mask=1;mask<(1<<n)-1;mask+=2){
+   let left='',right='';
+   pts.forEach((p,i)=>{if(mask&(1<<i))left+=p;else right+=p});
+   parts.push('<div><b>'+left+'</b><i> | </i>'+right+'</div>');
+  }
+  $('cuts').innerHTML=parts.join('')||'<p>No populated split</p>';
+  let witness='There is no split to count. The old test for one requires something to be present.';
+  if(n===2)witness='A split exists. You cannot split the splits. That is exactly the old test for one, applied one level up.';
+  if(n>2)witness='Split the splits! Ask “Does this split separate '+pts[0]+' from '+pts[1]+'?” The first card says yes. The second says no. That breaks the claim of two.';
+  read('Distinct populated splits',String(parts.length),
+   n===2?'Exactly two sites. You found the only split.':n===0?'Empty. You need a witness to earn one.':n===1?'One occupied site. No split can separate it from itself.':n+' occupied sites. A new split breaks the claim of two.',
+   'Earn one','Find an occupied site. Try every way of dividing the occupied sites into two nonempty groups. If none works, you have one.',
+   'Earn two','Find a division that works. Try to find a second, genuinely different one. If none exists, each side of the first division must hold exactly one site.',
+   witness);
+ }
+}
+modes.forEach((id,i)=>$(id).onclick=()=>setup(i));
+$('errors').oninput=render;setup(0);
+</script></body></html>
