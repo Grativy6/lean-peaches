@@ -35,6 +35,16 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Same Draw
+
+> How can two tests succeed where 99 can fail?
+
+[Workshop 47](examples/same-draw/README.md) revisits [Chain or Cut](examples/chain-or-cut/README.md) with a reader who can replay selected draws. [Try 42 and 70](examples/same-draw/index.html) against the same two thresholds. Which one would have hidden the change?
+
+Choose **Test 59 and 60**. Those two answers pin down a reference of 60. Then choose **All except 70**. Even though the reference is still pinned down, the thresholds 70 and 71 would give identical answers to all 99 tests. Move the reference to an endpoint and look at how many neighbors it has left.
+
+[Lean proof](examples/same-draw/TheSameDraw.lean) · [Replay](examples/same-draw/README.md#replay) · [Source digests](checkpoints/same-draw.sources.sha256)
+
 ## A Lot of Future on a Tiny No
 
 > “No, that was a pause.” Does the speaker want a hint or another moment to think?
@@ -399,6 +409,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 47](examples/same-draw/README.md#replay), run `sha256sum -c checkpoints/same-draw.sources.sha256` and `sh examples/same-draw/check.sh` from the repository root. The Python check also tries all 5,051 sets of up to two tests for a known threshold of 60 among 100 draws.
 
 For [Workshop 46](examples/tiny-no/README.md#reproduce-the-checks), run `sha256sum -c checkpoints/tiny-no.sources.sha256` and `sh examples/tiny-no/check.sh` from the repository root. The Python checks compare 164,800 pairs of states and 313,632 changes in integer votes.
 
