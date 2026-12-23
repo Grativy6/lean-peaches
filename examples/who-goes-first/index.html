@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf6eb">
+<title>Who Goes First? · Lean PEACHES 44</title>
+<style>
+:root{--paper:#faf6eb;--card:#fffef9;--ink:#173d34;--dim:#53685e;--sea:#166250;--line:#c6cdbe;--copper:#a04325;--gold:#ffc59d;--ice:#c0e9d9;--ser:Georgia,'Times New Roman',serif;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+main{width:92%;max-width:1100px;margin:auto;padding:16px 0 36px}
+svg{display:block}
+button,select{color:inherit;font:inherit;cursor:pointer;min-height:39px;border-radius:8px;background:transparent;border:1px solid var(--line);padding:7px 12px;touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4681ce;outline-offset:2px}
+button:hover{background:#edeedc}
+header,.brand,footer,.hero,.nav,.line,.choices,.item,.connection{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+.brand{font:600 1.28rem var(--ser);letter-spacing:-.03em;gap:7px}
+.brand span,.eyebrow{font:700 .76rem/1.35 system-ui,sans-serif;letter-spacing:.125em;text-transform:uppercase;color:var(--copper)}
+.credit{font:italic 1.05rem var(--ser);text-align:right;color:var(--dim)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 2rem/1.08 var(--ser);letter-spacing:-.04em}
+h1{font-size:clamp(3rem,6.1vw,4.9rem);letter-spacing:-.052em}
+h1 em{color:var(--copper)}
+.hero{padding:20px 0 24px;gap:14px}
+.hero svg{width:33%;max-height:148px}
+.hero p{margin:10px 0 0;max-width:60ch;font-size:1.06rem;color:var(--dim)}
+.nav{justify-content:flex-start;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.nav button{font-size:.96rem;font-weight:600;border-radius:23px;padding:9px 17px;display:flex;align-items:center;gap:10px}
+.nav span{font:600 .84rem var(--mono)}
+.nav [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav [aria-pressed=true] span{color:var(--gold)}
+.lab{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(340px,1fr);background:var(--card);border-radius:17px;box-shadow:0 0 0 1px #15342b25,0 6px 20px #143a2c08;overflow:hidden}
+section[hidden]{display:none}
+.box,.result{min-width:0;padding:clamp(20px,2.5vw,30px)}
+h2{font-size:clamp(1.72rem,3vw,2.2rem);margin:6px 0 12px}
+p{line-height:1.53;text-wrap:pretty}
+.box p{color:var(--dim);font-size:.97rem}
+.choices{justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:16px 0}
+.choices button{font-size:.87rem;padding:6px 11px;font-weight:550}
+.choices [aria-pressed=true]{border-color:var(--sea);background:#e3f1e7}
+.items{border-top:1px solid var(--line)}
+.item{min-height:54px;border-bottom:1px solid #e0e1d7;font-size:.96rem}
+.item>span{flex:1}
+.seg{display:inline-flex;border:1px solid #c1ccbf;border-radius:7px;overflow:hidden}
+.seg button{border:none;border-radius:0;font-size:.86rem;min-height:34px;font-weight:600;min-width:41px;padding:4px 9px}
+.seg [aria-pressed=true]{background:var(--ink);color:white}
+.seg .unknown[aria-pressed=true]{background:#ece6d8;color:#73582b}
+.seg .no[aria-pressed=true]{background:var(--gold);color:#622910}
+.result{display:flex;flex-direction:column;justify-content:space-between;gap:18px;color:#fffcef;background:linear-gradient(142deg,#113d35,#153e35 70%,#19473a)}
+.result .eyebrow{color:var(--ice)}
+.result p{color:#e2ecdf;font-size:.97rem}
+.big{font:400 clamp(2.95rem,5vw,4.7rem)/1.09 var(--ser);letter-spacing:-.055em;color:var(--gold);margin:5px 0 8px}
+.result h3{font-size:1.6rem;margin-bottom:8px}
+.result .foot{border-top:1px solid #ffffff40;padding-top:16px}
+.lights{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:8px 0 11px}
+.lights b,.fresh span{display:grid;place-items:center;border-radius:7px;background:#294d42;color:#b0bfb7;font:500 1.18rem var(--mono);height:44px;text-decoration:line-through}
+.lights b.ok,.fresh span.ok{background:var(--ice);color:var(--ink);font-weight:700;text-decoration:none}
+.result small,.hint{font-size:.87rem;color:#d0e3d5}
+.hint{margin-top:12px;color:var(--dim)}
+.note{margin:25px 0;padding:0 1px}
+.note p{max-width:87ch;color:var(--dim);margin-top:9px}
+.note h3{font-size:1.6rem;margin:3px 0}
+.note strong{color:var(--ink)}
+.strip{display:flex;gap:3px;margin:14px 0 8px}
+.strip b{flex:1;height:33px;display:grid;place-items:center;background:#c9e4d8;border-radius:4px;font:600 .79rem var(--mono)}
+.strip b:nth-child(n+8){background:var(--gold);color:#723417}
+.strip b:nth-child(8){margin-left:9px}
+.split{display:flex;gap:14px;margin-top:7px;font-size:.91rem;font-weight:600}
+.split span:first-child{flex:7}.split span:last-child{flex:10;color:var(--copper)}
+.select{margin:15px 0 10px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+select{max-width:100%;width:100%;min-width:0;background:#f6f5ec;color:var(--ink);font-size:.94rem}
+.pcol{display:grid;align-items:center;text-align:center;grid-template-columns:minmax(100px,1fr) repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px;font:600 .9rem var(--mono)}
+.pcol button{font-size:.95rem;padding:5px 0;font-family:var(--mono);min-height:38px}
+.pcol span{font-size:.82rem}
+button[data-bit="1"]{background:#c7e7db;border-color:#90c6b1;color:#0f473a}
+button[data-bit="0"]{background:#fce1cf;border-color:#efb592;color:#74321b}
+button[data-bit="?"]{color:#695f4d;background:#f5f3eb}
+button[data-bit]:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+.fresh{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.mini{margin-top:13px}
+#leads{margin:10px 0 0}
+#leads div{font-size:.92rem;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff30;padding:8px 0}
+#leads b{color:var(--ice);font-size:.88rem}
+#grid3 .pcol{grid-template-columns:minmax(116px,2.5fr) repeat(3,minmax(0,1fr))}
+#grid3 .pcol>span:first-child{text-align:left;font:400 .93rem/1.25 system-ui,sans-serif}
+#grid3 .pcol button{min-height:42px}
+.eq{font:500 1.56rem var(--mono);color:var(--gold);margin:12px 0}
+#midstats b{color:var(--ice)}
+details{border-top:1px solid var(--line);padding:15px 0}
+summary{font:400 1.4rem var(--ser);letter-spacing:-.02em;cursor:pointer}
+details p{margin:9px 0 0;max-width:90ch}
+footer{border-top:1px solid var(--line);font-size:.87rem;color:var(--dim);padding-top:13px;flex-wrap:wrap}
+@media(max-width:920px){
+ .lab{grid-template-columns:1fr}
+ .result{gap:20px}
+ .result .big{font-size:3.6rem}
+ main{max-width:750px}
+ .hero svg{width:30%}
+ .lights,.fresh{max-width:400px}
+}
+@media(max-width:640px){
+ .hero svg{display:none}
+ .hero p{font-size:.97rem}
+ .nav{gap:5px;display:grid;grid-template-columns:1fr 1fr 1fr}
+ .nav button{justify-content:center;padding:6px 3px;font-size:.83rem;gap:4px}
+ .nav span{display:none}
+ .item{gap:6px;font-size:.88rem;padding:5px 0}
+ .seg button{min-width:36px;padding:5px 7px}
+ .credit{font-size:.84rem;max-width:43%}
+ .brand{font-size:1rem;gap:4px}
+ .brand span{font-size:.67rem}
+ .box,.result{padding:17px 15px}
+ .box p,.result p{font-size:.92rem}
+ .choices button{font-size:.8rem;padding:6px 9px}
+ .pcol{grid-template-columns:70px repeat(3,minmax(0,1fr));font-size:.85rem;gap:4px}
+ #grid3 .pcol>span:first-child{font-size:.79rem}
+ #grid3 .pcol>span{font-size:.7rem}
+ .strip{gap:2px}
+ .strip b{font-size:.69rem}
+ .strip b:nth-child(8){margin-left:4px}
+ .split{font-size:.81rem}
+ .lights{gap:4px}
+ .hero{padding:16px 0}
+ h1{font-size:clamp(2.35rem,10.6vw,3.7rem)}
+ .select{gap:6px;font-size:.86rem}
+ select{font-size:.84rem;padding:5px}
+ .lights b{font-size:1rem}
+}
+@media(max-width:365px){#grid3 .pcol>span:not(:first-child){font-size:.62rem}#grid3 .pcol{grid-template-columns:minmax(102px,2.25fr) repeat(3,minmax(0,1fr))}.nav button{font-size:.75rem}.brand svg{width:24px}.seg button{min-width:31px;padding:4px 5px}}
+footer a{color:var(--sea);text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<header class="mast row">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES · 44</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<div class="hero">
+<div><h1>Who Goes <em>First?</em></h1>
+<p>“What would my AI think of me if it <em>read</em> all my posts?” Change <em>read</em> to <em>was trained on</em> or <em>was</em>. Which parts of the answer survive?</p></div>
+<svg viewBox="0 0 340 160" aria-hidden="true" stroke-linejoin="round">
+<path d="M40 112 188 53 299 98 150 157Z" fill="#dfd6c2"/>
+<g stroke-width="1.6">
+<path d="M40 102 188 43 299 88 150 147Z" fill="#bbdccc" stroke="#165d50"/>
+<g stroke="#2d6c55" stroke-width="4" stroke-linecap="round">
+<path d="M97 100 179 67M119 109 220 69M142 118 207 92M163 126 244 94"/>
+</g>
+<path d="M40 73 188 14 299 59 150 118Z" stroke="#b75630" fill="#ffd0a6" fill-opacity=".73"/>
+<path d="M40 75v26M150 120v26M299 60v27" stroke="#85735c" stroke-dasharray="3 4"/>
+<path d="m90 72 67-27m-47 35 41-17m-20 25 58-23" stroke="#b35934" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(203 55) rotate(-19)">
+<ellipse cx="0" cy="0" rx="27" ry="17" fill="#ec9160" stroke="#9c4128"/><path d="M0 -16Q23 -5 7 15" fill="none" stroke="#a3462c"/>
+<path d="M0 -13Q8 -31 32 -23Q24 -11 0 -13" fill="#17705a" stroke="#145647"/>
+</g></g></svg>
+</div>
+<nav class="nav" aria-label="Choose an experiment">
+<button data-tab="layer" aria-pressed="true"><span>01</span> Overlay</button>
+<button data-tab="order" aria-pressed="false"><span>02</span> Six orders</button>
+<button data-tab="middle" aria-pressed="false"><span>03</span> Middle step</button>
+</nav>
+<section id="layer">
+<div class="lab">
+<div class="box">
+<div class="eyebrow">01 &nbsp; / &nbsp; The missing baseline</div>
+<h2>How much did “was” add?</h2>
+<p>I marked five features in the actual reply. Assume the <em>was</em> version kept every feature of <em>read</em>. Which of these five would <em>read</em> have included on its own?</p>
+<div class="choices" id="bounds">
+<button data-core="?????">Leave all open</button>
+<button data-core="11???">Keep the summary</button>
+<button data-core="11110">One added feature</button>
+</div>
+<div id="items" class="items"></div>
+<div class="hint">Yes means it was already there. No means it was added. A question mark keeps both options open.</div>
+</div>
+<aside class="result" aria-live="polite">
+<div><div class="eyebrow">Possible additions · out of five</div>
+<div id="range" class="big"></div>
+<p id="rangeWhy"></p></div>
+<div><h3>Every count that fits</h3>
+<div class="lights" id="lights"></div>
+<small id="profiles"></small></div>
+<div class="foot"><h3>One assumption at a time</h3>
+<p>Try <strong>Keep the summary</strong>. Now the first two ideas are shared by assumption. The rest might have appeared anyway. The text of the missing answer is still unknown.</p></div>
+</aside></div>
+<div class="note">
+<h3>One way to read the actual reply</h3>
+<p>The first seven sentences describe the public feed. Sentence eight turns to what a personal AI could do with the archive. Count each sentence once.</p>
+<div class="strip" id="strip" aria-label="Seven sentences on the feed followed by ten on possible uses of the archive"></div>
+<div class="split"><span>7 · The visible feed</span><span>10 · The imagined personal AI</span></div>
+<p><strong>The split is editorial.</strong> The follow-up already requested a description of the range and an extrapolation about AI layers. All ten later sentences might still fit that request with <em>read</em>. The five feature labels above are one proposed rubric, chosen after seeing the answer.</p>
+<p>Watch what happens to the same details. The criticism of research becomes something a layer could trace. The shop experience becomes a way to judge whether plans are practical. Open questions become things an AI could leave open. The reply gives the examples a second job.</p>
+</div>
+<details><summary>What if we ask “read” second?</summary>
+<p>Try an invented later reply that contains the first four features and leaves out the fifth. Suppose the fresh reply would have included at least the two summary items. Choose what the earlier conversation can do to <em>read</em>. These buttons put the resulting bounds into the overlay above.</p>
+<div class="choices"><button data-late="11??0">Can only add · 1 to 3</button>
+<button data-late="1111?">Can only remove · 0 to 1</button>
+<button data-late="11110">No change · exactly 1</button></div>
+<p>If context can only add, the missing fifth item must have been missing at the start. If context can only remove, the first four must already have been there. Each range includes every possible count under that rule.</p>
+</details>
+</section>
+<section id="order" hidden>
+<div class="lab">
+<div class="box">
+<div class="eyebrow">02 &nbsp; / &nbsp; One feature, six runs</div>
+<h2>Does order make a difference?</h2>
+<p>Score whether a reply discusses continuity. <strong>R</strong> means read, <strong>T</strong> means trained on, <strong>W</strong> means was. Each row starts fresh. The first answer is shared by rows starting with the same wording.</p>
+<div class="choices">
+<button data-run="origin">Only W observed</button><button data-run="swap">Swap the first two</button><button data-run="blank">Clear</button></div>
+<div id="grid2"></div>
+<div class="hint">Click to cycle through ? unknown, 1 present, 0 absent.</div>
+<label class="select">Carryover<select id="policy">
+<option value="free">Any change</option><option value="up">Can only add</option><option value="down">Can only remove</option><option value="fixed">No change</option>
+</select></label>
+<p>Compare each wording with itself asked first. These rules apply to this one feature.</p>
+</div>
+<aside class="result" aria-live="polite">
+<div><div class="eyebrow">Fresh answers that fit</div>
+<div id="howmany" class="big"></div>
+<p id="tables"></p></div>
+<div><h3>In R, T, W order</h3>
+<div id="fresh" class="fresh"></div>
+<small id="freshDetail"></small></div>
+<div class="foot"><h3>Swap the earlier words</h3>
+<p>Keeping the last wording fixed, can its answer change when the first two trade places?</p>
+<div id="leads"></div></div>
+</aside>
+</div>
+<div class="note">
+<h3>Order can hide until the third question.</h3>
+<p>Choose <strong>Swap the first two</strong>. In this invented example, every wording scores zero when asked first or second. Ask W then T then R, and R gets a one. Ask T then W then R, and R stays at zero. No test of two words alone could catch that.</p>
+<p>One three-question run always has a stable explanation because each wording appears just once. To recover the three fresh answers without assuming stability, start a run with each wording. To check every possible final-position swap in the worst case, run all six orders.</p>
+</div>
+</section>
+<section id="middle" hidden>
+<div class="lab">
+<div class="box">
+<div class="eyebrow">03 &nbsp; / &nbsp; Comparing three fixed replies</div>
+<h2>What did the middle step do?</h2>
+<p>Here the three profiles are hypothetical and fixed. Change which reply you inspect first, second and last. Toggle individual features to try your own example.</p>
+<div class="choices"><button data-mid="clean">Clean overlay</button><button data-mid="detour">Drop and restore</button><button data-mid="replace">Replace an idea</button></div>
+<label class="select">Compare<select id="via"></select></label>
+<div id="grid3"></div>
+<div class="hint">1 means the feature is present. This comparison changes the route through the profiles. The six-order experiment changes which answers the conversation produces.</div>
+</div>
+<aside class="result" aria-live="polite">
+<div><div class="eyebrow">First to last · additions</div><div id="direct" class="big"></div><p id="midstats"></p></div>
+<div><h3>Going through the middle</h3><div id="eq" class="eq"></div><p id="detour"></p></div>
+<div class="foot"><h3>Did the base survive?</h3><p id="kept"></p></div>
+</aside>
+</div>
+<div class="note">
+<h3>Two ways to count an extra gain</h3>
+<p><strong>0 → 1 → 0</strong> adds an idea temporarily. <strong>1 → 0 → 1</strong> brings back an idea you had at the start. Both add one to the count along the route while adding nothing to the final answer compared with the first.</p>
+</div>
+</section>
+<details><summary>The weakest assumption depends on the question</summary>
+<p>Without any anchor, two incompatible rules can each force a different answer. No single weakest rule chooses between them. Allow every answer to stay unchanged and the situation sharpens. For an observed answer, rule out just the changes <em>into</em> that answer from a different one.</p>
+<p>If the feature is absent later, it must have been absent initially under a rule that forbids losing it. If it is present later, the matching condition forbids gaining it. A guarantee for both outcomes requires stability when both unchanged cases stay possible.</p>
+</details>
+<details><summary>What is observed and what is assumed?</summary>
+<p>The original evidence is one reply to a follow-up concerning a post with <em>was</em>. The other wordings are alternatives for that post, keeping the follow-up fixed. A paraphrase mentioning training does not supply a separate trial. No model was queried for this experiment.</p>
+<p>Each run assumes a common starting point and fixed randomness. The six full orders give 15 distinct prefixes. The checker enumerates all 32,768 binary tables. These are logical possibilities. Their counts do not measure likelihood. The Lean file treats the general rule, the six-order model and finite feature comparisons separately.</p>
+</details>
+<footer>
+ <a href="../index.html">← All experiments</a>
+ <a href="README.md">Workshop notes</a>
+ <a href="WhoGoesFirst.lean">Lean proof</a>
+ <span>Workshop 44 · Offline · Lean 4.24.0</span>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=sel=>Array.from(document.querySelectorAll(sel));
+const names={R:'Read',T:'Trained',W:'Was'};
+const features=['Examples of the feed’s range','Tensions between public positions','An archive preserving sequence','Different layers query different slices','Tensions can remain unresolved'];
+const words=['R','T','W'], orders=['RTW','RWT','TRW','TWR','WRT','WTR'];
+function activate(sel,key,value){
+ all(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
+}
+all('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ activate('[data-tab]','tab',b.dataset.tab);
+ ['layer','order','middle'].forEach(k=>$(k).hidden=k!==b.dataset.tab);
+}));
+function make(tag,text='',parent){
+ const e=document.createElement(tag);e.textContent=text;if(parent)parent.append(e);return e;
+}
+const length5=s=>Array.from(s);
+const num=(s,t)=>length5(s).filter(x=>x===t).length;
+for(let n=1;n<=17;n++)make('b',String(n),$('strip'));
+let baseline='?????';
+features.forEach((name,i)=>{
+ const row=make('div','',$('items'));row.className='item';make('span',name,row);
+ const group=make('div','',row);group.className='seg';group.setAttribute('role','group');group.setAttribute('aria-label',name);
+ for(const [symbol,display,cl] of [['1','Yes','yes'],['?','?','unknown'],['0','No','no']]){
+  const b=make('button',display,group);b.className=cl;b.dataset.slot=i;b.dataset.pick=symbol;
+  b.setAttribute('aria-label',name+' in Read, '+(symbol==='?'?'unknown':display));
+  b.onclick=()=>setBounds(baseline.slice(0,i)+symbol+baseline.slice(i+1));
+ }
+});
+function setBounds(s){
+ baseline=s;
+ const lower=num(s,'0'), upper=lower+num(s,'?'), open=upper-lower;
+ activate('[data-core]','core',s);
+ all('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(s[Number(b.dataset.slot)]===b.dataset.pick)));
+ $('range').textContent=lower===upper?String(lower):lower+' to '+upper;
+ $('rangeWhy').textContent=open===0?'Under these choices the comparison is fully specified.':lower+' known additions under these choices. '+open+(open===1?' item could go either way.':' items could go either way.');
+ $('lights').replaceChildren();
+ for(let i=0;i<=5;i++){
+  const b=make('b',String(i),$('lights'));if(i>=lower&&i<=upper)b.className='ok';
+  b.setAttribute('aria-label',String(i)+(b.className?' possible':' excluded'));
+ }
+ $('profiles').textContent=(2**open)+(open?' possible Read profiles':' possible Read profile')+' · '+(open+1)+(open?' possible counts':' possible count');
+}
+all('[data-core]').forEach(b=>b.onclick=()=>setBounds(b.dataset.core));
+all('[data-late]').forEach(b=>b.onclick=()=>{
+ setBounds(b.dataset.late);
+ $('bounds').scrollIntoView({block:'start'});
+ $('bounds').querySelector('button').focus({preventScroll:true});
+});
+setBounds('?????');
+
+const cells=words.concat(orders.map(o=>o.slice(0,2)),orders);
+const idx=Object.fromEntries(cells.map((x,i)=>[x,i]));
+const get=(w,key)=>(w>>idx[key])&1;
+function tables(){
+ const out=[];
+ for(let k=0;k<32768;k++){
+  let loss=false,gain=false,swaps=0;
+  for(let j=3;j<cells.length;j++){
+   const w=cells[j],f=get(k,w.slice(-1)),a=get(k,w);
+   if(f>a)loss=true;
+   if(f<a)gain=true;
+  }
+  words.forEach((w,i)=>{
+   const [x,y]=orders.filter(o=>o[2]===w);
+   if(get(k,x)!==get(k,y))swaps|=1<<i;
+  });
+  out.push({k,loss,gain,swaps,code:words.map(w=>get(k,w)).join('')});
+ }
+ return out;
+}
+const universe=tables(),codes=['000','001','010','011','100','101','110','111'];
+let obs={};
+function heading(id,labels){
+ const h=make('div','',$(id));h.className='pcol';
+ labels.forEach(word=>make('span',word,h));
+}
+heading('grid2',['Order','First','Second','Last']);
+for(const o of orders){
+ const row=make('div','',$('grid2'));row.className='pcol';
+ make('strong',Array.from(o).join('·'),row);
+ for(let j=1;j<=3;j++){
+  const pre=o.slice(0,j),b=make('button','?',row);
+  b.dataset.key=pre;
+  b.onclick=()=>{obs[pre]={'?':'1','1':'0','0':'?'}[obs[pre]];renderRuns()};
+ }
+}
+function possibilities(observation, policy){
+ let mask=0, value=0;
+ for(const p of cells)if(observation[p]!=='?'){
+  mask|=1<<idx[p];value|=Number(observation[p])<<idx[p];
+ }
+ const found=new Set(),possibleSwap=[0,0,0];
+ let total=0;
+ for(const h of universe){
+  if((policy==='up'||policy==='fixed')&&h.loss)continue;
+  if((policy==='down'||policy==='fixed')&&h.gain)continue;
+  if((h.k&mask)!==value)continue;
+  total++;found.add(h.code);
+  for(let j=0;j<3;j++)possibleSwap[j]|=1<<((h.swaps>>j)&1);
+ }
+ return {total,codes:[...found].sort(),possibleSwap};
+}
+function renderRuns(){
+ all('[data-key]').forEach(b=>{
+  const pre=b.dataset.key, bit=obs[pre];
+  b.dataset.bit=bit;
+  b.textContent=pre.slice(-1)+'  '+bit;
+  b.setAttribute('aria-label',Array.from(pre).map(k=>names[k]).join(' then ')+', '+({'0':'absent','1':'present','?':'unobserved'}[bit]));
+ });
+ const h=possibilities(obs,$('policy').value);
+ $('howmany').textContent=h.codes.length+' of 8';
+ $('tables').textContent=h.total?h.total.toLocaleString('en-US')+(h.total===1?' full table fits.':' full tables fit.'):'These readings conflict with the selected rule. Change the rule or clear a reading.';
+ $('fresh').replaceChildren();
+ for(const x of codes){
+  const e=make('span',x,$('fresh'));
+  if(h.codes.includes(x))e.className='ok';
+  e.setAttribute('aria-label',x+(e.className?' possible':' excluded'));
+ }
+ $('freshDetail').textContent=h.total?words.map((w,i)=>{
+  const tags=new Set(h.codes.map(c=>c[i]));
+  return names[w]+' '+(tags.size===1?[...tags][0]:'?');
+ }).join('   ·   '):'No consistent fresh answers.';
+ $('leads').replaceChildren();
+ words.forEach((w,i)=>{
+  const box=make('div','',$('leads'));
+  const test=orders.filter(o=>o[2]===w);
+  make('span',test.join(' / '),box);make('b',['No fit','Same','Different','Open'][h.possibleSwap[i]],box);
+ });
+}
+function preset(v){
+ for(const x of cells) obs[x]=v==='swap'?(x==='WTR'?'1':'0'):(v==='origin'&&x==='W'?'1':'?');
+ $('policy').value=v==='swap'?'up':'free';
+ renderRuns();
+}
+all('[data-run]').forEach(b=>b.onclick=()=>preset(b.dataset.run));
+$('policy').onchange=renderRuns;
+preset('origin');
+
+let matrix;
+const via=$('via');
+for(const o of orders){const e=make('option',Array.from(o).map(w=>names[w]).join(' → '),via);e.value=o}
+const gain=(a,b)=>Array.from(a).filter((c,i)=>c==='0'&&b[i]==='1').length;
+function travel(a,b,c){
+ const ab=gain(a,b),bc=gain(b,c),ac=gain(a,c),lost=gain(c,a);
+ const detail=features.filter((_,i)=>a[i]===c[i]&&a[i]!==b[i]);
+ return {ab,bc,ac,lost,detail,net:ac-lost,chain:gain(b,a)+gain(c,b)===0};
+}
+function renderVia(){
+ const o=via.value;
+ $('grid3').replaceChildren();
+ heading('grid3',['Scored feature',...Array.from(o).map(w=>names[w])]);
+ features.forEach((label,i)=>{
+  const row=make('div','',$('grid3'));row.className='pcol';make('span',label,row);
+  for(const w of o){
+   const bit=matrix[w][i],b=make('button',bit,row);b.dataset.bit=bit;b.dataset.coord=w+i;
+   b.setAttribute('aria-label',names[w]+', '+label+', '+(bit==='1'?'present':'absent'));
+   b.onclick=()=>{
+    const s=matrix[w];matrix[w]=s.slice(0,i)+(bit==='1'?'0':'1')+s.slice(i+1);
+    renderVia();document.querySelector('[data-coord="'+w+i+'"]').focus({preventScroll:true});
+   }
+  }
+ });
+ const [a,b,c]=Array.from(o).map(w=>matrix[w]);
+ const r=travel(a,b,c);
+ $('direct').textContent=r.ac;
+ $('midstats').textContent='Added '+r.ac+', dropped '+r.lost+', net change '+(r.net>0?'+':'')+r.net+'.';
+ $('eq').textContent=r.ab+' + '+r.bc+' = '+r.ac+' + '+r.detail.length;
+ $('detour').textContent=r.detail.length?'Counted along the way only — '+r.detail.join(' · ')+'.':'Both steps together count exactly the additions from first to last.';
+ $('kept').textContent=r.lost?'At least one original feature disappears. The net change understates the additions by '+r.lost+'.':r.chain?'Yes. Every step preserves what came before.':'The final profile keeps every original feature, but the middle step changes something temporarily.';
+}
+function presetMid(type){
+ matrix={R:'11000',T:'11100',W:'11111'};
+ if(type==='detour')matrix.T='10100';
+ if(type==='replace'){matrix.R='11001';matrix.T='11100';matrix.W='11110'}
+ via.value='RTW';renderVia();
+}
+all('[data-mid]').forEach(b=>b.onclick=()=>presetMid(b.dataset.mid));
+via.onchange=renderVia;
+presetMid('clean');
+</script>
+</body>
+</html>
