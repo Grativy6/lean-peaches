@@ -35,6 +35,16 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## One Bit, Two Mirrors
+
+> When would a bit tell you which way around the colors went?
+
+In [Workshop 49](examples/one-bit-two-mirrors/README.md), [fold the list](examples/one-bit-two-mirrors/index.html). Two pairs disagree. Match 207 and 339, then match 182 and 364 as well. Why does one bad sum disappear just as another appears?
+
+Choose **Spend a bit**. Swap piles 3 and 4 on positions 8 and 16. One bit recovers the order. Allow pile 5 too. Find two different orders that send the same two-bit message. Then **Try a walk** and see why 25 stays put.
+
+[First-half proof](examples/one-bit-two-mirrors/OneBitTwoMirrors.lean) · [Walk theorem](examples/one-bit-two-mirrors/Finish.lean) · [Replay](examples/one-bit-two-mirrors/README.md#replay) · [Source digests](checkpoints/one-bit-two-mirrors.sources.sha256)
+
 ## Can You Break It?
 
 > Can you tell the difference between “I haven’t tried” and “I tried three ways and I’m still stuck”?
@@ -419,6 +429,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 49](examples/one-bit-two-mirrors/README.md#replay), run `sha256sum -c checkpoints/one-bit-two-mirrors.sources.sha256` and `sh examples/one-bit-two-mirrors/check.sh` from the repository root. The optional solver experiments are separate from the Lean proofs.
 
 For [Workshop 48](examples/can-you-break-it/README.md#replay), run `sha256sum -c checkpoints/can-you-break-it.sources.sha256` and `sh examples/can-you-break-it/check.sh` from the repository root. The independent Python check enumerates the complete routes and partial prime checklists for 2 through 256.
 

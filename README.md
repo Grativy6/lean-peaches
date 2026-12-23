@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## One Bit, Two Mirrors
+
+> Can one advance bit save a broken mirror?
+
+[Fold the 545 numbers](examples/one-bit-two-mirrors/index.html) and match 207 to 339. The two colors now agree. What happened to 25 + 339?
+
+[Workshop 49](examples/one-bit-two-mirrors/README.md) proves that the first 273 colors force two breaks and a unique best completion. In **Spend a bit**, add a third available pile. The minimum for recovering the chosen order jumps from one bit to three.
+
 ## Can You Break It?
 
 > “the metal speaks for itself.” — Christopher D. Pang
@@ -208,10 +216,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 48 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 49 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [One Bit, Two Mirrors](examples/one-bit-two-mirrors/README.md) | [Swap the pair](examples/one-bit-two-mirrors/index.html). How can a single bit recover an order but leave a second break unavoidable? |
 | [Can You Break It?](examples/can-you-break-it/README.md) | [Try a split](examples/can-you-break-it/index.html). Can a move preserve the product and add a piece without splitting any single piece? |
 | [The Same Draw](examples/same-draw/README.md) | [Pick your tests](examples/same-draw/index.html). When do two draws suffice, and why can a fixed set need all 100? |
 | [A Lot of Future on a Tiny No](examples/tiny-no/README.md) | [Change one reading](examples/tiny-no/index.html). When does the listener need one bit to remember which future to follow? |
@@ -336,6 +345,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 49](examples/one-bit-two-mirrors/README.md#replay) uses Lean 4.24.0 and Python 3. Run `sh examples/one-bit-two-mirrors/check.sh` to check the [fixed first half](examples/one-bit-two-mirrors/OneBitTwoMirrors.lean), the bit count and [which positions survive any number of small moves](examples/one-bit-two-mirrors/Finish.lean).
 
 [Workshop 48](examples/can-you-break-it/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/can-you-break-it/check.sh` to replay the [proof](examples/can-you-break-it/BreakIt.lean) and check 1,904 complete routes and 8,588 partial checklists for starting numbers 2 through 256.
 

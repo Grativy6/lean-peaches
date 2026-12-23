@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Bit, Two Mirrors · Lean PEACHES 49</title>
+<style>
+:root{--pine:#143c36;--paper:#f8f6ec;--rule:#c5cec1;--rust:#9a4124;--soft:#45645a;--mint:#d9eee3;--peach:#ffddbe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--pine);font:16px/1.53 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:26px clamp(14px,4vw,44px)}
+header,footer,.row,.controls,.stat,.pick,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.row,.stat{justify-content:space-between}
+a{color:#066355;text-underline-offset:3px}
+header,footer{font-size:14px;padding:0 0 14px;border-bottom:1px solid var(--rule)}
+header a{font-weight:700;text-decoration:none}footer{margin-top:29px;padding:17px 0;border-top:1px solid var(--rule);border-bottom:0}
+header span,.cap,.number{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+header span,.cap{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal clamp(39px,6.6vw,73px)/1.06 Georgia,serif;letter-spacing:-.045em}
+h1{margin:23px 0 12px}h2{font-size:clamp(27px,3.7vw,37px);margin:5px 0}h3{font-size:24px}
+p{max-width:75ch;margin:8px 0 13px}
+.lead{font-size:17px;color:var(--soft);max-width:73ch}
+button,input,select{border:1px solid #809f92;background:#fffef8;color:var(--pine);font:600 15px system-ui;padding:10px 13px;border-radius:9px;min-height:42px}
+button,select{cursor:pointer}button:hover{background:#e4ede5}
+button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #c8532e;outline-offset:3px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:21px 0 14px}
+nav button{flex:1;border:0;background:#e5ebe1;white-space:nowrap}
+section{border:1px solid var(--rule);padding:clamp(13px,2.4vw,25px);border-radius:18px;background:#fffef9}
+.stat{border-radius:10px 10px 0 0;background:#143c36;color:#fcf9e8;padding:12px 14px;font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(34,minmax(0,1fr));gap:4px;padding:4px 14px 15px;background:#143c36;border-radius:0 0 10px 10px}
+#tiles button{min-height:0;min-width:0;position:relative;aspect-ratio:.96;background:transparent;padding:0;border:0;display:grid;grid-template-rows:1fr 1fr;gap:2px;border-radius:2px}
+#tiles b{border-radius:1.5px}
+#tiles .broken{outline:2px solid white;outline-offset:1px}
+#tiles button:hover,#tiles button:focus-visible,#tiles button.mark{box-shadow:0 0 0 3px #f7b368;outline:1px solid #122f2b;outline-offset:0}
+#tiles button.broken.mark,#tiles button.broken:focus-visible,#tiles button.broken:hover{outline:2px solid white;box-shadow:0 0 0 3px #e57840}
+.legend{font-size:13px;gap:7px 15px;margin:9px 0}
+.legend span,.chip{display:inline-flex;gap:5px;align-items:center}
+.legend i,.dot{width:12px;height:12px;border:1px solid #143c3640;border-radius:3px;display:inline-block}
+.minor,details{font-size:14px;color:var(--soft)}
+.controls{margin:14px 0}.controls button:last-child{margin-left:auto}
+.result{padding:13px 15px;border-left:4px solid #0a7962;background:#e5f3e9;border-radius:0 9px 9px 0}
+.result.bad{border-color:#b24e2c;background:#fff0df;color:#843617}
+.result strong{display:block}
+details{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}summary{color:var(--pine);font-weight:700;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(23,1fr);gap:4px;background:var(--pine);border-radius:10px;padding:14px;margin:14px 0}
+.slots span{text-align:center;color:white;font:12px ui-monospace,monospace}
+.slots b,.bigchip{color:#163530;font:bold 17px/2.35 ui-monospace,monospace;border-radius:4px;display:block;margin-top:5px}
+.slots .hole b{outline:2px solid white;outline-offset:1px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.split>div{padding:15px;background:#f3f3ea;border-radius:10px}
+.pick{margin:7px 0}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+#choices button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;flex-wrap:wrap}
+#choices code{font:600 15px/1.5 ui-monospace,monospace}
+.bigchip{width:25px;line-height:1.65;font-size:15px;margin:0}.pair{display:flex;gap:3px}
+#walkGrid{display:grid;grid-template-columns:repeat(55,1fr);gap:3px;margin:15px 0}
+#walkGrid i{aspect-ratio:1;background:#e3e6d9;border-radius:2px}
+#walkGrid .hold{background:#287966}#walkGrid .changed{background:#e88442}
+#walkGrid .here{outline:2px solid #ad3319;outline-offset:1px}
+input{width:87px}label{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-weight:600}
+#stepNotes{max-height:160px;overflow:auto;margin:10px 0 0;padding-left:22px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:700px){#tiles{grid-template-columns:repeat(17,1fr);padding:5px 10px 12px}#tiles button{aspect-ratio:1.25}.split{grid-template-columns:1fr}.slots{grid-template-columns:repeat(8,1fr);row-gap:12px;padding:12px}#walkGrid{grid-template-columns:repeat(25,1fr)}#choices{grid-template-columns:repeat(2,1fr)}nav button{font-size:14px;padding:9px 10px}.stat{padding:11px}.controls button:last-child{margin:0}main{padding-top:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Lean PEACHES</a><span>Workshop 49　/　23 Dec 2026</span></header>
+<h1>One Bit, Two Mirrors</h1>
+<p class="lead">Put 1 through 545 into six piles. If two numbers share a pile, their sum must stay out of it. Even a number added to itself counts. Can you make the two halves agree?</p>
+<nav aria-label="Experiments">
+<button data-tab="fold" aria-pressed="true">Fold the list</button>
+<button data-tab="bit" aria-pressed="false">Spend a bit</button>
+<button data-tab="walk" aria-pressed="false">Try a walk</button>
+</nav>
+<section id="fold">
+<h2>Only two pairs disagree.</h2>
+<p>Fold at 273. Each tile shows a number’s pile above its partner’s. Their positions add to 546. The white frames mark the breaks. Try matching the second pair first.</p>
+<div class="stat"><strong id="count"></strong><span id="peek"></span></div>
+<div id="tiles" role="group" aria-label="Use arrow keys to inspect each mirror pair"></div>
+<div class="legend" id="key"></div>
+<p class="minor">Select a tile to read its numbers. The center, 273, sits alone in pile 0.</p>
+<div class="controls">
+<button id="first" aria-pressed="false">Match 182 and 364</button>
+<button id="second" aria-pressed="false">Match 207 and 339</button>
+<button id="restore">Restore entry</button>
+</div>
+<div class="result" id="verdict" role="status"></div>
+<details><summary>Could a different color at 364 work?</summary>
+<p>Keep the first 273 colors and allow at most two breaks. Four piles already contain a pair summing to 364. Try 96 + 268, 152 + 212, 95 + 269 and 182 + 182. These rule out piles 1, 2, 3 and 5.</p>
+<p>Pile 4 contains both 83 and 99. If 364 joined them, 447 and 463 would have to leave. That would break two more pairs. Only pile 0 remains. It holds 25, so 339 must leave because 25 + 339 = 364. The only available pile for 339 is 3.</p>
+<p>Lean proves the minimum here is two, with a unique completion. Whether a different first half permits just one break at 545 remains open in this work.</p>
+</details>
+</section>
+<section id="bit" hidden>
+<h2>Which filling did I choose?</h2>
+<p>This smaller example has 23 positions. The positions at 8 and 16 must differ because 8 + 8 = 16. Piles 0, 1 and 2 already repeat eight apart, so neither hole can use them. Choose a filling, then see if the message identifies it.</p>
+<div class="slots" id="strip"></div>
+<div class="split">
+<div><div class="cap">Available piles</div><div class="pick"><button data-q="2" aria-pressed="true">3 and 4</button><button data-q="3" aria-pressed="false">3, 4 and 5</button></div><span id="nWays"></span></div>
+<div><div class="cap">Message length</div><div class="pick"><button data-b="0">0</button><button data-b="1">1</button><button data-b="2">2</button><button data-b="3">3</button></div><span id="capacity"></span></div>
+</div>
+<div class="row"><h3>Positions 8 and 16</h3><button id="flip">Swap the pair ⇄</button></div>
+<div id="choices" aria-label="Ordered pairs and their messages"></div>
+<div id="receipt" class="result" role="status"></div>
+<p class="minor" id="check23"></p>
+<details><summary>Why does the minimum skip two bits?</summary>
+<p>With <i>q</i> eligible piles there are <i>q</i>(<i>q</i> − 1) orders. A known pair has two orders, so one bit is enough. Three piles give six orders. Two bits can name only four. Even the best code has to give some orders the same message.</p>
+<p>This example assigns consecutive binary labels and keeps only the requested number of low bits. The minimum concerns recovery of <em>every</em> order. Picking any legal order is an easier task.</p>
+</details>
+</section>
+<section id="walk" hidden>
+<h2>Can you walk out of it?</h2>
+<p>Try moving one number into another pile. Each accepted move must keep every pile sum-free. Start with an available move, then try position 25. Which sum gets in the way?</p>
+<div class="legend"><span><i style="background:#287966"></i>446 protected</span><span><i style="background:#e3e6d9"></i>99 others</span><span><i style="background:#e88442"></i>Changed</span><span>Outline · selected</span></div>
+<div id="walkGrid" aria-hidden="true"></div>
+<div class="pick">
+<label>Number <input id="pos" type="number" min="1" max="545" step="1" value="25"></label>
+<label>New pile <select id="dest"></select></label>
+<button id="try">Try move</button>
+</div>
+<p id="where" class="minor"></p>
+<div class="controls"><button id="possible">Find a legal move</button><button id="visit25">Go to 25</button><button id="restart">Restart walk</button></div>
+<div class="result" id="feedback" role="status"></div>
+<ol id="stepNotes"></ol>
+<details><summary>What if I could change five at once?</summary>
+<p>Lean allows up to five changes among the 446 protected positions in one step, plus any changes to the other 99. Every resulting word must be valid. Even after any number of these steps, the original 446 colors survive. That includes positions 25, 207 and 364, which force the second break.</p>
+<p>This panel tests single moves. The proof covers the larger steps. It leaves open whether six protected changes are enough.</p></details>
+</section>
+<footer><a href="README.md">Workshop notes</a><a href="OneBitTwoMirrors.lean">Lean proof</a><a href="Finish.lean">Walk theorem</a><a href="entry.txt">545 digits</a></footer>
+<p class="minor">Christopher D. Pang with Hearthline · Adapted from <a href="https://github.com/Hephaestus-Zero/schur-545/blob/main/anc/S6-545.txt">Onur Eşer’s construction</a>, © 2026 Onur Eşer, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reordered by 373 modulo 546 and recolored at 64 positions.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q))
+const original=[-1,...Array.from('13050212220443513513523100245144304155352053351301532500541315005215225054434034414100512141503143445135235003321350453453001512510325345304344400252152050131430522521035135000231235054453453013223513513500025322003155300051252044341301541510025414430434430052352100213140004131200125325003443403441452001514510314344025215000355130022352300531531532231035435445003213200053153012522503413105025125200444340354352301521510035435405312330053253154434130514121500141443043445052251250051314500523510315335025355140344154200132531531534402221205031',Number)],marked='011101101101011111111111110111110111011110111111111111111011011111111110111111101101111111011010110110111111111111111110111011111111101111010110111111111101101111111111011111110111101111111110101111111111111111010110111111111111101011011011111101110100101111111111101111011011011110111111111110100101110111111011011010111111111101101101011110111111111110100111111110111101101111011111111110110111111111101101011110111111111001101111111110111111101101101011011110110110111111101111111111011011111111111111101111011001111101111111111111010110110111'
+const colors=['#f6c977','#92b7ef','#f59380','#6dd4b8','#d1a4de','#ebead4']
+const paint=k=>'background:'+colors[k]
+const set=(el,value)=>el.setAttribute('aria-pressed',String(value))
+function result(id,bad,title,detail){
+ const el=$(id),b=document.createElement('strong')
+ el.classList.toggle('bad',bad)
+ b.textContent=title
+ el.replaceChildren(b,document.createTextNode(detail))
+}
+function scan(v,quick=false){
+ const n=v.length-1,bad=[]
+ let tests=0
+ for(let x=1;2*x<=n;x++)for(let y=x;y<=n-x;y++){
+   tests++
+   if(v[x]===v[y]&&v[x]===v[x+y]){
+    bad.push(x+' + '+y+' = '+(x+y)+' in pile '+v[x])
+    if(quick)return {tests,bad}
+   }
+ }
+ return {tests,bad}
+}
+all('[data-tab]').forEach(b=>b.onclick=()=>{
+ for(const a of all('[data-tab]')){
+  set(a,a===b)
+  $(a.dataset.tab).hidden=a!==b
+ }
+})
+let one=false,two=false,view=original.slice(),tile=207
+const tiles=Array.from({length:272},(_,idx)=>{
+ const i=idx+1,b=document.createElement('button')
+ b.append(document.createElement('b'),document.createElement('b'))
+ b.onclick=()=>inspect(i)
+ b.onfocus=()=>inspect(i)
+ b.onkeydown=e=>{
+  const col=getComputedStyle($('tiles')).gridTemplateColumns.split(' ').length
+  const d={ArrowUp:-col,ArrowDown:col,ArrowLeft:-1,ArrowRight:1}[e.key]
+  if(d===undefined)return
+  e.preventDefault()
+  tiles[Math.max(0,Math.min(271,idx+d))].focus()
+ }
+ $('tiles').append(b)
+ return b
+})
+function inspect(i){
+ tile=i
+ tiles.forEach((b,k)=>{b.tabIndex=k===i-1?0:-1;b.classList.toggle('mark',k===i-1)})
+ $('peek').textContent=tiles[i-1].getAttribute('aria-label')
+}
+function fold(){
+ view=original.slice()
+ if(one)view[364]=view[182]
+ if(two)view[339]=view[207]
+ let n=0
+ tiles.forEach((b,k)=>{
+  const i=k+1,j=546-i,a=view[i],c=view[j]
+  b.children[0].style.background=colors[a]
+  b.children[1].style.background=colors[c]
+  b.setAttribute('aria-label',i+' in pile '+a+'  /  '+j+' in pile '+c)
+  b.classList.toggle('broken',a!==c)
+  if(a!==c)n++
+ })
+ $('count').textContent=(272-n)+' of 272 pairs match'
+ $('key').innerHTML=colors.map((_,i)=>'<span><i style="'+paint(i)+'"></i>Pile '+i+' · '+view.filter(v=>v===i).length+'</span>').join('')
+ set($('first'),one);set($('second'),two)
+ $('restore').disabled=!one&&!two
+ const {tests,bad}=scan(view)
+ result('verdict',!!bad.length,tests.toLocaleString('en-US')+' sums tested · '+bad.length+' violation'+(bad.length===1?'':'s'),bad.length?bad.join(' / '):'All six piles are sum-free. The two mismatches are at 182 and 207.')
+ inspect(tile)
+}
+$('first').onclick=()=>{one=!one;tile=182;fold()}
+$('second').onclick=()=>{two=!two;tile=207;fold()}
+$('restore').onclick=()=>{one=two=false;tile=207;fold()}
+fold()
+let q=2,bits=1,chosen=0
+function spend(){
+ const pairs=[]
+ for(let a=3;a<3+q;a++)for(let b=3;b<3+q;b++)if(a!==b)pairs.push([a,b])
+ const [a,b]=pairs[chosen]
+ const v=Array.from({length:24},(_,i)=>i===8?a:i===16?b:i%2?0:i%4===2?1:2)
+ $('strip').innerHTML=v.slice(1).map((k,t)=>'<span class="'+([7,15].includes(t)?'hole':'')+'">'+(t+1)+'<b style="'+paint(k)+'">'+k+'</b></span>').join('')
+ const msg=i=>bits?(i%(2**bits)).toString(2).padStart(bits,'0'):'∅'
+ all('[data-q]').forEach(el=>set(el,Number(el.dataset.q)===q))
+ all('[data-b]').forEach(el=>set(el,Number(el.dataset.b)===bits))
+ $('nWays').textContent=q+' × '+(q-1)+' = '+pairs.length+' ordered fillings'
+ $('capacity').textContent=2**bits+' possible message'+(bits?'s':'')
+ $('choices').replaceChildren()
+ pairs.forEach((pair,i)=>{
+  const btn=document.createElement('button')
+  btn.innerHTML='<span class="pair">'+pair.map(k=>'<span class="bigchip" style="'+paint(k)+'">'+k+'</span>').join('')+'</span> <code>→ '+msg(i)+'</code>'
+  set(btn,chosen===i)
+  btn.onclick=()=>{chosen=i;spend();$('choices').children[i].focus()}
+  $('choices').append(btn)
+ })
+ $('flip').onclick=()=>{chosen=pairs.findIndex(p=>p[0]===b&&p[1]===a);spend()}
+ const share=pairs.filter((_,i)=>msg(i)===msg(chosen))
+ const missing=pairs.length>2**bits
+ const sentence=share.length>1?'The message '+msg(chosen)+' fits '+share.map(p=>'('+p.join(', ')+')').join(' and ')+'.':('The message '+msg(chosen)+' identifies ('+a+', '+b+').'+(missing?' Other fillings still collide.':''))
+ result('receipt',missing,missing?'Some fillings share a message.':'Every filling has its own message.',sentence)
+ const s=scan(v)
+ $('check23').textContent=s.tests+' sums tested · '+s.bad.length+' violations · Minimum for all '+pairs.length+' fillings is '+(q===2?'1 bit.':'3 bits.')
+}
+all('[data-q]').forEach(el=>el.onclick=()=>{q=Number(el.dataset.q);chosen=0;spend()})
+all('[data-b]').forEach(el=>el.onclick=()=>{bits=Number(el.dataset.b);spend()})
+spend()
+let path=original.slice(),steps=0,after=0
+const squares=path.slice(1).map(()=>{const el=document.createElement('i');$('walkGrid').append(el);return el})
+function locate(){
+ const i=$('pos').valueAsNumber,ok=i>=1&&i<=545&&Number.isInteger(i)
+ squares.forEach((el,k)=>{const j=k+1;el.className=(marked[j]==='1'?'hold ':'')+(path[j]===original[j]?'':'changed ')+(i===j?'here':'')})
+ $('where').textContent=ok?'Position '+i+' is in pile '+path[i]+(marked[i]==='1'?' · protected':' · outside the protected set'):'Enter a whole number from 1 to 545.'
+ $('try').disabled=!ok
+}
+$('dest').innerHTML=colors.map((_,i)=>'<option>'+i+'</option>').join('')
+$('pos').oninput=locate
+$('visit25').onclick=()=>{$('pos').value=25;$('dest').value=1;locate()}
+$('possible').onclick=()=>{
+ for(let t=0;t<545;t++){
+  const i=1+(after+t)%545
+  if(marked[i]==='0')for(let k=0;k<6;k++)if(k!==path[i]){
+  const trial=path.slice();trial[i]=k
+  if(!scan(trial,true).bad.length){
+   $('pos').value=i;$('dest').value=k;locate()
+   result('feedback',false,'A legal move is ready.','Try moving '+i+' from pile '+path[i]+' to pile '+k+'.')
+   return
+  }
+ }
+ }
+ result('feedback',true,'No single move found.','Restart to try another path.')
+}
+$('try').onclick=()=>{
+ const i=$('pos').valueAsNumber,k=Number($('dest').value)
+ if(path[i]===k){result('feedback',false,'No change.','Choose a different pile.');return}
+ const trial=path.slice();trial[i]=k
+ const s=scan(trial)
+ if(s.bad.length){result('feedback',true,'Move blocked · '+s.bad.length+' conflicting sum'+(s.bad.length===1?'':'s'),s.bad[0]+'. The list is unchanged.');return}
+ const li=document.createElement('li');li.textContent='Moved '+i+' from '+path[i]+' to '+k+'.';$('stepNotes').append(li)
+ path=trial;after=i;steps++;locate()
+ const changed=path.filter((v,i)=>v!==original[i]&&marked[i]==='1').length
+ result('feedback',false,'Accepted · '+steps+' legal step'+(steps===1?'':'s'),s.tests.toLocaleString('en-US')+' sums tested. '+changed+' of 446 protected positions changed.')
+}
+$('restart').onclick=()=>{path=original.slice();steps=0;after=0;$('stepNotes').replaceChildren();$('visit25').click();result('feedback',false,'The starting entry is valid.','Find a legal move or test one of your own.')}
+$('restart').click()
+</script>
+</body></html>
