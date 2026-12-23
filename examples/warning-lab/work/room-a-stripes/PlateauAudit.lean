@@ -1,0 +1,30 @@
+import LargePrice
+
+#print axioms Stripes.Frequency.seed_depth
+#print axioms Stripes.Frequency.before_large
+#print axioms Stripes.Frequency.quiet_step
+#print axioms Stripes.Frequency.quiet_loss
+#print axioms Stripes.Frequency.lost_mono
+#print axioms Stripes.Frequency.in_word
+#print axioms Stripes.Frequency.sample_add
+#print axioms Stripes.Frequency.size_eq
+#print axioms Stripes.Frequency.same_symbol
+#print axioms Stripes.Frequency.merge
+#print axioms Stripes.Frequency.shallow_merge
+#print axioms Stripes.Frequency.replacement
+#print axioms Stripes.Frequency.whole
+#print axioms Stripes.Frequency.change_at
+#print axioms Stripes.Frequency.keep_layer
+#print axioms Stripes.Frequency.keep_word
+#print axioms Stripes.Frequency.stable_layer
+#print axioms Stripes.Frequency.small_guard
+#print axioms Stripes.Frequency.stable_leaf
+#print axioms Stripes.Frequency.settled_tree
+#print axioms Stripes.Frequency.four_until_seed
+#print axioms Stripes.Frequency.four_plateau
+#print axioms Stripes.Frequency.extra_seed
+#print axioms Stripes.Frequency.exact_unless_seed
+#print axioms Stripes.Frequency.width_cost
+#print axioms Stripes.Frequency.required_order
+#print axioms Stripes.Frequency.necessary_order
+#print axioms Stripes.Frequency.large_cover

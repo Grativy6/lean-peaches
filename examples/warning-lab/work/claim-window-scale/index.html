@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden zeros · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+main{max-width:1030px}.intro p{max-width:465px}.row{gap:10px}.card h2,.flex h2{font-size:1.58rem}
+label{font-size:.92rem;font-weight:660}
+#plot{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#d3d9cb calc(25% - 1px),#d3d9cb 25%);border-bottom:1px solid var(--sub);height:192px}
+#plot button{border-radius:4px;background:transparent;border:0;min-height:0;padding:0 1px;display:flex;align-items:flex-end;justify-content:center;gap:2px;transition:background .18s;cursor:pointer;min-width:0}
+#plot button:hover{background:#edeaca}#plot button[aria-pressed=true]{background:#e5e4ca;outline:1px dashed #598a69}
+#plot i{background:var(--pine);border-radius:3px 3px 0 0;width:74%;transition:height .16s}
+#plot .x{background:#d17742}
+#plot button[aria-pressed=true] i{box-shadow:0 0 0 1px #0b4d3d}
+.axes{position:relative;margin:16px 0 9px 32px}
+.yaxis{position:absolute;inset:0 auto 0 -34px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.guide{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;height:20px;margin-left:32px;text-align:center}
+.yaxis,.guide{font:12px/1.3 ui-monospace,Consolas,monospace;color:var(--sub)}
+.xaxis{margin-top:3px;text-align:center}.legend{font-size:.86rem;gap:16px}
+.legend b:before{display:inline-block;content:"";background:var(--pine);height:.8em;width:.8em;border-radius:3px;margin-right:5px}
+.legend .second:before{background:#d17742}
+select{font-size:17px}input[type=range]{min-width:80px;width:100%;accent-color:var(--pine)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.grid>*{min-width:0}
+#source{overflow-wrap:anywhere}.green{background:var(--ink);color:var(--paper);padding:20px;border-radius:16px}.green h2{color:var(--honey)}
+.val{display:block;font:400 clamp(1.9rem,4.2vw,2.7rem)/1.14 Georgia,serif;color:var(--pine);letter-spacing:-.03em;overflow-wrap:anywhere;margin:8px 0}
+.green .val{color:#ffd6a6}.green .small{color:#d0e5d9}.meter{margin-top:12px;display:flex;gap:3px;flex-wrap:wrap}
+.meter span{display:inline-grid;place-items:center;padding:3px 4px;min-width:15px;border-radius:3px;background:#356456;color:#d5e9dd;font:600 13px monospace}
+.meter .one{background:var(--peach);color:#653615}.green .meter b{padding:3px;font:600 14px monospace}
+#case{margin-top:10px}#answer{padding:10px 12px;background:#eaeedc;border-radius:8px;margin-top:8px}#answer[data-ok=no]{background:#ffe2ce;color:var(--red)}
+#trial{margin-top:13px}#range{margin-top:16px}#range .eq{margin:13px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.eq .val{font-size:clamp(1.5rem,3vw,2rem)}#range p{max-width:83ch}
+details{margin:14px 0}details p{margin-top:8px}summary{font-weight:680;cursor:pointer}
+#badge{display:inline-block;padding:5px 9px;background:var(--soft);border-radius:5px;font-size:.77rem;font-weight:650}
+footer{margin:18px 0}.mono{font-family:monospace;overflow-wrap:anywhere}
+@media(max-width:730px){main{padding:14px}.card,.green,details{padding:15px}.grid{grid-template-columns:1fr}.intro{gap:12px}.intro p{max-width:none}.yaxis,.guide{font-size:10px}
+#plot,.guide{gap:2px}#plot{height:165px}#plot button{padding:0;gap:0}#plot i{border-radius:1px 1px 0 0}
+#range .eq{grid-template-columns:1fr}.eq .val{margin:3px 0 5px}.guide span:nth-child(8n+4){visibility:hidden}
+#plot button[aria-pressed=true]{outline:2px solid #a33d10}button{padding:7px 10px}}
+</style></head><body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><span class="label">Even allowances &nbsp; / &nbsp; 2 to 64</span></header>
+<section class="intro"><h1>Hidden zeros</h1><p>Fitting a square can cost extra bits. Evaluating it on actual rows can give some back. Choose an allowance to see the two effects separately.</p></section>
+<section class="card">
+<div class="row"><div class="flex"><label for="allowance">Swaps</label><select id="allowance"></select>
+<button data-k="16">16</button><button data-k="18">18</button><button data-k="20">20</button><button data-k="38">38</button></div>
+<button id="reset">Reset</button></div>
+<div class="axes"><div class="yaxis"><span>128</span><span>96</span><span>64</span><span>32</span><span>0</span></div>
+<div id="plot" role="group" aria-label="Select an even swap allowance"></div></div><div class="guide" id="ticks"></div>
+<p class="small xaxis">Swap allowance</p>
+<div class="row"><div class="legend"><b>Common trailing zeros</b><b class="second">Bits needed to clear fractions</b></div><span id="badge"></span></div>
+</section>
+<div class="grid" aria-live="polite">
+<section class="card"><span class="label">01 &nbsp; / &nbsp; Coefficients</span>
+<h2>Smallest whole multiplier</h2><b class="val" id="cost"></b>
+<p id="cause"></p>
+<div id="trial"><label class="row" for="power">Try a power of two <span class="mono" id="edit"></span></label>
+<input type="range" min="0" max="20" value="0" id="power">
+<p id="answer"></p></div></section>
+<section class="green"><span class="label">02 &nbsp; / &nbsp; Evaluated rows</span>
+<h2>Shared by every row</h2><b class="val" id="credit"></b>
+<p id="source"></p><div class="meter" id="strip" aria-hidden="true"></div>
+<p class="small" id="case"></p></section></div>
+<section class="card" id="range">
+<div class="row"><h2>One bit between two possible hits</h2><span id="type" class="small"></span></div>
+<p id="scope" class="explain"></p>
+<div class="eq"><div><span class="label">Matching digits</span><b class="val" id="match"></b></div>
+<div><span class="label">Minimum exponent gap</span><b class="val" id="gap"></b></div><div><span class="label">Binary lengths covered</span><b class="val" id="wid"></b></div></div>
+<p id="interpret"></p>
+</section>
+<details><summary>Why just a few rows can settle every row</summary>
+<p>For k swaps, write m = k/2. The integer polynomial H is the monic square fit multiplied by 2ᵏ. Its degree is m. The grid input is x = 2n − k + 3 for each run count n.</p>
+<p>Each successive difference lowers degree by at least one. If a divisor divides all the first m + 1 grid values, it also divides all their differences. Repeated addition recovers that divisibility everywhere. We never have to assume that the first rows are themselves warning hits.</p>
+<p>Dividing the common divisor by two until it is odd counts the shared zeros. The same difference test checks the next bit. Green values refer to H before cancellation. Orange values say how many powers of two the underlying monic fit needs.</p></details>
+<details><summary>What the one-bit question means</summary>
+<p>A hit is a run count n above the allowance k where the number of legal subsets is an exact power of two. One shared overflow warning then costs another bit. The question is whether that exponent is even or odd.</p>
+<p>Fix a band of binary lengths in advance. The proof rules out two hits of the same exponent parity within that band. A parity bit identifies a promised hit among the candidates. It cannot establish that any such hit exists.</p>
+<p>The widths on this page start at v = 33,554,432, meaning n ≥ 2ᵛ. At 18 and 20, Lean checks the combined window and the earlier classification. The other examples apply the same formula to a separate exact-integer survey. A previous specialized estimate at 16 is stronger than this general estimate.</p></details>
+<footer class="small">CLEAN PEACHES · Hearthline for Chris Pang · 22 December 2026 &nbsp; / &nbsp; All calculations offline</footer>
+</main><script>
+const data=[{"k":2,"m":1,"old":2,"need":0,"credit":2,"depth":1,"price":6,"minV":10,"sign":0,"G":"4"},{"k":4,"m":2,"old":4,"need":0,"credit":6,"depth":1,"price":13,"minV":20,"sign":0,"G":"64"},{"k":6,"m":3,"old":6,"need":1,"credit":5,"depth":1,"price":20,"minV":32,"sign":0,"G":"96"},{"k":8,"m":4,"old":8,"need":0,"credit":14,"depth":1,"price":27,"minV":47,"sign":0,"G":"16384"},{"k":10,"m":5,"old":10,"need":3,"credit":7,"depth":1,"price":34,"minV":62,"sign":0,"G":"640"},{"k":12,"m":6,"old":12,"need":0,"credit":17,"depth":1,"price":41,"minV":77,"sign":0,"G":"1179648"},{"k":14,"m":7,"old":14,"need":4,"credit":10,"depth":1,"price":47,"minV":92,"sign":1,"G":"21504"},{"k":16,"m":8,"old":16,"need":0,"credit":30,"depth":1,"price":58,"minV":107,"sign":1,"G":"7516192768"},{"k":18,"m":9,"old":18,"need":7,"credit":11,"depth":1,"price":68,"minV":119,"sign":1,"G":"165888"},{"k":20,"m":10,"old":20,"need":0,"credit":27,"depth":1,"price":77,"minV":140,"sign":1,"G":"3355443200"},{"k":22,"m":11,"old":22,"need":8,"credit":14,"depth":1,"price":87,"minV":160,"sign":1,"G":"540672"},{"k":24,"m":12,"old":24,"need":0,"credit":41,"depth":1,"price":96,"minV":179,"sign":1,"G":"178120883699712"},{"k":26,"m":13,"old":26,"need":10,"credit":16,"depth":1,"price":105,"minV":198,"sign":1,"G":"851968"},{"k":28,"m":14,"old":28,"need":0,"credit":38,"depth":1,"price":115,"minV":217,"sign":1,"G":"13469017440256"},{"k":30,"m":15,"old":30,"need":11,"credit":19,"depth":1,"price":124,"minV":236,"sign":1,"G":"111476736000"},{"k":32,"m":16,"old":32,"need":0,"credit":62,"depth":1,"price":133,"minV":255,"sign":1,"G":"4611686018427387904"},{"k":34,"m":17,"old":34,"need":15,"credit":19,"depth":1,"price":142,"minV":274,"sign":1,"G":"26738688"},{"k":36,"m":18,"old":36,"need":0,"credit":47,"depth":1,"price":151,"minV":293,"sign":1,"G":"4616893305496535040"},{"k":38,"m":19,"old":38,"need":16,"credit":22,"depth":1,"price":161,"minV":311,"sign":0,"G":"79691776"},{"k":40,"m":20,"old":40,"need":0,"credit":67,"depth":1,"price":172,"minV":328,"sign":0,"G":"92233720368547758080000"},{"k":42,"m":21,"old":42,"need":18,"credit":24,"depth":1,"price":183,"minV":348,"sign":0,"G":"188779163811840"},{"k":44,"m":22,"old":44,"need":0,"credit":58,"depth":1,"price":194,"minV":372,"sign":0,"G":"1708917900203498930176"},{"k":46,"m":23,"old":46,"need":19,"credit":27,"depth":1,"price":204,"minV":393,"sign":0,"G":"3087007744"},{"k":48,"m":24,"old":48,"need":0,"credit":89,"depth":1,"price":215,"minV":415,"sign":0,"G":"4061062298875689991806577016832"},{"k":50,"m":25,"old":50,"need":22,"credit":28,"depth":1,"price":225,"minV":436,"sign":0,"G":"12582912000000"},{"k":52,"m":26,"old":52,"need":0,"credit":68,"depth":1,"price":236,"minV":457,"sign":0,"G":"49879995975310627569664"},{"k":54,"m":27,"old":54,"need":23,"credit":31,"depth":1,"price":246,"minV":478,"sign":0,"G":"3423782572130304"},{"k":56,"m":28,"old":56,"need":0,"credit":94,"depth":1,"price":257,"minV":499,"sign":0,"G":"47556704549187168640524756189184"},{"k":58,"m":29,"old":58,"need":25,"credit":33,"depth":1,"price":268,"minV":521,"sign":0,"G":"36618891165696"},{"k":60,"m":30,"old":60,"need":0,"credit":79,"depth":1,"price":278,"minV":542,"sign":0,"G":"557702036893939360447070208000000"},{"k":62,"m":31,"old":62,"need":26,"credit":36,"depth":1,"price":289,"minV":563,"sign":0,"G":"6390911336448"},{"k":64,"m":32,"old":64,"need":0,"credit":126,"depth":1,"price":299,"minV":584,"sign":0,"G":"1786482426334926933182716689016783110144"}],$=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t
+const fmt=n=>n.toLocaleString('en-US')
+function test(){
+ const r=data[$('allowance').selectedIndex],exp=Number($('power').value),ok=exp>=r.need
+ put('edit','2^'+exp+' = '+fmt(2**exp))
+ $('answer').dataset.ok=ok?'yes':'no'
+ put('answer',ok?exp===r.need?'Exact minimum. Every coefficient is integral.':'Works, with '+(exp-r.need)+' extra powers of two.':'Too small. Every grid input exposes a denominator of '+fmt(2**(r.need-exp))+'.')
+}
+for(let r of data){
+ $('allowance').add(new Option(String(r.k),r.k))
+ const b=document.createElement('button'),label=r.k+' swaps. '+r.credit+' shared zeros, '+r.need+' multiplier bits.'
+ b.title=label;b.setAttribute('aria-label',label)
+ for(let [value,cn] of [[r.credit,''],[r.need,'x']]){
+  const bar=document.createElement('i');bar.style.height=value*100/128+'%';bar.className=cn;b.append(bar)
+ }
+ b.onclick=()=>select(r.k);$('plot').append(b)
+ const i=document.createElement('span');i.textContent=r.k%8===0||r.k===2?r.k:'';$('ticks').append(i)
+}
+function select(k){
+ $('allowance').value=k
+ const r=data[k/2-1],m=r.m
+ document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.k)===k)))
+ for(const [i,b] of [...$('plot').children].entries())b.setAttribute('aria-pressed',String(i===m-1))
+ put('badge',k===18||k===20?'Combined Lean proof':'Exact survey · general law in Lean')
+ put('cost','× '+fmt(2**r.need))
+ put('cause',m%2===0?'Half the allowance is '+m+', an even number. The factors pair up modulo four. The monic fit already has integer coefficients.':'Half the allowance is '+m+', an odd number. Use the largest power of two dividing '+m+'!, which is 2^'+r.need+'.')
+ $('power').max=Math.max(r.need+3,5);$('power').value=r.need;test()
+ put('credit',r.credit+' trailing zeros')
+ put('source','The first '+(m+1)+' values of H have greatest common divisor '+fmt(BigInt(r.G))+'. They certify the same divisor forever.')
+ $('strip').replaceChildren()
+ for(const s of '1'+'0'.repeat(Math.min(31,r.credit))){
+   let a=document.createElement('span');a.textContent=s;if(s==='1')a.className='one';$('strip').append(a)
+ }
+ if(r.credit>31){const x=document.createElement('b');x.textContent='+'+(r.credit-31)+' zeros';$('strip').append(x)}
+ put('case','H includes the original '+k+' scaling bits. '+(r.credit<k?'The row needs exactly '+(k-r.credit)+' of them.':r.credit===k?'They all cancel.':'After they cancel, '+(r.credit-k)+' additional zero bits remain.'))
+ const len=33554432-r.price+r.credit,band=Math.floor(len/m)
+ put('match',fmt(len)+' '+(r.sign?'ones':'zeros'));put('gap',fmt(2*(len+1)));put('wid',fmt(band))
+ put('type','Starting at n ≥ 2^33,554,432')
+ put('scope',k===18||k===20?'Below that cutoff, only row '+(2*k+1)+' earns the warning bit. The values below apply to any two later hits with equal exponent parity.':'Conditional spacing at this scale. The result leaves the existence of any additional hits open.')
+ put('interpret','Within any such band there is room for at most one even exponent and one odd exponent. Two with the same parity require a row ratio of at least 2^'+fmt(band)+'.')
+}
+$('power').oninput=test;$('allowance').onchange=()=>select(Number($('allowance').value))
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>select(+b.dataset.k)
+$('reset').onclick=()=>select(20)
+select(20)
+</script></body></html>

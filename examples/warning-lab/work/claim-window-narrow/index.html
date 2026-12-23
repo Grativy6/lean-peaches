@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The narrow search · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#103f38;--sub:#46645c;--pine:#0f5948;--soft:#e1eddc;--pale:#fffdf6;--line:#d1d9c9;--cherry:#9d3b16;--peach:#ffb579;--mint:#b8e0c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:16px 28px 36px;margin:auto}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:normal 1.52rem/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.9rem,5.3vw,4.35rem);line-height:1.05;letter-spacing:-.053em}
+h2{font-size:1.82rem}
+header,.row,.intro,.buttons,.caption,.dots,.group,.layer,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row,.intro,.caption,.controls{justify-content:space-between}
+header,dt,.eyebrow{font-size:.67rem;font-weight:750;text-transform:uppercase;letter-spacing:.14em}
+header{border-bottom:1px solid var(--line);padding-bottom:11px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.intro{margin:19px 0 17px}
+.intro p{max-width:490px;font-size:1rem}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid #abbfb2;background:var(--pale);padding:8px 13px;min-height:38px;border-radius:9px;font-size:.88rem;font-weight:630;cursor:pointer}
+button:hover,select:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+:focus-visible{outline:3px solid #ee8844;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.buttons{gap:6px}
+.buttons button{min-width:39px}
+button.example{color:var(--cherry);border-color:#e2ae8c;background:#ffe4ca}
+.controls{padding:0 0 14px}
+.groups{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--pale)}
+.stats{display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:10px;padding:15px 20px 14px}
+.stats>div+div{border-left:1px solid var(--line);padding-left:22px}
+dt{color:var(--sub);margin-bottom:3px}
+dd{font-size:clamp(1.36rem,2.85vw,2.05rem)}
+#hits{display:flex;flex-wrap:wrap;gap:5px}
+#hits button{font:inherit;line-height:1.05;min-height:0;color:var(--cherry);border:none;padding:0 4px 2px;background:transparent;text-decoration:underline;text-decoration-thickness:1.4px;text-underline-offset:4px}
+#hits button:hover{background:#ffe4ca}
+#hits.many{font-size:1.33rem}
+small,.note,figcaption{color:var(--sub);font-size:.845rem}
+.forest{background:linear-gradient(130deg,#103e34,#0c322e);color:#f8f5e6;padding:16px 22px 13px}
+.forest small,.forest .eyebrow{color:var(--mint)}
+.dots{gap:15px;font-size:.78rem}
+.key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--mint)}
+.key.hit{background:var(--peach)}
+.key.pick{background:transparent;outline:1.5px solid white;outline-offset:2px}
+#plot{display:block;width:100%;height:242px;margin:4px 0;cursor:crosshair;touch-action:pan-y}
+.layer{flex-wrap:nowrap;gap:12px}
+input[type=range]{min-width:50px;width:100%;flex:1;accent-color:var(--peach);cursor:pointer}
+.layer output{width:102px;font-size:.88rem;text-align:right}
+.arrows{display:flex;gap:5px}
+.arrows button{padding:4px 10px;min-height:32px;line-height:1.1;font-size:1.02rem}
+.forest button{color:white;border-color:#60897b;background:transparent}
+.forest button:hover{background:#346053}
+#inspection{padding:16px 20px 13px}
+#inspection h2{font-size:1.43rem}
+#strip{display:grid;gap:5px;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:12px 0}
+#strip button{padding:0 3px;min-width:0;height:62px;border-color:#c8d4bf;border-radius:8px;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;font-size:.93rem}
+#strip button i{background:#deecde;position:absolute;bottom:0;width:100%;left:0;z-index:-1}
+#strip button b{font-size:.69rem;font-weight:560;opacity:.91}
+#strip .yes{color:#883613;background:#fff1da;border-color:#f4bc83}
+#strip .yes i{background:#ffd19f}
+#strip button[aria-pressed=true]{background:#0e5444;color:white;border-color:transparent;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--pine)}
+#strip button[aria-pressed=true] i{background:#246953}
+#reading{font-size:.91rem;overflow-wrap:anywhere}
+#explanation{color:var(--sub);font-size:.85rem;margin-top:4px}
+.under{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.under section,details{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--pale)}
+.under section:first-child{background:var(--soft);border-color:#d7e3d2}
+.under p,details p{font-size:.91rem;margin:8px 0 0}
+#price{color:var(--pine);font-weight:650}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:650}
+code{font-size:.9em}
+#scope{color:var(--sub);font-size:.83rem;padding:0 0 11px}
+@media(max-width:900px){.intro p{max-width:680px}.stats>div+div{padding-left:12px}.stats{grid-template-columns:1.55fr 1fr 1fr 1fr}#strip{gap:4px}#strip button{font-size:.8rem}}
+@media(max-width:730px){main{padding:14px 13px 26px}header{letter-spacing:.09em;font-size:.6rem}.intro{margin:13px 0}.intro p{font-size:.91rem}.controls,.buttons{gap:7px}.controls{padding-bottom:11px}.group{gap:6px}button,select{padding:7px 10px}.stats{grid-template-columns:1fr 1fr;padding:14px 15px;row-gap:13px}.stats>div:nth-child(3){padding:0;border:none}.stats dd{font-size:clamp(1rem,4.5vw,1.55rem)}.stats small{font-size:.76rem}dt{font-size:.61rem}.forest{padding:15px 13px}.dots{gap:10px}.layer{gap:7px}.layer output{font-size:.8rem;width:85px}.arrows button{padding:7px 9px}#plot{height:222px}#inspection{padding:15px}#strip{grid-template-columns:repeat(var(--sm),minmax(0,1fr));gap:6px}#strip button{height:49px;font-size:.88rem}.under{grid-template-columns:1fr}.eyebrow{letter-spacing:.1em}h1{font-size:2.7rem}#reading{font-size:.88rem}}
+@media(max-width:410px){.buttons button{min-width:32px}.brand{gap:5px}#plot{height:215px}main{padding-inline:9px}dd{letter-spacing:-.04em}.stats dd{font-size:clamp(1.05rem,5.2vw,1.35rem)}.dots{font-size:.73rem}.stats small{font-size:.73rem}.stats>div+div{padding-left:10px}.group button{font-size:.81rem}h1{font-size:2.47rem}}
+</style></head>
+<body><main>
+<header><span class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</span><span>Offline · 22 Dec 2026</span></header>
+<div class="intro"><h1>The narrow search</h1><p>When does a single overflow warning cost a whole bit? Follow the branches that can still hold an answer. Click a winning row to see how it got through.</p></div>
+<div class="controls">
+<div class="buttons"><label class="eyebrow" for="k">Swaps</label><select id="k" aria-label="Swap allowance"></select><button data-k="3">3</button><button data-k="16">16</button><button data-k="17">17</button><button data-k="23">23</button></div>
+<div class="group" aria-label="Search method"><button id="short">Stay inside</button><button id="long">Read ahead</button></div>
+<button class="example" id="trap">Try the row 23 trap ↗</button>
+</div>
+<p id="scope"></p>
+<div class="groups">
+<dl class="stats" aria-live="polite">
+<div><dt>Rows covered</dt><dd id="total"></dd><small id="limit"></small></div>
+<div><dt>Rows read</dt><dd id="queries"></dd><small id="overflow"></small></div>
+<div><dt>One-bit replies</dt><dd id="tail"></dd><small id="tag"></small></div>
+<div><dt>Winning rows</dt><dd id="hits"></dd><small id="hitNote"></small></div>
+</dl>
+<figure class="forest">
+<div class="caption"><span id="chartLabel" class="eyebrow"></span><div class="dots"><span><i class="key"></i>Open</span><span><i class="key hit"></i>Found a hit</span><span><i class="key pick"></i>Inspected</span></div></div>
+<svg id="plot" role="img" aria-label="Branches at each level. Use the level slider and branch arrows to inspect them."></svg>
+<div class="layer"><div class="arrows"><button id="earlier" aria-label="Previous level">←</button><button id="later" aria-label="Next level">→</button></div>
+<input id="level" type="range" min="0" step="1" aria-label="Level in the search"><output id="tick" for="level"></output></div></figure>
+<section id="inspection">
+<div class="row"><h2 id="which"></h2><div class="layer"><small id="where"></small><div class="arrows"><button id="prev" aria-label="Previous branch">↑</button><button id="next" aria-label="Next branch">↓</button></div></div></div>
+<div id="strip" aria-label="Sample index and trailing zero count"></div>
+<div id="reading" aria-live="polite"></div><p id="explanation"></p></section>
+</div>
+<div class="under"><section><h3>Who paid for the last bit?</h3><p id="bill"></p><p id="price"></p></section>
+<section><h3>Why can a branch stop?</h3><p>Each branch groups row numbers with the same low binary digits. If the first <i>k</i> + 1 counts all end in the same number of binary zeros, every count on that branch does.</p><p>Counts grow strictly. A later power of two would have to beat every earlier zero count. Once the depth is constant, only the first row can win.</p></section></div>
+<details><summary>What did Lean prove? What did this page compute?</summary>
+<p>Row <i>n</i> counts all sets of at most <i>k</i> swapped labels among <i>n</i> labeled runs, including the empty set. That gives <i>S</i> = ∑<sub>j=0…k</sub> C(<i>n</i>, <i>j</i>). When <i>n</i> exceeds <i>k</i>, one shared warning raises the minimum fixed width by one bit exactly when <i>S</i> is a power of two. No overflow is possible at smaller rows.</p>
+<p>Depth means the number of trailing binary zeros in <i>S</i>. At level <i>d</i>, a branch starts at <i>r</i> and advances by 2<sup>d</sup>. It splits into its even and odd sample positions. The same saved readings help both children. A weighted interpolation argument limits open branches to <i>k</i> per level.</p>
+<p>The long search decides one new row per open branch at each level. The shorter search finishes whole branches with the readings already on hand and a few power flags. Select a bar to inspect the saved reply. A peach bar marks a power of two, which can also occur before overflow becomes possible.</p>
+<p>Lean proves the mathematical search, the exact clipping rule and upper bounds on the readings. This offline page calculates the displayed rows with integer arithmetic. Its controls were tested separately. Reading counts and reply bits exclude arithmetic time, addresses and rendering. A finite window at an even allowance is still a finite window.</p>
+</details></main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),fmt=x=>x.toLocaleString('en-US')
+const set=(s,t)=>$(s).textContent=t
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v))
+const cases=[1,2,3,5,7,8,9,11,13,15,16,17,19,21,23]
+function count(k,n){
+ let t=1n,s=1n
+ for(let j=1;j<=k&&j<=n;j++){
+   t=t*BigInt(n+1-j)/BigInt(j)
+   s+=t
+ }
+ return s
+}
+function search(k,clip){
+ const limit=k===1?7:k===2?6:k===16?32:2*k-2
+ const L=limit+1,top=2**L,h=k.toString(2).length,stop=clip?L-h:limit
+ const slots=2**h,levels=[],hits=[],asked=new Map(),bits=(k*(k+stop)).toString(2).length+1
+ let outside=0,last=0
+ function ask(n,brief=false){
+   if(asked.has(n)||!Number.isSafeInteger(n))throw Error("Duplicate or invalid row")
+   if(n>=top){if(clip)throw Error("Outside the window");outside++}
+   const x=count(k,n),yes=(x&(x-1n))===0n
+   const z=brief?null:(x&-x).toString(2).length-1
+   if(brief)last++
+   if(!brief&&2*z+Number(yes)>=2**bits)throw Error("Reply too wide")
+   const t={n,z,yes}
+   asked.set(n,t)
+   return t
+ }
+ const cells=Array.from({length:k+1},(_,i)=>ask(i))
+ let current=[{r:0,vals:cells,parent:null,order:0}]
+ for(let d=0;d<=stop;d++){
+   const stride=2**d,terminal=d===stop&&clip,lower=[],upper=[]
+   if(current.length>Math.min(stride,k))throw Error("Too many branches")
+   levels.push(current)
+   for(const branch of current){
+     branch.d=d
+     const {r,vals,order}=branch
+     if(terminal){
+       for(let j=k+1;j<slots;j++)vals.push(ask(r+j*stride,true))
+     }
+     branch.wins=[]
+     for(let j=1;j<(terminal?slots:2);j++){
+       const t=vals[j]
+       if(t.n>k&&t.yes){
+         branch.wins.push(j)
+         hits.push({n:t.n,j,branch})
+       }
+     }
+     if(d===stop)continue
+     const pair=vals.concat(Array.from({length:k+1},(_,i)=>ask(r+(k+1+i)*stride)))
+     for(const b of [0,1]){
+       const c=pair.filter((_,j)=>j%2===b)
+       if(c.some(t=>t.z!==c[0].z))
+         (b?upper:lower).push({r:r+stride*b,vals:c,parent:branch,order:order*2+b})
+     }
+   }
+   current=lower.concat(upper)
+ }
+ for(const layer of levels)layer.sort((a,b)=>a.order-b.order)
+ hits.sort((a,b)=>a.n-b.n)
+ const regular=asked.size-last
+ return {k,clip,levels,limit,top,L,stop,slots,h,asked,hits,regular,last,bits,outside,bill:regular*bits+last}
+}
+let data,chosen
+function loadCase(k,clip){
+ data=search(k,clip)
+ const {top,L,levels,hits,stop,outside,last,regular,bits,bill,slots}=data
+ $('k').value=k
+ document.querySelectorAll('[data-k]').forEach(b=>pressed(b,+b.dataset.k===k))
+ pressed($('short'),clip);pressed($('long'),!clip)
+ const all=k>=3&&k%2
+ set('scope',all?'All run counts settled for '+k+' swaps. The odd-allowance theorem excludes every row from 2^'+L+' onward.':'Window only. This experiment covers rows 0 through '+fmt(top-1)+' at an allowance of '+k+'.')
+ set('total',fmt(top));set('limit','Rows 0–'+fmt(top-1))
+ set('queries',fmt(data.asked.size));set('overflow',outside?fmt(outside)+' outside the window':'All inside the window')
+ set('tail',fmt(last));set('tag',fmt(regular)+' × '+bits+'-bit replies')
+ $('hits').classList.toggle('many',hits.length>3)
+ $('hits').replaceChildren()
+ for(const u of hits){
+   const b=document.createElement('button')
+   b.textContent=fmt(u.n)
+   b.title='Follow the path to row '+fmt(u.n)
+   b.onclick=()=>select(u.branch,u.j)
+   $('hits').append(b)
+ }
+ set('hitNote',all?'Complete list':'In this range')
+ set('chartLabel',Math.max(...levels.map(x=>x.length))+(Math.max(...levels.map(x=>x.length))===1?' branch at most · ':' branches at most · ')+(stop+1)+' levels')
+ let note
+ if(clip){
+   const per=slots-k-1,active=levels[stop].length
+   note='At level '+stop+', '+(active===1?'the last branch has ':'each of the '+active+' open branches has ')+slots+' slots in range. '
+   note+=per?'The first '+(k+1)+' replies are already saved. '+per+' more yes/no '+(per===1?'answer per branch finishes':'answers per branch finish')+' the search.':'All '+slots+' replies are already saved. Finishing this window takes zero extra readings.'
+ }else{
+   note='Every split asks for '+(k+1)+' new counts per open parent. The final layer still samples its whole strip. '
+   note+=outside?'The farthest reading is at row '+fmt(Math.max(...data.asked.keys()))+'.':'Every requested row lies inside this window.'
+ }
+ set('bill',note)
+ set('price',fmt(regular)+' × '+bits+(last?' + '+fmt(last):'')+' = '+fmt(bill)+' reply bits')
+ $('level').max=stop
+ const hit=hits.at(-1)
+ if(k===3||k===5)select(hit.branch,hit.j)
+ else select(levels[stop][0],k+1<levels[stop][0].vals.length?k+1:1)
+}
+function select(branch,j=1){
+ chosen=branch
+ const {levels,stop,k,clip}=data,{d,r,vals}=branch,layer=levels[d]
+ const index=layer.indexOf(branch),delta=2**d
+ $('level').value=d;$('earlier').disabled=d===0;$('later').disabled=d===stop
+ $('prev').disabled=index===0;$('next').disabled=index===layer.length-1
+ set('tick','Level '+d+' / '+stop)
+ set('which','Start at '+fmt(r)+', step by '+fmt(delta))
+ set('where','Branch '+(index+1)+' of '+layer.length)
+ const strip=$('strip')
+ strip.replaceChildren()
+ strip.style.setProperty('--n',vals.length>24?Math.ceil(vals.length/2):vals.length)
+ strip.style.setProperty('--sm',vals.length<=8?Math.min(6,vals.length):Math.ceil(vals.length/Math.ceil(vals.length/6)))
+ const max=Math.max(1,...vals.map(t=>t.z||0))
+ vals.forEach((t,i)=>{
+   const b=document.createElement('button')
+   b.title='Row '+fmt(t.n)+(t.z===null?' · One-bit answer':' · '+t.z+' trailing zeros')+(t.yes?' · Power of two':' · Other count')
+   b.setAttribute('aria-label',b.title);b.classList.toggle('yes',t.yes)
+   b.innerHTML='<i style="height:'+((t.z||0)*91/max)+'%"></i><b>×'+i+'</b>'+(t.z===null?(t.yes?'Yes':'No'):t.z)
+   b.onclick=()=>inspect(i)
+   strip.append(b)
+ })
+ inspect(j)
+ paint()
+}
+function inspect(j){
+ const {d,r,vals,wins}=chosen,{k,clip,stop}=data,t=vals[j]
+ Array.from($('strip').children).forEach((b,i)=>pressed(b,i===j))
+ const status=t.yes?(t.n>k?'This row wins.':'No overflow is possible yet.'):'This row does not win.'
+ const result=t.z===null?'One-bit reply. '+(t.yes?'Power of two.':'The count isn’t a power of two.'):
+   t.z+' trailing '+(t.z===1?'zero':'zeros')+' · '+(t.yes?'Power of two.':'Other count.')
+ set('reading','Row '+fmt(t.n)+' · '+result+' '+status)
+ let fact='Multiply the step by the top number, then add the start. The lower number counts trailing zeros.'
+ if(k===3&&d===3&&r===7)fact='The trap! Rows 7 and 15 both show six zeros. Row 23 jumps to eleven. Stopping on two equal depths would miss a winner.'
+ else if(k===5&&d===2&&r===3)fact='Rows 3 and 7 both show three zeros. Row 11 breaks the tie with ten. Even the halfway hit can hide.'
+ else if(clip&&d===stop&&vals.length>k+1)fact='The first '+(k+1)+' bars show trailing zeros. Only the power flag travels for the remaining '+(vals.length-k-1)+' positions.'
+ else if(!clip&&t.n>=data.top)fact='This sample lies outside the reporting window. Switch to Stay inside to remove it from the reading list.'
+ else if(wins.length)fact='A winning row lies here. Compare its depth with the previous values on this branch.'
+ else if(k===16)fact='At a power-of-two allowance the very first two depths already tell us whether a branch can stop.'
+ set('explanation',fact)
+}
+function paint(){
+ const svg=$('plot'),W=svg.clientWidth,H=svg.clientHeight
+ const {levels,stop}=data,ix=chosen.d,dx=(W-24)/stop
+ const line=new Set()
+ for(let a=chosen;a;a=a.parent)line.add(a)
+ const radius=Math.min(4.1,dx*.31,(H-16)/levels.at(-1).length*.28)
+ let edges='',nodes='',route='',points='',rings='',names=''
+ for(let i=0;i<levels.length;i++){
+   const layer=levels[i]
+   layer.forEach((a,j)=>{
+     a.x=12+dx*i
+     a.y=10+(j+.5)*(H-20)/layer.length
+     const {x,y,parent:p}=a,win=a.wins.length>0,on=line.has(a)
+     if(p){
+       const mx=(p.x+x)/2
+       const path='<path d="M'+p.x+','+p.y+' C'+mx+','+p.y+' '+mx+','+y+' '+x+','+y+'"/>'
+       if(on)route+=path;else edges+=path
+     }
+     const dot='<circle cx="'+x+'" cy="'+y+'" r="'+(win?radius+1.5:radius)+'" fill="'+(win?'#ffaf72':on?'#fff6dc':'#a8d6b7')+'"/>'
+     if(win||on)points+=dot;else nodes+=dot
+     if(win&&layer.length<=4&&levels.length<7){
+       const left=i>stop/2
+       names+='<text font-size="14" fill="#ffcca0" x="'+(x+(left?-9:9))+'" y="'+(y-9)+'" text-anchor="'+(left?'end':'start')+'">Row '+a.vals[a.wins[0]].n+'</text>'
+     }
+     if(a===chosen)rings='<circle cx="'+x+'" cy="'+y+'" r="'+(radius+5)+'" fill="none" stroke="#fff" stroke-width="1.7"/>'
+   })
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ svg.innerHTML='<rect x="'+(chosen.x-Math.min(11,dx*.43))+'" width="'+Math.min(22,dx*.86)+'" height="'+H+'" rx="9" fill="#ffffff14"/><g fill="none" stroke="#4e8070" stroke-width="1.15">'+edges+'</g><g fill="none" stroke="#fff1cf" stroke-width="2.3">'+route+'</g>'+nodes+points+rings+names
+}
+function stepTo(d){
+ if(d<0||d>data.stop)return
+ let t=chosen
+ while(t.d>d)t=t.parent
+ while(t.d<d){
+   const list=data.levels[t.d+1]
+   t=list.find(a=>a.parent===t)||list.reduce((x,y)=>Math.abs(x.y-t.y)<Math.abs(y.y-t.y)?x:y)
+ }
+ select(t,t.wins[0]||1)
+}
+function swapBranch(by){
+ const list=data.levels[chosen.d],b=list[list.indexOf(chosen)+by]
+ if(b)select(b,b.wins[0]||1)
+}
+$('plot').addEventListener('click',e=>{
+ const r=e.currentTarget.getBoundingClientRect()
+ const d=Math.max(0,Math.min(data.stop,Math.round((e.clientX-r.left-12)/(r.width-24)*data.stop)))
+ const dist=a=>Math.abs(a.y-(e.clientY-r.top))
+ const t=data.levels[d].reduce((a,b)=>dist(a)<dist(b)?a:b)
+ select(t,t.wins[0]||1)
+})
+$('k').innerHTML=cases.map(k=>'<option>'+k+'</option>').join('')
+$('k').onchange=e=>loadCase(+e.target.value,data.clip)
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>loadCase(+b.dataset.k,data.clip))
+$('short').onclick=()=>loadCase(data.k,true)
+$('long').onclick=()=>loadCase(data.k,false)
+$('prev').onclick=()=>swapBranch(-1)
+$('next').onclick=()=>swapBranch(1)
+$('earlier').onclick=()=>stepTo(chosen.d-1)
+$('later').onclick=()=>stepTo(chosen.d+1)
+$('level').oninput=e=>stepTo(+e.target.value)
+$('trap').onclick=()=>{loadCase(3,true);select(data.levels[3].find(a=>a.r===7),2)}
+window.addEventListener('resize',()=>{if(data)paint()})
+loadCase(17,true)
+</script></body></html>

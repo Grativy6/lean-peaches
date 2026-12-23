@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Only twenty-five · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}nav,nav strong,.pair,.header,.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{justify-content:space-between}nav{padding:16px 0;border-bottom:1px solid var(--rule)}
+nav .links{gap:16px;margin:4px 0}nav strong{font:600 22px Georgia,serif;gap:8px}nav a{font-size:14px;font-weight:600;color:var(--green);text-underline-offset:4px}
+header{margin:28px 0 24px}h1,h2,h3,p{margin:0}h1,h2{font:500 34px/1.07 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(43px,6.4vw,75px);margin:4px 0 10px}h1 em{color:var(--green)}
+.header>div:first-child{flex:1.6;min-width:min(100%,350px)}.header p{font-size:17px;max-width:59ch}
+small,label,th,.tag{font:650 12px/1.4 system-ui;letter-spacing:.085em;text-transform:uppercase}
+.ticket{background:var(--ink);color:var(--white);border-radius:16px;padding:20px 24px;flex:1;min-width:min(100%,300px)}
+.ticket strong{display:block;font:normal 35px/1.25 Georgia,serif;letter-spacing:-.025em;color:var(--peach);margin:5px 0}
+section,details{border:1px solid var(--rule);background:var(--white);border-radius:16px;padding:clamp(16px,2.3vw,27px);margin:14px 0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,52px);align-items:center}
+section h2{margin:4px 0 12px}p+p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #dee4da}th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-height:40px;background:var(--white);border:1px solid #94a69c;border-radius:9px;padding:6px 12px}
+button{cursor:pointer;font-size:14px;font-weight:650}button:hover{border-color:var(--green);background:#edf4ec}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c55522;outline-offset:3px}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);color:white}
+.note{font-size:14px;color:#496457;margin-top:10px}.links{margin:15px 0;gap:6px}
+output{display:block;background:#eff4ec;border-radius:12px;padding:13px 16px;overflow-wrap:anywhere}
+output b{display:block}
+summary{cursor:pointer;font-weight:670}details p{margin-top:12px;max-width:88ch}
+.formula{font:600 1.02em/1.6 ui-monospace,monospace;color:#105849}
+.reader{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,50px)}
+.reader td,.reader th{text-align:left}.reader button{padding:3px 8px;min-height:32px;font-size:13px}
+.reader tr.sel{background:var(--mint)}.reader td:last-child{text-align:right}
+form{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:16px 0 10px}input,select{width:100%;margin-top:4px;font:500 20px system-ui}input{letter-spacing:0}
+#answer strong{display:block;font:500 27px/1.2 Georgia;margin-bottom:6px}#answer span{display:block;font-variant-numeric:tabular-nums}
+#answer.bad{background:#fce1ce;color:#732800}footer{padding:10px 2px 35px;font-size:14px;color:#435c52}
+@media(max-width:810px){.grid,.reader{grid-template-columns:1fr}.header{display:block}.ticket{margin-top:15px}.grid{gap:17px}.reader{gap:10px}h2{font-size:30px}}
+@media(max-width:470px){th,td{padding:8px 3px}section{padding:13px 10px}nav{gap:6px}small,th{font-size:10px}.reader table{font-size:14px}.reader th:nth-child(2){min-width:112px}.ticket{padding:16px}}
+#buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:15px 0 12px}
+#buttons button{padding:0;height:56px;font-size:16px;min-width:0}
+#buttons button:after{content:'';display:block;border:1px solid #638479;border-radius:100%;height:7px;width:7px;margin:5px auto 0}
+#buttons button[aria-pressed=true]:after{background:var(--peach);border-color:var(--peach)}
+#packet{background:var(--ink);color:#fffef9;min-height:196px;padding:22px;border-radius:14px}
+#packet.warn{color:#4b2a13;background:#ffe0c5}
+#packet strong{display:block;font:500 27px/1.25 Georgia;margin:8px 0}
+#bits{display:block;font:600 clamp(14px,1.68vw,21px) ui-monospace,monospace;letter-spacing:.045em}
+#packet span{display:block;font-size:14px;margin-top:12px}
+#buttons button:after{height:6px;width:6px}#buttons button{height:47px}
+#buttons button[aria-pressed=true]:after{background:var(--peach);border-color:var(--peach)}
+#bits{font-size:clamp(16px,2.1vw,24px);margin:10px 0}
+#depth .grid{grid-template-columns:5fr 6fr}#depth .grid>*{min-width:0}
+#screen{background:#f2f5ec;padding:18px 20px;border-radius:14px}
+#screen strong{font:500 28px/1.12 Georgia;display:block;margin:4px 0 10px}
+#screen output{background:none;padding:0;font-size:14px;min-height:42px}
+#board{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;margin:12px 0}
+#board span{font:600 16px/2.35 ui-monospace,monospace;text-align:center;background:white;border-radius:4px;color:#165840}
+#board .covered{background:#d9dfd3;color:#5c675e}
+#board .hot{background:#145c4a;color:#fff}
+#choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#choice label{min-width:0}
+#choice select{font:500 16px system-ui;padding:6px}
+#howmany{font-size:16px;color:#145c4a;font-weight:700}
+#precision{display:block;accent-color:var(--green);cursor:pointer;background:none;padding:0;margin:0}
+#readout{font-variant-numeric:tabular-nums}
+#mark{font:700 14px system-ui}
+#odd .wide{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:15px}
+#oddResult{line-height:1.7}#oddResult strong{display:block;color:var(--green);font-size:18px}
+#oddK{max-width:135px;margin-left:6px}
+@media(max-width:810px){#depth .grid,#odd .wide{grid-template-columns:1fr}}
+@media(max-width:510px){#buttons button{font-size:14px;height:45px}#buttons{gap:3px}#board span{font-size:12px}#screen{padding:15px 10px}#packet{padding:16px;min-height:165px}#choice label{font-size:10px}}
+
+#packet{min-width:0}
+#bits{font-size:clamp(12px,1.6vw,19px);letter-spacing:.03em}
+#branchRow{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin-top:10px}
+#branchRow button{padding:5px;min-width:0;font-size:14px}
+#branchRow span{display:block;font-size:12px;font-weight:400}
+#branchRow .tough{border:2px solid #b85523}
+#branchRow .tough[aria-pressed=true]{background:#ffc298;color:#58250d}
+#depth .foot{margin:16px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+@media(max-width:770px){#branchRow{grid-template-columns:repeat(4,1fr)}#buttons{grid-template-columns:repeat(5,minmax(0,1fr))}#branchRow button{font-size:13px}}
+#bits{white-space:nowrap;font-size:clamp(13px,1.52vw,19px)}
+#bits::first-letter{color:#ffe2b2}
+#packet.warn #bits::first-letter{color:#8d3506}
+#oddpart{font-variant-numeric:tabular-nums}
+#shortcuts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#shortcuts:empty{display:none}
+#shortcuts button{font-variant-numeric:tabular-nums}
+#screen .pair{justify-content:space-between}
+@media(max-width:390px){#bits{font-size:12px;letter-spacing:.02em}#board{gap:1px}}
+</style>
+<body><main>
+<nav><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad1,024a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</strong>
+<div class="links"><a href="#why">Proof</a><a href="#limits">All thirteen limits</a></div></nav>
+<header class="header"><div>
+<small>CLEAN PEACHES &nbsp; / &nbsp; Twelve swaps</small>
+<h1>Only <em>twenty-five.</em></h1>
+<p>Name every swapped run, up to twelve. When does a warning for the thirteenth cost an extra bit? Twenty-five is the only run count where it happens.</p>
+</div><div class="ticket">
+<small>25 labeled runs &nbsp; · &nbsp; 1 warning</small>
+<strong>24 bits → 25 bits</strong>
+16,777,216 legal answers fill every 24-bit label.<br>The warning needs label number 16,777,217.
+</div></header>
+<section class="grid" aria-labelledby="experiment">
+<div>
+<small>01 &nbsp; / &nbsp; The message</small>
+<h2 id="experiment">One change too many.</h2>
+<p>Twelve runs have swapped their two middle writes. Flip every choice to turn those twelve into thirteen. Then try your own subset. Only one side of each pair needs the warning.</p>
+<div id="buttons" role="group" aria-label="Changed runs"></div>
+<div class="links"><button id="flip">Flip all 25</button><button id="twelve">Last twelve</button><button id="clear">Clear</button></div>
+<p class="note">Dark buttons mark changed runs. The reader knows their order. All sets with thirteen or more changes share the same warning.</p>
+</div>
+<output id="packet" aria-live="polite"><small id="caption"></small><strong id="verdict"></strong><code id="bits"></code><span id="detail"></span></output>
+</section>
+<section id="depth"><div class="grid"><div>
+<small>02 &nbsp; / &nbsp; Inside the proof</small>
+<h2>The last case to clear.</h2>
+<p>The proof has 41,580 cases. Each needs one specific number, called a pivot, to be distinguishable from zero. Move the slider to see how many bits of the pivot that takes.</p>
+<p class="note">Read from the right. At 16 bits, three cases look like zero. At 17, only one does. Which two remainders does it have?</p>
+<div class="links"><button id="three">Try 16 bits</button><button id="one">Try 17 bits</button><button id="restore">Reset to 19 bits</button><button id="see">Reveal bit 20</button></div>
+</div>
+<div id="screen">
+<div class="pair"><label for="precision">Visible low bits</label><b id="mark"></b></div>
+<input id="precision" type="range" min="1" max="20" step="1" value="19">
+<strong id="howmany"></strong>
+<div id="choice"><label>n modulo 1,024<select id="root"></select></label>
+<label>n modulo 3,465<input type="number" id="oddpart" min="0" max="3464" step="1" required></label></div>
+<div id="shortcuts" aria-label="Cases still reading zero"></div>
+<div id="board" aria-hidden="true"></div><output id="readout" aria-live="polite"></output>
+</div></div>
+<div class="foot"><small>Choose an ending modulo 1,024</small>
+<div id="branchRow" role="group" aria-label="Worst-case precision by ending"></div>
+<p class="note">Each button shows the ending and how many low bits are needed to clear all 3,465 cases in that row. Choose one to see a hardest case one bit before it clears.</p></div></section>
+<details id="why"><summary>Why does twenty-five work, and why does the proof cover all run counts?</summary>
+<p>Flip every choice among twenty-five runs. One half of the resulting pair has at most twelve changes and the other has at least thirteen. Exactly 16,777,216 of the 33,554,432 subsets are legal. That fills every twenty-four-bit label, including the one for no changes.</p>
+<p>A warning needs more space when a violation can happen and the legal count S is a power of two. Multiplying the sum of binomial coefficients by 12! gives a degree-twelve polynomial, P.</p>
+<p class="formula">P(n) = 479,001,600 S = 467,775 × 2<sup>e</sup></p>
+<p>For e below 50 the count forces n below 108. Lean checks those rows directly. For e from 50 through 424, the required binary endings are larger than the maximum possible run count.</p>
+<p>For every e from 425 on, the last 416 bits of n must match one of twelve choices. The odd factors add 3,465 remainder choices. For every combination a counting argument would force two different exponent lists to give the same products, while an arithmetic argument would let us recover every bit of those lists. This contradiction rules out the entire tail.</p>
+<p>The slider checks a number inside this arithmetic argument. At exactly 17, 18 and 19 low bits, one case still looks like zero. It has remainder 25 modulo 1,024 and 25 modulo 3,465. With twenty bits it reads 524,288. This precision threshold applies to this particular test. The case represents possible large numbers with those remainders. The actual solution at 25 runs was settled in the small range.</p></details>
+<details id="odd"><summary>A stopping rule for every odd limit from three onward</summary>
+<div class="wide"><div>
+<label>Swap limit <select id="oddK"></select></label>
+<p>The general theorem tells us an integer that n + 1 must divide. This calculator visits those divisors and checks the exact counts. It uses the general rule even where we have a sharper bound.</p>
+<p class="note">The theorem covers every odd limit ≥ 3. This browser demonstration offers 3 through 21. Odd limits beyond eleven are computed examples.</p>
+</div><output id="oddResult" aria-live="polite"></output></div>
+</details>
+<section id="limits" class="reader">
+<div><small>03 &nbsp; / &nbsp; The warning map</small><h2>When does it cost a bit?</h2>
+<table aria-label="Every proven run count for swap limits zero through twelve" id="map"><thead><tr><th>Limit</th><th>All such run counts</th><th>Try</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>All positive n</td><td><button data-k="0" data-n="1">1</button></td></tr>
+<tr><td>1</td><td>2<sup>b</sup> − 1 for b ≥ 2</td><td><button data-k="1" data-n="7">7</button></td></tr>
+<tr><td>2</td><td>5 and 90</td><td><button data-k="2" data-n="90">90</button></td></tr>
+<tr><td>3</td><td>7 and 23</td><td><button data-k="3" data-n="23">23</button></td></tr>
+<tr><td>4</td><td>9</td><td><button data-k="4" data-n="9">9</button></td></tr>
+<tr><td>5</td><td>11</td><td><button data-k="5" data-n="11">11</button></td></tr>
+<tr><td>6</td><td>13</td><td><button data-k="6" data-n="13">13</button></td></tr>
+<tr><td>7</td><td>15</td><td><button data-k="7" data-n="15">15</button></td></tr>
+<tr><td>8</td><td>17</td><td><button data-k="8" data-n="17">17</button></td></tr>
+<tr><td>9</td><td>19</td><td><button data-k="9" data-n="19">19</button></td></tr>
+<tr><td>10</td><td>21</td><td><button data-k="10" data-n="21">21</button></td></tr>
+<tr><td>11</td><td>23</td><td><button data-k="11" data-n="23">23</button></td></tr>
+<tr><td>12</td><td>25</td><td><button data-k="12" data-n="25">25</button></td></tr>
+</tbody></table></div>
+<div>
+<p>Choose a limit, then change the number of labeled runs. The calculator compares the exact count with the rule in the table.</p>
+<form onsubmit="return false">
+<label>Swap limit<select id="k"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label>
+<label>Runs<input id="n" value="25" inputmode="numeric" autocomplete="off" aria-describedby="limitNote"></label>
+</form>
+<output id="answer" aria-live="polite"></output>
+<p class="note" id="limitNote">Enter up to 120 digits. The proofs cover all natural numbers. All violations share one warning.</p>
+</div>
+</section>
+<footer>Claim Window · Local edition · 22 December 2026<br>
+The twelve-swap kit includes the Lean source and replay record. The table summarizes the earlier Claim Window proofs for limits 0–11. This page computes examples offline.</footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s)
+function count(n,k){
+  let term=1n,sum=1n
+  for(let j=1n;j<=BigInt(k)&&j<=n;j++){
+    term=term*(n-j+1n)/j
+    sum+=term
+  }
+  return sum
+}
+const fmt=x=>x.toLocaleString('en-US')
+const bitWidth=x=>x<=1n?0:(x-1n).toString(2).length
+const states=Array(25).fill(false)
+const blocks=Array.from({length:25},(_,i)=>Array.from({length:13},(_,k)=>Number(count(BigInt(i),k))))
+function encode(mask){
+  let label=0,free=12
+  for(let i=24;i>=0;i--){
+    if(mask&(1<<i)){
+      if(free===0)return 16777216
+      label+=blocks[i][free--]
+    }
+  }
+  return label
+}
+function change(mask){
+  const label=encode(mask),bad=label===16777216
+  for(let i=0;i<25;i++){
+    states[i]=!!(mask&(1<<i))
+    $('#buttons').children[i].setAttribute('aria-pressed',String(states[i]))
+  }
+  const size=states.filter(Boolean).length
+  $('#caption').textContent=size+' changed · '+(25-size)+' on the other side'
+  $('#packet').classList.toggle('warn',bad)
+  $('#verdict').textContent=(bad?'Warning':'Legal')+' · Label '+fmt(label)
+  $('#bits').textContent=label.toString(2).padStart(25,'0')
+  $('#detail').textContent=bad?'The leading 1 uses the extra bit. This message reports overflow without naming a subset.':
+    'The leading 0 marks a legal answer. The remaining twenty-four bits identify the subset.'
+}
+function current(){return states.reduce((m,b,i)=>b?m|(1<<i):m,0)}
+states.forEach((_,i)=>{
+  const b=document.createElement('button')
+  b.textContent=i+1;b.setAttribute('aria-label','Swap run '+(i+1))
+  b.onclick=()=>change(current()^(1<<i));$('#buttons').append(b)
+})
+$('#twelve').onclick=()=>change(33546240)
+$('#flip').onclick=()=>change(current()^33554431)
+$('#clear').onclick=()=>change(0)
+const proof={"seeds":[7,8,9,10,11,12,25,35,68,114,261,518],"rows":[[722719,214465,5308,352938,44115,743048,1033473,1357,494487,334054,549620,299645,610698,688652,374086,298881,975222,387434,594981,730566,234949,32959,832011,350387,446294,709205,826556,183869,164477,697407,1047259,326153,975531],[598433,699752,890768,748306,951074,145218,462538,293932,985339,326912,371492,550540,457380,426282,850216,1002800,484580,607090,258153,332202,543647,173489,956890,229975,137353,841906,493309,930533,1744,577948,950609,547766,438335],[756423,565436,80254,982347,952999,1005776,79559,100178,265313,402282,875921,145881,847883,286421,369143,137868,204546,1029134,458299,742865,724078,575559,909963,608024,639011,23948,707164,532061,888777,46842,404036,852136,971669],[484276,1004274,153203,1003924,298980,299889,834032,798568,779687,252352,746521,849521,661571,324298,563012,700267,914706,627403,343471,605413,683897,487809,237871,145455,96967,977350,815231,920642,35335,826474,819440,686355,321809],[415802,938913,362260,698616,1022582,120991,933326,347577,832798,230395,465721,537070,368005,343623,609804,412235,929900,399703,100482,1032582,286060,270796,164954,106613,498152,248255,686694,560786,265571,1000513,580089,930804,702044],[143060,443554,545660,121064,382812,465100,802532,162594,289303,616450,193820,596878,871776,831354,283634,810190,580336,738928,820141,78848,133349,828129,953380,732043,536585,1508,504911,811597,585972,447858,707057,826738,958983],[306138,545805,822156,269590,123337,100378,98235,507697,62489,1036988,357882,635095,69356,520718,497002,841833,164066,289288,970235,236542,100231,500845,270633,501551,878070,609813,798252,951043,505445,859903,582855,1007599,294025],[974244,374440,352172,94136,969656,10226,42992,594808,738181,94964,468662,718198,163386,354916,963398,532336,197496,685966,754871,1012444,962131,787687,19128,505695,758175,183634,298069,651639,401994,482024,332145,778398,1027377],[620695,281164,275756,944528,744908,108818,352268,881836,421397,140436,916230,273866,895394,47916,633110,948644,972608,261270,614663,662276,458083,485343,44108,3999,654763,463566,206433,461159,167078,348660,72873,957362,492049],[847788,905372,586540,483184,634588,338834,11452,696380,14165,762132,438086,512986,496834,693708,887638,555316,789984,492598,111943,429348,610467,852031,328540,134303,250651,847614,119761,1008167,269910,140132,848393,1016002,980881],[427059,481623,643916,702162,1035883,334954,425169,813859,589633,538188,300674,725017,1014096,525922,412594,671451,614582,408572,320131,126786,734191,652921,573067,323279,868900,809243,157018,199707,906267,965293,722547,573201,591673],[1043516,277599,266661,242093,744173,680915,159112,314626,879243,931911,848671,756636,705283,840416,104364,178636,516281,288544,97837,67319,848108,452856,798323,1030821,707155,785661,391104,645347,935214,301476,749684,874216,228797]]}
+function pivot(r,t){return (r[0]+r[1+t%9]+r[10+t%5]+r[15+t%7]+r[22+t%11])%1048576}
+const all=proof.rows.map(row=>Array.from({length:3465},(_,j)=>pivot(row,j)))
+for(const [i,s] of proof.seeds.entries())$('#root').add(new Option(String(s),String(i)))
+const difficulty=all.map(row=>{
+  const width=Math.max(...row.map(r=>32-Math.clz32(r&-r)))
+  return [width,row.findIndex(r=>r%(2**(width-1))===0)]
+})
+for(const [i,[width,example]] of difficulty.entries()){
+  const b=document.createElement('button'),caption=document.createElement('span')
+  b.textContent=proof.seeds[i];caption.textContent=width+' bits';b.append(caption)
+  b.className=width===20?'tough':''
+  b.onclick=()=>{$('#root').value=String(i);$('#oddpart').value=String(example);$('#precision').value=String(width-1);depths()}
+  $('#branchRow').append(b)
+}
+function depths(){
+  const k=Number($('#precision').value)
+  const i=Number($('#root').value), t=Number($('#oddpart').value)
+  if(!$('#oddpart').validity.valid){
+    $('#board').replaceChildren();$('#shortcuts').replaceChildren()
+    $('#mark').textContent=k+' / 20';$('#howmany').textContent='Choose a remainder'
+    $('#readout').textContent='Use a whole number from 0 through 3,464.'
+    return
+  }
+  const power=2**k, residue=all[i][t]%power
+  const left=[]
+  let hidden=0
+  all.forEach((row,x)=>row.forEach((v,y)=>{
+    if(v%power===0){hidden++;if(hidden<=4)left.push([x,y])}
+  }))
+  $('#shortcuts').replaceChildren()
+  if(hidden<=4)for(const [x,y] of left){
+    const b=document.createElement('button')
+    b.textContent=proof.seeds[x]+' / '+fmt(y)
+    b.setAttribute('aria-label','Inspect remainders '+proof.seeds[x]+' and '+y)
+    b.setAttribute('aria-pressed',String(x===i&&y===t))
+    b.onclick=()=>{choose(x,y,k);$('#shortcuts button[aria-pressed=true]')?.focus()}
+    $('#shortcuts').append(b)
+  }
+  $('#mark').textContent=k+' / 20'
+  $('#howmany').textContent=fmt(hidden)+' of 41,580 '+(hidden===1?'still looks':'still look')+' like zero'
+  $('#board').replaceChildren()
+  for(let b=19;b>=0;b--){
+    const span=document.createElement('span')
+    const value=(residue>>b)&1
+    span.textContent=b>=k?'?':String(value)
+    span.className=b>=k?'covered':value?'hot':''
+    $('#board').append(span)
+  }
+  Array.from($('#branchRow').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  $('#readout').textContent=residue===0?
+    'This case still reads zero. '+(k===19?'The missing bit decides it.':'Reveal more bits to test it.'):
+    'Visible remainder · '+fmt(residue)+'. '+(hidden===0?'All cases are now distinguishable from zero.':'This case is settled.')
+}
+function choose(i,t,k){
+  $('#root').value=String(i);$('#oddpart').value=String(t);$('#precision').value=String(k);depths()
+}
+function reset(){choose(6,25,19)}
+$('#three').onclick=()=>choose(6,25,16)
+$('#one').onclick=()=>choose(6,25,17)
+$('#restore').onclick=reset
+$('#see').onclick=()=>{$('#precision').value='20';depths()}
+$('#precision').oninput=depths;$('#root').onchange=depths;$('#oddpart').oninput=depths
+// Generate divisors from the known odd factors and the power of two.
+// All run counts and sums use integers, including those beyond 2^53.
+function oddScan(k){
+  let D=1n,H=1n
+  const factors=new Map()
+  for(let j=3;j<=k;j+=2){
+    H=BigInt(j)*H+D;D*=BigInt(j)
+    let t=j
+    for(let p=3;p<=t;p+=2)while(t%p===0){
+      factors.set(p,(factors.get(p)||0)+1);t/=p
+    }
+  }
+  const v=(H&-H).toString(2).length-1
+  const exp=(k-1).toString(2).length-1+v
+  factors.set(2,exp)
+  const bound=D<<BigInt(exp),div=[1n]
+  for(const [p,e] of factors){
+    const base=div.length
+    for(let j=0;j<e;j++)for(let i=0;i<base;i++)div.push(div[j*base+i]*BigInt(p))
+  }
+  const runs=div.filter(x=>x>=BigInt(2*k+2)).map(x=>x-1n)
+  const hits=runs.filter(n=>{const m=count(n,k);return !(m&(m-1n))}).sort((x,y)=>x<y?-1:x>y?1:0)
+  return {bound,rows:runs.length,hits}
+}
+for(let k=3;k<=21;k+=2)$('#oddK').add(new Option(String(k),String(k)))
+function scan(){
+  const k=Number($('#oddK').value),{bound,rows,hits}=oddScan(k)
+  const title=document.createElement('strong'), line=document.createElement('div')
+  title.textContent='n + 1 must divide '+fmt(bound)
+  line.textContent=fmt(rows)+' candidates tested · Extra bit at '+hits.map(fmt).join(', ')+' runs.'
+  $('#oddResult').replaceChildren(title,line,k===7?'The sharper seven-swap argument uses 1,680 and leaves 28 candidates.':'')
+}
+$('#oddK').value='7';$('#oddK').onchange=scan
+function predicted(n,k){
+  switch(k){
+    case 0:return n>0n
+    case 1:return n>=3n&&(n&(n+1n))===0n
+    case 2:return n===5n||n===90n
+    case 3:return n===7n||n===23n
+    case 4:return n===9n
+    case 5:return n===11n
+    case 6:return n===13n
+    case 7:return n===15n
+    case 8:return n===17n
+    case 9:return n===19n
+    case 10:return n===21n
+    case 11:return n===23n
+    case 12:return n===25n
+  }
+}
+function update(){
+  const raw=$('#n').value.trim(), k=Number($('#k').value), out=$('#answer')
+  Array.from($('#map tbody').rows).forEach((r,j)=>r.classList.toggle('sel',k===j))
+  out.className=''
+  if(!/^[0-9]{1,120}$/.test(raw)){
+    out.className='bad'
+    out.textContent='Use 1 to 120 digits, with no commas or signs.'
+    return
+  }
+  const n=BigInt(raw), a=count(n,k), possible=n>BigInt(k)
+  const g=possible?a+1n:a, before=bitWidth(a),after=bitWidth(g)
+  const extra=after>before, ok=extra===predicted(n,k)
+  const cost=document.createElement('strong'), legal=document.createElement('span')
+  const guarded=document.createElement('span'), note=document.createElement('p')
+  cost.id='cost';legal.id='legal';guarded.id='guarded';note.id='agreement'
+  const bits=x=>x+(x===1?' bit':' bits')
+  cost.textContent=bits(before)+' → '+bits(after)
+  legal.textContent='Legal answers · '+fmt(a)
+  guarded.textContent='Including warning · '+fmt(g)
+  if(!ok){out.className='bad';note.textContent='Mismatch between the rule and the count.'}
+  else note.textContent=!possible?'No violation is possible.':extra?'The warning needs another bit. All previous labels are full.':'A spare label can carry the warning.'
+  out.replaceChildren(cost,legal,guarded,note)
+}
+$('#k').onchange=update
+$('#n').oninput=update
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>{
+  $('#k').value=b.dataset.k;$('#n').value=b.dataset.n;update()
+}
+$('a[href="#why"]').addEventListener('click',()=>{$('#why').open=true})
+if(location.hash==='#why')$('#why').open=true
+change(33546240);reset();scan();update()
+</script>
+</body></html>

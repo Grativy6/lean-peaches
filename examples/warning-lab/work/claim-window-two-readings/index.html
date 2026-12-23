@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Two readings and a missing bit · Claim Window</title>
+<style>
+:root{--pine:#143e34;--green:#226653;--mint:#ddeddf;--line:#c9d6c9;--cream:#f7f5eb;--white:#fffef9;--peach:#ffb98f;--rust:#923b1c;--muted:#49665d}
+*{box-sizing:border-box}html{background:var(--cream);color:var(--pine);font:16px/1.45 system-ui,sans-serif}body{max-width:1130px;margin:auto;padding:24px 34px 40px}button,select,input{color:inherit;font:inherit;accent-color:var(--green)}button,select,input[type=number]{background:var(--white);border:1px solid #98b0a4;border-radius:9px;padding:7px 12px}button,select{cursor:pointer}button:hover{background:var(--mint);border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c94d16;outline-offset:3px}button:disabled{opacity:.45;cursor:default}header,nav,.line,.switch,.leaf,.labels,.readout{display:flex;align-items:center;gap:10px}header,.line,.labels{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid var(--line)}nav,.switch{flex-wrap:wrap}header svg{width:37px;height:37px}header b{letter-spacing:.11em;font-size:.82rem}header span,.kicker,.labels,.eyebrow{font-size:.74rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase}header span,.eyebrow,.labels{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;margin:0;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,4.4vw,3.7rem);margin:22px 0 10px}h2{font-size:1.8rem;margin:3px 0 13px}p{margin:6px 0 13px}.intro{max-width:810px;color:var(--muted);font-size:1.03rem}.setup{display:grid;grid-template-columns:150px minmax(140px,1fr) 135px auto;gap:18px;margin:20px 0;align-items:end}.setup label{font-weight:650;font-size:.9rem;display:block}.setup input,.setup select{display:block;margin-top:6px;width:100%;height:40px}.setup input[type=range]{margin-left:0}output{float:right;font:700 1.05rem ui-monospace,monospace}.switch{gap:6px}.switch button{background:transparent;font-weight:620;border-radius:30px;font-size:.86rem;height:40px}.switch button:hover{background:var(--mint)}.switch button[aria-pressed=true]{color:var(--white);background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);padding:22px;border-radius:18px;min-width:0}.prices{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;background:var(--pine);color:var(--white);border-radius:18px;padding:20px 26px;margin:16px 0}.prices>div{display:flex;align-items:center;gap:18px}.prices>div:nth-child(2){width:1px;background:#54756a}.prices strong{font:normal 3rem Georgia,serif;color:var(--peach);line-height:1}.prices b{font-size:1.05rem;display:block}.prices small{color:#dae8db;font-size:.87rem}.mini{font-size:.89rem;color:var(--muted)}.mono,code,.leaf,.counter,.values{font:600 .97rem/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.proof{max-width:790px;line-height:1.58}.proof p{margin-bottom:10px}details{margin-top:18px;border-top:1px solid var(--line);padding:16px 0}summary{font-weight:650;cursor:pointer;margin-bottom:12px}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.83rem;color:var(--muted)}.kicker{color:var(--rust)}
+@media(max-width:950px){.setup{grid-template-columns:1fr 1.7fr 1fr}.switch{grid-column:1/-1}.card{padding:17px}.prices{gap:17px;padding:18px}.prices>div{gap:12px}.leaf em{display:none}.prices strong{font-size:2.5rem}.values{font-size:.85rem}}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.prices{gap:12px}.prices>div{align-items:start;flex-direction:column;gap:6px}.prices b{font-size:.96rem}.prices small{display:block;line-height:1.35;margin-top:6px}.setup{gap:10px;grid-template-columns:1fr 1.35fr 1fr}.setup input[type=number],.setup select{padding:6px}.switch button{font-size:.81rem;padding:7px 10px}.leaf em{display:inline}body{padding:14px 16px 30px}header span{display:none}nav{font-size:.88rem}.intro{font-size:.96rem}.setup label{font-size:.82rem}.prices{padding:16px}h1{margin-top:18px}.switch{margin-top:4px}.readout button{min-width:42px}.labels{font-size:.7rem}.leaf{font-size:.91rem}}
+@media(max-width:390px){.leaf em{display:none}header b{font-size:.73rem}.card{padding:14px}.prices strong{font-size:2.2rem}.values{font-size:.79rem}.setup{gap:7px}.prices small{font-size:.78rem}}
+
+[hidden]{display:none!important}.modes{display:inline-flex;align-items:stretch;margin:18px 0 0;background:#e4e9de;border:1px solid var(--line);padding:3px;border-radius:14px}.modes button{border:0;background:transparent;font-weight:650;padding:9px 15px}.modes button[aria-pressed=true]{background:var(--pine);color:var(--white)}h1{margin-top:18px}.setup{grid-template-columns:130px 130px 1fr 1fr;margin:16px 0}.kicker,.status{color:var(--rust)}.signal{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;border-radius:16px;background:var(--pine);color:var(--white);padding:18px 24px;margin:15px 0}.signal .step{color:var(--peach);font:normal 1.7rem Georgia,serif;padding:0 35px}.signal section{min-width:0}.signal b{display:block;font:normal 2.2rem Georgia,serif;color:var(--peach);margin:4px 0;font-variant-numeric:lining-nums tabular-nums}.signal small{color:#d9e5dc}.hint{margin-top:12px;font-size:.91rem}.readings{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tape{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:6px 0 10px}.tape b{text-align:center;font:600 1.02rem/2.2 ui-monospace,monospace;background:#e7ede6;border-radius:5px}.tape b.bonus{background:#c0e6cc;color:#114f3f}.tape b.test{color:#783414;background:#ffdac1;border:1px solid #bd673e}.tape b.faint{background:transparent;border:1px dashed #cad1c3}.badge{display:inline-block;border-radius:7px;padding:4px 9px;background:var(--mint);font-weight:650}.badge.bad{background:#ffdac1;color:#873614}.pad{padding:12px 14px;background:#edf3e9;border-radius:12px;margin-top:14px}.grid{grid-template-columns:1.12fr 1fr}.grid section{min-width:0}#equation,.mono{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.long{font-size:.9rem;overflow-wrap:anywhere}.grid p:last-child{margin-bottom:0}.card .line{font-size:.94rem}.proof p{font-size:.97rem}.note{padding-top:14px;border-top:1px solid var(--line);margin-top:16px}.branches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0 16px}.branches button{padding:8px 4px;font-weight:650}.branches button[aria-pressed=true]{background:var(--pine);color:white}.branches button.good{box-shadow:inset 0 -4px 0 var(--peach);border-color:#a9572d}.read{border-top:1px solid var(--line);padding:13px 0}.read p{font-size:.93rem;color:var(--muted);margin-bottom:0}#high{width:100%}.summary{margin-bottom:18px}.cert{font-variant-numeric:tabular-nums}.mini{line-height:1.5}.proof b{font-weight:680}.switch{display:flex;flex-wrap:wrap}.switch button{height:auto}.small{color:var(--muted);font-size:.89rem;font-weight:500}.highlight{color:var(--rust);font-weight:670}#upper{font-size:.91rem}.detailtext{margin:9px 0 0}footer{margin-top:18px}
+@media(max-width:905px){.setup{grid-template-columns:100px 110px 1fr 1fr;gap:14px}.signal .step{padding:0 12px}.grid{grid-template-columns:1fr 1fr}.card{padding:16px}.tape{gap:2px}.tape b{font-size:.91rem}.card .line{font-size:.87rem}.line{flex-wrap:wrap}header .line{flex-wrap:nowrap}}
+@media(max-width:750px){.setup{grid-template-columns:1fr 1fr;gap:9px 17px}.grid{grid-template-columns:1fr}.signal{padding:15px 14px}.signal b{font-size:1.54rem}.signal .step{padding:0 6px;font-size:1.25rem}.signal section{font-size:.83rem}.signal small{font-size:.74rem}.modes button{font-size:.88rem;padding:9px 12px}.tape b{font-size:.91rem}h1{font-size:2.3rem}.card{padding:16px}.card .line{font-size:.89rem}.signal .long{font-size:.75rem}#presets{gap:6px}.switch button{font-size:.83rem;padding:7px 10px}.branches{gap:4px}.setup input[type=number],.setup select{font-size:1rem}.tape{gap:2px}}
+@media(max-width:370px){.signal{padding:12px 9px}.signal .step{padding:0 3px}.signal b{font-size:1.24rem}.signal section{font-size:.77rem}.signal small{font-size:.72rem}.tape b{font-size:.78rem}.modes button{font-size:.81rem;padding:8px 9px}.card .line{font-size:.84rem}.card{padding:13px}.card .switch button{padding:7px}.line{gap:6px}}
+.branches button{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:1040px){.branches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:580px) and (max-width:750px){.branches{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="line"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M23 13C25 5 33 3 40 6Q35 16 23 13" fill="#29755b"/><path d="M23 16Q23 8 16 5" fill="none" stroke="#164b39" stroke-width="2.5"/><path d="M22 14C4 5-2 30 20 40Q22 41 24 40C46 29 40 5 22 14Z" fill="#ffb98f" stroke="#143e34" stroke-width="2"/><path d="M22 14Q14 25 23 39" stroke="#bc5a30" fill="none" stroke-width="1.6"/></svg><b>CLAIM WINDOW</b><span> / CLEAN PEACHES</span></div><nav><button id="reset">Reset</button></nav></header>
+<main>
+<div class="modes" role="group" aria-label="Choose the experiment">
+<button id="predict" aria-pressed="true" aria-controls="small">Two readings</button>
+<button id="million" aria-pressed="false" aria-controls="long">The million-bit test</button>
+</div>
+<section id="small">
+<h1>Where does the line break?</h1>
+<p class="intro">Count all subsets of at most <i>k</i> changes in <i>n</i> labeled runs. Take two readings an equal step apart. Extend the line through them, then compare the prediction with the real count, bit by bit.</p>
+<div class="setup">
+<label>Swap limit <i>k</i><select id="k"></select></label>
+<label>First run <i>r</i><input id="r" type="number" min="0" max="100000" value="17"></label>
+<label>Step size <output for="a" id="step"></output><input id="a" type="range" min="0" max="7" value="3"></label>
+<label>Steps ahead <output for="t" id="steps"></output><input id="t" type="range" min="0" max="64" value="2"></label>
+</div>
+<div id="presets" class="switch"><button id="p17">Start at 17</button><button id="p42">Start at 42</button><button id="p7">Seven swaps</button><button id="p3">One bit short</button></div>
+<div class="signal" aria-live="polite">
+<section>Run <span id="n0"></span><b id="s0"></b><small>First reading</small></section><div class="step">→</div>
+<section>Run <span id="n1"></span><b id="s1"></b><small>Second reading</small></section><div class="step">→</div>
+<section>Run <span id="nn"></span><b id="sn"></b><small>Actual reading</small></section>
+</div>
+<div class="grid">
+<section class="card"><div class="eyebrow">01 &nbsp; / &nbsp; Compare the bits</div>
+<h2 id="earned"></h2>
+<p class="mini" id="window"></p>
+<div class="readings">
+<div class="line"><b>Line predicts</b><strong id="pred"></strong></div>
+<div class="tape" id="guess"></div>
+<div class="line"><b>Direct count</b><strong id="act"></strong></div>
+<div class="tape" id="real"></div>
+</div>
+<p class="mini">Lean guarantees the green and gray digits. Green marks the two extra digits from cancellation. Peach tests the next digit.</p>
+<p id="went" class="highlight"></p>
+</section>
+<section class="card"><div class="eyebrow">02 &nbsp; / &nbsp; Filter the possibilities</div>
+<h2>Which steps give zero?</h2>
+<p id="question" class="mini"></p>
+<div class="pad"><b id="route"></b><p id="advice" class="detailtext"></p></div>
+<p id="slope" class="mini note"></p>
+<p id="future"></p>
+</section></div>
+<details id="how"><summary>What is actually guaranteed?</summary><div class="proof">
+<p>Let p be the largest power of two no greater than k. Every step here has length Q = p × 2<sup>a</sup>. For any first row and any number of steps t, the last 2a + 2 bits equal those of A + t(B − A), where A and B are the first two counts. No higher precision works on every row, even when the search starts arbitrarily late. For a power-of-two allowance, the next bit at step two always flips.</p>
+<p>A slope with v trailing zeroes, v ≤ 2a, has a second property. After removing the first v shared digits, the remaining reading identifies the low digits of the step number exactly, at every precision. If v is too large the proof of this property no longer applies. Try <b>One bit short</b>.</p>
+<p>In the original problem all larger subsets share one overflow warning. When overflow is possible, it costs another bit precisely when the count is a power of two. A zero reading at limited precision can have many other causes. The search uses it as a filter, then checks the full count.</p>
+</div></details>
+</section>
+<section id="long" hidden>
+<h1>One survivor. One more look.</h1>
+<p class="intro">At sixteen swaps, the warning costs a bit at 33 runs. Any later hit requires at least 1,048,574 trailing zeroes in the count. That leaves 16 possible endings for the run number.</p>
+<div class="signal">
+<section>Full endings<b>16</b><small>19 calculation stages</small></section><div class="step">→</div>
+<section>Rows in view<b>9,376</b><small>586 upper values each</small></section><div class="step">→</div>
+<section>Pass both<b>1</b><small>Before the last test</small></section>
+</div>
+<div class="grid">
+<section class="card">
+<div class="eyebrow">01 &nbsp; / &nbsp; Build a candidate</div>
+<h2>Pick the last four bits</h2>
+<p class="mini">Each choice fixes a distinct ending of 1,048,578 digits. Only the low four digits are shown on the buttons.</p>
+<div id="branches" class="branches" role="group" aria-label="Four-bit branch"></div>
+<label for="high"><b>Upper value</b><output id="hnum" for="high"></output></label>
+<input type="range" min="0" max="585" value="585" id="high">
+<div class="switch"><button id="before">−1</button><button id="after">+1</button><button id="solo">Find the survivor</button></div>
+<div class="pad"><div class="mono" id="eq"></div><p class="mini" id="nsize"></p></div>
+<p class="hint" id="explain"></p>
+</section>
+<section class="card">
+<div class="eyebrow">02 &nbsp; / &nbsp; Ask three questions</div>
+<h2>Does it have to be a power?</h2>
+<div class="read"><div class="line"><b>Trailing zeroes</b><span class="badge">Pass</span></div><p>The calculated ending fixes at least 1,048,574 zeroes in the legal count.</p></div>
+<div class="read"><div class="line"><b>Remainder modulo 131,071</b><span class="badge" id="b17"></span></div><p id="q17"></p></div>
+<div class="read"><div class="line"><b>Remainder modulo 127</b><span class="badge" id="b7"></span></div><p id="q7"></p></div>
+<p id="result" class="highlight"></p>
+</section>
+</div>
+<details><summary>Why does the last reading rule it out?</summary><div class="proof">
+<p>Modulo 2<sup>t</sup> − 1, a power of two repeats every t exponent steps. Modulo 127 it must show one of 1, 2, 4, 8, 16, 32 or 64. The sole candidate that passes the first two tests here gives 17.</p>
+<p>Write the candidate as an ending plus the upper value times 2<sup>1,048,578</sup>. The multiplier has remainder 2 modulo 131,071 and 64 modulo 127. Both moduli are coprime to 1 through 16, so reducing the run count first preserves the required remainder of its legal count.</p>
+<p>Lean proves that below 586 × 2<sup>1,048,578</sup> runs the warning costs a bit only at 33. Larger run counts remain open. This page computes the two small readings from a table of reduced endings in the kit. The proof reconstructs the long endings by repeated lifting.</p>
+</div></details>
+</section>
+</main>
+<footer><span>Claim Window &nbsp; · &nbsp; 22 December 2026</span><span>Local arithmetic &nbsp; / &nbsp; Works offline</span></footer>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const word=(v,d)=>v.toString(2).padStart(d,'0')
+const rows=[[0,1048574,93460,54],[1,1048577,20194,6],[2,1048577,40199,33],[3,1048576,97328,122],[4,1048572,1954,88],[5,1048577,77354,63],[6,1048577,20194,106],[7,1048574,126761,20],[8,1048574,72619,43],[9,1048576,113874,91],[10,1048576,71796,83],[11,1048576,86132,56],[12,1048577,55211,46],[13,1048577,100674,9],[14,1048576,3097,27],[15,1048575,67839,86]]
+const yes=v=>v>0n&&(v&(v-1n))===0n
+const twos=v=>(v&-v).toString(2).length-1
+function count(n,k){
+ let c=1n,y=1n
+ for(let j=1;j<=Math.min(n,k);j++){c=c*BigInt(n+1-j)/BigInt(j);y+=c}
+ return y
+}
+function filter(x,d,w){
+ const v=twos(d), g=Math.min(v,w)
+ if(x%(1n<<BigInt(g)))return {v,live:false}
+ let u=0n
+ for(let j=g;j<w;j++)if((x+u*d)>>BigInt(j)&1n)u+=1n<<BigInt(j-g)
+ return {v,live:true,u:Number(u),rate:2**(w-g)}
+}
+function model(k,r,a,t){
+ const q=2**(Math.floor(Math.log2(k))+a),w=2*a+2,M=1n<<BigInt(w),x=count(r,k),y=count(r+q,k),n=r+q*t,z=count(n,k),f=x+(y-x)*BigInt(t)
+ return {q,w,M,x,y,n,z,f,s:filter(x,y-x,w)}
+}
+function tape(value,w){
+ return word(value,w+1).split('').map((b,i)=>'<b class="'+(i===0?'test':i<3?'bonus':'')+'">'+b+'</b>').join('')
+}
+function refresh(){
+ const k=+el('k').value,r=Math.min(100000,Math.max(0,Math.floor(+el('r').value||0))),a=+el('a').value,t=+el('t').value
+ el('r').value=r
+ const {q,w,M,x,y,n,z,f,s}=model(k,r,a,t),hi=2n*M
+ const update=(id,v)=>el(id).textContent=v
+ update('step',fmt(q));update('steps',t);update('n0',fmt(r));update('n1',fmt(r+q));update('nn',fmt(n))
+ update('s0',fmt(x%M));update('s1',fmt(y%M));update('sn',fmt(z%M))
+ update('earned',w+' guaranteed bits')
+ update('window','The meter above shows '+w+' bits. With one more bit, the inputs read '+fmt(x%hi)+' and '+fmt(y%hi)+'.')
+ update('pred',fmt(f%hi));update('act',fmt(z%hi))
+ el('guess').innerHTML=tape(f%hi,w);el('real').innerHTML=tape(z%hi,w)
+ update('went',t<=1?'This is an input. Try step 2 or later.':f%hi!==z%hi?'The extra bit flips. The last '+w+' digits still agree.':'This time the extra bit matches. The guarantee stops at '+w+'.')
+ update('question','With '+w+' bits visible, a zero reading means the count is a multiple of '+fmt(M)+'.')
+ update('route',!s.live?'No step qualifies.':s.rate===1?'Every step qualifies.':'Step '+fmt(s.u)+', then every '+fmt(s.rate)+' steps.')
+ update('advice',!s.live?'The difference between readings carries factors of two that the first reading lacks.':s.rate===1?'Both readings are already zero at this precision.':('Exactly '+Math.log2(s.rate)+' low step bits are fixed. '+(t%s.rate===s.u?'This step qualifies.':'This step misses.')))
+ update('slope','The slope has '+s.v+' trailing zero'+(s.v===1?'':'es')+'. The stability test allows up to '+(2*a)+'.')
+ update('future',s.v<=2*a?'Stable. Each additional reading bit determines one more step bit.':k===3&&r===1&&a===0?'Steps 0 and 2 give 2 and 26. Even three visible bits cannot tell them apart.':'The stability test leaves finer readings unresolved.')
+}
+function pick(k,r,a,t){for(const [id,v] of Object.entries({k,r,a,t}))el(id).value=v;refresh()}
+for(let i=2;i<=63;i++)el('k').add(new Option(i,i))
+for(const [id,v] of Object.entries({p17:[16,17,3,2],p42:[16,42,4,2],p7:[7,87,5,1],p3:[3,1,0,2]}))el(id).onclick=()=>pick(...v)
+el('k').onchange=el('r').onchange=el('a').oninput=el('t').oninput=refresh
+let branch=13
+function small(i,h,b){
+ const M=2**b-1,r=rows[i][b===17?2:3],offset=b===17?2:64,n=(r+offset*h)%M,y=count(n,16)%BigInt(M)
+ return {n,y:Number(y),ok:yes(y)}
+}
+function renderLong(){
+ const h=+el('high').value
+ el('hnum').textContent=h;el('before').disabled=h===0;el('after').disabled=h===585
+ let passes=0
+ for(const [i,b] of Array.from(el('branches').children).entries()){
+  b.setAttribute('aria-pressed',String(i===branch))
+  const good=small(i,h,17).ok
+  b.classList.toggle('good',good)
+  if(good)passes++
+ }
+ el('eq').textContent='n = ending '+branch+' + '+h+' × 2¹⁰⁴⁸⁵⁷⁸'
+ el('nsize').textContent='The ending uses '+fmt(rows[branch][1]+1)+' significant digits and ends in '+word(branch,4)+'.'
+ el('explain').textContent=passes?'One of the 16 endings passes the second test here. Look for the peach stripe.':'At this upper value, all 16 endings fail the second test.'
+ for(const b of [17,7]){
+  const {n,y,ok}=small(branch,h,b)
+  el('b'+b).textContent=ok?'Pass':'Fail';el('b'+b).classList.toggle('bad',!ok)
+  el('q'+b).textContent='The row reduces to '+fmt(n)+'. Its count gives '+fmt(y)+(ok?', a possible power-of-two remainder.':', impossible for a power of two.')
+ }
+ el('result').textContent=small(branch,h,17).ok?'The first two tests agree. The third catches 17.':'The second test already rules this one out.'
+}
+for(let i=0;i<16;i++){
+ const b=document.createElement('button');b.textContent=word(i,4);b.className='mono'
+ b.onclick=()=>{branch=i;renderLong()};el('branches').appendChild(b)
+}
+el('high').oninput=renderLong
+for(const [id,d] of [['before',-1],['after',1]])el(id).onclick=()=>{el('high').value=+el('high').value+d;renderLong()}
+el('solo').onclick=()=>{branch=13;el('high').value=585;renderLong()}
+function tab(long){
+ el('long').hidden=!long;el('small').hidden=long
+ el('million').setAttribute('aria-pressed',String(long));el('predict').setAttribute('aria-pressed',String(!long))
+}
+el('million').onclick=()=>tab(true);el('predict').onclick=()=>tab(false)
+el('reset').onclick=()=>{pick(16,17,3,2);el('solo').click();tab(false)}
+el('reset').click()
+</script>
+</body>
+</html>

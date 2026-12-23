@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seventeen slots · Claim Window</title>
+<style>
+:root{color-scheme:light;--bg:#faf6ec;--paper:#fffdf7;--fg:#133d37;--mid:#4d6861;--green:#176050;--line:#d0d7c9;--lt:#edf1e3;--hot:#a14017;--glow:#ffb27e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:20px 26px 35px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.number{font:400 1.65rem/1.1 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.7rem,5.7vw,4.55rem);letter-spacing:-.05em}
+h3{font-size:1.35rem}
+header,.line,.group,nav,.intro,.step,.rowpick,.choice,.legend{display:flex;gap:12px;align-items:center}
+header,.intro,.line{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:0 0 14px}
+header,.label,dt{letter-spacing:.12em;text-transform:uppercase;font-weight:740;font-size:.7rem}
+.intro{margin:18px 0;gap:14px}
+.intro p{max-width:466px;font-size:.97rem}
+button{border:1px solid #adbbb3;border-radius:10px;padding:8px 12px;font:inherit;font-weight:650;font-size:.9rem;background:var(--paper);color:var(--fg);cursor:pointer}
+button:hover{background:#ecf2e6}
+button[aria-pressed=true],button.primary{background:var(--fg);color:white;border-color:var(--fg)}
+button.primary:hover{background:#236053}
+button:disabled{opacity:.5;cursor:default}
+input{accent-color:var(--green);min-width:53px;font:inherit;color:var(--fg)}
+:focus-visible{outline:3px solid #de6330;outline-offset:3px}
+.top{padding:12px 0;border-block:1px solid var(--line)}
+nav{gap:5px}
+nav button{min-width:55px}
+.stats{font-size:.95rem}
+.stats strong{color:var(--hot)}
+.split{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:17px;margin:17px 0 22px}
+.pane{padding:20px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.dark{display:flex;flex-direction:column;background:var(--fg);color:white}
+.dark .label{color:#bddece}
+.dark h2{font-size:2.05rem;margin-top:3px}
+.dark p{font-size:.92rem;color:#d5e7dc}
+#cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+#cells button{font-weight:450;padding:8px 3px;background:#214e45;border:1px dashed #87b1a0;border-radius:9px;color:#d5e7dc}
+#cells button:hover{background:#3c6b5e}
+#cells button.selected{background:var(--glow);color:#462516;border:1px solid var(--glow)}
+#cells span{display:block;font:600 1.04rem/1.26 Consolas,monospace}
+#cells small{font-size:.76rem}
+.real{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 13px;border-radius:10px;background:#fff2db;color:var(--fg);font-size:.88rem}
+.seal{height:30px;min-width:30px;display:flex;align-items:center;justify-content:center;background:var(--green);border-radius:50%;font-size:1.2rem;color:white}
+.key{font-size:.85rem;opacity:.98;border-top:1px solid #52796c;margin-top:auto;padding-top:12px}
+.sub{font-size:.89rem;color:var(--mid)}
+#card .label{color:var(--hot)}
+#card h2{margin:5px 0 8px;font-size:1.88rem}
+#candidate{font-size:1.48rem;letter-spacing:-.025em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#bits{display:flex;flex-wrap:wrap;justify-content:end;gap:5px;margin-top:10px;min-height:36px;font-family:Consolas,monospace}
+#bits span{border-radius:5px;background:var(--lt);padding:5px 6px;font-weight:bold;letter-spacing:.05em;font-size:.94rem}
+#bits b{color:var(--hot)}
+#bits .fresh{background:#ffe0c6}
+.binary{background:#fbf6e9;margin:12px 0;padding:14px;border:1px solid #ddd9c5;border-radius:12px}
+.step{margin:8px 0;gap:9px}
+.step button{width:38px;padding:5px 0}
+.step input{width:100%;cursor:pointer}
+output{background:var(--lt);border-radius:5px;padding:2px 8px;font-weight:bold}
+.rowpick{flex-wrap:wrap;gap:7px;margin:11px 0 14px}
+.rowpick button{font-size:.82rem;padding:7px 10px}
+dd,dl{margin:0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+dt{color:var(--mid);margin-bottom:3px;font-size:.65rem}
+dd{font-size:.98rem;font-weight:700;overflow-wrap:anywhere}
+.verdict{background:var(--lt);padding:12px 14px;border-radius:12px;line-height:1.42;font-size:.9rem}
+.verdict b{display:block;font-size:1.04rem;margin-bottom:3px}
+.verdict.hit{background:#ffe2c6}
+.verdict.warn{background:#fceddd}
+.evidence{margin:14px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.evidence p{font-size:.95rem;margin:8px 0}
+#try{margin:12px 0 6px}
+#try button{text-align:left;background:#fdfaf1;border-color:var(--line);flex:1;font-variant-numeric:tabular-nums;line-height:1.55}
+#try button:hover{border-color:var(--hot)}
+#try span{display:block;color:var(--hot)}
+input[type=number]{background:#fffdf5;border-radius:8px;width:94px;padding:6px;border:1px solid var(--line)}
+#kbar{flex:1}
+#other{font-variant-numeric:tabular-nums}
+.bound{margin-top:12px}
+.bound strong{font:400 1.45rem Georgia,serif;color:var(--hot)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px;max-width:81ch;font-size:.95rem}
+code{overflow-wrap:anywhere}
+footer{margin-top:14px;font-size:.8rem;color:var(--mid)}
+@media(max-width:920px){main{padding:18px}.intro p{max-width:none}.split{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.pane{padding:15px}#cells{gap:5px}#cells span{font-size:.92rem}#cells small{font-size:.68rem}}
+@media(max-width:745px){.split,.evidence{grid-template-columns:1fr}.intro{gap:8px}.pane{padding:17px}.dark h2{font-size:1.75rem}#cells span{font-size:1.05rem}.intro p,.stats{font-size:.92rem}.key{line-height:1.4}.evidence{gap:14px}#cells{gap:7px}#cells button{padding:6px 2px}}
+@media(max-width:510px){main{padding:12px}.pane{padding:14px}.intro{margin:12px 0}header,.label{font-size:.63rem;letter-spacing:.09em}#cells{gap:6px;margin:12px 0}#cells span{font-size:.95rem}.group{gap:7px}nav button{min-width:46px}.real{padding:9px}.binary{padding:11px}#bits span{font-size:.9rem;padding:4px 6px}.split{margin:12px 0}.evidence p{font-size:.91rem}#candidate{font-size:1.28rem}.rowpick button{font-size:.78rem;padding:7px}.line{gap:8px}#card h2{font-size:1.65rem}.dark p{font-size:.88rem}.stats{font-size:.87rem}}
+</style></head>
+<body><main><header><div class="group"><svg viewBox="0 0 30 30" width="25" height="25" aria-hidden="true"><path fill="#197061" d="M14 8Q10 1 2 2Q5 10 14 8M15 9Q17 0 26 1Q24 9 15 9"/><path fill="#ee976c" d="M15 10C4 4-4 18 9 27Q15 32 21 27C34 18 26 4 15 10"/><path d="M15 10Q19 17 15 23" fill="none" stroke="#b8582d" stroke-width="1.3"/></svg>Clean Peaches</div><span>Claim Window · 22 Dec 2026</span></header>
+<div class="intro"><h1 id="title">Seventeen slots</h1><p>How often can one shared warning cost an extra bit? The first hit is certain. Every later hit needs its own binary ending. <strong>No two can take the same slot.</strong></p></div>
+<div class="line top"><div class="group"><span class="label">Swap allowance</span><nav aria-label="Swap allowance"><button data-k="16">16</button><button data-k="18">18</button><button data-k="20">20</button></nav></div>
+<div class="stats" id="stats"></div></div>
+<div class="split">
+<section class="pane dark">
+<div class="label">All run counts · proved upper bound</div>
+<h2 id="cap"></h2>
+<div class="real"><span class="seal">✓</span><span id="known"></span></div>
+<div id="cells" role="group" aria-label="Possible endings for an additional hit"></div>
+<p>Each button gives a remainder and its modulus. Select one to follow its low digits.</p>
+<p id="limit" class="key"></p>
+</section>
+<section class="pane" id="card">
+<div class="label">Inspect an ending</div><h2 id="branch"></h2>
+<p class="sub" id="pattern"></p>
+<div class="binary">
+<div class="line"><span class="label">Least matching row</span><span class="sub" id="bitcount"></span></div>
+<div id="candidate"></div>
+<div id="bits" aria-label="Binary input suffix"></div>
+</div>
+<div class="line"><label for="slide"><strong>Extra zero bits required</strong></label><output id="j" for="slide"></output></div>
+<div class="step"><button id="back" aria-label="Require one fewer zero bit">−</button><input type="range" id="slide" min="0" max="96" value="32"><button id="forward" aria-label="Require another zero bit">+</button></div>
+<div class="rowpick"><button id="half">Find halfway</button><button id="move" class="primary">One bit past</button><button id="base">Start at zero</button></div>
+<dl><div><dt>Count must end in</dt><dd id="needed"></dd></div><div><dt>Actual trailing zeros</dt><dd id="actual"></dd></div><div><dt>Odd part of the count</dt><dd id="odd"></dd></div><div><dt>Count length</dt><dd id="length"></dd></div></dl>
+<div class="verdict" role="status" id="verdict"><b id="decision"></b><span id="explain"></span></div>
+<details style="margin-top:12px;padding-bottom:0"><summary>Read the full integer count</summary>
+<p class="sub">The large count below is exact. Its odd part is what remains after removing every factor of two.</p><p><code id="exact"></code></p><p><strong>Odd part</strong> <code id="exactOdd"></code></p></details>
+</section></div>
+<div class="evidence">
+<article><h3>The two that almost passed</h3>
+<p>At twenty swaps, 360 candidate positions face a finite test. Two false rows survive the first remainder test. Choose either to see the exact count behind it.</p>
+<div class="group" id="try"><button data-pick="18">3,014,674<span>64 then 37</span></button><button data-pick="13">131,085<span>16,384 then 0</span></button></div>
+<p class="sub">A power of two stays a power of two modulo 131,071 and modulo 127. Neither 37 nor 0 can pass the second test.</p>
+</article>
+<article><h3>How far does it go?</h3>
+<p>For every allowance k from sixteen up, Lean proves two bounds. The number of rows is unrestricted in both.</p>
+<div class="rowpick" id="tryK"><label class="label" for="k">k</label><input type="number" min="16" max="4096" value="16" id="k"><input type="range" min="16" max="4096" value="16" id="kbar" aria-label="Allowance from 16 to 4096"></div>
+<div id="other" aria-live="polite"></div>
+</article></div>
+<details id="details"><summary>Why does every later hit need a different ending?</summary>
+<p>At k swaps among n labeled runs there are S = Σᵢ₌₀ᵏ C(n,i) legal reports. Each one must identify an exact subset. If there are more than k runs, the warning needs one additional label. A hit occurs exactly when S is a power of two and a violation is possible. At n = 2k + 1, half of all subsets are legal, so the warning costs a bit.</p>
+<p>For the three allowances shown, a finite proof takes care of the early rows. Any remaining hit must belong to one of the listed classes. Two very large hits in a single class must be far apart as ordinary integers and very close when read from their low binary digits.</p>
+<p>A polynomial evaluated at the two rows would then give a nonzero integer divisible by a larger power of two than its own absolute value. One construction rules out nearby pairs and another rules out distant pairs. Their ranges meet. The finite row checks and this size contradiction together bound the whole list.</p></details>
+<details><summary>What changes when I move the slider?</summary>
+<p>Each class has a starting number of low row digits and a starting number of required count zeros. Each extra zero determines one further digit of the row. The reader tests the current representative, keeping it or adding the next power of two. The least representative may be a real hit or a failed candidate. Passing this short test never establishes what happens beyond the checked interval.</p>
+<p>A large enough hit must fit the displayed digits. Every later row sharing those digits differs by a multiple of the displayed input period. A power-of-two count has odd part 1. A trailing run of zero bits alone cannot certify that.</p></details>
+<details><summary>What did Lean check?</summary>
+<p>Lean proved upper bounds on the actual sets of hits, the two universal thresholds, and uniqueness within each displayed ending for any additional hit. The data for the sample rows come from exact integer calculations. The visual presentation is tested separately.</p>
+<p>In the threshold formulas let c = k(⌊log₂ k⌋ + 2). The earlier threshold exponent is 33k(c + k). The later one is 8((13k + 1)(c + 2) + 2). The coefficient 33 is optimal for the first set of sufficient inequalities. The hit bounds themselves need not be sharp.</p></details>
+<footer>Hearthline for Chris Pang · Offline · No stored data · An open slot records a possibility, never a predicted hit.</footer>
+</main><script>
+'use strict'
+const seeds={"16":[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[7,0,0],[8,0,0],[9,0,0],[10,0,0],[11,0,0],[12,0,0],[13,0,0],[14,0,0],[15,0,0]],"18":[[0,0,0],[17,1,2],[18,2,4],[3,0,0],[4,0,0],[37,6,12],[933,6,12],[6,1,2],[7,0,0],[8,0,0],[9,1,2],[10,3,6],[26,3,6],[11,0,0],[12,0,0],[13,2,4],[14,1,2],[15,0,0]],"20":[[0,0,0],[17,1,2],[18,5,10],[146,5,10],[35,2,4],[19,2,4],[4,2,4],[20,2,4],[5,0,0],[6,0,0],[7,0,0],[8,0,0],[9,3,6],[41,3,6],[10,1,2],[11,1,2],[12,1,2],[13,0,0],[14,0,0],[15,0,0]]}
+const heads={16:"Seventeen slots",18:"Nineteen slots",20:"Twenty-one slots"}
+const exponents={16:1048572,18:1048578,20:262146}
+const el=id=>document.getElementById(id)
+const say=(id,t)=>{el(id).textContent=t}
+const fmt=v=>v.toLocaleString('en-US')
+const pow=h=>1n<<BigInt(h)
+let k=16, index=1, j=32
+function count(n,k){
+ let term=1n,total=1n
+ for(let i=1n;i<=BigInt(k)&&i<=n;i++){term=term*(n+1n-i)/i;total+=term}
+ return total
+}
+function measure(k,index,j){
+ const [r,a,v]=seeds[k][index]
+ let n=BigInt(r)
+ for(let t=0;t<j;t++)if(count(n,k)&pow(v+t))n+=pow(4+a+t)
+ const c=count(n,k),z=(c&-c).toString(2).length-1,odd=c>>BigInt(z)
+ return {r,a,v,n,c,z,odd,width:4+a+j,valid:n>k&&odd===1n}
+}
+function limits(k){
+ const cost=k*(Math.floor(Math.log2(k))+2)
+ return [33*k*(cost+k),8*((13*k+1)*(cost+2)+2)]
+}
+function levels(t){
+ const n=Math.max(16,Math.min(4096,Math.floor(t||16)))
+ const [a,b]=limits(n)
+ el('k').value=n
+ el('kbar').value=n
+ el('other').innerHTML='<div class="bound">From 2<sup>'+fmt(a)+'</sup> runs onward, at most <strong>'+fmt(n*2)+'</strong> hits.</div><div class="bound">From 2<sup>'+fmt(b)+'</sup> onward, at most <strong>'+fmt(n)+'</strong> hits.</div>'
+}
+function primeIndex(t){return seeds[t].findIndex(([r,a])=>(2*t+1)%(2**(4+a))===r)}
+function setK(t){k=t;levels(t);half(0)}
+function half(d){index=primeIndex(k);j=2*k-seeds[k][index][2]+d;draw()}
+function pick(r){k=20;levels(k);index=seeds[k].findIndex(c=>c[0]===r);j=14;draw();el('card').scrollIntoView({block:'nearest'})}
+function go(v){j=Math.max(0,Math.min(96,v));draw()}
+function draw(){
+ const current=el('cells').contains(document.activeElement)
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===k)))
+ const halfRow=2*k+1
+ const {r,a,v,n,c,z,odd,width,valid}=measure(k,index,j)
+ const later=n>k, check=exponents[k]
+ say('title',heads[k]);say('cap','1 known + at most '+k+' more')
+ el('stats').innerHTML='Only <strong>'+halfRow+'</strong> rings below 2<sup>'+fmt(check)+'</sup> runs.'
+ el('known').innerHTML='<strong>Row '+halfRow+' · confirmed</strong><br>2<sup>'+2*k+'</sup> legal reports. Width rises from '+2*k+' to '+(2*k+1)+' bits.'
+ el('cells').innerHTML=seeds[k].map(([s,w],i)=>'<button data-i="'+i+'" aria-pressed="'+(i===index)+'" class="'+(i===index?'selected':'')+'" aria-label="Remainder '+s+' modulo '+(2**(4+w))+'"><span>'+s+'</span><small>mod '+2**(4+w)+'</small></button>').join('')
+ if(current)el('cells').querySelector('[data-i="'+index+'"]').focus({preventScroll:true})
+ say('limit','Each dashed slot holds at most one later hit. The highlighted slot shows your selection. All '+k+' could be empty.')
+ say('branch','n ≡ '+r+' (mod '+2**(4+a)+')')
+ say('pattern','Start with '+(4+a)+' low digits of the row. The legal count must be divisible by 2 raised to the power '+(v+j)+'.')
+ say('j',j);el('slide').value=j
+ el('back').disabled=j===0;el('forward').disabled=j===96
+ say('candidate',fmt(n));say('bitcount',width+' bits')
+ const binary=n.toString(2).padStart(width,'0')
+ let parts=[]
+ for(let i=0;i<width;i++){
+   if(!i||(width-i)%4===0)parts.push('')
+   parts[parts.length-1]+=i>=j?'<b>'+binary[i]+'</b>':binary[i]
+ }
+ el('bits').innerHTML=parts.map((p,i)=>'<span'+(!i&&j?' class="fresh"':'')+'>'+p+'</span>').join('')
+ say('needed',v+j+' zero'+(v+j===1?'':'s'));say('actual',z)
+ const tail=odd.toString()
+ say('odd',tail.length<=15?fmt(odd):tail.slice(0,5)+'…'+tail.slice(-5))
+ el('odd').title=tail
+ say('length',fmt(c.toString(2).length)+' bits')
+ el('length').title=c.toString()
+ say('exact',c.toString());say('exactOdd',odd.toString())
+ el('verdict').className='verdict'+(valid?' hit':later?' warn':'')
+ say('decision',valid?'The warning costs one bit.':later?'The count has an odd factor.':'Overflow is impossible.')
+ let note=valid?(v+j===z?'This is the halfway hit. The next required zero will change the row.':'This is the halfway hit. It can supply '+(z-v-j)+' more zero bits before the row must change.'):!later?'Every subset is legal here. A shared warning has no job yet.':'This row passes the low-digit test but its count is not a power of two.'
+ if(later&&!valid&&k===20&&(n===3014674n||n===131085n))note='The full count gives '+fmt(c%131071n)+' modulo 131,071, then '+fmt(c%127n)+' modulo 127. The first test passes. The second excludes this row.'
+ say('explain',note)
+}
+el('half').onclick=()=>half(0)
+el('move').onclick=()=>half(1)
+el('base').onclick=()=>go(0)
+el('slide').oninput=e=>go(+e.target.value)
+el('forward').onclick=()=>go(j+1)
+el('back').onclick=()=>go(j-1)
+el('kbar').oninput=e=>levels(+e.target.value)
+el('k').onchange=e=>levels(+e.target.value)
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')?.dataset
+ if(!b)return
+ if(b.k!==undefined)setK(+b.k)
+ if(b.i!==undefined){index=+b.i;draw()}
+ if(b.pick!==undefined)pick(+b.pick)
+})
+el('cells').onkeydown=e=>{
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key]
+ if(!d)return
+ e.preventDefault()
+ index=(index+d+k)%k
+ draw()
+}
+setK(16)
+</script></body></html>

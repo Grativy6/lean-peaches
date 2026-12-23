@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Four times the LCM · Claim Window</title>
+<style>
+:root{--pine:#143e34;--green:#226653;--mint:#ddeddf;--line:#c9d6c9;--cream:#f7f5eb;--white:#fffef9;--peach:#ffb98f;--rust:#923b1c;--muted:#49665d}
+*{box-sizing:border-box}html{background:var(--cream);color:var(--pine);font:16px/1.45 system-ui,sans-serif}body{max-width:1130px;margin:auto;padding:24px 34px 40px}button,select,input{color:inherit;font:inherit;accent-color:var(--green)}button,select,input[type=number]{background:var(--white);border:1px solid #98b0a4;border-radius:9px;padding:7px 12px}button,select{cursor:pointer}button:hover{background:var(--mint);border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c94d16;outline-offset:3px}button:disabled{opacity:.45;cursor:default}header,nav,.line,.switch,.leaf,.labels,.readout{display:flex;align-items:center;gap:10px}header,.line,.labels{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid var(--line)}nav,.switch{flex-wrap:wrap}header svg{width:37px;height:37px}header b{letter-spacing:.11em;font-size:.82rem}header span,.kicker,.labels,.eyebrow{font-size:.74rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase}header span,.eyebrow,.labels{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;margin:0;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,4.4vw,3.7rem);margin:22px 0 10px}h2{font-size:1.8rem;margin:3px 0 13px}p{margin:6px 0 13px}.intro{max-width:810px;color:var(--muted);font-size:1.03rem}.setup{display:grid;grid-template-columns:150px minmax(140px,1fr) 135px auto;gap:18px;margin:20px 0;align-items:end}.setup label{font-weight:650;font-size:.9rem;display:block}.setup input,.setup select{display:block;margin-top:6px;width:100%;height:40px}.setup input[type=range]{margin-left:0}output{float:right;font:700 1.05rem ui-monospace,monospace}.switch{gap:6px}.switch button{background:transparent;font-weight:620;border-radius:30px;font-size:.86rem;height:40px}.switch button:hover{background:var(--mint)}.switch button[aria-pressed=true]{color:var(--white);background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);padding:22px;border-radius:18px;min-width:0}.prices{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;background:var(--pine);color:var(--white);border-radius:18px;padding:20px 26px;margin:16px 0}.prices>div{display:flex;align-items:center;gap:18px}.prices>div:nth-child(2){width:1px;background:#54756a}.prices strong{font:normal 3rem Georgia,serif;color:var(--peach);line-height:1}.prices b{font-size:1.05rem;display:block}.prices small{color:#dae8db;font-size:.87rem}.mini{font-size:.89rem;color:var(--muted)}.mono,code,.leaf,.counter,.values{font:600 .97rem/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.proof{max-width:790px;line-height:1.58}.proof p{margin-bottom:10px}details{margin-top:18px;border-top:1px solid var(--line);padding:16px 0}summary{font-weight:650;cursor:pointer;margin-bottom:12px}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.83rem;color:var(--muted)}.kicker{color:var(--rust)}
+@media(max-width:950px){.setup{grid-template-columns:1fr 1.7fr 1fr}.switch{grid-column:1/-1}.card{padding:17px}.prices{gap:17px;padding:18px}.prices>div{gap:12px}.leaf em{display:none}.prices strong{font-size:2.5rem}.values{font-size:.85rem}}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.prices{gap:12px}.prices>div{align-items:start;flex-direction:column;gap:6px}.prices b{font-size:.96rem}.prices small{display:block;line-height:1.35;margin-top:6px}.setup{gap:10px;grid-template-columns:1fr 1.35fr 1fr}.setup input[type=number],.setup select{padding:6px}.switch button{font-size:.81rem;padding:7px 10px}.leaf em{display:inline}body{padding:14px 16px 30px}header span{display:none}nav{font-size:.88rem}.intro{font-size:.96rem}.setup label{font-size:.82rem}.prices{padding:16px}h1{margin-top:18px}.switch{margin-top:4px}.readout button{min-width:42px}.labels{font-size:.7rem}.leaf{font-size:.91rem}}
+@media(max-width:390px){.leaf em{display:none}header b{font-size:.73rem}.card{padding:14px}.prices strong{font-size:2.2rem}.values{font-size:.79rem}.setup{gap:7px}.prices small{font-size:.78rem}}
+
+.setup{grid-template-columns:minmax(160px,2fr) minmax(120px,1fr) auto}.prices{grid-template-columns:1fr auto 1fr}.prices strong{font-size:clamp(2rem,3.9vw,2.8rem)}.field{border-bottom:1px solid var(--line);padding:10px 0 12px}.field:last-of-type{border:0}.mono,.wide,#fraction{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.wide{font:600 1rem/1.5 ui-monospace,Consolas,monospace;margin-top:6px}.kicker{color:var(--rust)}.band{display:flex;gap:4px;margin:12px 0}.block{flex:1;position:relative;height:28px;border-radius:3px;background:var(--mint);border:1px solid #9fcab5}.block.carry{background:var(--green);border-color:var(--green)}.block.gone{background:repeating-linear-gradient(-45deg,#ffdec6 0 5px,#f8b484 5px 7px);border-color:#eda36b}.block.blank{background:#f2f3ed;border:1px dashed #becbc3}.block.pin{outline:2px solid var(--rust);outline-offset:1px}.block.pin:after{content:'▲';font-size:11px;position:absolute;top:31px;left:50%;transform:translateX(-50%);color:var(--rust)}
+.selected{padding:14px 16px;background:var(--mint);border-radius:10px;margin:15px 0 10px}.selected.warn{background:#ffebdc}.selected p{margin-bottom:0}#mark{font:normal 1.36rem/1.2 Georgia,serif}#filter{font-weight:600}#exact{color:var(--muted)}.switch{gap:7px}.switch button{font-size:.86rem;height:auto}.card .switch{margin:10px 0 14px}.ruler{padding:10px 0 16px}.ruler .line{margin-top:8px}.ruler .line,.selected p{font-size:.91rem}#why{max-width:100%}.smallnum{font-weight:bold;color:var(--rust)}.collapse{border:0;margin:8px 0 0;padding:6px 0}.collapse summary{font-size:.88rem;margin:0}.collapse .wide{max-height:150px;overflow:auto}.dot{display:inline-block;width:12px;height:12px;background:var(--green);border-radius:4px}
+@media(max-width:950px){.setup{grid-template-columns:1fr 1fr}.switch{grid-column:1/-1}.card .switch button{padding:6px 9px}}
+@media(max-width:750px){.setup{gap:12px}.line{gap:6px}.band{gap:3px}.prices strong{font-size:2.2rem}.wide{font-size:.93rem}.prices>div{flex-direction:column}.ruler .line{font-size:.84rem}.block{height:23px}.block.pin:after{top:26px}.selected{padding:12px}.switch button{font-size:.83rem}.mini{font-size:.89rem}.setup input[type=number]{font-size:1rem}.ruler{padding-bottom:8px}.card .switch{margin-top:14px}}
+</style>
+</head>
+<body>
+<header><div class="line"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M23 13C25 5 33 3 40 6Q35 16 23 13" fill="#29755b"/><path d="M23 16Q23 8 16 5" fill="none" stroke="#164b39" stroke-width="2.5"/><path d="M22 14C4 5-2 30 20 40Q22 41 24 40C46 29 40 5 22 14Z" fill="#ffb98f" stroke="#143e34" stroke-width="2"/><path d="M22 14Q14 25 23 39" stroke="#bc5a30" fill="none" stroke-width="1.6"/></svg><b>CLAIM WINDOW</b><span> / CLEAN PEACHES</span></div><nav><a href="#why">How it works</a><button id="reset">Reset</button></nav></header>
+<main>
+<h1>Four times the LCM</h1>
+<p class="intro">How far must we look for a second hit? Pick an odd swap limit. A hit means one shared overflow warning takes an extra bit. Count the factors of two in the number of runs plus one.</p>
+<div class="setup">
+<label>Odd swap limit <output id="out" for="k"></output><input id="k" type="range" min="3" max="255" step="2" value="31"></label>
+<label>Runs<input id="n" type="number" min="0" max="1000000" step="1" value="63"></label>
+<div class="switch"><button id="seven">7 swaps</button><button id="off">11 swaps</button><button id="best">23 runs</button><button id="large">255 swaps</button></div>
+</div>
+<div class="prices" aria-live="polite">
+<div><strong id="factor"></strong><div><b id="label"></b><small id="case"></small></div></div>
+<div></div>
+<div><strong id="saved"></strong><div><b id="ratio"></b><small id="delta"></small></div></div>
+</div>
+<div class="grid">
+<section class="card"><div class="eyebrow">01 &nbsp; / &nbsp; Compare cutoffs</div>
+<h2>How many twos survive?</h2>
+<p id="word" class="mini"></p>
+<div class="ruler">
+<div class="line"><b>Earlier rule</b><span id="from"></span></div>
+<div class="band" id="old"></div>
+<div class="line"><b>New rule</b><span id="to"></span></div>
+<div class="band" id="now"></div>
+</div>
+<p class="mini" id="hint"></p>
+<div class="field"><div class="kicker">New divisor</div><div class="wide" id="cap"></div></div>
+<p class="mini" id="limit"></p>
+<details class="collapse"><summary>Inspect the earlier divisor</summary><div class="wide" id="previous"></div><div id="fraction" class="mini"></div></details>
+</section>
+<section class="card"><div class="eyebrow">02 &nbsp; / &nbsp; Check a row</div>
+<h2 id="rowTitle"></h2>
+<div class="switch"><button id="half">Halfway hit</button><button id="high">One more two</button><button id="later">Next row</button></div>
+<div id="probe" class="wide"></div>
+<p class="mini" id="filter"></p>
+<div class="selected" id="verdict"><strong id="mark"></strong><p id="explain"></p></div>
+<p class="mini" id="exact"></p>
+<details class="collapse"><summary>Inspect the legal count</summary><div class="wide" id="count"></div></details>
+</section>
+</div>
+<details id="why"><summary>Why four? Why 23?</summary>
+<div class="proof">
+<p>Each changed position has a label. A report must name every subset with at most <i>k</i> changes and give all larger subsets one shared warning. The warning needs another bit exactly when overflow is possible and the number of legal subsets is a power of two.</p>
+<p>Let L be the least common multiple of 1 through <i>k</i>, the smallest positive integer they all divide. For odd <i>k</i> at least three, a hit requires <i>n</i> + 1 to divide L. When the binary spelling of <i>k</i> consists entirely of ones, use 4L instead. Every such allowance really needs those two extra factors of two. At the halfway hit, <i>n</i> + 1 is itself a power of two four times the largest one in L.</p>
+<p>The stronger calculation groups odd binomial terms in blocks. Write <i>t</i> for the number of trailing zeroes in (<i>k</i> + 1) / 2 and <i>u</i> for those in <i>n</i> + 1. If 2<sup>u</sup> exceeds <i>k</i> and <i>u</i> ≥ <i>t</i> + 3, the count has exactly <i>u</i> + 2<i>t</i> trailing zeroes. Its size then rules out a pure power at any possible hit.</p>
+<p>There is also a simpler ceiling. Every hit satisfies 8(<i>n</i> + 1) ≤ 3 × 4<sup>k</sup>. Try 23 runs with three swaps. The two sides both equal 192. No smaller constant works across all the odd allowances here.</p>
+<p>The formal results apply to unbounded integers. This offline calculator displays odd limits from 3 to 255 and 0 to 1,000,000 runs. The full legal count uses exact integer arithmetic, even when the filter already rules the run out.</p>
+</div>
+</details>
+</main><footer><span>Odd blocks &nbsp; · &nbsp; 22 December 2026</span><span>Local arithmetic &nbsp; / &nbsp; Works offline</span></footer>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), fmt=v=>v.toLocaleString('en-US')
+function gcd(a,b){while(b){const r=a%b;a=b;b=r}return a}
+function tz(x){if(x<=0n)throw Error('positive integer required');return (x&-x).toString(2).length-1}
+function bounds(k){
+ let C=1n,L=1n
+ for(let i=1n;i<=BigInt(k);i++){L=L/gcd(L,i)*i;if(i%2n)C=C/gcd(C,i)*i}
+ let H=0n
+ for(let i=1n;i<=BigInt(k);i+=2n)H+=C/i
+ const t=tz(BigInt(k+1)/2n),l=Math.floor(Math.log2(k)),old=l+tz(H),d=Math.max(l,t+2)
+ const factor=(k&(k+1))===0?4:1,cap=L*BigInt(factor),previous=C<<BigInt(old)
+ return {k,L,C,t,l,old,d,cap,previous,factor}
+}
+function inspect(x,n){
+ const N=BigInt(n+1),u=tz(N),k=x.k
+ let c=1n,s=1n
+ for(let j=1;j<=Math.min(n,k);j++){c=c*BigInt(n+1-j)/BigInt(j);s+=c}
+ const a=(s-1n).toString(2).length,h=n>k&&(s&(s-1n))===0n,valid=x.cap%N===0n
+ const apply=2**u>k&&u>=x.t+3
+ return {s,u,N,valid,apply,a,h,v:tz(s),power:u+2*x.t}
+}
+function band(length,total,style,mark){
+ return Array.from({length:total},(_,i)=>'<span class="block '+(i>=length?'blank':style(i))+(i+1===mark?' pin':'')+'"></span>').join('')
+}
+function update(){
+ const k=+el('k').value,n=Math.max(0,Math.min(1000000,Math.floor(+el('n').value||0)))
+ el('n').value=n;el('out').textContent=k
+ const x=bounds(k),{s,u,N,valid,apply,a,h,v,power}=inspect(x,n),diff=x.old-x.d
+ el('factor').textContent=x.factor+'×'
+ el('label').textContent='the LCM through '+k
+ el('case').textContent=x.factor===4?'An all-ones limit needs two extra twos.':'The ordinary LCM already suffices.'
+ el('saved').textContent=fmt(2**diff)+'×'
+ el('ratio').textContent=diff?'smaller divisor':'same divisor'
+ el('delta').textContent=diff?diff+' factors of two removed.':'No removable power of two here.'
+ el('word').textContent='The limit '+k+' is '+k.toString(2)+' in binary. Each tile contributes a factor of two. Stripes show what the new rule lets us remove.'
+ el('from').textContent=x.old+' twos';el('to').textContent=x.d+' twos'
+ el('old').innerHTML=band(x.old,x.old,i=>i>=x.d?'gone':'',-1)
+ el('now').innerHTML=band(x.d,x.old,()=>'carry',u)
+ el('hint').textContent='At '+fmt(n)+' runs, the successor has '+u+' trailing binary zero'+(u===1?'':'es')+'. '+(u>x.d?'Too many to be a hit.':'Check the odd factors too.')
+ el('cap').textContent=fmt(x.cap)
+ el('limit').textContent='For a hit at n runs, n + 1 must divide this number. We can stop before n reaches it.'
+ el('previous').textContent=fmt(x.previous)
+ el('fraction').textContent='Both have the same odd part, '+fmt(x.C)+'.'
+ el('rowTitle').textContent=fmt(n)+' runs'
+ el('later').disabled=n>=1000000
+ el('probe').textContent=fmt(N)+' = 2^'+u+' × '+fmt(N>>BigInt(u))
+ el('filter').textContent=valid?'Passes the divisor test. The full count decides.':u>x.d?'Ruled out by the number of twos.':'Ruled out by an odd factor.'
+ el('verdict').classList.toggle('warn',h)
+ el('mark').textContent=n<=k?'No overflow is possible':h?'The warning costs one bit':'The warning fits'
+ el('explain').textContent=h?'All codes of width '+fmt(a)+' are occupied. The extra reply takes the width to '+fmt(a+1)+' bits.':n<=k?'The allowance covers every subset.':'The count leaves space for another reply at '+fmt(a)+' bits.'
+ el('exact').textContent=(apply?'The block formula predicts '+power+' trailing zeroes. ':'This row falls outside the formula’s range. ')+'Direct counting gives '+v+' trailing zero'+(v===1?'':'es')+'. '+(8n*N===3n*4n**BigInt(k)?'This row meets the universal ceiling exactly.':'')
+ el('count').textContent=fmt(s)
+}
+function choose(k,n){el('k').value=k;el('n').value=n;update()}
+el('k').oninput=()=>choose(+el('k').value,2*(+el('k').value)+1)
+el('n').onchange=update
+el('half').onclick=()=>choose(+el('k').value,2*(+el('k').value)+1)
+el('high').onclick=()=>{const k=+el('k').value;choose(k,2**(bounds(k).d+1)-1)}
+el('later').onclick=()=>choose(+el('k').value,+el('n').value+1)
+for(const [id,k,n] of [['reset',31,63],['best',3,23],['large',255,511],['seven',7,15],['off',11,23]])el(id).onclick=()=>choose(k,n)
+update()
+</script>
+</body>
+</html>

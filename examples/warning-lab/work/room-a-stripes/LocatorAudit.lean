@@ -1,0 +1,47 @@
+import FirstGap
+import AddressShare
+
+#print axioms Stripes.Locator.translate
+#print axioms Stripes.Locator.subtract_shift
+#print axioms Stripes.Locator.negative_price
+#print axioms Stripes.Locator.regular_bound
+#print axioms Stripes.Locator.difference_eq
+#print axioms Stripes.Locator.regular_change
+#print axioms Stripes.Locator.special_change
+#print axioms Stripes.Locator.missing_term
+#print axioms Stripes.Locator.separated
+#print axioms Stripes.Locator.read_length
+#print axioms Stripes.Locator.locate
+#print axioms Stripes.Locator.unique
+#print axioms Stripes.Locator.necessary
+#print axioms Stripes.Locator.family_limit
+#print axioms Stripes.Locator.at_offset
+#print axioms Stripes.Locator.alternate_zero
+#print axioms Stripes.Locator.alternate_next
+#print axioms Stripes.Locator.positive_next
+#print axioms Stripes.Locator.interchange
+#print axioms Stripes.Locator.sum_pos
+#print axioms Stripes.Locator.nonzero
+#print axioms Stripes.Locator.gap_price
+#print axioms Stripes.Locator.offset_price
+#print axioms Stripes.Locator.integral
+#print axioms Stripes.Locator.shape
+#print axioms Stripes.Locator.positive_order
+#print axioms Stripes.Locator.entry_iff
+#print axioms Stripes.Locator.exact_loss
+#print axioms Stripes.Locator.anywhere
+#print axioms Stripes.Locator.lower_bound
+#print axioms Stripes.Locator.three_terms
+#print axioms Stripes.Locator.unit_three
+#print axioms Stripes.Locator.three_price
+#print axioms Stripes.Locator.first_gap
+#print axioms Stripes.Locator.exact_gap
+#print axioms Stripes.Locator.selected_iff
+#print axioms Stripes.Locator.same_place
+#print axioms Stripes.Locator.word_iff
+#print axioms Stripes.Locator.coarse_words
+#print axioms Stripes.Locator.roster
+#print axioms Stripes.Locator.assigned_count
+#print axioms Stripes.Locator.lengths
+#print axioms Stripes.Locator.chose_place
+#print axioms Stripes.Locator.distinct_words

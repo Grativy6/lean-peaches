@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Only twenty-seven · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9;--dim:#496457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.hero strong,.fig strong{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.09}
+h1{font-size:clamp(40px,6.2vw,76px);margin:8px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(28px,3vw,38px);margin:6px 0 10px}
+nav,nav div,.brand,.row,.controls,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.meta{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:17px 2px;gap:12px}
+nav a{color:var(--green);font-weight:600;text-underline-offset:4px;font-size:14px}
+.brand{font-size:23px;font-weight:bold;gap:8px}
+.grid,.hero,.figs{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.grid>* , .hero>*, .figs>*{min-width:0}
+.hero{grid-template-columns:1.55fr 1fr;padding:30px 0 14px}
+.hero p{font-size:17px;max-width:59ch}
+.hero aside{border-radius:16px;background:var(--ink);color:var(--white);padding:23px}
+.hero strong{font-size:clamp(26px,3.4vw,39px);display:block;color:var(--peach);margin:8px 0 12px}
+section,details{border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,27px);background:var(--white);margin:14px 0}
+small,.eyebrow,.fig span{font:680 12px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase}
+.note,footer{color:var(--dim);font-size:14px}
+p+p{margin-top:9px}
+button,select{border:1px solid #9aaea3;border-radius:8px;background:var(--white);color:var(--ink);font:620 14px system-ui;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ec;border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b54b1d;outline-offset:3px}
+#lab{background:#eff4ec;padding:20px;border-radius:14px}
+#bits{width:100%;margin:16px 0;accent-color:var(--green);cursor:pointer}
+#lab .meta{font-size:14px;font-weight:620;gap:6px}
+#lab h3{font-size:19px;letter-spacing:-.02em;margin:0 0 14px}
+.bitrow{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:5px 0 12px}
+.bitrow span{text-align:center;background:white;color:var(--green);font:bold 17px/2.25 ui-monospace,monospace;border-radius:5px}
+.bitrow .off{background:#d6dfd3;color:#6b796c}
+.bitrow .one{background:var(--peach);color:#5b2a10}
+#result{min-height:3.1em;display:block;font-size:15px;margin-top:12px}
+.controls{gap:8px;margin:15px 0}
+#proof{scroll-margin-top:14px}
+summary{font-weight:680;cursor:pointer}
+details p{margin-top:12px;max-width:86ch}
+.mini{display:flex;align-items:flex-end;gap:5px;height:100px;margin:16px 0 0}
+.mini button{min-height:0;height:100%;width:100%;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;border:0;padding:0 0 3px;background:none;gap:2px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.mini button i{width:100%;background:#a1ccba;border-radius:4px 4px 0 0}
+.mini button[aria-pressed=true] i,.mini button:hover i{background:var(--green)}
+.mini button[aria-pressed=true]{color:var(--green);font-weight:800;background:#e9f2e8}
+#choices{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:20px 0}
+#choices button{font-size:16px;font-variant-numeric:tabular-nums}
+.figs{grid-template-columns:1.2fr .9fr .85fr;gap:12px;align-items:stretch}
+.fig{padding:18px;border-radius:12px;background:#edf3ea;display:flex;flex-direction:column;gap:7px}
+.fig strong{font-size:clamp(20px,2.8vw,34px);overflow-wrap:anywhere}
+#bound{font-size:clamp(18px,2.1vw,28px)}
+.fig.hit{background:var(--ink);color:white}.hit strong{color:var(--peach)}
+#scope{margin:14px 0 0}
+footer{padding:10px 1px 28px}
+@media(max-width:830px){.hero,.grid,.figs{grid-template-columns:1fr}.hero{gap:15px;padding:22px 0 6px}.hero aside{padding:16px 18px}.fig{padding:14px}.fig strong{font-size:28px}#bound{font-size:22px}#choices{grid-template-columns:repeat(5,1fr)}.figs{gap:7px}}
+@media(max-width:470px){#lab{padding:14px 10px}.bitrow{gap:2px}.bitrow span{font-size:14px}.controls{gap:5px}.controls button{padding:7px;font-size:13px}.mini{gap:2px}#choices button{padding:7px 4px}.hero p{font-size:16px}#result{min-height:4.7em}small{font-size:11px}}
+</style>
+<body><main>
+<nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad512a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</div>
+<div><a href="#proof">Why it works</a><a href="#range">How high?</a></div></nav>
+<header class="hero"><div>
+<small>CLEAN PEACHES &nbsp; / &nbsp; Thirteen swaps</small>
+<h1>Only <em>twenty-seven.</em></h1>
+<p>Name every changed run, up to thirteen. If a fourteenth changes, send one warning. Only at 27 runs does that warning need another bit.</p></div>
+<aside><small>27 labeled runs &nbsp; · &nbsp; 1 warning</small><strong>26 bits → 27 bits</strong>
+All 67,108,864 legal answers fill the 26-bit space. The warning adds one more answer.</aside></header>
+<section class="grid" id="precision">
+<div><small>01 &nbsp; / &nbsp; The last two</small>
+<h2>Can you tell them apart?</h2>
+<p>The proof narrows infinitely many run counts to 171 candidates. Read the legal counts from the right. At eleven bits, even 5,147 runs can look like 27.</p>
+<div class="controls"><button id="reset">Show 11 bits</button><button class="primary" id="reveal">Reveal bit 12</button></div>
+<p class="note">Each bar shows how many candidates still match. Pick a bar to change the number of visible bits.</p>
+<div class="mini" id="bars" role="group" aria-label="Candidates remaining by visible low bits"></div>
+</div>
+<div id="lab">
+<div class="row"><label for="bits" class="eyebrow">Visible low bits</label><b id="mark"></b></div>
+<input id="bits" type="range" min="0" max="13" value="11" step="1">
+<h3 id="remaining"></h3>
+<div class="meta"><span>27 runs</span><span id="v27"></span></div><div class="bitrow" id="a" aria-hidden="true"></div>
+<div class="meta"><span>5,147 runs</span><span id="v5147"></span></div><div class="bitrow" id="b" aria-hidden="true"></div>
+<output id="result" aria-live="polite"></output>
+</div>
+</section>
+<details id="proof"><summary>How can 171 checks cover every run count?</summary>
+<p>Pair each subset of 27 runs with its complement. Exactly one member of each pair contains at most thirteen changes. Half of 2²⁷ is 2²⁶, so every 26-bit label is occupied.</p>
+<p>At other run counts the question is whether a violation is possible and the legal count is a power of two. Any hit must have at least 27 runs. Pair adjacent binomial coefficients and the odd denominators are 1, 3, 5, 7, 9, 11 and 13. Their least common multiple is 45,045. The earlier bound on factors of two allows a multiplier of 8.</p>
+<p>Thus n + 1 must divide 360,360. Just 171 divisors are at least 28. Every possible hit needs at least 26 trailing zero bits in its legal count. Twelve already isolate 27. That is the precision of this count test. The actual guarded message still needs 27 bits.</p></details>
+<section id="range">
+<small>02 &nbsp; / &nbsp; The odd limits</small>
+<h2>How high does it go?</h2>
+<p>Pick an odd swap allowance. This page rebuilds the divisor list and tests the exact legal counts offline. Try 3 for a surprise.</p>
+<div id="choices" role="group" aria-label="Allowed swaps"></div>
+<div class="figs" aria-live="polite">
+<div class="fig"><span>n + 1 must divide</span><strong id="bound"></strong></div>
+<div class="fig"><span>Eligible run counts</span><strong id="num"></strong></div>
+<div class="fig hit"><span>Extra bit at</span><strong id="hits"></strong></div>
+</div>
+<p id="scope" class="note"></p>
+</section>
+<details><summary>What keeps going forever?</summary>
+<p>Every limit k first pays for the warning at 2k + 1 runs. That part has no ceiling. A later hit is a different question. For a single swap, 3, 7, 15, 31 and every subsequent number one below a power of two work.</p>
+<p>For each odd k ≥ 3 the stopping rule leaves a finite calculation. No positive multiplier can make n + 1 divide the scaled legal count for every sufficiently large n at an even allowance. That rules out this shortcut for even limits. It leaves room for other methods.</p>
+</details>
+<footer>Claim Window · Local edition · 22 December 2026. The accompanying kit contains the Lean proofs, full argument and replay instructions.</footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), fmt=x=>x.toLocaleString('en-US')
+function ways(n,k){
+  let t=1n, s=1n
+  for(let j=1n;j<=BigInt(k);j++){
+    t=t*(n+1n-j)/j
+    s+=t
+  }
+  return s
+}
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function bound(k){
+  let lcm=1n
+  for(let j=3n;j<=BigInt(k);j+=2n)lcm=lcm/gcd(lcm,j)*j
+  let harmonic=0n
+  for(let j=1n;j<=BigInt(k);j+=2n)harmonic+=lcm/j
+  const limit=lcm*(harmonic&-harmonic)*(1n<<BigInt((k-1).toString(2).length-1))
+  return limit
+}
+function scan(k,keep=false){
+  const limit=bound(k), divisors=[1n]
+  let r=limit
+  for(let p=2n;p<=BigInt(k);p++){
+    const length=divisors.length
+    let power=1n
+    while(r%p===0n){
+      power*=p
+      r/=p
+      for(let i=0;i<length;i++)divisors.push(divisors[i]*power)
+    }
+  }
+  if(r!==1n)throw Error('Incomplete factorization')
+  let size=0
+  const hits=[], values=[]
+  for(const d of divisors){
+    if(d<BigInt(2*k+2))continue
+    size++
+    const s=ways(d-1n,k)
+    if((s&(s-1n))===0n)hits.push(d-1n)
+    if(keep)values.push(s)
+  }
+  hits.sort((a,b)=>a<b?-1:a>b?1:0)
+  return {limit,size,hits,values}
+}
+const target=ways(27n,13), other=ways(5147n,13)
+const base=scan(13,true)
+const low=(s,bits)=>s% (1n<<BigInt(bits))
+const trail=Array.from({length:14},(_,i)=>base.values.filter(s=>low(s,i)===low(target,i)).length)
+function showBits(id,s,bits){
+  const a=$(id)
+  a.replaceChildren()
+  for(let j=12;j>=0;j--){
+    const el=document.createElement('span'), show=j<bits
+    const bit=Number((s>>BigInt(j))&1n)
+    el.textContent=show?bit:'?'
+    el.className=show?bit?'one':'':'off'
+    a.append(el)
+  }
+}
+function draw(b){
+  $('#bits').value=String(b)
+  $('#mark').textContent=b+' / 13'
+  $('#remaining').textContent=trail[b]+' of '+base.size+(trail[b]===1?' still matches':' still match')
+  $('#v27').textContent='Reads '+fmt(low(target,b))
+  $('#v5147').textContent='Reads '+fmt(low(other,b))
+  showBits('#a',target,b)
+  showBits('#b',other,b)
+  $('#result').textContent=b<11?'The two counts agree so far. Other candidates match too.':
+    b===11?'Only these two are left. Both end with eleven zeroes. What does bit 12 say?':
+    'Bit 12 is 1 for 5,147 runs. Its count is too large to be a power of two with that ending. Only 27 runs remain.'
+  Array.from($('#bars').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===b)))
+}
+trail.forEach((v,b)=>{
+  const el=document.createElement('button'), stem=document.createElement('i')
+  el.title=b+' bits · '+v+' remaining'
+  el.setAttribute('aria-label',el.title)
+  stem.style.height=(6+64*v/base.size)+'px'
+  el.append(stem,String(b))
+  el.onclick=()=>draw(b)
+  $('#bars').append(el)
+})
+$('#bits').oninput=ev=>draw(Number(ev.target.value))
+$('#reset').onclick=()=>draw(11)
+$('#reveal').onclick=()=>draw(12)
+const cache=new Map([[13,base]])
+let current=13
+function select(k){
+  current=k
+  Array.from($('#choices').children).forEach(el=>el.setAttribute('aria-pressed',String(+el.value===k)))
+  $('#num').textContent='…'
+  $('#hits').textContent='…'
+  $('#bound').textContent=fmt(bound(k))
+  $('#scope').textContent='Checking the divisors…'
+  setTimeout(()=>{
+    if(current!==k)return
+    if(!cache.has(k))cache.set(k,scan(k))
+    const {size,hits}=cache.get(k)
+    $('#num').textContent=fmt(size)
+    $('#hits').textContent=hits.map(fmt).join(' and ')+' runs'
+    const note=k===3?'Lean proves both hits. Seven is the first, and 23 is a second.':
+      k<=27?'Lean proves uniqueness for every odd allowance from 5 through 27.':
+      'Computed example. Lean proves the general stopping rule. This particular list was checked by running two programs.'
+    $('#scope').textContent=k+' allowed swaps · '+note
+  },0)
+}
+for(let k=3;k<=41;k+=2){
+  const button=document.createElement('button')
+  button.value=String(k)
+  button.textContent=k
+  button.setAttribute('aria-label',k+' allowed swaps')
+  button.onclick=()=>select(k)
+  $('#choices').append(button)
+}
+document.querySelector('a[href="#proof"]').onclick=()=>{$('#proof').open=true}
+if(location.hash==='#proof')$('#proof').open=true
+draw(11)
+select(13)
+</script></body></html>

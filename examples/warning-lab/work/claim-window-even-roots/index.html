@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The thirty-third digit · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.card{min-width:0}dd{font-size:clamp(1.6rem,3.4vw,2.35rem);margin:4px 0 8px;color:var(--pine)}
+dt{color:var(--sub)}.dark{padding:22px;background:#143f37;color:#fffcef;border-radius:18px}.dark .small{color:#d1e2cf}.dark button{background:#274f45;color:inherit;border-color:#65867a}.dark button[aria-pressed=true]{background:var(--peach);color:#262b26}
+h2{margin-bottom:8px}#digits{display:grid;grid-template-columns:repeat(32,1fr);gap:4px;margin:16px 0}
+#digits b{display:block;text-align:center;border:1px solid #55766d;border-radius:4px;padding:6px 0;color:#bbcec7;font:500 16px/1.4 monospace}
+#digits .try{color:white;background:#337364;border-color:#75a899}#digits .yes{background:#d7edb8;color:#133d36;border-color:transparent}#digits .no{background:var(--peach);color:#4a260e;border-color:var(--peach)}
+#status{font-weight:650;font-size:1.08rem;margin-bottom:4px}label{font-weight:660}
+input[type=range]{width:100%;accent-color:#dd7b49;margin:13px 0 8px;cursor:pointer}
+#columns{height:122px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid #b4c6b5;margin-top:8px}
+#columns i{flex:1;background:var(--mint);border-radius:2px 2px 0 0}#columns i.hot{background:var(--red)}
+.row{align-items:baseline}.legend{margin-top:8px}.chip{padding:5px 8px;border:1px solid #d5dbcd;font:600 14px monospace;border-radius:8px}.chip.negative{background:#ffe1bd;color:#803c1f}.chip.positive{background:#dcf0dc;color:#184835}
+details{margin:14px 0}summary{font-weight:680;cursor:pointer}details p,p+p{margin-top:9px}footer{margin:14px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.dark,.card,details{padding:15px}#digits{grid-template-columns:repeat(16,1fr);gap:3px}#digits b{font-size:14px;padding:3px 0}main{padding:17px 13px}button{padding:7px 10px}.intro{margin:16px 0}}
+</style>
+</head><body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><div class="label">Even allowances &nbsp; / &nbsp; 18 and 20</div></header>
+<div class="intro"><h1>The thirty-third digit</h1><p>A string of 32 ones raises a flag. Read one more digit and it vanishes. See how a test can rule out a hit without ever confirming one.</p></div>
+<div class="grid">
+<div class="card"><div class="row"><div class="label">Swaps allowed</div><div class="flex"><button data-idx="0">18</button><button data-idx="2">20</button></div></div>
+<dl><dt>Only extra-bit row in range</dt><dd id="hit"></dd></dl>
+<p class="small">For a labeled run count below 2<sup>33,554,432</sup>, one report to identify the swapped set, and one shared overflow warning.</p></div>
+<div class="card"><div class="row"><div class="label">Power of two · exponent</div><div class="flex"><button data-j="0">Even</button><button data-j="1">Odd</button></div></div>
+<dl><dt>Fractional digits examined</dt><dd id="span"></dd></dl>
+<p class="small" id="facts"></p></div></div>
+<section class="dark">
+<div class="row"><h2>Start at the longest run</h2><div class="flex"><button id="next">Next tie</button><button id="reset">Reset</button></div></div>
+<div class="small" id="address"></div>
+<div id="digits" aria-hidden="true"></div>
+<div class="row"><label for="width">Read <output for="width" id="v"></output> digits</label><div class="flex"><button data-n="32">32</button><button data-n="33">33</button><button data-n="64">64</button></div></div>
+<input id="width" type="range" min="1" max="64" value="32">
+<div aria-live="polite"><p id="status"></p><p class="small" id="why"></p></div>
+</section>
+<div class="grid"><div class="card"><h2>How many starts survive?</h2>
+<p class="small">Number of windows of ones in this integer word. Overlap counts. Heights use log₂(count + 1).</p>
+<div id="columns" aria-hidden="true"></div><div class="row small"><span>1 digit</span><span id="num"></span><span>64</span></div></div>
+<div class="card"><h2>Which digit matters?</h2><p>Fit a square to the leading terms of the count. A negative remaining term forces ones. A positive one forces zeros.</p><div id="signs" class="legend"></div><p class="small">Even swap limits through 40, computed with exact fractions. Green asks for zeros and peach asks for ones.</p></div></div>
+<details><summary>How can four finite checks rule out so many rows?</summary>
+<p>At a hit the number of allowed sets is 2ᵇ. Write b = 2s + j. Taking a square root turns each step of s into one binary shift. The remainder j chooses one of two constant square roots for that allowance. Each large hit needs a block of ones beginning just after fractional place s.</p>
+<p>The square comparison guarantees 64 such digits above the starting cutoff. Lean checks the initial rows separately and verifies that none of the four full words has even one block of 64 ones. The large prefix controls all smaller positions inside it.</p>
+<p>At 20 swaps and even b, the unique 32-place match is at s = 187,695,771. The next digit is zero. The exponent 375,391,542 passes that first test alone. No row has been identified by that match.</p></details>
+<details><summary>What remains open?</summary>
+<p>The proof gives a finite exclusion for each displayed allowance. A later hit would have to meet a growing demand on the digits. Infinite coverage requires a further argument. The measured maxima come from an additional integer square-root calculation. Lean checks the 64-digit exclusions and the highlighted 32-to-33 case.</p>
+<p>At two swaps, one root is exactly 16 and supplies arbitrarily many zeros. A separate square inequality excludes late hits on that stream while keeping the genuine row 90 on the earlier list.</p></details>
+<footer class="small">CLEAN PEACHES · Hearthline for Chris Pang · 22 December 2026 · Offline reading of saved results</footer></main>
+<script>
+const words=[{"k":18,"parity":0,"bits":301990006,"fraction":301989952,"maximum":30,"counts":[150998924,75503768,37751204,18873915,9433838,4716008,2357469,1179072,589574,294877,147513,73686,36932,18471,9224,4614,2294,1164,580,281,149,82,45,24,13,8,6,4,2,1,0],"excerpts":[{"low":48946543,"offset":48946510,"bits":"101011011010101001011100000011010111111111111111111111111111111011011110000111100010000101100110"}]},{"k":18,"parity":1,"bits":301990006,"fraction":301989952,"maximum":26,"counts":[150996541,75492908,37741030,18863989,9430045,4715023,2357295,1179630,590031,295490,148075,74205,37295,18834,9509,4710,2320,1125,558,263,130,71,36,16,7,2,0],"excerpts":[{"low":183432127,"offset":183432092,"bits":"101010110111000101111110010100111001111111111111111111111111100001001111110100100100100111010101"},{"low":15340610,"offset":15340575,"bits":"010101000010100101010100100100010101111111111111111111111111101111000110010001000011001100010011"}]},{"k":20,"parity":0,"bits":335544445,"fraction":335544384,"maximum":32,"counts":[167766042,83876034,41934177,20965761,10484458,5242910,2621803,1311608,655978,327753,163613,81528,40755,20275,10156,5105,2561,1284,674,368,211,124,67,37,18,10,7,5,4,3,2,1,0],"excerpts":[{"low":147848581,"offset":147848549,"bits":"001101001101110010011011010101101111111111111111111111111111111100010110011100010100110101101010"}]},{"k":20,"parity":1,"bits":335544446,"fraction":335544384,"maximum":27,"counts":[167776038,83900063,41957192,20979718,10491554,5247523,2623020,1310722,654823,327209,163433,81736,40893,20484,10207,5087,2517,1240,609,297,144,72,33,12,6,3,1,0],"excerpts":[{"low":60971821,"offset":60971787,"bits":"111110100100110001011000001010100101111111111111111111111111110011010001011011001111111010111011"}]}], signs=[[2,0],[4,0],[6,0],[8,0],[10,0],[12,0],[14,1],[16,1],[18,1],[20,1],[22,1],[24,1],[26,1],[28,1],[30,1],[32,1],[34,1],[36,1],[38,0],[40,0]]
+const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US'),put=(id,v)=>$(id).textContent=v
+let idx=2,j=0,tie=0
+const pressed=(e,on)=>e.setAttribute('aria-pressed',String(on))
+function show(){
+ const w=words[idx+j],v=Number($('width').value),r=w.excerpts[tie]
+ const s=w.fraction-r.low-w.maximum,first=r.bits.length-(r.low-r.offset+w.maximum)
+ const count=w.counts[v-1]||0
+ put('v',v);put('hit',2*w.k+1+' runs');put('span',fmt(w.fraction))
+ put('facts','Longest run of ones in this word · '+w.maximum+' digits at '+w.excerpts.length+(w.excerpts.length===1?' position.':' positions.'))
+ put('address','After '+fmt(s)+' fractional digits · exponent '+fmt(2*s+j)+' · 96-bit excerpt')
+ $('next').hidden=w.excerpts.length<2
+ for(const [key,value] of [['idx',idx],['j',j],['n',v]])
+   document.querySelectorAll('[data-'+key+']').forEach(el=>pressed(el,Number(el.dataset[key])===value))
+ $('digits').replaceChildren(...[...r.bits].map((b,i)=>{
+   const k=i-first,c=document.createElement('b');c.textContent=b
+   if(k>=0&&k<v)c.className=k<w.maximum?'yes':k===w.maximum?'no':'try'
+   c.title='Fractional digit '+fmt(s+k+1);return c
+ }))
+ put('status',v>w.maximum?'Ruled out here. Digit '+(w.maximum+1)+' is zero.':'Still possible at this precision. No hit proved.')
+ put('why',!idx||j?'Read another stream, or change the number of digits to compare.':'This is the only 32-place match. Digit 33 decides it. All four streams were checked at 64.')
+ $('columns').replaceChildren(...Array.from({length:64},(_,i)=>{
+   const c=document.createElement('i'),n=w.counts[i]||0
+   c.style.height=(n?4+93*Math.log2(1+n)/Math.log2(1+w.counts[0]):0)+'%'
+   c.className=i+1===v?'hot':'';c.title=(i+1)+' digits · '+fmt(n)+' starts';return c
+ }))
+ put('num',fmt(count)+(count===1?' start':' starts')+' at '+v)
+}
+document.querySelectorAll('[data-idx]').forEach(b=>b.onclick=()=>{idx=Number(b.dataset.idx);tie=0;show()})
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{j=Number(b.dataset.j);tie=0;show()})
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('width').value=b.dataset.n;show()})
+$('next').onclick=()=>{tie=(tie+1)%words[idx+j].excerpts.length;show()}
+$('reset').onclick=()=>{idx=2;j=tie=0;$('width').value=32;show()}
+$('width').oninput=show
+for(let [n,v] of signs){const b=document.createElement('span');b.className='chip '+(v?'negative':'positive');b.textContent=n+' → '+v;$('signs').append(b)}
+show()
+</script></body></html>

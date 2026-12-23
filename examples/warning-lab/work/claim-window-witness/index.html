@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The long pause · Claim Window</title>
+<style>
+:root{color-scheme:light;--bg:#fbf7ec;--paper:#fffdf7;--fg:#123e36;--mid:#49685f;--green:#15624f;--line:#cdd6c7;--lt:#e6efe4;--hot:#973914;--glow:#ffb47b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:19px 25px 36px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.value{font:400 1.65rem/1.06 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.55rem,6vw,4.5rem);letter-spacing:-.05em}
+h3{font-size:1.3rem}
+header,.line,.group,nav,.hero,.pick,.stats,.turn{display:flex;gap:10px;align-items:center}
+header,.hero,.line{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header,.label,dt{letter-spacing:.12em;text-transform:uppercase;font-weight:740;font-size:.69rem}
+.hero{margin:17px 0;gap:12px}
+.hero p{max-width:510px;font-size:.96rem}
+button,input{font:inherit}
+button{border:1px solid #b3beb3;background:transparent;border-radius:10px;padding:8px 12px;font-weight:650;color:inherit;cursor:pointer;font-size:.89rem}
+button:hover{background:var(--lt)}
+button[aria-pressed=true],button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover{background:var(--fg)}
+button:disabled{opacity:.42;cursor:default}
+input{color:var(--fg);accent-color:var(--green)}
+input[type=number]{width:120px;max-width:100%;border:1px solid #afbfaf;border-radius:8px;padding:6px;font-weight:bold;background:var(--paper);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-width:52px;margin:0;cursor:pointer}
+:focus-visible{outline:3px solid #eb7836;outline-offset:3px}
+nav,.pick{flex-wrap:wrap;gap:7px}
+nav{border-block:1px solid var(--line);padding:10px 0}
+nav small{margin-left:auto}
+.row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:17px;align-items:start;margin:15px 0}
+aside,article{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:18px 20px}
+article{background:var(--fg);color:#f7faf2;border-color:var(--fg)}
+article .line{align-items:baseline}
+article h2{font-size:1.48rem}
+small,.dim{font-size:.87rem;color:var(--mid)}
+article small,.pale{color:#cfe3d4}
+article input{accent-color:var(--glow)}
+article button{border-color:#699388}
+article button:hover{background:#306151}
+article button[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#462416}
+#bars{margin:9px 0}
+#bars button{display:grid;grid-template-columns:26px 1fr 33px;align-items:center;gap:7px;width:100%;border:1px solid transparent;line-height:1.1;height:25px;padding:0 5px;color:#b4cdc4;min-width:0;font:600 .8rem/1 system-ui;font-variant-numeric:tabular-nums}
+#bars button.live{color:white}
+#bars button[aria-pressed=true]{background:#2b5a50;border-color:#ffb47b}
+#bars span.track{position:relative;height:10px;background:#224e44;border-radius:4px}
+#bars span.fill{position:absolute;left:0;top:0;bottom:0;background:#52776d;border-radius:4px}
+#bars .live span.fill{background:#9dd1b9}
+#bars .live[aria-pressed=true] span.fill{background:var(--glow)}
+#bars .track i{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffcfab}
+.turn{margin-top:10px}
+.turn button{padding:6px 10px}
+.turn input[type=range]{flex:1}
+#bars button span:last-child{text-align:right}
+.tag{color:var(--hot)}
+.result{padding:11px 14px;background:var(--lt);border-radius:10px;font-size:.91rem;margin-top:12px}
+.result strong{display:block;margin-bottom:3px}
+.warm{background:#ffe5cb}
+.stats{border-block:1px solid var(--line);margin:12px 0;padding:12px 0;gap:14px}
+.stats>div{flex:1}
+.value{display:block;font-size:1.9rem;margin:4px 0;font-variant-numeric:lining-nums}
+.stats small{font-size:.82rem}
+.pale{font-size:.88rem}
+.pick{margin:11px 0}
+.pick button{font-size:.83rem;padding:6px 9px}
+aside h2{margin:7px 0;font-size:1.9rem}
+aside p{font-size:.94rem}
+#bits{padding:10px 8px;background:#f2efde;border-radius:9px;display:flex;gap:3px;justify-content:center;font:600 clamp(.62rem,1.15vw,.91rem)/1.6 Consolas,monospace;letter-spacing:.025em;flex-wrap:wrap;margin:12px 0 6px}
+#bits b{color:var(--hot)}
+#bits span{background:#ffca9d;padding:0 4px;border-radius:4px;color:#622d12;overflow-wrap:anywhere}
+#facts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+dd{font-weight:650}
+dt{color:var(--mid);font-size:.65rem}
+#survivors,#runLength{color:var(--glow);font-weight:750}
+.extra{padding-top:12px;margin:12px 0 0;border-top:1px solid var(--line)}
+svg{display:block;width:100%;max-width:100%}
+#geometry{margin:12px 0}
+.tall{min-height:70px}
+#budgetChart .label{color:#b7d5c7}
+#budgetChart .value{color:var(--glow)}
+#budgetChart .stats{border-color:#4a7165}
+#budgetChart .stats>div{min-width:0}
+#budgetChart .stats .value{font-size:clamp(1.1rem,2.3vw,1.85rem)}
+.control{margin:12px 0 5px}
+.control label{font-weight:700}
+#margin{font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px;max-width:81ch;font-size:.96rem}
+footer{font-size:.82rem;color:var(--mid);margin-top:16px}
+section[hidden]{display:none}
+@media(max-width:961px){.hero p{max-width:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}article,aside{padding:15px}nav small{margin:0}#bits{font-size:.76rem}}
+@media(max-width:770px){.row{grid-template-columns:1fr}main{padding:14px}.hero{gap:8px}.hero p{font-size:.91rem}.pick{gap:6px}.stats{gap:9px}.value{font-size:1.75rem}aside h2{font-size:1.65rem}#bars button{height:23px}#budgetChart .stats .value{font-size:1.55rem}#bits{font-size:.86rem}}
+@media(max-width:510px){.hero{margin:12px 0}.group{gap:6px}main{padding:11px}article,aside{padding:13px}header,.label,dt{font-size:.63rem;letter-spacing:.08em}button{padding:7px 9px;font-size:.82rem}p,aside p,small,.dim{font-size:.86rem}.row{margin:10px 0}#bits{font-size:.72rem;line-height:1.7}#budgetChart .stats .value{font-size:1.2rem}#bars button{height:22px}.pick button{font-size:.76rem}.line{gap:7px}input[type=number]{width:104px}#bars .track i{width:1px}}
+</style></head>
+<body><main>
+<header><div class="group"><svg style="width:25px" viewBox="0 0 30 30" width="25" height="25" aria-hidden="true"><path fill="#197061" d="M14 8Q10 1 2 2Q5 10 14 8M15 9Q17 0 26 1Q24 9 15 9"/><path fill="#ee976c" d="M15 10C4 4-4 18 9 27Q15 32 21 27C34 18 26 4 15 10"/><path fill="none" stroke="#b8582d" d="M15 10Q19 17 15 23"/></svg>Clean Peaches</div><span>Claim Window · 16 swaps</span></header>
+<div class="hero"><h1>The long pause</h1><p>How much can a near miss tell us? Look for a 1 followed by a long stretch of zeros in each binary root. In these recordings the longest stretch belongs to <strong>row 33</strong>. Three enormous rows tie for second.</p></div>
+<nav><button id="tab1" aria-pressed="true">Find the long runs</button><button id="tab2" aria-pressed="false">Test the triangle</button><small>22 December 2026 · Offline</small></nav>
+<section id="atlas"><div class="row">
+<article><div class="line"><h2>At least <span id="runLength">21</span> zeros</h2><strong id="survivors"></strong></div>
+<div class="turn"><button id="shorter" aria-label="One fewer zero">−</button><input aria-label="Minimum consecutive zero digits" id="run" type="range" min="1" max="31" value="21"><button id="longer" aria-label="One more zero">+</button></div>
+<div class="pick" id="thresholds"><button data-l="20">20 zeros</button><button data-l="21">21</button><button data-l="22">22</button><button data-l="30">30</button><button data-l="31">31</button></div>
+<div class="line"><small>Ending · longest run</small><small>Zeros</small></div>
+<div id="bars" role="group" aria-label="Sixteen endings by the last four bits of the row"></div>
+<div class="pale" id="barsNote">The line marks your threshold. Select any bar to inspect the longest run on that branch.</div>
+</article>
+<aside><div class="label tag" id="branch"></div><h2 id="who"></h2><p id="rank"></p>
+<div id="bits" aria-label="Actual binary digits in order from low to high"></div>
+<p class="dim">Low digits on the left. The orange 1 is the row’s highest bit. The peach band is the following run.</p>
+<div class="pick" id="sites"></div>
+<dl id="facts"><div><dt>Highest bit index · u</dt><dd id="index"></dd></div><div><dt>Trailing zeros in count</dt><dd id="payment"></dd></div><div><dt>Row’s low 32 bits</dt><dd id="low32"></dd></div><div><dt>Count mod 131,071</dt><dd id="rem"></dd></div></dl>
+<div id="state" class="result" role="status"><strong id="decision"></strong><p id="remarks"></p></div>
+<div class="extra"><h3>Meet the runners-up</h3><div class="pick" id="runners"><button data-i="9">179,516 bits</button><button data-i="0">317,811 bits</button><button data-i="6">642,369 bits</button><button data-i="1">Row 33</button></div>
+<p class="dim">All three counts have 18 more trailing zeros than their row’s highest bit index. Row 33 has 27 more. Those are exact records for rows below 2<sup>1,048,572</sup>.</p>
+<button class="primary" id="take" style="margin-top:12px">Take this row to the triangle</button></div></aside>
+</div></section>
+<section id="triangle" hidden><div class="row">
+<article id="budgetChart"><div class="line"><h2>Two lengths to pay</h2><span class="label">One comparison</span></div>
+<svg id="geometry" viewBox="0 0 460 274" role="img" aria-label="Two required lengths and the available length"></svg>
+<div class="stats"><div><div class="label">Shared bits</div><div class="value" id="available"></div></div><div><div class="label">Minimum</div><div class="value" id="minimum"></div></div></div>
+<h3 id="outcome"></h3><p id="margin" class="pale" aria-live="polite" style="margin-top:7px"></p>
+<p class="pale" style="margin-top:10px">The test passes only when the peach length is longer than the two green lengths put together. Equality leaves no spare room. The verdict uses exact integers.</p>
+</article>
+<aside><div class="label tag" id="source">Budget experiment</div>
+<h2>One bit past equality</h2>
+<p>Give an earlier row a size and a number of low input digits shared with a later hit. Can the polynomial argument exclude that hit once it is far enough away?</p>
+<div class="line control"><label for="u">Highest bit index</label><input id="u" type="number" min="0" max="1048576" value="43105"></div>
+<div class="line control"><label for="a">Shared low bits</label><input id="a" type="number" min="0" max="25000000" value="424320"></div>
+<div class="turn"><button id="down" aria-label="Remove one shared bit">−</button><input id="slider" aria-label="Shared bits" type="range" min="0" max="500000" value="424320"><button id="up" aria-label="Add one shared bit">+</button></div>
+<div class="pick"><button id="equals">Exact equality</button><button id="pass" class="primary">First passing bit</button><button id="bend">Bend the triangle</button></div>
+<div class="result" id="receipt"></div>
+<div class="extra"><h3>Compare a measured row</h3><div class="pick"><button data-t="1">33</button><button data-t="9">First runner-up</button><button data-t="6">Ending 6</button></div><p class="dim">The real samples supply four branch bits plus the count’s trailing zeros. Adjusting the numbers creates a hypothetical budget. It does not create a row.</p></div></aside>
+</div></section>
+<details><summary>What is the original question?</summary><p>At n labeled runs, report the exact set of up to sixteen changes. All larger sets share an overflow warning. The warning costs a bit exactly when n &gt; 16 and the number of legal answers is a power of two. Row 33 has 2³² legal answers.</p></details>
+<details><summary>How does a run of zeros in a root give a row?</summary><p>Each ending is one of the sixteen possible remainders modulo 16. The chart uses 1,048,578 binary digits of each root. Keep the digits through a 1 at index u. That gives row n. If the following L bits are zero and the next bit is one, the count has u + L − 3 trailing zeros for the long runs shown. Four low input digits pay for the branch. A run that would extend beyond the observed prefix is never counted as complete.</p><p>The slider counts marked digit positions across the whole recording, including short patterns. The two exact row records concern the smaller interval of run counts below 2<sup>1,048,572</sup>.</p></details>
+<details><summary>When would a failed row settle a whole branch?</summary><p>Let u be the highest bit index, counting from zero. A row beyond 16 qualifies if its count has at least 10u trailing zeros. Its binary root then has a 1 at index u followed by at least 9u + 3 zeros. There can be at most one such row per branch, for all n. Every true hit other than 33 must qualify. If a qualifying row has an odd factor greater than one, that ends the search for an additional hit on that branch.</p><p>No qualifying row occurs in the checked interval. The existence of an additional hit beyond it stays open.</p></details>
+<details><summary>What do the three lengths measure?</summary><p>For comparison with a true hit at sixteen swaps, the required lengths are √(256(u + 211)) and √56,576. The available length is √(30a), where a is the number of shared input bits. The price is sharp for the stated family of polynomial estimates. Below the price the estimates cannot pay for a single comparison. Above it, all sufficiently distant comparisons can be paid for. Other methods may have different limits.</p></details>
+<footer>Hearthline for Chris Pang · CLEAN PEACHES · No saved data or network calls</footer>
+</main>
+<script>
+'use strict'
+const data=[{"i":0,"bits":1048575,"counts":[262473,131396,65855,32788,16242,8087,4029,2037,985,484,248,124,58,29,16,5,5,2,1,1,1,0,0,0,0,0,0,0,0,0,0],"top":21,"sites":[{"u":317810,"last":3220176912,"rem":102504,"above":"10101001","below":"10110111"}]},{"i":1,"bits":1048578,"counts":[262290,130813,65534,32718,16279,8189,4083,2072,1045,536,287,150,82,45,25,16,7,6,5,4,1,1,1,1,1,1,1,1,1,1,0],"top":30,"sites":[{"u":5,"last":33,"rem":32768,"above":"01110101","below":"100001"}]},{"i":2,"bits":1048578,"counts":[261823,131357,65444,32894,16370,8191,4053,2008,1016,530,276,144,71,30,19,10,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0],"top":19,"sites":[{"u":671114,"last":633832514,"rem":39327,"above":"00000101","below":"10011100"}]},{"i":3,"bits":1048577,"counts":[262015,131370,65564,32930,16380,8134,4065,2084,1027,477,233,118,52,25,14,9,6,2,1,0,0,0,0,0,0,0,0,0,0,0,0],"top":19,"sites":[{"u":429728,"last":2535136387,"rem":25119,"above":"11110011","below":"10101010"}]},{"i":4,"bits":1048573,"counts":[261869,130792,65475,32730,16486,8285,4162,2104,1037,521,260,133,67,35,13,3,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],"top":20,"sites":[{"u":369764,"last":3902159108,"rem":87753,"above":"01010111","below":"10110010"}]},{"i":5,"bits":1048578,"counts":[262454,130652,65297,32554,16330,8195,4121,2058,1023,520,257,126,60,37,21,13,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0],"top":20,"sites":[{"u":1030954,"last":134904325,"rem":103692,"above":"10101001","below":"10101011"}]},{"i":6,"bits":1048578,"counts":[261858,131091,65330,32621,16154,8032,4009,2058,1046,528,261,136,72,37,19,10,4,3,2,1,1,0,0,0,0,0,0,0,0,0,0],"top":21,"sites":[{"u":642368,"last":2881672198,"rem":55257,"above":"11110011","below":"11101011"}]},{"i":7,"bits":1048575,"counts":[262603,131333,65704,32750,16426,8155,4053,2071,1034,495,223,114,55,21,9,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"top":16,"sites":[{"u":27453,"last":3624069127,"rem":20622,"above":"00011111","below":"11100101"},{"u":586938,"last":3624069127,"rem":83739,"above":"10100001","below":"11101000"},{"u":625673,"last":3624069127,"rem":128388,"above":"10000101","below":"10100000"},{"u":677446,"last":3624069127,"rem":47315,"above":"10101111","below":"11111111"},{"u":716746,"last":3624069127,"rem":127693,"above":"01001111","below":"11000100"}]},{"i":8,"bits":1048575,"counts":[262310,131020,65277,32743,16395,8141,4060,2076,1028,499,225,127,54,25,8,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"top":18,"sites":[{"u":611839,"last":1771950088,"rem":26652,"above":"10010001","below":"11010111"}]},{"i":9,"bits":1048577,"counts":[261825,131185,65885,32959,16361,8259,4020,2002,1017,503,242,118,54,26,16,7,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],"top":21,"sites":[{"u":179515,"last":1253302281,"rem":77765,"above":"10111001","below":"11101001"}]},{"i":10,"bits":1048577,"counts":[261908,130976,65266,32707,16263,8117,4070,2045,1019,523,254,111,58,27,14,5,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0],"top":18,"sites":[{"u":381404,"last":2376777738,"rem":89964,"above":"10100111","below":"10101011"},{"u":399714,"last":2376777738,"rem":37848,"above":"01000011","below":"11111011"}]},{"i":11,"bits":1048577,"counts":[261964,131255,65641,33039,16371,8215,4127,1997,985,491,230,100,55,29,9,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"top":17,"sites":[{"u":286467,"last":3016589323,"rem":59421,"above":"00100001","below":"10110000"}]},{"i":12,"bits":1048578,"counts":[262311,130901,65584,32792,16310,8214,4081,2043,1051,535,254,123,52,23,13,6,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0],"top":20,"sites":[{"u":1013604,"last":4203413516,"rem":85390,"above":"10110111","below":"11111100"}]},{"i":13,"bits":1048578,"counts":[262209,130793,65094,32449,16284,8231,4087,2086,1023,513,272,131,61,27,13,3,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],"top":20,"sites":[{"u":323082,"last":425590797,"rem":119123,"above":"10000111","below":"11001000"}]},{"i":14,"bits":1048577,"counts":[262109,131084,65732,32805,16383,8248,4095,2070,1044,515,279,139,78,44,29,17,10,7,1,0,0,0,0,0,0,0,0,0,0,0,0],"top":19,"sites":[{"u":1024134,"last":3575382030,"rem":91848,"above":"00101011","below":"10001110"}]},{"i":15,"bits":1048576,"counts":[262196,131076,65315,32514,16298,8244,4136,2004,1002,498,245,122,74,37,15,6,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"top":18,"sites":[{"u":37966,"last":804782095,"rem":76825,"above":"11011011","below":"10110010"}]}]
+const el=s=>document.getElementById(s)
+const set=(s,t)=>el(s).textContent=t
+const f=n=>n.toLocaleString('en-US')
+const bound=(n,l,r)=>Math.max(l,Math.min(r,Math.floor(+n||0)))
+let selected=9,site=0,L=21,U=43105,A=424320,source='Budget experiment'
+const siteOf=(i,t=0)=>data[i].sites[t]
+function display(){
+  const curr=data[selected],s=siteOf(selected,site),u=s.u,len=curr.top
+  const count=data.reduce((sum,row)=>sum+row.counts[L-1],0)
+  set('runLength',L);set('survivors',f(count)+(count===1?' position':' positions'))
+  el('run').value=L;el('shorter').disabled=L<=1;el('longer').disabled=L>=31
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.l===L)))
+  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===selected)))
+  const prev=document.activeElement?.dataset.bar
+  el('bars').innerHTML=data.map(({i,top,counts})=>'<button data-bar="'+i+'" aria-label="Ending '+i+', longest run '+top+' zeros, '+counts[L-1]+' matches" class="'+(top>=L?'live':'')+'" aria-pressed="'+(i===selected)+'"><span>'+i+'</span><span class="track"><span class="fill" style="width:'+(top*100/31)+'%"></span><i style="left:'+(L*100/31)+'%"></i></span><span>'+top+'</span></button>').join('')
+  if(prev!==undefined)el('bars').querySelector('[data-bar="'+prev+'"]')?.focus({preventScroll:true})
+  const hits=curr.counts[L-1]
+  set('branch','Ending '+selected+' mod 16 · '+f(hits)+(hits===1?' match':' matches')+' at this threshold')
+  set('who',selected===1?'Row 33 · the record':f(u+1)+'-bit row')
+  set('rank',(selected===1?'The only hit in the interval.':len===21?'Tied for second.':'Best on this branch.')+' A 1 at index '+f(u)+' is followed by '+len+' zeros.')
+  el('bits').innerHTML=[...s.below].reverse().join('').slice(0,-1)+'<b>1</b><span>'+('0'.repeat(len))+'</span>'+[...s.above].reverse().join('')
+  const t=document.activeElement?.dataset.copy
+  el('sites').innerHTML=curr.sites.length>1?curr.sites.map((a,i)=>'<button data-copy="'+i+'" aria-pressed="'+(i===site)+'">u = '+f(a.u)+'</button>').join(''):''
+  if(t!==undefined)el('sites').querySelector('[data-copy="'+t+'"]')?.focus({preventScroll:true})
+  const zeros=u+len-3, target=10*u
+  set('index',f(u));set('payment',f(zeros));set('low32',f(s.last));set('rem',f(s.rem))
+  el('state').className='result'+(selected===1?' warm':'')
+  set('decision',selected===1?'The warning costs one bit.':'This row does not need an extra bit.')
+  set('remarks',selected===1?'All 2³² legal labels are occupied. The count gains 27 zeros over u.': 'The count gains '+(len-3)+' zeros over u. It would need '+f(target-zeros)+' more to settle this branch by the ten-times rule.')
+}
+function choose(i){selected=i;site=0;display()}
+function threshold(v){L=bound(v,1,31);display()}
+function showTab(tab){
+  el('atlas').hidden=tab!==1;el('triangle').hidden=tab!==2
+  for(let i=1;i<=2;i++)el('tab'+i).setAttribute('aria-pressed',String(tab===i))
+}
+function root(n){
+ if(n<2n)return n
+ let a=1n<<BigInt(Math.ceil(n.toString(2).length/2))
+ while(true){const b=(a+n/a)>>1n;if(b>=a)return a;a=b}
+}
+function estimate(u,a){
+ const x=256n*(BigInt(u)+211n),y=56576n,r=30n*BigInt(a),z=4n*x*y
+ const small=x+y+root(z)
+ return {x,y,r,min:Number(small/30n+1n),paid:small<r,equal:r>=x+y&&(r-x-y)**2n===z}
+}
+function polygon(p){
+ const a=Math.sqrt(Number(p.x)),b=Math.sqrt(Number(p.y)),c=Math.sqrt(Number(p.r))
+ const long=Math.max(a,b),short=Math.min(a,b)
+ const disjoint=p.paid||c<long-short,full=Math.max(c,long+short)
+ const s=395/full,start=32,Y=157,x=start+s*long
+ let endX=start+s*c,endY=Y
+ if(!disjoint&&!p.equal&&long>0){
+   const u=(long*long+c*c-short*short)/(2*long)
+   endX=start+u*s;endY=Y-Math.sqrt(Math.max(0,c*c-u*u))*s
+ }
+ const scale=Math.min(1,121/Math.max(1,Y-endY))
+ const px=xx=>start+(xx-start)*scale
+ const yy=Y+(endY-Y)*scale
+ const gx=px(x),cx=px(endX)
+ const svg=el('geometry')
+ const line=(x,y,u,v,color,w=5,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'
+ const label=(x,y,m,color='#c5e3d4',size=14)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-family="system-ui">'+m+'</text>'
+ const dot=(x,y,color)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>'
+ const mint='#88cbc0',yellow='#d9ebb4',peach='#ffb47b'
+ let html=label(13,20,'REQUIRED SIDES AND SHARED LENGTH','#b8d9ca',11)
+ if(!disjoint&&!p.equal){
+   html+='<path d="M'+start+','+Y+' L'+gx+','+Y+' L'+cx+','+yy+' Z" fill="#317967" fill-opacity=".45"/>'
+   html+=line(start,Y,gx,Y,mint)+line(gx,Y,cx,yy,yellow)+line(start,Y,cx,yy,peach)+dot(start,Y,'white')+dot(cx,yy,'white')+dot(gx,Y,'white')
+ }else{
+   const sx=px(start+s*(c<long-short?long-short:long+short))
+   html+=line(start,83,gx,83,mint)+line(gx,83,sx,83,yellow)+line(start,128,cx,128,peach)
+   html+=line(sx,67,sx,147,'#edf3dd',1,'3 4')+dot(sx,83,'#fff')+dot(cx,128,peach)
+   html+=label(14,58,p.equal?'Exactly end to end':p.paid?'The available length reaches farther.':'The available length is too short to close.')
+ }
+ html+=label(14,192,'Required together',mint,13)+label(252,192,'Available',peach,13)
+ html+=label(14,214,(a+b).toFixed(6),mint,18)+label(252,214,c.toFixed(6),peach,18)
+ html+=line(14,244,28,244,mint)+label(36,249,'√'+f(Math.max(Number(p.x),Number(p.y))),mint,12)
+ html+=line(175,244,189,244,yellow)+label(198,249,'√'+f(Math.min(Number(p.x),Number(p.y))),yellow,12)
+ html+=line(310,244,324,244,peach)+label(333,249,'√'+f(Number(p.r)),peach,12)
+ svg.innerHTML=html
+}
+function calc(u,a,mode='Hypothetical budget'){
+ U=bound(u,0,1048576);A=bound(a,0,25000000);source=mode
+ const p=estimate(U,A)
+ el('u').value=U;el('a').value=A;el('slider').max=Math.max(A,Math.ceil(1.22*p.min));el('slider').value=A
+ el('down').disabled=A===0;el('up').disabled=A===25000000
+ set('source',source);set('available',f(A));set('minimum',f(p.min))
+ const short=p.min-A
+ set('outcome',p.equal?'Equality · one bit short':p.paid?'Enough for the tail':'Below the price')
+ set('margin',p.equal?'At equality there is no scale that works. Add a single shared bit.':p.paid?'A valid scale exists for every sufficiently distant comparison. No actual row is implied.':f(short)+' more shared bit'+(short===1?'':'s')+' needed. No scale in this family can pay.')
+ el('receipt').className='result'+(p.paid?'':' warm')
+ el('receipt').innerHTML='<strong>'+ (mode.startsWith('Measured')?'Measured input':'Test values only')+'</strong>√'+f(Number(p.x))+' + √'+f(Number(p.y))+(p.equal?' = ':p.paid?' &lt; ':' &gt; ')+'√'+f(Number(p.r))+'. The decision uses the exact square-root floor, independent of the picture.'
+ polygon(p)
+}
+function take(i,t=0){
+ const u=siteOf(i,t).u
+ calc(u,4+u+data[i].top-3,'Measured · ending '+i)
+ showTab(2)
+}
+el('tab1').onclick=()=>showTab(1)
+el('tab2').onclick=()=>showTab(2)
+el('run').oninput=e=>threshold(e.target.value)
+el('shorter').onclick=()=>threshold(L-1)
+el('longer').onclick=()=>threshold(L+1)
+el('take').onclick=()=>take(selected,site)
+el('equals').onclick=()=>calc(43105,424320)
+el('pass').onclick=()=>calc(U,estimate(U,A).min)
+el('bend').onclick=()=>calc(10,3800)
+el('u').onchange=e=>calc(e.target.value,A)
+el('a').onchange=e=>calc(U,e.target.value)
+el('slider').oninput=e=>calc(U,e.target.value)
+el('down').onclick=()=>calc(U,A-1)
+el('up').onclick=()=>calc(U,A+1)
+document.addEventListener('click',e=>{
+ const obj=e.target.closest('button')?.dataset
+ if(!obj)return
+ if(obj.l!==undefined)threshold(obj.l)
+ if(obj.i!==undefined)choose(+obj.i)
+ if(obj.bar!==undefined)choose(+obj.bar)
+ if(obj.copy!==undefined){site=+obj.copy;display()}
+ if(obj.t!==undefined)take(+obj.t)
+})
+display();calc(U,A);showTab(1)
+</script></body></html>

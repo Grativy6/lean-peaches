@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Whole branches · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9;--dim:#496457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.hero strong,.fig strong{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.09}
+h1{font-size:clamp(38px,5.6vw,64px);margin:8px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(28px,3vw,38px);margin:6px 0 10px}
+nav,nav div,.brand,.row,.controls,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.meta{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:17px 2px;gap:12px}
+nav a{color:var(--green);font-weight:600;text-underline-offset:4px;font-size:14px}
+.brand{font-size:23px;font-weight:bold;gap:8px}
+.grid,.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.grid>* , .hero>*{min-width:0}
+.hero{grid-template-columns:1.55fr 1fr;padding:30px 0 14px}
+.hero p{font-size:17px;max-width:59ch}
+.hero aside{border-radius:16px;background:var(--ink);color:var(--white);padding:23px}
+.hero strong{font-size:clamp(26px,3.4vw,39px);display:block;color:var(--peach);margin:8px 0 12px}
+section,details{border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,27px);background:var(--white);margin:14px 0}
+small,.eyebrow,.fig span{font:680 12px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase}
+.note,footer{color:var(--dim);font-size:14px}
+p+p{margin-top:9px}
+button,select{border:1px solid #9aaea3;border-radius:8px;background:var(--white);color:var(--ink);font:620 14px system-ui;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ec;border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b54b1d;outline-offset:3px}
+summary{font-weight:670;cursor:pointer}details p{margin-top:10px;max-width:88ch}
+button,select{touch-action:manipulation}
+button.primary{background:var(--green);color:white}
+button:disabled{opacity:.6;cursor:default}
+.controls{gap:9px;margin:14px 0;align-items:end}
+label{display:grid;gap:5px;font:620 14px system-ui}
+.grid{grid-template-columns:1fr 1fr}
+.panel{overflow-wrap:anywhere;padding:18px 20px;background:#edf3ea;border-radius:13px}
+.hero .prompt{font-size:17px}
+select{font-size:16px;min-height:42px}
+.stat{font:normal clamp(28px,3.4vw,42px)/1.13 Georgia,serif;letter-spacing:-.02em;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#answer{background:var(--ink);color:#fffef9}.stat{margin:5px 0 12px}#answer .stat{color:var(--peach)}
+.controls button{align-self:end}
+#target details{color:var(--ink);padding:8px 10px;font-size:14px}
+#path{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+#path button{min-width:40px;font:640 15px/1.1 ui-monospace,monospace;text-align:center;border:0;color:#143d35;background:var(--mint)}
+#path button:last-child{background:var(--peach)}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{padding:15px 17px;border-radius:12px;background:#e4f0e4;overflow-wrap:anywhere}
+.tile.dead{background:#efe8dd}
+.tile:disabled{cursor:auto;opacity:1}
+.tile strong{font:500 23px/1.21 Georgia;display:block;margin:4px 0}
+.tile p{font-size:15px}
+.tile button{margin-top:10px}
+#pathHint{min-height:3em}
+.badge{display:inline-block;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:600;background:var(--mint)}
+.badge.measured{background:#ffe0c5}
+#sweep{max-width:100%;width:100%;accent-color:var(--green);min-height:25px}
+#class{overflow-wrap:anywhere}
+#track .stat{font-size:30px}
+footer{padding:9px 0 32px}
+.note{margin-top:10px}
+@media(max-width:880px){.hero,.grid{grid-template-columns:1fr}.hero{padding:22px 0 8px;gap:12px}.hero aside{padding:16px}.grid{gap:12px}}
+@media(max-width:490px){#tiles{grid-template-columns:1fr}.hero p{font-size:16px}.controls button{padding:7px 8px}small,.eyebrow{font-size:11px}}
+</style>
+<body><main>
+<nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad512a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</div>
+<div><a href="#branch">Branches</a><a href="#odd">Odd limits</a><a href="#why">Proof</a></div></nav>
+<header class="hero">
+<div><small>CLEAN PEACHES &nbsp; / &nbsp; Every positive allowance</small>
+<h1>Whole <em>branches.</em></h1>
+<p class="prompt">Count legal subsets, then reserve one warning for any overflow. When does the warning need another bit? Skip classes of runs that cannot work.</p></div>
+<aside><small>Lean theorem</small><strong>No hit skipped.</strong>
+Each jump lands on the first count divisible by the next possible power of two. A hit stops the jump. A near miss starts a new search.</aside>
+</header>
+<section class="grid">
+<div><small>01 &nbsp; / &nbsp; Search after the first hit</small>
+<h2>Let an exception survive.</h2>
+<p>With two swaps allowed, the first hit is 5. Begin at 6. A reliable search must find 90 too.</p>
+<div class="controls"><label>Allowed swaps<select id="k"></select></label><button class="primary" id="go">Jump</button><button id="reset">Restart</button></div>
+<p id="pathText"></p><p class="note">Try 3 for another exception or 14 for a long jump. This page pauses when the next target needs more than 96 low bits.</p>
+</div>
+<div class="panel" id="answer"><small id="label">Current runs</small><output class="stat" id="value"></output><p id="target"></p><p id="report" aria-live="polite"></p></div>
+</section>
+<section id="branch">
+<div class="grid">
+<div><small>02 &nbsp; / &nbsp; Inside a jump</small><h2>Choose the next low bit.</h2>
+<p>Each offset adds to the current number of runs. A bit splits all the offsets still possible here. Follow the first surviving count or inspect either side.</p>
+<div class="controls"><button id="follow">Follow the jump</button><button id="up">Back one bit</button><button id="root">Start over</button></div></div>
+<div class="panel"><div class="row"><span class="eyebrow" id="depth"></span><span id="tally"></span></div>
+<div id="path"></div><p id="pathHint"></p></div>
+</div>
+<div id="tiles"></div>
+<p class="note">On each branch the count is a polynomial in the remaining digits after multiplying by k!. If the changing terms share a divisor with the target that the constant lacks, the entire branch is impossible. A branch that passes this test may split again.</p>
+</section>
+<section id="odd" class="grid">
+<div><small>03 &nbsp; / &nbsp; The odd sweep</small><h2>Where can we stop?</h2>
+<p>Each odd allowance from three up has a proven finite cutoff. These records cover all possible later hits at the selected allowance.</p>
+<div class="row" style="margin-top:15px"><label for="sweep" class="eyebrow">Allowed swaps</label><b id="oddK"></b></div>
+<input id="sweep" type="range" min="3" max="257" step="2" value="3">
+<div class="controls" id="presets"></div>
+<p class="note">This panel displays saved results. The two calculations used different polynomial origins. The larger search interval may include rows above the cutoff.</p>
+</div>
+<div id="track" class="panel"><span class="badge" id="scope"></span>
+<p id="bound" style="margin-top:12px"></p>
+<div class="stat" id="hits"></div><p id="class"></p><p id="surv"></p>
+</div></section>
+<details id="why"><summary>What the jump proves, and what remains open</summary>
+<p>For k positive, the legal count through k is strictly increasing with the number of labeled runs. At any later hit it must be a power of two at least as large as today's count. Every such power is divisible by the next possible one.</p>
+<p>The low b bits repeat with period 2<sup>(b + m)</sup>, where m is the index of the leading bit of k, counting from zero. Every period contains at least one count ending in b zeroes. A finite scan of whole branches therefore finds the next eligible row. Above k runs the current row stays put exactly when its count is a power of two.</p>
+<p>A complete test on any finite interval follows. The rule alone cannot tell us whether a search on an infinite interval will ever stop. The odd cutoff supplies the extra fact in the last panel. At one swap there are infinitely many hits.</p></details>
+<footer>Claim Window · Local edition · 22 December 2026 · The kit contains the Lean statements, proof readers’ records and a second arithmetic implementation.</footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+const fmt=n=>n.toLocaleString('en-US')
+const records=[{"k":3,"depth":5,"bound":"24","visits":21,"candidates":["23","31"],"later":["23"]},{"k":5,"depth":6,"bound":"60","visits":51,"candidates":[],"later":[]},{"k":7,"depth":13,"bound":"6720","visits":139,"candidates":["1039","2047","2263","3087","4095","5135","6143","6359","7183","8191"],"later":[]},{"k":9,"depth":12,"bound":"2520","visits":177,"candidates":[],"later":[]},{"k":11,"depth":17,"bound":"110880","visits":297,"candidates":["32791","65303","98327","130839"],"later":[]},{"k":13,"depth":19,"bound":"360360","visits":421,"candidates":[],"later":[]},{"k":15,"depth":25,"bound":"23063040","visits":653,"candidates":["12096527","16777247","19431438","33554431"],"later":[]},{"k":17,"depth":24,"bound":"12252240","visits":711,"candidates":[],"later":[]},{"k":19,"depth":30,"bound":"931170240","visits":1013,"candidates":[],"later":[]},{"k":21,"depth":28,"bound":"232792560","visits":1027,"candidates":[],"later":[]},{"k":23,"depth":37,"bound":"85667662080","visits":1531,"candidates":[],"later":[]},{"k":25,"depth":35,"bound":"26771144400","visits":1563,"candidates":[],"later":[]},{"k":27,"depth":39,"bound":"321253732800","visits":1761,"candidates":[],"later":[]},{"k":29,"depth":42,"bound":"2329089562800","visits":2077,"candidates":[],"later":[]},{"k":31,"depth":55,"bound":"18483654770380800","visits":3151,"candidates":["6495291139948567","18014398509482047","36028797018963967"],"later":[]},{"k":33,"depth":48,"bound":"144403552893600","visits":2901,"candidates":[],"later":[]},{"k":35,"depth":50,"bound":"577614211574400","visits":3201,"candidates":[],"later":[]},{"k":37,"depth":53,"bound":"5342931457063200","visits":3605,"candidates":[],"later":[]},{"k":39,"depth":57,"bound":"85486903313011200","visits":4097,"candidates":[],"later":[]},{"k":41,"depth":58,"bound":"219060189739591200","visits":4389,"candidates":[],"later":[]},{"k":43,"depth":66,"bound":"37678352635209686400","visits":5279,"candidates":[],"later":[]},{"k":45,"depth":64,"bound":"9419588158802421600","visits":5345,"candidates":[],"later":[]},{"k":47,"depth":75,"bound":"28334121181677684172800","visits":6611,"candidates":[],"later":[]},{"k":49,"depth":72,"bound":"3099044504245996706400","visits":6595,"candidates":[],"later":[]},{"k":51,"depth":74,"bound":"12396178016983986825600","visits":7049,"candidates":[],"later":[]},{"k":53,"depth":78,"bound":"164249358725037825439200","visits":7751,"candidates":[],"later":[]},{"k":55,"depth":82,"bound":"2627989739600605207027200","visits":8483,"candidates":[],"later":[]},{"k":57,"depth":78,"bound":"164249358725037825439200","visits":8331,"candidates":[],"later":[]},{"k":59,"depth":86,"bound":"38762848659108926803651200","visits":9553,"candidates":[],"later":[]},{"k":61,"depth":89,"bound":"591133442051411133755680800","visits":10249,"candidates":[],"later":[]},{"k":63,"depth":99,"bound":"605320644660645000965817139200","visits":11835,"candidates":[],"later":[]},{"k":65,"depth":90,"bound":"1182266884102822267511361600","visits":11047,"candidates":[],"later":[]},{"k":67,"depth":98,"bound":"316847524939556367693044908800","visits":12445,"candidates":[],"later":[]},{"k":69,"depth":96,"bound":"79211881234889091923261227200","visits":12531,"candidates":[],"later":[]},{"k":71,"depth":107,"bound":"89984697082834008424824754099200","visits":14447,"candidates":[],"later":[]},{"k":73,"depth":109,"bound":"410555180440430163438262940577600","visits":15147,"candidates":[],"later":[]},{"k":75,"depth":111,"bound":"1642220721761720653753051762310400","visits":15849,"candidates":[],"later":[]},{"k":77,"depth":109,"bound":"410555180440430163438262940577600","visits":15957,"candidates":[],"later":[]},{"k":79,"depth":121,"bound":"2075766992306814906343857427560345600","visits":18257,"candidates":[],"later":[]},{"k":81,"depth":117,"bound":"97301577764381948734868316916891200","visits":18073,"candidates":[],"later":[]},{"k":83,"depth":125,"bound":"32304123817774806979976281216407878400","visits":19835,"candidates":[],"later":[]},{"k":85,"depth":123,"bound":"8076030954443701744994070304101969600","visits":19965,"candidates":[],"later":[]},{"k":87,"depth":127,"bound":"129216495271099227919905124865631513600","visits":21125,"candidates":[],"later":[]},{"k":89,"depth":130,"bound":"718766754945489455304472257065075294400","visits":22135,"candidates":[],"later":[]},{"k":91,"depth":132,"bound":"2875067019781957821217889028260301177600","visits":22503,"candidates":[],"later":[]},{"k":93,"depth":130,"bound":"718766754945489455304472257065075294400","visits":23117,"candidates":[],"later":[]},{"k":95,"depth":138,"bound":"184004289266045300557944897808659275366400","visits":25133,"candidates":[],"later":[]},{"k":97,"depth":136,"bound":"69720375229712477164533808935312303556800","visits":25281,"candidates":[],"later":[]},{"k":99,"depth":138,"bound":"278881500918849908658135235741249214227200","visits":26187,"candidates":[],"later":[]},{"k":101,"depth":143,"bound":"7041757898200960193617914702466542659236800","visits":27721,"candidates":[],"later":[]},{"k":103,"depth":154,"bound":"11604817016235182399082323429664862302422246400","visits":30521,"candidates":[],"later":[]},{"k":105,"depth":150,"bound":"725301063514698899942645214354053893901390400","visits":30283,"candidates":[],"later":[]},{"k":107,"depth":158,"bound":"310428855184291129175452151743535066589795091200","visits":32561,"candidates":[],"later":[]},{"k":109,"depth":163,"bound":"8459186303771933270031071135011330564571916235200","visits":34255,"candidates":[],"later":[]},{"k":111,"depth":169,"bound":"541387923441403729281988552640725156132602639052800","visits":36209,"candidates":[],"later":[]},{"k":113,"depth":170,"bound":"955888052326228459513511038256280353796626534577600","visits":37089,"candidates":[],"later":[]},{"k":115,"depth":172,"bound":"3823552209304913838054044153025121415186506138310400","visits":38193,"candidates":[],"later":[]},{"k":117,"depth":170,"bound":"955888052326228459513511038256280353796626534577600","visits":38383,"candidates":[],"later":[]},{"k":119,"depth":174,"bound":"15294208837219655352216176612100485660746024553241600","visits":39985,"candidates":[],"later":[]},{"k":121,"depth":173,"bound":"10514768575588513054648621420819083891762891880353600","visits":40425,"candidates":[],"later":[]},{"k":123,"depth":175,"bound":"42059074302354052218594485683276335567051567521414400","visits":40909,"candidates":[],"later":[]},{"k":125,"depth":176,"bound":"52573842877942565273243107104095419458814459401768000","visits":42495,"candidates":[],"later":[]},{"k":127,"depth":195,"bound":"27348492474362698914618878370693604439119611265124499456000","visits":47993,"candidates":[],"later":[]},{"k":129,"depth":184,"bound":"13353756090997411579403749204440236542538872688049072000","visits":45921,"candidates":[],"later":[]},{"k":131,"depth":193,"bound":"6997368191682643667607564583126683948290369288537713728000","visits":48979,"candidates":[],"later":[]},{"k":133,"depth":191,"bound":"1749342047920660916901891145781670987072592322134428432000","visits":49187,"candidates":[],"later":[]},{"k":135,"depth":195,"bound":"27989472766730574670430258332506735793161477154150854912000","visits":50991,"candidates":[],"later":[]},{"k":137,"depth":198,"bound":"239659860565130545615559086972088925228945148132416695184000","visits":52553,"candidates":[],"later":[]},{"k":139,"depth":207,"bound":"133250882474212583362250852356481442427293502361623682522304000","visits":55821,"candidates":[],"later":[]},{"k":141,"depth":205,"bound":"33312720618553145840562713089120360606823375590405920630576000","visits":56057,"candidates":[],"later":[]},{"k":143,"depth":211,"bound":"2132014119587401333796013637703703078836696037785978920356864000","visits":58553,"candidates":[],"later":[]},{"k":145,"depth":205,"bound":"33312720618553145840562713089120360606823375590405920630576000","visits":57641,"candidates":[],"later":[]},{"k":147,"depth":207,"bound":"133250882474212583362250852356481442427293502361623682522304000","visits":59013,"candidates":[],"later":[]},{"k":149,"depth":212,"bound":"4963595372164418730243844250278933730416682962970482173955824000","visits":61299,"candidates":[],"later":[]},{"k":151,"depth":223,"bound":"11992046419149235652269127708673903892686706038536684932277270784000","visits":65431,"candidates":[],"later":[]},{"k":153,"depth":219,"bound":"749502901196827228266820481792118993292919127408542808267329424000","visits":65059,"candidates":[],"later":[]},{"k":155,"depth":221,"bound":"2998011604787308913067281927168475973171676509634171233069317696000","visits":65679,"candidates":[],"later":[]},{"k":157,"depth":227,"bound":"117671955487901874837890815641362681946988303003141220897970719568000","visits":69265,"candidates":[],"later":[]},{"k":159,"depth":235,"bound":"30124020604902879958500048804188846578429005568804152549880504209408000","visits":72687,"candidates":[],"later":[]},{"k":161,"depth":227,"bound":"117671955487901874837890815641362681946988303003141220897970719568000","visits":71027,"candidates":[],"later":[]},{"k":163,"depth":236,"bound":"76722114978112022394304811798168468629436373558048076025476909158336000","visits":74833,"candidates":[],"later":[]},{"k":165,"depth":234,"bound":"19180528744528005598576202949542117157359093389512019006369227289584000","visits":75087,"candidates":[],"later":[]},{"k":167,"depth":245,"bound":"51250372805378830959395614281176537044463497536776114785018575317768448000","visits":79659,"candidates":[],"later":[]},{"k":169,"depth":245,"bound":"41640927904370300154508936603455936348626591748630593262827592445686864000","visits":80609,"candidates":[],"later":[]},{"k":171,"depth":247,"bound":"166563711617481200618035746413823745394506366994522373051310369782747456000","visits":82233,"candidates":[],"later":[]},{"k":173,"depth":252,"bound":"7203880527456061926730046032397876988312400372513092634469173493103827472000","visits":84927,"candidates":[],"later":[]},{"k":175,"depth":258,"bound":"461048353757187963310722946073464127251993623840837928606027103558644958208000","visits":88005,"candidates":[],"later":[]},{"k":177,"depth":252,"bound":"7203880527456061926730046032397876988312400372513092634469173493103827472000","visits":86883,"candidates":[],"later":[]},{"k":179,"depth":262,"bound":"5157978457658540339538712959196879923631678666719374326279928221062340469952000","visits":91437,"candidates":[],"later":[]},{"k":181,"depth":267,"bound":"233398525209048950364126761403658816544333459669051688264166752003070906265328000","visits":94253,"candidates":[],"later":[]},{"k":183,"depth":271,"bound":"3734376403344783205826028182458541064709335354704827012226668032049134500245248000","visits":96759,"candidates":[],"later":[]},{"k":185,"depth":267,"bound":"233398525209048950364126761403658816544333459669051688264166752003070906265328000","visits":96317,"candidates":[],"later":[]},{"k":187,"depth":269,"bound":"933594100836195801456507045614635266177333838676206753056667008012283625061312000","visits":97073,"candidates":[],"later":[]},{"k":189,"depth":267,"bound":"233398525209048950364126761403658816544333459669051688264166752003070906265328000","visits":98405,"candidates":[],"later":[]},{"k":191,"depth":285,"bound":"45649017154486629908017368502373205975006915375911805397458790023768620130997911552000","visits":106319,"candidates":[],"later":[]},{"k":193,"depth":283,"bound":"8603769834781171457272804805623074954273764323780252384481978979089202817658786064000","visits":106661,"candidates":[],"later":[]},{"k":195,"depth":285,"bound":"34415079339124685829091219222492299817095057295121009537927915916356811270635144256000","visits":108537,"candidates":[],"later":[]},{"k":197,"depth":290,"bound":"1694942657451890777082742546707745765991931571784709719742949858880572955078780854608000","visits":111611,"candidates":[],"later":[]},{"k":199,"depth":302,"bound":"5396697421326820234231452268717462518918310124562515747661552350675744288970838241071872000","visits":117505,"candidates":[],"later":[]},{"k":201,"depth":298,"bound":"337293588832926264639465766794841407432394382785157234228847021917234018060677390066992000","visits":117077,"candidates":[],"later":[]},{"k":203,"depth":300,"bound":"1349174355331705058557863067179365629729577531140628936915388087668936072242709560267968000","visits":119045,"candidates":[],"later":[]},{"k":205,"depth":298,"bound":"337293588832926264639465766794841407432394382785157234228847021917234018060677390066992000","visits":119391,"candidates":[],"later":[]},{"k":207,"depth":304,"bound":"21586789685307280936925809074869850075673240498250062990646209402702977155883352964287488000","visits":123041,"candidates":[],"later":[]},{"k":209,"depth":298,"bound":"337293588832926264639465766794841407432394382785157234228847021917234018060677390066992000","visits":121729,"candidates":[],"later":[]},{"k":211,"depth":308,"bound":"284675788974989767355709107174846147872940859070672705689146886498145511243211717216541248000","visits":127101,"candidates":[],"later":[]},{"k":213,"depth":306,"bound":"71168947243747441838927276793711536968235214767668176422286721624536377810802929304135312000","visits":127451,"candidates":[],"later":[]},{"k":215,"depth":310,"bound":"1138703155899959069422836428699384591491763436282690822756587545992582044972846868866164992000","visits":130351,"candidates":[],"later":[]},{"k":217,"depth":306,"bound":"71168947243747441838927276793711536968235214767668176422286721624536377810802929304135312000","visits":129827,"candidates":[],"later":[]},{"k":219,"depth":308,"bound":"284675788974989767355709107174846147872940859070672705689146886498145511243211717216541248000","visits":130699,"candidates":[],"later":[]},{"k":221,"depth":306,"bound":"71168947243747441838927276793711536968235214767668176422286721624536377810802929304135312000","visits":132209,"candidates":[],"later":[]},{"k":223,"depth":321,"bound":"4062892860251053959700680377599404222442611940656640855595504364101532736463117628114476691456000","visits":140097,"candidates":[],"later":[]},{"k":225,"depth":313,"bound":"15870675235355679530080782724997672743916452893190003342169938922271612251809053234822174576000","visits":137757,"candidates":[],"later":[]},{"k":227,"depth":323,"bound":"14410573113702957013313350714297886851476139227016523034690304541422623924642620337218534515008000","visits":143513,"candidates":[],"later":[]},{"k":229,"depth":329,"bound":"825005310759494289012189328393554022247008970746695943736019934996445219685790014305761100984208000","visits":147519,"candidates":[],"later":[]},{"k":231,"depth":333,"bound":"13200084972151908624195029254296864355952143531947135099776318959943123514972640228892177615747328000","visits":150641,"candidates":[],"later":[]},{"k":233,"depth":337,"bound":"192226237406962169339840113515698087183553090183980154890492644854171736186789073333242336529320464000","visits":153807,"candidates":[],"later":[]},{"k":235,"depth":339,"bound":"768904949627848677359360454062792348734212360735920619561970579416686944747156293332969346117281856000","visits":156071,"candidates":[],"later":[]},{"k":237,"depth":337,"bound":"192226237406962169339840113515698087183553090183980154890492644854171736186789073333242336529320464000","visits":156437,"candidates":[],"later":[]},{"k":239,"depth":351,"bound":"2940292527376893342222194376336117941559628067454160449204975495689410876713125665705274779552485817344000","visits":164445,"candidates":[],"later":[]},{"k":241,"depth":353,"bound":"11072039048403613991805450698390694123685474441507072941537485850955437832622863834921425341752329405936000","visits":166799,"candidates":[],"later":[]},{"k":243,"depth":356,"bound":"132864468580843367901665408380688329484225693298084875298449830211465253991474366019057104101027952871232000","visits":169625,"candidates":[],"later":[]},{"k":245,"depth":354,"bound":"33216117145210841975416352095172082371056423324521218824612457552866313497868591504764276025256988217808000","visits":170041,"candidates":[],"later":[]},{"k":247,"depth":358,"bound":"531457874323373471606661633522753317936902773192339501193799320845861015965897464076228416404111811484928000","visits":173383,"candidates":[],"later":[]},{"k":249,"depth":354,"bound":"33216117145210841975416352095172082371056423324521218824612457552866313497868591504764276025256988217808000","visits":172805,"candidates":[],"later":[]},{"k":251,"depth":364,"bound":"33348981613791685343318017503552770700540649017819303699910907383077778751860065870783333129358016170679232000","visits":177791,"candidates":[],"later":[]},{"k":253,"depth":362,"bound":"8337245403447921335829504375888192675135162254454825924977726845769444687965016467695833282339504042669808000","visits":179623,"candidates":[],"later":[]},{"k":255,"depth":376,"bound":"136597428690090743166230599694552148789414498376987867954835076641086581767618829806728532497850434235102134272000","visits":188173,"candidates":[],"later":[]},{"k":257,"depth":371,"bound":"4285344137372231566616365249206531035019473398789780525438551598725494569614018464395658307122505077932281312000","visits":187093,"candidates":[],"later":[]}]
+function ways(n,k){
+ let v=1n,sum=1n
+ for(let j=1n;j<=BigInt(k);j++){
+  v=v*(n+1n-j)/j
+  sum+=v
+ }
+ return sum
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function build(u,k){
+ let a=[1n],fall=[1n],factor=1n
+ for(let i=0;i<k;i++){
+  const j=BigInt(i+1)
+  factor*=j
+  fall.push(0n)
+  for(let l=i+1;l>=0;l--)fall[l]=(l?fall[l-1]:0n)+(u-BigInt(i))*fall[l]
+  a.push(0n)
+  for(let l=0;l<a.length;l++)a[l]=a[l]*j+fall[l]
+ }
+ return {a,factor}
+}
+function substitute(p,bit,M){
+ const t=p.slice()
+ if(bit){
+  for(let i=t.length-1;i>0;i--)for(let j=i-1;j<t.length-1;j++)t[j]+=t[j+1]
+ }
+ for(let j=0;j<t.length;j++)t[j]=(t[j]<<BigInt(j))%M
+ while(t.length&&t.at(-1)===0n)t.pop()
+ return t
+}
+function calculate(k,u){
+ const total=ways(u,k), b=(total-1n).toString(2).length
+ const depth=(k.toString(2).length-1)+b
+ if(b>96)return {b,total}
+ const {a,factor}=build(u,k),M=factor<<BigInt(b)
+ let visits=0
+ function visit(p,j,r){
+  visits++
+  let d=M
+  for(let i=1;i<p.length;i++)d=gcd(d,p[i])
+  const rem=(p[0]||0n)%d
+  const node={j,r,d,rem,answer:null}
+  if(rem)return node
+  if(j===depth||p.length===0){
+    if((p[0]||0n)%M===0n)node.answer=r
+    return node
+  }
+  node.child=[0,1].map(bit=>visit(substitute(p,bit,M),j+1,r+(BigInt(bit)<<BigInt(j))))
+  for(const x of node.child)if(x.answer!==null&&(node.answer===null||x.answer<node.answer))node.answer=x.answer
+  return node
+ }
+ const tree=visit(a.map(x=>x%M),0,0n)
+ if(tree.answer===null)throw Error('No candidate in the period')
+ return {b,total,depth,M,tree,visits,next:u+tree.answer}
+}
+let k=2,u=6n,trace=[],state,route=[]
+function branch(){
+ const box=$('#tiles'),row=$('#path')
+ box.replaceChildren();row.replaceChildren()
+ $('#up').disabled=!route.length
+ $('#root').disabled=!route.length
+ if(!state.tree){
+   $('#depth').textContent='Display limit';$('#tally').textContent=''
+   $('#pathHint').textContent='Choose a smaller allowance or restart to inspect the first jump.'
+   $('#follow').disabled=true
+   return
+ }
+ let node=state.tree
+ route.forEach((bit,j)=>{
+    const item=document.createElement('button')
+    item.textContent=String(bit)
+    item.title='Return to bit '+(j+1)
+    item.onclick=()=>{route.length=j;branch()}
+    row.append(item)
+    node=node.child[bit]
+ })
+ $('#depth').textContent=route.length+' / '+state.depth+' bits fixed'
+ $('#tally').textContent=fmt(state.visits)+' nodes tested'
+ $('#follow').disabled=!node.child||node.answer===null
+ $('#pathHint').textContent='Offset '+fmt(node.r)+' mod '+fmt(1n<<BigInt(node.j))+'. '+
+   (node.answer===null?'No eligible row on this branch.':'First eligible run count here is '+fmt(u+node.answer)+'.')
+ if(!node.child){
+   const line=document.createElement('p')
+   line.textContent=node.answer===null?'This branch has no eligible row. Back up one bit to try the other side.':'This row meets the required divisibility. The exact power-of-two test still decides whether it is a hit.'
+   box.append(line);return
+ }
+ node.child.forEach((ch,bit)=>{
+    const card=document.createElement('div'),flag=document.createElement('small'),title=document.createElement('strong'),reason=document.createElement('p')
+    const dead=ch.rem!==0n
+    card.className='tile'+(dead?' dead':'')
+    flag.textContent='Bit '+(ch.j)+' = '+bit
+    title.textContent=dead?'Ruled out':ch.answer===null?'Fails farther down':'Still possible'
+    reason.textContent=dead?'The constant leaves remainder '+fmt(ch.rem)+' modulo '+fmt(ch.d)+'. Every changing term leaves zero.':
+      ch.answer===null?'The local test passes. Explore the children to see why all fail.':'The constant passes. First eligible run count here is '+fmt(u+ch.answer)+'.'
+    card.append(flag,title,reason)
+    if(!dead){
+      const go=document.createElement('button')
+      go.textContent='Take '+bit
+      go.onclick=()=>{route.push(bit);branch()}
+      card.append(go)
+    }
+    box.append(card)
+ })
+}
+function draw(){
+ state=calculate(k,u);route=[]
+ const hit=state.next===u
+ $('#label').textContent='Current runs · '+k+(k===1?' swap':' swaps')
+ $('#value').textContent=fmt(u)
+ $('#pathText').textContent=trace.length?'Last jump skipped '+fmt(u-trace.at(-1)-1n)+' rows.':'The first hit was '+(2*k+1)+'.'
+ const digits=String(state.total)
+ $('#target').textContent=digits.length<=60?'Legal count · '+fmt(state.total):'Legal count · '+digits.length+' digits'
+ if(digits.length>60){
+   const more=document.createElement('details'),title=document.createElement('summary')
+   title.textContent='Show the exact number'
+   more.append(title,document.createTextNode(fmt(state.total)))
+   $('#target').append(more)
+ }
+ $('#report').textContent=hit?'Hit! The warning needs an extra bit. This jump stays here.':
+   !state.tree?'The next jump requires '+state.b+' bits of precision. This is the end of the browser demonstration.':
+   'Need '+state.b+' trailing zero bits. The next eligible run count is '+fmt(state.next)+'.'
+ $('#go').disabled=!!hit||!state.tree
+ branch()
+}
+function start(){k=Number($('#k').value);u=BigInt(2*k+2);trace=[];draw()}
+for(let i=1;i<=24;i++)$('#k').add(new Option(i,i))
+$('#k').value='2'
+$('#k').onchange=start;$('#reset').onclick=start
+$('#go').onclick=()=>{trace.push(u);u=state.next;draw()}
+$('#up').onclick=()=>{route.pop();branch()}
+$('#root').onclick=()=>{route=[];branch()}
+$('#follow').onclick=()=>{
+ route=[]
+ let t=state.tree
+ while(t.child){
+   const bit=t.child.findIndex(x=>x.answer===t.answer)
+   route.push(bit);t=t.child[bit]
+ }
+ branch()
+}
+function sweep(){
+ const k=Number($('#sweep').value)
+ const r=records[(k-3)/2]
+ $('#oddK').textContent=k
+ $('#scope').textContent=k<=41?'Lean theorem':'Executable comparison'
+ $('#scope').className='badge'+(k>41?' measured':'')
+ $('#bound').textContent='Run count below '+fmt(BigInt(r.bound))
+ $('#hits').textContent='Extra bit at '+[String(2*k+1),...r.later].join(' and ')+' runs'
+ $('#class').textContent='The Python check visited '+fmt(r.visits)+' nodes. The divisibility test retained '+r.candidates.length+' later candidate'+(r.candidates.length===1?'':'s')+'.'
+ $('#surv').textContent=r.candidates.map(t=>fmt(BigInt(t))).join(' · ')
+}
+for(const j of [3,13,31,41,101,257]){
+ const b=document.createElement('button');b.textContent=j
+ b.onclick=()=>{$('#sweep').value=j;sweep()}
+ $('#presets').append(b)
+}
+$('#sweep').oninput=sweep
+document.querySelector('a[href="#why"]').onclick=()=>{$('#why').open=true}
+if(location.hash==='#why')$('#why').open=true
+start();sweep()
+</script></body></html>

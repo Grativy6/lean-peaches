@@ -1,0 +1,37 @@
+import SevenEighths
+
+#print axioms Stripes.Reentry.ten_shape
+#print axioms Stripes.Reentry.first_cap
+#print axioms Stripes.Reentry.from_ten
+#print axioms Stripes.Reentry.even_stop
+#print axioms Stripes.Reentry.odd_stop
+#print axioms Stripes.Reentry.early_budget
+#print axioms Stripes.Reentry.equal_base
+#print axioms Stripes.Reentry.capped
+#print axioms Stripes.Reentry.cap138
+#print axioms Stripes.Reentry.order_from_stop
+#print axioms Stripes.Reentry.four_borrows
+#print axioms Stripes.Reentry.even_cost
+#print axioms Stripes.Reentry.odd_cost
+#print axioms Stripes.Reentry.even_second
+#print axioms Stripes.Reentry.odd_second
+#print axioms Stripes.Reentry.even_sent
+#print axioms Stripes.Reentry.odd_sent
+#print axioms Stripes.Reentry.even_anchor
+#print axioms Stripes.Reentry.odd_anchor
+#print axioms Stripes.Reentry.seeds138
+#print axioms Stripes.Reentry.late_loss
+#print axioms Stripes.Reentry.send_again
+#print axioms Stripes.Reentry.odd_separation
+#print axioms Stripes.Reentry.new_odd
+#print axioms Stripes.Reentry.pair_sound
+#print axioms Stripes.Reentry.check_even
+#print axioms Stripes.Reentry.check_odd
+#print axioms Stripes.Reentry.after_even
+#print axioms Stripes.Reentry.after_odd
+#print axioms Stripes.Reentry.next_free
+#print axioms Stripes.Reentry.next_size
+#print axioms Stripes.Reentry.even_child
+#print axioms Stripes.Reentry.odd_child
+#print axioms Stripes.Reentry.even_total
+#print axioms Stripes.Reentry.odd_total

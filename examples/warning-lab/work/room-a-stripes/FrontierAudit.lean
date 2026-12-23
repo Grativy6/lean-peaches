@@ -1,0 +1,36 @@
+import DeepExamples
+
+#print axioms Stripes.Deep.Live.left
+#print axioms Stripes.Deep.Live.right
+#print axioms Stripes.Deep.Live.missing
+#print axioms Stripes.Deep.Live.agree
+#print axioms Stripes.Deep.whole_word
+#print axioms Stripes.Deep.losses
+#print axioms Stripes.Deep.waiting
+#print axioms Stripes.Deep.empty_count
+#print axioms Stripes.Deep.extension
+#print axioms Stripes.Deep.fours
+#print axioms Stripes.Deep.by_digit
+#print axioms Stripes.Deep.Rule.lane
+#print axioms Stripes.Deep.Rule.part_eq
+#print axioms Stripes.Deep.Rule.stopped
+#print axioms Stripes.Deep.Rule.growing
+#print axioms Stripes.Deep.halt_count
+#print axioms Stripes.Deep.grow_count
+#print axioms Stripes.Deep.sustained
+#print axioms Stripes.Deep.one_round
+#print axioms Stripes.Deep.two_rounds
+#print axioms Stripes.Deep.long_run
+#print axioms Stripes.Deep.four
+#print axioms Stripes.Deep.both_short
+#print axioms Stripes.Deep.together
+#print axioms Stripes.Deep.long_counts
+#print axioms Stripes.Deep.alternatives
+#print axioms Stripes.Deep.by_index
+#print axioms Stripes.Deep.congruent
+#print axioms Stripes.Deep.observed
+#print axioms Stripes.Deep.sample59
+#print axioms Stripes.Deep.sample10228
+#print axioms Stripes.Deep.at_ten
+#print axioms Stripes.Deep.at_eighteen
+#print axioms Stripes.Deep.at_fifty_eight

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Six endings, 167 futures · Claim Window</title>
+<style>
+:root{--pine:#143e34;--green:#226653;--mint:#ddeddf;--line:#c9d6c9;--cream:#f7f5eb;--white:#fffef9;--peach:#ffb98f;--rust:#923b1c;--muted:#49665d}
+*{box-sizing:border-box}html{background:var(--cream);color:var(--pine);font:16px/1.45 system-ui,sans-serif}body{max-width:1130px;margin:auto;padding:24px 34px 40px}button,select,input{color:inherit;font:inherit;accent-color:var(--green)}button,select,input[type=number]{background:var(--white);border:1px solid #98b0a4;border-radius:9px;padding:7px 12px}button,select{cursor:pointer}button:hover{background:var(--mint);border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c94d16;outline-offset:3px}button:disabled{opacity:.45;cursor:default}header,nav,.line,.switch,.leaf,.labels,.readout{display:flex;align-items:center;gap:10px}header,.line,.labels{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid var(--line)}nav,.switch{flex-wrap:wrap}header svg{width:37px;height:37px}header b{letter-spacing:.11em;font-size:.82rem}header span,.kicker,.labels,.eyebrow{font-size:.74rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase}header span,.eyebrow,.labels{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;margin:0;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,4.4vw,3.7rem);margin:22px 0 10px}h2{font-size:1.8rem;margin:3px 0 13px}p{margin:6px 0 13px}.intro{max-width:810px;color:var(--muted);font-size:1.03rem}.setup{display:grid;grid-template-columns:150px minmax(140px,1fr) 135px auto;gap:18px;margin:20px 0;align-items:end}.setup label{font-weight:650;font-size:.9rem;display:block}.setup input,.setup select{display:block;margin-top:6px;width:100%;height:40px}.setup input[type=range]{margin-left:0}output{float:right;font:700 1.05rem ui-monospace,monospace}.switch{gap:6px}.switch button{background:transparent;font-weight:620;border-radius:30px;font-size:.86rem;height:40px}.switch button:hover{background:var(--mint)}.switch button[aria-pressed=true]{color:var(--white);background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);padding:22px;border-radius:18px;min-width:0}.prices{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;background:var(--pine);color:var(--white);border-radius:18px;padding:20px 26px;margin:16px 0}.prices>div{display:flex;align-items:center;gap:18px}.prices>div:nth-child(2){width:1px;background:#54756a}.prices strong{font:normal 3rem Georgia,serif;color:var(--peach);line-height:1}.prices b{font-size:1.05rem;display:block}.prices small{color:#dae8db;font-size:.87rem}.mini{font-size:.89rem;color:var(--muted)}.mono,code,.leaf,.counter,.values{font:600 .97rem/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.labels{padding:0 11px;margin:17px 0 5px}.leaf{position:relative;width:100%;justify-content:space-between;text-align:left;margin:5px 0;padding:8px 10px;isolation:isolate;overflow:hidden;border-color:var(--line);background:transparent}.leaf:before{content:'';background:var(--mint);width:var(--w);position:absolute;inset:0 auto 0 0;z-index:-1}.leaf[aria-pressed=true]{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}.leaf[aria-pressed=true]:before{background:#ffdac1}.dots{opacity:.45;font-weight:400}.leaf em{font-style:normal;font-weight:400;font-size:.85rem;color:var(--muted)}.leaf i{font-style:normal;margin-left:auto}
+#leaves{max-height:320px;overflow:auto;padding:1px 2px 3px}#parts{display:flex;gap:2px;height:10px;margin:12px 0 2px;border-radius:6px;overflow:hidden}#parts span{background:var(--green)}#parts .on{background:#dc6b37}.readout{margin:18px 0 5px}.readout input{flex:1;width:0}.pick{background:#f3f5ed;padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.counter{color:var(--rust)}.values{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 9px}.values span{padding:6px 0;text-align:center;border-radius:6px;background:var(--mint);min-width:0}.values .diff{background:#ffdac1;color:#7a3113;box-shadow:inset 0 0 0 1px var(--rust)}.values .today{background:var(--pine);color:var(--white)}#compare{color:var(--rust);font-weight:620;margin:6px 0 0}#bits{letter-spacing:.025em}#bits b{color:var(--rust)}.proof{max-width:790px;line-height:1.58}.proof p{margin-bottom:10px}details{margin-top:18px;border-top:1px solid var(--line);padding:16px 0}summary{font-weight:650;cursor:pointer;margin-bottom:12px}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.83rem;color:var(--muted)}.kicker{color:var(--rust)}
+@media(max-width:950px){.setup{grid-template-columns:1fr 1.7fr 1fr}.switch{grid-column:1/-1}.card{padding:17px}.prices{gap:17px;padding:18px}.prices>div{gap:12px}.leaf em{display:none}.prices strong{font-size:2.5rem}.values{font-size:.85rem}}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.prices{gap:12px}.prices>div{align-items:start;flex-direction:column;gap:6px}.prices b{font-size:.96rem}.prices small{display:block;line-height:1.35;margin-top:6px}.setup{gap:10px;grid-template-columns:1fr 1.35fr 1fr}.setup input[type=number],.setup select{padding:6px}.switch button{font-size:.81rem;padding:7px 10px}.leaf em{display:inline}body{padding:14px 16px 30px}header span{display:none}nav{font-size:.88rem}.intro{font-size:.96rem}.setup label{font-size:.82rem}.prices{padding:16px}h1{margin-top:18px}.switch{margin-top:4px}.readout button{min-width:42px}.labels{font-size:.7rem}.leaf{font-size:.91rem}}
+@media(max-width:390px){.leaf em{display:none}header b{font-size:.73rem}.card{padding:14px}.prices strong{font-size:2.2rem}.values{font-size:.79rem}.setup{gap:7px}.prices small{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header><div class="line"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M23 13C25 5 33 3 40 6Q35 16 23 13" fill="#29755b"/><path d="M23 16Q23 8 16 5" fill="none" stroke="#164b39" stroke-width="2.5"/><path d="M22 14C4 5-2 30 20 40Q22 41 24 40C46 29 40 5 22 14Z" fill="#ffb98f" stroke="#143e34" stroke-width="2"/><path d="M22 14Q14 25 23 39" stroke="#bc5a30" fill="none" stroke-width="1.6"/></svg><b>CLAIM WINDOW</b><span> / CLEAN PEACHES</span></div><nav><a href="#why">How it works</a><button id="reset">Reset</button></nav></header>
+<main>
+<h1>Six endings, 167 futures</h1>
+<p class="intro">How much can you tell from the last few bits of a count? Pick a reading, then choose a group of run counts that all give that reading. Watch what happens one step later.</p>
+<div class="setup">
+<label>Swap limit<select id="k"></select></label>
+<label>Visible bits <output id="out" for="b">9</output><input id="b" type="range" min="1" max="10" value="9"></label>
+<label>Reading<input type="number" id="y" min="0" max="511" step="1" value="0"></label>
+<div class="switch"><button id="zero">All zeros</button><button id="odd">Read 1</button><button id="power">16 swaps</button></div>
+</div>
+<div class="prices" aria-live="polite" aria-atomic="true">
+<div><strong id="classes"></strong><div><b id="classCost"></b><small>to name the matching ending</small></div></div>
+<div></div>
+<div><strong id="states"></strong><div><b id="stateCost"></b><small>to recover every future reading</small></div></div>
+</div>
+<div class="grid">
+<section class="card"><div class="eyebrow">01 &nbsp; / &nbsp; Read the ending</div>
+<h2>Which last digits fit?</h2>
+<p class="mini" id="period"></p>
+<div id="parts" aria-hidden="true"></div>
+<div class="labels"><span>Binary ending</span><span>Futures</span></div>
+<div id="leaves" role="group" aria-label="Choose a binary ending"></div>
+<p class="mini">Each dot can be either 0 or 1. The bar measures how many different futures that leaves.</p>
+</section>
+<section class="card"><div class="eyebrow">02 &nbsp; / &nbsp; Resume the count</div>
+<h2>What happens next?</h2>
+<p class="mini" id="formula"></p>
+<div class="pick">
+<div class="line"><span class="mono" id="bits"></span><span class="counter" id="position"></span></div>
+<div class="readout"><button id="prev" aria-label="Previous run count">←</button><input type="range" id="rank" min="0" max="127" value="0" aria-label="Position in the ending"><button id="next" aria-label="Next run count">→</button></div>
+<div class="mini" id="picktext"></div>
+</div>
+<div id="trace"></div>
+<p class="mini" id="compare"></p>
+</section>
+</div>
+<details id="why"><summary>Why can a receipt fit in fewer bits than a restart?</summary>
+<div class="proof">
+<p>Allow up to <i>k</i> changed positions among <i>n</i> labeled runs. The count S is the number of subsets of size at most <i>k</i>. A reading keeps the remainder of S after division by 2<sup>b</sup>. A zero reading only tells us that S is divisible by that power of two. The extra warning costs a bit exactly when <i>n &gt; k</i> and S itself is a power of two.</p>
+<p>At positive precision, the future readings repeat after exactly 2<sup>D</sup> runs, where D is the number of visible bits plus the position of the highest 1 in the binary allowance, counting from zero. Distinct positions inside a period give distinct futures. All those differences show up within the first <i>k</i> samples, counting today.</p>
+<p>Merge two endings when either value of the extra digit gives the requested reading for every continuation of the higher digits. The surviving endings form the shortest possible list. A degree-<i>k</i> interpolation argument puts a ceiling of <i>k</i> on that list, however many digits the observer requests.</p>
+<p>The number of full-length endings is a power of two. Its exponent counts the zero digits of the swap limit. For an odd reading, every matching ending has full length. For other readings, the dots can conceal many more positions.</p>
+<p>In the opening example, 15, 23 and 31 all give nine trailing zeroes. Their counts are 32, 763 and 6,977 times 512 respectively. Only the first is a power of two. The run counts 15 and 31 even share the ending 1111, yet one step later the readings are 221 and 57.</p>
+<p class="mini">Lean proves the general rules and the opening example. This offline display recomputes a period directly with Pascal addition. The proof and both checkers are recorded separately in the companion kit.</p>
+</div></details>
+</main>
+<footer><span>Binary endings &nbsp; · &nbsp; 22 December 2026</span><span>Local arithmetic &nbsp; / &nbsp; Works offline</span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), binary=(v,d)=>v.toString(2).padStart(d,'0');
+const bitCost=x=>x<2?0:Math.ceil(Math.log2(x));
+const cost=x=>bitCost(x)+' bit'+(bitCost(x)===1?'':'s');
+function periodTable(k,b){
+ const D=Math.floor(Math.log2(k))+b, size=2**D, mask=2**b-1;
+ const row=Array(k+1).fill(1), data=new Uint16Array(size);
+ for(let n=0;n<size;n++){
+   data[n]=row[k];
+   for(let j=k;j>0;j--)row[j]=(row[j]+row[j-1])&mask;
+ }
+ return {k,b,D,size,data};
+}
+function groups(t,y){
+ let current=new Set(),answer=[];
+ for(let i=0;i<t.size;i++)if(t.data[i]===y)current.add(i);
+ for(let d=t.D;d>0;d--){
+   const pair=2**(d-1), up=new Set();
+   for(const r of current){
+     if(current.has(r^pair)){if(r<pair)up.add(r)}
+     else answer.push({r,d,w:2**(t.D-d)});
+   }
+   current=up;
+ }
+ return answer.sort((a,b)=>a.d-b.d||a.r-b.r);
+}
+function fullCount(k,n){
+ let c=1n,s=1n;
+ for(let j=1;j<=k&&j<=n;j++){c=c*BigInt(n+1-j)/BigInt(j);s+=c}
+ return s;
+}
+const isHit=(k,n)=>{let v=fullCount(k,n);return n>k && (v&(v-1n))===0n};
+let tab,leaves,index=0,y=0,total=0;
+function refresh(){
+ const k=+el('k').value,b=+el('b').value,q=2**b;
+ if(!tab||tab.k!==k||tab.b!==b)tab=periodTable(k,b);
+ el('out').textContent=b;el('y').max=q-1;
+ y=Math.min(q-1,Math.max(0,Math.floor(+el('y').value||0)));el('y').value=y;
+ leaves=groups(tab,y);total=leaves.reduce((s,a)=>s+a.w,0);
+ document.querySelector('h1').textContent=leaves.length+' ending'+(leaves.length===1?'':'s')+', '+num(total)+' future'+(total===1?'':'s');
+ el('classes').textContent=leaves.length;el('states').textContent=num(total);
+ el('classCost').textContent=cost(leaves.length);el('stateCost').textContent=cost(total);
+ el('period').textContent='Reading '+binary(y,b)+' in a period of '+num(tab.size)+' runs. Choose any line below.';
+ el('leaves').innerHTML=leaves.map(({r,d,w},i)=>'<button class="leaf" data-i="'+i+'" style="--w:'+100*w/total+'%"><span><span class="dots">'+'·'.repeat(tab.D-d)+'</span>'+binary(r,d)+'</span><i>'+w+'</i></button>').join('');
+ el('parts').innerHTML=leaves.map(a=>'<span style="flex:'+a.w+'"></span>').join('');
+ const zeros=(k.toString(2).match(/0/g)||[]).length;
+ el('formula').textContent=k+' in binary is '+k.toString(2)+'. Its '+zeros+' zero'+(zeros===1?'':'s')+' give'+(zeros===1?'s':'')+' '+2**zeros+' full-length ending'+(zeros===0?'':'s')+' for every reading.';
+ for(const [id,state] of [['zero',y===0],['odd',y===1],['power',k===16]])el(id).setAttribute('aria-pressed',String(state));
+ el('leaves').scrollTop=0;select(0);
+}
+function select(i){
+ index=i;
+ [...el('leaves').children].forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
+ [...el('parts').children].forEach((e,j)=>e.classList.toggle('on',i===j));
+ el('rank').max=leaves[i].w-1;el('rank').value=0;el('rank').disabled=leaves[i].w===1;move();
+}
+function move(){
+ const {r,d,w}=leaves[index], rank=+el('rank').value, n=r+rank*2**d, {size,D,k,b,data}=tab;
+ el('prev').disabled=rank===0;el('next').disabled=rank===w-1;
+ el('bits').innerHTML=binary(n,D).slice(0,D-d)+'<b>'+binary(r,d)+'</b>';
+ el('position').textContent=(rank+1)+' / '+w;
+ el('picktext').textContent='Run '+num(n)+' · '+(n<=k?'overflow impossible':isHit(k,n)?'warning adds a bit':'warning fits the current width');
+ const alt=w>1?r+((rank+1)%w)*2**d:leaves.length>1?leaves[(index+1)%leaves.length].r:null;
+ let diff=0;
+ if(alt!==null){while(diff<k&&data[(n+diff)%size]===data[(alt+diff)%size])diff++}
+ const start=Math.max(0,diff-6), count=7;
+ function show(x){
+   let line='<div class="line mini"><b>Run '+num(x)+'</b><span>'+(start?'Steps '+start+'–'+(start+count-1):'Now and six steps ahead')+'</span></div><div class="values">';
+   for(let t=start;t<start+count;t++)line+='<span class="'+(t===0?'today':t===diff&&alt!==null?'diff':'')+'">'+data[(x+t)%size]+'</span>';
+   return line+'</div>';
+ }
+ el('trace').innerHTML=show(n)+(alt===null?'':show(alt));
+ el('compare').textContent=alt===null?'Only one position fits. No private information is needed.':
+   'First difference after '+diff+' step'+(diff===1?'':'s')+'. '+(w>1?'Both positions share this ending.':'These positions use different endings.');
+}
+for(let k=1;k<=32;k++)el('k').add(new Option(k,k));
+el('leaves').addEventListener('click',e=>{const btn=e.target.closest('button');if(btn)select(+btn.dataset.i)});
+el('rank').oninput=move;
+for(const [id,delta] of [['prev',-1],['next',1]])el(id).onclick=()=>{el('rank').value=+el('rank').value+delta;move()};
+el('k').onchange=refresh;el('b').oninput=refresh;el('y').onchange=refresh;
+el('odd').onclick=()=>{el('y').value=1;refresh()};el('zero').onclick=()=>{el('y').value=0;refresh()};el('power').onclick=()=>{el('k').value=16;refresh()};
+el('reset').onclick=()=>{el('k').value=7;el('b').value=9;el('y').value=0;refresh()};el('reset').click();
+</script>
+</body>
+</html>

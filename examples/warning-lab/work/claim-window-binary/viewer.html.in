@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Whole branches · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9;--dim:#496457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.hero strong,.fig strong{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.09}
+h1{font-size:clamp(38px,5.6vw,64px);margin:8px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(28px,3vw,38px);margin:6px 0 10px}
+nav,nav div,.brand,.row,.controls,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.meta{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:17px 2px;gap:12px}
+nav a{color:var(--green);font-weight:600;text-underline-offset:4px;font-size:14px}
+.brand{font-size:23px;font-weight:bold;gap:8px}
+.grid,.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.grid>* , .hero>*{min-width:0}
+.hero{grid-template-columns:1.55fr 1fr;padding:30px 0 14px}
+.hero p{font-size:17px;max-width:59ch}
+.hero aside{border-radius:16px;background:var(--ink);color:var(--white);padding:23px}
+.hero strong{font-size:clamp(26px,3.4vw,39px);display:block;color:var(--peach);margin:8px 0 12px}
+section,details{border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,27px);background:var(--white);margin:14px 0}
+small,.eyebrow,.fig span{font:680 12px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase}
+.note,footer{color:var(--dim);font-size:14px}
+p+p{margin-top:9px}
+button,select{border:1px solid #9aaea3;border-radius:8px;background:var(--white);color:var(--ink);font:620 14px system-ui;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ec;border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b54b1d;outline-offset:3px}
+summary{font-weight:670;cursor:pointer}details p{margin-top:10px;max-width:88ch}
+button,select{touch-action:manipulation}
+button.primary{background:var(--green);color:white}
+button:disabled{opacity:.6;cursor:default}
+.controls{gap:9px;margin:14px 0;align-items:end}
+label{display:grid;gap:5px;font:620 14px system-ui}
+.grid{grid-template-columns:1fr 1fr}
+.panel{overflow-wrap:anywhere;padding:18px 20px;background:#edf3ea;border-radius:13px}
+.hero .prompt{font-size:17px}
+select{font-size:16px;min-height:42px}
+.stat{font:normal clamp(28px,3.4vw,42px)/1.13 Georgia,serif;letter-spacing:-.02em;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#answer{background:var(--ink);color:#fffef9}.stat{margin:5px 0 12px}#answer .stat{color:var(--peach)}
+.controls button{align-self:end}
+#target details{color:var(--ink);padding:8px 10px;font-size:14px}
+#path{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+#path button{min-width:40px;font:640 15px/1.1 ui-monospace,monospace;text-align:center;border:0;color:#143d35;background:var(--mint)}
+#path button:last-child{background:var(--peach)}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{padding:15px 17px;border-radius:12px;background:#e4f0e4;overflow-wrap:anywhere}
+.tile.dead{background:#efe8dd}
+.tile:disabled{cursor:auto;opacity:1}
+.tile strong{font:500 23px/1.21 Georgia;display:block;margin:4px 0}
+.tile p{font-size:15px}
+.tile button{margin-top:10px}
+#pathHint{min-height:3em}
+.badge{display:inline-block;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:600;background:var(--mint)}
+.badge.measured{background:#ffe0c5}
+#sweep{max-width:100%;width:100%;accent-color:var(--green);min-height:25px}
+#class{overflow-wrap:anywhere}
+#track .stat{font-size:30px}
+footer{padding:9px 0 32px}
+.note{margin-top:10px}
+@media(max-width:880px){.hero,.grid{grid-template-columns:1fr}.hero{padding:22px 0 8px;gap:12px}.hero aside{padding:16px}.grid{gap:12px}}
+@media(max-width:490px){#tiles{grid-template-columns:1fr}.hero p{font-size:16px}.controls button{padding:7px 8px}small,.eyebrow{font-size:11px}}
+</style>
+<body><main>
+<nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad512a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</div>
+<div><a href="#branch">Branches</a><a href="#odd">Odd limits</a><a href="#why">Proof</a></div></nav>
+<header class="hero">
+<div><small>CLEAN PEACHES &nbsp; / &nbsp; Every positive allowance</small>
+<h1>Whole <em>branches.</em></h1>
+<p class="prompt">Count legal subsets, then reserve one warning for any overflow. When does the warning need another bit? Skip classes of runs that cannot work.</p></div>
+<aside><small>Lean theorem</small><strong>No hit skipped.</strong>
+Each jump lands on the first count divisible by the next possible power of two. A hit stops the jump. A near miss starts a new search.</aside>
+</header>
+<section class="grid">
+<div><small>01 &nbsp; / &nbsp; Search after the first hit</small>
+<h2>Let an exception survive.</h2>
+<p>With two swaps allowed, the first hit is 5. Begin at 6. A reliable search must find 90 too.</p>
+<div class="controls"><label>Allowed swaps<select id="k"></select></label><button class="primary" id="go">Jump</button><button id="reset">Restart</button></div>
+<p id="pathText"></p><p class="note">Try 3 for another exception or 14 for a long jump. This page pauses when the next target needs more than 96 low bits.</p>
+</div>
+<div class="panel" id="answer"><small id="label">Current runs</small><output class="stat" id="value"></output><p id="target"></p><p id="report" aria-live="polite"></p></div>
+</section>
+<section id="branch">
+<div class="grid">
+<div><small>02 &nbsp; / &nbsp; Inside a jump</small><h2>Choose the next low bit.</h2>
+<p>Each offset adds to the current number of runs. A bit splits all the offsets still possible here. Follow the first surviving count or inspect either side.</p>
+<div class="controls"><button id="follow">Follow the jump</button><button id="up">Back one bit</button><button id="root">Start over</button></div></div>
+<div class="panel"><div class="row"><span class="eyebrow" id="depth"></span><span id="tally"></span></div>
+<div id="path"></div><p id="pathHint"></p></div>
+</div>
+<div id="tiles"></div>
+<p class="note">On each branch the count is a polynomial in the remaining digits after multiplying by k!. If the changing terms share a divisor with the target that the constant lacks, the entire branch is impossible. A branch that passes this test may split again.</p>
+</section>
+<section id="odd" class="grid">
+<div><small>03 &nbsp; / &nbsp; The odd sweep</small><h2>Where can we stop?</h2>
+<p>Each odd allowance from three up has a proven finite cutoff. These records cover all possible later hits at the selected allowance.</p>
+<div class="row" style="margin-top:15px"><label for="sweep" class="eyebrow">Allowed swaps</label><b id="oddK"></b></div>
+<input id="sweep" type="range" min="3" max="257" step="2" value="3">
+<div class="controls" id="presets"></div>
+<p class="note">This panel displays saved results. The two calculations used different polynomial origins. The larger search interval may include rows above the cutoff.</p>
+</div>
+<div id="track" class="panel"><span class="badge" id="scope"></span>
+<p id="bound" style="margin-top:12px"></p>
+<div class="stat" id="hits"></div><p id="class"></p><p id="surv"></p>
+</div></section>
+<details id="why"><summary>What the jump proves, and what remains open</summary>
+<p>For k positive, the legal count through k is strictly increasing with the number of labeled runs. At any later hit it must be a power of two at least as large as today's count. Every such power is divisible by the next possible one.</p>
+<p>The low b bits repeat with period 2<sup>(b + m)</sup>, where m is the index of the leading bit of k, counting from zero. Every period contains at least one count ending in b zeroes. A finite scan of whole branches therefore finds the next eligible row. Above k runs the current row stays put exactly when its count is a power of two.</p>
+<p>A complete test on any finite interval follows. The rule alone cannot tell us whether a search on an infinite interval will ever stop. The odd cutoff supplies the extra fact in the last panel. At one swap there are infinitely many hits.</p></details>
+<footer>Claim Window · Local edition · 22 December 2026 · The kit contains the Lean statements, proof readers’ records and a second arithmetic implementation.</footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+const fmt=n=>n.toLocaleString('en-US')
+const records=@@RECORDS@@
+function ways(n,k){
+ let v=1n,sum=1n
+ for(let j=1n;j<=BigInt(k);j++){
+  v=v*(n+1n-j)/j
+  sum+=v
+ }
+ return sum
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function build(u,k){
+ let a=[1n],fall=[1n],factor=1n
+ for(let i=0;i<k;i++){
+  const j=BigInt(i+1)
+  factor*=j
+  fall.push(0n)
+  for(let l=i+1;l>=0;l--)fall[l]=(l?fall[l-1]:0n)+(u-BigInt(i))*fall[l]
+  a.push(0n)
+  for(let l=0;l<a.length;l++)a[l]=a[l]*j+fall[l]
+ }
+ return {a,factor}
+}
+function substitute(p,bit,M){
+ const t=p.slice()
+ if(bit){
+  for(let i=t.length-1;i>0;i--)for(let j=i-1;j<t.length-1;j++)t[j]+=t[j+1]
+ }
+ for(let j=0;j<t.length;j++)t[j]=(t[j]<<BigInt(j))%M
+ while(t.length&&t.at(-1)===0n)t.pop()
+ return t
+}
+function calculate(k,u){
+ const total=ways(u,k), b=(total-1n).toString(2).length
+ const depth=(k.toString(2).length-1)+b
+ if(b>96)return {b,total}
+ const {a,factor}=build(u,k),M=factor<<BigInt(b)
+ let visits=0
+ function visit(p,j,r){
+  visits++
+  let d=M
+  for(let i=1;i<p.length;i++)d=gcd(d,p[i])
+  const rem=(p[0]||0n)%d
+  const node={j,r,d,rem,answer:null}
+  if(rem)return node
+  if(j===depth||p.length===0){
+    if((p[0]||0n)%M===0n)node.answer=r
+    return node
+  }
+  node.child=[0,1].map(bit=>visit(substitute(p,bit,M),j+1,r+(BigInt(bit)<<BigInt(j))))
+  for(const x of node.child)if(x.answer!==null&&(node.answer===null||x.answer<node.answer))node.answer=x.answer
+  return node
+ }
+ const tree=visit(a.map(x=>x%M),0,0n)
+ if(tree.answer===null)throw Error('No candidate in the period')
+ return {b,total,depth,M,tree,visits,next:u+tree.answer}
+}
+let k=2,u=6n,trace=[],state,route=[]
+function branch(){
+ const box=$('#tiles'),row=$('#path')
+ box.replaceChildren();row.replaceChildren()
+ $('#up').disabled=!route.length
+ $('#root').disabled=!route.length
+ if(!state.tree){
+   $('#depth').textContent='Display limit';$('#tally').textContent=''
+   $('#pathHint').textContent='Choose a smaller allowance or restart to inspect the first jump.'
+   $('#follow').disabled=true
+   return
+ }
+ let node=state.tree
+ route.forEach((bit,j)=>{
+    const item=document.createElement('button')
+    item.textContent=String(bit)
+    item.title='Return to bit '+(j+1)
+    item.onclick=()=>{route.length=j;branch()}
+    row.append(item)
+    node=node.child[bit]
+ })
+ $('#depth').textContent=route.length+' / '+state.depth+' bits fixed'
+ $('#tally').textContent=fmt(state.visits)+' nodes tested'
+ $('#follow').disabled=!node.child||node.answer===null
+ $('#pathHint').textContent='Offset '+fmt(node.r)+' mod '+fmt(1n<<BigInt(node.j))+'. '+
+   (node.answer===null?'No eligible row on this branch.':'First eligible run count here is '+fmt(u+node.answer)+'.')
+ if(!node.child){
+   const line=document.createElement('p')
+   line.textContent=node.answer===null?'This branch has no eligible row. Back up one bit to try the other side.':'This row meets the required divisibility. The exact power-of-two test still decides whether it is a hit.'
+   box.append(line);return
+ }
+ node.child.forEach((ch,bit)=>{
+    const card=document.createElement('div'),flag=document.createElement('small'),title=document.createElement('strong'),reason=document.createElement('p')
+    const dead=ch.rem!==0n
+    card.className='tile'+(dead?' dead':'')
+    flag.textContent='Bit '+(ch.j)+' = '+bit
+    title.textContent=dead?'Ruled out':ch.answer===null?'Fails farther down':'Still possible'
+    reason.textContent=dead?'The constant leaves remainder '+fmt(ch.rem)+' modulo '+fmt(ch.d)+'. Every changing term leaves zero.':
+      ch.answer===null?'The local test passes. Explore the children to see why all fail.':'The constant passes. First eligible run count here is '+fmt(u+ch.answer)+'.'
+    card.append(flag,title,reason)
+    if(!dead){
+      const go=document.createElement('button')
+      go.textContent='Take '+bit
+      go.onclick=()=>{route.push(bit);branch()}
+      card.append(go)
+    }
+    box.append(card)
+ })
+}
+function draw(){
+ state=calculate(k,u);route=[]
+ const hit=state.next===u
+ $('#label').textContent='Current runs · '+k+(k===1?' swap':' swaps')
+ $('#value').textContent=fmt(u)
+ $('#pathText').textContent=trace.length?'Last jump skipped '+fmt(u-trace.at(-1)-1n)+' rows.':'The first hit was '+(2*k+1)+'.'
+ const digits=String(state.total)
+ $('#target').textContent=digits.length<=60?'Legal count · '+fmt(state.total):'Legal count · '+digits.length+' digits'
+ if(digits.length>60){
+   const more=document.createElement('details'),title=document.createElement('summary')
+   title.textContent='Show the exact number'
+   more.append(title,document.createTextNode(fmt(state.total)))
+   $('#target').append(more)
+ }
+ $('#report').textContent=hit?'Hit! The warning needs an extra bit. This jump stays here.':
+   !state.tree?'The next jump requires '+state.b+' bits of precision. This is the end of the browser demonstration.':
+   'Need '+state.b+' trailing zero bits. The next eligible run count is '+fmt(state.next)+'.'
+ $('#go').disabled=!!hit||!state.tree
+ branch()
+}
+function start(){k=Number($('#k').value);u=BigInt(2*k+2);trace=[];draw()}
+for(let i=1;i<=24;i++)$('#k').add(new Option(i,i))
+$('#k').value='2'
+$('#k').onchange=start;$('#reset').onclick=start
+$('#go').onclick=()=>{trace.push(u);u=state.next;draw()}
+$('#up').onclick=()=>{route.pop();branch()}
+$('#root').onclick=()=>{route=[];branch()}
+$('#follow').onclick=()=>{
+ route=[]
+ let t=state.tree
+ while(t.child){
+   const bit=t.child.findIndex(x=>x.answer===t.answer)
+   route.push(bit);t=t.child[bit]
+ }
+ branch()
+}
+function sweep(){
+ const k=Number($('#sweep').value)
+ const r=records[(k-3)/2]
+ $('#oddK').textContent=k
+ $('#scope').textContent=k<=41?'Lean theorem':'Executable comparison'
+ $('#scope').className='badge'+(k>41?' measured':'')
+ $('#bound').textContent='Run count below '+fmt(BigInt(r.bound))
+ $('#hits').textContent='Extra bit at '+[String(2*k+1),...r.later].join(' and ')+' runs'
+ $('#class').textContent='The Python check visited '+fmt(r.visits)+' nodes. The divisibility test retained '+r.candidates.length+' later candidate'+(r.candidates.length===1?'':'s')+'.'
+ $('#surv').textContent=r.candidates.map(t=>fmt(BigInt(t))).join(' · ')
+}
+for(const j of [3,13,31,41,101,257]){
+ const b=document.createElement('button');b.textContent=j
+ b.onclick=()=>{$('#sweep').value=j;sweep()}
+ $('#presets').append(b)
+}
+$('#sweep').oninput=sweep
+document.querySelector('a[href="#why"]').onclick=()=>{$('#why').open=true}
+if(location.hash==='#why')$('#why').open=true
+start();sweep()
+</script></body></html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Four bits to remember · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9;--dim:#496457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.hero strong,.fig strong{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.09}
+h1{font-size:clamp(38px,5.6vw,64px);margin:8px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(28px,3vw,38px);margin:6px 0 10px}
+nav,nav div,.brand,.row,.controls,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.meta{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:17px 2px;gap:12px}
+nav a{color:var(--green);font-weight:600;text-underline-offset:4px;font-size:14px}
+.brand{font-size:23px;font-weight:bold;gap:8px}
+.grid,.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.grid>* , .hero>*{min-width:0}
+.hero{grid-template-columns:1.55fr 1fr;padding:30px 0 14px}
+.hero p{font-size:17px;max-width:59ch}
+.hero aside{border-radius:16px;background:var(--ink);color:var(--white);padding:23px}
+.hero strong{font-size:clamp(26px,3.4vw,39px);display:block;color:var(--peach);margin:8px 0 12px}
+section,details{border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,27px);background:var(--white);margin:14px 0}
+small,.eyebrow,.fig span{font:680 12px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase}
+.note,footer{color:var(--dim);font-size:14px}
+p+p{margin-top:9px}
+button,select{border:1px solid #9aaea3;border-radius:8px;background:var(--white);color:var(--ink);font:620 14px system-ui;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ec;border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b54b1d;outline-offset:3px}
+summary{font-weight:670;cursor:pointer}details p{margin-top:10px;max-width:88ch}
+button,select{touch-action:manipulation}
+button.primary{background:var(--green);color:white}
+button:disabled{opacity:.6;cursor:default}
+.controls{gap:9px;margin:14px 0;align-items:end}
+label{display:grid;gap:5px;font:620 14px system-ui}
+.grid{grid-template-columns:.95fr 1.15fr}
+.panel{padding:18px 20px;background:#edf3ea;border-radius:13px}
+.key{display:flex;gap:6px;align-items:center;margin:10px 0}
+.key button{font:650 20px/1.35 ui-monospace,monospace;border-radius:8px;min-height:44px;min-width:45px}
+.key strong{font:normal 25px Georgia;margin-left:8px}
+#finder{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0}
+#finder button{padding:7px 2px;min-width:0;min-height:45px}
+#finder span{display:block;font:12px ui-monospace,monospace;opacity:.85;margin:0 0 4px}
+#finder strong{font-size:16px}
+#timeline{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:14px}
+.slot{display:grid;gap:3px;text-align:center}
+.slot span{font:600 14px/2.3 ui-monospace,monospace;border-radius:6px;background:#e4efe6}
+.slot .different{background:var(--peach);color:#5a300c}
+.slot small{color:var(--dim);font-size:11px}
+#status,#again{display:block;font-size:16px;margin-top:10px}
+#status strong{color:var(--green)}
+#step{display:block;max-width:100%;font:normal 31px/1.2 Georgia;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:8px 0}
+#path{overflow-wrap:anywhere;font-size:15px}
+#height{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+#height b{flex:1;padding:12px 10px;border-radius:7px;background:var(--mint);min-width:117px;font-size:15px}
+#height span{display:block;font-size:13px;font-weight:500}
+footer{padding:10px 1px 30px}
+@media(max-width:890px){.grid,.hero{grid-template-columns:1fr}.hero{padding:18px 0 6px;gap:12px}.hero aside{padding:18px}#timeline{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:510px){.panel{padding:14px}#finder{grid-template-columns:repeat(4,minmax(0,1fr))}#timeline{gap:4px}.slot span{font-size:13px}.key button{min-width:36px;padding:8px}.key strong{font-size:21px}.hero p{font-size:16px}button,select{padding:7px 9px}}
+</style>
+<body><main>
+<nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad512a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</div>
+<div><a href="#why">Proof</a><a href="#jump">Jump ahead</a><a href="#reach">How far?</a></div></nav>
+<header class="hero"><div>
+<small>CLEAN PEACHES &nbsp; / &nbsp; Sixteen swaps</small>
+<h1>Four bits to <em>remember.</em></h1>
+<p>You can see the low bits of a count, but you have lost your place. What must you save to predict every reading that follows?</p></div>
+<aside><small>One public reading</small><strong>16 possible futures</strong>Keep the run count modulo 16. These four private bits are necessary and sufficient, for any positive number of visible low bits.</aside></header>
+<section id="observe">
+<div class="grid">
+<div>
+<small>01 &nbsp; / &nbsp; The handoff</small>
+<h2>One reading, sixteen futures.</h2>
+<p>Count all subsets of at most sixteen changed runs. Read just the low bits of that count. Each step adds one labeled run.</p>
+<div class="controls">
+<label>Public bits<select id="width"></select></label>
+<label>Public reading<select id="reading"></select></label>
+<button id="reset">Reset</button>
+</div>
+<small>Private bits · toggle one</small>
+<div id="key" class="key" role="group" aria-label="Run count modulo 16"></div>
+<p class="note" id="cost"></p>
+</div>
+<div class="panel">
+<small>Choose a possible starting point</small>
+<div id="finder" role="group" aria-label="Choose a private code"></div>
+<p class="note" id="classes"></p>
+</div></div>
+<div class="row" style="margin-top:16px"><b id="compare"></b><label>Compare with<select id="other"></select></label></div>
+<div id="timeline" role="group" aria-label="Two readings from today through step fifteen"></div>
+<output id="status" aria-live="polite"></output>
+<p class="note">The top row follows your private code. The bottom row follows the comparison. Step 0 is the handoff.</p>
+</section>
+<details id="why"><summary>Why four bits? Why sixteen readings?</summary>
+<p>With b public bits, the shortest period of these readings is 16 × 2ᵇ. There are that many different futures. A single reading leaves sixteen possible places within the period. The four private bits distinguish them. Without the public reading the same job takes b + 4 bits.</p>
+<p>Within one private code, increasing the run count by 16 × 2ˢ flips public bit s and leaves all lower bits alone, numbering from zero. This lets the reader recover one more digit at a time. Every public value occurs exactly once for each private code during a period.</p>
+<p>For any swap limit k, matching k consecutive low-bit readings forces two forward traces to agree forever. At one public bit this is sharp. Reset the reader to see starting points 1 and 2 agree for fifteen readings and split on the sixteenth.</p>
+</details>
+<section id="jump" class="grid">
+<div><small>02 &nbsp; / &nbsp; The search</small><h2>Skip the impossible rows.</h2>
+<p>The warning costs another bit when a violation is possible and the legal count fills every label. Start just after the first hit. Test the next possible power of two by finding the first count divisible by it.</p>
+<div class="controls">
+<label>Allowed swaps<select id="limit"></select></label>
+<button class="primary" id="go">Jump</button><button id="restart">Restart</button></div>
+<p class="note">Try two swaps. The rule must catch a second hit at 90. The page pauses when the next jump would require more than 512 bits.</p>
+</div>
+<div class="panel">
+<small>Current number of runs</small>
+<output id="step"></output><div id="path"></div>
+<output id="again" aria-live="polite"></output>
+</div>
+</section>
+<section id="reach">
+<small>03 &nbsp; / &nbsp; What Lean checked</small>
+<h2>A first hit at 33 runs.</h2>
+<p>At 33 runs the legal subsets fill exactly 32 bits. A seventeenth change needs one overflow label and a 33rd bit. The four private bits above solve a different problem.</p>
+<div id="height">
+<b>33 bits<span>≥ 2,881,672,198 runs</span></b><b>440 bits<span>≥ 2<sup>436</sup> runs</span></b>
+<b>6,800 bits<span>≥ 2<sup>6,800</sup> runs</span></b><b>8,205 bits<span>≥ 2<sup>8,192</sup> runs</span></b>
+</div>
+<p>Any later hit would have to pass all four stages. Each stage uses sixteen possible endings of the run count. The proof covers every natural run count below 2<sup>8,192</sup>. It leaves larger run counts open.</p>
+</section>
+<footer>Claim Window · Local edition · 22 December 2026 · The handoff and jump rules are general. The displayed search bound is specific to sixteen swaps.</footer>
+</main>
+<script>
+'use strict'
+const $=sel=>document.querySelector(sel)
+const fmt=x=>x.toLocaleString('en-US')
+const runs=n=>fmt(n)+(n===1?' run':' runs')
+function count(k,n){
+  let term=1n,sum=1n
+  for(let j=1n;j<=k&&j<=n;j++){term=term*(n+1n-j)/j;sum+=term}
+  return sum
+}
+function recover(k,b,r,target){
+  let x=r
+  for(let j=0;j<b;j++){
+    if(((count(k,x)^target)>>BigInt(j))&1n)x+=k<<BigInt(j)
+  }
+  return x
+}
+function jump(k,n){
+  const bits=(count(k,n)-1n).toString(2).length
+  if(bits>512)throw Error('Demo precision exceeded')
+  let best
+  for(let i=0n;i<k;i++){
+    const v=recover(k,bits,n+i,0n)
+    if(best===undefined||v<best)best=v
+  }
+  return best
+}
+let code=1,compare=2
+for(let b=1;b<=6;b++)$('#width').add(new Option(b+(b===1?' bit':' bits'),b))
+function changeWidth(){
+  const value=Number($('#reading').value)
+  const b=Number($('#width').value)
+  $('#reading').replaceChildren()
+  for(let i=0;i<(1<<b);i++)$('#reading').add(new Option(i+' · '+i.toString(2).padStart(b,'0'),i))
+  $('#reading').value=String(value%(1<<b))
+  refresh()
+}
+function choose(v){
+  if(compare===v)compare=code
+  code=v
+  refresh()
+}
+function refresh(){
+  const b=Number($('#width').value),y=BigInt($('#reading').value),period=16<<b
+  const possible=Array.from({length:16},(_,i)=>Number(recover(16n,b,BigInt(i),y)))
+  const a=possible[code],d=possible[compare]
+  $('#key').replaceChildren()
+  for(let i=3;i>=0;i--){
+    const el=document.createElement('button'),on=Boolean((1<<i)&code)
+    el.textContent=Number(on)
+    el.setAttribute('aria-label','Toggle private bit of weight '+(1<<i))
+    el.setAttribute('aria-pressed',String(on))
+    el.onclick=()=>{choose(code^(1<<i));$('#key').children[3-i].focus()}
+    $('#key').append(el)
+  }
+  const n=document.createElement('strong')
+  n.textContent='→ '+runs(a)
+  $('#key').append(n)
+  $('#finder').replaceChildren()
+  $('#other').replaceChildren()
+  for(const [i,v] of possible.entries()){
+    const key=i.toString(2).padStart(4,'0')
+    const item=document.createElement('button'),label=document.createElement('span'),number=document.createElement('strong')
+    label.textContent=key
+    number.textContent=v
+    item.append(label,number)
+    item.setAttribute('aria-pressed',String(i===code))
+    item.setAttribute('aria-label','Code '+key+' represents '+v+' runs')
+    item.onclick=()=>{choose(i);$('#finder').children[i].focus()}
+    $('#finder').append(item)
+    if(i!==code)$('#other').add(new Option(runs(v),i))
+  }
+  $('#other').value=String(compare)
+  $('#classes').textContent='Each tile shows a code and its run count within one period. Adding '+period+' runs preserves every future reading.'
+  $('#cost').textContent='With the reading, save 4 bits. Without it, save '+(b+4)+'.'
+  $('#compare').textContent=runs(a)+' above · '+runs(d)+' below'
+  $('#timeline').replaceChildren()
+  let first=-1
+  for(let t=0;t<16;t++){
+    const left=count(16n,BigInt(a+t))%(1n<<BigInt(b))
+    const right=count(16n,BigInt(d+t))%(1n<<BigInt(b))
+    const col=document.createElement('div'),caption=document.createElement('small')
+    col.className='slot';caption.textContent=t
+    col.append(caption)
+    if(left!==right&&first<0)first=t
+    for(const value of [left,right]){
+      const v=document.createElement('span'); v.textContent=value
+      if(left!==right)v.className='different'
+      col.append(v)
+    }
+    $('#timeline').append(col)
+  }
+  if(first<1)throw Error('Unexpected collision')
+  $('#status').textContent='Same reading for '+first+(first===1?' sample':' samples')+'. The first difference appears at step '+first+'.'
+}
+$('#width').onchange=changeWidth
+$('#reading').onchange=refresh
+$('#other').onchange=()=>{compare=Number($('#other').value);refresh()}
+$('#reset').onclick=()=>{code=1;compare=2;$('#width').value='1';$('#reading').value='0';changeWidth()}
+let historyList=[]
+for(const k of [2,4,8,16,32])$('#limit').add(new Option(String(k),k))
+function drawJump(){
+  const n=historyList.at(-1),k=BigInt($('#limit').value)
+  const s=count(k,n)
+  const b=(s-1n).toString(2).length
+  const hit=(s&(s-1n))===0n
+  $('#step').textContent=fmt(n)
+  $('#path').textContent=historyList.length>1?'From '+fmt(historyList.at(-2))+' · skipped '+fmt(n-historyList.at(-2)-1n)+' rows':'The first hit was '+fmt(2n*k+1n)+'.'
+  $('#go').disabled=hit||b>512
+  $('#again').textContent=hit?'Hit! The count equals 2^'+b+'. One more label costs another bit.':
+    b>512?'No hit here. The next step needs '+fmt(b)+' bits of precision and is outside this demonstration.':
+    'No hit here. A later hit needs at least '+b+' trailing zero bits. Jump to the first row that has them.'
+}
+function restart(){
+  historyList=[2n*BigInt($('#limit').value)+2n]
+  drawJump()
+}
+$('#limit').onchange=restart
+$('#restart').onclick=restart
+$('#go').onclick=()=>{
+  const k=BigInt($('#limit').value)
+  historyList.push(jump(k,historyList.at(-1)))
+  drawJump()
+}
+$('#limit').value='16'; restart()
+$('#width').value='1'; changeWidth()
+document.querySelector('a[href="#why"]').onclick=()=>{$('#why').open=true}
+if(location.hash==='#why')$('#why').open=true
+</script></body></html>

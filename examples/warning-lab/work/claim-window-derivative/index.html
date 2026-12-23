@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing 42 · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+body{background:linear-gradient(178deg,#fbf7ed 0%,#f6f3e9 68%,#eef3e9 100%);min-height:100vh}
+nav button{border-radius:24px;min-width:100px}
+.intro{margin:25px 0 23px}
+.intro p{max-width:455px;color:#325548;font-size:1.025rem}
+h1{font-size:clamp(2.45rem,5.1vw,3.9rem)}
+.label,.brand{color:var(--pine)}
+.tools{background:#e8eddf;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px 20px;padding:12px 18px;border:1px solid #d2dbca;border-radius:16px}
+.tools strong{display:inline-block;min-width:2ch;font-size:1.1rem;color:#144033}
+input{width:100%;accent-color:var(--pine);margin:0;cursor:pointer;height:30px}
+.tools button{padding:7px 12px}
+.cols{display:grid;grid-template-columns:1.38fr 1fr;gap:16px;margin:16px 0 14px}
+.card{min-width:0;padding:20px 22px}
+.card h2{margin:2px 0 9px;font-size:1.76rem}
+.card p+.small{margin-top:6px}
+#chart{display:grid;gap:4px;align-items:stretch;margin:12px 0 7px;justify-content:center}
+#chart button{padding:7px 0 4px;display:flex;border:1px solid transparent;align-items:center;flex-direction:column;justify-content:end;gap:5px;font-size:1rem;color:var(--ink);min-width:0;border-radius:12px;background:transparent;position:relative}
+#chart button:hover{background:#f1efe4}
+#chart button[aria-pressed=true]{background:#fff1de;border-color:#ea955e;color:#733118}
+#chart button[aria-pressed=true] .pip:not(.gap){background:#e58452;border-color:#c85d28}
+#chart button b{line-height:1}
+.stem{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;width:100%}
+.pip{display:block;height:9px;width:61%;min-width:14px;max-width:29px;background:#5b8a70;border:1px solid #467459;border-radius:3px}
+#chart .gap{border:1px dashed #ae551f;background:transparent}
+#chart .tick{border-top:1px solid #c8d3c2;padding:6px 0 2px;width:100%;font:.87rem/1.3 ui-monospace,monospace}
+#chart button[aria-pressed=true] .tick{font-weight:bold}
+.axis{display:flex;justify-content:space-between;gap:4px;color:#446454;font-size:.72rem;align-items:center}
+.axis:before,.axis:after{content:"";flex:1;border-bottom:1px solid #cbd6c5}
+.ledger{border-radius:17px;background:#103f36;color:#fffdf4;padding:20px 21px;display:flex;flex-direction:column;justify-content:space-between}
+.ledger .label{color:#bce1c9}
+.ledger h2{font-size:1.62rem;letter-spacing:-.023em;margin:2px 0 12px}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.totals>div{background:#215649;border-radius:11px;padding:10px 2px 11px;color:#d9e9db}
+.totals .main{background:#ffe4c2;color:#753618}
+.totals span{display:block;font-size:.81rem}
+.totals b{display:block;font:normal 2.3rem/1.2 Georgia,serif;color:white}
+.totals .main b{color:#78381b}
+#equation{text-align:center;font:1.13rem/1.3 ui-monospace,monospace;padding:14px 0 12px;border-bottom:1px solid #437165}
+.response{display:flex;align-items:center;gap:15px;min-height:90px;padding:6px 2px 0}
+#answer{color:#ffc38a;font:normal 4.4rem/1 Georgia}
+#explain{font-size:.97rem;line-height:1.4}
+.info{border-top:1px solid #d5ddcf;padding-top:11px;margin-top:9px;color:var(--sub);font-size:.88rem}
+#branch{overflow-wrap:anywhere}
+.badge{font-size:.76rem;border:1px solid #c7d6bf;background:#f0f5e9;padding:5px 10px;border-radius:20px;color:#365544}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.bottom h2{font-size:1.38rem}
+.bottom p{font-size:.92rem}
+details{margin-top:13px;padding:12px 20px}
+summary{cursor:pointer;font-weight:670;font-size:.92rem}
+details p{margin:11px 0 6px;max-width:84ch;font-size:.92rem}
+footer{padding:13px 0 0;display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;font-size:.81rem;color:var(--sub)}
+code{font-size:.95em}
+@media(max-width:880px){.cols,.bottom{grid-template-columns:1fr}.intro p{max-width:100%}.cols{margin:10px 0;gap:10px}.intro{margin:14px 0}.bottom{gap:10px}}
+@media(max-width:580px){main{padding:12px 12px 24px}header{justify-content:center}nav{width:100%;justify-content:space-between;gap:6px}nav button{min-width:0;flex:1;padding:6px 8px}.intro p{font-size:.96rem}.tools{grid-template-columns:1fr auto;padding:9px 12px;gap:3px 7px}.tools input{grid-column:1/-1;grid-row:2}.tools button{padding:6px 8px}.card,.ledger{padding:15px 13px}.card h2{font-size:1.44rem}#chart{gap:2px}#chart button{font-size:.88rem}#chart .tick{font-size:.79rem}.pip{height:7px}#equation{font-size:clamp(.82rem,3.8vw,1.02rem)}.totals b{font-size:1.87rem}.badge{font-size:.72rem}details{padding:12px}.tools label{font-size:.87rem}}
+</style></head><body><main>
+<header>
+<div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Swap allowance"><button data-k="14">14 swaps</button><button data-k="16">16 swaps</button><button data-k="46">46 swaps</button></nav>
+</header>
+<section class="intro"><h1 id="title">The missing 42</h1><p>How many roots start giving extra labels at the same width? Read three neighboring totals and you can count them without seeing a single root.</p></section>
+<section class="tools"><label for="depth">Required trailing zeros &nbsp;<strong id="depthValue">17</strong></label><input type="range" min="17" max="93" id="depth" value="17"><button id="reset">Reset view</button></section>
+<div class="cols">
+<section class="card">
+ <div class="row"><span class="label">Roots by derivative order</span><span class="badge" id="roots"></span></div>
+ <h2 id="prompt">Choose a column</h2>
+ <p class="small" id="axisHelp">Each green block represents one root. The selected column turns orange.</p>
+ <div id="chart" role="group" aria-label="Choose an order" aria-describedby="axisHelp"></div>
+ <div class="axis">Derivative order · factors of two</div>
+ <p class="info" id="hint"></p>
+</section>
+<section class="ledger" aria-live="polite" aria-atomic="true">
+ <div><div class="label">Distinct labels at each width</div><h2 id="reading"></h2></div>
+ <div class="totals">
+ <div><span id="la"></span><b id="a"></b></div>
+ <div class="main"><span id="lb"></span><b id="b"></b></div>
+ <div><span id="lc"></span><b id="c"></b></div>
+ </div>
+ <div id="equation"></div>
+ <div class="response"><span id="answer"></span><p id="explain"></p></div>
+</section>
+</div>
+<div class="bottom">
+ <section class="card"><h2>Where the labels come from</h2>
+ <p id="rule"></p><p class="small" id="window"></p></section>
+ <section class="card"><h2 id="sourceTitle">Inside the empty column</h2>
+ <p id="branch"></p><p class="small" id="test"></p></section>
+</div>
+<details><summary>Why do the three counts work?</summary>
+<p>At each width, write the ending of every passing run count n in binary. Count distinct endings. Inside a separated branch, the count is one until its first free bit, then doubles at each step.</p>
+<p>Take the three counts around a width W. A root that is still giving one label contributes 1, 1, 1. One that has already split contributes a, 2a, 4a. In either case twice the first plus the last minus three times the middle gives zero. Only a root giving 1, 1, 2 contributes one.</p>
+<p id="algebra"></p>
+<p>For 14 and 46 swaps the saved finite certificates guarantee this rule at the widths offered. For 16 swaps the proof covers every precision. Drag the slider. Every extra zero moves all the splits one bit farther out while the three counts stay the same.</p>
+</details>
+<details><summary>What was checked?</summary>
+<p id="checked"></p><p>The display uses the resulting tables and a proved counting rule. The browser code was tested separately. A root here is a consistent infinite sequence of low binary digits of n. Passing a trailing-zero test alone cannot certify a power of two or an extra warning bit.</p>
+</details>
+<footer><span>Local experiment · 22 December 2026</span><span>Hearthline for Chris Pang · Offline</span></footer>
+</main><script>
+"use strict"
+const data={"14":{"fee":11,"base":8,"order":8,"height":12,"depth":12,"rows":32768,"counts":[1,2,4,7,11,12,12,12,12,12,12,12,14,19,31,60,120],"seeds":[[7,8],[8,8],[9,9],[11,9],[12,9],[13,12],[14,10],[29,12],[37,11],[99,9],[134,10],[196,9]],"values":[2,5,2,1,2]},"16":{"fee":15,"base":4,"order":11,"height":11,"depth":10,"rows":16384,"counts":[1,2,4,8,16,16,16,16,16,16,16,16,16,16,16,32],"seeds":[[0,11],[1,11],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11],[12,11],[13,11],[14,11],[15,11]],"values":[16]},"46":{"fee":42,"base":13,"order":37,"height":45,"depth":17,"rows":4194304,"counts":[1,2,4,8,16,32,41,43,43,44,44,44,44,44,44,46,52,67,97,165,311,614,1224,2448],"seeds":[[11,40],[12,40],[14,41],[15,37],[16,37],[17,38],[18,39],[19,39],[20,39],[21,41],[22,40],[23,38],[24,38],[25,39],[26,41],[27,39],[28,39],[29,44],[30,40],[31,37],[32,37],[33,38],[34,39],[35,41],[36,40],[37,45],[38,41],[39,39],[40,39],[41,40],[42,43],[43,40],[44,40],[45,43],[46,41],[93,44],[646,41],[805,45],[1031,39],[2056,39],[3427,41],[4109,43],[6153,40],[6596,40]],"values":[4,4,11,10,8,0,3,2,2]}};
+const $=id=>document.getElementById(id)
+const put=(id,t)=>{$(id).textContent=t}
+let k,h,x
+function choose(allowance){
+  k=allowance;x=data[k]
+  h=k===16?x.order:x.fee
+  $('depth').min=k===16?1:x.depth
+  $('depth').value=x.depth
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k))
+  put('title',({14:'One in the middle',16:'All at once',46:'The missing 42'})[k])
+  put('prompt', k===16?'One column holds every root':'Choose a column')
+  put('axisHelp', k===16?'All 16 roots give their second label at the same step.':'Each solid block represents one root. Select a column to measure it.')
+  put('roots',x.seeds.length+' roots')
+  $('chart').style.gridTemplateColumns='repeat('+x.values.length+', minmax(0,'+(k===16?'72px':'1fr')+'))'
+  $('chart').replaceChildren(...x.values.map((v,i)=>{
+    let j=i+x.order
+    let b=document.createElement('button')
+    b.dataset.j=j
+    b.setAttribute('aria-label','Measure order '+j)
+    b.innerHTML='<b>'+v+'</b><span class="stem">'+(v?'<span class="pip"></span>'.repeat(v):'<span class="gap pip" aria-hidden="true"></span>')+'</span><span class="tick">'+j+'</span>'
+    b.onclick=()=>{h=j;update()}
+    b.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+      e.preventDefault()
+      h=e.key==='Home'?x.order:e.key==='End'?x.height:Math.max(x.order,Math.min(x.height,h+(e.key==='ArrowLeft'?-1:1)))
+      update()
+      document.querySelector('[data-j="'+h+'"]').focus()
+    }
+    return b
+  }))
+  put('checked','The Lean study proves the counting rules. A separate integer scan tested all '+x.rows.toLocaleString('en-US')+' rows in one period for '+k+' swaps at '+x.depth+' required zeros. It checked the resulting profile against derivative values calculated at integer representatives. The slider uses the formulas at other depths.')
+  update()
+}
+function update(){
+  const d=+$('depth').value, w=d+x.fee-h
+  const count=L=>x.seeds.reduce((s,[r,j])=>s+2**Math.max(0,L+j-x.fee-d),0)
+  const a=count(w-1),b=count(w),c=count(w+1),v=2*a+c-3*b
+  const group=x.seeds.filter(z=>z[1]===h).map(z=>z[0])
+  if(group.length!==v || w-1<x.base)throw Error('Width outside certificate')
+  document.querySelectorAll('[data-j]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.j===h))
+  put('depthValue',d)
+  put('hint','In binary, '+k+' is '+k.toString(2)+'. '+(k===14?'One zero predicts two roots':k===46?'Two zeros predict four roots':'Four zeros predict 16 roots')+' in the first column. Try moving the slider to shift all three widths together.')
+  put('reading','Measuring order '+h)
+  ;[['a',w-1,a],['b',w,b],['c',w+1,c]].forEach(([i,l,q])=>{put('l'+i,l+' bits');put(i,q)})
+  put('equation','2 × '+a+' + '+c+' − 3 × '+b+' = '+v)
+  put('answer',v)
+  put('explain',v===0?'No root starts splitting here. The new labels all come from earlier splits.':v===1?'root gives its second label when the width grows from '+w+' to '+(w+1)+' bits.':'roots give their second label when the width grows from '+w+' to '+(w+1)+' bits.')
+  put('rule','Count the ways to choose at most '+k+' swaps among n labeled runs. Keep n if that count ends in at least '+d+' binary zeros. The low bits of n form the label.')
+  const min=({14:5,16:4,46:9})[k]
+  put('window','One distinct label per root from '+min+' through '+(d+x.fee-x.height)+' bits. Shorter labels merge roots. Longer ones split them.')
+  put('sourceTitle',v===0?'Inside the empty column':v===1?'The root behind this split':'The roots behind this split')
+  put('branch',v===0?'There are '+(c-b)+' more labels at the next width. Each comes from a root that already had at least two labels.':(v===1?'Look for the run count ending in ':'Look for run counts ending in ')+group.join(', ')+' modulo '+(2**x.base)+'. These '+x.base+' low bits identify '+(v===1?'the root.':'the roots.'))
+  put('test','The middle width is '+d+' + '+x.fee+' − '+h+' = '+w+' bits. '+(k===16?'When k is a power of two, all its roots have the same order.':'The '+x.fee+' comes from counting factors of two in '+k+' factorial.'))
+  put('algebra','For k swaps put P(n) = k! times the legal count. Let f count the factors of two in k!, and j those in the derivative of P at a root. Its last single label occurs at W = d + f − j for d required zeros. Here f = '+x.fee+' and j = '+h+'.')
+}
+document.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>choose(+el.dataset.k))
+$('depth').addEventListener('input',update)
+$('reset').onclick=()=>choose(k)
+choose(46)
+</script></body></html>

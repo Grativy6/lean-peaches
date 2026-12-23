@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>After halfway · Claim Window</title>
+<style>
+:root{--paper:#f7f4ea;--ink:#143d35;--green:#176450;--mint:#d4eae1;--rule:#cbd6c9;--peach:#ffc298;--white:#fffef9;--dim:#496457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.hero strong,.fig strong{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.09}
+h1{font-size:clamp(40px,6vw,72px);margin:8px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(28px,3vw,38px);margin:6px 0 10px}
+nav,nav div,.brand,.row,.controls,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.meta{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:17px 2px;gap:12px}
+nav a{color:var(--green);font-weight:600;text-underline-offset:4px;font-size:14px}
+.brand{font-size:23px;font-weight:bold;gap:8px}
+.grid,.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.grid>* , .hero>*{min-width:0}
+.hero{grid-template-columns:1.55fr 1fr;padding:30px 0 14px}
+.hero p{font-size:17px;max-width:59ch}
+.hero aside{border-radius:16px;background:var(--ink);color:var(--white);padding:23px}
+.hero strong{font-size:clamp(26px,3.4vw,39px);display:block;color:var(--peach);margin:8px 0 12px}
+section,details{border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,27px);background:var(--white);margin:14px 0}
+small,.eyebrow,.fig span{font:680 12px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase}
+.note,footer{color:var(--dim);font-size:14px}
+p+p{margin-top:9px}
+button,select{border:1px solid #9aaea3;border-radius:8px;background:var(--white);color:var(--ink);font:620 14px system-ui;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ec;border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b54b1d;outline-offset:3px}
+summary{font-weight:670;cursor:pointer}details p{margin-top:10px;max-width:88ch}
+button,select{touch-action:manipulation}
+button.primary{background:var(--green);color:white}
+button:disabled{opacity:.6;cursor:default}
+.controls{gap:9px;margin:14px 0;align-items:end}
+label{display:grid;gap:5px;font:620 14px system-ui}
+.grid{grid-template-columns:.95fr 1.15fr}
+.panel{padding:18px 20px;background:#edf3ea;border-radius:13px}
+.hero .kpi{color:var(--peach)}
+#display{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+@media(max-width:700px){#display text{font-size:33px}#display .tick-extra{display:none}#display .axis-y{transform:translateY(-14px)}#display .axis-x{transform:translate(72px,18px);font-size:23px}#display .tick-x{transform:translateY(18px)}}
+#legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:600;margin:12px 0}
+#legend span{display:flex;gap:7px;align-items:center}
+#legend i{display:inline-block;width:13px;height:13px;border-radius:4px}
+#choose{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:center;margin:14px 0}
+input{width:100%;accent-color:var(--green);min-height:24px;cursor:pointer}
+h2{font-size:clamp(27px,3vw,36px)}
+#stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:stretch}
+.stat{background:#edf3ea;padding:16px;border-radius:13px}
+.stat strong{display:block;font:normal 26px/1.24 Georgia;letter-spacing:-.02em;margin-top:3px}
+#result{background:var(--ink);color:#fffef9}
+#result strong{color:var(--peach)}
+#detail{margin:14px 0 0;font-size:15px}
+#exact{font:500 17px/1.46 ui-monospace,monospace;overflow-wrap:anywhere}
+#tip{font-size:14px;color:var(--dim)}
+#legend,.controls{row-gap:8px}
+#compare span{font-weight:670}#compare .panel{overflow-wrap:anywhere}
+details p{margin-top:10px}
+#central{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+footer{padding:12px 2px 26px}
+@media(max-width:870px){.hero,.grid,#choose{grid-template-columns:1fr}.hero{gap:14px;padding:23px 0 6px}.hero aside{padding:16px}#choose{gap:10px}#stats{grid-template-columns:1fr 1fr}#result{grid-column:1/-1}}
+@media(max-width:550px){#stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.stat small{font-size:10px}.controls{gap:5px}.controls button{min-height:38px;padding:7px 9px}small,label{font-size:12px}.panel{padding:13px}#legend{font-size:12px;gap:7px 12px}}
+</style>
+<body><main>
+<nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M17 11 Q19 1 32 4 Q29 12 17 11" fill="#277557"/><path d="M16 13 Q15 5 8 4" fill="none" stroke="#193e34" stroke-width="2"/>
+<path d="M17 12 C7 4 -7 22 17 34 C40 24 34 5 17 12" fill="#ffad7d" stroke="#ad512a" stroke-width="1.25"/>
+<path d="M17 12 Q25 18 18 29" fill="none" stroke="#bd5423" stroke-width="1.5"/></svg>Claim Window</div>
+<div><a href="#map">Map</a><a href="#compare">Middle block</a><a href="#why">Proof</a></div></nav>
+<header class="hero">
+<div><small>CLEAN PEACHES &nbsp; / &nbsp; Every positive allowance</small>
+<h1>After <em>halfway.</em></h1>
+<p>How soon can the warning cost another bit again? The first hit leaves a gap whose length grows with the number of swaps allowed.</p></div>
+<aside><small>Minimum distance to a second hit</small><strong>k + 3 runs</strong>Every positive allowance k has a first hit at 2k + 1. A later hit needs at least 3k + 4 runs. At one swap the bound is exact.</aside>
+</header>
+<section id="map">
+<small>01 &nbsp; / &nbsp; Read the rows</small>
+<h2>Find the quiet stretch.</h2>
+<p>Move the sliders or pick a point on the map. Each row allows one more swap. Moving right adds runs.</p>
+<div id="choose">
+<label><span>Allowed swaps · <b id="ka"></b></span><input id="k" type="range" min="1" max="30" value="16"></label>
+<label><span>Labeled runs · <b id="na"></b></span><input id="n" type="range" min="1" max="100" value="51"></label></div>
+<div id="legend">
+<span><i style="background:#dee3d9"></i>Before the first hit</span>
+<span><i style="background:#145642"></i>First hit</span>
+<span><i style="background:#96cfb5"></i>Proved gap</span>
+<span><i style="background:#f2e4cf"></i>Beyond the gap</span>
+<span><i style="background:#cc5018"></i>Later hit</span></div>
+<svg id="display" viewBox="0 0 1040 365" role="img" aria-label="Warning cost by allowance and run count"></svg>
+<div id="tip">Orange marks actual hits calculated on this map. The green gap theorem applies at every positive allowance.</div>
+<div class="controls"><button id="first">First hit</button><button id="end">Last ruled out</button><button id="outside">One step beyond</button><button id="sharp">Try 1 and 7</button><button id="rare">Try 2 and 90</button></div>
+<div id="stats" aria-live="polite">
+<div class="stat" id="result"><small id="point"></small><strong id="price"></strong></div>
+<div class="stat"><small>First hit</small><strong id="a"></strong></div>
+<div class="stat"><small>Earliest possible return</small><strong id="b"></strong></div></div>
+<p id="detail"></p>
+</section>
+<section id="compare" class="grid">
+<div><small>02 &nbsp; / &nbsp; The proof idea</small><h2>What stayed in the middle?</h2>
+<p>The legal answers are all subsets of up to k changed runs. Pair them with their complements. At the first hit they fill the row. Later, a block in the middle remains.</p>
+<p>At a later hit the size of that block would need exactly one more trailing binary zero than the legal count. Symmetry bounds how many powers of two the block can contain.</p></div>
+<div class="panel"><small>Legal answers</small><div id="exact"></div><p id="central"></p><p id="fact"></p></div>
+</section>
+<details id="why"><summary>What did the proof rule out?</summary>
+<p>Each possible changed subset needs its own label. When more than k changes are possible, all violations share one additional label. That warning needs one more bit exactly when the legal answers fill the old width.</p>
+<p>Write a = k + 1. Beyond the first hit, write n = 2a + d. The remaining block has d + 1 terms. Its two halves mirror each other, so controlling the first half also controls the other. The proof bounds its powers of two by reducing that half to one reference binomial coefficient and a positive integer with a known upper bound.</p>
+<p>For d ≤ a the resulting upper bound contradicts the growth a hit would require. The proof uses a general inequality for a ≥ 109 and checks the smaller cases with exact arithmetic. At allowance 1, the first hit is 3 and the second is 7, so the extra 3 in the distance k + 3 cannot be increased for all positive allowances.</p>
+<p>The first row beyond the proved gap is merely eligible. For example, sixteen swaps do not give another hit at 52. The separate sixteen-swap proof reaches much farther.</p>
+</details>
+<footer>Claim Window · Local edition · 22 December 2026 · The map computes 3,000 cases. The Lean gap theorem has no upper bound on k or n.</footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+const fmt=n=>n.toLocaleString('en-US')
+const width=a=>a<=1n?0:(a-1n).toString(2).length
+const twos=x=>(x&-x).toString(2).length-1
+function size(k,n){
+  let a=1n,t=1n
+  for(let j=1;j<=Math.min(k,n);j++){
+    t=t*BigInt(n-j+1)/BigInt(j);a+=t
+  }
+  return a
+}
+function price(k,n){
+  const a=size(k,n),b=a+BigInt(n>k),lo=width(a),hi=width(b)
+  return {legal:a,guarded:b,lo,hi,hit:lo<hi}
+}
+const plot=$('#display')
+function svg(kind,attrs,text){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',kind)
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v))
+  if(text!==undefined)el.textContent=text
+  plot.append(el)
+  return el
+}
+function fitAxes(){plot.setAttribute('viewBox',innerWidth<=700?'-38 -36 1152 437':'0 0 1040 365')}
+fitAxes()
+window.addEventListener('resize',fitAxes)
+const X=n=>28+n*10,Y=k=>20+k*10
+function stripe(k,start,last,fill){
+ if(start<=last)svg('rect',{x:X(start)-4.5,y:Y(k)-4.5,width:10*(last-start)+9,height:9,fill,rx:1.5})
+}
+for(let k=1;k<=30;k++){
+ const first=2*k+1,end=3*k+3
+ stripe(k,1,first-1,'#dee3d9')
+ stripe(k,first,first,'#145642')
+ stripe(k,first+1,end,'#96cfb5')
+ stripe(k,end+1,100,'#f2e4cf')
+ for(let n=end+1;n<=100;n++)if(price(k,n).hit)svg('circle',{cx:X(n),cy:Y(k),r:4.7,fill:'#cc5018','data-at':k+'-'+n})
+ if(k===1||k%5===0)svg('text',{class:k===5||k===15||k===25?'tick-y':'tick-extra',x:21,y:Y(k)+5,'text-anchor':'end',fill:'#214a3f','font-size':15},k)
+}
+for(let n=10;n<100;n+=10){
+ svg('line',{x1:X(n),y1:18,x2:X(n),y2:327,stroke:'#244437','stroke-opacity':.16,'stroke-dasharray':'2 5'})
+ svg('text',{class:n%20===10?'tick-x':'tick-extra',x:X(n),y:346,'text-anchor':'middle',fill:'#214a3f','font-size':15},n)
+}
+svg('text',{class:'axis-y',x:35,y:13,fill:'#214a3f','font-size':13,'font-weight':650},'SWAPS ↓')
+svg('text',{class:'axis-x',x:1028,y:346,'text-anchor':'end',fill:'#214a3f','font-size':13,'font-weight':650},'RUNS →')
+const h=svg('line',{stroke:'#172e24','stroke-width':1.4,x1:28,x2:1034})
+const v=svg('line',{stroke:'#172e24','stroke-width':1.4,y1:18,y2:328})
+const dot=svg('circle',{fill:'none',stroke:'#fff','stroke-width':6,r:8})
+const ring=svg('circle',{fill:'none',stroke:'#122b21','stroke-width':3,r:8})
+function render(){
+ const k=+$('#k').value,n=+$('#n').value
+ const a=k+1,first=2*k+1,last=3*a
+ const x=price(k,n)
+ $('#ka').textContent=k
+ $('#na').textContent=n
+ $('#point').textContent=k+(k===1?' swap':' swaps')+' · '+n+(n===1?' run':' runs')
+ $('#price').textContent=x.lo+(x.lo===1?' bit':' bits')+' → '+x.hi+(x.hi===1?' bit':' bits')
+ $('#a').textContent=first+' runs'
+ $('#b').textContent=(last+1)+' runs'
+ h.setAttribute('y1',Y(k));h.setAttribute('y2',Y(k))
+ v.setAttribute('x1',X(n));v.setAttribute('x2',X(n))
+ for(const c of [dot,ring]){c.setAttribute('cx',X(n));c.setAttribute('cy',Y(k))}
+ $('#detail').textContent=n<=k?'All subsets fit. The warning cannot occur.':
+   n<first?'The count is above half the row. There is a spare label.':
+   n===first?'Halfway. Every label of the smaller width is taken. The warning costs one bit.':
+   n<=last?'The gap theorem rules this row out at any scale. The warning fits at the old width.':
+   x.hit?'A later hit. The exact count confirms that the warning needs another bit.':
+   'Outside the gap. The theorem leaves this row open, and direct counting finds a spare label.'
+ $('#exact').textContent=fmt(x.legal)
+ const center=(1n<<BigInt(n))-2n*x.legal
+ $('#central').textContent=n<first?'The two sides overlap.':n===first?'Middle block · empty':'Middle block · '+fmt(center)
+ $('#fact').textContent=n<first?'There is no disjoint middle block here.':n===first?'Each subset is paired with exactly one complement.':
+   'Trailing zero bits in the legal count · '+twos(x.legal)+'. In the middle block · '+twos(center)+'. A later hit would need at least '+(2*k+2)+' in the block.'
+}
+function set(k,n){$('#k').value=k;$('#n').value=n;render()}
+$('#k').oninput=render
+$('#n').oninput=render
+$('#first').onclick=()=>set(+$('#k').value,2*Number($('#k').value)+1)
+$('#end').onclick=()=>set(+$('#k').value,3*Number($('#k').value)+3)
+$('#outside').onclick=()=>set(+$('#k').value,3*Number($('#k').value)+4)
+$('#sharp').onclick=()=>set(1,7)
+$('#rare').onclick=()=>set(2,90)
+plot.onclick=ev=>{
+ const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(plot.getScreenCTM().inverse())
+ set(Math.round((p.y-20)/10),Math.round((p.x-28)/10))
+}
+document.querySelector('a[href="#why"]').onclick=()=>{$('#why').open=true}
+if(location.hash==='#why')$('#why').open=true
+render()
+</script></body></html>

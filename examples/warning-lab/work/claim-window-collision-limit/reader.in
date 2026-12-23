@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven questions · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+:root{--dark:#0e423b;--copper:#a23f16}
+body{background:#f8f5eb}
+header{padding-bottom:13px}
+nav button{border-radius:22px}
+.intro{margin:21px 0}
+.intro p{font-size:.99rem;max-width:496px}
+.kicker{color:var(--copper);margin-bottom:6px}
+h2{font-size:1.75rem}
+h3{font-size:1.32rem}
+.wrap{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(295px,1fr);gap:14px}
+.panel{background:#fffef9;border:1px solid var(--line);border-radius:19px;padding:20px;min-width:0}
+input[type=range]{accent-color:var(--pine);min-width:70px;max-width:160px;flex:1}
+.selector{display:flex;gap:10px;align-items:center;width:min(100%,315px)}
+output{font-size:1.1rem;font-weight:700}
+.lite{border:0;background:var(--soft);padding:7px 10px;min-height:34px}
+.dark{background:var(--dark);color:white;border:0}
+.dark .small,.dark .label{color:#cde2d9}
+.hl{color:#ffbc88}
+.near{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.dial{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dial button{padding:6px 11px}
+.track{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;padding:14px 0 11px}
+.dot{font:550 .74rem/1 system-ui;display:grid;align-items:center;justify-items:center;
+border-radius:6px;position:relative;min-width:0;aspect-ratio:1;background:#eeeae0;color:#766f5d}
+.dot.y{background:#c1e7ce;color:var(--ink)}
+.dot.win{background:#ffb688;color:#692e10;font-weight:850;outline:1px solid var(--red)}
+.dot.test:after{content:"";height:3px;position:absolute;bottom:1px;left:26%;right:26%;border-radius:4px;background:#9a3f1f}
+.dot:last-child{grid-column:10/12;aspect-ratio:auto;height:25px}
+.legend{gap:8px 16px;justify-content:center;font-size:.78rem}
+.sw{height:.8rem;width:.8rem;border-radius:4px;background:#c1e7ce;display:inline-block;vertical-align:-1px;margin-right:5px}
+.cor{background:#ffb688}.off{background:#eeeae0}.mark{height:3px;background:#9a3f1f;vertical-align:3px}
+.pair{display:flex;align-items:stretch;gap:13px;margin:14px 0 12px}
+.pair>div{flex:1;border-left:2px solid #b7cdbd;padding-left:11px}
+.big{font:400 clamp(1.6rem,3.1vw,2.6rem)/1.18 Georgia,serif;letter-spacing:-.035em}
+#prompted{border:1px solid #e4ddcd;border-radius:12px;padding:12px 14px;background:#faf6ed;margin:14px 0 11px}
+#follow,#planNote,#trialNote{font-size:.92rem;margin-top:5px}
+#ask{flex:1}
+.entry.keep{color:#9b3f13;background:#ffecd8;border-radius:4px}
+#kept{padding-top:7px;font-size:.9rem;color:#8b3417}
+#kept:empty{display:none}
+@media(max-width:370px){.selector{flex-wrap:wrap}.selector input{max-width:105px}}
+.history{max-height:232px;overflow:auto;scrollbar-width:thin}
+.entry{display:grid;grid-template-columns:24px 1fr auto;gap:7px;align-items:center;padding:7px 3px;border-top:1px solid var(--line);font-size:.845rem}
+.entry b{font-weight:700}
+.entry .num{color:var(--red)}
+.chart{margin:15px 0}
+.chart button{display:grid;grid-template-columns:64px 1fr 32px;gap:8px;align-items:center;background:transparent;color:#f4f9f4;border:1px solid transparent;font-weight:550;text-align:left;padding:7px 10px;width:100%;margin-top:2px;min-height:33px}
+.chart strong{text-align:right}
+.chart i{display:block;height:11px;border-radius:3px;background:#9ccaba}
+.chart button:hover{background:#20584e}
+.chart button[aria-pressed=true]{border:1px solid #efaf7f;background:#27554a}
+.chart button[aria-pressed=true] i{background:#ffb781}
+hr{border:0;border-top:1px solid #ffffff35;margin:15px 0}
+.outline{background:transparent;border-color:#bad2c7;color:white}.outline:hover{color:var(--ink)}
+.bandrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.bandrow>div{background:#f0ede2;border-radius:12px;padding:12px}
+.bandrow p{font-size:.89rem;margin-top:6px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:9px}
+.mono{font: .87rem/1.66 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin:19px 0;padding-top:13px;font-size:.8rem;color:var(--sub)}
+.cloud{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;margin:14px 0}
+.cloud span{border:1px solid var(--line);border-radius:6px;font-size:.86rem;padding:10px 0;text-align:center;min-width:0}
+.cloud .kept{background:var(--mint);color:var(--dark);font-weight:bold;border-color:#649e83}
+.call{background:#fae5cf;color:#69331d;padding:13px 16px;border-radius:12px;margin-top:14px}
+#route{margin-top:14px}
+.rail{display:flex;gap:8px;margin:13px 0 0;flex-wrap:wrap}
+.rail>div{padding:10px 12px;border-radius:10px;background:var(--soft);flex:1;min-width:104px}
+.rail .zero{background:#f4e4d7}
+.rail .small{font-size:.78rem}
+.caption{margin:9px 0}
+.story{line-height:1.6}
+@media (max-width:910px){main{max-width:735px;padding:12px 16px}.intro p{max-width:100%}.wrap{grid-template-columns:100%}.bandrow{grid-template-columns:repeat(2,1fr)}.intro{gap:11px}.chart{margin:8px 0}.chart button{min-height:37px}}
+@media (max-width:590px){main{padding:12px 10px}.intro{margin:14px 4px}.panel,.card,details{padding:14px}.track{grid-template-columns:repeat(10,1fr);gap:3px}.dot:last-child{grid-column:5/7}.dot{aspect-ratio:auto;height:22px}.cloud{grid-template-columns:repeat(9,1fr)}nav{width:100%;gap:5px}nav button{flex:1;padding:7px 5px;font-size:.84rem}.actions button{font-size:.81rem;padding:8px 10px}.brand{font-size:.65rem}.big{font-size:1.8rem}.bandrow{gap:6px}.bandrow>div{padding:10px}.pair{gap:7px}.label{font-size:.65rem}.bandrow p{font-size:.83rem}.legend{font-size:.75rem}.near{gap:9px}.rail>div{min-width:44%}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Experiments"><button data-view="play" aria-pressed="true">Seven questions</button><button data-view="row" aria-pressed="false">Two readings</button></nav></header>
+<section id="play">
+<div class="intro"><div><div class="label kicker">The same draw &nbsp; × &nbsp; Can you break it?</div><h1>Seven questions</h1></div>
+<p>There’s a hidden number from 0 to 100. Pick a draw. If it’s below the number, you hear <b>A</b>. Otherwise you hear <b>B</b>. How much can you save by listening between questions?</p></div>
+<div class="wrap">
+<div class="panel">
+<div class="near">
+<div class="selector"><label for="truth" class="small">Number</label><input type="range" id="truth" min="0" max="100" value="60"><output id="secret" for="truth">60</output><button class="lite" id="hide">Hide &amp; shuffle</button></div>
+<label class="small">Rounds &nbsp;<select id="round" aria-label="Rounds"><option >1</option><option >2</option><option >3</option><option >4</option><option >5</option><option >6</option><option selected>7</option></select></label></div>
+<div class="pair" aria-live="polite"><div><div class="label">Still possible</div><div class="big" id="possible"></div></div><div><div class="label">Questions asked</div><div class="big" id="spent"></div></div><div><div class="label">Round</div><div class="big" id="index"></div></div></div>
+<div id="field" class="track" role="img"></div>
+<div class="legend"><span><i class="sw"></i>Still live</span><span><i class="sw off"></i>Ruled out</span><span><i class="sw mark"></i>Draw tested</span><span><i class="sw cor"></i>Found</span></div>
+<div id="prompted"><div id="propose" class="label"></div><div id="follow"></div><div id="kept"></div></div>
+<div class="flex actions"><button id="ask" class="primary">Ask next</button><button id="finish" class="warm">Finish search</button><button id="back">Undo</button><button id="reset" class="lite">Reset</button></div>
+<div id="log" class="history"></div></div>
+<aside class="panel dark"><div class="label">Choose a schedule</div>
+<h2 style="margin:7px 0">The price of waiting</h2>
+<p class="small">Fewest tests that guarantee an answer for every hidden number. Select any bar to try it.</p>
+<div class="chart" id="chart"></div>
+<div class="label">Questions allowed per round</div>
+<div id="allocation" class="big hl"></div>
+<p id="planNote"></p>
+<hr><p class="small">In one batch, ten ordered tests have just eleven patterns. Each new batch can split the remaining interval again.</p></aside>
+</div>
+<div class="bandrow" id="choices">
+<div><div class="label">Verify a known 60</div><div class="big">2 tests</div><p>Try 59 and 60. A followed by B pins down 60.</p></div>
+<div><div class="label">Find any number</div><div class="big">7 tests</div><p>Choose each question after hearing the previous reply.</p></div>
+<div><div class="label">Learn a little</div><div class="big">100 gains</div><p>Rule out a single alternative each time. Even this must end.</p></div>
+<div><div class="label">Just keep asking</div><div class="big">No bound</div><p>Try 42 twice. Only the first reply can move the boundary.</p></div></div>
+<div class="card">
+<div class="near"><h2>What did that try buy?</h2><button id="s60" class="lite">Set 60 again</button></div>
+<p class="small caption">A second notebook, using the same number. Test any draw from 0 to 99. Try repeating one. A gain removes at least one possibility.</p>
+<div class="flex actions"><label class="small" for="manual">Draw</label><input id="manual" required type="number" min="0" max="99" step="1" value="42" style="width:68px;padding:6px;border:1px solid #a4bcaa;background:white;border-radius:7px">
+<button class="primary" id="again">Ask</button><button id="edge">Try 59 &amp; 60</button><button id="slow">Slowest route</button><button class="lite" id="clear">Clear</button></div>
+<div id="trialNote" aria-live="polite"></div>
+<div class="rail" id="manualStats"></div></div>
+<details id="witness"><summary>See a real row with this many ties</summary>
+<div id="proof"></div>
+</details>
+<details><summary>Why the totals are exact</summary><p>Keep the number fixed. Within a batch, once a sorted draw gives B, every larger draw must give B. With b tests this gives at most b + 1 different replies. Repetitions and reordering cannot increase the number. Multiply these bounds across rounds.</p>
+<p>To attain the product, let C be the product for all remaining rounds. Start at the lowest live number a. Ask at a + C − 1, a + 2C − 1, and so on, skipping draws above 99. Each A skips one entire block of C. Repeat on the block that survives.</p>
+<p>The product is largest when the batch sizes differ by at most one. Moving a test from a batch of size x to another of size y adds x − y − 1 to their two-factor product. The lower bound also holds if the number of questions in later batches depends on earlier answers. Empty batches count as waiting.</p>
+<p>The total is a worst-case guarantee. Afterward, the draw just below the answer and the draw at it, when valid, are enough to check the number. A correct reader cannot skip either on that path. The nearest rival would give all the same replies and follow the same path. The reader may stop early. The model counts individual controlled tests with truthful answers, a constant threshold and no other clues. The slider belongs to the experimenter.</p></details>
+</section><section id="row" hidden>
+<div class="intro"><div><div class="label kicker">Sixteen swaps &nbsp; / &nbsp; base 17</div><h1>Two readings</h1></div>
+<p>Suppose the number of allowed histories were 2<sup>b</sup>. A candidate beyond the familiar answer has to match two numbers. Read one more base-17 digit at a time. Does any row ending still fit?</p></div>
+<div class="wrap">
+<div class="panel">
+<div class="near"><h2>Which endings survive?</h2><label>Exponent b &nbsp;<select id="power"></select></label></div>
+<p class="small caption">Green cells match both readings at the first digit. Each surviving ending can extend in seventeen ways at the next digit.</p>
+<div class="cloud" id="starts"></div>
+<div class="label">Surviving row endings by depth</div>
+<div id="levels" class="rail"></div>
+<div id="explain" class="call"></div>
+<p id="route" class="story"></p>
+<div class="flex caption"><button id="wrong">Try 91</button><button id="long">Try 72,761</button><button class="lite" id="tieGame">Play this tie depth</button></div>
+<p class="small">Playing the depth sets the threshold in the other notebook. An ordinary row there can share the same tie length without sharing the target.</p>
+</div>
+<aside class="panel dark">
+<div class="label">First digits of the two readings</div>
+<div class="big hl" id="observed"></div>
+<hr><div class="label">Common factors of 17, with repeats</div>
+<div class="big" id="val"></div>
+<p class="small">This measures how many times 17 divides both inverse polynomials.</p>
+<hr><div class="label">Last tied depth</div><div class="big hl" id="depth"></div><p class="small" id="guard"></p>
+<hr><p>After the last tie, at most one ending remains at a given depth. A single survivor can still disappear.</p></aside></div>
+<details open><summary>Why ask for two readings?</summary>
+<p>Let S be the sum of the first 17 binomial coefficients in row n, counting columns 0 through 16. The shared overflow warning adds a bit exactly when n &gt; 16 and S is a power of two. Row 33 works. To look for another answer, take A = 2¹⁶ × 16! × 2<sup>b</sup> and V = ⌊√(2³²A)⌋ + 1.</p>
+<p>Every solution other than row 33 gives A and V as polynomial readings P and H at X = 2n − 13. On genuine rows the ratio of two fixed polynomials recovers X exactly. Matching modulo a power of 17 can leave two possibilities. They survive together for d positive digits exactly when the first digits are (15, 2) and both inverse polynomials are divisible by 17<sup>d</sup>.</p>
+<p>The exact decision for one fixed b does not exclude all other exponents at once. The bracketed numbers on this page are row numbers reduced modulo 17<sup>d</sup>.</p></details>
+<details><summary>What the finite survey saw</summary><p id="census"></p></details>
+</section>
+<footer>Claim Window &nbsp; / &nbsp; 22 December 2026 &nbsp; · &nbsp; Offline reader<br>With Christopher D. Pang and Hearthline’s <i>The Same Draw</i> and <i>Can You Break It?</i> &nbsp; · &nbsp; The Lean proofs and replay records are in the companion kit.</footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__;
+const $=id=>document.getElementById(id), say=(id,s)=>$(id).textContent=s, html=(id,s)=>$(id).innerHTML=s;
+const prod=a=>a.reduce((z,v)=>z*(v+1),1), fmt=x=>x.toLocaleString('en-US'), seq=n=>Array.from({length:n},(_,i)=>i);
+const line=(a,b)=>a===b?String(a):a+'–'+b;
+const label=xs=>xs.length===0?'No draw needed':xs.length===1?'Draw '+xs[0]:xs.length>10?'Draws '+line(xs[0],xs.at(-1)):'Draws '+xs.join(', ');
+const tags=xs=>xs.length<=10?xs.map(x=>x?'A':'B').join(' '):xs.filter(Boolean).length+' A · '+xs.filter(x=>!x).length+' B';
+let secret=60,masked=false,plan=data.plans[6],history=[],notebook=[];
+function view(which){
+ for(const e of document.querySelectorAll('[data-view]')){
+   e.setAttribute('aria-pressed',String(e.dataset.view===which));
+   $(e.dataset.view).hidden=e.dataset.view!==which;
+ }
+}
+for(const e of document.querySelectorAll('[data-view]'))e.onclick=()=>view(e.dataset.view);
+function reply(d){return d<secret}
+function roundInfo(a,hi,i){
+ const c=prod(plan.b.slice(i+1)),ds=seq(plan.b[i]).map(j=>a+(j+1)*c-1).filter(x=>x<100);
+ return {a,hi,i,c,ds}
+}
+function settle(){
+ const old=history.at(-1);
+ return old?[old.low,old.high]:[0,100]
+}
+function step(){
+ const [a,hi]=settle(), i=history.length;
+ if(a===hi || i>=plan.rounds)return false;
+ const z=roundInfo(a,hi,i), answers=z.ds.map(reply);
+ const low=a+answers.filter(Boolean).length*z.c;
+ const high=Math.min(hi,low+z.c-1);
+ history.push({...z,answers,low,high});
+ return true
+}
+function draw(){
+ const [a,b]=settle(), i=history.length, solved=a===b;
+ const asked=history.flatMap(z=>z.ds);
+ say('possible',solved?'Only '+a:line(a,b));say('spent',asked.length+' / '+plan.t);say('index',i+' / '+plan.rounds);
+ say('secret',masked&&!solved?'?':secret);$('truth').disabled=masked;$('truth').value=masked?50:secret;
+ say('hide',masked?'Reveal':'Hide & shuffle');
+ $('round').value=plan.rounds;
+ $('field').setAttribute('aria-label','Possible numbers '+line(a,b)+'. '+asked.length+' tests.');
+ html('field',seq(101).map(d=>'<span aria-hidden="true" class="dot '+(d>=a&&d<=b?(solved?'win':'y'):'')+(asked.includes(d)?' test':'')+'">'+d+'</span>').join(''));
+ const rim=solved?[a-1,a].filter(d=>d>=0&&d<100):[];
+ say('kept',solved?'Keep '+(rim.length>1?'draws ':'draw ')+rim.join(' and ')+'. Every correct decision tree must ask '+(rim.length>1?'both':'it')+' on this path. Those replies alone verify '+a+'.':'');
+ if(solved){
+   say('propose','Found '+a);
+   say('follow','The replies leave one possible number. '+(asked.length<plan.t?'This run saved '+(plan.t-asked.length)+' of the planned tests.':'This run needed the full budget.'));
+ }else{
+   const {c,ds}=roundInfo(a,b,i);
+   say('propose','Next · '+label(ds));
+   say('follow',!ds.length?'All possible numbers fit in the first block. Continue without asking a question.':'Each A rules out the next block of '+c+(c===1?' number.':' numbers.')+' '+(ds.length>1?'Choose all '+ds.length+' draws before seeing any replies.':'A means above the draw. B means at or below it.'));
+ }
+ $('ask').disabled=$('finish').disabled=solved;$('back').disabled=!i;
+ say('ask',solved?'Found '+a:!roundInfo(a,b,i).ds.length?'Skip empty round':'Ask round '+(i+1));
+ html('log',history.map(z=>'<div class="entry '+(rim.some(t=>z.ds.includes(t))?'keep':'')+'"><b class="num">'+(z.i+1)+'</b><span>'+label(z.ds)+' · '+tags(z.answers)+'</span><b>→ '+line(z.low,z.high)+'</b></div>').reverse().join(''));
+ $('log').style.marginTop=i?'13px':'0';
+ say('allocation',plan.b.join(' + '));
+ say('planNote',plan.rounds===6?'Seven tests split 2 + 1 + 1 + 1 + 1 + 1 can distinguish only 96 numbers. We need 101.':plan.rounds===7?'Seven individual questions give room for 128. Spend the same seven tests over six rounds and only 96 fit.':'This plan has room for '+plan.cap+' possibilities. We need 101. A total of '+(plan.t-1)+' tests falls short.');
+ for(const el of $('chart').children)el.setAttribute('aria-pressed',String(+el.dataset.r===plan.rounds));
+ showProof();
+}
+function changeSchedule(r){plan=data.plans[r-1];history=[];draw()}
+function choose(p,h=false){secret=p;masked=h;history=[];notebook=[];draw();manual()}
+html('chart',data.plans.map(e=>'<button data-r="'+e.rounds+'" aria-label="'+e.rounds+' rounds, '+e.t+' tests"><span>'+e.rounds+(e.rounds===1?' round':' rounds')+'</span><i style="width:'+e.t+'%"></i><strong>'+e.t+'</strong></button>').join(''));
+for(const b of $('chart').children)b.onclick=()=>changeSchedule(+b.dataset.r);
+$('round').onchange=()=>changeSchedule(+$('round').value);
+$('truth').oninput=()=>choose(+$('truth').value);
+$('hide').onclick=()=>{if(masked){masked=false;draw();manual()}else choose(Math.floor(101*Math.random()),true)};
+$('ask').onclick=()=>{step();draw()};$('finish').onclick=()=>{while(step()){}draw()};
+$('back').onclick=()=>{history.pop();draw()};$('reset').onclick=()=>{history=[];draw()};
+function inspect(d){
+ const {a,b}=notebook.at(-1)||{a:0,b:100};
+ const ok=reply(d),l=ok?Math.max(a,d+1):a,h=ok?b:Math.min(b,d);
+ notebook.push({a:l,b:h,d,ok,gain:b-a-h+l})
+}
+function manual(){
+ const e=notebook.at(-1),g=notebook.filter(x=>x.gain).length;
+ const units=[['Attempts',notebook.length],['Real gains',g],['Still possible',e?line(e.a,e.b):'0–100'],['Alternatives left',e?e.b-e.a:100]];
+ html('manualStats',units.map(([k,v])=>'<div><div class="small">'+k+'</div><h2>'+v+'</h2></div>').join(''));
+ say('trialNote',!e?'Start with draw 42.':('Draw '+e.d+' gave '+(e.ok?'A':'B')+'. '+(e.gain?'Ruled out '+e.gain+'.':'No new information. This reply was already forced.')));
+}
+$('again').onclick=()=>{const i=$('manual');if(!i.checkValidity()||!i.value){i.reportValidity();return}inspect(+i.value);manual()};
+$('edge').onclick=()=>{notebook=[];inspect(59);inspect(60);manual();say('trialNote','59 gave '+(notebook[0].ok?'A':'B')+' and 60 gave '+(notebook[1].ok?'A':'B')+'. '+(notebook.at(-1).a===notebook.at(-1).b?'Only 60 fits.':'The guess of 60 failed.'))};
+$('s60').onclick=()=>choose(60);$('clear').onclick=()=>{notebook=[];manual()};
+$('slow').onclick=()=>{notebook=[];for(let j=0;j<secret;j++)inspect(j);for(let j=99;j>=secret;j--)inspect(j);manual();say('trialNote','A witness for the slowest route. Peel from the left '+secret+' times, then from the right '+(100-secret)+' times. Each reply removes exactly one rival. This example uses the hidden number to pick a long path.')};
+function showProof(){
+ if(masked&&settle()[0]!==settle()[1]){say('proof','Finish the search or reveal the hidden number first.');return}
+ const t=secret,o=data.rows[t];
+ html('proof','<p>Think of A as “two row endings still fit at depth d + 1”. The last tied depth is '+t+'. This is one ordinary row that produces exactly those replies.</p><p class="mono">n = '+o.n+'</p><p>At depth '+(t+1)+' the only two endings that could tie are</p><p class="mono">'+o.x+'<br>'+o.y+'</p><p>This row ends at</p><p class="mono">'+o.r+' (mod '+o.q+')</p><p>'+(t?'At depth '+t+' it still matched the first ending. ':'')+'One more digit leaves it outside the pair. The row is 17 modulo 23, so its first 17 binomial coefficients sum to 17 modulo 23. No power of two has that remainder. Even a long tie can occur on a row that never earns the extra warning bit.</p>');
+}
+html('power',data.powers.map(o=>'<option value="'+o.b+'">'+fmt(o.b)+'</option>').join(''));
+function power(b){
+ const o=data.powers.find(q=>q.b===b);
+ $('power').value=b;
+ html('starts',seq(17).map(j=>'<span class="'+(o.live[0].includes(j)?'kept':'')+'">'+j+'</span>').join(''));
+ html('levels',o.live.map((v,i)=>'<div class="'+(v.length?'':'zero')+'"><div class="small">Depth '+(i+1)+' · '+v.length+' left</div><h2>'+(v.length?'['+v.join(', ')+']':'None')+'</h2></div>').join(''));
+ say('observed','('+o.a+', '+o.v+')');say('val',o.t);say('depth',o.z);
+ say('guard',o.a===15&&o.v===2?'The first digits match (15, 2). Each shared factor of 17 buys one tied digit.':'The first digits miss (15, 2). Two different endings cannot both survive, even if the inverse polynomials share a factor of 17.');
+ say('explain',b===72761?'Two, two, one, none. At depth three, 43 is the only ending left. It fails the next test.':b===91?'Ignoring the first digits would predict a tie. In fact, even one survivor would be too many.':b===32?'Row 33 is a real answer. This second reading applies only to the search for a different row.':b===518?'The first two depths have single survivors. Both readings fail to find a joint match at depth three.':o.z?'The tie is real for one digit. Neither ending survives to the next.':'No ending matches both readings at depth one.');
+ say('route','No different row with exponent '+fmt(b)+' can pass. Every deeper match would have had to survive depth '+o.live.length+'.');
+ $('tieGame').onclick=()=>{choose(o.z);view('play')};
+}
+$('power').onchange=()=>power(+$('power').value);$('wrong').onclick=()=>power(91);$('long').onclick=()=>power(72761);
+say('census','Among exponents 1 through 8,192 there were '+fmt(data.census[0])+' without a tie and '+data.census[1]+' with a one-digit tie. This scan cannot rule out longer ties. Exponent 72,761 has two.');
+choose(60);power(72761);
+</script></body></html>

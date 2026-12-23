@@ -1,0 +1,36 @@
+import OneMoreRate
+
+#print axioms Stripes.OneMore.short
+#print axioms Stripes.OneMore.checked
+#print axioms Stripes.OneMore.small_word
+#print axioms Stripes.OneMore.in_words
+#print axioms Stripes.OneMore.accepts
+#print axioms Stripes.OneMore.size
+#print axioms Stripes.OneMore.per_word
+#print axioms Stripes.OneMore.entry_count
+#print axioms Stripes.OneMore.additions
+#print axioms Stripes.OneMore.four_or_seven
+#print axioms Stripes.OneMore.tally_eq
+#print axioms Stripes.OneMore.weight_bounds
+#print axioms Stripes.OneMore.sum_index
+#print axioms Stripes.OneMore.compare
+#print axioms Stripes.OneMore.increasing
+#print axioms Stripes.OneMore.new_layer
+#print axioms Stripes.OneMore.ratio
+#print axioms Stripes.OneMore.upper_sum
+#print axioms Stripes.OneMore.covered
+#print axioms Stripes.OneMore.bounds
+#print axioms Stripes.OneMore.exact_top
+#print axioms Stripes.OneMore.first
+#print axioms Stripes.OneMore.interval
+#print axioms Stripes.OneMore.incur
+#print axioms Stripes.OneMore.covered_sites
+#print axioms Stripes.OneMore.disjoint
+#print axioms Stripes.OneMore.individual
+#print axioms Stripes.OneMore.error_bound
+#print axioms Stripes.OneMore.frequency
+#print axioms Stripes.OneMore.scaled_value
+#print axioms Stripes.OneMore.budget
+#print axioms Stripes.OneMore.excludes
+#print axioms Stripes.OneMore.irrational
+#print axioms Stripes.OneMore.limiting_rate

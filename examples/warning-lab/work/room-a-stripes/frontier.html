@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four endings left · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--bg:#f8f6ee;--ink:#133d33;--green:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:23px clamp(15px,3.5vw,41px) 33px}
+header,footer,.control,.pager,.pair,.lead,.shortcuts{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}
+header,footer,.quiet{font-size:.89rem;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--clay)}
+.brand,.tag{text-transform:uppercase;letter-spacing:.115em;font-weight:760;font-size:.75rem}
+.brand,.pair,.shortcuts{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.brand{color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--green);border-radius:10px 0}
+h1,h2,p{margin:0}
+h1,h2{font:500 clamp(2.15rem,4.6vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+h1{margin:21px 0 9px;text-wrap:balance}
+h2{font-size:1.48rem}
+.intro{max-width:80ch;color:var(--muted)}
+button{font:620 .93rem/1.25 system-ui;min-height:38px;color:inherit;border:1px solid #a1b3a8;background:var(--paper);cursor:pointer;border-radius:8px;padding:8px 12px}
+button:hover{border-color:var(--green);background:var(--light)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cc561e;outline-offset:3px}
+.control{margin-top:17px}
+.shortcut{color:var(--clay)}
+nav{margin:13px 0;display:flex;align-items:center;gap:12px}
+nav button{padding:7px 11px;min-width:40px}
+nav label{white-space:nowrap;font-weight:660}
+input{min-width:45px;flex:1;accent-color:var(--green);cursor:pointer;margin:0}
+#numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;border-radius:12px;background:#34594c;color:white;overflow:hidden}
+.stat{padding:14px 19px 16px;background:var(--ink);min-width:0}
+.stat .tag{color:#d0e7da}
+.number{display:block;font:500 clamp(1.55rem,3.3vw,2.2rem)/1.06 Georgia,serif;margin-top:6px;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums}
+.number.med{font-size:1.43rem}
+.number.long{font:620 1rem/1.3 system-ui,sans-serif}
+#wait{color:#ffdcac}
+#summary{font-size:.92rem;margin:10px 0 20px;overflow-wrap:anywhere}
+.lead{align-items:baseline}
+#caption{margin:6px 0 12px}
+#board{display:grid;gap:7px}
+.line{display:grid;grid-template-columns:minmax(190px,1.75fr) repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.id{display:flex;flex-direction:column;justify-content:center;min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.id b{font-size:.94rem}
+.id small{font-size:.81rem;color:var(--muted)}
+.cell{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:8px;padding:9px 3px;min-height:48px}
+.cell em{font:550 .83rem/1.16 ui-monospace,monospace}
+.cell strong{font-size:.93rem}
+.lost{color:var(--clay);background:var(--peach)}
+.divided{color:var(--blue);background:var(--sky)}
+.left,.right{color:var(--green);background:var(--light)}
+.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;background:var(--paper);color:var(--ink)}
+.cell:hover{border-color:currentColor}
+#pick{padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:13px 0 17px;overflow-wrap:anywhere}
+#explain{margin-top:4px;font-size:.94rem}
+#later{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:13px 0}
+details p{margin-top:9px;max-width:90ch;font-size:.94rem}
+summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:900px){.cell{flex-direction:column;gap:5px}.number.long{font:620 .85rem/1.3 system-ui,sans-serif}.stat{padding:12px}.id b{font-size:.85rem}}
+@media(max-width:675px){
+  .line{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .id{grid-column:1/-1;flex-direction:row;justify-content:space-between;gap:12px;align-items:center}
+  .id small{text-align:right;min-width:33%}
+  .id:has(.wide){display:block}.id:has(.wide) small{display:block;text-align:left}.id .wide{font-size:.83rem}
+  .cell{padding:6px 0;min-height:53px}
+  .cell strong{font-size:.83rem}
+  #numbers{display:block}
+  .stat{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px}
+  .stat+.stat{border-top:1px solid #456457}
+  .number,.number.med{font-size:1.27rem;margin:0}
+  .number.long{font:620 .87rem/1.3 system-ui,sans-serif;text-align:right}
+  .stat .tag{font-size:.68rem;letter-spacing:.08em;min-width:54px}
+  main{padding-top:16px}body{font-size:15px}
+  nav{gap:8px}.control{gap:8px}.shortcuts,.pair{gap:7px}
+  button{font-size:.86rem;padding:7px 10px}
+  #summary{margin-bottom:14px}
+  #pick{padding:12px}
+  .lead{gap:5px}.brand{font-size:.7rem}
+}
+@media(max-width:365px){.cell strong{font-size:.78rem}nav{flex-wrap:wrap}nav label{width:100%}.shortcuts{gap:5px}.shortcut{padding-inline:7px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><i class="fruit"></i> Clean Peaches · Room A</span><a href="after.html">The first transfer</a></header>
+<h1>Four endings left</h1>
+<p class="intro">A pair of possible roots reaches address 138. Add two bits to the allowance at a time. Each step gives four choices. Two lose the pair. Follow the other two.</p>
+<div class="control">
+ <div class="pair" role="group" aria-label="Allowance ending modulo 128">
+  <button id="even" aria-pressed="true">78 mod 128</button>
+  <button id="odd" aria-pressed="false">59 mod 128</button>
+ </div>
+ <div class="shortcuts">
+  <button id="revisit" class="shortcut">See the later loss</button>
+  <button id="end">Jump to 38</button>
+ </div>
+</div>
+<nav aria-label="Choose the number of splits">
+ <label for="slider">Split <span id="step"></span> of 38</label>
+ <button id="prev" aria-label="Previous split">−</button>
+ <input type="range" min="1" max="38" value="3" id="slider">
+ <button id="next" aria-label="Next split">+</button>
+</nav>
+<section id="numbers" aria-label="Ending counts">
+ <div class="stat"><span class="tag">Pair lost</span><span id="loss" class="number"></span></div>
+ <div class="stat"><span class="tag">Separated</span><span id="sep" class="number"></span></div>
+ <div class="stat"><span class="tag">Still together</span><span id="wait" class="number"></span></div>
+</section>
+<p id="summary" aria-live="polite"></p>
+<section>
+ <div class="lead"><h2 id="turn"></h2><span id="depth" class="quiet"></span></div>
+ <p class="quiet" id="caption"></p>
+ <div id="board"></div>
+ <div id="pick" aria-live="polite">
+   <strong id="reading"></strong>
+   <p id="explain"></p>
+   <p id="later" hidden></p>
+ </div>
+</section>
+<details>
+ <summary>Why do four endings stay unresolved?</summary>
+ <p>At 78, the first step leaves two endings and the second leaves four. From then on, two of the four can send a pair farther. Each contributes a left and a right choice. The other two can only lose the pair or separate it. At 59 all pairs resolve by the second step.</p>
+ <p>The proof covers 38 steps at these addresses. Each step counts endings of equal length. When an ending has already lost or separated its pair, each of its four extensions inherits that result for this path.</p>
+</details>
+<details>
+ <summary>What does a cell measure?</summary>
+ <p>The two digits on each button are the new allowance bits in ordinary binary order. At the two possible next addresses the page evaluates a short signed binomial sum and reads its normalized remainder modulo four. Each side has a baseline index of one. Index three keeps two places together, two keeps one and one keeps none.</p>
+ <p>Two even readings separate the places. If only one is even and that reading is zero, the pair stays on that side. Otherwise both places are lost. A loss proves at least two missing roots. Separation ends this comparison and leaves other splits to check.</p>
+</details>
+<details>
+ <summary>Can I turn these counts into a probability?</summary>
+ <p>Yes, for this path and this many bits. For the 78 ending, after t steps with 2 ≤ t ≤ 38, the exact lost count is (11 × 4<sup>t</sup> − 32) / 12. Four endings still carry a pair. The remaining endings separate it.</p>
+ <p>The full loss rate exceeds 11/12. One class separates here at depth 13 and loses a pair later at depth 70. Select “See the later loss” to inspect it.</p>
+</details>
+<footer><a href="FOUR-LEFT.md">Proof of the counts</a><a href="LATER-LOSS.md">Depth 70</a><a href="RETURN.md">Room A notes</a></footer>
+<noscript>Open the proof of the counts for a text version. The interactive table requires JavaScript.</noscript>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US')
+const word=(x,bits)=>x%(1n<<BigInt(bits))
+const sample=26589047229808068520014n
+const labels={lost:'Lost',divided:'Separated',left:'Left',right:'Right'}
+const indices={lost:'1, 1',divided:'2, 2',left:'3, 1',right:'1, 3'}
+// Each denominator divides 128 times an odd number for j below the
+// cutoff. Accumulate with one common odd denominator. It equals its
+// own inverse modulo four after the known power has been removed.
+function digit(k,a,m){
+  const h=10n+2n*BigInt(m), M=1n<<(h+2n)
+  let b=1n, n=0n, s=1n
+  for(let j=0n;j<h+2n&&j<=k;j++){
+    if(j)b=b*(k+1n-j)/j
+    let den=a-j, factor=128n
+    while(den%2n===0n){den/=2n;factor/=2n}
+    if(!factor)throw Error('outside the supported sample range')
+    const num=(b<<j)*factor*(j%2n?-1n:1n)
+    n=(n*den+s*num)%M
+    s=(s*den)%M
+  }
+  if(n%(1n<<h)!==0n)throw Error('order check failed')
+  return Number(((n>>h)*s)&3n)
+}
+function split(k,a,m){
+  const z=a+(1n<<BigInt(m+7)),l=digit(k,a,m),r=digit(k,z,m)
+  const mark=!(l%2||r%2)?'divided':l===0?'left':r===0?'right':'lost'
+  return {k,a,l,r,mark,to:mark==='left'?a:mark==='right'?z:null}
+}
+function run(x){
+  const steps=[]
+  let live=[[x,138n]], lost=0n, divided=0n
+  for(let m=1;m<=38;++m){
+    const delta=1n<<BigInt(7+2*(m-1))
+    lost*=4n;divided*=4n
+    const rows=live.map(([k,a])=>({k,a,cells:[0n,1n,2n,3n].map(i=>split(k+i*delta,a,m))}))
+    live=[]
+    for(const row of rows)for(const c of row.cells){
+      if(c.mark==='lost')lost++
+      else if(c.mark==='divided')divided++
+      else live.push([c.k,c.to])
+    }
+    live.sort(([a],[b])=>a<b?-1:a>b?1:0)
+    if(lost+divided+BigInt(live.length)!==4n**BigInt(m))throw Error('count')
+    steps.push({m,rows,lost,divided,live})
+  }
+  return steps
+}
+const table={78:run(78n),59:run(59n)}
+let seed=78
+function number(id,n){
+  const text=fmt(n)
+  $(id).textContent=text
+  $(id).className='number'+(text.length>23?' long':text.length>14?' med':'')
+}
+function choose(btn,c,m){
+  for(const b of document.querySelectorAll('.cell'))b.setAttribute('aria-pressed',String(b===btn))
+  const width=7+2*m
+  const special=m===6&&word(sample,width)===c.k
+  $('reading').textContent='Allowance '+fmt(c.k)+' mod '+fmt(1n<<BigInt(width))+'  ·  '+labels[c.mark]
+  const why=c.mark==='lost'?'Both places disappear at this split.':
+    c.mark==='divided'?'One place goes each way. This path ends.':
+    'Both places continue to address '+fmt(c.to)+'.'
+  $('explain').textContent='Readings ('+c.l+', '+c.r+') give child indices ('+indices[c.mark]+'). '+why
+  $('later').hidden=!special
+  $('later').textContent=special?'Now take k = '+fmt(sample)+'. Its low 19 bits give this same ending. At address 138, the pair separates at depth 13. At depth 70 that address has index 2 and splits into indices 0 and 1, losing two places. This holds for every k with those 75 low bits.':''
+}
+function draw(which,m,follow=false){
+  seed=which
+  $('slider').value=m
+  $('step').textContent=m
+  $('prev').disabled=m===1
+  $('next').disabled=m===38
+  $('even').setAttribute('aria-pressed',String(seed===78))
+  $('odd').setAttribute('aria-pressed',String(seed===59))
+  const data=table[seed][m-1], view=data.rows.length?data:table[seed][1]
+  number('loss',data.lost);number('sep',data.divided);number('wait',BigInt(data.live.length))
+  const width=7+2*m
+  const summary=m>view.m?'All pairs resolved by split 2. Each extra step quadruples the two finished counts.':
+    m===1?'The first split loses the pair on two choices.':
+    seed===59?'No choices keep the pair together.':
+    m===2?'Four choices still carry the pair.':m===38?'This is the last split covered by the bound.':
+    'Four endings still carry the pair. Two can carry it through another split.'
+  $('summary').textContent=fmt(4n**BigInt(m))+' endings of '+width+' bits. '+summary
+  $('turn').textContent=m===view.m?'Choose two more bits':'Last decisions at split 2'
+  $('depth').textContent='Depth '+(7+view.m)+' · '+view.rows.length+(view.rows.length===1?' incoming ending':' incoming endings')
+  $('caption').textContent='Rows show the lowest '+(7+2*(view.m-1))+' allowance bits. Choose a cell to inspect the two readings.'
+  $('board').replaceChildren()
+  let first,active
+  for(const row of view.rows){
+    const el=document.createElement('div')
+    el.className='line'
+    const id=document.createElement('div')
+    id.className='id'
+    const b=document.createElement('b'),small=document.createElement('small')
+    b.textContent='k ≡ '+fmt(row.k)
+    if(b.textContent.length>20)b.className='wide'
+    small.textContent='Address '+fmt(row.a)
+    id.append(b,small)
+    el.append(id)
+    row.cells.forEach((c,i)=>{
+      const button=document.createElement('button')
+      const code=i.toString(2).padStart(2,'0')
+      button.type='button'
+      button.className='cell '+c.mark
+      button.dataset.k=c.k;button.dataset.a=c.a
+      button.setAttribute('aria-label','From '+row.k+', add '+code+', '+labels[c.mark])
+      const em=document.createElement('em'),strong=document.createElement('strong')
+      em.textContent=code;strong.textContent=labels[c.mark]
+      button.append(em,strong)
+      button.onclick=()=>choose(button,c,view.m)
+      if(!first)first=button
+      if(!active&&((follow&&c.k===word(sample,width))||(!follow&&c.to!==null)))active=button
+      el.append(button)
+    })
+    $('board').append(el)
+  }
+  ;(active||first).click()
+}
+$('slider').oninput=e=>draw(seed,+e.target.value)
+$('prev').onclick=()=>draw(seed,+$('slider').value-1)
+$('next').onclick=()=>draw(seed,+$('slider').value+1)
+$('even').onclick=()=>draw(78,+$('slider').value)
+$('odd').onclick=()=>draw(59,+$('slider').value)
+$('end').onclick=()=>draw(seed,38)
+$('revisit').onclick=()=>{
+  draw(78,6,true)
+  $('pick').scrollIntoView({block:'nearest'})
+}
+draw(78,3)
+</script>
+</body>
+</html>
