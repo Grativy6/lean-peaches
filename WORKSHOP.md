@@ -35,6 +35,16 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## Can You Break It?
+
+> Can you tell the difference between “I haven’t tried” and “I tried three ways and I’m still stuck”?
+
+In [Workshop 48](examples/can-you-break-it/README.md), [load 49](examples/can-you-break-it/index.html) and save a blank record. Try 2, 3 and 5. Save again. Both records say **idk**. One extra bit can preserve whether a required test ran. The remainders tell the next reader where to pick up the work.
+
+Choose **Catch the swap** and try the trickier jump. The product stays at 24 and the count goes up by one. Which piece broke? Now open **Two per band**. Can you find the only other number between 32 and 63 that can fill as many slots as 48?
+
+[Write in the margins](examples/can-you-break-it/Can-You-Break-It.pdf) · [Lean proof](examples/can-you-break-it/BreakIt.lean) · [Replay](examples/can-you-break-it/README.md#replay) · [Source digests](checkpoints/can-you-break-it.sources.sha256)
+
 ## The Same Draw
 
 > How can two tests succeed where 99 can fail?
@@ -409,6 +419,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 48](examples/can-you-break-it/README.md#replay), run `sha256sum -c checkpoints/can-you-break-it.sources.sha256` and `sh examples/can-you-break-it/check.sh` from the repository root. The independent Python check enumerates the complete routes and partial prime checklists for 2 through 256.
 
 For [Workshop 47](examples/same-draw/README.md#replay), run `sha256sum -c checkpoints/same-draw.sources.sha256` and `sh examples/same-draw/check.sh` from the repository root. The Python check also tries all 5,051 sets of up to two tests for a known threshold of 60 among 100 draws.
 

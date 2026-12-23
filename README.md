@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Can You Break It?
+
+> “the metal speaks for itself.” — Christopher D. Pang
+
+[Try 2, 3 and 5 on both 47 and 49](examples/can-you-break-it/index.html). Three misses earn a **no** on 47. On 49 you still have to try 7 because 7² = 49. What does the word *idk* tell you about whether anybody tried?
+
+[Workshop 48](examples/can-you-break-it/README.md) starts with a failed guess, builds a proof of prime factorization and then tries to break its own counting argument. [Write in the margins of the eight-page chapter](examples/can-you-break-it/Can-You-Break-It.pdf).
+
 ## The Same Draw
 
 > You kept the draw fixed. The answer stayed the same. Did the odds stay the same too?
@@ -200,10 +208,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 47 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 48 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Can You Break It?](examples/can-you-break-it/README.md) | [Try a split](examples/can-you-break-it/index.html). Can a move preserve the product and add a piece without splitting any single piece? |
 | [The Same Draw](examples/same-draw/README.md) | [Pick your tests](examples/same-draw/index.html). When do two draws suffice, and why can a fixed set need all 100? |
 | [A Lot of Future on a Tiny No](examples/tiny-no/README.md) | [Change one reading](examples/tiny-no/index.html). When does the listener need one bit to remember which future to follow? |
 | [The Last No](examples/last-no/README.md) | [Open the book](examples/last-no/index.html). How can you need all nine pages to find five that settle the shelf? |
@@ -327,6 +336,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 48](examples/can-you-break-it/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/can-you-break-it/check.sh` to replay the [proof](examples/can-you-break-it/BreakIt.lean) and check 1,904 complete routes and 8,588 partial checklists for starting numbers 2 through 256.
 
 [Workshop 47](examples/same-draw/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/same-draw/check.sh` to replay the [proof](examples/same-draw/TheSameDraw.lean) and check all 8,191 test sets across sizes zero through twelve.
 

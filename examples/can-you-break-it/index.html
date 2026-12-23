@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Break It? · Lean PEACHES</title>
+<style>
+:root{--paper:#f4efe1;--page:#fffdf5;--ink:#183c37;--ghost:#52635b;--line:#cecfc0;--teal:#096455;--lens:#b8e7ce;--copper:#98421e;--edge:#eea66c;--coal:#102f2d;--mono:ui-monospace,'Courier New',monospace;--title:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+main{max-width:1170px;margin:auto;padding:19px clamp(14px,4vw,42px)}
+header,footer,.row,.wrap,nav,.checks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header,footer{justify-content:space-between}
+header,footer{color:var(--ghost);font-size:13px}
+header{border-bottom:1px solid #b8bdad;padding-bottom:13px}
+.logo,.tag,.tabno,label{font:700 11px/1.4 var(--mono);letter-spacing:.125em;text-transform:uppercase}
+.logo{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:12px}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3,.large{font-family:var(--title);letter-spacing:-.043em;font-weight:400;line-height:1.06}
+h1{font-size:clamp(44px,6.4vw,78px)}h1 em,.tag{color:var(--copper)}
+.hero{padding:24px 0;gap:16px}.hero p{margin-top:8px;color:var(--ghost)}
+blockquote{font:italic clamp(19px,2vw,24px)/1.35 var(--title);color:var(--copper);margin-right:5px}
+blockquote small{display:block;text-align:right;font:11px var(--mono);letter-spacing:.06em;margin-top:6px}
+h2{font-size:clamp(28px,3.1vw,36px);margin:8px 0 12px}h3{font-size:23px;margin-bottom:8px}
+button,input,select{font:inherit;color:inherit;border:1px solid #aab7a8;border-radius:7px;background:var(--page);padding:8px 12px;min-height:40px}
+button,select{cursor:pointer;font-size:14px;font-weight:600}button:hover:not(:disabled){box-shadow:0 0 0 1px var(--copper);border-color:var(--copper)}
+button:disabled{cursor:default;opacity:.48}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc7938;outline-offset:3px}
+input{font-size:16px;width:84px;font-variant-numeric:tabular-nums}
+button.go{background:var(--teal);border-color:var(--teal);color:white}button.light{background:#fbba83;color:#272d27;border-color:#fbba83}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:15px;border-bottom:1px solid #b9bcae}
+nav button{border:0;border-radius:6px 6px 0 0;background:transparent;padding:12px 8px;color:var(--ghost)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--page)}.tabno{margin-right:7px;color:var(--copper)}
+nav button[aria-pressed=true] .tabno{color:var(--edge)}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:15px}
+.card,.note,details{background:var(--page);border:1px solid var(--line);border-radius:14px;min-width:0;padding:clamp(16px,2.2vw,27px)}
+.dark{color:#fff8e9;background:var(--coal);border-color:var(--coal)}
+.dark .tag{color:#ffb77d}.soft,.hint{font-size:14px;color:var(--ghost)}.dark .soft,.dark .hint{color:#bdd5c8}
+.small{font-size:13px}.num,.math{font-family:var(--mono)}.math{font-size:clamp(18px,2vw,23px);letter-spacing:-.04em;font-weight:650;overflow-wrap:anywhere}
+.large{font-size:clamp(28px,3.3vw,43px);margin:8px 0}
+.set{gap:7px;margin-bottom:15px}.set label{margin-right:4px}.set button{padding:8px 12px}
+#bench{position:relative;border:1px solid #3a5b55;border-top-color:#526d66;border-radius:11px;padding:36px 11px 22px;background-color:#0a2525;background-image:linear-gradient(#8dbbb00d 1px,transparent 1px),linear-gradient(90deg,#8dbbb00d 1px,transparent 1px);background-size:21px 21px;margin:13px 0 17px}
+#bench:before{position:absolute;left:12px;right:12px;top:8px;height:10px;content:"";background:repeating-linear-gradient(90deg,#b3cfc066 0px 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#b3cfc0b0 0px 2px,transparent 2px 40px);background-size:100% 5px,100% 10px;background-repeat:no-repeat}
+#pieces{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:87px}
+.piece{min-width:64px;min-height:67px;padding:8px 12px;background:linear-gradient(130deg,#bb7249,#ffce9c 30%,#f5ad74 51%,#d78853 76%,#f9c697);font:bold 31px/1.05 var(--title);box-shadow:inset 0 0 0 2px #ffebc960,0 4px 0 #8b4b28,0 7px 11px #0005;border-color:#eeaa74;color:#4a2917}
+.piece.done{background:linear-gradient(127deg,#7cae98,#d3edcc 42%,#8bc0af);box-shadow:inset 0 0 0 2px #f9ffef66,0 4px 0 #357264,0 7px 11px #0005;border-color:#acd8b4;color:#164536}
+.piece span{display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.piece[aria-pressed=true]{outline:2px solid #fff7d8;outline-offset:5px}
+#pieces .piece:hover{box-shadow:inset 0 0 0 2px white,0 4px 0 #8b4b28}
+#act{margin:14px 0;gap:8px}#act input{background:#0c2626;color:#fffbe9;border-color:#91ada3;width:84px}
+.dark button:not(.piece):not(.light){background:#1d463e;border-color:#6f9489;color:#fff8e9}
+#prompt{font:24px var(--title);white-space:nowrap;letter-spacing:0;text-transform:none}
+#evidence{border-top:1px solid #42615a;margin-top:17px;padding-top:15px}#checks{margin:10px 0;gap:7px}
+#checks button{min-width:49px;padding:5px 11px}#checks button.used{background:#36594c;opacity:1;color:#d6e7dc}
+#status{font-weight:650;margin-bottom:4px;color:#ffe1ac}
+#log{margin:13px 0;padding:0;list-style:none;max-height:225px;overflow:auto}
+#log li{border-bottom:1px solid #dbdbcd;padding:8px 0;display:flex;gap:10px;align-items:baseline;font-size:14px}
+#log b{font:700 12px var(--mono);min-width:57px;color:var(--copper)}#log b.y{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.metrics>div{background:#e8ede0;padding:12px;border-radius:8px}.metrics small{font-size:12px;color:var(--ghost)}.metrics strong{display:block;font:30px var(--title)}
+.stamp{color:var(--teal);background:#deecdf;border-radius:6px;font:700 12px var(--mono);letter-spacing:.06em;padding:6px 9px;text-transform:uppercase}
+.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.note{background:#f5dfc4;border-color:#e0bf9e;margin-top:14px;padding-block:16px;font-size:15px}
+.note b{color:#873516}.note p+p{margin-top:7px}
+details{margin-top:15px;padding-block:16px}summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin:10px 0;max-width:85ch}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.duo .card{padding:18px}
+.compare{background:#173d36;color:#fff7e7;padding:17px;border-radius:9px}
+.compare .verdict{color:var(--edge);font:italic 36px var(--title);margin-top:5px}
+.compare .soft{color:#cde0d8}.compare ul{padding:0;list-style:none;font:16px/1.7 var(--mono);min-height:108px}
+#contest{margin-top:16px}.trace{display:grid;gap:6px;margin-top:14px}
+.trace button{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:6px;text-align:left;width:100%;padding:10px 12px}
+.trace button[aria-pressed=true]{border-color:#e7b278!important;background:#36574a!important}
+.trace span{font:15px var(--mono)}.trace small{font:12px var(--mono);color:#ffce9a}
+#jump{margin:16px 0}.challenge{font:26px var(--title);margin:16px 0;border-block:1px solid var(--line);padding:14px 0}
+#challengeResult{margin-top:16px}.answers{margin-top:14px}.answers button[aria-pressed=true]{background:#cfe9db;color:var(--teal)}
+#dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:14px}
+#dots button{padding:6px 2px;font:600 15px var(--mono);min-height:34px}
+#dots button.tight{color:#3b271b;background:#ffb67e;border-color:#ffb67e}
+#dots button[aria-pressed=true]{outline:2px solid #fcf5d6;outline-offset:2px}
+#bandList{max-height:328px;overflow:auto}
+#readout{margin-top:16px}#readout ol{padding-left:20px}
+#readout li{padding:5px 0;font-size:14px}.path{font-family:var(--mono);font-size:14px;margin-top:10px;line-height:1.65}
+footer{border-top:1px solid #b8bdad;margin-top:22px;padding-top:13px}
+@media(max-width:880px){.grid:not(.duo){grid-template-columns:1fr}main{max-width:710px}.hero{padding:17px 0}blockquote small{text-align:left}.tabno{display:block;margin-right:0}.set button{padding:8px 10px}}
+@media(max-width:560px){.duo{grid-template-columns:1fr}.hero p{font-size:14px}nav{grid-template-columns:1fr 1fr;border:none}nav button{border:1px solid var(--line);border-radius:7px;font-size:13px;min-height:44px}.tabno{display:inline;margin-right:4px}header{font-size:11px}.set label{width:100%}.set input{width:72px}.set button{font-size:13px}#dots{grid-template-columns:repeat(6,minmax(0,1fr))}.piece{font-size:26px;min-width:54px;padding:6px 10px}.compare ul{min-height:0}.metrics>div{padding:8px}.metrics small{font-size:11px}.metrics strong{font-size:26px}.trace span{font-size:12px}.trace button{padding:9px 6px}#prompt{font-size:20px}#act input{width:65px}.note{font-size:14px}}
+@media(max-width:370px){.tabno{display:none}button,input{padding:7px 9px}#dots{grid-template-columns:repeat(5,minmax(0,1fr))}.card{padding:13px}.trace span{font-size:11px}.metrics{gap:4px}.hero h1{font-size:38px}.set button{padding:6px 8px}}
+footer a{color:var(--teal);text-underline-offset:3px;font-weight:600}
+</style></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 38 36" width="33" height="31" aria-hidden="true"><path d="M17 10C2 2-8 22 17 35C42 25 33 3 17 10Z" fill="#eea16b" stroke="#9d5528"/><path d="M17 10Q21-1 35 2Q30 12 17 10" fill="#116553"/><path d="M13 3Q18 7 17 10L5 19L17 34L28 20L17 10V34" fill="none" stroke="#814227" stroke-width="1.3"/></svg>Lean Peaches &nbsp; / &nbsp; Arithmetic</div><span>Christopher D. Pang with Hearthline</span></header>
+<div class="row hero"><div><h1>Can You <em>Break It?</em></h1><p>Pick a piece. Try a divisor. Keep the evidence.</p></div><blockquote>“the metal speaks for itself.”<small>CHRISTOPHER D. PANG</small></blockquote></div>
+<nav aria-label="Experiments">
+<button data-screen="split" aria-pressed="true"><span class="tabno">01</span>Try a break</button>
+<button data-screen="idk" aria-pressed="false"><span class="tabno">02</span>Two kinds of idk</button>
+<button data-screen="fake" aria-pressed="false"><span class="tabno">03</span>Catch the swap</button>
+<button data-screen="tight" aria-pressed="false"><span class="tabno">04</span>Two per band</button>
+</nav>
+<section id="split">
+<form id="start" class="wrap set"><label for="number">Starting number</label><input type="number" id="number" min="2" max="256" required step="1" value="42"><button class="go">Load</button><button type="button" data-n="24">24</button><button type="button" data-n="42">42</button><button type="button" data-n="49">49</button><button type="button" data-n="240">240</button></form>
+<div class="grid">
+<article class="card dark"><div class="row"><span class="tag">On the bench</span><span class="soft">Select a piece to test it</span></div>
+<div id="bench"><div id="pieces"></div></div>
+<form id="act" class="wrap"><label id="prompt" for="divisor">42 ÷</label><input type="number" value="6" id="divisor" min="1" max="256" required step="1"><button class="light">Try it</button></form>
+<div aria-live="polite"><p id="status"></p><p id="reason" class="soft"></p></div>
+<div id="evidence"><span class="tag">Small prime checks</span><div class="checks" id="checks"></div>
+<p id="due" class="soft"></p><p id="bit" class="soft"></p></div>
+</article>
+<aside class="card"><div class="row"><span class="tag">The record</span><button id="undo">Undo test</button></div>
+<div class="metrics"><div><small>All tries</small><strong id="attempts">0</strong></div><div><small>Splits</small><strong id="cuts">0</strong></div><div><small>Pieces</small><strong id="size">1</strong></div></div>
+<div class="math" id="budget"></div><p class="hint" id="upper"></p>
+<ul id="log"></ul><p id="state" class="small"></p><button id="save">Save record</button>
+</aside></div>
+<div class="note"><p><b>Try 42 ÷ 6.</b> You can use a composite divisor to show a break. Choose a piece and check any divisor you like. A proper split keeps two integers of at least two. A failed test stays in the record. Piece numbers count from the left at the time of each try. Save your record before loading a new number.</p><p>If you want to rule out every split of a piece, finish its small prime checks. A factor of 2 or 3 needs none. In this lab you can load integers from 2 through 256.</p></div>
+<details><summary>Why does this have to end?</summary><p>After t successful splits the tray has t + 1 pieces, each at least two. The product stays fixed. So 2<sup>t+1</sup> ≤ n. A missed try consumes no split. You can retry the same bad idea all evening.</p><p>For a tray of k primes the exact number of splits from one piece is k − 1. To see why different choices end with the same primes, take a prime on the first tray. By Euclid’s lemma it divides a prime on the second and therefore equals it. Cancel one copy and repeat.</p></details>
+</section>
+<section id="idk" hidden><article class="card">
+<span class="tag">Matched tests · Different obligations</span><h2>What did you actually try?</h2>
+<p>Ask the same question of two pieces. “Can you split it?” Keep every remainder. You decide which evidence to examine next.</p>
+<div class="wrap" id="contest"><button id="test235" class="go">Try 2, 3 and 5</button><button id="test7">Try 7</button><button id="restart">Clear the record</button></div>
+<div id="twins" class="grid duo" aria-live="polite"></div>
+<p class="note" id="difference"></p>
+</article>
+<details><summary>What would one extra bit remember?</summary>
+<p>On 49, an empty list and three unsuccessful checks can both give “idk.” If the last word is all you saved, how could you tell those cases apart? One additional yes/no mark can tell you whether any relevant test ran. It takes more evidence to say which tests ran or to verify them.</p>
+<p>“No” here requires every prime p with p² ≤ n to miss. Any nontrivial split has a smaller or tied side whose square fits, and that side has a prime divisor. For 49, leaving out the equal case drops 7, its only possible proper divisor.</p></details></section>
+<section id="fake" hidden>
+<div class="grid"><article class="card dark"><span class="tag">Seven displays of 24</span><h2>Audit the six moves.</h2><p class="soft">A genuine move splits one piece in two. Every other piece must stay on the tray. Order is free.</p><div class="trace" id="moves"></div>
+<button id="jump" class="light">The trickier jump</button>
+<p class="soft" id="score"></p></article>
+<aside class="card"><span class="tag" id="case"></span><div class="challenge" id="pair"></div>
+<h3>Was it one genuine split?</h3><p class="hint">Ask which original piece broke. Can you account for everything that should have stayed put?</p>
+<div class="wrap answers" id="answers"><button data-v="yes">Yes</button><button data-v="no">No</button><button data-v="idk">idk · Inspect</button></div>
+<div id="challengeResult" aria-live="polite"></div>
+</aside></div>
+<div class="note"><p><b>Try to break the argument, too.</b> An increasing piece count suffices to limit the number of moves at fixed product. A record of exactly which piece split makes a stronger claim. Try the trickier jump to separate them.</p></div>
+<details><summary>Can an argument run forever?</summary><p>Trade 24 for 2 × 12 and then put 24 back. Repeat. The product never changes. Nothing forces progress. If you also forbid revisiting a tray, the finite set of displays puts a different ceiling on the game.</p><p>For any declared rules and starting point, every possible walk has length at most B exactly when some whole-number countdown starts at most at B and strictly decreases on every reachable move. When such a bound exists, the longest remaining walk is the least possible countdown.</p></details>
+</section>
+<section id="tight" hidden>
+<div class="grid"><article class="card dark"><div class="row"><label for="band">Starting numbers</label><select id="band"></select></div><h2>Who spends the whole budget?</h2>
+<p class="soft" id="bandIntro"></p><div id="bandList"><div id="dots"></div></div><p class="hint" style="margin-top:14px">The two copper tiles reach the ceiling. Choose any tile to inspect every route.</p></article>
+<aside class="card"><div class="row"><span class="tag">All complete paths</span><button id="take">Try on the bench</button></div>
+<div id="readout"></div><div class="wrap" style="margin-top:14px"><button id="prev">←</button><span class="small" id="routeNum"></span><button id="next">→</button></div>
+<div id="route" class="path"></div></aside></div>
+<div class="note"><b>At a fixed piece count, start with all twos.</b> Replacing one 2 by 3 multiplies the product by 1½. Replacing it by 4 doubles the product. Two 3s cost a factor of 9/4. Either of the last two changes takes you into the next band.</div>
+<details><summary>How far off can the ceiling be?</summary><p>For 9<sup>m</sup>, the final tray has 2m threes. Yet 9<sup>m</sup> is at least 8<sup>m</sup>, so the ceiling allows at least 3m pieces. The unused allowance can be as large as you like.</p><p>Each route is a sequence of sorted trays. Swapping identical pieces or changing their order does not create a new route. The last full band shown here ends at 255. Lean covers every band beginning at 2 or higher.</p></details>
+</section>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop 48 notes</a><a href="Can-You-Break-It.pdf">Write in the margins (PDF)</a><a href="BreakIt.lean">Lean proof</a><span>Offline &nbsp; / &nbsp; Lean 4.24.0 &nbsp; / &nbsp; 69 public theorems</span></footer>
+<noscript>Enable JavaScript for the interactive workbench. It works offline.</noscript></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s,put=(id,s)=>$(id).innerHTML=s,all=s=>[...document.querySelectorAll(s)];
+function show(id){for(const b of all('nav button')){const on=b.dataset.screen===id;b.setAttribute('aria-pressed',on);$(b.dataset.screen).hidden=!on}}
+for(const b of all('nav button'))b.onclick=()=>show(b.dataset.screen);
+const primes=[2,3,5,7,11,13],due=n=>primes.filter(d=>d*d<=n),fmt=xs=>xs.join(' × '),order=xs=>xs.sort((a,b)=>a-b);
+function status(n,tests){
+ const asks=due(n),taken=asks.filter(d=>tests.includes(d)),left=asks.filter(d=>!tests.includes(d)),hit=taken.find(d=>n%d===0);
+ return {asks,taken,left,hit,word:hit?'yes':left.length?'idk':'no'};
+}
+let n,tray,selected,moves,undo,flash;
+const fresh=v=>({v,tests:[]});
+function load(v){
+ n=v;$('number').value=v;tray=[fresh(n)];selected=0;moves=[];undo=[];flash='';
+ $('divisor').value=(n===42?6:n===24?4:2);bench();
+}
+function focusPiece(i){selected=i;flash='';const p=tray[i];$('divisor').value=status(p.v,p.tests).left[0]||2;bench()}
+function attempt(d){
+ if(!Number.isInteger(d)||d<1||d>256)return;
+ const slot=selected+1,p=tray[selected],v=p.v,r=v%d,b=Math.floor(v/d),hit=r===0&&d>1&&b>1;
+ undo.push(JSON.stringify([tray,selected,moves,flash,+$('divisor').value]));
+ let msg;
+ if(hit){
+   msg=v+' = '+d+' × '+b;tray.splice(selected,1,fresh(d),fresh(b));
+   let j=tray.findIndex(x=>status(x.v,x.tests).word==='idk');selected=j<0?0:j;
+   $('divisor').value=status(tray[selected].v,tray[selected].tests).left[0]||2;
+ }else{
+   p.tests.push(d);
+   msg=r===0?v+' = '+d+' × '+b+' includes a unit.':v+' ÷ '+d+' leaves '+r+'.';
+ }
+ flash=(hit?'Yes. ':'This try failed. ')+msg;moves.push({hit,msg,slot});bench();
+}
+function bench(){
+ const p=tray[selected],v=p.v,state=status(v,p.tests),done=tray.every(x=>status(x.v,x.tests).word==='no'),k=tray.length;
+ const cap=Math.floor(Math.log2(n));
+ put('pieces',tray.map(({v,tests},i)=>{const a=status(v,tests);return '<button class="piece '+(a.word==='no'?'done':'')+'" aria-pressed="'+(selected===i)+'" aria-label="Piece '+(i+1)+', '+v+', '+a.word+'">'+v+'<span>'+a.word+'</span></button>'}).join('<span aria-hidden="true">×</span>'));
+ all('#pieces button').forEach((b,i)=>b.onclick=()=>focusPiece(i));
+ say('prompt',v+' ÷');say('status',flash||'Can you break '+v+'?');
+ say('reason',state.word==='no'?'No proper split of '+v+'. '+(state.asks.length?'Every required test missed.':'Even 2 × 2 is too large.'):('For '+v+' the answer is still idk. '+(p.tests.length?p.tests.length+' attempt'+(p.tests.length===1?'':'s')+' on this piece.':'No tests on this piece yet.')));
+ put('checks',state.asks.map(d=>'<button class="'+(state.taken.includes(d)?'used':'')+'" data-d="'+d+'">'+d+(state.taken.includes(d)?' · miss':'')+'</button>').join(''));
+ for(const b of all('#checks button'))b.onclick=()=>attempt(+b.dataset.d);
+ say('due',state.asks.length?'For '+v+', check prime divisors whose square is at most '+v+'. '+state.left.length+' still open.':'No small prime checks due for '+v+'.');
+ say('bit','Required check tried on piece '+(selected+1)+'? '+(state.taken.length?'Yes.':'No.')+(p.tests.length&&!state.taken.length?' That attempt falls outside the checklist.':''));
+ say('attempts',moves.length);say('cuts',k-1);say('size',k);
+ put('budget','2<sup>'+k+'</sup> = '+2**k+' ≤ '+n);
+ say('upper','Up to '+cap+' pieces. At most '+(cap-1)+' successful split'+(cap===2?'':'s')+' from the start.');
+ put('log',moves.length?moves.slice().reverse().map((x,i)=>'<li><b class="'+(x.hit?'y':'')+'">'+(moves.length-i)+' '+(x.hit?'SPLIT':'MISS')+'</b>Piece '+x.slot+' · '+x.msg+'</li>').join(''):'<li>Try a break to leave a record.</li>');
+ $('log').scrollTop=0;$('undo').disabled=!undo.length;
+ say('state',done?'Complete. '+n+' = '+fmt(tray.map(x=>x.v))+'. '+(cap-k)+' unused factor slots.':'Copper pieces still need a verdict. Green pieces have a complete no.');
+}
+$('start').onsubmit=e=>{e.preventDefault();load(+$('number').value)};
+$('act').onsubmit=e=>{e.preventDefault();attempt(+$('divisor').value)};
+for(const b of all('[data-n]'))b.onclick=()=>load(+b.dataset.n);
+$('undo').onclick=()=>{if(!undo.length)return;let d;[tray,selected,moves,flash,d]=JSON.parse(undo.pop());$('divisor').value=d;bench()};
+function record(){
+ const out=['Can You Break It?   /   Arithmetic workshop','Starting number = '+n,
+   'Read pieces from left to right, starting at 1. Put the divisor first after a split.',
+   'Each row names the position before the try. Undone tries are omitted.','',
+   'ATTEMPTS IN ORDER'];
+ if(!moves.length)out.push('No tests recorded.');
+ moves.forEach((m,i)=>out.push((i+1)+'. Piece '+m.slot+' · '+(m.hit?'SPLIT':'MISS')+' · '+m.msg));
+ out.push('','CURRENT TRAY   '+fmt(tray.map(p=>p.v)),
+   moves.length+' tries, '+(tray.length-1)+' splits, '+tray.length+' pieces.',
+   '2^'+tray.length+' = '+(2**tray.length)+' ≤ '+n,'',
+   'A required test checks a prime whose square fits in the piece.',
+   'IDK means the checklist is open. NO means the piece has no proper split.');
+ tray.forEach((p,i)=>{
+   const s=status(p.v,p.tests);
+   out.push('','Piece '+(i+1)+' = '+p.v+'   /   '+s.word.toUpperCase(),
+     'Any required test tried? '+(s.taken.length?'Yes':'No'),
+     'Divisors tried on this piece · '+(p.tests.join(', ')||'none'),
+     'Required tests still open · '+(s.left.join(', ')||'none'));
+ });
+ return out.join('\n')+'\n';
+}
+$('save').onclick=()=>{
+ const file=new Blob([record()],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='Break-It-'+n+'.txt';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+let tried=[];
+function compare(){
+ put('twins',[47,49].map(v=>{
+   const a=status(v,tried);
+   const lines=tried.map(d=>'<li>'+v+' ÷ '+d+' · '+(v%d?'remainder '+v%d:'exactly '+v/d)+(d*d>v?' (extra)':'')+'</li>').join('');
+   return '<article class="compare"><p>Can you split '+v+'?</p><div class="verdict">'+a.word+'</div><ul>'+(lines||'<li>No attempts yet.</li>')+'</ul><p class="soft">'+(a.hit?fmt([a.hit,v/a.hit])+' is a witness.':a.left.length?'Still due · '+a.left.join(', '):'All required primes missed. The next square, 7², is greater than 47.')+'</p></article>';
+ }).join(''));
+ $('test235').disabled=tried.includes(2);$('test7').disabled=tried.includes(7);
+ say('difference',!tried.length?'Both say idk. Neither has been tested. Try the first three divisors.':!tried.includes(7)?'Three misses on both sides. For 47 that closes the checklist. For 49, we still owe one test because 7² equals 49.':!tried.includes(2)?'One attempt settles 49. For 47, seven was outside the required range. The three small checks are still open.':'A miss at 7 was unnecessary for 47. The very same test was decisive for 49. Every verdict here is tied to a specific piece.');
+}
+$('test235').onclick=()=>{tried.push(2,3,5);compare()};$('test7').onclick=()=>{tried.push(7);compare()};$('restart').onclick=()=>{tried=[];compare()};
+const displays=[[24],[2,12],[3,8],[4,6],[2,2,6],[2,3,4],[2,2,2,3]];
+const pairs=displays.slice(1).map((ys,i)=>[displays[i],ys]).concat([[[3,8],[2,2,6]]]);
+function broken(x,y){
+ for(let i=0;i<x.length;i++){
+   const rest=x.filter((_,j)=>j!==i),z=y.slice();let ok=true;
+   for(const a of rest){const j=z.indexOf(a);if(j<0){ok=false;break}z.splice(j,1)}
+   if(ok&&z.length===2&&z[0]>=2&&z[1]>=2&&z[0]*z[1]===x[i])return [x[i],z,rest];
+ }return null;
+}
+let at=0,replies={};
+function challenge(){
+ const [x,y]=pairs[at],w=broken(x,y),v=replies[at],correct=w?'yes':'no';
+ put('moves',pairs.slice(0,6).map(([a,b],i)=>'<button aria-pressed="'+(i===at)+'"><span>'+fmt(a)+' → '+fmt(b)+'</span><small>'+(replies[i]?broken(a,b)?'SPLIT':'SWAP':'0'+(i+1))+'</small></button>').join(''));
+ all('#moves button').forEach((b,i)=>b.onclick=()=>{at=i;challenge()});
+ const k=Object.keys(replies).filter(i=>+i<6).length;
+ say('score',k===6?'Three genuine steps. Three swaps. All seven trays multiply to 24.':k+' of 6 moves inspected.');
+ say('case',at===6?'Bonus · Same count gain':'Move '+(at+1)+' of 6');say('pair',fmt(x)+' → '+fmt(y));
+ for(const b of all('#answers button'))b.setAttribute('aria-pressed',b.dataset.v===v);
+ let why=w?w[0]+' breaks into '+fmt(w[1])+'. '+(w[2].length?'The untouched pieces are '+w[2].join(' and ')+'.':'There were no other pieces.'):(x.length===y.length?'Both sides have '+x.length+' pieces. One real split would have added a piece.':'The piece count increases by one. But if you broke 3, the 8 would remain. If you broke 8, the 3 would remain. Both vanished.');
+ put('challengeResult',v?'<h3>'+(v==='idk'?'Inspection':v===correct?'You got it.':'Look again.')+'</h3><p><b>'+(w?'Yes. ':'No. ')+'</b>'+why+'</p><button id="advance" style="margin-top:14px">'+(at<5?'Next move':at===5?'Try the bonus':'Back to move one')+'</button>':'');
+ if(v)$('advance').onclick=()=>{at=(at+1)%7;challenge()};
+}
+for(const b of all('#answers button'))b.onclick=()=>{replies[at]=b.dataset.v;challenge()};
+$('jump').onclick=()=>{at=6;challenge()};
+function routes(xs){
+ const children=new Map();
+ xs.forEach((v,i)=>{for(let d=2;d*d<=v;d++)if(v%d===0){
+   const child=order([...xs.slice(0,i),...xs.slice(i+1),d,v/d]);children.set(child.join(','),child)
+ }});
+ if(!children.size)return [[xs]];
+ return [...children.values()].flatMap(child=>routes(child).map(path=>[xs,...path]));
+}
+let chosen=42,paths=[],idx=0;
+function route(){
+ say('routeNum','Route '+(idx+1)+' of '+paths.length);
+ put('route',paths[idx].map((row,i)=>'<div>'+(i?'→ ':'')+fmt(row)+'</div>').join(''));
+ $('next').disabled=$('prev').disabled=paths.length===1
+}
+function choose(v){
+ chosen=v;paths=routes([v]);idx=0;
+ const k=paths[0].length,j=Math.floor(Math.log2(v));
+ for(const b of all('#dots button'))b.setAttribute('aria-pressed',+b.textContent===v);
+ put('readout','<p class="large">'+v+' = '+fmt(paths[0][k-1])+'</p><p>'+paths.length+' complete '+(paths.length===1?'route':'routes')+'. '+(k-1)+' split'+(k===2?'':'s')+' each.</p><p class="soft">'+k+' of '+j+' factor slots used. '+(j-k?'That leaves '+(j-k)+' unused.':'All slots filled.')+'</p>');route();
+}
+function band(j,v){
+ const start=2**j,other=3*2**(j-1);
+ say('bandIntro','The ceiling is '+j+' piece'+(j===1?'':'s')+'. Only '+start+' and '+other+' fill it.');
+ put('dots',Array.from({length:start},(_,i)=>'<button class="'+(i===0||i===start/2?'tight':'')+'">'+(start+i)+'</button>').join(''));
+ for(const b of all('#dots button'))b.onclick=()=>choose(+b.textContent);
+ choose(v||start);$('bandList').scrollTop=0;
+}
+put('band',Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'">'+2**(i+1)+' – '+(2**(i+2)-1)+'</option>').join(''));
+$('band').value=5;$('band').onchange=()=>band(+$('band').value);
+$('next').onclick=()=>{idx=(idx+1)%paths.length;route()};$('prev').onclick=()=>{idx=(idx+paths.length-1)%paths.length;route()};
+$('take').onclick=()=>{load(chosen);show('split');$('number').focus()};
+load(42);compare();challenge();band(5,42);
+</script></body></html>
