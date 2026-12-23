@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of a block · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:1128px}h1{font-size:clamp(2.15rem,5vw,3.6rem)}h2{font-size:1.64rem}
+.intro p{max-width:475px}.bio{max-width:17em}.pill{color:#2e6454;background:var(--soft);padding:4px 10px;border-radius:100px;font-size:.81rem;font-weight:620}
+.grid{display:grid;grid-template-columns: minmax(0, .98fr) minmax(0, 1.07fr);gap:17px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.stack .card:last-child{flex:1}
+.forest{background:#123d35;border-radius:18px;padding:17px 22px;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.forest .label,.forest .small{color:#c2ddca}.forest h2{color:#fff6dd}.forest .small{line-height:1.5}
+#field{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:1px;max-width:401px;margin:12px auto;width:100%;padding:2px;touch-action:manipulation}
+#field button{display:block;position:relative;padding:0;border:0;min-height:0;aspect-ratio:1;border-radius:4px;background:none}
+#field button:before,.circle{content:'';display:block;background:#477265;box-shadow:inset 0 0 0 1px #598975;width:57%;height:57%;border-radius:50%;margin:auto;transition:background .14s}
+#field button.lit:before,.circle.lit{background:#b7e4cd;box-shadow:none}
+#field button.here:before,.circle.here{background:#fea368;box-shadow:0 0 0 2px #153d34,0 0 0 3px #ffdaa7;width:67%;height:67%}
+#field button:hover:before{background:#ffeeba}.circle,.circle.here{display:inline-block;width:11px;height:11px;margin:0 0 0 2px}.legend{gap:7px 12px;font-size:.8rem;color:#d2ebe1}.legend span{display:flex;align-items:center;gap:7px}
+.big{font:normal 3rem/1.05 Georgia,serif;color:var(--red);letter-spacing:-.045em}.stat{padding:10px 0 6px}.sub{color:var(--sub)}.span{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=range]{accent-color:var(--pine);width:100%;cursor:pointer;margin:8px auto 0;min-height:24px}
+.seg{border-radius:11px;display:flex;margin:10px 0;gap:4px}.seg button{flex:1;padding:7px}
+.bit{display:flex;gap:4px;margin:12px 0;align-items:center}.bit span{border-radius:7px;background:#e2ede1;display:block;width:32px;text-align:center;padding:6px 2px;font:600 1.1rem/1.3 ui-monospace,monospace}.bit span.on{background:#ffcb94;color:#763410}
+#math,#code{font:500 .94rem/1.35 ui-monospace,monospace;color:var(--sub)}.notice{background:#fbefd9;border-radius:12px;padding:10px 13px;color:#74421b;font-size:.94rem}
+.spread{padding-top:12px}#bars{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;align-items:center;height:77px;background:linear-gradient(transparent 49%,#bbc5b7 49%,#bbc5b7 51%,transparent 51%);margin:8px 0}
+#bars span{position:relative;display:block;background:var(--pine);border-radius:3px}#bars span.neg{background:#de7d40}
+details{margin-top:13px}summary{cursor:pointer;font-weight:650}details p,.copy{margin-top:8px}sup{line-height:0}
+code{overflow-wrap:anywhere}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+#compare>div{border-left:2px solid #698978;padding-left:13px}
+#compare .big{font-size:clamp(1.7rem,4.1vw,2.6rem);color:#ffb688}
+#compare p{color:#d7e8d3}.rule{margin:21px 0 9px;height:21px;border-radius:6px;background:#85b6a4;overflow:hidden}.rule i{display:block;height:100%;background:#ffaf72}.padded{line-height:1.6}.formula{font:1.85rem/1.24 Georgia,serif;background:#f6edda;border-radius:11px;text-align:center;padding:18px 5px;margin:14px 0}
+#edge{display:block;font:600 1.07rem ui-monospace,monospace;word-break:break-word;color:var(--pine);margin:12px 0}.eyebrow{color:var(--red);font-weight:650}
+footer{margin-top:19px;font-size:.82rem;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:945px){.intro p{max-width:none}#field{max-width:382px}}
+@media(max-width:760px){main{padding:10px 13px 27px}.grid{grid-template-columns:minmax(0,1fr);gap:11px}.stack{gap:11px}.forest,.card,details{padding:15px}.intro{margin:15px 0}.brand{font-size:.67rem}nav{width:100%}nav button{flex:1}.big{font-size:2.55rem}.formula{font-size:1.6rem}#field{max-width:368px}.small,small{font-size:.81rem}.seg button{font-size:.84rem}.legend{gap:7px}}
+@media(max-width:390px){.forest,.card,details{padding:12px}main{padding:9px}button{font-size:.82rem;padding:7px}.span{gap:9px}.label{font-size:.66rem}.seg button{font-size:.78rem}}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Choose an experiment"><button id="desk" aria-controls="block">01 &nbsp; The block</button><button id="switch" aria-controls="bound">02 &nbsp; The bound</button></nav></header>
+<section id="block">
+<div class="intro"><h1>Where did it start?</h1><p>A plan fits 17 blocks without overlap. Here we try 17 shifts of that plan. How much do you need to send if the reader never saw yours?</p></div>
+<div class="grid">
+<div class="forest">
+<div class="row"><h2 id="gridhead">17 possible starts</h2><span class="label">17 × 17</span></div>
+<div id="field" role="group" aria-label="Select a start. Use left or right for the slot and up or down for the phase."></div>
+<div class="legend"><span><i class="circle here"></i>Selected</span><span><i class="circle lit"></i>Possible</span><span><i class="circle"></i>Ruled out</span></div>
+<p class="small spread">Each dot is a possible beginning. Across a row the next block starts 17 places later. Down one row shifts the plan by one. Pick any dot or use the arrow keys.</p>
+</div>
+<div class="stack">
+<div class="card"><div class="row"><div><div class="label">First position</div><div class="big" id="chosen"></div></div><button id="peak">Largest error</button></div>
+<div class="span spread"><label>Phase <b id="pout"></b><input id="phase" type="range" min="0" max="16" value="8"></label><label>Slot <b id="jout"></b><input id="slot" type="range" min="0" max="16" value="8"></label></div>
+<p id="math"></p></div>
+<div class="card">
+<div class="label">What does the reader already know?</div>
+<div class="seg"><button id="known">Plan known</button><button id="unknown">No plan</button></div>
+<div class="row" aria-live="polite"><h2 id="bill"></h2><span class="pill" id="cap"></span></div>
+<div class="bit" id="word"></div><p id="code"></p>
+<p class="notice copy" id="why"></p>
+</div>
+<div class="card"><div class="row"><h2>One block of 17</h2><span id="sum" class="pill"></span></div>
+<div id="bars" role="img" aria-label="Seventeen signed rounding errors"></div>
+<p class="small">Each bar is a signed rounding error. Their sum stays within ±9 by proof. Here all 289 sums stay within ±1.181 by direct calculation.</p></div>
+</div>
+</div>
+<details><summary>Why these 289 dots?</summary>
+<p>The proof approximates a changing slope by a fraction. Here we chose <b>7/17</b> and a tolerance of <b>1/42</b> on the scaled error. A positive integer x qualifies when |17 × 2,972,620,476 / x² − 7| ≤ 1/42. Exactly the integers from 84,822 through 85,110 pass. The bars use twice the fractional part of 2,972,620,476 / (x + t) minus one for t from 0 through 16.</p>
+<p>Every row is a legal plan. More generally, on any known plan whose starts are at least 17 apart, the slot ⌊(x − 84,822) / 17⌋ names the start uniquely. One row fills all 17 slots. When the reader has no plan, every dot can occur. Sending phase and slot separately uses 5 + 5 bits. Packing the pair saves one.</p>
+<p class="small">Lean · SeventeenBlocks.lean · where_start, all_are_blocks, stated, bits. The numerical example was designed for this display.</p></details>
+</section>
+<section id="bound" hidden>
+<div class="intro"><h1>How far is the next hit?</h1><p>One extra answer can cost a whole bit. At 2k + 1 runs it always does. Choose how far past that point you want to rule out a second hit.</p></div>
+<div class="grid"><div class="stack">
+<div class="card"><div class="row"><label for="times">Check through <b id="mult"></b></label><span id="level" class="pill"></span></div>
+<input id="times" type="range" min="1" max="256" value="17">
+<div class="flex"><button data-t="1">1</button><button data-t="16">16</button><button data-t="17">17</button><button data-t="63">63</button><button data-t="64">64</button><button data-t="137">137</button></div></div>
+<div class="forest"><div class="label">Sufficient size of the swap allowance k</div>
+<div id="compare"><div><p>Earlier proof</p><div class="big" id="prev"></div><p id="pbits"></p></div><div><p>New proof</p><div class="big" id="curr"></div><p id="cbits"></p></div></div>
+<div class="rule" aria-hidden="true"><i id="ratio"></i></div>
+<p class="small" id="save"></p><p class="spread" id="region"></p></div>
+<div class="card"><h2>Test the threshold</h2>
+<div class="seg"><button id="exact">At the threshold</button><button id="before">One below</button></div>
+<div id="size"></div><code id="edge"></code><p id="result" class="notice" aria-live="polite"></p>
+<p class="small copy">Unsigned, most significant byte first. These bytes describe k. The number of bits in a swap report is a different question.</p></div>
+</div>
+<div class="stack"><div class="card padded"><div class="label">The general result</div>
+<h2 class="spread">A power above two</h2>
+<p class="copy">Of n labeled runs, any subset of at most k may swap. Give each such subset its own fixed-width name. Bundle every larger subset into one warning, when any exist.</p>
+<p class="copy">For n &gt; k the warning costs a bit exactly when the number of named subsets is a power of two. At n = 2k + 1, every subset pairs with its complement and exactly one qualifies.</p>
+<div class="formula">n &gt; k<sup>2 + 1/42</sup> / 2<sup>18</sup></div>
+<p>The inequality is necessary for <b>every other hit</b> when k ≥ 2<sup>672</sup>. For every positive k the same exponent works with divisor 2<sup>53</sup>. The earlier gain was 1/512.</p>
+<p class="notice copy">The first hit is guaranteed. Some small allowances hit again. At two swaps, try 90 runs. You get 1 + 90 + 4,005 = 4,096. One more name forces a thirteenth bit.</p>
+<p class="small copy">Lean · OneOver42.lean and ShortThreshold.lean. The exponent and the thresholds are sufficient bounds. The full classification remains open.</p></div></div>
+</div>
+<details><summary>How the blocks help</summary><p>Many tiny intervals contribute rounding errors. A short repeating pattern used to cost us one unit for every position it occupied. Now we use every complete block, and positions already counted cannot start another block on that sweep. The steeper the slope, the fewer times the pattern can recur. That cuts the cost of estimating how many primes can occur.</p><p>The new proof also groups pairs of factors by their vertical separation, charges a repeated prime only when its square contributes, and uses a more precise prime count. Together these give a contradiction in a larger region. The 42 in the exponent comes from these estimates. Choosing a tolerance of 1/42 on the other page is a separate decision.</p></details>
+</section>
+<footer>Claim Window &nbsp;·&nbsp; The price of a block &nbsp;·&nbsp; Offline study &nbsp;·&nbsp; 23 December 2026<br>120 statements checked by two readers of a shared Lean export. This interactive illustration runs offline.</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const show=(k,s)=>$(k).textContent=s,pressed=(k,p)=>$(k).setAttribute('aria-pressed',String(p))
+let shared=true,at=true
+const marks=[]
+for(let i=0;i<17;i++)for(let j=0;j<17;j++){
+ const b=document.createElement('button')
+ const start=data.lo+i+17*j
+ b.title=fmt(start)+' · phase '+i+' · slot '+j
+ b.setAttribute('aria-label',b.title)
+ b.onclick=()=>select(i,j,true)
+ b.onkeydown=e=>{
+  const move={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key]
+  if(!move)return
+  e.preventDefault()
+  select(Math.min(16,Math.max(0,i+move[0])),Math.min(16,Math.max(0,j+move[1])),true)
+ }
+ $('field').append(b);marks.push(b)
+}
+function select(i,j,focus=false){
+ $('phase').value=i;$('slot').value=j
+ const offset=i+17*j,x=data.lo+offset
+ show('chosen',fmt(x));show('math','84,822 + '+i+' + 17 × '+j+' = '+fmt(x))
+ show('pout',i);show('jout',j);pressed('known',shared);pressed('unknown',!shared)
+ show('gridhead',shared?'17 possible starts':'289 possible starts')
+ marks.forEach((b,n)=>{
+   const cur=n===i*17+j
+   b.classList.toggle('lit',!shared||Math.floor(n/17)==i)
+   b.classList.toggle('here',cur);b.tabIndex=cur?0:-1
+   b.setAttribute('aria-pressed',String(cur))
+ })
+ if(focus)marks[i*17+j].focus({preventScroll:true})
+ const bits=shared?5:9,label=shared?j:offset,word=label.toString(2).padStart(bits,'0')
+ show('bill',bits+' bits');show('cap',shared?'16 < 17 ≤ 32':'256 < 289 ≤ 512')
+ $('word').replaceChildren(...[...word].map(d=>{let el=document.createElement('span');el.textContent=d;el.className=d==='1'?'on':'';return el}))
+ show('code',shared?'Slot '+j+' on known phase '+i:'Offset '+offset+' = 17 × '+j+' + '+i)
+ show('why',shared?'The reader already knows the row. Only the slot travels. Try changing phase while keeping the same five bits.':'The reader must distinguish every dot. One packed number saves a bit over sending two separate five-bit labels.')
+ const [a,b='1']=data.sums[offset].split('/')
+ show('sum','Total '+(Number(a)/Number(b)).toFixed(4)+' · limit ±9')
+ $('bars').replaceChildren(...Array.from({length:17},(_,t)=>{
+   const e=2*(data.N%(x+t))/(x+t)-1
+   const bar=document.createElement('span')
+   bar.className=e<0?'neg':'pos';bar.style.height=(49*Math.abs(e))+'%';bar.style.top=(-24.5*e)+'%'
+   bar.title=fmt(x+t)+' · '+e.toFixed(6)
+   return bar
+ }))
+}
+function redraw(){select(+$('phase').value,+$('slot').value)}
+$('slot').oninput=$('phase').oninput=redraw
+$('peak').onclick=()=>select(data.peak%17,Math.floor(data.peak/17))
+$('known').onclick=()=>{shared=true;redraw()}
+$('unknown').onclick=()=>{shared=false;redraw()}
+function size(){
+ const t=+$('times').value
+ let s=1
+ while(4**s<=t)s++
+ const d=84*(s+8),old=1024*(s+8),bytes=v=>Math.ceil(v/8)
+ const prev=bytes(old+1),now=bytes(d+1)
+ show('mult',t+'k²');show('level','Level '+s)
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t==t)))
+ show('prev',fmt(prev)+' bytes');show('curr',fmt(now)+' bytes')
+ show('pbits',fmt(old+1)+' bits');show('cbits',fmt(d+1)+' bits')
+ $('ratio').style.width=100*now/prev+'%'
+ show('save','Peach shows the new size. The full bar is the old size. Saved '+fmt(prev-now)+' bytes.')
+ $('region').innerHTML='For every k ≥ 2<sup>'+d+'</sup>, the only hit through '+t+'k² is 2k + 1. The proof covers every n strictly below '+fmt(4**s)+'k².'
+ pressed('exact',at);pressed('before',!at)
+ const k=(1n<<BigInt(d))-(at?0n:1n),bits=k.toString(2).length
+ const hex=k.toString(16).toUpperCase().padStart(2*bytes(bits),'0')
+ $('size').innerHTML='k = 2<sup>'+d+'</sup>'+(at?'':' − 1')+' &nbsp; · &nbsp; '+fmt(bits)+' bits &nbsp; · &nbsp; '+fmt(bytes(bits))+' bytes'
+ show('edge',hex.slice(0,8).match(/../g).join(' ')+' … '+hex.slice(-8).match(/../g).join(' '))
+ $('result').innerHTML=at?'Covered. The unique hit through this window is 2<sup>'+(d+1)+'</sup> + 1.':'This test stops here. The smaller allowance could still have the same property. This bound leaves the question open.'
+}
+$('times').oninput=size
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('times').value=b.dataset.t;size()})
+$('exact').onclick=()=>{at=true;size()};$('before').onclick=()=>{at=false;size()}
+function page(){
+ const bound=location.hash==='#bound'
+ $('block').hidden=bound;$('bound').hidden=!bound
+ pressed('desk',!bound);pressed('switch',bound)
+ window.scrollTo(0,0)
+}
+$('desk').onclick=()=>{location.hash='block'}
+$('switch').onclick=()=>{location.hash='bound'}
+window.addEventListener('hashchange',page)
+redraw();size();page()
+</script>
+</body></html>

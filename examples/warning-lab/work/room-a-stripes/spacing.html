@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sixty-four bits · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+main{max-width:1000px}
+form{margin:22px 0 8px}
+form label{font-weight:650}
+input{width:8.4em}
+form .group{gap:5px;margin-left:6px}
+#err{font-size:.9rem;color:var(--clay)}
+#err:not(:empty){margin:10px 0}
+.paper{border:1px solid var(--line);background:var(--white);border-radius:16px;padding:clamp(14px,2.3vw,24px);margin:16px 0}
+#rail{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:12px 0 19px}
+#rail button{padding:5px 3px;display:flex;gap:2px;align-items:center;justify-content:center;min-width:0;border-color:transparent;background:var(--bg)}
+#rail button:hover{border:1px solid var(--muted)}
+#rail button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);background:var(--ink)}
+#rail span{display:block;flex:1 1 50%;font-size:.82rem;border-radius:4px;line-height:2}
+.zero{color:var(--clay);background:var(--peach)}
+.one{color:var(--leaf);background:var(--light)}
+#spanlabel,.aside{font-size:.91rem;color:var(--muted)}
+#spanlabel{font-weight:650}
+.window{background:#f0f3ee;padding:17px;border-radius:12px;margin:10px 0 12px}
+.bounds{margin-top:8px;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+.tip{font-size:.84rem;text-align:left;color:var(--muted)}
+.tip:last-child{text-align:right}
+.tip b{display:block;color:var(--ink);font-size:1rem}
+.lanes{display:flex;gap:7px}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid transparent;border-radius:10px;padding:8px;width:115px}
+.slot strong{font:500 2.5rem/1.05 Georgia,serif}
+.slot small{font:650 .81rem/1.65 system-ui}
+.slot:hover{border:1px solid currentColor}
+.slot[aria-pressed=true]{color:var(--muted);background:var(--white);border:1px dashed var(--muted)}
+.slot[aria-pressed=true] strong{font-size:2rem}
+.window h2{font-size:1.36rem}
+#verdict{margin:12px 0 8px;font-weight:660}
+#verdict.gap{color:var(--clay)}
+.try{display:flex;gap:15px;justify-content:space-between;align-items:center}
+.try button{flex-shrink:0}
+.try button:disabled{cursor:default;opacity:.6}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:10px 0 0;max-width:79ch}
+#verify{margin-top:10px}
+#check{font-size:.9rem;color:var(--leaf)}
+#check.error{color:var(--clay)}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:17px}
+#further p{margin-top:7px;max-width:85ch}
+[hidden]{display:none!important}
+@media(max-width:830px){#rail{grid-template-columns:repeat(8,1fr)}form .group{flex-basis:100%;margin:0}#rail button{padding:4px}}
+@media(max-width:620px){main{padding-top:15px}h1{font-size:2.25rem}.window{padding:13px}.bounds{grid-template-columns:1fr 1fr}.lanes{grid-column:1 / -1;grid-row:1;justify-content:center}.tip b{font-size:.9rem}.try{align-items:start;flex-direction:column;gap:8px}#rail span{font-size:.76rem}form{margin-top:16px}.slot{width:min(42%,110px)}}
+@media(max-width:410px){#rail{gap:4px}#rail button{padding:3px 1px;gap:1px}#rail span{font-size:.71rem}form label{font-size:.9rem}form input{width:7.3em}form .group button{font-size:.84rem;padding:7px}header .brand{font-size:.69rem}.intro{font-size:.96rem}.slot{padding:6px 0}.slot small{font-size:.74rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="fruit"></span>CLEAN PEACHES</div><a href="SPACING.md">Proof and limits ↗</a></header>
+<h1>64 bits cover widths up to 12 million</h1>
+<p class="intro">From 28 through 12,000,000 appended zeros, both <a href="dyadic.html">reflected numbers</a> pass a test for missing roots. Both keep every root. The proof checks a square root to 8,388,608 bits, then reads just 32 pairs of those bits.</p>
+<form id="go">
+<label for="width">Width m</label><input id="width" inputmode="numeric" value="12000000" aria-describedby="err"><button type="submit">Find</button>
+<div class="group" aria-label="Jump to a width"><button type="button" data-m="28">28</button><button type="button" id="record" data-m="64">64</button><button type="button" data-m="4097">4,097</button><button type="button" id="wall" data-m="12000000">12,000,000</button></div>
+</form>
+<div id="err" role="alert"></div>
+<section class="paper" aria-label="Witness reader">
+<div class="line"><h2>Pick a pair</h2><span id="spanlabel"></span></div>
+<div id="rail" role="group" aria-label="32 intervals of widths, one pair per set"></div>
+<p id="span"></p>
+<div class="window" id="pane">
+<h2 id="which"></h2>
+<div class="bounds">
+<div class="tip">First position<b id="low"></b></div>
+<div class="lanes"><button class="slot" id="left"></button><button class="slot" id="right"></button></div>
+<div class="tip">Last position<b id="high"></b></div>
+</div>
+</div>
+<p id="verdict" aria-live="polite"></p>
+<div class="try" id="try"><p id="tryText" class="aside"></p><button id="restore" disabled>Restore bit</button></div>
+<details id="rule">
+<summary>Why do opposite bits settle it?</summary>
+<p>For a loss, a single sign would have to work at every position in the window. One sign requires all zeros and the other all ones. A 0 and a 1 together defeat both possibilities. Positions count from zero at the right end of the binary expansion.</p>
+<p>There are 32 widths whose required windows are disjoint. Each needs two positions. That proves a minimum of 64 for this test. A window can extend beyond the calculated digits. Both marked positions must lie within the checked part.</p>
+<p>For each multiplier t, full counts mean the polynomials for 2ᵐ t and 2ᵐ t + 1 each have as many distinct 2-adic integer roots as their degree.</p>
+</details>
+<details id="local">
+<summary>Recompute the root on this device</summary>
+<p>The browser can check 16,368,508,691 x² + 45,045 modulo 2<sup>8,388,608</sup> and read the marked positions. This offline calculation may take a few seconds. The theorem linking these checks to root counts is in <a href="BandLoss.lean">BandLoss.lean</a>.</p>
+<button id="verify">Check the square and all 64 bits</button>
+<p id="check" role="status"></p>
+</details>
+</section>
+<section id="further">
+<h2>Beyond the last width</h2>
+<p>At most four reflected multipliers can lose roots as the width goes from any M to 2M. Whether even one does is still open.</p>
+</section>
+<footer><a href="RETURN.md">Room A findings</a><a href="BandControl.lean">Bit positions</a><a href="spacing_check.py">Independent check</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#bit-controls">Receipts</a></footer>
+</main>
+<script>
+'use strict'
+const data=[
+ [114,56,0,64],
+ [164,106,1,116],
+ [214,156,0,168],
+ [272,205,1,219],
+ [359,263,0,282],
+ [489,350,1,375],
+ [676,477,0,512],
+ [960,666,0,715],
+ [1381,949,0,1019],
+ [2012,1370,0,1472],
+ [2955,2001,1,2146],
+ [4363,2942,1,3156],
+ [6475,4350,0,4667],
+ [9640,6462,0,6932],
+ [14386,9626,1,10326],
+ [21500,14371,1,15416],
+ [32168,21483,0,23047],
+ [48169,32153,1,34489],
+ [72166,48153,1,51650],
+ [108158,72148,0,77388],
+ [162143,108140,0,115994],
+ [243117,162123,1,173899],
+ [364578,243099,0,260755],
+ [546763,364558,0,391036],
+ [820040,546743,0,586452],
+ [1229952,820020,1,879575],
+ [1844819,1229931,0,1319256],
+ [2767116,1844798,1,1978776],
+ [4150558,2767093,0,2968052],
+ [6225718,4150535,1,4451961],
+ [9338454,6225695,1,6677823],
+ [12000000,8000967,0,10016613]]
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const start=i=>i===0?64:data[i-1][0]+1
+const band=m=>{const p=Math.floor(Math.log2(m));return [Math.min(m-58,Math.floor((2*m+7*p+17)/3)),m-p]}
+const locate=m=>m<64?-1:data.findIndex(r=>m<=r[0])
+let index=-1,current=12000000,hidden=-1
+function build(){
+ $('rail').innerHTML=data.map(([b,j,bit],i)=>'<button data-i="'+i+'" aria-label="Pair '+(i+1)+', widths '+fmt(start(i))+' to '+fmt(b)+'">'+
+  [bit,1-bit].map(v=>'<span class="'+(v?'one':'zero')+'">'+v+'</span>').join('')+'</button>').join('')
+}
+function paint(){
+ const early=index<0
+ $('width').value=current
+ $('err').textContent=''
+ $('width').removeAttribute('aria-invalid')
+ $('pane').hidden=early
+ $('try').hidden=early
+ document.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===index))
+ document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===current))
+ $('verdict').classList.toggle('gap',hidden!==-1)
+ if(early){
+  $('spanlabel').textContent='28 through 63'
+  $('span').textContent='At width '+fmt(current)+', a loss would require a sample scale of at least 6. The largest available scale is '+Math.floor(Math.log2(current))+'.'
+  $('verdict').textContent='Both reflected numbers keep all their roots by size alone.'
+  return
+ }
+ const [end,j,c,w]=data[index]
+ const checked=hidden<0?current:w
+ const [a,b]=band(checked)
+ $('spanlabel').textContent='Pair '+(index+1)+' of 32'
+ $('span').textContent='One pair covers widths '+fmt(start(index))+' through '+fmt(end)+' inclusive.'
+ $('which').textContent=(hidden<0?'Window at width ':'Removal test at width ')+fmt(checked)
+ $('low').textContent=fmt(a)
+ $('high').textContent=fmt(b-1)
+ for(let k=0;k<2;k++){
+  const slot=$(k?'right':'left'),v=k?1-c:c,removed=hidden===k
+  slot.className='slot '+(v?'one':'zero')
+  slot.setAttribute('aria-pressed',removed)
+  slot.setAttribute('aria-label',(removed?'Restore':'Hide')+' bit '+v+' at position '+fmt(j+k))
+  slot.innerHTML='<strong>'+(removed?'?':v)+'</strong><small>bit '+fmt(j+k)+'</small>'
+ }
+ $('restore').disabled=hidden<0
+ if(hidden<0){
+  $('verdict').textContent='A zero and a one. Neither sign can give a loss here.'
+  $('tryText').textContent='Try hiding either large digit. The proof needs it at width '+fmt(w)+'.'
+ }else{
+  const missing=hidden?1-c:c
+  $('verdict').textContent='With bit '+fmt(j+hidden)+' hidden, no marked '+(missing?'one':'zero')+' remains in this window.'
+  $('tryText').textContent='This breaks the 63-bit certificate. The root counts stay the same. Restore the bit to return to width '+fmt(current)+'.'
+ }
+}
+function choose(m){current=m;index=locate(m);hidden=-1;paint()}
+$('go').onsubmit=e=>{
+ e.preventDefault()
+ const raw=$('width').value.trim()
+ if(!/^[1-9][0-9]{1,7}$/.test(raw)||+raw<28||+raw>12000000){
+  $('err').textContent='Enter a whole width from 28 to 12000000. The previous result stays visible.'
+  $('width').setAttribute('aria-invalid','true')
+  return
+ }
+ choose(+raw)
+}
+$('rail').onclick=e=>{const el=e.target.closest('[data-i]');if(el)choose(start(+el.dataset.i))}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choose(+b.dataset.m))
+for(const [k,id] of ['left','right'].entries())$(id).onclick=()=>{hidden=hidden===k?-1:k;paint()}
+$('restore').onclick=()=>{hidden=-1;paint();$('left').focus({preventScroll:true})}
+async function compute(){
+ let r=1n
+ for(let d=1;d<=23;d++){
+  const s=(1<<d)+2
+  r=BigInt.asUintN(s,(r*(3n+737319473986095n*r*r))>>1n)
+  if(d>=18)await new Promise(resolve=>setTimeout(resolve,0))
+ }
+ const x=45045n*r
+ if(BigInt.asUintN(8388608,16368508691n*x*x+45045n)!==0n)throw Error('Square remainder changed.')
+ let i=0
+ for(const [,j,c] of data){
+  if(j+3>8388608||Number(x>>BigInt(j)&3n)!==c+2*(1-c))throw Error('Pair '+(i+1)+' changed.')
+  i++
+ }
+ return x
+}
+$('verify').onclick=async()=>{
+ $('verify').disabled=true
+ $('check').className=''
+ $('check').textContent='Checking on this device…'
+ try{
+  await compute()
+  $('check').textContent='Zero remainder through 8,388,608 bits. All 32 pairs match.'
+ }catch(e){
+  $('check').textContent='Check incomplete. '+e.message
+  $('check').className='error'
+ }finally{$('verify').disabled=false}
+}
+build()
+choose(current)
+</script>
+</body>
+</html>

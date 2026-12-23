@@ -32,8 +32,21 @@ def edition_sources(home):
         for name in edits.keys()&d['sources'].keys():
             require(d['sources'][name]==edits[name]['after'],(p,name))
             affected[p.stem]=d['export']
-    require(len(affected)==28 and affected==record['identical_exports'],'Export manifest mismatch')
-    print('PASS two source adjustments and 28 recorded export hashes.',flush=True)
+    later=json.loads((stamps/'additional-exports.json').read_bytes())
+    first=record['identical_exports']
+    require(len(first)==28 and len(later)==37 and not (first.keys() & later.keys()), 'Edition overlap')
+    require(affected==first|later,'Export manifest mismatch')
+    # LaneAudit uses two one-reader records joined by the same export. Count only the combined report.
+    lane=json.loads((stamps/'LaneAudit.json').read_bytes())
+    first,second=(json.loads((stamps/n).read_bytes()) for n in ('lane-first.json','lane-second.json'))
+    require(lane['evidence']=={k:digest((stamps/k).read_bytes()) for k in ('lane-first.json','lane-second.json')},'Lane receipt hashes')
+    require(all(first[k]==lane[k] for k in ('sources','targets','axioms','export','export_bytes','lean')), 'Different first input')
+    require(second['proof']==first['export'] and second['size']==first['export_bytes'] and second['exit']==0,'Different second input')
+    require(second['targets']==first['targets'] and set(second['found'])==set(first['targets']),'Different second inventory')
+    require(lane['readers']==first['readers']+[second['result']],'Lane reader mismatch')
+    for name,h in lane['runners'].items():
+        require(digest((home/'work'/'room-a-stripes'/name).read_bytes())==h, name)
+    print('PASS two source adjustments and 65 recorded export hashes.',flush=True)
 
 def plan(home):
     edition_sources(home)
@@ -47,6 +60,7 @@ def plan(home):
     versions=set()
     want=collections.defaultdict(set)
     for rec in sorted(files_under(home,".json")):
+        if rec==home/'receipt-archives'/'2026-12-22-room-a-stripes'/'lane-first.json':continue
         if rec.stat().st_size>10000000:continue
         d=json.loads(rec.read_bytes())
         if not isinstance(d,dict) or "sources" not in d or "axioms" not in d:continue
@@ -62,7 +76,7 @@ def plan(home):
             want[n].add(tuple(sorted(x)))
         records[rec.relative_to(home)]=(sources,d['axioms'])
         allmods.update(sources.items())
-    require(len(records)==101 and len(allmods)==1151 and len(want)==5858, 'Unexpected edition inventory')
+    require(len(records)==167 and len(allmods)==1939 and len(want)==10904, 'Unexpected edition inventory')
     require(len(versions)==1,versions)
     deps={};dest={}
     for ident in allmods:

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The old eighteen · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:1100px}h1{font-size:clamp(2.45rem,5.2vw,3.85rem)}
+h2{font-size:1.64rem}h3{font-size:1.25rem}
+.intro p{max-width:450px}.intro{gap:15px;margin:22px 0}
+p+p{margin-top:10px}sup{line-height:0}.green{background:#123d35;color:var(--paper);padding:21px;border-radius:18px}
+.green .small,.green .label{color:#c3dcc9}.green h2{color:var(--paper)}
+small, .small{font-size:.86rem}button{touch-action:manipulation}button:active{transform:translateY(1px)}
+.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.stack>.card:last-child{flex:1}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.note,.mint{border-radius:12px;padding:11px 14px;background:#faebd5;color:#713913;font-size:.94rem}
+.mint{background:#e3eee2;color:#204c3b}.pill{background:#e5efe3;color:#125247;display:inline-block;padding:4px 10px;border-radius:100px;font-size:.81rem;font-weight:680}
+.bar{margin:14px 0 0;border-top:1px solid var(--line);padding:14px 0 0}
+.green .bar{border-color:#487368}.mt{margin-top:14px}.mb{margin-bottom:12px}.just{margin-top:6px}
+.big{font:normal 2.57rem/1.08 Georgia,serif;color:var(--red);letter-spacing:-.038em}
+.warmth{color:#ffbb83}.mono,code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.band button{flex:1;white-space:nowrap}
+
+.green button{background:#225949;color:#eaf7e6;border:1px solid #568276}
+.green button[aria-pressed=true],.green button:hover{background:#ffbc82;color:#4c3218;border-color:#ffdfb6}
+details{margin-top:14px}details p{margin-top:10px}summary{cursor:pointer;font-weight:650}
+input[type=range]{width:100%;accent-color:var(--pine);cursor:pointer;margin:8px 0;min-height:24px}
+input[type=text],input[type=number]{padding:8px 12px;border:1px solid #abc2b2;border-radius:9px;max-width:100%;background:#fff;font-size:1.05rem}
+input[type=text]{width:100%;font-family:ui-monospace,Consolas,monospace;margin-top:6px}
+input:invalid{outline:2px solid #bd663d}#choices{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin:18px 0}
+#choices button{padding:8px 0;background:#1f5146;min-height:43px;font-family:ui-monospace,monospace;color:#c0d8cc}
+#choices button.live{background:#bce3c2;color:#143e35}
+#choices button.edge{background:#ffb881;color:#573319}
+#choices button:hover,#choices button[aria-pressed=true]{outline:2px solid #fff1d5;outline-offset:1px}
+#choiceLegend{gap:14px;font-size:.84rem}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#9ed6a9}
+.key.dark{background:#467d6b}.key.orange{background:#ffb881}
+.huge{font:normal clamp(1.75rem,3.85vw,2.73rem)/1.09 Georgia,serif;letter-spacing:-.037em;overflow-wrap:anywhere}
+.measure{font:normal clamp(1.55rem,3.1vw,2.17rem)/1.15 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.red{color:var(--red)}
+.box{padding:12px 15px;border-radius:11px;background:#edf2e6;color:#154339}
+#statusLine{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#bKeys{gap:7px 4px;margin:14px 0}
+#bKeys button{padding:6px 11px;min-height:34px}
+#counts{padding:0;margin-top:12px}#counts svg{display:block;width:100%;max-height:136px}
+#primeSteps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:15px 0}
+#primeSteps button{padding:8px 0}
+#map{margin-top:14px;display:grid;gap:3px;grid-template-columns:29px repeat(var(--j),minmax(0,1fr));align-items:center}
+#map .side{font:500 .8rem ui-monospace,monospace;text-align:center;color:#cfe6d0}
+#map button{min-height:0;border:0;padding:0;position:relative;background:transparent;display:grid;place-items:center;height:17px;border-radius:3px}
+#map button:after{content:"";display:block;width:min(11px,90%);height:11px;border-radius:3px;background:#528674}
+#map button.live:after{background:#c5f1c6}
+#map button.match:after{background:#ffc491}
+#map button[aria-pressed=true]{background:#307565;outline:2px solid #fff1cb}
+#map button[aria-pressed=true]:after,#map button:hover:after{background:#ff9a5c}
+#map button:focus-visible{outline-color:white}
+#periodLabel{font-size:.8rem}.plain{font-size:.92rem}
+#hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end;margin:14px 0}
+#hist div{text-align:center;background:#eaf2e7;border-radius:6px;padding:4px 0}
+#hist div.hot{background:#ffdbba;color:#803809}
+#hist span{font:500 1.2rem Georgia,serif;display:block}
+#hist i{display:block;margin:6px auto;background:#5d9979;width:55%;border-radius:4px}
+#hist div.hot i{background:#b35724}
+#hist small{font:normal .79rem ui-monospace,monospace}
+#factorRows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+#factorRows button{padding:10px 5px;font-size:1.04rem}
+#factorRows small{display:block;color:inherit;font-size:.76rem;font-weight:510}
+#primes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
+#primes div{display:flex;flex-direction:column;align-items:center;border:1px solid #558374;border-radius:10px;background:#1c5547;padding:12px 0}
+#primes .dim{opacity:.47;background:transparent;text-decoration:line-through}
+#primes .cut{color:#ffd0a5;border-color:#efac78}
+#primes b{font:normal 1.42rem Georgia,serif}#primes small{color:#d2e7d2;font-size:.78rem}
+.line{background:#dde9da;border-radius:5px;overflow:hidden;margin:9px 0 16px}
+.line span{display:block;height:12px;background:var(--pine)}
+#dial{display:grid;gap:7px;grid-template-columns:repeat(7,minmax(0,1fr));margin:15px 0}
+#dial button{padding:8px 0;font:500 1.02rem ui-monospace,monospace;min-height:39px}
+#dial .miss{border-style:dashed;color:#aec8b9;background:#18493d}
+#dial .linked{border-color:#ffb979;color:#ffcea5}
+#dial button[aria-pressed=true]{background:#ffbd82;color:#442609;border-style:solid}
+#cols{margin-top:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cols>div{background:#eff3e9;border-radius:11px;padding:10px 12px}
+#cols b{font:normal 2rem Georgia,serif}
+#noteCount,#noteRow{min-height:84px}#pairCost{min-height:64px}
+footer{margin-top:19px;border-top:1px solid var(--line);padding:10px 0 0;color:var(--sub);font-size:.81rem}
+@media(max-width:1020px){.intro p{max-width:none}.card,.green,details{padding:15px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}#choices{gap:5px}#hist small{font-size:.72rem}}
+@media(max-width:865px){main{padding:10px 14px 30px}.split{grid-template-columns:minmax(0,1fr);gap:13px}.stack{gap:12px}nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}nav button{padding:6px 4px;white-space:nowrap}.intro{margin:15px 0 16px;gap:9px}.brand{font-size:.69rem}.measure{font-size:1.83rem}#noteCount,#noteRow,#pairCost{min-height:0}}
+@media(max-width:480px){h1{font-size:2.29rem}.intro p{font-size:.97rem}main{padding:9px}.card,.green,details{padding:13px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.band button{font-size:.8rem;padding:6px}.huge{font-size:1.84rem}#map{gap:3px 1px;grid-template-columns:24px repeat(var(--j),minmax(0,1fr))}#map .side{font-size:.66rem}#map button:after{height:12px}#hist small{font-size:.68rem}#choices{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}#primeSteps{gap:4px}#primeSteps button{font-size:.81rem}#primes{grid-template-columns:repeat(4,minmax(0,1fr))}#factorRows{gap:5px}#factorRows small{font-size:.72rem}}
+@media(max-width:360px){main{padding:8px}.card,.green,details{padding:10px}.huge{font-size:1.62rem}#map .side{font-size:.61rem}#hist small{font-size:.59rem}#choiceLegend{gap:8px}#factorRows small{font-size:.65rem}#cols>div{padding:7px}#cols .label{font-size:.63rem}}
+</style></head><body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Experiments"><button id="tab0">01 &nbsp; Eighteen</button><button id="tab1">02 &nbsp; Eight lifts</button><button id="tab2">03 &nbsp; The gap</button><button id="tab3">04 &nbsp; Reader</button></nav></header>
+<section id="home">
+<div class="intro"><h1>The old eighteen</h1><p>At sixteen swaps the warning costs another bit at 33 runs. If it ever does again, the exponent has to repeat one of just 18 familiar remainders.</p></div>
+<div class="split">
+<div class="stack"><div class="green">
+<div class="row"><h2>What comes back?</h2><span class="pill">18 of 144 trillion</span></div>
+<div id="choices"></div><div class="legend" id="choiceLegend"><span><i class="key"></i>All subsets fit</span><span><i class="key dark"></i>Excluded</span><span><i class="key orange"></i>First hit</span></div>
+<p class="small mt">Choose a small exponent above. With n runs and at most 16 swaps, let S(n) be the number of allowed subsets. A hit requires n &gt; 16 and S(n) = 2<sup>b</sup>.</p></div>
+<div class="card"><div class="row"><h2>How big is a later row?</h2><span class="pill">Lower bound</span></div>
+<p class="huge red mt">9,025,222,055,853</p>
+<p class="just">binary digits in the run count alone.</p>
+<p class="mt small">Writing n in ordinary binary would take at least 1,128,152,756,982 bytes. The proof uses the bit length without constructing the integer.</p><p class="box mt">The count increases with n. A later hit would need an exponent above 32, so its first opportunity is one full period away from zero.</p>
+</div></div>
+<div class="stack">
+<div class="card">
+<label class="label" for="b">Test an exponent b</label>
+<input type="text" id="b" value="17" inputmode="numeric" maxlength="72" autocomplete="off">
+<div id="bKeys" class="flex"><button data-b="17">17</button><button data-b="32">32</button><button data-b="14688">14,688</button><button data-b="M">One period</button><button data-b="M32">Period + 32</button></div>
+<div class="row bar"><div><div class="label">Remainder</div><div class="big" id="rem"></div></div><span class="pill" id="state" aria-live="polite"></span></div>
+<p id="why" class="note mt"></p><p class="small mt">The period is 144,403,552,893,600, the least common multiple of 1 through 32. Only remainders 0 through 16 and 32 survive.</p>
+</div>
+<div class="card">
+<div class="row"><h2>The first 720,720</h2><span id="passed" class="pill"></span></div>
+<div id="counts"></div>
+<label class="row" for="cut"><span>Prime checks applied</span><b id="howMany"></b></label>
+<input type="range" id="cut" min="0" max="33" value="33">
+<p class="small" id="cutNote"></p>
+<button id="moreLifts" class="mt">Carry the 18 forward →</button></div></div></div>
+<details><summary>Why do the old answers survive?</summary><p>The first seventeen exponents are real equalities. For n from 0 through 16 all subsets fit, so S(n) = 2<sup>n</sup> and there is no overflow. Complementary subsets give S(33) = 2<sup>32</sup>, and the warning then raises the width from 32 to 33 bits.</p><p>Every tested prime q has 2 raised to the full period equal to 1 modulo q. Adding whole periods to an exponent keeps every tested remainder. That explains why the original answers can never disappear from this test. An actual later hit still needs the full integer equality.</p></details>
+</section>
+<section id="lifts" hidden>
+<div class="intro"><h1>Only lift what survived</h1><p>Every new column adds one old period. The 18 familiar remainders form the first column. Pick a square to see why it stays or leaves.</p></div>
+<div id="primeSteps"></div>
+<div class="split">
+<div class="green"><div class="row"><h2 id="gridTitle"></h2><span class="pill" id="gridNumber"></span></div>
+<p class="small just" id="periodLabel"></p>
+<div id="map" role="group" aria-label="Remainder rows, with columns for multiples of the old period. Use the arrow keys or choose any square."></div>
+<div class="legend mt"><span><i class="key"></i>Survives</span><span><i class="key orange"></i>Same rejecting prime</span></div>
+<p class="small mt">A square is an exponent candidate. The row names its original remainder. Columns start at zero on the left. Only the first column lives through every check.</p>
+</div>
+<div class="stack"><div class="card">
+<div class="label">Selected candidate</div>
+<div id="candidate" class="measure just"></div>
+<p id="addition" class="mono small just"></p>
+<div class="pair mt"><label>Row <select id="which"></select></label><label>Column <select id="col"></select></label></div>
+<div class="band"><button id="first">First column</button><button id="next">Next column</button></div>
+<p class="mint" id="reject"></p></div>
+<div class="card"><div class="row"><h2>Check one period</h2><span class="pill" id="histTitle"></span></div>
+<div id="hist"></div>
+<p class="small">Each bar counts matching run numbers within one period. The peach bar is required. The page calculates each count directly with Pascal’s rule.</p>
+<p id="result" class="note mt"></p></div></div></div>
+<details><summary>How much work did we avoid?</summary><p>The first 33 checks leave 18 remainders out of 720,720. At a step of size f we only need to rule out 18 × (f − 1) new candidates. The eight steps require 2,178 new candidates altogether. Their 67 prime checks bring the full list to 100.</p><p>The calculation keeps the complete set of old possibilities at every step. It never enumerates 144 trillion positions.</p></details></section>
+<section id="gap" hidden>
+<div class="intro"><h1>Seventeen brings ten more</h1><p>Suppose a number from 17 through 31 divides the exponent b of a hit. What other factors does the count force it to carry?</p></div>
+<div class="split">
+<div class="green">
+<div class="row"><h2>Pick the divisor a</h2><span class="pill">b = a × t</span></div>
+<div id="factorRows"></div>
+<p class="small">The number under each button counts distinct primes still required in t. A prime counts once even if it occurs many times.</p>
+<div class="bar"><div class="label">Required divisor of t</div><div id="cofactor" class="huge warmth just"></div></div>
+<div id="primes"></div>
+<div class="legend small"><span>Mint · retained</span><span class="warmth">Peach · reduced</span><span>Struck out · removed</span></div>
+</div>
+<div class="stack">
+<div class="card"><div class="label">What would have to be true?</div><h2 class="mt" id="equation"></h2>
+<p class="mint mt" id="obligation"></p>
+<p class="mt">The multiplier a divides the full period. Its only multiple among 0, 1, …, 16 and 32 is zero. That forces b itself to be divisible by the full period.</p>
+<p class="mt">After dividing the period by a, at least ten different prime factors remain. A power of a single prime cannot supply all of them.</p></div>
+<div class="card"><h2>How sharp is ten?</h2><p class="just">The screen admits b equal to one full period. Removing 17 leaves exactly ten distinct primes. This proves sharpness for the remainder test. We have no hit with that exponent.</p>
+<div class="choice mt"><button id="try17">Try the old 14,688</button><button id="tryLimit">Try one full period</button></div>
+</div></div></div>
+<details><summary>How far does this rule reach?</summary><p>For any divisor a of the period above 16 that does not divide 32, a hit with exponent a × t requires the full period to divide that exponent. If t is a prime power, a must be at least 4,512,611,027,925. The largest prime power dividing the period is 32.</p></details>
+</section>
+<section id="reader" hidden>
+<div class="intro"><h1>A tiny reader for a giant row</h1><p>Assume the row passes the prime tests. Just its remainder modulo 37 tells you the entire exponent class. Try 7, 17 and 18.</p></div>
+<div class="split"><div class="stack"><div class="green">
+<div class="row"><h2>Run number modulo 37</h2><span class="pill" id="codeState"></span></div>
+<div id="dial"></div>
+<p class="small">Peach outlines mark other inputs with the same answer. A dashed border means no exponent class fits.</p>
+<div class="bar"><div class="label">Exponent modulo the full period</div><div class="huge warmth just" id="label"></div><p id="labelReason" class="mt"></p></div></div>
+<div class="card"><h2>Check the real integer</h2><p id="noteRow" class="just"></p><p id="noteCount" class="mint mt"></p></div></div>
+<div class="stack"><div class="card">
+<div class="row"><h2>What gets lost?</h2><span class="pill" id="dval"></span></div>
+<label class="small" for="dialCost">Change the modulus for the remainder.</label>
+<input type="range" id="dialCost" value="33" min="1" max="37">
+<div class="band"><button data-d="16">16</button><button data-d="33">33</button><button data-d="36">36</button><button data-d="37">37</button></div>
+<div id="cols"><div><div class="label">Exponent labels</div><b id="expTags"></b></div><div><div class="label">Power labels</div><b id="powTags"></b></div></div>
+<p class="small mt">The 18 labels are 0 through 16 and 32. Count distinct remainders on these labels and on their powers of two.</p>
+<p id="pairCost" class="note mt"></p></div>
+<div class="card"><h2>Why 33 and 37?</h2>
+<p class="just">33 is the least positive modulus that separates all eighteen exponents. For records passing the prime readings, 37 is the least for the count or the run number. Even taking both at the same smaller modulus can leave a tie.</p>
+<p>For any fixed number of low binary digits, two arbitrarily late false leads can agree on all those digits of both numbers. One can imitate exponent class 0 and the other class 1.</p></div>
+</div></div>
+<details><summary>What was promised to the reader?</summary><p>There is a single row n and a proposed exponent b. At every prime q above 16 with 2 raised to the period equal to 1 modulo q, the remainder of S(n) matches the remainder of 2<sup>b</sup>. The records need not be actual hits.</p><p>The minima apply under this promise. If only actual hits were allowed, there might be just one row. A passing label does not prove a hit.</p></details>
+</section>
+<footer>Claim Window &nbsp;·&nbsp; The old eighteen &nbsp;·&nbsp; Offline study &nbsp;·&nbsp; 23 December 2026<br>Every subset of up to sixteen changed runs has a distinct fixed-width name. All larger subsets, when possible, share one more name. A hit means the warning needs an extra bit.</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__,M=data.period,$=id=>document.getElementById(id)
+const text=(id,v)=>$(id).textContent=v,fmt=x=>x.toLocaleString('en-US')
+const press=(el,v)=>el.setAttribute('aria-pressed',String(v))
+const node=(tag,t='',cls='')=>{const el=document.createElement(tag);el.textContent=t;el.className=cls;return el}
+function button(t,fn){const b=node('button',t);b.onclick=fn;return b}
+const list=[...Array(17).keys(),32],lookup=new Map(data.gates.map(([q,d,m])=>[q,{d,bits:BigInt(m)}]))
+function read(n,q){
+ const {d,bits}=lookup.get(q)
+ return Boolean((bits>>BigInt(n%d))&1n)
+}
+const reject=(n,steps=data.gates)=>steps.find(([q])=>!read(n,q))?.[0]
+function pow(n,q){
+ let a=1
+ for(let j=n%lookup.get(q).d;j>0;--j)a=a*2%q
+ return a
+}
+function exact(n){
+ let a=1n,s=1n
+ for(let i=1;i<=16&&i<=n;i++){a=a*BigInt(n+1-i)/BigInt(i);s+=a}
+ return s
+}
+function counts(q){
+ const cells=new Uint32Array(q),row=Array(17).fill(1)
+ for(let n=0;n<q;n++){
+   cells[row[16]]++
+   for(let i=16;i>0;--i)row[i]=(row[i]+row[i-1])%q
+ }
+ return cells
+}
+function go(b){
+ $('b').value=b.toString()
+ inspect()
+ if($('home').hidden)location.hash='home'
+}
+function inspect(){
+ const v=$('b').value.trim()
+ if(!/^\d+$/.test(v)){
+  text('rem','—');text('state','Waiting');text('why','Enter a nonnegative whole number.');return
+ }
+ const b=BigInt(v),r=Number(b%BigInt(M)),q=reject(r)
+ text('rem',fmt(r));text('state',q?'Excluded':b<=16n?'No warning':b===32n?'Known hit':'Passes these checks')
+ for(const e of $('choices').children)press(e,+e.dataset.r===r)
+ for(const e of $('bKeys').children)press(e,e.dataset.actual===b.toString())
+ if(q){
+  const z=pow(r,q)
+  if(counts(q)[z])throw Error('missing value present')
+  text('why','Modulo '+fmt(q)+', this power needs remainder '+fmt(z)+'. None of the '+fmt(q)+' rows in a complete period gives it.')
+ }else if(b<=16n)text('why','The count is exactly 2 raised to this exponent at row '+b+'. Every subset fits. There is no overflow.')
+ else if(b===32n)text('why','Row 33 has exactly 4,294,967,296 legal messages. One more name raises the width from 32 to 33 bits.')
+ else text('why','This looks like exponent '+r+' in every tested period. The old row '+(r===32?33:r)+' supplies those same remainders. The integer equality remains unproved.')
+ if(Boolean(q)===list.includes(r))throw Error('label disagreement')
+}
+for(let j=0;j<=32;j++){
+ const b=button(j,()=>go(j));b.dataset.r=j
+ if(j<=16)b.className='live';if(j===32)b.className='edge'
+ $('choices').append(b)
+}
+for(const b of $('bKeys').children){
+ const n=b.dataset.b==='M'?M:b.dataset.b==='M32'?M+32:Number(b.dataset.b)
+ b.dataset.actual=String(n);b.onclick=()=>go(n)
+}
+$('b').oninput=inspect
+inspect()
+function shrink(){
+ const k=+$('cut').value,a=[720720,...data.first.map(s=>s[2])]
+ const x=i=>6+i*488/33, y=i=>116-105*(Math.log(a[i]/18)/Math.log(720720/18))
+ $('counts').innerHTML='<svg viewBox="0 0 500 127" role="img" aria-label="Remaining exponent positions after each prime check"><path stroke="#cdd5bd" stroke-width="1" d="M6 12H494 M6 64H494 M6 116H494"/><polyline fill="none" stroke="#719880" stroke-width="2.5" points="'+a.map((_,i)=>x(i)+','+y(i)).join(' ')+'"/>'+a.map((_,i)=>'<circle cx="'+x(i)+'" cy="'+y(i)+'" r="'+(i===k?5.4:3.5)+'" fill="'+(i===k?'#de712b':i<k?'#16614c':'#b7c6ac')+'"/>').join('')+'</svg>'
+ text('passed',fmt(a[k])+' remaining');text('howMany',k+' / 33')
+ text('cutNote',(k?'Prime '+fmt(data.first[k-1][0])+' rules out '+fmt(a[k-1]-a[k])+' more. ':'Start with every possible remainder. ')+'The vertical scale is logarithmic.')
+}
+$('cut').oninput=shrink;shrink()
+$('moreLifts').onclick=()=>{location.hash='lifts'}
+let stage=7,row=7,col=1
+for(let r of list)$('which').append(new Option(r,r))
+function tap(r,c,focus=false){
+ const t=data.path[stage]
+ row=r;col=c
+ $('which').value=r;$('col').value=c
+ const n=r+c*t.m
+ const miss=reject(n,t.steps)
+ let buttonNow
+ for(let el of $('map').querySelectorAll('button')){
+    const yes=+el.dataset.row===r&&+el.dataset.col===c
+    el.className=el.dataset.miss==='0'?'live':+el.dataset.miss===miss?'match':''
+    el.tabIndex=yes?0:-1;press(el,yes);if(yes)buttonNow=el
+ }
+ if(focus)buttonNow.focus({preventScroll:true})
+ text('candidate',fmt(n))
+ text('addition',r+' + '+c+' × '+fmt(t.m))
+ const q=miss||t.steps[0][0],z=pow(n,q),v=counts(q)
+ if((v[z]===0)!==!!miss)throw Error('bad cell')
+ text('reject',miss?'Prime '+fmt(q)+' rejects this column on row '+r+'. The power needs remainder '+fmt(z)+'.':'Column zero survives. The old row '+(r===32?33:r)+' has exactly 2 raised to exponent '+r+'.')
+ text('histTitle','Modulo '+fmt(q))
+ const nearby=Array.from({length:7},(_,i)=>(z+q+i-3)%q),peak=Math.max(1,...nearby.map(d=>v[d]))
+ $('hist').replaceChildren()
+ for(let d of nearby){
+    const el=node('div','',z===d?'hot':''),bar=node('i')
+    bar.style.height=(v[d]?Math.max(6,Math.round(68*v[d]/peak)):3)+'px'
+    el.append(node('span',v[d]),bar,node('small',d));$('hist').append(el)
+ }
+ text('result',miss?'Zero matches. Adding whole new periods leaves the required remainder unchanged, so every exponent in this position fails.':fmt(v[z])+' matching input rows modulo '+fmt(q)+'. Other checks can use the same old row.')
+}
+function selectStage(k){
+ stage=k
+ const t=data.path[k]
+ for(const [j,b] of [...$('primeSteps').children].entries())press(b,j===k)
+ text('gridTitle','Multiply by '+t.f)
+ text('gridNumber',18*(t.f-1)+' new positions')
+ text('periodLabel',fmt(t.m)+' → '+fmt(t.m*t.f)+' · '+t.steps.length+' prime checks')
+ $('col').replaceChildren()
+ for(let j=0;j<t.f;j++)$('col').append(new Option(j,j))
+ $('map').style.setProperty('--j',t.f)
+ $('map').replaceChildren()
+ for(const [ri,r] of list.entries()){
+    $('map').append(node('span',r,'side'))
+    for(let i=0;i<t.f;i++){
+      const b=button('',()=>tap(r,i))
+      const miss=reject(r+t.m*i,t.steps)
+      b.dataset.row=r;b.dataset.col=i;b.dataset.miss=String(miss||0)
+      b.title='Row '+r+', column '+i+(miss?' · rejected by '+miss:' · stays')
+      b.setAttribute('aria-label',b.title)
+      b.onkeydown=e=>{
+        const v={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
+        if(!v)return
+        e.preventDefault()
+        tap(list[Math.min(17,Math.max(0,ri+v[1]))],Math.max(0,Math.min(t.f-1,i+v[0])),true)
+      }
+      $('map').append(b)
+    }
+ }
+ tap(row,Math.max(1,Math.min(col,t.f-1)))
+}
+data.path.forEach((t,k)=>$('primeSteps').append(button('× '+t.f,()=>selectStage(k))))
+$('which').onchange=()=>tap(+$('which').value,col)
+$('col').onchange=()=>tap(row,+$('col').value)
+$('first').onclick=()=>tap(row,0)
+$('next').onclick=()=>tap(row,(col+1)%data.path[stage].f)
+selectStage(7)
+function gap(a){
+ const limit=M/a
+ for(let b of $('factorRows').children)press(b,+b.dataset.a===a)
+ text('cofactor',fmt(limit))
+ $('primes').replaceChildren()
+ let v=limit,pieces=0
+ for(const [ps,power] of Object.entries(data.factors)){
+   const p=+ps
+   let e=0
+   while(v%p===0){v/=p;e++}
+   const box=node('div','',e===0?'dim':e<power?'cut':'')
+   const sup=e<2?'':String(e)
+   const top=node('b',ps);if(sup)top.append(node('sup',sup))
+   box.append(top,node('small',e?e<power?'reduced':'kept':'removed'))
+   $('primes').append(box)
+   if(e)pieces++
+ }
+ if(v!==1||pieces!==data.counts[a-17])throw Error('factor')
+ text('equation','b = '+a+' × t')
+ text('obligation','If '+a+' divides b, then t must have at least '+pieces+' distinct prime factors. In particular b cannot be '+a+' times a prime power.')
+}
+for(let a=17;a<32;a++){
+ const b=button(a,()=>gap(a));b.dataset.a=a;b.append(node('small',data.counts[a-17]+' primes'));$('factorRows').append(b)
+}
+gap(17);$('try17').onclick=()=>go(14688);$('tryLimit').onclick=()=>go(M)
+function decode(n){
+ const s=exact(n),val=Number(s%37n),r=list.find(i=>2**i%37===val)
+ if((r??null)!==data.tags[n])throw Error('row')
+ for(let [i,btn] of [...$('dial').children].entries()){
+    btn.classList.toggle('linked',i!==n&&r===data.tags[i]);press(btn,i===n)
+ }
+ text('label',r??'No match')
+ text('codeState','n ≡ '+n+' mod 37')
+ text('labelReason','The allowed count leaves '+val+' modulo 37. '+(r===undefined?'None of the 18 labels produces it.':'Only label '+r+' gives that remainder.'))
+ text('noteRow','Take n = '+n+' itself. The count is '+fmt(s)+'.')
+ const hit=(s&(s-1n))===0n&&n>16
+ text('noteCount',hit?'This is the first hit. 32 is the exact exponent.':n<=16?'All subsets fit. This power of two needs no overflow warning.':'The integer fails the power test. The selected remainder is only one part of the evidence.')
+}
+data.tags.forEach((r,i)=>{
+ const b=button(i,()=>decode(i))
+ if(r===null)b.className='miss'
+ b.title='Run number leaves '+i+' modulo 37'
+ $('dial').append(b)
+})
+function price(){
+ const d=+$('dialCost').value
+ for(let b of $('cols').parentNode.querySelectorAll('[data-d]'))press(b,+b.dataset.d===d)
+ const count=xs=>new Set(xs.map(x=>x%d)).size
+ const keys=list.map(j=>2**j)
+ text('expTags',count(list)+' / 18');text('powTags',count(keys)+' / 18')
+ text('dval','Modulo '+d)
+ let pair
+ for(const i of list)for(const j of list)if(i<j&&2**i%d===2**j%d&&!pair)pair=[i,j]
+ $('pairCost').innerHTML=pair?'Classes '+pair[0]+' and '+pair[1]+' can collide. Both powers leave '+(2**pair[0]%d)+' modulo '+d+'. The proof also constructs arbitrarily late records with the same run and count remainders.':'All 18 powers have different remainders. Modulo 37 either the run number or the count suffices under the stated promise.'
+}
+for(let b of document.querySelectorAll('[data-d]'))b.onclick=()=>{$('dialCost').value=b.dataset.d;price()}
+$('dialCost').oninput=price;decode(17);price()
+const pages=['home','lifts','gap','reader']
+function page(){
+ const sel=Math.max(0,pages.indexOf(location.hash.slice(1)))
+ pages.forEach((tag,i)=>{$(tag).hidden=i!==sel;press($('tab'+i),i===sel)})
+ window.scrollTo(0,0)
+}
+pages.forEach((tag,i)=>$('tab'+i).onclick=()=>{location.hash=tag})
+window.addEventListener('hashchange',page);page()
+</script></body></html>

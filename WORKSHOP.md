@@ -45,6 +45,8 @@ In **One more question**, try 42 sites. Read the six address bits for site 26, t
 
 [Lean proof](examples/before-one/BeforeOne.lean) · [Replay](examples/before-one/README.md#replay) · [Source digests](checkpoints/before-one.sources.sha256)
 
+**[Fixed lamps](examples/before-one/fixed-lamps/README.md)** adds five Mathlib theorems about deciding every question in advance. [Compare the panels](examples/before-one/fixed-lamps/index.html). Its replay uses Lean 4.37.0-rc1 separately from the original workshop.
+
 ## The warning bit lab
 
 [Workshop 50](examples/warning-lab/index.html) continues the fixed-width contract from [Workshop 34](examples/warning-bit/README.md). Every group of up to k changes gets its own name. Every larger group shares one warning. When does the extra name force the report to grow?
@@ -52,8 +54,15 @@ In **One more question**, try 42 sites. Read the six address bits for site 26, t
 * [Wait for reading 17](examples/warning-lab/work/claim-window-exact-period/index.html). Two binary readings match sixteen times. Reveal the next and try the same comparison in base 42.
 * [Uncover meter eight](examples/warning-lab/work/claim-window-finite-bases/index.html). All seven original meters can agree to arbitrary precision on a moving sequence of rows. A single new digit excludes the target.
 * [Go back to 138](examples/warning-lab/work/room-a-stripes/again.html). Read why the same binary address can lose two places at depth 72.
+* [At 137 swaps](examples/warning-lab/work/claim-window-many-blocks/index.html), a prediction breaks. The full proof gives the sole hit at 275.
+* [Two green checks](examples/warning-lab/work/claim-window-three-turns/index.html#pair) can quietly switch exponents on a single row. What changes if both must check the same one?
+* [Try the two starts](examples/warning-lab/work/room-a-stripes/seventeen.html) that agree on 83 bits but differ at offset 17.
 
-[Current bounds](examples/warning-lab/README.md#what-is-settled) · [All 43 lab experiments](examples/warning-lab/MAP.md) · [Replay](examples/warning-lab/REPLAY.md)
+[Current bounds](examples/warning-lab/README.md#what-is-settled) · [All 81 lab experiments](examples/warning-lab/MAP.md) · [Replay](examples/warning-lab/REPLAY.md)
+
+### Reading across workshops
+
+[Free to Open · Peachédex 151](examples/free-to-open/README.md) asks which connections could have existed. Try **One of each** and change the scope. A claim about the records can reopen when one more history is admitted. [Experiment](examples/free-to-open/index.html) · [Proof map](examples/free-to-open/MAP.md) · [Replay](examples/free-to-open/README.md#read-and-replay)
 
 ## One Bit, Two Mirrors
 

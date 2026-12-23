@@ -20,6 +20,8 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Workshop 51](examples/before-one/README.md) gives an exact test for when the readings force a count of one. With 42 possible sites, six answers can identify a lone point. Deciding whether a point really is alone takes seven in the worst case.
 
+[Set all the questions in advance](examples/before-one/fixed-lamps/index.html). For 42 sites, the fixed panel needs eight lamps. An adaptive panel needs seven. [Proof and replay](examples/before-one/fixed-lamps/README.md).
+
 ## The warning bit lab
 
 > Can seven meters agree at every precision and still miss an impossible answer?
@@ -27,6 +29,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 [Open Workshop 50](examples/warning-lab/index.html). Ask for another digit. Make every later row keep the earlier endings. At 18 swaps, the seven meters keep matching 2⁴⁰⁶⁸. [Uncover base 67](examples/warning-lab/work/claim-window-finite-bases/index.html). Its first digit rules out every row.
 
 The lab continues [the warning bit](examples/warning-bit/README.md) with the classifications through 15 swaps, an exact period for every modulus and a [guide to the remaining questions](examples/warning-lab/README.md#unresolved). [Explore the two stripes](examples/warning-lab/work/room-a-stripes/again.html) to see why counting binary roots and finding actual hits require different evidence.
+
+[Test a 4,201-bit count](examples/warning-lab/work/claim-window-prefix/index.html) or [link two green checks](examples/warning-lab/work/claim-window-three-turns/index.html#pair). The lab includes [all odd allowances through 137](examples/warning-lab/work/claim-window-many-blocks/README.md) and a [binary-root census through 2,048](examples/warning-lab/work/room-a-stripes/CENSUS.md). The general warning-bit classification remains open.
+
+## Free to Open
+
+Can a peach be its own strict prerequisite? [Try Peachédex 151](examples/free-to-open/index.html). Two records can contain each link once and disagree about whether adding an arrow would close a cycle. Keep the links that occur together. [Proof and saved receipts](examples/free-to-open/README.md)
+
+[Find a study by name in the PEACHES directory](examples/DIRECTORY.md)
 
 ## One Bit, Two Mirrors
 

@@ -1,0 +1,77 @@
+import AtHundred
+
+noncomputable section
+namespace Window.Prefix
+open Window.Exponents Window.Hundred
+set_option exponentiation.threshold 32768
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 65536
+
+def ink1553 : ℕ := 0x9bcafb97fc4ceebf6769189fd05b8ad2fb9f1ceff554a3ff1ef3d5ffef862d37db1f4dd22af5d569bbbdff0fe1f6dd8aaf0f441eff88af9fbe155e7ddee06865d71ff95afce3dfbe5fe7b94fd361fd0fb2fe4c7ab9f9b87b2ecfecf3f3d5254eafd6d6bd5bfd97f5dcb97abfc9c7bfefb1713f56dced7b74fdc7f9d9d6f3d5ce3f4f6aeeeeb7b3addfded6f3bccf9ebbd25dbbf776871be715d679db7ddfcfb3ff0db7b32993bfd4979b876e4e3ffcbf3439d8db3bde5f3ac6e1fb87dbddd9dd27f7
+def card1553 : Panel := ⟨1553,194,ink1553⟩
+theorem slab1553_0 : block 15 1553 (2^225) ink1553 0 1553=true := by decide +kernel
+
+theorem safe1553 : Sound 16 card1553 := by
+  have room : (1553:ℕ)^15<2^225 := by decide +kernel
+  refine ⟨show Nat.Prime 1553 by norm_num, show 16<1553 by decide,
+    show 2^194 ≡ 1 [MOD 1553] by decide +kernel, ?_⟩
+  intro x hx
+  change x < 1553 at hx
+  exact read_block slab1553_0 room (by omega) hx hx
+
+def ink6791 : ℕ := 0x7cad5d4f3f7927fe6a7b625673b675f6b87c4effbfd4bf577a63fcef3d10f56a26ac7f2c13dff61fd736fb8f6389a79f77dfdd0f7edff77378ff11432fbd76f2ea1c7c3b4e6732efc72ab313576e7f91588aaa7f75c91e6ac2dfbe95f19d1dcf2c35596d2391f5fedae5c6ced2d97b95d9598d67fbbe5da37f1e78dfffe5e97730f19fa5b38e3db1e1fbf9ccde2c1da7af667af276d8e6b7673509df2ffdbcf9572652db6de3bd85f4ddf3ba956c402fe6e9d3f56d7ff6fb6cd2de6579fbb61d52b5adbebef62cdedf8b75b39fbd06ff4b9af277ef6afd6fcef55a0dffe9c78923d1ceb2ebae3f7536ed45fae9bfea8aaffffa6dbbb5daf2ff636e0ed37c3f2f96d94eeb98dfe63fdeaf65df769b7606ddf9eddabbeaa6ede3fdfcf3ecdf5dceb3a2a19296ffe6be7e6073b53fa1f4ed91b5f57cb77da2db7e93c18ceddfb48fb7b1b9fe79fbf7ff1cdd39e4cf927fe78ffcd93f7f3f2d937cffcbddfce6eded8f63dd2f1d1bbcee406ff2f6f7e3ec4fbd5e39db4f8e6bced2bffff7112af9f31c8d5d795bbf557ecce2886fa7567da39af391939afa5cd7cd74ecf7f1fdcffbf6b9f6d9ec9dcb5edf7d71c4c6eef53f1a5be6ffffd7fabebb7dda337c4b72f3bdbdd935f67ffff4e3fc3f52ee557fe5bfc7396cb164430df0ff8da167a3b6fd737efbb619fe7ef8fd366d5f777e38a7ad8d77b22ef61eba175f7e9ecb2fa9ed7fb19f364dc5bffe65d1fcdc5781bfcb67f7772fa93f758fb6f7e3f36a5bb475eceecdf0e40dbe1aa9b7d7bfd7d8e5e757fdf3efedf6e7750153fbf17feb37adffdbdb972fcd7dff8f9c5ff4e7fff3db757ffb8da1b48e78e356eb5dccf55ff3b4b61b7f31f038f3d5ff93daf1b5be7f7deaf7ff6dfff61c7e5e69d9735f5bd974fe9e3fe6ff78e50ff7f7726f6ab7e7b47f51ac9afa96f7a49b62bdaf72fec72bdef82246f98f7261174ca3fbd777bb6b2cc736a14efafff77c865c57fbe0fbee565f96dbce6ce3af615ce6b7e67324370f825b7c4f7f3f55e2bf39a9bdb57a6670eb6ebd665b8bb46c832fdafb4b5939ddd935fa9d77863fbd9fd2073bf2e32febed78cf6aff90fcfffbab297fe6f4fd88299c7b42ff35cd262bdcf1a33256b69c9dfbfaf69f493d5b7aad77ef809c351bd1b72fee93baa6b78119bfe6479d4b6bbe37c67fabeba3bc9296b5f9d15b37
+def card6791 : Panel := ⟨6791,679,ink6791⟩
+theorem slab6791_0 : block 15 6791 (2^225) ink6791 0 4096=true := by decide +kernel
+theorem slab6791_4096 : block 15 6791 (2^225) ink6791 4096 2695=true := by decide +kernel
+
+theorem safe6791 : Sound 16 card6791 := by
+  have room : (6791:ℕ)^15<2^225 := by decide +kernel
+  refine ⟨show Nat.Prime 6791 by norm_num, show 16<6791 by decide,
+    show 2^679 ≡ 1 [MOD 6791] by decide +kernel, ?_⟩
+  intro x hx
+  change x < 6791 at hx
+  by_cases at0 : x < 4096
+  · exact read_block slab6791_0 room (by omega) at0 hx
+  exact read_block slab6791_4096 room (by omega) hx hx
+
+def ink8537 : ℕ := 0x1b3def9d4befff9cf9bbdee6b03aeaa5f99225fdff0f6bd3f8f7d163b7cefb75fa5b5bffe7be986ffbbbe8106dbce7f9fdb79de37ba1b7eaacfed1f4d88420dc0f5970f7bfeaf5578db9bdcc74f33fa877a5ad566fee7e003efe7f7c3d95fcb355bb1b32fc35ddffef65c1f73fdbe6fb35a2fd31a2dfebe7f9bdcbd2b6f59ff91d1af7b0e72beaf2acbf0c3bd7417ef8e73f55dac58fefda2f9c5bbb3f7a46e8f8e8d77c4a55feba5de696f1cf7fd5dcb50854fbfdadda021770bd9677ff1ceff9c6b1fdf5cb6be1aa5dfa3afbdafd8b5fd9d2dc9d6565881fdf9f4d2941759d93c2f10af7f8ffedb5d1ab5fd4fe8f7b7cdfeeb7fb71c4a2f3bfe6adf387df53669debbf2deff5eff757d3fd2fff003d3142afaf5f079a929fc4e59ad6a6ec9ad4fefba9dae9f5be87dbb49f8f743fee7cde1bdebd7af9cba7ec8d5c3fb8067769af7571e3fb3ff16b6b973ae9f9b657adb2bdd3e35e6bcaee2655a64cc28db3fe8ad765e38fb1ee7ee3fca3cfbed9d7b9e97fd6ee0b1bf9fabff6ef41cdd19caad6fbeb33421ef937a8ffdbf8a7ce223fb757ffb7f1cafffb96eeda471f233ffeb7fb57ecdde5cfe3d35bdff7095df7569fa6fce3bbbbb3cfe9fdfd2ebe9ffae3f3b3a0ae1fd7cdf3d3f75cfdfe9debbc31ffd5ae4ffbbf85afe8d7bfef961b6fb5e4f0efb6afe9ae5a1af86ca7f2f676fceb0bb7728074770fd76efb2fe764dffbcf97fb8bd97f4a7b6afdbcbff4ea3793d35ad6b0c69556fee7eebb8775710a72ef7f794bf9f1df7d7d36fcb5dd0e9fcbfffdfffd6dc564e903388bcd9bf3de6c995df672bf2b3efaffcfebff6fcde6ef6ebdf337b7bf231efa2b99e35cd2a636f6d8b3dcdfbc959ab7414d5bdfd745f7efdfade666fe7c9fc92f67f4c5e9e7c2b43f5e7776aab1f19ddb53a3e7d93aab5e430c674a912ff9d3f2717b4dbc7b657d73ef67de1522aab9bbff7558ab6f7cf6fecb2b6d0cccffd622bcb9d89c19dc9b6aa37777cfe3d1a37d7fffb9ee9da50b333fe7a755337157be8cf4ef5e93af1bdeabb4d5ae6c4fddc59dcc8eef5eba1b7e74773ca660bab69fdadbae852bf2dd6e5ffc7efe333bed0176fbd57cf5dacf586569ccbc4bf4b15eb7973a21a35c75ffd3f1a7ae1e74aaf3dd6fe3f77ffbeef54febeb7c7ec78dfd762f45f8ff43b7f5d6a7a0af9f06c57a5c9edb51af397f5bfba13ddfd21773f593bdb722fdff7f6f3d7d7b5ffddae6e8bda2cd3fd579fecdbca5a77ee5bd837b775fd1eedf2b9ef7cdfef132d7de1ff329cfedd5c7497effe9dfc7ffef7cd3c7f2dff702c7ff3f4fc6ffd9c7bff7ebf7f3eff92f6ef760194f70f1bf32fbd557b8f3d5bbcd7feef55e3e955f4e2db75d8eaeaf6996da35ee76e03ef73ef8a60b3ea1bdf45e7ff4eddd87676fba7733f1bdfdf733f333737b65fd55abffe59ad7aadaec9636e5d15ffcd5d7ff3405697d73ef6ed8a54e7af7709e88cf1eddea514f5db370677aee34e1fa70d49ab931e
+def card8537 : Panel := ⟨8537,2134,ink8537⟩
+theorem slab8537_0 : block 15 8537 (2^225) ink8537 0 4096=true := by decide +kernel
+theorem slab8537_4096 : block 15 8537 (2^225) ink8537 4096 4096=true := by decide +kernel
+theorem slab8537_8192 : block 15 8537 (2^225) ink8537 8192 345=true := by decide +kernel
+
+theorem safe8537 : Sound 16 card8537 := by
+  have room : (8537:ℕ)^15<2^225 := by decide +kernel
+  refine ⟨show Nat.Prime 8537 by norm_num, show 16<8537 by decide,
+    show 2^2134 ≡ 1 [MOD 8537] by decide +kernel, ?_⟩
+  intro x hx
+  change x < 8537 at hx
+  by_cases at0 : x < 4096
+  · exact read_block slab8537_0 room (by omega) at0 hx
+  by_cases at4096 : x < 8192
+  · exact read_block slab8537_4096 room (by omega) at4096 hx
+  exact read_block slab8537_8192 room (by omega) hx hx
+
+def ink8731 : ℕ := 0x5fef69ded97cfadada704d69eb8910d96c9cfed1f6d3a77df61bbf79e5f79b1bc76a7d6ff73fa47f82aae62ad47cdf27eff9e6d7badf31afd9fade4ff99dd7757fded6b172bff4e75cbfe9f71149abdf7f64c27bfdf5fbebb1fe3f344cb637e5cb6bfe4188aa9ebbcfe273ffcedeccf3ee44bdfa5d4f9f2ecb8ddf52063fcaad4ff29fc5bbffd6df6abaadfce7c97ffcfd0cbea3f3d2ec59dcf1d34dbd7bf93b62bdf2b66e6daf8b9cf3aa1bfcff4f9ff4decfe3f4643c43e3f7efcf6f4c53465fabc2352bb7f7e5fa7c3de4d8ebcff9f1f4daac3c4e2ed534bf7cddfbef5edc7bbe3d6bf4f4285d56a7d4de1ff75f2afb55fa63735a532acb4ffdaf5d7d89f1570457d673f3df321eff67aa3f8efdd53599de4bdffa1ebfcc2e96d06dbce3db97e3d1f9ead8efe0f8f6eb8c4fc5e9bfe79ba97d5cfbb9ff2f2eebe7ebebe7fcf67155d03f5a71fdf98e6bdbfa7bdce389cf6ec6a6e7d77dfe2dd90e17fef9dda2dd6edb4627bef9fffbf59da4af7bff1bbb9bff979bbd63ec72dcaf5c3fd4f28b17a2b90ef7e2f3b32f3f7ffff2f9fafad9a3ff53ab3756617e7a5d5adcec764e2bfd36f5b7fbfa18d7fa775a70955bf33575d8fdbcbfceded13f9eb8da8329e254bd40717ef68bb735991592ef4895b597f7f6d974a63ec69f7fb632cf9ef8d8ef1e686b695e5fcefdd7dc4cba1af1ec5619ef7c57f588cfe5be6c987db1ad63ebef737befb5f58bf77f73ebfcfded7bfffdeffeb7c7df7b7c54ddfaee3f7259cfccf4dfdf3dbec067bb0b5339123acde2dda305bf5e5b1b8ff6fd4dd65f7b69bd7a572ba9c386575eba9b9a77b6647b37fdd6a132d15f9fe767efdbd0e3445fd2c351f9e29ebd839ca6b9d514afff2d6ef6ed70ecbd379bb79cfde53bbd7b1f860fe7f7f509417574d9ee9862b293fec75734e6dcbb8e0bd3e9fb5befe674d7bf5eec517fcfdcf954dd7af39da73f616a91a2ed9f5f77feddeb23da829874e78953d8dfbb3d6e6b5975ef933dfc5df879fff9d74d1fec67f7bebfe8d7f30d47abad767ea8f7fdd966a9ae2265fed7b64b82fe7476fff9ebd76f3efc4f4e9fdebcdabe1d9f97237f7f1f2fb6be7cdde2beac55b75e6bbd9dff8fdfe77bddded264b9f793ffe9fa1e6eef9d5fd6f4f69fe6f9d67fdbeda2b7efeb7bfc5fffe7c3e73cdfd5bdc16daee7fd25b94baaeeed7eda7af56bfbabd55bff2ae4ad5136daedff5b5a97774bffbcbfd82b6f5df9bb7ddd97f65d1eeef5deedde66ffbbaf9efa352f1b86b67bbfe1615f751ef67a7d7c7371aa980f54de736d6ff6539bddade09c67c69fbd5fe0b0df1fe9d9a6bdf2ff797eedc6312c3ff8fffff676e7aef70563b6780d74745a37bd7a5dc8f2ed4ded3fe73a0f2f8f57fae5f6a6a6aaff351fe2ebfd97f75d46d84ba2f7a748ecdbaf2b77c3f5bbfddcf2efaee776fcbb28bbdef7be245b7e7fdde9f32e1fb9fffccb84cfa7fece4bbd6dd5bfa9be2b7ff8fbded7ed33ffef65fd39affee6ef47afd0ba73df2eda7dbfbe677ec52ce75cbd19fff
+def card8731 : Panel := ⟨8731,8730,ink8731⟩
+theorem slab8731_0 : block 15 8731 (2^225) ink8731 0 4096=true := by decide +kernel
+theorem slab8731_4096 : block 15 8731 (2^225) ink8731 4096 4096=true := by decide +kernel
+theorem slab8731_8192 : block 15 8731 (2^225) ink8731 8192 539=true := by decide +kernel
+
+theorem safe8731 : Sound 16 card8731 := by
+  have room : (8731:ℕ)^15<2^225 := by decide +kernel
+  refine ⟨show Nat.Prime 8731 by norm_num, show 16<8731 by decide,
+    show 2^8730 ≡ 1 [MOD 8731] by decide +kernel, ?_⟩
+  intro x hx
+  change x < 8731 at hx
+  by_cases at0 : x < 4096
+  · exact read_block slab8731_0 room (by omega) at0 hx
+  by_cases at4096 : x < 8192
+  · exact read_block slab8731_4096 room (by omega) at4096 hx
+  exact read_block slab8731_8192 room (by omega) hx hx
+
+def family97 := [card12611,card11447,card11059,card10477,card8731,card8537,card6791,card5821,card4657,card4463,card3881,card3299,card1747,card1553,card971,card389]
+theorem legal97 : legal 16 family97 := (include_one safe12611 (include_one safe11447 (include_one safe11059 (include_one safe10477 (include_one safe8731 (include_one safe8537 (include_one safe6791 (include_one safe5821 (include_one safe4657 (include_one safe4463 (include_one safe3881 (include_one safe3299 (include_one safe1747 (include_one safe1553 (include_one safe971 (include_one safe389 (Window.Hundred.empty _)))))))))))))))))
+theorem blocks97 : rejects family97 718766754945489455304472257065075294400 97 initial=true := by decide +kernel
+
+end Window.Prefix

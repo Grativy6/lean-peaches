@@ -11,6 +11,10 @@ A finger comes with an outline. How much of the work has that outline already do
 
 [Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open `examples/before-one/index.html` in a browser. Start with **Center only**, switch to **Both ends**, then check the extra question and switch back. In **One more question**, try 42 sites. The first six answers stay unchanged when you add a point at 16 to the one at 26. The last answer changes.
 
+### What if every question is fixed in advance?
+
+[Try the fixed lamps](fixed-lamps/index.html). With 42 sites, choosing only the last question after seeing the others saves a lamp. The two budgets tie at 35 sites. At 36, they part ways. [Proof and separate Mathlib replay](fixed-lamps/README.md).
+
 ## What do we bring to the table?
 
 We supply possible sites, their equality, and a rule that counts each occupied site once. A world states which sites are occupied. It can be empty. The rule does not count repeated reports or resolve multiple objects at a single site. No geometry, order or distinguished origin is needed.

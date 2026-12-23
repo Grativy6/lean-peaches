@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One takes six · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:1100px}h1{font-size:clamp(2.45rem,5.2vw,3.85rem)}
+h2{font-size:1.64rem}h3{font-size:1.25rem}
+.intro p{max-width:450px}.intro{gap:15px;margin:22px 0}
+p+p{margin-top:10px}sup{line-height:0}.green{background:#123d35;color:var(--paper);padding:21px;border-radius:18px}
+.green .small,.green .label{color:#c3dcc9}.green h2{color:var(--paper)}
+small, .small{font-size:.86rem}button{touch-action:manipulation}button:active{transform:translateY(1px)}
+.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.stack>.card:last-child{flex:1}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.note,.mint{border-radius:12px;padding:11px 14px;background:#faebd5;color:#713913;font-size:.94rem}
+.mint{background:#e3eee2;color:#204c3b}.pill{background:#e5efe3;color:#125247;display:inline-block;padding:4px 10px;border-radius:100px;font-size:.81rem;font-weight:680}
+.bar{margin:14px 0 0;border-top:1px solid var(--line);padding:14px 0 0}
+.green .bar{border-color:#487368}.mt{margin-top:14px}.mb{margin-bottom:12px}.just{margin-top:6px}
+.big{font:normal 2.57rem/1.08 Georgia,serif;color:var(--red);letter-spacing:-.038em}
+.warmth{color:#ffbb83}.mono,code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+header{gap:12px}.intro p{max-width:534px}nav button{font-size:.83rem;padding:8px 10px}
+.green button{color:var(--ink)}.green button.primary{background:#ffd2a5;color:#472610;border-color:#ffd2a5}
+.green button.primary:hover{background:var(--peach)}
+.flat{border:0;border-radius:0;background:none;color:inherit;padding:1px 3px;font-size:.87rem}
+.green .flat{color:#d1e5d7;border-bottom:1px solid #729986}
+.flat:hover{background:#d4e4d2}.green .flat:hover{background:#0a493d}
+.nums,.tinygrid,.routes,.facts,.twins{display:grid;gap:7px}
+.nums{grid-template-columns:repeat(9,minmax(0,1fr));margin:13px 0}
+.nums button,.tinygrid button{padding:6px 0;border-radius:9px;font-size:1rem;min-width:0}
+.nums button.dead{border-style:dashed;color:#687b72;background:#f1f0e9;text-decoration:line-through}
+.nums button.live{background:var(--mint);color:#163d32}
+.nums button[aria-pressed=true]{background:var(--peach);color:#442615;border-color:#b4582d;font-weight:800;text-decoration:none}
+.tinygrid{grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0}
+.routes{grid-template-columns:repeat(6,minmax(0,1fr));margin:18px 0}
+.tally{border:1px dashed #7e9f91;color:#c0d1c6;text-align:center;padding:10px 0;border-radius:13px;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.tally strong{display:block;font:normal 1.6rem/1.25 Georgia,serif}
+.tally.next{border:2px solid var(--peach);color:var(--peach);padding:9px 0}
+.tally.y,.tally.n{background:#caecd8;border:1px solid #caecd8;color:var(--ink)}
+.tally.n{background:#ffdfbd;border-color:#ffdfbd;color:#743516}
+.tally.y strong,.tally.n strong{font-weight:bold}
+.fx{font:normal 2.2rem/1.12 Georgia,serif;letter-spacing:-.028em}
+#question{margin-top:13px;font-size:clamp(1.4rem,3.3vw,2rem)}
+.facts{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.facts div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font:normal 1.8rem Georgia,serif;letter-spacing:-.03em}
+footer{color:var(--sub);margin-top:23px;padding-top:10px;border-top:1px solid var(--line);font-size:.82rem}
+#p1 .split{grid-template-columns:1fr 1.14fr}.twins{grid-template-columns:1fr 1fr}
+.twins button{padding:12px;font-size:.8rem}.twins b{font:normal 1.9rem Georgia,serif;display:block}
+.twins button[aria-pressed=false],.tinygrid button[aria-pressed=false]{background:#ffdbb8;color:#893818;border:1px dashed #9b4b21}
+dl{min-width:0}.series{font-size:.9rem;margin:10px 0}
+#slips button,.receipt{display:block;width:100%;text-align:left;font:500 .9rem/1.55 ui-monospace,Consolas,monospace;padding:9px 10px;margin-bottom:6px;overflow-wrap:anywhere}
+#slips button span{display:block;font:650 .79rem system-ui,sans-serif;margin-bottom:2px}
+.receipt{border:1px solid var(--line);border-radius:11px;color:var(--ink);background:var(--soft);user-select:all;font-size:.98rem}
+.receipt.ink{color:#fff2d6;border-color:#417565;background:#214d40;font-size:1.1rem}
+#formula{overflow-wrap:anywhere}
+#allQs{display:grid;grid-template-columns:repeat(19,1fr);gap:5px;padding:13px 0}
+#allQs i{display:block;aspect-ratio:1;border-radius:40%;background:#a0cbae}
+#allQs i.pair{background:#fbcd9a;border:1px solid #a85b1f}
+#allQs i.off{border-radius:40%;background:repeating-linear-gradient(-45deg,#973d1e,#973d1e 2px,#ffdab4 2px,#ffdab4 4px);border:1px solid #923812}
+#allQs i.picked{outline:2px solid var(--ink);outline-offset:1px}
+select,input[type=number]{max-width:100%;background:var(--card);border:1px solid #afbdab;border-radius:9px;font-size:1rem;padding:7px 10px}
+select{min-width:75px}.fill{flex:1;min-width:0}input[type=range]{accent-color:#185541;min-width:70px}
+.green input[type=range]{accent-color:#ffc593}#stages{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:6px}
+#stages button{font-size:.82rem;padding:0 0 5px;overflow:hidden}
+#stages i{display:block;height:100px;background:#e6e8db;position:relative;margin-bottom:5px}
+#stages em{position:absolute;bottom:0;left:0;right:0;background:#78ad92}
+#stages [aria-pressed=true] em{background:var(--peach)}
+#gates{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}
+#gates span{padding:6px 9px;border-radius:7px;font-size:.8rem;background:#336958}
+#gates .no{background:#ffd4ae;color:#703413}
+#cores{display:grid;gap:6px;margin-top:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#cores span{text-align:center;border-radius:9px;background:#e4efe4;padding:9px 1px;font-size:.93rem;font-weight:650}
+#cores .zero{background:#ffe1bd;color:#833d19}
+#cores .partial{background:#d8e8ec;color:#174750}
+#cores small{display:block;font-size:.69rem;font-weight:500}
+#cores .zero small,#cores .partial small{color:inherit}
+#p3 input{min-width:40px}
+details{margin-top:13px}summary{font-weight:650;cursor:pointer}summary+p{margin-top:11px}
+button:disabled:hover{background:inherit}select{color:var(--ink)}
+@media(max-width:880px){.split,#p1 .split{grid-template-columns:1fr}.intro{gap:9px}header{justify-content:center}.intro p{max-width:650px}.intro{margin:15px 0}.intro h1{font-size:2.65rem}.facts div{padding:9px}.stack{gap:12px}}
+@media(max-width:555px){main{padding:10px 12px 26px}header{display:block}.brand{margin:0 0 11px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}.intro h1{font-size:2.32rem}.card,.green,details{padding:14px}h2{font-size:1.4rem}.nums,.tinygrid,.routes{gap:5px}.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.tally strong{font-size:1.28rem}.tally{font-size:.67rem}.facts{gap:5px}.facts div{padding:8px;font-size:.8rem}.facts b{font-size:1.46rem}.facts small{font-size:.75rem}
+#stages{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}#stages i{height:50px}#allQs{gap:4px}.receipt.ink{font-size:.95rem}.fx{font-size:1.85rem}#cores span{font-size:.82rem}#cores small{font-size:.6rem}.tinygrid button{font-size:.92rem}.numbers{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Experiments"><button id="tab0">01 &nbsp; Six questions</button><button id="tab1">02 &nbsp; Remove a test</button><button id="tab2">03 &nbsp; The 17 lifts</button><button id="tab3">04 &nbsp; Prime cost</button></nav></header>
+<section id="p0">
+<div class="intro"><h1>One takes six.</h1><p>Suppose a screen leaves 18 possible labels for an exponent <i>b</i>. You can ask one kind of question. Does a number divide <i>b</i> evenly? Try to identify the label <strong>1</strong>.</p></div>
+<div class="split">
+<div class="stack">
+<div class="green">
+<div class="row"><div class="label">Follow each answer</div><span class="pill" id="turn"></span></div>
+<h2 id="question" aria-live="polite"></h2>
+<div id="steps" class="routes"></div>
+<div class="flex"><button id="nextQ" class="primary"></button><button id="backQ" class="flat">Go back</button><button id="finishQ" class="flat">Show path</button></div>
+<div class="bar small" id="why"></div></div>
+<div class="card">
+<div class="row"><h2>Who’s still possible?</h2><strong id="remain"></strong></div>
+<div id="numbers" class="nums" role="group" aria-label="Choose a label"></div>
+<p class="small" id="cap"></p><div class="bar"><button class="warm" id="trap">What if we feed it 17?</button><p class="note mt" id="trapText" hidden>17 answers no to all six, exactly like 1. The original screen rejects 17. Skip that step and a perfect reader can give you the wrong label.</p></div></div>
+</div>
+<div class="card">
+<div class="label">Ask everything at once</div><h2 class="just">Which test could you spare?</h2>
+<p class="mt">Try dropping one of the eleven questions. Two labels will give exactly the same answers on the remaining ten.</p>
+<div id="grid" class="tinygrid" role="group" aria-label="Drop one fixed test"></div>
+<div class="note" id="collision" aria-live="polite"></div>
+<div class="bar"><h3>Why does 1 cost so much?</h3>
+<p class="just">Compare 1 with any of 2, 3, 5, 7, 11 or 13. Only that prime can tell the pair apart. All six tests must occur along the path for 1.</p>
+<p class="small">A fixed list also needs 4, 8, 9, 16 and 32. Following an answer lets you skip entire families of questions.</p></div>
+</div></div>
+<div class="facts"><div><b>5 bits</b><small>To name any of 18 labels</small></div><div><b>6 tests</b><small>Best adaptive worst case</small></div><div><b>11 tests</b><small>Best fixed list</small></div></div>
+<details><summary>Why these labels, and what does a successful reading mean?</summary>
+<p>Give every set of up to sixteen swaps among <i>n</i> labeled runs its own code. Larger sets share a warning. The warning costs a bit when <i>n</i> exceeds 16 and the count S of allowed sets equals 2<sup>b</sup>. At 33 runs it does. At 16 runs it’s already a power of two, but overflow is impossible.</p>
+<p>The tests leave the remainder of <i>b</i> modulo M = lcm(1,…,100) among 0 through 16 and 32. Each test here divides M, so testing the label gives the same answer as testing b. The small rows produce every label. A passing record can also be a false lead, at arbitrarily large rows and exponents. Even on those records the two prices stay exact. For genuine hits alone we have no evidence of a second row.</p>
+<p>We count yes-or-no divisibility tests only. If you can simply read <i>b</i> modulo 33, that one reading suffices.</p>
+<button data-go="2" class="mt">See the bound</button></details>
+</section>
+<section id="p1" hidden>
+<div class="intro"><h1>Who can step out?</h1><p>Each dot represents one prime table. Starting from 18 labels modulo lcm(1,…,32), these tests rule out every new remainder modulo lcm(1,…,100). Two dots have an unusual relationship.</p></div>
+<div class="split"><div class="stack">
+<div class="card">
+<div class="row"><h2>Switch a table off</h2><button id="restore">Restore all</button></div>
+<div class="twins mt"><button id="q739" aria-pressed="true"></button><button id="q821" aria-pressed="true"></button></div>
+<p class="small just">Try switching off 739, then 821. Step 2 lets extra positions through. Step 3 removes them if one table stays.</p>
+<div class="bar"><label for="single"><b>Or remove a different test</b></label>
+<select class="mt" id="single" style="display:block;width:100%"></select></div>
+<div id="allQs" aria-hidden="true"></div>
+<div class="small">Sorted by prime. Stripes mark the missing tests. The dark outlines mark 739 and 821.</div>
+</div></div>
+<div class="stack"><div class="green" aria-live="polite">
+<div class="row"><div class="label" id="qleft"></div><span class="pill" id="rank"></span></div>
+<h2 class="mt" id="verdict"></h2>
+<p class="mt" id="loss"></p>
+</div>
+<div class="card">
+<h2 id="passTitle">What slips through?</h2>
+<p id="passSub" class="small just"></p>
+<div class="mt" id="slips"></div><p id="verify" class="mint" aria-live="polite"></p>
+</div></div></div>
+<details><summary>What does this minimum cover?</summary>
+<p>The input is an exponent whose old remainder modulo lcm(1,…,32) is already one of the eighteen. We select from these 171 additional tables only. Each compares 2<sup>b</sup> modulo a prime with all possible residues of the allowed count. Lean proves that all 169 green tables and either outlined table are necessary and sufficient. A different collection could be smaller.</p>
+<p>A witness shows a gap in these tests. It leaves S(n) = 2<sup>b</sup> open. Select one to recompute its 171 readings from the stored table images. When both amber tables are missing the list is complete. Removing a green table gives one checked example.</p>
+</details></section>
+<section id="p2" hidden>
+<div class="intro"><h1>Seventeen lifts.</h1><p>Each step multiplies the period, giving every old label a set of possible successors. The new tables keep only the original 18. Together they exclude 16,110 new positions.</p></div>
+<div class="card">
+<div class="row mb"><h2>Grow the period</h2><span class="pill" id="stageNo"></span></div>
+<div id="stages" role="group" aria-label="Select the next multiplier"></div>
+<p class="small just" id="hist"></p>
+</div>
+<div class="split mt"><div class="stack"><div class="green">
+<div class="row"><h2>Try a new position</h2><span class="pill" id="fnum"></span></div>
+<div class="flex mt"><label for="label">Old label</label><select id="label"></select><label for="copy">Copy</label><input type="range" id="copy" class="fill" min="1" value="1"><output for="copy" id="ival"></output></div>
+<div class="mt small" id="formula"></div><div class="receipt ink just" id="candidate"></div>
+<p class="small">Tables marked × exclude this position.</p><div id="gates"></div>
+<p id="proof" class="small" aria-live="polite"></p>
+</div></div><div class="card">
+<h2>How far can we see?</h2>
+<p class="mt">At <b>33 runs</b>, the extra warning raises the width from 32 bits to 33. Any later hit would need at least the following number of bits just to write <i>n</i> in ordinary binary.</p>
+<div id="large" class="receipt mt"></div>
+<p class="small">The exponent must be at least M = lcm(1,…,100). The bound on the length of <i>n</i> is M/16 + 3.</p>
+<p class="note mt">A later hit remains open. This proof never constructs an integer that large.</p></div></div>
+<details><summary>How can a table exclude infinitely many positions?</summary>
+<p>For every prime q used here, the count S(n) modulo q repeats when n advances by q. Powers of two repeat with an exponent period d dividing the new period. We check all rows from 0 to q − 1, then exclude a candidate if its power is missing from that table. An × applies to the whole class.</p>
+<p>The 17 partial sums S₀ through S₁₆ fit in one packed state P. Give lower columns 210 bits each and leave the top free. With B = 2²¹⁰ and D = B¹⁶, the update P ← P + B(P mod D) performs all the Pascal additions together. The lower slots fit because every q here is below 2¹⁴. The archive checks both the recurrence and the range.</p>
+</details></section>
+<section id="p3" hidden>
+<div class="intro"><h1>What stays behind?</h1><p>Write the exponent as <i>b = a t</i>. If <i>a</i> is between 17 and 100, only 32 can use a positive old label. All the other multipliers need remainder zero.</p></div>
+<div class="split"><div class="stack">
+<div class="card"><div class="row"><h2>Choose a multiplier</h2><b class="fx" id="aval"></b></div>
+<div class="flex mt"><span>17</span><input type="range" id="multi" class="fill" aria-label="Multiplier" min="17" max="100" value="17"><span>100</span></div>
+<div class="flex mt" id="presets"></div>
+</div>
+<div class="green" aria-live="polite"><div class="label">Least positive t passing the screen</div><div class="receipt ink mt" id="price"></div>
+<h2 class="mt" id="cost"></h2>
+<p class="small mt" id="reason"></p>
+</div>
+</div>
+<div class="card"><h2>The 25 primes through 100</h2>
+<p class="small just" id="pnote"></p>
+<div id="cores"></div></div></div>
+<details><summary>Why can this lose at most one prime?</summary>
+<p>M is divisible by the largest power of each prime that fits up to 100. If two primes p &lt; q disappear completely in M/a, then a must contain that entire power of p as well as q. Even multiplying that power by p would already exceed 100. The argument works at any positive cutoff.</p>
+<p>Among 83 eligible multipliers, 60 leave 24 primes and 23 leave 25. The prices here describe the modular screen. The positive cofactor t of an actual hit would have to meet them too.</p>
+</details></section>
+<footer>Clean Peaches &nbsp; · &nbsp; 16 swaps &nbsp; / &nbsp; One shared warning &nbsp; · &nbsp; Offline experiment &nbsp; · &nbsp; 23 December 2026</footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__, $=id=>document.getElementById(id)
+const R=Object.keys(data.routes).map(Number),M=BigInt(data.final),m=BigInt(data.old)
+const nums=Object.keys(data.gates).map(Number)
+const print=x=>x.toLocaleString('en-US')
+const sub=(str)=>str.replace(/[0-9]/g,x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+x])
+const put=(id,x)=>{$(id).textContent=x}
+const press=(e,t)=>e.setAttribute('aria-pressed',String(t))
+const pageNames=['one','tests','lifts','primes']
+function show(i){for(let j=0;j<4;j++){press($('tab'+j),i===j);$('p'+j).hidden=j!==i}}
+function go(i){show(i);if(location.hash!=='#'+pageNames[i])location.hash=pageNames[i]}
+function enter(){show(Math.max(0,pageNames.indexOf(location.hash.slice(1))))}
+pageNames.forEach((_,i)=>$('tab'+i).onclick=()=>go(i))
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);scrollTo(0,0);$('tab'+b.dataset.go).focus()})
+window.addEventListener('hashchange',enter)
+const choice=(root,name,label,fn)=>{const b=document.createElement('button');b.id=name;b.textContent=label;b.onclick=fn;$(root).appendChild(b);return b}
+function identify(x){
+ const route=[]
+ let alive=R
+ while(alive.length>1){
+  const q=data.routes[alive[0]][route.length][0]
+  const yes=x%BigInt(q)===0n
+  alive=alive.filter(b=>(b%Number(q)===0)===yes)
+  route.push([Number(q),yes,alive])
+ }
+ return {label:alive[0],route}
+}
+let seed=1,at=0,fixed=4
+R.forEach(t=>{const b=choice('numbers','num'+t,t,()=>{seed=t;at=0;read()});b.setAttribute('aria-label','Use label '+t)})
+data.keys.forEach(q=>{const b=choice('grid','drop'+q,q,()=>{fixed=q===fixed?0:q;grid()});b.setAttribute('aria-label','Use test '+q)})
+function grid(){
+  for(const q of data.keys)press($('drop'+q),q!==fixed)
+  if(!fixed){put('collision','With all eleven, every label has its own answer pattern. Click any test to hide it.');return}
+  const p=data.keys.find(q=>fixed%q===0),x=fixed/p
+  $('collision').innerHTML='Without test <b>'+fixed+'</b>, labels <b>'+x+' and '+fixed+'</b> match. Both answer yes to '+(data.keys.filter(d=>d!==fixed&&x%d===0).join(', ')||'none of the remaining tests')+'.'
+}
+function read(){
+  $('trapText').hidden=true;const path=data.routes[seed],end=at===path.length,rema=at?path[at-1][2]:R
+  put('turn',at+' of 6 used')
+  put('remain',rema.length+' of 18')
+  put('question',end?'The label is '+seed+'.':'Does '+path[at][0]+' divide the exponent?')
+  put('nextQ',end?'Try again':'Read the answer')
+  $('backQ').disabled=!at;$('finishQ').disabled=end
+  $('steps').innerHTML=Array.from({length:6},(_,i)=>{
+   const [q,res]=path[i]||[],state=i<at?(res?'y':'n'):i===at&&!end?'next':''
+   return '<div class="tally '+state+'"><strong>'+(state?q:'·')+'</strong>'+(i<at?(res?'Yes':'No'):state?'Next':'—')+'</div>'
+  }).join('')
+  put('why',end?(seed===1?'Six no answers leave 1. With five, 13 could still be hiding beside it.':'This route used '+at+' questions. No route needs more than six.'):at?'The last answer removed '+((at===1?R:path[at-2][2]).length-rema.length)+' labels. The remaining ones agree on every answer so far.':'Each answer chooses which question to ask next. You can change the hidden label below.')
+  R.forEach(q=>{const b=$('num'+q);press(b,q===seed);b.className=rema.includes(q)?'live':'dead'})
+  put('cap','Peach marks the chosen label. Crossed out means ruled out. Pick a number to restart.')
+}
+$('nextQ').onclick=()=>{at=at===data.routes[seed].length?0:at+1;read()}
+$('backQ').onclick=()=>{at=Math.max(0,at-1);read()}
+$('finishQ').onclick=()=>{at=data.routes[seed].length;read()}
+const parsed=Object.fromEntries(nums.map(q=>[q,[BigInt(data.gates[q][0]),BigInt(data.gates[q][1])]]))
+function test(q,x){
+ const [d,ink]=parsed[q],value=(1n<<(x%d))%BigInt(q)
+ return {q,value,pass:Boolean((ink>>value)&1n)}
+}
+let gone=new Set([])
+$('single').add(new Option('Use the two switches above',''))
+nums.forEach(q=>{if(q!==739&&q!==821)$('single').add(new Option('Remove '+q,String(q)))})
+$('single').onchange=()=>{gone=new Set($('single').value?[+$('single').value]:[]);removal()}
+$('restore').onclick=()=>{gone.clear();removal()}
+for(const q of [739,821])$('q'+q).onclick=()=>{
+ if($('single').value)gone.clear()
+ if(gone.has(q))gone.delete(q);else gone.add(q)
+ removal()
+}
+function confirmRow(b,j){
+ const skipped=nums.filter(q=>!test(q,BigInt(b)).pass)
+ if(skipped.length!==gone.size||skipped.some(q=>!gone.has(q)))throw Error('table readings differ')
+ put('verify','Recomputed all 171. Only '+skipped.join(' and ')+' reject'+(skipped.length>1?'':'s')+' this remainder.')
+ document.querySelectorAll('#slips button').forEach((e,i)=>press(e,i===j))
+}
+function removal(){
+ const both=gone.size===2,other=[...gone].find(q=>q!==739&&q!==821)
+ $('single').value=other?String(other):''
+ for(const q of [739,821]){
+   const on=!gone.has(q);press($('q'+q),on)
+   $('q'+q).innerHTML='<b>'+q+'</b>'+(on?'On · remove':'Off · return')
+ }
+ $('allQs').innerHTML=nums.map(q=>'<i class="'+([739,821].includes(q)?'pair picked ':'')+(gone.has(q)?'off':'')+'"></i>').join('')
+ put('qleft',(171-gone.size)+' of 171 tables')
+ put('rank',both||other?'Incomplete':'Sufficient')
+ put('verdict',both?'Five new remainders':other?'A witness gets through':gone.size?'Still only eighteen':'All checks in place')
+ put('loss',both?'Eleven new positions survive step 2. Five pass step 3 and every later step. Two start at the old label zero.':other?'Only '+other+' objects to this example. Restoring every other test cannot make up for it.':gone.size?gone.has(739)?'Without 739, three new positions survive step 2. Step 3 rejects all three.':'Without 821, one new position survives step 2. Step 3 rejects it.':'Every stage immediately rules out all the new positions. Try removing one table.')
+ const rows=both?data.pair:other?[data.witnesses[other]]:[]
+ put('passTitle',rows.length?'What slips through?':'No extra positions')
+ put('passSub',rows.length?'Each entry shows an old label and its new remainder. Choose one to check every table.':'The allowed labels remain 0 through 16 and 32.')
+ $('slips').replaceChildren()
+ if(rows.length){
+   rows.forEach((b,i)=>{const z=choice('slips','ex'+i,'',()=>confirmRow(b,i))
+     z.innerHTML='<span>From '+String(BigInt(b)%m)+'</span>'+b
+   })
+   confirmRow(rows[0],0)
+ } else {
+   put('verify','169 tests are individually indispensable. Choosing either 739 or 821 brings the total to 170. That is the exact minimum from this set.')
+ }
+}
+let ix=0
+$('label').add(new Option('0','0'))
+R.slice(1).forEach(t=>$('label').add(new Option(t,t)))
+$('label').value='1'
+data.stages.forEach((s,i)=>{
+ const b=choice('stages','lift'+i,'',()=>stage(i))
+ b.title='Step '+(i+1)+' · multiply by '+s.f+' · '+print(s.cost)+' rows'
+ b.setAttribute('aria-label',b.title)
+ b.innerHTML='<i><em style="height:'+Math.max(2,s.cost/Math.max(...data.stages.map(j=>j.cost))*100)+'%"></em></i>×'+s.f
+})
+function stage(i){
+ ix=i
+ const s=data.stages[i]
+ data.stages.forEach((_,j)=>press($('lift'+j),i===j))
+ put('stageNo','Step '+(i+1)+' / 17')
+ put('hist','Bar heights show checked rows. Step '+(i+1)+' uses '+s.primes.length+' prime tables with '+print(s.cost)+' rows to exclude '+print(s.attempts)+' new positions.')
+ $('copy').max=s.f-1;$('copy').value=1
+ put('fnum','× '+s.f);current()
+}
+function current(){
+ const s=data.stages[ix],label=$('label').value,k=$('copy').value,x=BigInt(s.period)*BigInt(k)+BigInt(label)
+ put('ival',k)
+ put('formula',label+' + '+k+' × '+s.period)
+ put('candidate',x.toString())
+ const a=s.primes.map(q=>test(q,x)),bad=a.filter(z=>!z.pass)
+ $('gates').innerHTML=a.map(z=>'<span class="'+(z.pass?'':'no')+'">'+(z.pass?'✓ ':'× ')+z.q+'</span>').join('')
+ if(!bad.length)throw Error('uncovered')
+ put('proof','At prime '+bad[0].q+', the power of two gives '+bad[0].value+'. None of the '+bad[0].q+' row residues gives that value. This copy is impossible.')
+}
+$('copy').oninput=current;$('label').onchange=current
+put('large',String(M/16n+3n))
+for(const x of [17,18,32,64,81,97,100])choice('presets','a'+x,x,()=>{$('multi').value=x;bill()})
+function bill(){
+ const a=+$('multi').value,is32=a===32
+ put('aval',a)
+ document.querySelectorAll('#presets button').forEach(b=>press(b,Number(b.textContent)===a))
+ const [t,v]=is32?['1',data.primes.map(()=>0)]:data.prices[a]
+ const full=data.primes.map(n=>{let u=1,e=0;while(u*n<=100){u*=n;e++}return e})
+ put('price',t)
+ const lost=data.primes.filter((p,i)=>!v[i])
+ put('cost',is32?'The exception':25-lost.length+' distinct primes remain')
+ put('reason',is32?'At t = 1, the exponent is 32. This already works at 33 runs. Larger passing t must satisfy t ≡ 0 or 1 modulo M/32.':lost.length?'The multiplier absorbs the entire power of '+lost[0]+'. Every positive passing t is a multiple of the number above.':'No prime disappears completely. Every positive passing t is a multiple of the number above.')
+ put('pnote',is32?'Here t = 1 needs no prime factors. The multiplier can use the label 32 directly.':'Each tile shows what remains in M / '+a+'. Blue marks a reduced power. Peach marks a prime that disappears.')
+ $('cores').innerHTML=data.primes.map((p,i)=>'<span class="'+(is32?'':v[i]===0?'zero':v[i]!==full[i]?'partial':'')+'">'+(v[i]>1?p+sub(String(v[i])):v[i]===1?p:'–')+'<small>'+p+' · '+(is32?'unused':v[i]===0?'gone':v[i]===full[i]?'kept':'reduced')+'</small></span>').join('')
+}
+$('multi').oninput=bill
+$('trap').onclick=()=>{const x=identify(17n);seed=x.label;at=x.route.length;read();put('question','Input 17. Reported label '+x.label+'.');$('trapText').hidden=false}
+read();grid();removal();stage(0);bill();enter()
+</script></body></html>

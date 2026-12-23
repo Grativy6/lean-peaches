@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two transfers, one start · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+.switch{justify-content:flex-start;gap:5px;margin:18px 0 15px}
+[hidden]{display:none!important}
+main{max-width:1000px}
+input{min-width:0;max-width:100%}
+#single input{width:min(285px,100%);flex:1}
+input[type=range]{padding:0;border:0;width:100%;min-height:30px;accent-color:var(--leaf);cursor:pointer}
+label{font-weight:680;font-size:.9rem}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.choices button{padding:6px 10px;min-height:36px;font-size:.86rem}
+.pane{padding:clamp(15px,2.4vw,24px);background:var(--white);border:1px solid var(--line);border-radius:15px;min-width:0}
+.trails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h2,.big{font-size:1.5rem;margin:6px 0 12px;overflow-wrap:anywhere}
+.events{margin:0;padding:0;list-style:none;display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+.events li{background:#f3f3ec;border-radius:6px;padding:6px 3px;text-align:center}
+.events b,.events small{display:block;font-weight:650;font-size:.77rem}
+.events small{color:var(--muted);font-weight:480}
+li.divide,.good{color:var(--leaf);background:var(--light)}
+li.lost,.stop{color:var(--clay);background:var(--peach)}
+li.hold,.open{color:var(--blue);background:var(--sky)}
+.note,.error,.text{font-size:.92rem;margin-top:11px;overflow-wrap:anywhere}
+.error{color:var(--clay)}
+.error:empty{margin:0}
+.banner{padding:15px 17px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}
+.banner h3{font-size:1.4rem;font-weight:550}
+.banner p{margin-top:6px;font-size:.93rem}
+.challenge{padding:20px 0 2px}
+.challenge h2{margin-bottom:8px}
+.challenge p,.text{max-width:83ch;color:var(--muted)}
+.high{color:var(--leaf);font-weight:720}
+.low{color:var(--clay);font-weight:720}
+#slider{margin:13px 0 5px}
+#slider label{flex:1}
+#view{min-width:55px;font-weight:750}
+#slider output{font-weight:670}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+th{font-weight:650;color:var(--muted);font-size:.86rem}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+tfoot td{font-weight:730;color:var(--leaf)}
+#long label{display:grid;gap:6px;flex:1 1 210px;min-width:0}
+#long input{width:100%}
+#long{align-items:flex-end}
+.total{display:grid;grid-template-columns:1.32fr 1fr;gap:10px;margin:14px 0}
+.total>div{min-width:0;padding:13px;border-radius:10px}
+.total .tag{color:inherit}
+.number{margin-top:8px;font:500 1.64rem/1.15 Georgia,serif;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+summary{font-weight:680;cursor:pointer}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:710px){.trails{gap:10px}.panel h2{font-size:1.36rem}.events{grid-template-columns:repeat(3,minmax(0,1fr))}.pane{padding:14px}th,td{font-size:.85rem}.panel{padding:12px}}
+@media(max-width:570px){.trails,.total{grid-template-columns:1fr}.events{grid-template-columns:repeat(auto-fit,minmax(50px,1fr))}h1{font-size:2.25rem}main{padding-top:15px}#single label{flex-basis:100%}.choices button{font-size:.82rem}.panel h2{font-size:1.28rem}.number{font-size:1.42rem}table{table-layout:fixed}th,td{font-size:.82rem;padding:6px 3px}th:first-child{width:27%}th:last-child{width:13%}#slider label{min-width:140px}#long label{flex-basis:100%}}
+@media(max-width:395px){.panel h2,.number{font-size:1.12rem}.switch button{font-size:.83rem;padding:8px}.pane{padding:12px}header .brand{font-size:.69rem}header{font-size:.8rem}th,td{font-size:.76rem}.banner{padding:12px}.events{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><span class="fruit"></span>CLEAN PEACHES</span><a href="DUO.md">Proof and limits ↗</a></header>
+<h1>Two transfers, one start</h1>
+<p class="intro">A stretch of 44 full root counts can start only at 47 modulo 128. Inside it, two pairs of roots move to new addresses. Both have to survive. Their decisions use the same higher bits of the start.</p>
+<div class="switch" role="group" aria-label="Question"><button id="record" aria-pressed="true" aria-controls="trail">Follow a start</button><button id="wall" aria-pressed="false" aria-controls="window">Count an interval</button></div>
+<section id="trail">
+<div class="pane">
+<form id="single"><label for="s">Start s</label><input id="s" value="26589047229808068519983" aria-describedby="startError" inputmode="numeric"><button type="submit">Follow</button></form>
+<p id="startError" class="error" role="alert"></p>
+<div class="choices"><button data-s="6063">Full at 6,063</button><button data-s="559">Early loss</button><button data-s="26589047229808068519983">Later loss</button><button data-s="518191">Same first steps</button><button data-s="5235671380268234110101551">Still moving</button></div>
+<div class="trails" id="tracks"></div>
+<div class="banner" id="answer" aria-live="polite"><h3 id="title"></h3><p id="why"></p></div>
+<details><summary>What is moving?</summary>
+<p class="text">At the first split, each allowance sends a pair from address 10 to 138. Each next step can lose the pair, separate it, or move both along one branch. Separation ends this particular test. A later split can still lose roots.</p>
+<p class="text">An allowance k is full when k! times the sum of the binomial polynomials through k has k distinct roots in the 2-adic integers. A full stretch needs 44 consecutive full allowances.</p>
+</details>
+</div>
+<section class="challenge"><h2>What if the paths were independent?</h2>
+<p>Start with 47 and choose the same higher bits for the two allowances. Each step adds two bits. The odd path separates in a quarter of the choices. The independent column shows what multiplying the two rates would predict.</p>
+<div id="slider" class="group"><label for="round">Steps after transfer <output id="steps"></output></label><button id="less" aria-label="One fewer step">−</button><button id="more" aria-label="One more step">+</button>
+<input type="range" min="3" max="38" value="4" id="round"></div>
+<p id="words" class="text"></p>
+<table><thead><tr><th>Outcome</th><th>Independent</th><th>Shared bits</th><th>Shift</th></tr></thead>
+<tbody><tr><td>Both separated</td><td id="oldD"></td><td id="newD"></td><td class="low">−1</td></tr>
+<tr><td>Still moving</td><td>1</td><td>4</td><td class="high">+3</td></tr></tbody>
+<tfoot><tr><td>Still eligible</td><td id="oldJ"></td><td id="newJ"></td><td>+2</td></tr></tfoot></table>
+<p class="text">Here “eligible” only means neither path has lost its pair yet. The interval test also checks the later loss.</p>
+</section>
+</section>
+<section id="window" hidden>
+<div class="pane">
+<h2>How many starts still qualify?</h2>
+<p class="text">Count possible starting positions in an interval. Each proposed stretch continues for 44 allowances, even if its end lies outside the interval.</p>
+<form id="long" style="margin-top:15px"><label>First start<input id="a" value="0" aria-describedby="longError" inputmode="numeric"></label><label>Number of starts<input id="n" value="9671406556917033397649408" aria-describedby="longError" inputmode="numeric"></label><button type="submit">Count</button></form>
+<p class="error" role="alert" id="longError"></p>
+<div class="choices"><button data-case="0">First 100,000</button><button data-case="1">One period</button><button data-case="2">One later loss</button><button data-case="3">Strict bound</button></div>
+<div class="total" aria-live="polite"><div class="open"><div class="tag">Still eligible after both paths</div><div class="number" id="eligible"></div></div><div class="stop"><div class="tag">Removed later</div><div class="number" id="taken"></div></div></div>
+<div class="banner good"><h3 id="total"></h3><p id="comparison"></p></div>
+<p class="text">This is an upper bound. Passing all three checks can still conceal a loss elsewhere. Even a start matching 6,063 in all 83 low bits can fail.</p>
+</div>
+<section class="challenge"><h2>Why 1 in 6,144 is too high</h2>
+<p>In one full period, four outcomes remain undecided after 38 steps. Even keeping all four, the 448 later exclusions bring the upper bound strictly below one in 6,144. Rounding to a percentage hides the difference.</p>
+<p class="text">The same strict inequality holds in any interval containing at least 1,650,509,502,228,355,999,000,049 starting positions. This is a sufficient length. The true frequency remains open.</p></section>
+</section>
+<footer><a href="census.html">The six possible endings</a><a href="RETURN.md">Room A</a><a href="duo_check.py">Integer checks</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#paired-controls">Receipts</a></footer>
+</main>
+<script>
+'use strict'
+const odd=[[["0","138","lxxr"]],[["0","138","sxsx"],["3","394","xsxs"]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]
+const even=[[["0","138","lxxr"]],[["0","138","lrxx"],["3","394","xxlr"]],[["0","138","xlrx"],["4","650","sxsx"],["11","394","xsxs"],["15","906","xrlx"]],[["16","138","rxxl"],["31","1930","xsxs"],["32","1162","xsxs"],["47","906","lrxx"]],[["16","2186","xsxs"],["47","906","sxsx"],["111","2954","xrlx"],["208","138","xxrl"]],[["367","7050","xsxs"],["623","2954","xxrl"],["720","4234","xlrx"],["976","138","xsxs"]],[["1744","4234","rxxl"],["2671","11146","sxsx"],["2768","12426","xsxs"],["3695","2954","xrlx"]],[["1744","20618","sxsx"],["7791","19338","xsxs"],["11887","2954","rlxx"],["14032","4234","rxxl"]],[["11887","35722","xsxs"],["14032","37002","xsxs"],["28271","2954","rlxx"],["63184","4234","lrxx"]],[["28271","68490","xsxs"],["63184","4234","rxxl"],["93807","2954","rlxx"],["128720","69770","xsxs"]],[["63184","135306","xsxs"],["93807","134026","sxsx"],["355951","2954","xrlx"],["849616","4234","xxlr"]],[["1404527","265098","sxsx"],["2453103","2954","lxxr"],["2946768","4234","lxxr"],["3995344","266378","xsxs"]],[["2453103","2954","lrxx"],["2946768","4234","sxsx"],["15036015","527242","sxsx"],["15529680","528522","xrlx"]],[["2453103","2954","xsxs"],["19230319","1051530","xxrl"],["32306896","1577098","xxrl"],["49084112","528522","sxsx"]],[["153448047","3148682","sxsx"],["166524624","3674250","lxxr"],["220556911","1051530","xrlx"],["233633488","1577098","xsxs"]],[["166524624","3674250","xsxs"],["488992367","5245834","sxsx"],["757427823","1051530","rxxl"],["971830992","7868554","rlxx"]],[["757427823","9440138","xlrx"],["971830992","16257162","rlxx"],["2045572816","7868554","sxsx"],["3978653295","1051530","xsxs"]],[["971830992","33034378","xrlx"],["5052395119","9440138","xsxs"],["5266798288","16257162","xsxs"],["9347362415","26217354","xxlr"]],[["18151700176","66588810","rlxx"],["35331569360","33034378","sxsx"],["43707100783","26217354","xsxs"],["60886969967","59771786","xxlr"]],[["18151700176","133697674","rxxl"],["86871176912","66588810","xsxs"],["198325923439","59771786","xsxs"],["267045400175","126880650","xxrl"]],[["18151700176","267915402","xsxs"],["816801214063","261098378","xsxs"],["842785421008","133697674","rlxx"],["1091679121007","126880650","xxrl"]],[["842785421008","402133130","xlrx"],["1942297048784","133697674","xsxs"],["3290702376559","395316106","xsxs"],["4390214004335","126880650","rlxx"]],[["4390214004335","663751562","sxsx"],["5240831932112","402133130","xxrl"],["8788260515439","126880650","xlrx"],["9638878443216","939004042","sxsx"]],[["26380446559855","126880650","xsxs"],["40425204020944","1475874954","rxxl"],["43972632604271","1200622474","xxlr"],["58017390065360","402133130","xsxs"]],[["40425204020944","3623358602","xsxs"],["184710120959599","1200622474","sxsx"],["251531436553936","1475874954","lrxx"],["255078865137263","3348106122","lxxr"]],[["251531436553936","1475874954","lrxx"],["255078865137263","3348106122","xxrl"],["533006413264592","5770842250","sxsx"],["1099503795269231","7643073418","sxsx"]],[["251531436553936","1475874954","xxrl"],["1377431343396560","10065809546","sxsx"],["2506878678822511","11938040714","xsxs"],["3632778585665135","3348106122","xxrl"]],[["9258730691294928","18655744138","xxrl"],["12639977840406127","20527975306","sxsx"],["13762330318665424","1475874954","sxsx"],["17143577467776623","3348106122","lxxr"]],[["17143577467776623","3348106122","lrxx"],["45287527710258896","53015482506","rlxx"],["63301926219740880","18655744138","sxsx"],["71186772996222575","37707844490","sxsx"]],[["17143577467776623","3348106122","xsxs"],["45287527710258896","121734959242","xlrx"],["89201171505704559","72067582858","xxrl"],["117345121748186832","53015482506","xsxs"]],[["333517903861970640","121734959242","xxrl"],["621748280013682384","259173912714","sxsx"],["665661923809128047","209506536330","xsxs"],["953892299960839791","72067582858","xxlr"]],[["2639360913075664592","396612866186","xlrx"],["3259735309174533743","72067582858","xsxs"],["3792282417682511568","121734959242","xsxs"],["4412656813781380719","346945489802","xxlr"]],[["7251046931503052496","396612866186","xlrx"],["11862732949930440400","946368680074","xsxs"],["13636028850636156527","346945489802","sxsx"],["18247714869063544431","896701303690","lxxr"]],[["18247714869063544431","896701303690","xxrl"],["25697791005212604112","396612866186","xxrl"],["44144535078922155728","1496124493962","sxsx"],["73587947090192199279","1996212931466","sxsx"]],[["165821667458739957359","3095724559242","sxsx"],["173271743594889017040","2595636121738","xxlr"],["239608643753578163823","896701303690","xlrx"],["247058719889727223504","396612866186","sxsx"]],[["534756548932930989679","896701303690","xsxs"],["763567553953594668752","2595636121738","xxlr"],["829904454112283815535","5294747814794","xxlr"],["1058715459132947494608","6993682632842","sxsx"]],[["3124750795388417275600","2595636121738","rlxx"],["3191087695547106422383","5294747814794","xsxs"],["4305342416105828579024","11391729143946","sxsx"],["4371679316264517725807","14090840837002","lrxx"]],[["3124750795388417275600","20187822166154","xxrl"],["4371679316264517725807","14090840837002","sxsx"],["7847117278258062489296","2595636121738","sxsx"],["9094045799134162939503","31683026881418","rxxl"]]]
+const classes=[[14,"12207"],[14,"12335"],[16,"34863"],[16,"6063"],[18,"178095"],[18,"256047"],[20,"341935"],[20,"878639"],[22,"223279"],[22,"3094447"],[24,"9910191"],[24,"10184751"],[26,"37173167"],[26,"50030639"],[28,"142305327"],[28,"12007343"],[30,"179779503"],[30,"1048274991"],[32,"377186351"],[32,"1924609967"],[34,"8903931823"],[34,"6282766383"],[36,"19641350063"],[36,"64264824879"],[38,"158754105391"],[38,"62591023023"],[40,"261833320495"],[40,"1059023435695"],[42,"2845729830831"],[42,"2873173436463"],[44,"4522440878127"],[44,"14390601922479"],[46,"46303882733615"],[46,"60570090289071"],[48,"143060905977903"],[48,"245288043755439"],[50,"811563975665711"],[50,"984159857620911"],[52,"561947392554927"],[52,"1233776440731695"],[54,"12383896414402479"],[54,"16433425183107119"],[56,"41203223133644847"],[56,"23642895482828719"],[58,"68224820897867823"],[58,"140736485794461615"],[60,"176311211954759727"],[60,"897341223192704943"],[62,"1617917163571984303"],[62,"1761578280789174319"],[64,"8102646556126832687"],[64,"9111906943516489647"],[66,"39087866063294511023"],[66,"51913663731187017775"],[68,"79583779841751345199"],[68,"232778678837244802991"],[70,"1007541929933045970863"],[70,"1075707959822067132463"],[72,"3879613059025918978095"],[72,"1745411692881428035503"],[74,"5650500490102035933231"],[74,"9419257227544601507759"],[76,"21225173434718714541999"],[76,"31623516145885084608559"],[78,"219564565715243813517231"],[78,"135515578769017279309871"],[80,"1012922134837344209418159"],[80,"551083829261546058115119"],[82,"559574952481858268903343"],[82,"1004431011617031998629935"],[83,"5235671380268234110101551"],[83,"7653523019497492459513903"],[83,"1164037862289172856256431"],[83,"8417592779976947904493487"]]
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US')
+const pow=e=>1n<<BigInt(e)
+const P=pow(83), X=7699581298329487665230n, cutoff=1650509502228355999000049n
+const first=new Set([6063n,12207n,12335n,34863n,178095n,223279n])
+const integer=v=>/^(0|[1-9][0-9]{0,119})$/.test(v)
+function run(queue,j){
+ const visits=[]
+ for(let i=0;i<queue.length;i++){
+  const row=queue[i].find(z=>BigInt(z[0])===j%pow(2*i))
+  const state=row[2][Number(j>>BigInt(2*i)&3n)]
+  visits.push({at:row[1],step:i+1,state})
+  if(state==='x'||state==='s')return {state,visits}
+ }
+ return {state:'p',visits}
+}
+function evaluate(s){
+ if(s%128n!==47n){
+  for(let i=0n;i<44n;i++)if([14n,27n,46n,91n,110n,123n].includes((s+i)%128n))return {state:'direct',at:i}
+  throw Error('No direct loss.')
+ }
+ const index=s/128n,k=s+31n
+ const l=run(odd,index),r=run(even,index)
+ const late=k%pow(74)===X&&k%pow(77)!==X
+ const state=l.state==='x'||r.state==='x'?'early':late?'late':r.state==='p'?'moving':first.has(s)?'full':'open'
+ return {state,l,r}
+}
+function panel(k,left,path){
+ const head='<div class="panel"><span class="tag">'+(left?'Odd · s + 12':'Even · s + 31')+'</span><h2 class="big">'+fmt(k)+'</h2>'
+ const tags={x:'Lost',s:'Apart',l:'Left',r:'Right'}
+ const nodes=path.visits.map(({at,step,state})=>'<li title="Address '+at+'" class="'+(state==='s'?'divide':state==='x'?'lost':'')+'"><small>Step '+step+'</small><b>'+tags[state]+'</b></li>')
+ const end=path.visits.at(-1)
+ const note=path.state==='p'?'Still moving after 38 steps.':(path.state==='x'?'Lost a pair':'Separated')+' at address '+fmt(BigInt(end.at))+', depth '+(7+end.step)+'.'
+ return head+'<ol class="events">'+nodes.join('')+'</ol><p class="note">'+note+'</p></div>'
+}
+function follow(s){
+ $('startError').textContent='';$('s').removeAttribute('aria-invalid');$('s').value=s
+ const res=evaluate(s)
+ document.querySelectorAll('[data-s]').forEach(el=>el.setAttribute('aria-pressed',BigInt(el.dataset.s)===s))
+ const direct=res.state==='direct'
+ $('tracks').hidden=direct
+ $('tracks').innerHTML=direct?'':panel(s+12n,true,res.l)+panel(s+31n,false,res.r)
+ const result=(cl,h,p)=>{$('answer').className='banner '+cl;$('title').textContent=h;$('why').textContent=p}
+ if(direct)return result('stop','Blocked before either transfer','Offset '+res.at+' gives '+fmt(s+res.at)+', which loses a pair at address 10, depth 7.')
+ if(res.state==='early')return result('stop','A transfer loses a pair','This start cannot give 44 consecutive full counts. One missing pair anywhere is enough to rule it out.')
+ if(res.state==='late'){
+  const after=(s+31n)%pow(76)===X
+  return result('stop','Both pairs separated. The block still fails.','The even allowance loses a pair later at address '+(after?fmt(138n+pow(70)):'138')+', depth '+(after?71:70)+'. The first two paths alone miss this loss.')
+ }
+ if(res.state==='moving')return result('open','Still undecided','The even path has not separated or lost its pair within 38 steps. It remains in the upper bound.')
+ if(res.state==='full')return result('good','All 44 counts are full','The two paths separate. A separate proof checks every place for every allowance in this block.')
+ result('open','Both paths separated','These checks leave this start eligible. Other addresses or later losses could still prevent a full block.')
+}
+function round(t){
+ $('steps').textContent=t;$('round').value=t;$('less').disabled=t===3;$('more').disabled=t===38
+ const all=pow(2*t), evenPass=(all+32n)/12n,shared=(all/16n+8n)/3n
+ $('words').textContent=fmt(all)+' common choices. The odd path passes on '+fmt(all/4n)+', the even path on '+fmt(evenPass)+'.'
+ $('oldD').textContent=fmt((evenPass-4n)/4n);$('newD').textContent=fmt(shared-4n)
+ $('oldJ').textContent=fmt(evenPass/4n);$('newJ').textContent=fmt(shared)
+}
+const choices=[[0n,100000n],[0n,P],[X+pow(74)-31n,1n],[6063n,cutoff]]
+function hits(a,n,e,b){
+ const k=pow(e),gap=(b-a%k+k)%k
+ return gap>=n?0n:1n+(n-gap-1n)/k
+}
+function count(a,n){
+ let raw=0n
+ for(const [e,b] of classes)raw+=hits(a,n,e,BigInt(b))
+ const minus=hits(a,n,74,X-31n)-hits(a,n,77,X-31n)
+ return {raw,minus,kept:raw-minus}
+}
+function present(a,n){
+ $('a').value=a;$('n').value=n;$('longError').textContent=''
+ document.querySelectorAll('[data-case]').forEach(el=>{
+  const pair=choices[+el.dataset.case]
+  el.setAttribute('aria-pressed',pair[0]===a&&pair[1]===n)
+ })
+ const {raw,minus,kept}=count(a,n)
+ $('eligible').textContent=fmt(raw);$('taken').textContent=fmt(minus)
+ $('total').textContent=kept===0n?'No full block starts here':fmt(kept)+' possible start'+(kept===1n?'':'s')+' left'
+ const gap=n-6144n*kept
+ $('comparison').textContent=gap>0n?'The upper bound is below one in 6,144. Multiplying the count by 6,144 leaves a shortfall of '+fmt(gap)+'.':gap===0n?'Exactly one candidate per 6,144 positions in this interval.':'This interval is too short for the strict bound to apply automatically.'
+}
+function show(active){
+ $('record').setAttribute('aria-pressed',active);$('wall').setAttribute('aria-pressed',!active)
+ $('trail').hidden=!active;$('window').hidden=active
+}
+$('single').onsubmit=e=>{
+ e.preventDefault()
+ const s=$('s').value.trim()
+ if(!integer(s)){
+  $('startError').textContent='Use a whole number from zero up to 120 digits, without commas. The previous result stays visible.'
+  $('s').setAttribute('aria-invalid','true');return
+ }
+ follow(BigInt(s))
+}
+$('long').onsubmit=e=>{
+ e.preventDefault()
+ const a=$('a').value.trim(),n=$('n').value.trim()
+ if(!integer(a)||!integer(n)||n==='0'){
+  $('longError').textContent='Use a nonnegative start and a positive length, each up to 120 digits without commas. The previous result stays visible.'
+  return
+ }
+ present(BigInt(a),BigInt(n))
+}
+$('record').onclick=()=>show(true);$('wall').onclick=()=>show(false)
+document.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>follow(BigInt(el.dataset.s)))
+document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>present(...choices[+el.dataset.case]))
+$('round').oninput=e=>round(+e.target.value);$('less').onclick=()=>round(+$('round').value-1);$('more').onclick=()=>round(+$('round').value+1)
+follow(26589047229808068519983n);round(4);present(0n,P)
+</script>
+</body>
+</html>

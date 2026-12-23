@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last integer · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+
+.intro{max-width:81ch}section{margin-top:18px}
+#premises{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#premises article{border:1px solid var(--line);background:var(--white);padding:16px 17px;border-radius:12px}
+#premises article:first-child{background:var(--light)}
+h2{font-size:1.45rem}#premises p{margin-top:8px;font-size:.91rem}
+#premises strong{font:500 clamp(1.37rem,3.3vw,1.95rem)/1.24 Georgia,serif;display:block;color:var(--leaf);margin-top:5px}
+#control{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 19px}
+.group{gap:6px}.group button{min-height:35px;padding:7px 11px}
+#number{font-weight:700}#controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:9px 0 13px}
+#bits{width:100%;padding:0;margin:0;min-width:0;accent-color:var(--leaf);cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+#digits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:10px 0}
+#digits span{display:grid;place-items:center;border-radius:5px;font:600 1.12rem/1 Consolas,monospace;height:34px}
+.known{background:var(--sky);color:var(--blue)}.unknown{background:#f1eee4;color:#766e62}
+.fresh{background:var(--ink);color:#ffdfab;outline:2px solid #de884b}
+#axis{margin:44px 0 31px;position:relative;height:34px;border-radius:4px;background:var(--peach)}
+#band{background:var(--light);height:100%;border-right:1px solid #577970;border-radius:4px 0 0 4px}
+#bound,#low,#high{position:absolute;white-space:nowrap;font-size:.85rem;top:38px;color:var(--muted)}
+#low{left:0}#high{right:0}#bound{transform:translateX(-50%);top:-29px;font-weight:690;color:var(--ink)}
+#marks{position:absolute;inset:0}#marks i{position:absolute;top:6px;height:22px;width:2px;transform:translateX(-50%)}
+#marks .inside{background:var(--leaf)}#marks .out{background:#a04c18}
+#marks .wide{height:46px;width:5px;top:-6px;border-radius:3px}
+#first{font-size:.93rem;font-weight:650;margin-bottom:6px}
+#result{padding:16px 20px;border-radius:12px}
+#result.open{background:var(--sky);color:var(--blue)}
+#result.done{background:var(--ink);color:var(--white)}
+#result h2{font-size:1.67rem}#result p{margin-top:5px;font-size:.94rem}
+#result.done h2{color:#ffdda8}
+#limits{margin-bottom:17px}#limits p{margin-top:7px;font-size:.93rem}
+summary{cursor:pointer;color:var(--leaf);font-weight:660}details{margin:10px 0}
+footer{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:690px){#premises{grid-template-columns:1fr}#premises article{padding:13px}#premises p{margin-top:5px}
+ #control{padding:14px}#controls{gap:9px}#digits{gap:3px}
+ #digits span{height:30px;font-size:1rem}#result{padding:15px}
+ #controls button{padding:8px 10px}#axis{margin-top:40px}main{padding-top:17px}}
+@media(max-width:400px){#controls button{font-size:.82rem;padding:8px}#digits span{font-size:.86rem}#digits{gap:2px}
+ #marks .wide{width:3px}#bound{font-size:.79rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i class="fruit" aria-hidden="true"></i>Clean Peaches · Room A</div><a href="FOURTH.md">Read the proof</a></header>
+<h1>One bit removes the last integer</h1>
+<p class="intro">A missing pair on the route through sample 7 would need a positive integer J that meets two conditions. With fifteen bits, one choice still fits. Press <b>One more</b> to see why this route fails for every width from 28 onward.</p>
+<section id="premises" aria-label="Necessary conditions">
+<article><h2>How big can J be?</h2><strong>1 ≤ J ≤ 46,111</strong>
+<p>The offset has to fit inside its block. That puts an upper bound on J before we read a single digit.</p></article>
+<article><h2>Which digits must J have?</h2><strong><span id="residue"></span> mod <span id="modulus"></span></strong>
+<p>The same address must pass a longer sum. Each extra digit of its correction narrows the possibilities for J.</p></article>
+</section>
+<section id="control">
+<div class="line"><label for="bits">Low bits of J · <span id="number"></span></label>
+<div class="group" role="group" aria-label="Preset digit counts">
+<button data-bit="8">8</button><button data-bit="13">13</button><button data-bit="15" id="record">15</button><button data-bit="16" id="wall">16</button></div></div>
+<div id="controls"><button id="prev">One fewer</button><input type="range" min="1" max="16" value="15" id="bits"><button id="next">One more</button></div>
+<div id="digits" aria-hidden="true"></div>
+<p class="hint">The newest digit is outlined. Dots show digits we have left unread.</p>
+<div id="axis" aria-hidden="true"><div id="band"></div><span id="bound">Limit · 46,111</span><span id="low">0</span><span id="high">65,536</span><div id="marks"></div></div>
+<p id="first"></p>
+<p class="hint">Green is the allowed range. Orange is too large. <span id="scaleNote"></span></p>
+</section>
+<section id="result" aria-live="polite">
+<h2><span id="count"></span> <span id="quantity"></span></h2>
+<p id="remaining"></p><p id="story"></p>
+</section>
+<section id="limits"><h2>Which route does this close?</h2>
+<p>Append m zeros to a positive binary multiplier t. The theorem concerns the second allowance, 2<sup>m</sup>t + 1, for t through 2<sup>m−1</sup>. A genuine loss of distinct 2-adic roots there must use another sample. The <a href="seven.html">earlier 19-bit near miss</a> counted extra checks of the sum. Here we count bits of a different number, J.</p>
+<details><summary>See how the residue is computed</summary>
+<p>Write L = 2<sup>m−2</sup> and t = L + u. Sample 7 requires 0 &lt; 15u &lt; L. The integer in the proof is J = (201601u² + 678226Lu + 6735) / L².</p>
+<p>Using the first 64 odd denominators gives an inverse-square average of <b id="avg"></b> modulo 128. The scaled change from terms 2 through 10 is <b id="slope"></b> modulo 1,024. Together they give correction <b id="correct"></b>.</p>
+<p>Modulo 65,536 the square u² must be <b id="square"></b>, the fourth-order coefficient must be <b id="quartic"></b>, and J must be <b id="final"></b>. This page recomputes these small values offline. The <a href="FOURTH.md">Lean argument</a> explains why the remaining terms cannot change them.</p>
+</details>
+</section>
+<footer><a href="SevenSeed.lean">Loss theorem</a><a href="NoFourth.lean">Contradiction</a><a href="fourth_check.py">Independent checks</a><a href="RETURN.md">Room A</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const pow=n=>1n<<BigInt(n)
+function inv(x,mask){
+ if(!(x&1n))throw Error('expected an odd unit')
+ let z=1n
+ for(let j=0;j<6;j++)z=(z*(2n-x*z))&mask
+ return z
+}
+function constants(){
+ // Sum the inverses of the first 64 odd squares modulo 2^13.
+ let sum=0n
+ for(let j=1n;j<128n;j+=2n)sum+=inv(j*j,8191n)
+ if(sum%64n)throw Error('average is not integral')
+ const avg=(sum/64n)&127n
+ // Keep the 256 multiplier when stripping powers of two from denominators.
+ let slope=0n
+ for(let j=2n;j<=10n;j++){
+   let top=256n*(1n<<j),bot=j**3n*(j-1n)
+   while(!(bot&1n)){bot/=2n;top/=2n}
+   slope+=top*inv(bot,1023n)
+ }
+ slope &= 1023n
+ const c=(8736n-8n*avg-slope)&1023n
+ const mask=65535n,inverse=inv(449n,mask),squared=(-15n*inverse)&mask
+ const fourth=(-77n+161754n*squared+(104570640n-14400n*c)*squared*squared)&mask
+ const target=(678226n*35126n*inverse*squared-449n*fourth)&mask
+ const max=(30n*339113n+201601n)/225n
+ return [avg,slope,c,squared,fourth,target,max].map(Number)
+}
+const [average,slope,c,square,quartic,target,cap]=constants()
+function position(x){return x/65536*100}
+function draw(bit){
+ const step=2**bit,r=target%step
+ const left=r===0?step:r
+ const count=left>cap?0:Math.floor((cap-left)/step)+1
+ $('bits').value=bit;$('number').textContent=bit+' of 16'
+ $('prev').disabled=bit===1;$('next').disabled=bit===16
+ for(const el of document.querySelectorAll('[data-bit]'))el.setAttribute('aria-pressed',String(+el.dataset.bit===bit))
+ $('count').textContent=fmt(count)
+ $('quantity').textContent=count===1?'integer still fits':'integers still fit'
+ $('modulus').textContent=fmt(step);$('residue').textContent=fmt(r)
+ $('remaining').textContent=count>0?(count===1?'Only '+fmt(left)+' fits the ordinary bound.':
+   'The first is '+fmt(left)+'. The last is '+fmt(left+step*(count-1))+'.'):
+   'The smallest positive choice exceeds the limit by '+fmt(left-cap)+'.'
+ $('story').textContent=bit===16?'Sample 7 cannot supply the required split. Other samples have their own tests.':
+   'An integer here only meets the two conditions displayed. It gives no evidence of an actual loss.'
+ $('result').className=count?'open':'done'
+ $('digits').replaceChildren()
+ for(let i=15;i>=0;i--){
+    const box=document.createElement('span')
+    box.textContent=i>=bit?'·':(target>>i)&1
+    box.className=i>=bit?'unknown':i===bit-1?'fresh':'known'
+    $('digits').append(box)
+ }
+ $('band').style.width=position(cap)+'%'
+ $('bound').style.left=position(cap)+'%'
+ $('marks').replaceChildren()
+ const total=65536/step
+ const sample=Math.max(1,Math.ceil(total/128))
+ for(let j=0;j<total;j+=sample){
+   const a=r+j*step,node=document.createElement('i')
+   node.style.left=position(a)+'%';node.className=a>cap?'out':'inside'
+   if(total<=16)node.classList.add('wide')
+   $('marks').append(node)
+ }
+ $('scaleNote').textContent=sample===1?'Every tick is one possible residue representative.':'One tick out of every '+fmt(sample)+' is drawn. The count above is exact.'
+ $('first').textContent=count&&count<=8?Array.from({length:count},(_,j)=>fmt(left+j*step)).join('   ·   '):''
+}
+$('bits').oninput=()=>draw(+$('bits').value)
+$('prev').onclick=()=>draw(+$('bits').value-1)
+$('next').onclick=()=>draw(+$('bits').value+1)
+for(const b of document.querySelectorAll('[data-bit]'))b.onclick=()=>draw(+b.dataset.bit)
+$('avg').textContent=average;$('slope').textContent=slope;$('correct').textContent=c
+$('square').textContent=fmt(square);$('quartic').textContent=fmt(quartic)
+$('final').textContent=fmt(target)
+draw(15)
+</script>
+</body>
+</html>

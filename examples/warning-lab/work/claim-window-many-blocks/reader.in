@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The seventeenth block · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+[hidden]{display:none!important}
+h1{font-size:clamp(2.6rem,4.65vw,3.65rem)}
+.intro{margin:20px 0}
+.intro p{max-width:515px}
+h2{font-size:1.95rem;margin:9px 0}
+h3{font-size:1.4rem;margin-bottom:8px}
+p+p,summary+p{margin-top:9px}
+nav{background:#ebece0;padding:5px;gap:4px;border-radius:13px;border:1px solid var(--line)}
+nav button{flex:1;min-height:42px;border-color:transparent;background:transparent;font-size:.98rem}
+nav button[aria-pressed=true]{background:var(--card);color:#15493b;box-shadow:0 1px 4px #0b30261a;border-color:var(--line)}
+.group{margin:14px 0 5px;display:grid;grid-template-columns:1.12fr 1fr;gap:14px}
+.card{min-width:0}
+.leaf{color:var(--card);background:#103f36;border-color:#103f36}
+.label{color:#436353}
+.leaf .label,.leaf .small{color:#c2d8c8}
+.leaf h2,.leaf .num{color:#ffca98}
+.num{font:400 clamp(2.15rem,4.75vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.tools{margin:14px 0 8px}
+input[type=range]{width:100%;margin:4px 0;accent-color:var(--pine)}
+.box,.note{border-radius:12px;background:#f1f2e7;padding:14px;margin:15px 0;overflow-wrap:anywhere}
+.leaf .box{background:#ffffff12}
+.note{background:#ffebd3;color:#793515}
+.soft{font:.9rem/1.55 system-ui;color:var(--sub)}
+.flex label,label b,summary{font-weight:680}
+.pieces{grid-template-columns:repeat(9,1fr);display:grid;gap:4px;margin:16px 0 12px}
+.pieces span{border-radius:7px;height:47px;border:1px solid #679b7e;display:grid;place-items:center;font-size:.84rem;font-weight:680;background:#cce4cf;color:var(--pine)}
+.pieces .edge{background:#ffbe86;border:1px solid #b95424;color:#853517}
+.pieces span:last-child{background:transparent;border:1px dashed #6e8278}
+.slider{padding:11px 0}
+.pairs{display:flex;gap:7px;flex-wrap:wrap}
+.pairs button{padding:7px;min-width:42px;flex:1}
+.pairs button.red{background:#ffe0b8;border-color:#d58c58;color:#7c3319}
+.pairs button[aria-pressed=true]{outline:2px solid #365942;outline-offset:2px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tally b{display:block;margin-top:7px;font-size:1.25rem}
+.verse{margin:16px 0 8px;color:#ffe0bc;font-weight:630}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.sample{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:12px 0}
+#grid button{height:24px;padding:0;min-height:0;border:1px solid #0d403433;border-radius:4px}
+#grid button:hover{outline:1px solid var(--pine)}
+#grid button[aria-pressed=true]{outline:2px solid #943b1a;outline-offset:1px}
+.ink{border-radius:6px;background:#ffcf99}
+#grid button:first-child{background:#ffb370!important}
+#rank{margin-top:8px}
+details{margin-top:13px}
+summary{cursor:pointer}
+footer{border-top:1px solid var(--line);margin:17px 0;padding-top:13px}
+.graph{display:block;width:100%;margin:14px auto 6px}
+.leaf button{background:#ffddb4;color:#642b13;border:1px solid #ffc890;min-height:40px;margin:10px 0}
+.leaf button:disabled{opacity:1;color:#164637;background:var(--mint);border-color:var(--mint)}
+.leaf button:hover{background:#ffcc91}
+select{max-width:100%}
+#guide{padding:11px 16px;border-radius:10px;background:#edeede;margin:12px 0}
+@media(max-width:900px){.group{grid-template-columns:1fr}.intro p{max-width:720px}.intro{gap:13px}main{padding:12px 16px}}
+@media(max-width:520px){main{padding:10px}.card,details{padding:15px}.brand{font-size:.65rem}header span.small{display:none}nav button{font-size:.82rem;padding:5px 2px}.pairs button{min-width:34px;min-height:35px}.pieces span{font-size:.78rem;height:41px}#grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tools button{padding:7px 10px}.intro{margin:14px 0}.intro p{font-size:.95rem}.group{gap:11px}.num{font-size:2.45rem}}
+</style></head>
+<body><main><header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div><span class="small">Warning bit lab &nbsp; / &nbsp; Offline study</span></header>
+<div class="intro"><h1>The seventeenth block</h1><p>A prediction breaks at 137 swaps. Does the answer change? Try the comparison that failed, then inspect the evidence for the only winning row.</p></div>
+<nav aria-label="Experiments">
+<button data-view="breaks" aria-pressed="true">Break the rule</button>
+<button data-view="all" aria-pressed="false">137 witnesses</button>
+<button data-view="odd" aria-pressed="false">The odd cases</button>
+</nav>
+<p id="guide">Report which runs changed. Allow up to k changes. A row wins if one extra message for “too many” forces the report to use another bit.</p>
+<section id="breaks">
+<div class="group">
+<div class="card"><div class="row"><span class="label">01 &nbsp; Eight per block</span><div class="flex"><button data-d="16">16</button><button data-d="17">17</button></div></div>
+<h2 id="blocksTitle"></h2>
+<div id="blocks" class="pieces" aria-hidden="true"></div>
+<label for="d" class="row"><b>Complete blocks</b><output for="d" id="dLabel"></output></label>
+<input id="d" type="range" min="1" max="17" value="17">
+<p class="small">Every complete block adds eight. The unfinished part adds one. Compare two multipliers that share a low binary ending.</p>
+<hr>
+<div class="row"><b>Choose an ending</b><span class="small" id="word"></span></div>
+<div class="pairs tools" id="classes"></div>
+<p class="small" id="tagNote"></p>
+</div>
+<div class="card leaf" aria-live="polite">
+<span class="label">02 &nbsp; A pair of rows</span>
+<h2 id="fail"></h2>
+<div class="tally"><div><div class="small">Predicted zeros</div><div id="expected" class="num"></div></div><div><div class="small">Measured zeros</div><div id="actual" class="num"></div></div></div>
+<div class="box"><div id="rows"></div><p class="small" id="mul"></p></div>
+<label for="pairStep" class="row"><b>Move along the class</b><span id="atStep"></span></label>
+<input type="range" id="pairStep" min="0" max="15" value="0">
+<p id="meaning" class="verse"></p><p class="small">The comparison measures how two counts differ. A mistake here leaves the original question open.</p>
+</div></div>
+<details><summary>What exactly are we comparing?</summary>
+<p>For x and y, use rows 8x − 1 and 8y − 1. Count all subsets of at most k labeled runs in each row. Multiply the first count by y and the second by x, then take the absolute difference. The reader recomputes those counts with integer arithmetic.</p>
+<p>Use d complete blocks and the smallest power of two W at least d, with W at least two. The selected class is an odd number i from 1 to d. Pick x = i + jW and y = x + W. The prediction is 3 + log₂ W minus the number of trailing zeros in d times the binomial coefficient choosing i − 1 from d − 1.</p>
+<p id="raw" class="box sample"></p>
+</details></section>
+<section id="all" hidden>
+<div class="group"><div class="card"><span class="label">01 &nbsp; Test a witness</span><h2>137 counts end in zeros</h2>
+<p>Each of these rows passes the 274-zero test. Select a square. Darker green means more shared low bits with the rest of the list. Peach marks 275.</p>
+<div id="grid" aria-label="137 candidate witnesses"></div>
+<label class="row" for="node"><b>Witness number</b><output id="wLabel" for="node"></output></label>
+<input id="node" type="range" min="1" max="137" value="2">
+<p id="shared" class="small"></p></div>
+<div class="card leaf" aria-live="polite"><span class="label">02 &nbsp; Keep 273 low digits</span>
+<h2 id="who"></h2>
+<div class="box"><div class="small">Candidate ending in decimal</div><div class="sample" id="ending"></div></div>
+<svg class="graph" viewBox="0 0 390 118" id="bars" role="img" aria-label="Width of this ending and the row bound"></svg>
+<p id="inside"></p><button id="test">Recheck 274 zeros</button>
+<p id="calc" class="small"></p></div></div>
+<details><summary>Why do 137 witnesses cover infinitely many rows?</summary>
+<p>Multiplying the count by 137! gives a degree-137 polynomial with leading coefficient one. The factorial contributes 134 zero bits. The maximum total shared precision at a witness is 135. That leaves 274 + 134 − 135 = 273 bits.</p>
+<p>A new qualifying row with a different ending would force every term contributing to that leading coefficient to be even. It is one. Among the 137 possible endings only 275 fits below the proven row ceiling. Its count is exactly 2²⁷⁴, so that last warning forces bit 275.</p>
+<p id="rawNode" class="box sample"></p></details></section>
+<section id="odd" hidden>
+<div class="row tools"><div class="flex"><label for="k">Odd allowance</label><select id="k"></select></div>
+<div class="flex"><button data-k="3">3</button><button data-k="17">17</button><button data-k="91">91</button><button data-k="123">123</button><button data-k="137">137</button></div></div>
+<div class="group"><div class="card"><span class="label">01 &nbsp; Complete answer</span><h2 id="answer"></h2>
+<p id="half"></p><p class="box" id="why"></p>
+<p class="small" id="earlier"></p></div>
+<div class="card leaf"><span class="label">02 &nbsp; Evidence</span><h2 id="type"></h2><p id="which"></p>
+<div id="how" class="box"></div>
+<p class="small" id="bridge"></p></div></div>
+<details><summary>What if two witnesses are missing?</summary><p>At 91 and 123 swaps the search supplied 89 and 121 witnesses. After removing the known factors, the remaining polynomial has degree at most two. Three checks at indices 0, 1 and 2 pin it down to the precision needed here.</p>
+<p>After completing a square, any missed solution would require an integer square to leave 5 or 7 modulo eight. Squares can only leave 0, 1 or 4. The two missing witnesses do not create new winning rows.</p></details>
+</section>
+<footer class="small">Lean covers all natural run counts for odd allowances through 137. The comparison theorem has its own scope. Neither theorem settles the later odd allowances or all even cases.</footer>
+</main><script>
+'use strict'
+const data=__DATA__, $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v
+const fmt=n=>n.toLocaleString('en-US'), bits=n=>n.toString(2).length
+const v=n=>n?bits(n&-n)-1:Infinity
+const pressed=(attr,index)=>document.querySelectorAll('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===String(index)))
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ pressed('view',b.dataset.view)
+ for(const id of ['breaks','all','odd'])$(id).hidden=id!==b.dataset.view
+}
+function amount(n,k){
+ let c=1n,sum=1n
+ for(let i=1n;i<=BigInt(k)&&i<=n;i++){c=c*(n+1n-i)/i;sum+=c}
+ return sum
+}
+let d=17,tag=1
+function labels(i){
+ tag=i;pressed('i',i)
+ const a=data.classes.find(r=>r[0]===d&&r[1]===i)
+ const [, ,w,charge,extra]=a,z=+$('pairStep').value
+ const x=i+z*w,y=x+w,k=8*d+1
+ const A=amount(BigInt(8*x-1),k),B=amount(BigInt(8*y-1),k)
+ const diff=BigInt(x)*B-BigInt(y)*A
+ const guess=3+Math.log2(w)-charge
+ if(v(diff)!==guess+extra[z])throw Error('pair')
+ set('fail',v(diff)===guess?'The prediction holds':'The prediction breaks')
+ set('expected',guess)
+ set('actual',v(diff))
+ set('rows','Rows '+fmt(8*x-1)+' and '+fmt(8*y-1))
+ set('mul','x = '+x+' and y = '+y+' both leave '+i+' modulo '+w+'.')
+ set('atStep',(z+1)+' of 16')
+ set('meaning',extra[z]?'This pair waits '+extra[z]+' extra bits. Every distinct pair in this class waits at least one extra bit.':'Every distinct pair in this class follows the rule, including pairs beyond the slider.')
+ set('raw','Absolute difference = '+diff)
+}
+function blocks(value){
+ d=value;$('d').value=d
+ pressed('d',d)
+ set('blocksTitle',d+' × 8 + 1 = '+(8*d+1)+' swaps')
+ set('dLabel',d+' of 17')
+ $('blocks').innerHTML=Array.from({length:d},(_,i)=>'<span class="'+(i===16?'edge':'')+'">8</span>').join('')+'<span>+1</span>'
+ const items=data.classes.filter(r=>r[0]===d)
+ set('word','Modulo '+items[0][2])
+ $('classes').replaceChildren()
+ for(const [,i] of items){
+  const b=document.createElement('button');b.dataset.i=i;b.textContent=i
+  b.classList.toggle('red',d===17&&(i===1||i===17))
+  b.onclick=()=>labels(i)
+  $('classes').append(b)
+ }
+ set('tagNote',d===17?'Endings 1 and 17 are late. The other seven stay on time.':'Every displayed ending passes. Sixteen is the last safe block count before the first failure.')
+ labels(1)
+}
+$('d').oninput=e=>blocks(+e.target.value)
+$('pairStep').oninput=()=>labels(tag)
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>blocks(+b.dataset.d))
+blocks(17)
+const info=data.groups.find(g=>g.k===137)
+const list=info.addresses.map(s=>BigInt(s)), low=1n<<273n
+function bar(w,y,name,colour){
+ const size=340*w/273
+ return '<text x="4" y="'+y+'" fill="#eef5e7" font-size="14">'+name+' · '+w+' bits</text><rect x="4" y="'+(y+9)+'" width="340" height="16" rx="3" fill="#ffffff1f"/><rect x="4" y="'+(y+9)+'" width="'+size+'" height="16" rx="3" fill="'+colour+'"/>'
+}
+for(let i=0;i<137;i++){
+ const el=document.createElement('button');el.dataset.n=i
+ el.style.backgroundColor='hsl(152 32% '+(89-(info.cost[i]-127)*6)+'%)'
+ el.title='Witness '+(i+1)+' · '+info.cost[i]+' shared digits'
+ el.setAttribute('aria-label',el.title);el.onclick=()=>witness(i)
+ $('grid').append(el)
+}
+function witness(i){
+ $('node').value=i+1;pressed('n',i)
+ const a=list[i],tail=a%low
+ const sharing=list.map(x=>x===a?0:v(x-a))
+ if(sharing.reduce((a,b)=>a+b)!==info.cost[i])throw Error('cost')
+ set('wLabel',i+1+' / 137')
+ set('shared','The closest other row shares '+Math.max(...sharing)+' low bits. Across the other 136 rows, this one shares '+info.cost[i]+' in total. The largest total is 135.')
+ set('who',tail<BigInt(info.ceiling)?'It fits. Row 275.':'Too large to be a hit')
+ set('ending',tail.toString())
+ $('bars').innerHTML=bar(bits(tail),20,'Ending','#ffb87d')+bar(bits(BigInt(info.ceiling)),79,'Loose upper bound','#9bd2ac')
+ set('inside',tail<BigInt(info.ceiling)?'This is exactly halfway. The warning takes the width from 274 bits to 275.':'Every possible winning row fits under twice the LCM. Even this ending alone exceeds that ceiling.')
+ set('calc','Run a fresh integer calculation in this browser.')
+ set('test','Recheck 274 zeros');$('test').disabled=false
+ set('rawNode','Witness = '+a+'.  Twice the LCM = '+info.ceiling+'.')
+}
+$('node').oninput=e=>witness(+e.target.value-1)
+$('test').onclick=()=>{
+ const a=list[+$('node').value-1],s=amount(a,137),z=v(s)
+ if(z<274)throw Error('count')
+ set('calc','The count has '+fmt(bits(s))+' binary digits and '+z+' trailing zeros. '+(s===(1n<<274n)?'It is precisely 2²⁷⁴.':'It has more than one nonzero bit.'))
+ set('test','Count checked');$('test').disabled=true
+}
+witness(1)
+for(let k=1;k<=137;k+=2)$('k').add(new Option(String(k),String(k)))
+function choose(k){
+ $('k').value=k;pressed('k',k)
+ const line=data.groups.find(g=>g.k===k)
+ set('answer',k===1?'3, 7, 15, 31, …':k===3?'7 and 23':'Only row '+(2*k+1))
+ set('half',k===1?'The count before overflow is n + 1. Every power of two from 4 up gives a winning row.':'At '+(2*k+1)+' runs, the count before overflow is exactly 2 raised to '+(2*k)+'. One more message takes the width to '+(2*k+1)+' bits.')
+ set('why',k===1?'There is no last hit.':k===3?'Row 23 has 2,048 allowed sets. The shared warning takes it from 11 to 12 bits.':'For '+k+' swaps this rules out all later rows, however large.')
+ set('earlier','The result is about the number of labeled runs. The number of swaps is held fixed.')
+ if(line){
+   const miss=k-line.found
+   set('type',miss?'Two missing witnesses':'A full set')
+   set('which',line.found+' witnesses for a degree-'+k+' polynomial. The largest total of common low bits is '+line.v+'.')
+   set('how',2*k+' + '+line.f+' − '+line.v+(miss?' − 16':'')+' = '+line.q+' bits to keep. The upper bound takes '+bits(BigInt(line.ceiling))+' bits.')
+   set('bridge',miss?'The last 16 bits cover the remaining quadratic. See the argument below.':'Only the halfway ending fits. The others cannot be winning row numbers.')
+ }else{
+   set('type',k<=9?'Earlier classification':'Checked row search')
+   set('which',k<=9?'The first warning-bit chapter gives the complete list for this allowance.':'The earlier two-reading procedure was checked again at this allowance.')
+   set('how',k<=9?'The combined Lean theorem imports the original classification.':'A proven divisor bound limits the search. The certified scan returns an empty list of later hits.')
+   set('bridge','All 69 odd allowances from 1 through 137 appear in one combined theorem.')
+ }
+}
+$('k').onchange=e=>choose(+e.target.value)
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>choose(+b.dataset.k))
+choose(137)
+</script></body></html>

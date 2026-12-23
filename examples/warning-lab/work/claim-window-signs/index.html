@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same four bits · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:1100px}h1{font-size:clamp(2.45rem,5.2vw,3.85rem)}
+h2{font-size:1.64rem}h3{font-size:1.25rem}
+.intro p{max-width:450px}.intro{gap:15px;margin:22px 0}
+p+p{margin-top:10px}sup{line-height:0}.green{background:#123d35;color:var(--paper);padding:21px;border-radius:18px}
+.green .small,.green .label{color:#c3dcc9}.green h2{color:var(--paper)}
+small, .small{font-size:.86rem}button{touch-action:manipulation}button:active{transform:translateY(1px)}
+.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.stack>.card:last-child{flex:1}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.note,.mint{border-radius:12px;padding:11px 14px;background:#faebd5;color:#713913;font-size:.94rem}
+.mint{background:#e3eee2;color:#204c3b}.pill{background:#e5efe3;color:#125247;display:inline-block;padding:4px 10px;border-radius:100px;font-size:.81rem;font-weight:680}
+.bar{margin:14px 0 0;border-top:1px solid var(--line);padding:14px 0 0}
+.green .bar{border-color:#487368}.mt{margin-top:14px}.mb{margin-bottom:12px}.just{margin-top:6px}
+.big{font:normal 2.57rem/1.08 Georgia,serif;color:var(--red);letter-spacing:-.038em}
+.warmth{color:#ffbb83}.mono,code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.band button{flex:1;white-space:nowrap}
+.cards{margin:20px 0 16px}
+.stub{border:1px solid #487b68;border-radius:14px;background:#194f42;padding:15px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.stub.other{background:#153f37;border-style:dashed}.number{font:3.9rem/1 Georgia,serif;letter-spacing:-.05em}
+.bits{display:flex;gap:5px;align-items:center}.bits i{height:40px;flex:1;display:grid;place-items:center;background:#285c50;color:#d4ebd8;border-radius:7px;font:600 1.25rem ui-monospace,monospace;max-width:56px}
+.bits .hi{background:#ffbe88;color:#45331d}
+.bits .long{font:600 1.1rem system-ui,sans-serif;max-width:none}
+#nLabel{font-size:clamp(1.28rem,2.6vw,1.94rem);overflow-wrap:anywhere}
+#readout{min-height:63px}.barrel{display:flex;align-items:center;gap:8px;margin:10px 0}
+#compare{display:flex;flex-direction:column;justify-content:space-between}
+.nub{display:inline-block;width:11px;height:11px;border-radius:50%;background:#c7e6bf}
+.nub.no{background:#67877d}
+.status{display:flex;gap:8px;align-items:center;font-size:.89rem}
+#amount{font-size:.82rem}
+details{margin-top:14px}details details{padding:12px 14px}details p{margin-top:10px}
+summary{cursor:pointer;font-weight:650}
+.matrix{display:grid;gap:7px 5px;grid-template-columns:52px repeat(10,minmax(0,1fr));align-items:center}
+.matrix button{padding:0;min-height:32px;background:#245d50;border:1px solid #618b7d;color:white;font:600 .86rem ui-monospace,monospace}
+.matrix button[aria-pressed=true]{background:#fdb884;border-color:#ffc796;color:#41280c}
+.matrix button.ending{font-size:.88rem;background:none;border-color:transparent;min-height:23px;color:#d0e9db}
+.matrix button.ending[aria-pressed=true]{color:#ffbe88;border:1px solid #ffbe88;background:#194f42}
+.light{display:grid;place-items:center;height:23px;border-radius:4px}
+.light:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#2c614e;box-shadow:0 0 0 1px #548576}
+.light.lit:before{background:#bee4c1;box-shadow:0 0 5px #9ca95e77}
+.light.off:before{opacity:.15}.light.chosen{background:#285a4a}.light.chosen.lit:before{background:#ffb576}
+.light.partner{background:#26584c}.legend{margin-bottom:13px;gap:15px;font-size:.82rem}
+input[type=number]{font:inherit;border-radius:9px;color:var(--ink);border:1px solid #a3b8aa;padding:5px 8px;width:7em}input[type=range]{accent-color:var(--pine);width:100%;margin:7px 0;min-height:21px;cursor:pointer}
+#lampPage .split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#matrix{margin-top:15px}.meter{font:600 1rem ui-monospace,monospace;color:#6b3f22;background:#fbeeda;padding:9px 12px;border-radius:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;letter-spacing:.08em}
+#certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+#certs button{padding:7px 2px;color:#edffef;border:1px solid #477663;background:#1d5145;border-radius:10px;font:500 1rem Georgia,serif;min-height:48px}
+#certs button span{font:.8rem ui-monospace,monospace;color:#bbdaca;display:block;margin-top:4px}
+#certs button[aria-pressed=true],#certs button:hover{background:#ffbf8b;color:#462a17;border-color:#ffdeac}
+#certs button[aria-pressed=true] span,#certs button:hover span{color:#632c11}
+#graph{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:end;min-height:155px;margin-top:12px}
+#graph button{font-size:.72rem;padding:7px 1px;font-weight:550;border-radius:6px;background:#faf9f1}
+#graph button[aria-pressed=true]{background:#ffdfb9;border-color:#e4844b;color:#703509}
+#graph b{display:block;margin-bottom:3px;font:normal 1.3rem Georgia,serif}
+#graph i{display:block;border-radius:3px;background:#41866e;width:54%;margin:6px auto 9px}
+#graph i.empty{background:#df762e;min-height:3px}
+#formula{font:1.43rem/1.3 Georgia,serif;background:#eef2e2;border-radius:11px;padding:11px 13px}
+footer{margin:19px 0 0;border-top:1px solid var(--line);padding-top:10px;color:var(--sub);font-size:.83rem}
+@media(max-width:987px){.intro p{max-width:none}#lampPage .split,.split{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.green{padding:15px}#graph button{font-size:.66rem}}
+@media(max-width:860px){main{padding:10px 14px 28px}#lampPage .split,.split{grid-template-columns:minmax(0,1fr);gap:12px}.stack{gap:12px}.intro{gap:9px;margin:15px 0}nav{width:100%;gap:5px}nav button{flex:1;white-space:nowrap;padding:6px 5px}.number{font-size:3.2rem}#readout{min-height:0}}
+@media(max-width:490px){.green,.card,details{padding:13px}main{padding:10px}.band button,nav button{font-size:.81rem;padding:6px 7px}.band{gap:4px}.stub{padding:12px 9px}.stub .label{font-size:.625rem;letter-spacing:.07em}.bits{gap:3px}
+#certs{grid-template-columns:repeat(3,minmax(0,1fr))}#graph button{font-size:.57rem}#graph{gap:2px}.matrix{grid-template-columns:40px repeat(10,minmax(0,1fr));gap:4px 3px}.matrix button{font-size:.73rem}
+h1{font-size:2.32rem}.intro p{font-size:.96rem}.pair{gap:8px}.brand{font-size:.67rem}}
+@media(max-width:365px){main{padding:8px}.green,.card,details{padding:10px}.stub{padding:8px 6px}.status{font-size:.79rem}.band button,nav button{font-size:.75rem;padding:5px}.matrix{gap:3px 2px}.matrix button{font-size:.69rem}#graph{gap:1px}#graph button{font-size:.52rem}}
+</style></head><body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div>
+<nav aria-label="Experiments"><button id="s0">01 &nbsp; One bit</button><button id="s1">02 &nbsp; Ten lamps</button><button id="s2">03 &nbsp; 17 checks</button></nav></header>
+<section id="one">
+<div class="intro"><h1>The same four bits</h1><p>At 16 swaps the warning costs another bit at 33 runs. If it happens again with a prime power as the exponent, can you tell the two rows apart?</p></div>
+<div class="split">
+<div class="stack">
+<div class="green" id="compare">
+<div class="row"><h2>Two possible rows</h2><span class="pill">At most one more</span></div>
+<div class="pair cards">
+<div class="stub"><span class="label">First hit</span><div class="number">33</div>
+<div class="status"><i class="nub"></i>Proved to exist</div><div class="bits" id="old"></div></div>
+<div class="stub other"><span class="label">Any later hit*</span><div class="number warmth">?</div>
+<div class="status"><i class="nub no"></i>Still open</div><div class="bits" id="new"></div></div>
+</div>
+<div class="small" id="label"></div>
+<p class="small just">* Here the number of legal messages is 2<sup>b</sup>, where b = p<sup>a</sup>, p is prime and a ≥ 1. The known exponent is 32 = 2<sup>5</sup>.</p>
+</div>
+<div class="card"><div class="label">Choose what the reader sees</div>
+<div class="band"><button id="low">Last four bits</button><button id="div">Divisible by 3?</button><button id="odd">Mod 6,435</button></div>
+<p class="mint" id="readout" aria-live="polite"></p>
+<p class="small mt">This reader is promised a hit in this family. Without that promise, the same reading can occur on losing rows.</p></div>
+</div>
+<div class="card">
+<div class="row"><h2>Make an imitation</h2><span class="pill">Exact count</span></div>
+<p class="mt">Choose a candidate prime base. The constructed row matches three readings a later hit would have to give. See what happens when you count every legal message.</p>
+<div class="band" id="builds"></div>
+<div class="label">Constructed number of runs n</div>
+<div class="big just" id="nLabel"></div><p class="small just" id="make"></p>
+<div class="bar">
+<div class="row"><span>Last four bits</span><b class="mono">0001</b></div>
+<div class="row just"><span id="modulus"></span><b class="mono">1</b></div>
+<div class="row just"><span>Factors of two in n − 33</span><b class="mono">36</b></div>
+</div>
+<p class="note mt" id="reason"></p>
+<button id="reveal" class="mt primary" aria-expanded="false">Count the messages</button>
+<div id="exact" hidden><p class="mt small" id="width"></p><p class="mono just" id="amount"></p></div>
+</div>
+</div>
+<details><summary>What does the bit buy us?</summary><p>A fixed-width message names any subset of up to 16 changes among n labeled runs. All larger subsets share one warning. A hit occurs when n &gt; 16 and the allowed count is a power of two.</p>
+<p>Every later hit in the prime-power family leaves 1 modulo 205,920p. That forces a remainder of 1 on division by 3. The known row 33 leaves 0. One bit therefore suffices to distinguish the two. Zero bits would suffice exactly if 33 is the only hit in this family.</p>
+<p>At most one later hit can have each four-bit ending. The new proof leaves only 0001. Exponents with several distinct prime factors are outside this conclusion.</p>
+<p class="small">Lean · OneEnding.lean · signature, no_second, identifies, exact_bit_cost</p></details>
+</section><section id="lampPage" hidden>
+<div class="intro"><h1>Which lights matter?</h1><p>Each row is one possible binary ending. Each column asks one yes-or-no question about a nearby number. Switch off lamps and see which endings become indistinguishable.</p></div>
+<div class="split">
+<div class="green">
+<div class="row"><h2>16 endings</h2><span class="pill" id="nLights"></span></div>
+<p class="small just">Toggle a column, or select an ending at the left.</p>
+<div class="matrix" id="matrix" aria-label="Columns read neighboring numbers. Rows name binary endings."></div>
+<div class="legend mt"><span><i class="nub"></i> Yes</span><span><i class="nub no"></i> No</span><span class="warmth">Peach shows yes on the selected row.</span></div>
+</div>
+<div class="stack">
+<div class="card"><div class="row"><h2 id="nWord"></h2><span class="pill">15 available</span></div>
+<div class="band"><button id="full">All 10</button><button id="best">Keep 5</button><button id="loss">Only 4</button></div>
+<p class="label">Chosen ending &nbsp; / &nbsp; visible word</p>
+<div class="meter just"><strong id="sel"></strong><span id="shown"></span></div>
+<p id="twins" class="mt"></p>
+<p id="how" class="note mt"></p></div>
+<div class="card"><div class="row"><h2>Read from the other side</h2><span class="pill" id="what"></span></div>
+<p class="small mt">For a hit with odd exponent b, the same lights can be read from the remainder of n on division by 6,435. This panel always uses all ten.</p>
+<div class="row mt"><label for="r">Remainder</label><input type="number" min="0" max="6434" value="7" id="r"></div>
+<div class="band"><button data-r="1">1</button><button data-r="7">7</button><button data-r="0">0</button><button data-r="420">420</button></div>
+<div id="shadows" class="mint"></div>
+<div class="band"><button data-private="-1">Hide bit</button><button data-private="0">First bit 0</button><button data-private="1">First bit 1</button></div>
+<p class="small">The first bit is the leftmost of the four. It resolves the sole tie in this test. Both tied readings are possible in the table. Neither has been shown to come from a hit.</p>
+</div>
+</div></div>
+<details><summary>What does each lamp measure?</summary>
+<p>The columns read n + 1, n, n − 2, …, n − 16. For each, strip powers of two from the positive number. Turn the lamp on if what remains is 3 or 5 modulo 8. The proof gives the low bits needed for this calculation at any later hit. The second reader takes the greatest common divisor with 6,435 and asks the same question of that odd divisor.</p>
+<p>The two readers must agree at any 16-swap hit whose exponent b is odd. All 10 lamps leave one tie. Five fixed lamps preserve every distinction they make, and no four suffice. This minimum concerns a fixed choice of lamps on the 16-row table.</p>
+<p class="small">Lean · TenReadings, ReadingPrice and FiveLamps. Direct enumeration of 102,960 pairs gives 206 compatible readings at 186 remainders.</p></details>
+</section>
+<section id="proofs" hidden>
+<div class="intro"><h1>17 missing answers</h1><p>A power of two needs a particular remainder. What if no count anywhere in a complete period has that remainder?</p></div>
+<div class="split">
+<div class="stack">
+<div class="green"><div class="row"><h2>20 exponent classes</h2><span class="pill">17 certificates</span></div>
+<p class="small mt">Each tile is one family of exponents b = p<sup>a</sup>. Select one. The upper number is p and the lower line is the rule for a, with m any nonnegative integer.</p>
+<div id="certs"></div>
+<p class="small bar">Different classes sometimes need the very same check. Three checks are reused.</p>
+</div>
+<div class="card"><h2>Why a whole period works</h2>
+<p class="mt">Each modulus here is a prime q larger than 16. The count at n and the count at n + q always have the same remainder. A missing answer in one period rules out every row.</p>
+<p class="small mt">Lean uses a short polynomial identity. This page takes the longer route and counts directly using Pascal’s rule.</p></div>
+</div>
+<div class="card">
+<div class="label">Selected class</div>
+<div id="formula" class="mt"></div>
+<div class="row mt"><label for="m">Step m</label><span id="step" class="pill"></span></div>
+<input type="range" min="0" max="150" value="0" id="m">
+<p id="required"></p>
+<div id="graph"></div>
+<p class="small just">Each bar counts rows with that remainder. Select a bar to find the first example, if one exists.</p>
+<div class="note mt" id="none"></div>
+<p id="proofstep" class="mt"></p>
+<p class="small mt" id="certUse"></p>
+</div>
+</div>
+<details><summary>How do these checks fit into the theorem?</summary>
+<p>The earlier size bound handles small exponents after row 33. These tables settle prime bases 2, 3, 5, 7, 11, 13 and 8,191. Other steps in the proof compare adjacent factors, use two digits at a prime and apply the ten lamps. The only surviving shape has ending 0001. It may still be empty.</p>
+<p>For each listed prime q and target z, the checker uses the integer polynomial F for 16! times the difference between the count and z. It follows powers of X modulo F. A final identity would give 0 = 1 at a common root of F and X<sup>q</sup> − X. Every residue satisfies the latter equation.</p>
+<p class="small">Lean · ListEquation, NoRoot, Repeated and Base files. These checks concern the listed families. The full classification of exponents with multiple distinct prime factors remains open.</p></details>
+</section>
+<footer>Claim Window &nbsp;·&nbsp; The same four bits &nbsp;·&nbsp; Offline study &nbsp;·&nbsp; 23 December 2026<br>For k = 16, the allowed count is S(n) = 1 + n + choose(n, 2) + … + choose(n, 16). A separate overflow answer adds a bit exactly when n &gt; 16 and S(n) is a power of two.</footer>
+</main>
+<script>
+'use strict'
+const data={"seeds":[89119522832,68719476769,34993570882,32599907459,81211570436,55969479173,2881672198,12214003719,79081361416,104332517385,101161025546,88915935243,68627922956,86324936717,33640153102,22279618575],"words":[104,102,534,307,523,921,293,204,146,614,841,819,932,409,208,204],"lists":[[345,361,448,601,853,1006,1186,1335,1786,1996,2325,2776,2955,2986,3540,3766,3976,4756,5386,5790,5971,6211],[1,17,422,4014,4224,5589],[233,482,707,1487,1697,2477,2687,3323,3467,3677,4457,4682,5267,6332],[3,6033],[499,709,1489,1699,2479,2689,3469,4099,4684,4924,5483,5509,5749,6154,6334],[5,185,995,1985,2975,6035],[6,141,396,760,1446,1581,1716,2667,3021,3195,3291,3606,4011,4596,4866,5001,5502,5586,5616,5991,6051,6306],[7,15,420,592,862,997,1582,1987,2227,2302,2437,2572,3052,3877,4012,4147,4657,5452,5722,6037],[8,59,143,1049,1448,1718,2033,2039,2438,2669,3023,3197,3254,3293,3428,3782,4013,4418,4733,4868,5003,5504,6308],[9,414,729,864,999,1794,2184,2304,2439,2574,3399,3879,4149,4464,4869,5454,5724,5859,6031],[10,835,949,1585,3784,4476,5620],[11,416,3476,4466,5456,6266],[12,402,792,3915,4872],[13,418],[119,673,1184,1769,1808,1994,2774,2953,2984,3764,3974,4754,4964,5744,5788,5969,6218],[7,15,420,592,862,997,1582,1987,2227,2302,2437,2572,3052,3877,4012,4147,4657,5452,5722,6037]],"best":[535,563,570,614,618,626,632,659,716,790,818,844,868,964],"pairs":[[1,2,1,0,[1]],[6,7,6,31,[6,141,1446,1581,2667,3021,3291,3606,4011,4596,4866,5001,5502,5586,5991,6051,6306]],[9,10,9,17,[9,414,729,864,999,2304,2439,3879,4149,4464,4869,5454,5724,5859]],[11,12,11,31,[11,3476,4466,5456]],[14,15,14,8191,[119,1184,1769,1994,2774,2984,3764,3974,4754,4964,5744,5969]],[15,16,15,5461,[15,420]],[77,2,13,19,[418]]],"second":[{"p":17,"c":1,"target":155,"mod":289,"seen":[2,2]},{"p":17,"c":9,"target":155,"mod":289,"seen":[223,87]},{"p":19,"c":1,"target":116,"mod":361,"seen":[2,135]},{"p":19,"c":77,"target":116,"mod":361,"seen":[211,344]},{"p":31,"c":1,"target":374,"mod":961,"seen":[2,839]},{"p":31,"c":6,"target":374,"mod":961,"seen":[64,715]},{"p":31,"c":11,"target":374,"mod":961,"seen":[126,33]},{"p":43,"c":1,"target":303,"mod":1849,"seen":[2,1507,733,389,1593,1249,475,131]},{"p":43,"c":15,"target":303,"mod":1849,"seen":[1335,2,1163,1679,1722,389,1550,217]},{"p":127,"c":1,"target":4574,"mod":16129,"seen":[2,12194]},{"p":127,"c":15,"target":4574,"mod":16129,"seen":[510,11559]}],"plans":[{"p":2,"A":8,"L":10,"i":0,"q":7937,"d":3968,"z":2394,"used":5027},{"p":2,"A":8,"L":10,"i":1,"q":353,"d":88,"z":217,"used":222},{"p":2,"A":8,"L":10,"i":2,"q":7937,"d":3968,"z":5379,"used":5027},{"p":2,"A":8,"L":10,"i":3,"q":7937,"d":3968,"z":3276,"used":5027},{"p":2,"A":8,"L":10,"i":4,"q":353,"d":88,"z":337,"used":222},{"p":2,"A":8,"L":10,"i":5,"q":7937,"d":3968,"z":2394,"used":5027},{"p":2,"A":8,"L":10,"i":6,"q":1409,"d":704,"z":544,"used":884},{"p":2,"A":8,"L":10,"i":7,"q":7937,"d":3968,"z":5379,"used":5027},{"p":2,"A":8,"L":10,"i":8,"q":7937,"d":3968,"z":3276,"used":5027},{"p":2,"A":8,"L":10,"i":9,"q":2729,"d":1364,"z":998,"used":1746},{"p":3,"A":5,"L":4,"i":0,"q":541,"d":540,"z":332,"used":342},{"p":3,"A":5,"L":4,"i":1,"q":541,"d":540,"z":46,"used":342},{"p":3,"A":5,"L":4,"i":2,"q":331,"d":30,"z":207,"used":208},{"p":3,"A":5,"L":4,"i":3,"q":331,"d":30,"z":267,"used":208},{"p":5,"A":4,"L":1,"i":0,"q":101,"d":100,"z":10,"used":60},{"p":7,"A":4,"L":2,"i":0,"q":197,"d":196,"z":183,"used":126},{"p":7,"A":4,"L":2,"i":1,"q":3137,"d":784,"z":1613,"used":1987},{"p":11,"A":3,"L":1,"i":0,"q":3631,"d":605,"z":2102,"used":2270},{"p":13,"A":3,"L":1,"i":0,"q":35153,"d":4394,"z":35152,"used":22286},{"p":8191,"A":1,"L":1,"i":0,"q":573371,"d":573370,"z":563303,"used":362277}]}, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US')
+const text=(id,t)=>$(id).textContent=t,press=(e,v)=>e.setAttribute('aria-pressed',String(v))
+const node=(tag,t='',cls='')=>{const el=document.createElement(tag);el.textContent=t;el.className=cls;return el}
+function button(t,fn){const b=node('button',t);b.onclick=fn;return b}
+function row(n){
+ let term=1n,sum=1n
+ for(let j=1n;j<=16n;j++){term=term*(n+1n-j)/j; sum+=term}
+ return sum
+}
+function choose(k){
+ for(const m of ['low','div','odd'])press($(m),m===k)
+ for(const side of ['old','new']){
+  let value=k==='low'?'0001':k==='div'?(side==='old'?'Yes':'No'):(side==='old'?'33':'1')
+  $(side).replaceChildren(...(k==='low'?[...value].map(c=>node('i',c,c==='1'?'hi':'')):[node('i',value,'long'+(side==='new'?' hi':''))]))
+ }
+ text('label',k==='low'?'Last four bits of n':k==='div'?'Does 3 divide n?':'Remainder of n modulo 6,435')
+ text('readout',k==='low'?'Same ending. These four bits cannot tell the known hit from the only kind of later hit still possible here.':k==='div'?'One bit separates them. Yes means 33. No would identify the only possible later hit, if it exists.':'33 and 1 differ. Now try Divisible by 3? to keep just enough of that distinction.')
+}
+for(let k of ['low','div','odd'])$(k).onclick=()=>choose(k)
+function build(p,t){
+ const n=33n+(1n<<36n)*BigInt(t),v=205920*p
+ if(n%BigInt(v)!==1n||n%16n!==1n||t%2===0)throw Error('imitation')
+ for(let b of $('builds').children)press(b,+b.dataset.p===p)
+ text('nLabel',fmt(n));$('make').innerHTML='33 + 2<sup>36</sup> × '+fmt(t)
+ text('modulus','Remainder modulo '+fmt(v))
+ const s=row(n),bits=s.toString(2),ones=bits.split('1').length-1
+ text('width',fmt(bits.length)+' bits in the count. Adding the warning leaves the width at '+fmt((s+1n).toString(2).length)+' bits.')
+ text('amount',fmt(s))
+ $('exact').hidden=true
+ function status(){
+  const on=!$('exact').hidden
+  $('reveal').setAttribute('aria-expanded',String(on))
+  text('reveal',on?'Hide the count':'Count the messages')
+  text('reason',on?'The count has '+fmt(ones)+' ones in binary. A power of two has exactly one. This row fails.':'All three readings agree. Does that earn a hit?')
+ }
+ status();$('reveal').onclick=()=>{$('exact').hidden=!$('exact').hidden;status()}
+}
+for(let [p,t] of [[23,20443],[29,226363],[37,367933],[41,33313]]){
+ const e=button('p = '+p,()=>build(p,t));e.dataset.p=p;$('builds').append(e)
+}
+choose('low');build(23,20443)
+const js=[-1,0,2,4,6,8,10,12,14,16]
+const binary=(v,k=4)=>v.toString(2).padStart(k,'0')
+let mask=1023,pick=7,priv=-1
+const col=[],stamp=[],line=[]
+$('matrix').append(node('span','n','small'))
+for(let i=0;i<10;i++){
+ const label=['+1','0','−2','−4','−6','−8','−10','−12','−14','−16'][i]
+ const b=button(label,()=>lamps(mask^(512>>i)))
+ b.title='Toggle comparison at n '+label
+ b.setAttribute('aria-label',b.title)
+ col.push(b);$('matrix').append(b)
+}
+for(let s=0;s<16;s++){
+ const head=button(binary(s),()=>{pick=s;lamps(mask)})
+ head.className='ending';head.title='Select ending '+binary(s)
+ stamp.push(head);$('matrix').append(head)
+ const list=[]
+ for(let i=0;i<10;i++){
+   const l=node('span','','light')
+   l.title=binary(s)+' · '+(data.words[s]&(512>>i)?'yes':'no')
+   list.push(l);$('matrix').append(l)
+ }
+ line.push(list)
+}
+function lamps(m){
+ mask=m
+ const n=binary(m,10).split('1').length-1
+ text('nLights',n+' of 10 on')
+ const codes=data.words.map(w=>w&mask)
+ const matches=[]
+ col.forEach((b,i)=>press(b,!!(mask&(512>>i))))
+ for(let s=0;s<16;s++){
+  press(stamp[s],s===pick)
+  const hit=codes[s]===codes[pick]
+  if(hit)matches.push(binary(s))
+  line[s].forEach((l,i)=>{
+    const bit=512>>i
+    l.className='light'+(data.words[s]&bit?' lit':'')+(mask&bit?'':' off')+(pick===s?' chosen':hit?' partner':'')
+  })
+ }
+ const total=new Set(codes).size
+ text('nWord',total+' distinct words')
+ text('sel',binary(pick))
+ text('shown',Array.from({length:10},(_,i)=>mask&(512>>i)?String(+!!(codes[pick]&(512>>i))):'·').join(''))
+ text('twins',matches.length===1?'Only this ending gives the selected word.':'This reading fits '+matches.join(', ')+'.')
+ text('how',total===15?(n===5?'Five lamps preserve all 15 readings. This is one of 14 choices that work with five.':'One tie survives every lamp. Compare 0111 and 1111. Try keeping only five lamps.'):'This selection merges '+(15-total)+' more distinctions. Four fixed lamps can never preserve all 15 readings.')
+ for(let [k,v] of [['full',1023],['best',964],['loss',960]])press($(k),v===mask)
+}
+$('full').onclick=()=>lamps(1023);$('best').onclick=()=>lamps(964);$('loss').onclick=()=>lamps(960)
+function gcd(x,y){while(y){[x,y]=[y,x%y]}return x}
+function compare(){
+ const r=$('r').valueAsNumber
+ for(const b of document.querySelectorAll('[data-r]'))press(b,+b.dataset.r===r)
+ for(const b of document.querySelectorAll('[data-private]'))press(b,+b.dataset.private===priv)
+ if(!$('r').validity.valid||!Number.isInteger(r)){text('what','—');text('shadows','Choose a whole number from 0 to 6,434.');return}
+ const code=js.reduce((w,j)=>2*w+Number([3,5].includes(gcd(6435+r-j,6435)%8)),0)
+ const hits=[]
+ data.words.forEach((v,s)=>{if(v===code&&(priv<0||(s>>3)===priv))hits.push(binary(s))})
+ text('what',binary(code,10))
+ text('shadows',hits.length?'Compatible endings · '+hits.join(' and '):'No ending passes these readings.')
+}
+$('r').oninput=compare
+for(const b of document.querySelectorAll('[data-r]'))b.onclick=()=>{$('r').value=b.dataset.r;compare()}
+for(const b of document.querySelectorAll('[data-private]'))b.onclick=()=>{priv=+b.dataset.private;compare()}
+lamps(1023);compare()
+let active=19,q0=-1,counts=null,first=null
+function modpow(p,a,d){
+ let x=1n,b=BigInt(p),m=BigInt(d)
+ for(let i=0;i<a;i++)x=x*b%m
+ return Number(x)
+}
+function compute(){
+ const {p,A,L,i,q,d,z,used}=data.plans[active]
+ const step=+$('m').value,a=A+i+L*step
+ const exp=modpow(p,a,d),target=modpow(2,exp,q)
+ if(target!==z)throw Error('exponent')
+ text('step','m = '+step)
+ $('formula').innerHTML='b = '+fmt(p)+'<sup>'+a+'</sup> &nbsp; · &nbsp; q = '+fmt(q)
+ text('required','The required remainder of 2ᵇ modulo '+fmt(q)+' is '+fmt(target)+'.')
+ if(q0!==q){
+   counts=new Uint32Array(q);first=new Int32Array(q);first.fill(-1)
+   const row=Array(17).fill(1)
+   for(let n=0;n<q;n++){
+     const v=row[16]
+     if(counts[v]===0)first[v]=n
+     counts[v]++
+     for(let j=16;j>0;j--)row[j]=(row[j]+row[j-1])%q
+   }
+   q0=q
+   let seen=0
+   for(const c of counts)if(c)seen++
+   if(seen!==used)throw Error("coverage")
+ }
+ if(counts[z]!==0)throw Error('missing value appeared')
+ const values=Array.from({length:7},(_,i)=>(q+z-3+i)%q)
+ const peak=Math.max(...values.map(j=>counts[j]),1)
+ function focus(j){
+  for(const b of $('graph').children)press(b,+b.dataset.target===j)
+  text('none',counts[j]?'Remainder '+fmt(j)+' appears first at row '+fmt(first[j])+'. '+(j===target?'':'This is a neighboring value.'):'No row gives '+fmt(j)+' in a full period.'+(j===target?' This rules out the whole exponent class.':' The required value is '+fmt(target)+'.'))
+ }
+ $('graph').replaceChildren()
+ for(const j of values){
+  const btn=button('',()=>focus(j))
+  btn.dataset.target=j
+  const bar=node('i','',''+(counts[j]?'':'empty'))
+  bar.style.height=counts[j]?(counts[j]*78/peak)+'px':'3px'
+  btn.append(node('b',String(counts[j])),bar,node('span',String(j)))
+  btn.setAttribute('aria-label','Remainder '+j+' occurs on '+counts[j]+' rows')
+  $('graph').append(btn)
+ }
+ focus(z)
+ text('proofstep','The count takes '+fmt(used)+' distinct values modulo '+fmt(q)+'. Try moving m. The power’s exponent changes while its remainder stays fixed.')
+ const copies=data.plans.filter(b=>b.q===q&&b.z===z).length
+ text('certUse','Exponent modulo '+fmt(d)+' = '+fmt(exp)+'. This certificate covers '+copies+(copies===1?' class.':' classes.'))
+}
+function select(i){
+ active=i
+ for(const b of $('certs').children)press(b,+b.dataset.i===i)
+ compute()
+}
+for(const [i,item] of data.plans.entries()){
+ const b=button(fmt(item.p),()=>select(i))
+ const rule=item.A+item.i+' + '+(item.L===1?'':item.L)+'m'
+ b.append(node('span',rule))
+ b.dataset.i=i;b.title='Prime base '+fmt(item.p)+', a = '+rule
+ $('certs').append(b)
+}
+$('m').oninput=compute
+const pages=['one','lampPage','proofs'],tags=['one','lamps','proofs']
+function page(){
+ const tab=Math.max(0,tags.indexOf(location.hash.slice(1)))
+ pages.forEach((id,i)=>{$(id).hidden=tab!==i;press($('s'+i),i===tab)})
+ if(tab===2)select(active)
+ window.scrollTo(0,0)
+}
+tags.forEach((tag,i)=>{$('s'+i).onclick=()=>{location.hash=tag}})
+window.addEventListener('hashchange',page);page()
+</script>
+</body></html>

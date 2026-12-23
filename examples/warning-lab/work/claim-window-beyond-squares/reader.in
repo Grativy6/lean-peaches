@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond every fixed multiple of k² · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+body{background:linear-gradient(180deg,#f2f3e3 0,#fbf6ef 390px);min-height:100vh}
+main{max-width:1080px}
+header{padding:6px 0 14px}
+nav{background:#e4eada;border-radius:15px;padding:4px;gap:2px}
+nav button{border:none;background:transparent;padding:8px 14px}
+nav button[aria-pressed=true]{box-shadow:0 2px 4px #0938281f}
+h1{font-size:clamp(2.5rem,4.7vw,3.35rem)}
+h2{font-size:1.62rem}
+h3{font-size:1.32rem}
+.intro{margin:25px 0 21px;align-items:end;gap:14px}
+.intro p{max-width:428px;font-size:.97rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px}
+.card{min-width:0;padding:20px 22px}
+.dark{background:#133d36;color:var(--paper);border-color:#123730}
+.dark button{background:#29564b;color:var(--paper);border-color:#507567}
+.dark button[aria-pressed=true]{background:var(--peach);border-color:var(--peach);color:#4e290e}
+.dark button:hover{border-color:var(--peach)}
+.dark .label,.dark .small{color:#c8dfcf}
+.hero{font:400 2.35rem/1.12 Georgia,serif;letter-spacing:-.025em}
+.note{background:var(--soft);padding:13px 15px;border-radius:11px;margin:15px 0 0}
+.note p,.note .small{margin-top:6px}
+.note p{font-size:.94rem}
+.label{margin-bottom:7px}
+.bodycopy{font-size:.94rem;margin:9px 0 10px}
+.picks{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.picks button{padding:7px 11px;min-height:36px}
+.precise{overflow-wrap:anywhere;word-break:break-all;display:block;font:400 .85rem/1.5 ui-monospace,monospace}
+sup{font-size:.64em;line-height:0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:675}
+details p{margin-top:10px;max-width:940px}
+footer{padding-top:17px;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.steps{margin-top:14px}
+.steps .grid{grid-template-columns:1fr 1fr 1fr}
+.steps .grid article{border-top:2px solid #3d745e;padding-top:10px}
+.steps article p{font-size:.9rem;color:var(--sub)}
+.steps .row{margin-bottom:13px}
+#band{max-width:100%;background:#28584e;color:var(--paper);border-color:#6a9082}#motion .intro h1{max-width:555px}
+#curve,#staircase{width:100%;display:block;overflow:visible}
+#curve{margin-top:15px}
+#curvedesc{font-size:.91rem}
+#moves{gap:7px;display:grid;grid-template-columns:1fr 1fr;margin-top:13px}
+#moves button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;font-weight:570;font-size:.9rem;padding:10px}
+#moves button b{font-size:.8rem;border-radius:6px;background:#f3ece0;color:#683f25;padding:2px 7px}
+#moves button[aria-pressed=true] b{background:var(--peach);color:#613016}
+.line{border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:10px}
+.message{padding:14px 15px;background:#ffdfbd;color:#60300d;border-radius:12px;margin:13px 0}
+.message p{font-size:.91rem;margin-top:6px}
+.message[data-known=true]{background:#e1efde;color:var(--ink)}
+#reveal{width:100%;padding:11px}
+.legend{font-size:.81rem;gap:13px;padding-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9ccab5;margin-right:5px}
+.legend i.orange{background:var(--peach)}
+.math{font:400 1.47rem/1.2 Georgia,serif}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.stats div{border:1px solid var(--line);padding:11px 13px;border-radius:10px}
+.stats dd{font-size:1.6rem}
+#mult{min-width:88px;max-width:125px;font-size:1rem;padding:8px;border:1px solid #6a8b78;font-weight:700;border-radius:9px;color:var(--ink);background:var(--paper)}
+#scaleHead{margin-bottom:20px}
+#stepTag{margin:10px 0 0}
+#staircase{margin:8px 0 4px}
+#staircase text,#curve text{font:15px system-ui,sans-serif;fill:#cce0d4}
+#scaleText{font-size:1.63rem;overflow-wrap:anywhere}
+#bandTitle{font-size:1.65rem;margin-bottom:12px}
+#dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:18px 0 9px}
+#dots button{position:relative;isolation:isolate;overflow:hidden;border-radius:9px;padding:0;min-height:37px;font-weight:670;font-size:.83rem}
+#dots button::before{content:'';position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:var(--h);background:#c9e3c6}
+#dots button[aria-pressed=true]{outline:2px solid var(--peach);outline-offset:2px;background:#315d53;color:white}
+#dots button[aria-pressed=true]::before{background:var(--peach)}
+#dots button.prime::after{content:"";position:absolute;left:44%;bottom:3px;border-radius:100%;width:4px;height:4px;background:var(--ink)}
+#sieve .label{margin-top:5px}
+#proof{margin-top:13px}
+#sieveRead{font-size:1.8rem;margin:5px 0 11px}
+#scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}
+#scores button{background:var(--card);color:var(--pine)}
+#scores button:hover{background:var(--peach)}
+#sieve .legend{justify-content:space-between}
+@media(max-width:960px){.intro p{max-width:740px}.grid{grid-template-columns:1fr 1fr}.card{padding:17px}}
+@media(max-width:800px){.grid,.steps .grid{grid-template-columns:1fr}
+.intro{margin:17px 0;gap:11px}
+header{justify-content:center}main{padding:12px}
+#curve,#staircase{max-width:555px;margin-inline:auto}
+.card{padding:15px 16px}
+nav{width:100%;justify-content:center}nav button{flex:1;font-size:.8rem;padding:8px 6px}
+#dots{max-width:510px;margin-inline:auto}}
+@media(max-width:460px){#dots{gap:5px}#dots button{min-height:33px;font-size:.75rem}
+.picks button{font-size:.8rem;padding:6px 9px}
+.card,details{padding:14px}
+h1{font-size:2.37rem}
+.hero{font-size:1.9rem}
+#staircase text,#curve text{font-size:17px}
+#moves button{font-size:.77rem}
+.stats dd{font-size:1.4rem}
+nav button{font-size:.77rem}}
+</style></head><body>
+<main><header>
+<div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Claim Window &nbsp; / &nbsp; Warning bit</div>
+<nav aria-label="Experiments"><button id="tabScale">The gap</button><button id="tabMotion">Factor pairs</button><button id="tabSieve">Prime sieve</button></nav>
+</header>
+<section id="scale">
+<div class="intro"><h1>Beyond every fixed<br>multiple of k²</h1>
+<p>With k swaps allowed, the first overflow warning that costs a bit comes at 2k + 1 runs. Choose how many squares of k to cover. How large a value of k is enough to rule out a second hit in that range?</p></div>
+<div class="grid">
+<article class="card dark">
+<div class="row" id="scaleHead"><h2>Pick a multiplier</h2><input id="mult" type="number" aria-label="Multiplier" min="1" max="1000000" value="17" step="1"></div>
+<div class="picks" id="examples"><button>1</button><button>3</button><button>4</button><button>17</button><button>63</button><button>64</button><button>137</button><button>1000</button></div>
+<div class="label" style="margin-top:20px">Multipliers covered at each level</div>
+<svg id="staircase" viewBox="0 0 500 231" role="img" aria-label="Steps of the sufficient threshold"></svg>
+<p class="small" id="stepTag"></p></article>
+<article class="card">
+<div class="label">Proved window for this choice</div>
+<div class="hero" id="bandTitle"></div>
+<div class="bodycopy">Throughout that interval the only hit is <strong>2k + 1</strong>, provided k meets the sufficient size below.</div>
+<dl class="stats"><div><dt>Level s</dt><dd id="lev"></dd></div><div><dt>Later n/k²</dt><dd id="ratio"></dd></div></dl>
+<div class="note">
+<div class="label">Sufficient bit length of k</div><div class="math" id="scaleText"></div>
+<p id="digits"></p>
+</div>
+<p class="bodycopy" id="explain"></p>
+<p class="small">This is a proof by bounds. The actual smallest threshold is unknown.</p>
+</article></div>
+<div class="card steps"><div class="row"><h2>How the proof gets there</h2></div>
+<div class="grid">
+<article><div class="label">01 · A necessary test</div><p>A power of two has to agree with every large prime dividing the outer binomial coefficient. Each prime limits the exponent that could work.</p></article>
+<article><div class="label">02 · Count the primes</div><p>Primes that fit the same number of times in the row lie in a short interval. A weighted test bounds how many can be there.</p><button class="warm" style="margin-top:10px" id="trySieve">Try the sieve →</button></article>
+<article><div class="label">03 · Count the pairs</div><p>The longest cycles have to come from a short list of products. If two pairs crowd together, one small observation identifies the starting pair.</p><button class="warm" style="margin-top:10px" id="tryMotion">Find the start →</button></article>
+</div></div>
+<details><summary>What exactly is a hit?</summary>
+<p>There are n labeled runs. Up to k may have changed. A fixed-width report names the exact changed subset. One extra answer covers all larger changes whenever they are possible. This extra answer raises the price by one bit precisely when n exceeds k and the number of allowed subsets, the sum of choose(n, j) from j = 0 through k, is a power of two.</p>
+<p>Halfway pairs each subset with its complement. At n = 2k + 1 exactly one of every pair is legal, so the count is 2<sup>2k</sup>. There are genuine later hits at 7 runs for k = 1, 90 runs for k = 2 and 23 runs for k = 3. The threshold on k matters.</p></details>
+<details><summary>Read the growth rule and the exact integer threshold</summary>
+<p>Let L be the bit length of the run count n. A later hit must satisfy <strong>k<sup>242</sup> L &lt; (2<sup>47</sup> n)<sup>121</sup></strong>. The exponent 47 can be replaced by 24 at L ≥ 512, and by 18 at L ≥ 2<sup>1928</sup>. The factor L grows without bound, even after taking its 121st root.</p>
+<p>For the selected multiplier, the bit length of k used by the proof is at least the following integer. This is the length of k written in binary, separate from k itself.</p><p id="exact" class="precise"></p></details>
+</section>
+<section id="motion" hidden>
+<div class="intro"><h1>Where did the move start?</h1><p>Both coordinates changed. You know how far the first went right and the second went down. Can you tell which pair it was?</p></div>
+<div class="grid"><article class="card dark">
+<div class="row"><h2>Factor pairs</h2><select id="band" aria-label="Product interval"></select></div>
+<svg id="curve" viewBox="0 0 510 315" role="img" aria-label="Factor pairs in a narrow interval of products"></svg>
+<div class="legend"><span><i class="orange"></i>Possible move</span><span><i></i>Other pair</span></div>
+<p id="curvedesc" class="small" style="margin-top:10px"></p>
+</article>
+<article class="card">
+<div class="label">The surviving record</div><h2 id="moveName"></h2>
+<div class="message" id="answerBox" aria-live="polite"><h3 id="matchCount"></h3><p id="moveText"></p></div>
+<button class="primary" id="reveal">Reveal the product change</button>
+<div class="line"><div class="label">Choose a starting pair</div><div id="moves"></div></div>
+<p id="whyPair" class="small"></p>
+</article></div>
+<details open><summary>Why one more observation works</summary>
+<p>Write the move as (x, y) → (x + h, y − ℓ). Its change in product is hy − ℓ(x + h). Among the pairs shown, a larger first factor forces a smaller second factor. For the same positive h and ℓ, the product change then strictly decreases. It labels the start uniquely.</p>
+<p>A band with J possible products allows at most 2J − 1 such changes. This is the counting argument the proof uses for pairs that sit close together.</p></details>
+</section>
+<section id="sieve" hidden>
+<div class="intro"><h1>Weigh the primes</h1><p>Give every prime above a cutoff a score of one. Some composites earn that much too. Can the total score still tell us something useful?</p></div>
+<div class="grid">
+<article class="card dark">
+<div class="row"><h2>65 through 128</h2><span id="sieveCount" class="small"></span></div>
+<div class="label" style="margin-top:15px">Use divisors through</div>
+<div class="picks" id="sizes"></div><div id="dots" aria-label="Select a number to see its weight"></div>
+<div class="legend"><span><i></i>Fill shows the squared score</span><span>Dots mark primes</span></div>
+</article>
+<article class="card">
+<div class="label">Selected number</div><h2 id="sieveRead"></h2>
+<div id="scores"><button id="pick65">Try 65</button><button id="pick67">Try 67</button></div>
+<dl class="stats"><div><dt>Score</dt><dd id="selectedWeight"></dd></div><div><dt>Total score</dt><dd id="totalWeight"></dd></div></dl>
+<div class="note"><h3 id="limit"></h3><p id="sieveText"></p></div>
+<p id="rawText" class="bodycopy"></p>
+<p id="raw" class="precise"></p>
+<p class="small" style="margin-top:9px">Scores are rounded for display. The bound uses the exact fraction.</p>
+</article></div>
+<details open><summary>How can an imperfect test give a rigorous bound?</summary>
+<p>Every score is a square, so the composites can only increase the total. Every prime in this interval is above the selected cutoff and contributes exactly one. Consequently the number of primes cannot exceed the total score rounded down.</p>
+<p>The graph uses actual scores for a small interval. The general proof bounds their sum without visiting every number. See the mathematical argument in the kit for the weights and the error term.</p></details>
+</section>
+<footer class="small"><span>Lean Peaches · Local study</span><span>All positive limits · 105 checked results</span></footer>
+</main>
+<script>
+'use strict'
+const data=__DATA__
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s
+const fmt=x=>x.toLocaleString('en-US')
+const set=(e,v)=>e.setAttribute('aria-pressed',String(v))
+const text=(x,y,s,attr='')=>'<text x="'+x+'" y="'+y+'" '+attr+'>'+s+'</text>'
+const sign=x=>x>0?'+'+x:x===0?'0':'−'+(-x)
+const val=frac=>{let [a,b=1]=frac.split('/');return Number(a)/Number(b)}
+const modes=['scale','motion','sieve']
+function tab(id){
+ for(const m of modes){
+   $(m).hidden=m!==id
+   set($('tab'+m[0].toUpperCase()+m.slice(1)),m===id)
+ }
+}
+for(const m of modes)$('tab'+m[0].toUpperCase()+m.slice(1)).onclick=()=>tab(m)
+$('trySieve').onclick=()=>{tab('sieve');window.scrollTo(0,0)}
+$('tryMotion').onclick=()=>{tab('motion');window.scrollTo(0,0)}
+function scale(t){
+ let s=1
+ while(4**s<=t)s++
+ const c=4**s, E=1928+242*s, exact=(1n<<BigInt(E)).toString()
+ for(const el of $('examples').children)set(el,+el.textContent===t)
+ say('bandTitle','0 ≤ n ≤ '+(t===1?'':fmt(t))+'k²')
+ say('lev',s);say('ratio','≥ '+fmt(c))
+ $('scaleText').innerHTML='At least 2<sup>'+fmt(E)+'</sup> binary digits'
+ say('digits','The digit requirement itself takes '+fmt(exact.length)+' decimal digits to write.')
+ say('exact',exact)
+ say('explain','At this size a later hit would need at least '+fmt(c)+'k² runs. The same level clears every fixed multiplier from '+fmt(c/4)+' through '+fmt(c-1)+'.')
+ const start=Math.max(1,s-2)
+ let svg=''
+ for(let r=start;r<start+5;r++){
+    const j=r-start,a=r===s,lo=4**(r-1),hi=4**r-1
+    const y=40*j+32,x=(start>4?237:165)+(start>4?16:32)*j,col=a?'#ffb27c':'#9ccab5'
+    svg+='<rect x="0" y="'+(y-14)+'" width="'+x+'" height="31" rx="6" fill="'+col+'"/>'
+    svg+=text(10,y+6,fmt(lo)+' – '+fmt(hi),'style="fill:#15392f;font-weight:670"')
+    svg+=text(x+13,y+6,'level '+r+(a?'  ← selected':''),a?'style="fill:#ffcc99;font-weight:700"':'')
+ }
+ $('staircase').innerHTML=svg
+ say('stepTag','Each step quadruples the lower bound on n/k². The sufficient bit length of k grows by a factor of 2²⁴².')
+}
+for(const el of $('examples').children)el.onclick=()=>{$('mult').value=el.textContent;scale(+el.textContent)}
+$('mult').oninput=e=>{const t=+e.target.value;if(t>=1&&t<=1000000&&Number.isInteger(t))scale(t)}
+$('mult').onchange=e=>{const t=Math.min(1000000,Math.max(1,Math.round(+e.target.value||1)));e.target.value=t;scale(t)}
+let band=0,pair=1,known=false
+data.pairs.forEach((d,i)=>{
+ const el=document.createElement('option')
+ el.value=i;el.textContent=fmt(d.m-d.j)+' – '+fmt(d.m-1);$('band').append(el)
+})
+function draw(){
+ const d=data.pairs[band],pairs=d.pairs,moves=d.moves,[a,u,b,v,g]=moves[pair]
+ const selected=known?[moves[pair]]:moves
+ const x0=pairs[0][0]-1,x1=pairs.at(-1)[0]+1
+ const y0=pairs.at(-1)[1]-4,y1=pairs[0][1]+5
+ const X=x=>42+452*(x-x0)/(x1-x0),Y=y=>270-245*(y-y0)/(y1-y0)
+ let svg=''
+ for(let i=0;i<=4;i++){
+    const y=Math.round(y0+(y1-y0)*i/4),x=Math.round(x0+(x1-x0)*i/4)
+    svg+='<path d="M42 '+Y(y)+'H495 M'+X(x)+' 25V270" stroke="#326055" fill="none"/>'
+    svg+=text(34,Y(y)+4,y,'text-anchor="end"')+text(X(x),290,x,'text-anchor="middle"')
+ }
+ svg+=text(45,15,'Second factor')+text(492,312,'First factor','text-anchor="end"')
+ const coords=[]
+ for(let x=x0+.5;x<x1;x+=.1)coords.push([X(x),Y((d.m-d.j/2)/x)])
+ svg+='<path d="M'+coords.map(pt=>pt.join(' ')).join('L')+'" stroke="#85ac9a" stroke-dasharray="4 4" fill="none"/>'
+ for(const [x,y,x2,y2] of selected)svg+='<path d="M'+X(x)+' '+Y(y)+'L'+X(x2)+' '+Y(y2)+'" stroke="#ffc291" stroke-width="5" fill="none"/>'
+ for(const [x,y] of pairs){
+   const lit=selected.some(m=>x===m[0]||x===m[2])
+   svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(lit?6.6:5.1)+'" stroke="#143e36" stroke-width="1.5" fill="'+(lit?'#ffb27c':'#b6d7c3')+'"><title>'+x+' × '+y+' = '+fmt(x*y)+'</title></circle>'
+ }
+ $('curve').innerHTML=svg
+ say('curvedesc',pairs.length+' factor pairs with products from '+fmt(d.m-d.j)+' through '+fmt(d.m-1)+'. Both factors exceed '+d.j+'. The smaller one goes first.')
+ say('moveName','Right '+d.h+' · Down '+d.l)
+ $('answerBox').dataset.known=String(known)
+ say('matchCount',known?'One start survives':moves.length+' starts fit')
+ say('moveText',known?a+' × '+u+' = '+fmt(a*u)+'. Then '+b+' × '+v+' = '+fmt(b*v)+'. The product change is '+sign(g)+'.':'Keep only those two steps and every orange segment fits. Which start survives if the change in product travels too?')
+ say('reveal',known?'Hide the product change':'Reveal the product change')
+ const ret=$('moves').contains(document.activeElement)
+ $('moves').replaceChildren()
+ moves.forEach(([x,y,x2,y2,e],i)=>{
+    const btn=document.createElement('button')
+    btn.innerHTML='<span>'+x+' × '+y+'</span><b>'+ (known?sign(e):'?')+'</b>'
+    btn.setAttribute('aria-label','Start '+x+' times '+y+(known?', change '+sign(e):''))
+    set(btn,pair===i&&known)
+    btn.onclick=()=>{pair=i;known=true;draw()}
+    $('moves').append(btn)
+ })
+ if(ret)$('moves').children[pair].focus({preventScroll:true})
+ say('whyPair',known?'Try a different start. The two steps stay fixed. The product change is different every time.':'Choosing any start reveals its product change. The starting coordinates shown here are possibilities. The record contains only the two steps.')
+}
+$('band').onchange=e=>{band=+e.target.value;pair=1;known=false;draw()}
+$('reveal').onclick=()=>{known=!known;draw()}
+let size=0,position=0
+function pick(i,focus=false){
+ position=i
+ const d=data.sieve[size],n=i+65,prime=data.primes.includes(n)
+ Array.from($('dots').children).forEach((el,r)=>{set(el,r===i);el.tabIndex=r===i?0:-1})
+ if(focus)$('dots').children[i].focus({preventScroll:true})
+ say('sieveRead',n+' · '+(prime?'Prime':'Composite'))
+ say('selectedWeight',d.square[i].toFixed(4))
+ say('totalWeight',val(d.total).toFixed(4))
+ say('limit','At most '+d.bound+' primes')
+ say('sieveText','There are '+data.primes.length+' primes here. '+(prime?'This prime gets the full score because the cutoff is smaller than it is.':d.square[i]===1?'This composite also gets a full score. Try raising the divisor cutoff.':'The small divisors lower this composite’s score.'))
+ say('rawText','Raw reading divided by the prime reading, then squared')
+ say('raw','[('+d.raw[i]+') ÷ ('+d.T+')]²')
+}
+function sieve(z){
+ size=z
+ const d=data.sieve[z]
+ Array.from($('sizes').children).forEach((b,i)=>set(b,z===i))
+ say('sieveCount',data.primes.length+' primes · 64 entries')
+ $('dots').replaceChildren()
+ for(const [i,score] of d.square.entries()){
+   const b=document.createElement('button'),n=i+65
+   b.textContent=n;b.title=n+' · '+score.toFixed(4)+(data.primes.includes(n)?' · Prime':' · Composite')
+   if(data.primes.includes(n))b.className='prime'
+   b.style.setProperty('--h',score*100+'%')
+   b.style.color=score>.7?'#15392f':'#ffffed'
+   b.onclick=()=>pick(i,true)
+   b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:8,ArrowUp:-8}[e.key];if(step){e.preventDefault();pick((i+step+64)%64,true)}}
+   $('dots').append(b)
+ }
+ pick(position)
+}
+for(const [i,row] of data.sieve.entries()){
+ const b=document.createElement('button');b.textContent=row.z;b.onclick=()=>sieve(i);$('sizes').append(b)
+}
+$('pick65').onclick=()=>pick(0)
+$('pick67').onclick=()=>pick(2)
+scale(17);draw();sieve(0)
+tab(modes.includes(location.hash.slice(1))?location.hash.slice(1):'scale')
+</script></body></html>

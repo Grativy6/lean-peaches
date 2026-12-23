@@ -6,6 +6,182 @@
 
 ## Proof routes
 
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Flip bit 138](seventeen.html) · [Proof and scope](SEVENTEEN.md) · [Proposal](seventeen.py) · [Independent calculation](seventeen_check.py) · [Offline test](seventeen_reader.cjs) · [Replay](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#offset-seventeen).
+
+| Question | Route |
+| --- | --- |
+| Why can each coefficient be reduced separately? | [LaneTest](LaneTest.lean) · [LaneMask](LaneMask.lean) · [LaneCarry](LaneCarry.lean) · [LanePolynomial](LanePolynomial.lean) · [LaneWalk](LaneWalk.lean) · [LaneSound](LaneSound.lean) |
+| First 24 reference positions | [LaneGroup0](LaneGroup0.lean) · [LaneGroup4](LaneGroup4.lean) · [LaneGroup8](LaneGroup8.lean) · [LaneGroup12](LaneGroup12.lean) · [LaneGroup16](LaneGroup16.lean) · [LaneGroup20](LaneGroup20.lean) |
+| Remaining 20 positions and block proof | [LaneGroup24](LaneGroup24.lean) · [LaneGroup28](LaneGroup28.lean) · [LaneGroup32](LaneGroup32.lean) · [LaneGroup36](LaneGroup36.lean) · [LaneGroup40](LaneGroup40.lean) · [LaneBlock](LaneBlock.lean) |
+| Which bit determines the split? | [LaneEntry](LaneEntry.lean) · [LanePaths](LanePaths.lean) · [LanePoint0](LanePoint0.lean) · [LanePoint1](LanePoint1.lean) · [LanePoint5](LanePoint5.lean) · [LaneDecisions](LaneDecisions.lean) |
+| How does that change the count? | [LaneHidden](LaneHidden.lean) · [LaneLimit](LaneLimit.lean) · [LaneAudit](LaneAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Follow both transfers](duo.html) · [Interval bound](DUO.md) · [Integer checks](duo_check.py) · [Reader](duo_reader.cjs) · [Replay](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#joint-transfers).
+
+| Question | Route |
+| --- | --- |
+| How do the two transfers interact? | [DuoTrace](DuoTrace.lean) · [DuoLabels](DuoLabels.lean) · [DuoTotals](DuoTotals.lean) · [DuoGrid](DuoGrid.lean) |
+| Why do 70 short classes suffice for both separations? | [DuoBit](DuoBit.lean) · [DuoDrift](DuoDrift.lean) · [DuoCompact](DuoCompact.lean) |
+| Which count is an upper bound? | [DuoReturn](DuoReturn.lean) · [DuoDensity](DuoDensity.lean) · [DuoCeiling](DuoCeiling.lean) · [DuoAudit](DuoAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Pick a census cell or a 44-run](census.html) · [Argument](CENSUS.md) · [Independent arithmetic](bundle_verify.py) · [Reader checks](census_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#exact-census).
+
+| Question | Route |
+| --- | --- |
+| Packed coefficients and tag tally | [BundleCheck](BundleCheck.lean) · [BundleBounds](BundleBounds.lean) · [BundleDigits](BundleDigits.lean) · [BundlePrice](BundlePrice.lean) · [BundleSound](BundleSound.lean) |
+| Original rows and first block | [bundle_census.py](bundle_census.py) · [BundleRows0](BundleRows0.lean) · [BundleRows1](BundleRows1.lean) · [BundleRows2](BundleRows2.lean) · [BundleRows3](BundleRows3.lean) · [BundleRows4](BundleRows4.lean) · [BundleRows5](BundleRows5.lean) · [BundleRows6](BundleRows6.lean) · [BundleRows7](BundleRows7.lean) · [BundleRows8](BundleRows8.lean) |
+| The exact rule and translated counts | [BundleExact](BundleExact.lean) · [BundleEcho](BundleEcho.lean) · [BundleAudit](BundleAudit.lean) |
+| Necessary residues and first starts | [BlockRows](BlockRows.lean) · [BlockProof](BlockProof.lean) · [BlockGate](BlockGate.lean) · [BlockNeighbors](BlockNeighbors.lean) · [NeighborBitsAudit](NeighborBitsAudit.lean) |
+| Five further blocks and all six classes | [full_blocks.py](full_blocks.py) · [BlockAt12207](BlockAt12207.lean) · [BlockAt12335](BlockAt12335.lean) · [BlockAt34863](BlockAt34863.lean) · [BlockAt178095](BlockAt178095.lean) · [BlockAt223279](BlockAt223279.lean) · [BlockClasses](BlockClasses.lean) · [BlockClassAudit](BlockClassAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Try hiding one bit](spacing.html) · [Proof and limits](SPACING.md) · [Independent calculation](spacing_check.py) · [Offline checks](spacing_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-widths).
+
+| Result | Route |
+| --- | --- |
+| 32 pairs and 32 disjoint windows | [BandPlan](BandPlan.lean) · [BandControl](BandControl.lean) · [BandCost](BandCost.lean) · [BandAudit](BandAudit.lean) |
+| From every possible split to a short square and both full counts | [BandSigns](BandSigns.lean) · [BandCharge](BandCharge.lean) · [BandLink](BandLink.lean) · [BandLoss](BandLoss.lean) · [NarrowBandAudit](NarrowBandAudit.lean) |
+| Exact order of the offset and at most four failures per doubling | [BandOrder](BandOrder.lean) · [BandSpacing](BandSpacing.lean) · [BandCount](BandCount.lean) · [BandPairs](BandPairs.lean) · [BitSpacingAudit](BitSpacingAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Reflected points](dyadic.html) · [Right of dyadic slopes](DYADIC.md) · [Finite controls](dyadic_check.py) · [Reader](dyadic_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#dyadic-offsets).
+
+| Result | Route |
+| --- | --- |
+| Short coefficient | [BinarySum](BinarySum.lean) · [BinaryVelocity](BinaryVelocity.lean) · [BinaryPrice](BinaryPrice.lean) · [BinaryHarmonic](BinaryHarmonic.lean) · [BinaryCorrection](BinaryCorrection.lean) · [BinaryEquivalent](BinaryEquivalent.lean) |
+| Exact block order and leading digits | [CorrectionOrder](CorrectionOrder.lean) · [BinaryDebit](BinaryDebit.lean) · [RightLabels](RightLabels.lean) · [ShortDigits](ShortDigits.lean) · [RightDigits](RightDigits.lean) · [DyadicAudit](DyadicAudit.lean) |
+| Sign, height and right interval | [CommonMultiple](CommonMultiple.lean) · [PriceSize](PriceSize.lean) · [PriceDenominator](PriceDenominator.lean) · [RightHeight](RightHeight.lean) · [RightInterval](RightInterval.lean) · [SquareChoice](SquareChoice.lean) · [RightAudit](RightAudit.lean) |
+| A passing square with full counts | [MirrorPrice](MirrorPrice.lean) · [MirrorBound](MirrorBound.lean) · [MirrorPair](MirrorPair.lean) · [FalsePass](FalsePass.lean) · [FalsePassAudit](FalsePassAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Move across an interval](slopes.html) · [Argument](FIXED-SAMPLE.md) · [Rational controls](fixed_check.py) · [Browser](slopes_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fixed-sample-finiteness).
+
+| Result | Route |
+| --- | --- |
+| Finite interpolation and coefficient estimates | [FixedInterpolation](FixedInterpolation.lean) · [FixedPrice](FixedPrice.lean) · [FixedApprox](FixedApprox.lean) · [FixedWeights](FixedWeights.lean) · [FixedNumerator](FixedNumerator.lean) |
+| The one pole that cannot be cancelled | [FixedPole](FixedPole.lean) · [FixedGap](FixedGap.lean) · [FixedModel](FixedModel.lean) · [FixedDominance](FixedDominance.lean) · [DominanceAudit](DominanceAudit.lean) |
+| Common cut and one conic | [FixedTransport](FixedTransport.lean) · [FixedCommon](FixedCommon.lean) · [FixedCurve](FixedCurve.lean) · [FixedSource](FixedSource.lean) |
+| Cubic expansion and finitely many integer quotients | [FixedCubic](FixedCubic.lean) · [FixedLinear](FixedLinear.lean) · [FixedPackets](FixedPackets.lean) · [FixedList](FixedList.lean) · [FixedLabels](FixedLabels.lean) |
+| Fixed samples and intervals | [FixedEscape](FixedEscape.lean) · [FixedSlopes](FixedSlopes.lean) · [FixedExamples](FixedExamples.lean) · [EscapeAudit](EscapeAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Try the windows](lights.html) · [Proof and limits](FROM-SIXTEEN.md) · [Independent arithmetic](routes_check.py) · [Reader checks](lights_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#from-sixteen-onward).
+
+| Result | Route |
+| --- | --- |
+| Recover more digits at zero | [LongAverage](LongAverage.lean) · [LongSlope](LongSlope.lean) · [LongOpening](LongOpening.lean) |
+| Nine coefficients and the same address | [NineTerms](NineTerms.lean) · [Stages](Stages.lean) · [LongWalk](LongWalk.lean) |
+| Data and precision obligations | [RouteData](RouteData.lean) · [RouteTable](RouteTable.lean) · [RouteAmount](RouteAmount.lean) · [RouteSeed](RouteSeed.lean) |
+| Large and small ranges | [RouteQuotient](RouteQuotient.lean) · [RouteLarge](RouteLarge.lean) · [RouteShort](RouteShort.lean) · [RouteClosed](RouteClosed.lean) · [RouteAudit](RouteAudit.lean) |
+| All 48 labels and overlapping windows | [ThreeDigits](ThreeDigits.lean) · [FromSixteen](FromSixteen.lean) · [CommonDigits](CommonDigits.lean) |
+| Readings, coverage and evidence | [LitWindows](LitWindows.lean) · [WindowShare](WindowShare.lean) · [WindowEvidence](WindowEvidence.lean) · [WindowEvidenceAudit](WindowEvidenceAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Choose a digit](mask.html) · [Proof and limitations](FROM-EIGHT.md) · [Even sums](even_check.py) · [Two counting methods](mask_check.py) · [Reader checks](mask_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#from-eight-onward).
+
+| Result | Route |
+| --- | --- |
+| Change the start at the same cut | [EvenTransfer](EvenTransfer.lean) · [EvenOrders](EvenOrders.lean) · [EvenTails](EvenTails.lean) |
+| Exclude the last two first-side seeds | [EvenQuotient](EvenQuotient.lean) · [EvenBounds](EvenBounds.lean) · [EvenSeed](EvenSeed.lean) |
+| All eight small labels, larger witness and zero runs | [TwoDigits](TwoDigits.lean) · [SmallPrices](SmallPrices.lean) · [FromEight](FromEight.lean) · [LeadingZeros](LeadingZeros.lean) · [EightAudit](EightAudit.lean) |
+| More than 31/32, observed digits and completions | [QuickMask](QuickMask.lean) · [MaskCount](MaskCount.lean) · [ReadLength](ReadLength.lean) · [MaskBits](MaskBits.lean) |
+| Essential positions and fixed cost | [WitnessWindow](WitnessWindow.lean) · [WitnessHead](WitnessHead.lean) · [ExactReading](ExactReading.lean) · [MaskAudit](MaskAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [One bit removes the last integer](fourth.html) · [Sample 7 excluded](FOURTH.md) · [Direct controls](fourth_check.py) · [Browser checks](fourth_reader.cjs) · [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#fourth-order-exclusion).
+
+| Result | Route |
+| --- | --- |
+| Inverse-square averages and the new correction | [OddAverages](OddAverages.lean) · [QuarterRest](QuarterRest.lean) · [OddSlope](OddSlope.lean) · [ZeroCorrection](ZeroCorrection.lean) |
+| Carry it through the seven steps | [FourthWalk](FourthWalk.lean) · [FourthInput](FourthInput.lean) |
+| Contradiction, split exclusion and caller | [NoFourth](NoFourth.lean) · [SevenExcluded](SevenExcluded.lean) · [SevenSeed](SevenSeed.lean) · [FourthAudit](FourthAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [The twentieth bit](seven.html) · [Argument](SEVEN.md) · [Bit masks](seven_bits.py) · [Independent carry calculation](seven_replay.py) · [Browser tests](seven_reader.cjs) · [Proof record](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-seventh-sample).
+
+| Result | Route |
+| --- | --- |
+| Remove the pole at zero and shift seven places | [OddReciprocal](OddReciprocal.lean) · [ZeroExpansion](ZeroExpansion.lean) · [SevenShift](SevenShift.lean) · [SevenWalk](SevenWalk.lean) |
+| Integer square and equivalence to the original sum | [SevenPrice](SevenPrice.lean) · [SevenCriterion](SevenCriterion.lean) |
+| Spacing, other samples and the binary reading | [SevenGap](SevenGap.lean) · [SevenBranch](SevenBranch.lean) · [SevenWord](SevenWord.lean) · [SevenAudit](SevenAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [One zero costs two](edges.html) · [Would five extra bits do it?](half.html) · [Half-range argument](HALF.md) · [First search](half_search.py) · [Extensions](half_extra.py) · [Independent replay](half_verify.py) · [Selected cases](half_seven.py) · [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-half-range).
+
+| Result | Route |
+| --- | --- |
+| Pay for the sample, normalize the address | [SampleScale](SampleScale.lean) · [SampleBlock](SampleBlock.lean) · [SampleAddress](SampleAddress.lean) |
+| Count and test one address through 3m bits | [SampleCount](SampleCount.lean) · [HalfMoment](HalfMoment.lean) · [SampleAudit](SampleAudit.lean) |
+| Positions, full final intervals and the two-zero rule | [SampleWindows](SampleWindows.lean) · [TerminalWindow](TerminalWindow.lean) · [BlockDigits](BlockDigits.lean) · [TerminalAudit](TerminalAudit.lean) |
+| Interactive checks | [Any t](edges_reader.cjs) · [Four examples](half_reader.cjs) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Thirteen offsets](squares.html) · [Square law](SQUARE-LAW.md) · [Arithmetic](band_check.py) · [Independent check](band_verify.py) · [Rational form](band_fraction.py) · [Reader checks](squares_reader.cjs) · [Proof replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#square-law) · [Finite records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#the-wider-band).
+
+| Result | Route |
+| --- | --- |
+| Sample, block and expansion | [SquareTrace](SquareTrace.lean) · [ShortProducts](ShortProducts.lean) · [OuterSlope](OuterSlope.lean) · [RegularSum](RegularSum.lean) · [SquareBalance](SquareBalance.lean) · [OuterCoefficient](OuterCoefficient.lean) |
+| First square law and second interval | [SquareCriterion](SquareCriterion.lean) · [SquareSeparation](SquareSeparation.lean) · [SecondTest](SecondTest.lean) · [FewSquares](FewSquares.lean) · [OuterAudit](OuterAudit.lean) |
+| Precision m − p and integrality | [HighWeights](HighWeights.lean) · [PreciseSum](PreciseSum.lean) · [PreciseProducts](PreciseProducts.lean) · [IntegralCoefficient](IntegralCoefficient.lean) · [SharperSquare](SharperSquare.lean) |
+| Even targets and count across blocks | [SquareTarget](SquareTarget.lean) · [BlockReadings](BlockReadings.lean) · [CountBlocks](CountBlocks.lean) · [SquareCountAudit](SquareCountAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Beyond the first interval](outer.html) · [Checked bounds](LONG-PREFIX.md) · [Square reduction](OUTER-SQUARE.md) · [Direct arithmetic](outer_square.py) · [Independent calculation](outer_replay.py) · [Browser](outer_reader.cjs) · [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#beyond-the-first-interval).
+
+| Result | Route |
+| --- | --- |
+| Early tree and shared costs | [LastWeightBit](LastWeightBit.lean) · [PairedDenominators](PairedDenominators.lean) · [IndexRoom](IndexRoom.lean) · [EarlyDigits](EarlyDigits.lean) · [RepricedTerms](RepricedTerms.lean) |
+| Full through the new endpoint | [ExactDistance](ExactDistance.lean) · [RemoveBoth](RemoveBoth.lean) · [LongPrefix](LongPrefix.lean) · [LongPrefixAudit](LongPrefixAudit.lean) |
+| Necessary conditions in later intervals | [ThresholdBits](ThresholdBits.lean) · [NarrowSliver](NarrowSliver.lean) · [NearbyLoss](NearbyLoss.lean) · [SliverCount](SliverCount.lean) · [LargeNeighbourhood](LargeNeighbourhood.lean) · [SliverAudit](SliverAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Two full neighbours](width.html) · [Width argument](STRIDE.md) · [Tied orders](TIE.md) · [Arithmetic](stride_check.py) · [Exact digits](tie_check.py) · [Browser](width_reader.cjs) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#two-full-neighbours).
+
+| Result | Route |
+| --- | --- |
+| Save the sample power and place a short interval | [PoleDigits](PoleDigits.lean) · [PoleReturn](PoleReturn.lean) · [NarrowInput](NarrowInput.lean) · [WideSpacing](WideSpacing.lean) · [StripGroup](StripGroup.lean) |
+| One fixed start | [StrideWindow](StrideWindow.lean) · [StrideBudget](StrideBudget.lean) · [StrideCounts](StrideCounts.lean) · [BothStarts](BothStarts.lean) · [FromNinetyOne](FromNinetyOne.lean) |
+| Joint agreement on all losses | [JointWidth](JointWidth.lean) · [AllSites](AllSites.lean) · [StrideAudit](StrideAudit.lean) |
+| Two product lengths | [CrossingIndex](CrossingIndex.lean) · [TwinProducts](TwinProducts.lean) · [TwinOrders](TwinOrders.lean) · [TwinWeight](TwinWeight.lean) · [TwinAudit](TwinAudit.lean) |
+| Arbitrary compatible digits | [TwinDifference](TwinDifference.lean) · [TieChange](TieChange.lean) · [TieDigits](TieDigits.lean) · [NoStripeAtTen](NoStripeAtTen.lean) · [TieAudit](TieAudit.lean) |
+| Arbitrarily large deficits at fixed order | [TieClasses](TieClasses.lean) · [TieClassAudit](TieClassAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [When a missing pair moves](pairs.html) · [Pair budget](PAIR-BUDGET.md) · [Comparison](pair_charge.py) · [Browser test](pairs_reader.cjs) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#pair-budget).
+
+| Result | Route |
+| --- | --- |
+| No early change and only later pairs | [NoEarlyPairs](NoEarlyPairs.lean) · [PairCharge](PairCharge.lean) |
+| One old address per new pair | [OldSlots](OldSlots.lean) · [DistinctAddress](DistinctAddress.lean) · [CopyCost](CopyCost.lean) · [TotalCopies](TotalCopies.lean) |
+| Parity, identical losses and absolute errors | [ParityCopies](ParityCopies.lean) · [SameLosses](SameLosses.lean) · [CopyError](CopyError.lean) · [CopyChargeAudit](CopyChargeAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [When does the pattern return?](copies.html) · [Result](COPIES.md) · [Derivation](SLIDE-PROOF.md) · [Complete disk walks](repeat_check.py) · [Browser test](copies_reader.cjs) · [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#copies).
+
+| Result | Route |
+| --- | --- |
+| Interpolation, exact line, displacement | [ManyValues](ManyValues.lean) · [SmallSlope](SmallSlope.lean) · [BeyondAllowance](BeyondAllowance.lean) · [LineAudit](LineAudit.lean) |
+| High readings on the line | [SlideSeed](SlideSeed.lean) · [SecantValue](SecantValue.lean) · [SecantCost](SecantCost.lean) · [SecantBridge](SecantBridge.lean) · [SecantFactors](SecantFactors.lean) · [SmallIntercept](SmallIntercept.lean) |
+| Exclude the real intercept | [NegativeSlope](NegativeSlope.lean) · [NegativeExclusion](NegativeExclusion.lean) · [SecantLimit](SecantLimit.lean) · [SecantAudit](SecantAudit.lean) |
+| Group the old roots | [OldClasses](OldClasses.lean) · [ShiftTerms](ShiftTerms.lean) · [ShiftLaw](ShiftLaw.lean) · [ShiftGroups](ShiftGroups.lean) |
+| Eliminate near samples | [PoleShift](PoleShift.lean) · [PoleRest](PoleRest.lean) · [PoleLimit](PoleLimit.lean) · [ClearSamples](ClearSamples.lean) |
+| Bound exceptions and repeat finite patterns | [SlideBudget](SlideBudget.lean) · [SlideRange](SlideRange.lean) · [RepeatBlock](RepeatBlock.lean) · [RepeatRate](RepeatRate.lean) · [RepeatConsequences](RepeatConsequences.lean) · [RepeatAudit](RepeatAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Forty-four in a row](intervals.html) · [Argument](INTERVALS.md) · [Every 45 and arbitrary lengths](EveryInterval.lean) · [Inventory](IntervalAudit.lean) · [Three finite checks](interval_check.py) · [Browser test](intervals_reader.cjs) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#consecutive-allowances).
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [How many lose a pair?](share.html) · [A certified lower bound](SHARE.md) · [Short products](side_rows.py) · [Count from the low bits](share_check.py) · [Count from the high bits](share_prefix.py) · [Browser checks](share_reader.cjs) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#certified-share).
+
+| Result | Route |
+| --- | --- |
+| Infinitely many additional disjoint classes | [LaterSites](LaterSites.lean) · [LaterWords](LaterWords.lean) · [LaterCounts](LaterCounts.lean) · [LaterTail](LaterTail.lean) · [LaterDensity](LaterDensity.lean) · [Inventory](LaterShareAudit.lean) |
+| Finite and infinite contributions together | [SideRows](SideRows.lean) · [ShareBlocks](ShareBlocks.lean) · [ShareRuns](ShareRuns.lean) · [ShareControls](ShareControls.lean) · [ShareGrid](ShareGrid.lean) · [GridLower](GridLower.lean) · [NoDouble](NoDouble.lean) · [CertifiedShare](CertifiedShare.lean) · [FirstShare](FirstShare.lean) · [Inventory](ShareAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [Five in a row](timing.html) · [Borrow times](STOP.md) · [The shared digits](BLOCKS.md) · [Backward calculation](stream_check.py) · [Forward verification](stream_verify.cjs) · [Browser checks](timing_reader.cjs) · [Evidence](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#borrow-times).
+
+| Result | Route |
+| --- | --- |
+| Stop width and ordinary sums | [StoppingWidth](StoppingWidth.lean) · [BorrowIdentity](BorrowIdentity.lean) · [OrdinaryClock](OrdinaryClock.lean) · [CarryReference](CarryReference.lean) · [BorrowBlock](BorrowBlock.lean) · [StopTicket](StopTicket.lean) · [BorrowFormula](BorrowFormula.lean) · [Delay166](Delay166.lean) · [Inventory](BorrowAudit.lean) |
+| Compare three lengths | [AffineTail](AffineTail.lean) · [AffineStep](AffineStep.lean) · [ThreeLevels](ThreeLevels.lean) · [PropagationBit](PropagationBit.lean) · [FourteenBits](FourteenBits.lean) · [SingleStream](SingleStream.lean) · [Inventory](StreamAudit.lean) |
+| Sharp six-length guarantee | [WindowDelay](WindowDelay.lean) · [SixConsecutive](SixConsecutive.lean) · [FiveConsecutive](FiveConsecutive.lean) · [MovingLetters](MovingLetters.lean) · [BothWaits](BothWaits.lean) · [LongSpacing](LongSpacing.lean) · [Inventory](SwitchAudit.lean) |
+| Wider finite inputs | [ThirtyTwoBits](ThirtyTwoBits.lean) · [BulkReading](BulkReading.lean) · [Inventory](BulkAudit.lean) |
+
+23 December 2026 · Christopher D. Pang with Hearthline · Room A. [One more leading bit](families.html) · [Three families](HIGH-ONES.md) · [Short calculation](SHORT-PRICE.md) · [Arithmetic](ones_check.py) · [Browser test](families_reader.cjs) · [Replays](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#leading-ones).
+
+| Result | Route |
+| --- | --- |
+| Lift a word and reflect the cost | [LowWindow](LowWindow.lean) · [SixSpare](SixSpare.lean) · [LiftedWord](LiftedWord.lean) · [PickTransfer](PickTransfer.lean) · [SuccessorRule](SuccessorRule.lean) · [ReflectedPrice](ReflectedPrice.lean) · [Inventory](ConstructAudit.lean) |
+| Preserve the short readings | [HighOnes](HighOnes.lean) · [PreservedDigits](PreservedDigits.lean) · [SmallReadings](SmallReadings.lean) · [SixWindows](SixWindows.lean) · [SixCaps](SixCaps.lean) · [EndlessRows](EndlessRows.lean) · [ThreeFamilies](ThreeFamilies.lean) · [Inventory](ThreeFamiliesAudit.lean) |
+| Separate all lengths and read C | [NextAddress](NextAddress.lean) · [NeighbourBits](NeighbourBits.lean) · [DisjointReturns](DisjointReturns.lean) · [FirstDivision](FirstDivision.lean) · [CostShortcut](CostShortcut.lean) · [HalfTrillion](HalfTrillion.lean) · [Inventory](NeighbourAudit.lean) |
+| Classify early losses and minimize width | [OtherChildren](OtherChildren.lean) · [BeforeFourteen](BeforeFourteen.lean) · [CompleteFamilies](CompleteFamilies.lean) · [MinimumWidth](MinimumWidth.lean) · [WidthTable](WidthTable.lean) · [Inventory](WidthAudit.lean) |
+
+
 23 December 2026 · Hearthline, Room A, for Chris Pang. [Back to 138](again.html) · [All cases](AGAIN.md) · [Derivation](REENTRY.md) · [Finite checks](returns_check.py) · [Browser test](again_reader.cjs) · [Records](../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#back-to-138).
 
 | Result | Route |
@@ -315,6 +491,119 @@ For the two-tree comparison use `node two_trees.cjs` on Windows with the same Ch
 Allow several minutes for each of ExactAudit and LookupAudit. The count and lookup runs independently rebuild their dependencies. To check the HTML, run `node reader.cjs` from this directory on Windows using the installed Node runtime, Playwright on NODE_PATH, and Chrome. An optional directory argument saves desktop and phone screenshots in that existing directory.
 
 [Base inventory](StripeAudit.lean) · [Second inventory](OriginAudit.lean) · [Selection](LiftAudit.lean) · [Size and orders](RoomAudit.lean) · [Arbitrary pairs](UnboundedAudit.lean) · [Survival and periodicity](FullAudit.lean) · [Moments](MomentAudit.lean) · [Conditional parity](ParityAudit.lean). Each [named proof audit](check_proof.py) rebuilds all of its imports and exports Lean targets to leanchecker and lean4lean. No scan supplies axioms.
+
+## Additional checks
+
+Run from this study folder in the same prepared environment. The latest replay for LaneAudit checks its two recorded passes by default. Use `python3 -B seventeen_replay.py --fresh` to build and replay both readers. That command has no timeout and can take hours. The default check reads the combined record and its two supporting files.
+
+```sh
+python3 -B -u check_joint.py ConstructAudit
+python3 -B -u check_joint.py ThreeFamiliesAudit
+python3 -B -u check_joint.py NeighbourAudit
+python3 -B -u check_joint.py WidthAudit
+python3 -B ones_check.py
+python3 -B -u check_joint.py BorrowAudit
+python3 -B -u check_joint.py StreamAudit
+python3 -B -u check_joint.py SwitchAudit
+python3 -B -u check_joint.py BulkAudit
+python3 -B -u stream_check.py
+python3 -B side_rows.py
+python3 -B share_check.py
+python3 -B share_prefix.py
+python3 -B -u check_joint.py LaterShareAudit
+python3 -B -u check_joint.py ShareAudit
+python3 -B -u check_joint.py IntervalAudit
+python3 -B interval_check.py
+python3 -B -u check_joint.py LineAudit
+python3 -B -u check_joint.py SecantAudit
+python3 -B -u check_joint.py RepeatAudit
+python3 -B repeat_check.py
+python3 -B -u check_joint.py CopyChargeAudit
+python3 -B pair_charge.py
+python3 -B -u check_joint.py StrideAudit
+python3 -B -u check_joint.py TwinAudit
+python3 -B -u check_joint.py TieAudit
+python3 -B -u check_joint.py TieClassAudit
+python3 -B stride_check.py
+python3 -B tie_check.py
+python3 -B -u check_joint.py LongPrefixAudit
+python3 -B -u check_joint.py SliverAudit
+python3 -B outer_square.py
+python3 -B outer_replay.py
+python3 -B -u check_joint.py OuterAudit
+python3 -B -u check_joint.py SquareCountAudit
+python3 -B band_check.py
+python3 -B band_verify.py
+python3 -B band_fraction.py
+python3 -B -u check_joint.py SampleAudit
+python3 -B -u check_joint.py TerminalAudit
+python3 -B half_search.py
+python3 -B half_extra.py
+python3 -B half_verify.py
+python3 -B half_seven.py
+python3 -B -u check_joint.py SevenAudit
+python3 -B seven_bits.py
+python3 -B seven_replay.py
+python3 -B -u check_joint.py FourthAudit
+python3 -B fourth_check.py
+python3 -B -u check_joint.py EightAudit
+python3 -B -u check_joint.py MaskAudit
+python3 -B even_check.py
+python3 -B mask_check.py
+python3 -B -u check_joint.py RouteAudit
+python3 -B -u check_joint.py WindowEvidenceAudit
+python3 -B routes_check.py
+python3 -B -u check_joint.py DominanceAudit
+python3 -B -u check_joint.py EscapeAudit
+python3 -B fixed_check.py
+python3 -B -u check_joint.py DyadicAudit
+python3 -B -u check_joint.py RightAudit
+python3 -B -u check_joint.py FalsePassAudit
+python3 -B dyadic_check.py
+python3 -B -u check_proof.py BandAudit
+python3 -B -u check_joint.py NarrowBandAudit
+python3 -B -u check_joint.py BitSpacingAudit
+python3 -B spacing_check.py
+python3 -B -u check_joint.py BundleAudit
+python3 -B -u check_joint.py BlockClassAudit
+python3 -B -u check_joint.py NeighborBitsAudit
+python3 -B bundle_census.py
+python3 -B full_blocks.py
+python3 -B bundle_verify.py
+python3 -B bundle_timing.py
+python3 -B -u check_combined.py DuoAudit
+python3 -B duo_check.py
+python3 -B seventeen_replay.py
+python3 -B seventeen.py
+python3 -B seventeen_check.py
+```
+
+The interactive readers need Node, Chrome and Playwright. Run them without an output path. The stream verification checks the saved integer results.
+
+```sh
+node census_reader.cjs
+node copies_reader.cjs
+node duo_reader.cjs
+node dyadic_reader.cjs
+node edges_reader.cjs
+node families_reader.cjs
+node fourth_reader.cjs
+node half_reader.cjs
+node intervals_reader.cjs
+node lights_reader.cjs
+node mask_reader.cjs
+node outer_reader.cjs
+node pairs_reader.cjs
+node seven_reader.cjs
+node seventeen_reader.cjs
+node share_reader.cjs
+node slopes_reader.cjs
+node spacing_reader.cjs
+node squares_reader.cjs
+node stream_verify.cjs
+node timing_reader.cjs
+node width_reader.cjs
+```
 
 ## Unresolved
 

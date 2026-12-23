@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free to Open · Peachédex 151</title>
+<style>
+:root{--paper:#fffdf5;--ink:#213f34;--leaf:#194836;--muted:#56695e;--rule:#d4d6be;--copper:#a24828;--cream:#f7f3e4;--tone:#a24328;--wash:#fbe8da}
+*{box-sizing:border-box}
+body{margin:0;background:#f2efe2;color:var(--ink);font:16px/1.48 system-ui, sans-serif}
+body[data-tone=clear]{--tone:#19604b;--wash:#def2e3}
+body[data-tone=mixed]{--tone:#66447d;--wash:#f0e7f5}
+button,label{cursor:pointer}button,.btn{border:1px solid #b4bcab;color:inherit;background:#fffdf6;border-radius:9px;font:600 14px/1.25 system-ui;padding:10px 15px;min-height:41px}
+button:hover,.btn:hover{background:#fce5d4;color:#753416}
+button:focus-visible,summary:focus-visible,.btn:focus-within{outline:3px solid #e18245;outline-offset:3px}
+button[aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+header{background:var(--leaf);color:#ffeed2;border-bottom:4px solid #cc8050}
+.wrap{width:min(1070px,93%);margin:auto}
+.bar,.row,.actions,.options,footer,.strip{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bar,footer,.row,.strip{justify-content:space-between}
+.bar{padding:12px 0}.brand{display:flex;align-items:center;gap:10px;font:700 24px Georgia,serif}
+.label,small,.mono,code{font-family:ui-monospace,"DejaVu Sans Mono",monospace}
+.label,small{font-size:12px;letter-spacing:.105em;text-transform:uppercase;font-weight:700}
+.bar small{color:#f3d3a5}h1,h2,h3,p{margin:0}
+.intro{display:grid;grid-template-columns:1fr 155px;align-items:center;padding:18px 0 16px}
+h1{font:normal clamp(44px,5.2vw,67px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:4px 0 9px}
+h2{font:normal 31px/1.14 Georgia,serif}
+h3{font:600 19px/1.3 Georgia,serif}
+.intro p{max-width:800px;font-size:17px}.label{color:var(--copper)}
+.seal{width:153px;justify-self:end;transform:rotate(-7deg)}
+.experiment{background:var(--paper);border:1px solid #c6c9b4;border-radius:19px;box-shadow:0 9px 20px #363e2210;overflow:hidden}
+.options,.strip{padding:14px 21px;background:#fbf8ed;border-bottom:1px solid var(--rule)}
+.options .label{margin-right:5px}.spacer{flex-grow:1}
+.board{display:grid;grid-template-columns:1fr 1fr}
+.history{padding:16px 23px 14px;position:relative;min-width:0}
+.history+.history{border-left:1px solid var(--rule)}
+.history.off{background:repeating-linear-gradient(120deg,#eeeede,#eeeede 2px,#f7f6ec 2px,#f7f6ec 9px)}
+.history.off .diagram,.history.off .reason{opacity:.51}
+.history.off h3{text-decoration:line-through}
+.mono{font-size:15px;letter-spacing:3px;background:#f2eddd;border-radius:6px;padding:2px 7px}
+.diagram{display:block;max-width:430px;width:100%;margin:auto}
+.diagram text{font-family:system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#234639}
+.diagram .sig{font:700 16px Georgia,serif;fill:white}
+.switch{cursor:pointer}
+.switch:focus{outline:none}.switch:hover rect,.switch:focus rect{stroke:#ca5a24;stroke-width:3}
+.reason{font-size:14px;text-align:center;min-height:43px}
+.reason b{display:block}
+.y{color:#166345}.n{color:#993d23}
+.hint{color:var(--muted);font-size:14px;text-align:center;padding:1px 16px 14px}
+.strip{border-top:1px solid var(--rule);padding:11px 20px;background:#f7f4e8}
+.strip .options{padding:0;border:0;background:none}
+.strip button{padding:7px 13px;min-height:36px}
+.answer{display:grid;gap:18px;grid-template-columns:28% 1fr;align-items:center;padding:20px 24px;background:var(--wash);color:var(--tone)}
+.answer .label{color:inherit}#outcome{font-size:clamp(30px,3vw,40px)}
+#why{color:var(--ink);max-width:710px}
+.actions{padding:13px 21px}
+#receiptmsg{font-size:13px;flex:1;min-width:150px;color:#516055}
+#upload{position:absolute;opacity:0;height:1px;width:1px}
+details{margin:16px auto;border:1px solid #c9cbb5;border-radius:12px;background:#fbf9ee}
+summary{font:600 19px Georgia,serif;padding:17px 22px;cursor:pointer}
+.note{padding:0 23px 22px}.note p{margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#pairs{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);margin:15px 0}
+#pairs button{font-family:monospace;letter-spacing:.04em}#pairs span{display:block;font-family:system-ui,sans-serif;font-size:13px;color:inherit}
+footer{padding:8px 1px 23px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:735px){.intro{grid-template-columns:1fr 82px}.seal{width:85px}.intro p{font-size:15px;grid-column:1 / -1}.intro>div{display:contents}.intro h1,.intro .label{grid-column:1}.seal{grid-row:1 / span 2;grid-column:2}.intro .label,small,.label{font-size:10.5px}h1{font-size:39px} .bar{gap:6px}.brand{font-size:21px}.bar small{max-width:135px;text-align:right}.board,.answer,.grid{grid-template-columns:1fr}.history+.history{border-left:0;border-top:1px solid var(--rule)}.history{padding:13px 12px 8px}.diagram{max-width:350px}.answer{gap:7px;padding:17px}.options,.actions,.strip{padding:11px;gap:6px}.options .label{width:100%}button,.btn{font-size:13px;padding:9px}.spacer{display:none}#pairs{grid-template-columns:1fr 1fr}.strip .options{width:100%}#receiptmsg{min-width:100%}}
+footer a{color:var(--leaf);font-weight:600}footer a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+</style>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#edaa77" d="M16 10C0 3-3 22 16 30C35 22 32 4 16 10Z"/><path fill="#c4da90" d="M16 9Q19 -2 31 3Q26 10 16 9M16 9Q11 0 4 2Q7 10 16 9"/><path fill="none" stroke="#a85238" stroke-width="1.6" d="M16 10Q24 18 16 29"/></svg>Peachédex</div><small>Orchard study &nbsp; · &nbsp; № 151</small></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="label">Strict ancestry &nbsp; / &nbsp; Evidence</div><h1>Free to Open</h1>
+<p>Could <b>P</b> be a prerequisite of <b>C</b>? Try adding <b>P → C</b>. If C already leads back to P, the new arrow would close a cycle. Follow each history separately.</p></div>
+<svg class="seal" viewBox="0 0 180 165" aria-label="Peach specimen number 151" role="img">
+<defs><radialGradient id="skin" cx=".24" cy=".25" r=".86"><stop stop-color="#ffe4a4"/><stop offset=".55" stop-color="#ffad73"/><stop offset="1" stop-color="#cf5f46"/></radialGradient></defs>
+<circle cx="89" cy="84" r="72" fill="#f9f6e8" stroke="#b26c46"/><circle cx="89" cy="84" r="66" stroke="#bd8462" stroke-dasharray="1 4" fill="none" stroke-width="2"/>
+<path fill="url(#skin)" stroke="#9c4d2d" stroke-width="1.4" d="M89 51 C18 24 23 120 90 138 C160 117 159 29 89 51Z"/>
+<path d="M89 51 Q124 88 90 138 M89 51 Q83 36 95 19" stroke="#96462c" fill="none" stroke-width="2.2"/>
+<path d="M89 43Q104 5 155 22Q130 54 89 43M85 39Q52 48 36 7 Q80 7 85 39" fill="#346440" stroke="#25432a"/>
+<path d="M89 43L148 23M85 39L42 11" stroke="#b9c989" fill="none"/>
+<g transform="rotate(7 90 90)"><rect x="52" y="70" width="76" height="38" rx="18" fill="#254d3a"/><text x="90" y="98" text-anchor="middle" font-family="Georgia,serif" fill="#fff2d2" font-weight="bold" font-size="27">151</text></g></svg></section>
+<section class="experiment">
+<div class="options" id="presets"><span class="label">Pick a record</span>
+<button data-pair="12">Two paths</button><button data-pair="10">Two cuts</button><button data-pair="15">One of each</button><span class="spacer"></span><button id="self">Can 151 precede itself?</button></div>
+<div class="board" id="board"></div>
+<div class="hint" id="hint"></div>
+<div class="strip"><div class="options" id="scope"><b>Scope</b><button data-s="3">Both</button><button data-s="1">Only I</button><button data-s="2">Only II</button></div><span id="amount"></span></div>
+<div class="answer" aria-live="polite"><div><div class="label">Adding the arrow</div><h2 id="outcome"></h2></div><p id="why"></p></div>
+<div class="actions"><button id="save">Save receipt ↓</button><label class="btn">Open receipt ↑<input type="file" id="upload" accept=".json,application/json"></label><span id="receiptmsg" role="status">Receipts stay on this device. No account needed.</span></div></section>
+<details open><summary>All eight pairs of opposite histories</summary><div class="note"><p>Each link appears once across the two histories. Select a pair to see what the individual counts miss. Read the top path’s two switches first, then the bottom path’s two.</p><div id="pairs"></div><p><b>2 clear · 5 mixed · 1 blocked.</b> Each pair is counted once, regardless of which history comes first. The order of the four links stays fixed.</p></div></details>
+<details><summary>What exactly did we earn?</summary><div class="note grid"><div><h3>A free question</h3><p>Anyone can propose a connection. Declining to answer requires no evidence. Claiming the record permits opposite answers takes two compatible histories, one on each side.</p><p>Here, “clear” means the proposed edge is absent and adding it would preserve acyclicity in every admitted history. Actual historical influence requires its own evidence.</p></div><div><h3>A scoped answer</h3><p>For a blocked history, follow any complete return path. For a clear history, start at C and collect everything reachable. This set excludes P and no active link leaves it. That is a cut.</p><p>On a split pair, choose <b>Only I</b>, then <b>Both</b>. One additional history reopens a settled answer. Each answer keeps the scope where it was earned.</p></div></div></details>
+<details open><summary>Did the arrow ever exist?</summary><div class="note"><p id="past"></p><p>Imagine a copier that always blanks out the proposed arrow and keeps everything else. Every original has to obey strict ancestry. The copier leaves us enough information to know the hidden answer for certain exactly when every admitted history blocks the arrow.</p></div></details>
+<details><summary>What do two bits buy?</summary><div class="note"><p>Keep one flag for seeing a history where the arrow fits and one for seeing a history where it fails. Merge batches by switching on each flag seen in either. No flags means no histories and no verdict.</p><p>If future readers may filter down to any single history, the two flags lose the association between each history and its answer. In that setting the receipt must let the reader recover the answer for every retained history. The downloadable receipt keeps both whole rows and the selection.</p><p>Four varying links are minimal for the three-way collision with opposite pairs and a monotone blocking rule. If larger families only have to show both values for each bit, a three-bit majority rule suffices. That is a different experiment.</p></div></details>
+<footer><span>Chris Pang &amp; Hearthline &nbsp; · &nbsp; <a href="README.md">Proof guide</a> &nbsp; · &nbsp; <a href="../DIRECTORY.md">Directory</a></span><span>Free to Open &nbsp; / &nbsp; 151 &nbsp; / &nbsp; v1</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
+let x=12, mask=3, selfStudy=false;
+const bits=n=>n.toString(2).padStart(4,"0");
+function check(n,loop=false){
+ if(loop)return {blocked:true,path:["151"]};
+ let [a,b,c,d]=bits(n).split("").map(Number);
+ if(a&&b)return {blocked:true,path:["C","A","P"]};
+ if(c&&d)return {blocked:true,path:["C","B","P"]};
+ return {blocked:false,cut:["C",...(a?["A"]:[]),...(c?["B"]:[])]};
+}
+function verdict(n,m=3,loop=false){
+ const answers=[n,n^15].map(v=>check(v,loop).blocked).filter((v,i)=>m&(1<<i));
+ return answers.every(Boolean)?"blocked":answers.some(Boolean)?"mixed":"clear";
+}
+function receipt(){
+ return {format:"peachedex.free-to-open.v1",rule:"strict-acyclic-insertion",question:selfStudy?"151 to 151":"P to C",links:["C to A","A to P","C to B","B to P"],historyI:bits(x),historyII:bits(x^15),admitted:mask,decision:verdict(x,mask,selfStudy),checks:[check(x,selfStudy),check(x^15,selfStudy)]};
+}
+function node(x,y,name,fill="#244c39",r=17){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/><text class="sig" x="'+x+'" y="'+y+'">'+name+'</text>';
+}
+function chart(n,i){
+ const a=bits(n), b=check(n,selfStudy), chosen=mask&(1<<i), roman=i?"II":"I";
+ const lineData=[[42,91,206,31],[206,31,370,91],[42,91,206,151],[206,151,370,91]];
+ let g="";
+ if(selfStudy){
+   g='<path d="M185 84 C80 -8 332 -8 227 84" stroke="#ad4827" fill="none" stroke-width="3" stroke-dasharray="5 4"/><path fill="#ad4827" d="M224 88 l6 -16 l9 8Z"/>'+node(206,104,"151","#224534",28)+'<text x="206" y="159" font-size="14">Proposed self-loop</text>';
+ } else {
+   lineData.forEach(([x1,y1,x2,y2],j)=>{
+     const on=a[j]==="1",lit=on&&((j<2&&a.startsWith("11"))||(j>=2&&a.endsWith("11")));
+     const color=lit?"#a34224":on?"#276f53":"#adb5aa";
+     const ang=Math.atan2(y2-y1,x2-x1), mid=(x1+x2)/2, rise=(y1+y2)/2;
+     const tx=x2-20*Math.cos(ang),ty=y2-20*Math.sin(ang);
+     g+='<path d="M'+x1+' '+y1+' L'+tx+' '+ty+'" stroke="'+color+'" stroke-width="'+(lit?4:2.5)+'" '+(on?'':'stroke-dasharray="5 6"')+'/>';
+     g+='<path fill="'+color+'" transform="translate('+tx+' '+ty+')rotate('+(ang*180/Math.PI)+')" d="M0 0l-11 -5v10Z"/>';
+     g+='<g class="switch" role="button" tabindex="0" data-id="'+(4*i+j)+'" aria-pressed="'+on+'" aria-label="History '+roman+', '+["C to A","A to P","C to B","B to P"][j]+'"><rect x="'+(mid-23)+'" y="'+(rise-17)+'" width="46" height="34" rx="10" fill="'+(on?color:"#f5f4ea")+'" stroke="'+(on?color:"#88988c")+'"/><text x="'+mid+'" y="'+rise+'" style="font:bold 16px monospace;fill:'+(on?"white":"#45584d")+'">'+a[j]+'</text></g>';
+   });
+   g+=node(42,91,"C")+node(206,31,"A","#466143")+node(206,151,"B","#466143")+node(370,91,"P");
+ }
+ let reason=b.blocked?(selfStudy?"151 reaches itself in zero steps.":"Return path &nbsp; "+b.path.join(" → ")):"Reachable set &nbsp; {"+b.cut.join(", ")+"} excludes P.";
+ return '<article class="history '+(chosen?"":"off")+'"><div class="row"><h3>History '+roman+(chosen?"":" · outside scope")+'</h3><span class="mono">'+(selfStudy?"151":a)+'</span></div><svg class="diagram" viewBox="0 0 412 183" aria-label="History '+roman+'">'+g+'</svg><p class="reason"><b class="'+(b.blocked?"n":"y")+'">'+(b.blocked?"Would form a cycle":"Fits without a cycle")+'</b>'+reason+'</p></article>';
+}
+function draw(){
+ let v=verdict(x,mask,selfStudy);document.body.dataset.tone=v;
+ $("board").innerHTML=chart(x,0)+chart(x^15,1);
+ $("hint").textContent=selfStudy?"A study may discuss itself. A strict prerequisite must come earlier.":"Flip any switch. Its partner flips too. Solid arrows are present and dashed arrows are absent.";
+ $("amount").textContent=selfStudy?"Zero prior links needed":mask===3?"Each link occurs in 1 of 2 histories":"One history admitted";
+ $("outcome").textContent={clear:"Clear",mixed:"Mixed",blocked:"Blocked"}[v];
+ $("past").textContent=v==="blocked"?"It had to be absent. Adding it back creates a cycle in every selected history.":("Try history "+(((mask&1)&&!check(x,selfStudy).blocked)?"I":"II")+". Make two originals, one with P → C and one without. Both obey the rule. After copying, they look identical. A lost arrow is possible here, and so is a blank that was always blank.");
+ $("why").textContent=selfStudy?"The proposed 151 → 151 would itself be a cycle. A self-citation alone requires no such arrow.":mask!==3?((v==="clear"?"The selected history has a cut.":"The selected history has a return path.")+" Select Both to widen the scope again."):v==="clear"?"Every history breaks both return routes. Adding P → C fits either history. The gap alone cannot tell us whether anyone intended that connection.":v==="blocked"?"Both histories have a return path. One goes through A, the other through B. We can rule the arrow out without knowing which path is real.":"One history would let us add P → C. The other supplies a path back. Both still fit the record, so the verdict is genuinely unresolved.";
+ all("[data-pair]").forEach(b=>b.setAttribute("aria-pressed",!selfStudy&&[x,x^15].includes(+b.dataset.pair)));
+ all("[data-s]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===mask));
+ $("self").setAttribute("aria-pressed",selfStudy);
+ $("self").textContent=selfStudy?"Back to four links":"Can 151 precede itself?";
+ $("receiptmsg").textContent="Receipts stay on this device. No account needed.";
+}
+for(let i=0;i<8;i++){
+ const b=document.createElement("button"); b.dataset.pair=i;
+ b.innerHTML=bits(i)+" / "+bits(i^15)+"<span>"+verdict(i)+"</span>";
+ $("pairs").appendChild(b);
+}
+all("[data-pair]").forEach(b=>b.onclick=()=>{selfStudy=false;x=+b.dataset.pair;mask=3;draw()});
+all("[data-s]").forEach(b=>b.onclick=()=>{mask=+b.dataset.s;draw()});
+$("self").onclick=()=>{selfStudy=!selfStudy;mask=3;draw()};
+function toggle(e){
+ const b=e.target.closest(".switch");if(!b)return;
+ if(e.type==="keydown"&&!["Enter"," "].includes(e.key))return;
+ e.preventDefault();const id=+b.dataset.id;x^=8>>(id%4);draw();
+ if(e.type==="keydown")all(".switch")[id].focus();
+}
+$("board").onclick=toggle;$("board").onkeydown=toggle;
+$("save").onclick=()=>{
+ const el=document.createElement("a"), blob=new Blob([JSON.stringify(receipt(),null,2)],{type:"application/json"});
+ el.href=URL.createObjectURL(blob); el.download="Peach-151-"+(selfStudy?"self":bits(x))+"-"+mask+".json";el.click();
+ setTimeout(()=>URL.revokeObjectURL(el.href),1000);
+ $("receiptmsg").textContent="Receipt prepared. Open it here to check both histories again.";
+};
+$("upload").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+   if(file.size>10000)throw Error();
+   const d=JSON.parse(await file.text());
+   if(d.format!=="peachedex.free-to-open.v1"||d.rule!=="strict-acyclic-insertion"||!["P to C","151 to 151"].includes(d.question)||typeof d.historyI!=="string"||!/^[01]{4}$/.test(d.historyI)||![1,2,3].includes(d.admitted))throw Error();
+   const n=parseInt(d.historyI,2),l=d.question==="151 to 151";
+   if(bits(n^15)!==d.historyII||JSON.stringify(d.links)!==JSON.stringify(receipt().links)||d.decision!==verdict(n,d.admitted,l)||JSON.stringify(d.checks)!==JSON.stringify([check(n,l),check(n^15,l)]))throw Error();
+   x=n;selfStudy=l;mask=d.admitted;draw();$("receiptmsg").textContent="Recomputed both histories. The saved answer matches.";
+ }catch{$("receiptmsg").textContent="Receipt could not be verified. Kept your current experiment."}
+ e.target.value="";
+};
+draw();
+</script></body></html>

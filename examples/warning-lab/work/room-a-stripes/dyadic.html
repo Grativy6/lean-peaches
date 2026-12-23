@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two passes, one guarantee · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--bg:#f8f6ee;--white:#fffefa;--ink:#133d33;--leaf:#14604e;--line:#cbd7cb;--light:#e1ede3;--peach:#ffe3ce;--clay:#793711;--muted:#486459;--sky:#e6ebf4;--blue:#324b71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px clamp(14px,3.5vw,42px) 36px}
+header,footer,.switch,.line,.group,.brand,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.switch,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header,footer,.hint{font-size:.88rem;color:var(--muted)}
+.brand,.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:760;color:var(--ink)}
+.fruit{width:21px;height:20px;border-radius:60% 46% 52% 51%;background:#f9a86b;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:"";position:absolute;top:-5px;left:12px;width:11px;height:7px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1.6rem/1.14 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:20px 0 9px}
+a{color:var(--leaf);text-underline-offset:3px}a:hover{color:var(--clay)}
+.intro{color:var(--muted);max-width:77ch}
+input,button{font:620 .91rem/1.3 system-ui;color:inherit;background:var(--white);border:1px solid #a1b3a8;border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}button:hover{background:var(--light)}
+button[aria-pressed=true],button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc561c;outline-offset:3px}
+form{margin:20px 0 5px}
+form label{font-weight:680}
+input{width:6.2em}
+form .group{gap:5px}
+form .group button{padding:7px 10px}
+form button[type=submit]{margin-right:8px}
+#message{color:var(--clay);font-size:.91rem}
+#message:not(:empty){margin:6px 0}
+figure{margin:15px 0 14px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.2vw,25px)}
+.kicker{font-weight:660;font-size:.88rem;color:var(--muted)}
+.line{gap:10px}
+.line .tag{color:var(--leaf)}
+.track{margin:15px 0 30px;position:relative;height:104px;background:linear-gradient(90deg,var(--peach) 50%,var(--light) 50%);border-radius:10px}
+.track.early{background:var(--light)}
+.track::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--muted)}
+.tick{position:absolute;top:100%;padding-top:3px;font-size:.81rem;color:var(--muted)}
+.tick.mid{left:50%;transform:translateX(-50%)}.tick.end{right:0}
+.pin{position:absolute;left:var(--x);height:41px;width:0;top:7px;display:flex;justify-content:center;align-items:center}
+.pin.second{top:56px}
+.pin b{display:grid;place-items:center;flex:none;background:var(--blue);color:white;width:30px;height:30px;border-radius:100%}
+.pin.second b{background:var(--clay);border-radius:7px}
+.pin:before{content:"";position:absolute;width:1px;height:41px;top:0;left:0;background:var(--ink)}
+.pin b{position:relative}
+#why{font-size:.95rem;max-width:83ch;margin:12px 0 17px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case{min-width:0;border-top:1px solid var(--line);padding-top:14px}
+.case h3{font:680 1rem/1.4 system-ui;letter-spacing:0;color:var(--blue)}
+.case:nth-child(2) h3{color:var(--clay)}
+.n{font-size:.96rem;font-weight:650;overflow-wrap:anywhere}
+.pair-row{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:.94rem}
+.pair-row strong{text-align:right}
+.yes{color:var(--leaf)}.wait{color:var(--clay)}
+small{color:var(--muted);font-size:.8rem}
+.result{background:var(--light);padding:13px 16px;border-radius:9px;margin:18px 0 12px}
+details{border-top:1px solid var(--line);padding:12px 0 0}
+details[open] summary{margin-bottom:10px}
+summary{cursor:pointer;font-weight:690}
+code{font: .87rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.long{overflow-wrap:anywhere;margin:6px 0 0}
+#edge{padding:17px 0 21px}
+#edge p{max-width:81ch;margin:8px 0 12px}
+#edge .group{gap:5px}
+#offsets{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:10px 0}
+#offsets button{padding:0 2px;min-width:0;border-color:transparent}
+#offsets .full{background:var(--light);color:var(--ink)}
+#offsets .open{background:var(--peach);color:var(--clay)}
+#offsets button[aria-pressed=true]{border:2px solid currentColor}
+#offsets button:hover{border-color:currentColor}
+#offsetNote{min-height:2.8em;color:var(--ink)}
+footer{padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:780px){#offsets{grid-template-columns:repeat(8,1fr)}form .group{flex-basis:100%}header .tag{letter-spacing:.05em}.pairs{gap:12px}.pair-row{font-size:.87rem}}
+@media(max-width:664px){.pairs{grid-template-columns:1fr}.case h3{font-size:.95rem}.pair-row{font-size:.92rem}h1{font-size:2.2rem}main{padding-top:14px}form{gap:7px}form button[type=submit]{margin:0}.intro{font-size:.97rem}}
+@media(max-width:390px){form label{font-size:.87rem}input{width:5em}form .group button{padding:5px 7px}#offsets{gap:3px}.pair-row{font-size:.86rem}header{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="fruit"></span>CLEAN PEACHES</div><a href="DYADIC.md">Proof and limits ↗</a></header>
+<h1>Two passes, one guarantee</h1>
+<p class="intro">Take two numbers t just above one eighth of 2ᵐ. Both pass a square test for missing roots. Yet at every width from 28, <strong>at least one gives full counts for both 2ᵐ t and 2ᵐ t + 1.</strong></p>
+<form id="choose">
+<label for="width">Zero bits m</label><input id="width" inputmode="numeric" value="64" aria-describedby="message"><button type="submit">Show</button>
+<div class="group" aria-label="Example widths"><button type="button" id="record" data-m="28">28</button><button type="button" id="wall" data-m="64">64</button><button type="button" data-m="371">371</button><button type="button" data-m="1045">1,045</button><button type="button" data-m="4096">4,096</button></div>
+</form>
+<div role="alert" id="message"></div>
+<figure>
+<div class="line"><h2>Where the remainders land</h2><span class="tag" id="scale"></span></div>
+<p class="hint">Divide each t by the block length. The markers show the fraction left over.</p>
+<div class="track" id="track" role="img"><span class="tick">0</span><span class="tick mid">½ block</span><span class="tick end">1 block</span><div id="pinA" class="pin"><b>A</b></div><div id="pinB" class="pin second"><b>B</b></div></div>
+<p id="why"></p>
+<div id="pair" class="pairs" aria-live="polite"></div>
+<figcaption class="result"><b>The finite check goes further.</b> Both multipliers keep all their roots for each tested width from 28 to 4,096. The size check tries every possible sample scale at the chosen width.</figcaption>
+<details id="math"><summary>Inspect the exact numbers</summary>
+<p class="hint">For each offset y, take t = 2ᵐ⁻³ + y. Test k = 2ᵐ t and k + 1. A full count gives each allowance exactly its own number of distinct roots in the 2-adic integers.</p>
+<p class="long">At sample 16 on the first start, the square check asks whether 16,368,508,691 y² + 45,045 is divisible by 2ᵐ⁻⁵. Both offsets are too large to give a split at that sample.</p>
+<div id="raw"></div>
+</details>
+</figure>
+<section id="edge">
+<h2>How far to the right is safe?</h2>
+<p>Keep the same width. Choose a fraction of 2ᵐ, then add one of these small offsets. A green square certifies both full counts. Peach means this test leaves the question open.</p>
+<div class="group" aria-label="Starting fraction"><button data-h="3" data-a="1">⅛</button><button data-h="2" data-a="1">¼</button><button data-h="3" data-a="3">⅜</button><button data-h="4" data-a="5">5⁄16</button></div>
+<div id="offsets" aria-label="Offset above the chosen fraction"></div>
+<div class="hint" id="offsetNote" aria-live="polite"></div>
+</section>
+<footer><a href="RETURN.md">Room A findings</a><a href="slopes.html">Rational intervals</a><a href="dyadic_check.py">Exact arithmetic</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md#reflected-controls">Receipts</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const pow=n=>1n<<BigInt(n)
+const fmt=x=>x.toLocaleString('en-US')
+const label=x=>x.toString().length<=18?fmt(x):x.toString().slice(0,6)+'…'+x.toString().slice(-6)
+const initials=[0n,0n,0n,1n]
+function lift(d){
+ for(let k=initials.length;k<=d;k++){
+  const t=initials[k-1]
+  const flip=(16368508691n*t*t+45045n)&pow(k-1)
+  initials.push(t+(flip?pow(k-2):0n))
+ }
+ return initials[d]
+}
+function experiment(m){
+ const p=Math.floor(Math.log2(m)),L=pow(m-p),B=pow(m-6),u=lift(m-5)
+ const samples=[B+u,2n*B-u].map(y=>{
+  const t=8n*B+y,left=t%L
+  const pass=(16368508691n*y*y+45045n)%pow(m-5)===0n
+  let rejected=0
+  for(let s=4;s<=p;s++)if(t%pow(m-s)>=pow(m+s-2**s))rejected++
+  return {y,t,left,pass,rejected,cert:p<6||2n*left>=L}
+ })
+ return {m,p,L,u,samples}
+}
+function localTest(m,h,a,y){
+ let r=0
+ while(y%(2**(r+1))===0)r++
+ const l=Math.floor(Math.log2(y))+1
+ const need=9*2**(h+2*r)+2*l
+ const odd=r===0&&(h===2||(h===3&&a===3))
+ return {r,l,need,odd,ok:odd||need<=m}
+}
+let current=64, h=2, a=1, offset=1
+function edge(){
+ document.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.h===h&&+x.dataset.a===a))
+ const entries=Array.from({length:16},(_,index)=>{
+  const y=index+1,{ok}=localTest(current,h,a,y)
+  return '<button data-y="'+y+'" class="'+(ok?'full':'open')+'" aria-pressed="'+(y===offset)+'" aria-label="Offset '+y+', '+(ok?'full counts':'open here')+'">'+y+'</button>'
+ })
+ $('offsets').innerHTML=entries.join('')
+ const {r,l,need,odd,ok}=localTest(current,h,a,offset)
+ $('offsetNote').textContent='+'+offset+' above '+a+'/'+(2**h)+' · '+(odd?'Both counts are full by the odd-offset rule from 28.':(ok?'Both counts are full. ':'Open under this test. ')+'The offset has '+r+' trailing zero'+(r===1?'':'s')+' in '+l+' bit'+(l===1?'':'s')+'. The bound needs m ≥ '+fmt(need)+' from 9 × 2^('+h+' + 2 × '+r+') + 2 × '+l+'.')
+}
+function row(key,value,cl=''){return '<div class="pair-row"><span>'+key+'</span><strong class="'+cl+'">'+value+'</strong></div>'}
+function draw(m){
+ const {p,L,samples}=experiment(m)
+ current=m
+ $('message').textContent=''
+ $('width').removeAttribute('aria-invalid')
+ $('width').value=m
+ document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===m))
+ $('scale').textContent='m = '+fmt(m)+' · block length 2^'+(m-p)
+ $('track').classList.toggle('early',p<6)
+ $('why').textContent=p<6?'Below 64, the blocks are too wide for either offset to lose roots. Both counts are full at both points.':'A loss here needs a remainder strictly between zero and half a block. The two remainders add to one block, so the multiplier on the right keeps both full counts.'
+ const positions=[]
+ $('pair').innerHTML=samples.map(({y,t,left,pass,rejected,cert},j)=>{
+  const key='AB'[j],share=Number((left*1000000n+L/2n)/L)/10000
+  const shown=share<.005?'under 0.01':share>=99.995?'over 99.99':
+    Math.abs(share-50)<.005?(2n*left<L?'just under 50':'just over 50'):share.toFixed(2)
+  $('pin'+key).style.setProperty('--x',share+'%')
+  positions.push(key+' at '+shown+' percent')
+  return '<div class="case"><h3>'+key+' &nbsp;·&nbsp; Offset <span class="n">'+label(y)+'</span></h3>'+
+    row('Remainder',shown+'% of block')+row('Square test',pass?'Pass':'Fail')+
+    row('Pair argument',cert?'Full counts':'Undecided',cert?'yes':'wait')+
+    row('Sample scales',rejected+' of '+(p-3)+' ruled out','yes')+'</div>'
+ }).join('')
+ $('track').setAttribute('aria-label',positions.join(', '))
+ $('raw').innerHTML=samples.map(({y,t,left},j)=>'<p class="long"><b>'+('AB'[j])+'</b> · <code>y = '+y+'<br>t = '+t+'<br>remainder = '+left+'</code></p>').join('')
+ edge()
+}
+$('choose').onsubmit=e=>{
+ e.preventDefault()
+ const v=$('width').value.trim()
+ if(!/^[1-9][0-9]{1,3}$/.test(v)||+v<28||+v>4096){
+  $('message').textContent='Enter a whole width from 28 through 4096. The last valid example stays visible.'
+  $('width').setAttribute('aria-invalid','true')
+  return
+ }
+ draw(+v)
+}
+document.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>draw(+x.dataset.m))
+document.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{h=+x.dataset.h;a=+x.dataset.a;edge()})
+$('offsets').onclick=e=>{if(e.target.dataset.y){offset=+e.target.dataset.y;edge();document.querySelector('[data-y="'+offset+'"]').focus({preventScroll:true})}}
+draw(64)
+</script>
+</body>
+</html>

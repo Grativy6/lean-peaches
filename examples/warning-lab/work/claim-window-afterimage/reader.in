@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two readings of 968 · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+h1{font-size:clamp(2.55rem,5vw,4rem)}
+h2{font-size:1.6rem}h3{font-size:1.28rem;letter-spacing:-.015em}
+.intro{align-items:end;gap:15px}
+.intro p{max-width:464px}
+#choices{margin:16px 0;gap:7px}
+#choices .label{margin-right:6px}
+#choices button{min-width:51px}
+.stage{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:14px}
+.plot{display:flex;flex-direction:column;min-width:0}
+#chart{display:flex;align-items:stretch;gap:2px;height:231px;margin:15px 0 7px;position:relative}
+#chart:before{content:"";position:absolute;inset:0 0 29px;pointer-events:none;background:repeating-linear-gradient(to top,#dfdfd4 0px,#dfdfd4 1px,transparent 1px,transparent 25%);border-block:1px solid var(--line)}
+#chart button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:0 0 3px;border:0;background:none;gap:6px;font:600 .76rem/20px system-ui;min-width:0;position:relative}
+#chart button:hover{background:#eee8d896}
+#chart button[aria-pressed=true]{color:var(--red);background:#ffe7cf80}
+#chart button.sibling span{border-bottom:2px solid var(--red);line-height:18px}
+#chart button[aria-pressed=true] span{background:var(--ink);color:white;border-radius:5px}
+#chart span{display:block;min-width:1.7em}
+.bar{width:79%;display:flex;flex-direction:column;justify-content:end;height:calc(100% - 26px)}
+.bar i{display:block;width:100%}
+.live{background:#23705d}
+.dead{background:repeating-linear-gradient(120deg,#efac76,#efac76 4px,#f9c193 4px,#f9c193 7px)}
+#chart button[aria-pressed=true] .bar i:last-child{background:#0e4136}
+.legend{font-size:.83rem;gap:13px;margin-bottom:15px}
+.swatch{width:.75rem;height:.75rem;display:inline-block;border-radius:2px;margin-right:4px}
+.leg{display:inline-flex;gap:3px;align-items:baseline}
+.pager{margin-top:auto;justify-content:space-between}
+.pager button{padding:6px 11px}
+.pager button:last-child{margin-left:auto}
+.dark{background:var(--ink);border-color:var(--ink);color:#fff9eb;display:flex;flex-direction:column;gap:12px}
+.dark .small{color:#c3dccf}
+.dark .label{color:#b6dacc}
+.big{color:var(--peach);font:400 3.6rem/1 Georgia,serif;letter-spacing:-.032em}
+#signal{border-top:1px solid #ffffff38;padding-top:13px;display:flex;gap:11px;align-items:center}
+#signal strong{font-size:1.04rem;color:var(--peach)}
+#rhythm{display:flex;gap:5px}
+#rhythm b{font:500 1.33rem/39px ui-monospace,monospace;color:#bee5d0;border:1px solid #477466;border-radius:7px;text-align:center;width:33px}
+#rhythm .here{background:var(--peach);color:#353023;border-color:var(--peach)}
+#forecast{margin-top:auto;background:#28544a;border-radius:12px;padding:10px 13px}
+#forecast span{display:block;color:#ffedc7;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+#path{font-size:1.08rem;font-weight:650;margin-top:5px}
+#remark{font-size:.91rem}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.lower p{font-size:.94rem;margin:9px 0 12px}
+.pair{display:flex;gap:8px}
+.pair div{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.pair strong{display:block;font:400 1.8rem Georgia,serif}
+.pair .start{background:var(--soft)}
+.pair .stop{background:#ffe5cd}
+#example{font:500 .95rem/1.55 ui-monospace,monospace;background:var(--soft);padding:10px 13px;border-radius:9px;overflow-wrap:anywhere}
+#ending{margin-bottom:0}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:660}
+details p{margin:10px 0 6px;max-width:890px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.stage,.lower{grid-template-columns:1fr}.intro p{max-width:660px}.intro{gap:10px}#chart{height:213px}.pager{justify-content:start}}
+@media(max-width:580px){main{padding:11px}.card,details{padding:14px}.label{letter-spacing:.065em}.intro{margin:17px 0 12px}
+#choices{gap:4px;justify-content:space-between}#choices .label{width:100%;margin:0}
+#choices button{min-width:0;flex:1;padding:7px}
+#chart{height:190px;gap:1px}#chart button{font-size:.68rem}#chart span{min-width:1.35em}
+#chart.dense button:nth-child(even):not([aria-pressed=true]) span{visibility:hidden}
+.legend{gap:8px}.pager{gap:6px}.pager button{font-size:.8rem;padding:6px 9px}
+.pager #jump{order:3;width:100%}
+.pager #next{margin-left:auto}
+header .small{display:none}.big{font-size:3.1rem}
+}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Claim Window &nbsp; / &nbsp; The warning bit</div><div class="small">Lean Peaches &nbsp; · &nbsp; Offline study</div></header>
+<div class="intro">
+<h1>Two readings of 968</h1>
+<p>How many positions can still match after a run of zeros? Two different depths give the same count. Try the other 968 and see what the next zero reveals.</p>
+</div>
+<nav id="choices" aria-label="Swap allowance"><span class="label">Swap limit</span></nav>
+<div class="stage">
+<section class="card plot">
+<div class="row"><h2 id="title"></h2><span class="small" id="period"></span></div>
+<div id="chart" role="group" aria-label="Counts by number of low zero bits"></div>
+<div class="legend"><span class="leg"><i class="swatch live"></i>Continuing classes <strong id="living"></strong></span><span class="leg"><i class="swatch dead"></i>Temporary classes <strong id="dying"></strong></span></div>
+<div class="pager"><button id="back">← Fewer</button><button id="jump" class="warm"></button><button id="next" class="primary">Next zero →</button></div>
+</section>
+<section class="card dark" aria-live="polite">
+<div><div class="label">Matching positions</div><div class="big" id="count"></div></div>
+<div id="signal"><div id="rhythm" aria-hidden="true"></div><div><div class="small">Low two bits differ?</div><strong id="answer"></strong></div></div>
+<p id="remark"></p>
+<div id="forecast"><span>Next three counts</span><div id="path"></div></div>
+</section>
+</div>
+<div class="lower">
+<section class="card"><h3>Where does the next bit go?</h3>
+<p id="split"></p><div class="pair"><div class="start"><span class="small">Another 0</span><strong id="left"></strong></div>
+<div class="stop"><span class="small">A 1 instead</span><strong id="right"></strong></div></div>
+<p id="settle"></p></section>
+<section class="card"><h3 id="under"></h3><p id="why"></p><div id="example"></div><p id="ending"></p></section>
+</div>
+<details><summary>What are we counting?</summary>
+<p>Imagine a sequence of n labeled machine runs, with at most k swaps. The number of allowed histories S is the sum of choose(n, j) for j from 0 through k. The warning adds a bit when k is less than n and S is a power of two. One necessary test asks whether S ends in at least 2k binary zeros.</p>
+<p>Each bar gives the number of possible n in one period for which S ends in the selected number of zeros. At depth b we use the block starting at 0 with length 2 raised to ⌊log₂ k⌋ + b. At zero depth this is just our starting block. Doubling it gives the two outcomes of the next test. Bar heights show counts, not percentages.</p>
+<p>A continuing class can supply a match at every greater depth. The exact position can change. A temporary class runs out at a specific depth. A match is a necessary filter. It leaves open whether the full count is a power of two.</p>
+</details>
+<details><summary>Why does a four-beat question work?</summary>
+<p>You know k and the number of matches. You want all the counts that follow if the reading keeps ending in zeros. Keep one more answer about the current depth. Do its last two binary digits differ? The replies cycle through 0, 1, 1, 0 starting at depth zero.</p>
+<p>The bit separates every repeated count before the final flat stretch in these six cases. On the flat stretch the count stays fixed forever. Lean checks both facts. This lets a reader reproduce all future counts. It gives no general decoder for individual positions or for arbitrary swap limits.</p>
+<p>At 14 swaps, consecutive depths 6 and 7, 8 and 9, and 10 and 11 must be distinguishable. At 46, depths 9 and 11 must be distinguishable too. These requirements rule out periods 1, 2 and 3. At period 4 they force the pattern up to swapping yes with no.</p>
+</details>
+<footer class="small"><span>Six swap limits · Every depth · One shared question</span><span>151 Lean results · See the proof map in the kit</span></footer>
+</main>
+<script>
+'use strict'
+const all=__DATA__
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s
+const fmt=n=>n.toLocaleString('en-US')
+const tag=b=>+(b%4===1||b%4===2)
+const sum=pair=>pair[0]+pair[1]
+const get=k=>all.find(s=>s.k===k)
+let k=46,b=9
+const start=s=>Math.max(s.L,s.G)
+const initial={14:11,29:19,46:9,27:14,91:14,123:16}
+const count=(s,b)=>b<start(s)?sum(s.series[b]):s.C
+function recover(s,n,q){
+ if(n===s.C)return start(s)
+ for(let j=0;j<start(s);j++)if(count(s,j)===n&&tag(j)===q)return j
+ throw Error('No fitting count and bit')
+}
+function go(j){b=j;show()}
+function choose(id){
+ k=id
+ const s=get(k),bars=$('chart'),peak=Math.max(...s.series.map(sum))
+ for(const el of $('choices').querySelectorAll('button'))el.setAttribute('aria-pressed',String(+el.textContent===k))
+ bars.replaceChildren()
+ bars.classList.toggle('dense',s.series.length>17)
+ s.series.forEach(([living,dead],j)=>{
+   const btn=document.createElement('button')
+   btn.title=j+' zeros · '+fmt(living+dead)+' positions'
+   btn.setAttribute('aria-label',btn.title)
+   btn.innerHTML='<div class="bar"><i class="dead" style="height:'+dead*100/peak+'%"></i><i class="live" style="height:'+living*100/peak+'%"></i></div><span>'+j+'</span>'
+   btn.onclick=()=>go(j)
+   bars.append(btn)
+ })
+ go(initial[k])
+}
+function show(){
+ const s=get(k),T=start(s),m=Math.floor(Math.log2(k)),n=count(s,b),a=s.series[b],q=tag(b)
+ const same=s.series.findIndex((p,j)=>j!==b&&j<T&&sum(p)===n)
+ const other=same>=0?same:initial[k]
+ const found=recover(s,n,q),future=[1,2,3].map(j=>count(s,found+j))
+ const left=future[0],right=2*n-left
+ say('title',b+' low '+(b===1?'zero':'zeros'))
+ say('period','Block of '+fmt(2**(m+b))+' rows')
+ say('living',fmt(a[0]));say('dying',fmt(a[1]))
+ Array.from($('chart').children).forEach((btn,j)=>{
+   btn.classList.toggle('sibling',j===same)
+   btn.setAttribute('aria-pressed',String(j===b))
+ })
+ $('back').disabled=b===0
+ $('next').disabled=b===s.series.length-1
+ say('jump',same>=0?'Try the other '+fmt(n):b===other?'First stable depth':'Back to '+other+' zeros')
+ $('jump').onclick=()=>go(same<0&&b===other?T:other)
+ say('count',fmt(n))
+ $('rhythm').innerHTML=[0,1,1,0].map((v,j)=>'<b class="'+(j===b%4?'here':'')+'">'+v+'</b>').join('')
+ say('answer',(b%4).toString(2).padStart(2,'0')+'  ·  '+(q?'Yes':'No'))
+ say('remark',same>=0?'Depths '+Math.min(b,same)+' and '+Math.max(b,same)+' tie at '+fmt(n)+'. The extra answer selects depth '+found+'.':
+   b>=T?'The final count has arrived. Any number of further zero bits gives the same count.':
+   'Here the count already identifies depth '+b+'. The extra answer is spare.')
+ say('path',future.map(fmt).join(' → '))
+ say('split','The next block is twice as long. Its '+fmt(2*n)+' matches for the old reading split according to the new digit.')
+ say('left',fmt(left));say('right',fmt(right))
+ say('settle','From '+T+' low zeros onward, every later refinement keeps '+fmt(s.C)+' positions per period. The actual positions can move.')
+ const type=s.L<s.G
+ say('under',type?'The extra positions disappear':'The surviving classes grow')
+ say('why','At '+k+' swaps, '+(k-2)+' classes can keep going. Their contributions settle by depth '+s.L+'. The temporary classes are gone at '+s.G+'.')
+ const r=2**Math.ceil((s.t+s.M)/2)
+ if(type){
+   say('example','n ≡ '+fmt(s.c)+'  (mod '+fmt(r)+')')
+   say('ending','Every row with this ending passes '+s.t+' zeros and fails the next. These '+fmt(count(s,s.t)-s.C)+' positions account for the entire excess at depth '+s.t+'.')
+ }else{
+   say('example',fmt(count(s,T-1))+' → '+fmt(s.C)+'  (+'+fmt(s.C-count(s,T-1))+')')
+   say('ending','At the last split, the continuing classes alone supply the increase.'+(k===46?' At depth 9 there were 192 temporary positions. At depth 11 the same total has none.':' The terminal branches have already stopped.'))
+ }
+}
+for(const id of [14,29,46,27,91,123]){
+ const el=document.createElement('button');el.textContent=id;el.onclick=()=>choose(id);$('choices').append(el)
+}
+$('back').onclick=()=>go(Math.max(0,b-1))
+$('next').onclick=()=>go(Math.min(get(k).series.length-1,b+1))
+choose(46)
+</script></body></html>

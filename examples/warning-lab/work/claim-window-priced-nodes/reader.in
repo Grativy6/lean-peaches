@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who needs thirteen? · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+[hidden]{display:none!important}h1{font-size:clamp(2.65rem,5.4vw,4.15rem)}h2{font-size:1.86rem;margin:7px 0 12px}h3{font-size:1.26rem;margin-bottom:7px}p+p,summary+p{margin-top:9px}.label{color:#526c5e}.intro p{max-width:545px}.tools{margin:15px 0}nav{padding:4px;border-radius:12px;background:#e7ece0;gap:4px}nav button{flex:1;background:none;border-color:transparent;font-size:.94rem}nav button[aria-pressed=true]{background:#fffdf6;color:var(--pine);border-color:#b7c2ad;box-shadow:0 2px 5px #32512f12}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:13px;margin-top:14px}.card{min-width:0}.dark{background:#133f34;color:#fff8e7;border-color:#133f34}.dark h2,.dark .big{color:#ffcd96}.dark .label,.dark .small{color:#c1dccd}
+.big{font:400 2.68rem/1.07 Georgia,serif;letter-spacing:-.045em}.box{border-radius:12px;background:#eaf0df;padding:13px 15px;margin:15px 0}.dark select{color:var(--ink);background:var(--card)}
+.dark .box{background:#ffffff12}.label+div.big{margin:5px 0 10px}
+.row a{color:var(--pine)}.box.ouch{background:#ffebd5;color:#8c3716}.bitRow{font:600 clamp(1rem,2.45vw,1.53rem)/1.5 ui-monospace,monospace;letter-spacing:.075em;overflow-wrap:anywhere}.mark{color:#ffbe7c}.mask{color:#bed0c1}
+.witnesses{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:14px 0 12px}.witnesses button{height:26px;min-height:0;padding:0;font-size:.78rem;border:1px solid #133f3419;border-radius:5px}.witnesses button[aria-pressed=true]{outline:2px solid var(--red);outline-offset:1px}.witnesses button:hover{border-color:var(--red)}
+.sep{border-top:1px solid #ffffff49;margin-top:9px;padding-top:8px}
+#linkage{display:block;margin-top:14px}.light{color:#6d331e;background:var(--honey);border-color:var(--peach);margin-top:12px}.light:hover{background:#ffc387}.light:disabled{background:#cbe3c9;border-color:transparent;color:var(--pine);opacity:1}
+aside{font-size:.88rem;background:#ffebce;padding:12px 16px;border-radius:12px;margin-top:14px;color:#643d1d}
+details{margin-top:13px}summary{cursor:pointer;font-weight:690}
+label{font-weight:660}
+.block{margin:7px 0 12px}.line{height:14px;border-radius:4px;background:#e8e5d5;overflow:hidden;margin-top:6px}.line span{display:block;border-radius:4px;height:100%;background:#ec9a5f}.line.green span{background:#448365}
+.pill{display:inline-flex;padding:4px 9px;border-radius:40px;background:#e4eddc;font-weight:600;color:var(--pine);font-size:.8rem}
+#shelf{gap:5px}#shelf button{min-width:35px}
+#graph,#flow{width:100%;display:block}#flow{max-width:425px;margin:auto}#graph{margin:12px 0}
+input[type=range]{accent-color:var(--pine);width:100%;margin:12px 0}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.counts b{display:block;font-size:1.35rem}
+footer{border-top:1px solid var(--line);margin-top:17px;padding-top:14px}
+#jump .step{font-size:.82rem}
+#modes,.costrow{margin-top:10px}.fee{font-weight:700;color:#8f421f}
+#qa{margin:8px 0}
+#micro{font-size:.9rem}#audit{display:block;margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.intro p{max-width:695px}.intro{gap:12px}main{padding:13px}.witnesses{grid-template-columns:repeat(16,minmax(0,1fr))}.witnesses button{height:32px}}
+@media(max-width:540px){main{padding:10px}.brand{font-size:.68rem}header .small{display:none}.tools{margin:12px 0}.intro{margin:13px 0}.intro p{font-size:.95rem}.grid{gap:10px}.card,details{padding:14px}nav button{font-size:.84rem;padding:8px 4px}button,select{padding:7px 10px}.flex,.row{gap:6px}.witnesses{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.witnesses button{height:29px}.big{font-size:2.36rem}.bitRow{font-size:1.1rem}h2{font-size:1.58rem}#shelf{gap:4px}.tools .row{align-items:flex-start}}
+</style></head><body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg> Clean Peaches &nbsp; / &nbsp; Claim Window</div><span class="small">Warning bit lab &nbsp; / &nbsp; Offline study</span></header>
+<div class="intro"><h1>Who needs thirteen?</h1><p>At 137 swaps, asking for thirteen low bits of every count costs 1,781 bits. Let each witness pay its own price. Can we keep every class alive for less?</p></div>
+<nav aria-label="Experiments">
+<button data-tab="budget" aria-pressed="true">Drop one bit</button>
+<button data-tab="split" aria-pressed="false">Count futures</button>
+<button data-tab="returns" aria-pressed="false">Test a return</button>
+</nav>
+<div id="chooser" class="tools row"><label for="k">Swaps allowed</label><div class="flex" id="shelf"></div>
+<select id="k" aria-label="Swap allowance"></select></div>
+<section id="budget">
+<div class="grid">
+<section class="card">
+<div class="row"><span class="label">01 &nbsp; A different price for each count</span><span class="pill" id="saved"></span></div>
+<h2 id="total"></h2>
+<div class="block"><div class="row"><span id="uniform"></span><b id="flat"></b></div><div class="line"><span id="flatBar"></span></div></div>
+<div class="block"><div class="row"><span>Individual requests</span><b id="custom"></b></div><div class="line green"><span id="gainBar"></span></div></div>
+<p class="small">Each square shows the number of bits requested at one address. Select a square to inspect it.</p>
+<div class="witnesses" id="board" aria-label="Choose a witness"></div>
+<div class="row"><span id="bits" class="pill"></span><span id="free" class="small"></span></div>
+<p id="extra" class="small costrow"></p>
+</section>
+<section class="card dark" aria-live="polite">
+<span class="label">02 &nbsp; Keep the address, change the evidence</span>
+<h2 id="address"></h2>
+<div class="flex"><label for="node">Witness</label><select id="node"></select></div>
+<div class="box">
+<div class="small" id="binlabel"></div>
+<div class="bitRow" id="bin"></div>
+<div class="small sep" id="price"></div>
+</div>
+<div id="offer"><p id="cost"></p><button id="remove" class="light">Remove one bit</button></div>
+<div id="challenge" hidden>
+<div class="box"><div class="small">Original count · low bits</div><div id="real" class="bitRow"></div>
+<div class="small">Alternative count · low bits</div><div id="alternate" class="bitRow"></div></div>
+<p id="audit"></p><p class="small" id="witnessText"></p>
+<button id="restore" class="light">Restore the bit</button>
+</div></section></div>
+<aside id="micro">The guarantee covers monotone whole-number sequences that become monic polynomials of the stated degree after factorial scaling. The real subset count is one member. The alternative tests what a reader could justify from these bits alone.</aside>
+<details><summary>How does an address earn its price?</summary>
+<p>For each other address, count the binary digits shared from the right. Add these counts to get the total V. The largest shared count plus one gives the shortest distinguishing width d. For a single witness d is zero. If the factorial of the allowance ends in w binary zeros, request V + d − w low bits of this count.</p>
+<p>The model treats each requested digit as an observation. The positions, the rule and the ability to evaluate future counts are supplied separately. A reader who already has the exact counting formula can compute these values directly.</p>
+<p id="model" class="box"></p></details></section>
+<section id="split" hidden>
+<div class="grid"><div class="card">
+<span class="label">01 &nbsp; How many positions still fit?</span>
+<h2 id="number"></h2>
+<p id="nView"></p>
+<svg id="graph" viewBox="0 0 510 209" role="img" aria-label="Compatible positions as more binary digits are observed"></svg>
+<label for="precision" class="row"><b>Zero bits required</b><output id="seen"></output></label>
+<input type="range" id="precision" min="0" max="15" value="12">
+<div class="row"><button id="previous">Last change</button><button id="threshold" class="primary">First stable count</button></div>
+<div class="box"><span class="label">What must a reader save?</span><h3 id="reader"></h3><p class="small" id="reason"></p></div>
+</div>
+<div class="card dark"><span class="label">02 &nbsp; The last split</span><h2 id="tree"></h2>
+<svg id="flow" viewBox="0 0 420 237" role="img" aria-label="How each compatible position branches when the next bit arrives"></svg>
+<p id="narrative"></p><p class="small" id="identity"></p>
+</div></div>
+<aside>Counts here describe positions per period. A position passing a divisibility test can still fail to be a power of two. The warning itself costs a bit only for an exact power, with more runs than allowed changes.</aside>
+<details><summary>What happens at 274 zeros?</summary>
+<p>At 137 swaps, every row whose count ends in 274 zeros belongs to exactly one of the earlier 137 witness classes. Their individual addresses use 273 through 281 bits. There are exactly 2,816 matching positions per period of 2²⁸¹ rows. There is only one actual winning row, 275.</p>
+<p>After the first thirteen zeros, all possible higher bits preserve the count of positions. They can change which positions survive. The claim concerns the number of possible future traces.</p></details>
+</section>
+<section id="returns" hidden>
+<div class="grid"><div class="card"><span class="label">01 &nbsp; Twenty swaps</span><h2>One row can pass a test and lose</h2>
+<p>Start at the known winner, row 41. Stay on its ending of 41 modulo 64. A later winner must have at least 41 zero bits in its count.</p>
+<div class="box"><label class="row" for="gap"><b>Add a power of two</b><output id="gapText"></output></label><input type="range" id="gap" min="6" max="50" value="41"><div class="row" id="jump"><button data-gap="40">2⁴⁰</button><button data-gap="41">2⁴¹</button><button data-gap="42">2⁴²</button></div></div>
+<p>The gap must have exactly 41 trailing zeros for the count to meet the test. The same rule holds for any positive odd multiple of 2⁴¹.</p>
+</div>
+<div class="card dark" aria-live="polite"><span class="label">02 &nbsp; Direct integer check</span><h2 id="testn"></h2>
+<div class="box counts"><div><span class="small">Gap zeros</span><b id="gapZ"></b></div><div><span class="small">Count zeros</span><b id="countZ"></b></div></div>
+<div class="big" id="trial"></div><p id="explain"></p>
+<p class="small sep" id="inspect"></p></div></div>
+<details><summary>What would a real second hit look like?</summary>
+<p>At three swaps both row 7 and row 23 win. They differ by 16, exactly four zero bits. The later count is 2,048. At twenty swaps we have a necessary gap condition for a later hit on this ending. This leaves the infinite question open.</p></details>
+</section>
+<footer class="small">Readings through the first stable precision were counted over complete periods in the bundled survey. The Lean proofs establish the threshold and all later counts. The detailed split for 137 is also checked by Lean.</footer></main>
+<script>
+'use strict'
+const tables=__DATA__,get=id=>document.getElementById(id),set=(id,text)=>get(id).textContent=text
+const integer=n=>n.toLocaleString('en-US')
+const show=(id,ok)=>get(id).hidden=!ok
+const pow=d=>1n<<BigInt(d)
+const z=n=>(n&-n).toString(2).length-1
+function count(n,k){
+  let c=1n,s=1n
+  for(let i=1n;i<=k&&i<=n;i++){c=c*(n+1n-i)/i;s+=c}
+  return s
+}
+function binary(n,b){return b===0?'':(n%pow(b)).toString(2).padStart(b,'0')}
+function press(attr,v){document.querySelectorAll('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===String(v)))}
+let row,focusRow
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{
+  const id=b.dataset.tab
+  press('tab',id)
+  for(const key of ['budget','split','returns'])show(key,id===key)
+  show('chooser',id!=='returns')
+}
+function choose(k){
+ row=tables.find(a=>a.k===k)
+ get('k').value=k;press('k',k)
+ const {cost,t,rows}=row,flat=k*t
+ set('total',integer(cost)+' count bits for '+k+' addresses')
+ set('saved',integer(flat-cost)+' saved')
+ set('uniform',t+' at every address')
+ set('flat',integer(flat)+' bits')
+ set('custom',integer(cost)+' bits')
+ get('flatBar').style.width=flat?'100%':'0%'
+ get('gainBar').style.width=(flat?100*cost/flat:0)+'%'
+ get('board').replaceChildren();get('node').replaceChildren()
+ const b=k.toString(2)
+ set('bits',k+' = '+b+' in binary')
+ set('free',row.free+' need no count bits')
+ set('extra','The binary spelling has '+(b.split('0').length-1)+' zero digits. The separate address labels use '+integer(row.labels)+' digits in total.')
+ for(const u of rows){
+    const b=document.createElement('button')
+    b.dataset.i=u.i;b.textContent=u.bill
+    b.title='Address '+u.i+' · '+u.bill+' bits'
+    b.setAttribute('aria-label',b.title)
+    b.style.background=u.bill===0?'#e9e7d8':'hsl('+(154-131*u.bill/t)+' 43% '+(83-9*u.bill/t)+'%)'
+    b.style.color='#123b31'
+    b.onclick=()=>inspect(u.i)
+    get('board').append(b)
+    get('node').add(new Option('Row '+integer(u.i),u.i))
+ }
+ inspect(k===137?98:rows.find(u=>u.bill===t).i)
+ get('precision').max=t+4
+ plot(Math.max(0,t-1))
+ fork()
+}
+function inspect(i){
+ const u=row.rows.find(r=>r.i===i)
+ focusRow=u;press('i',i);get('node').value=i
+ show('offer',true);show('challenge',false)
+ set('address','Row '+integer(i)+' needs '+u.bill+(u.bill===1?' bit':' bits'))
+ set('binlabel','Keep the last '+u.d+' bits of the row')
+ set('bin',binary(BigInt(i),u.d))
+ set('price','Shared bits '+u.V+' + address '+u.d+' − factorial '+row.w+' = '+u.bill)
+ set('cost',u.bill?'Keep the last '+u.bill+(u.bill===1?' bit':' bits')+' of this count. Remove one while keeping every other count at full starting precision.':'The supplied address and the known counting structure already suffice here. There is no output bit to drop.')
+ get('remove').disabled=!u.bill
+ set('remove',u.bill?'Remove one bit':'No count bits required')
+ set('model',u.bill?'For the selected row, add a product that vanishes to the required precision at the other addresses. This creates a second monotone count. Its first disagreement here lands exactly on bit '+u.bill+', counting from the right.':'There are no count bits in this slot. The label still distinguishes this class from the others.')
+}
+function challenge(){
+ const {rows,k,t,w}=row,u=focusRow
+ if(!u.bill)return
+ const M=pow(w+t)
+ function extra(n){
+   let m=pow(u.d-1)
+   for(const v of rows)if(v.i!==u.i)m=m*(n+M-BigInt(v.i))%M
+   if(m%pow(w))throw Error('fractional')
+   return m/pow(w)
+ }
+ const n=BigInt(u.i),a=count(n,k),b=a+extra(n)
+ if(a%pow(u.bill)!==0n||z(b)!==u.bill-1)throw Error('wrong digit')
+ let tested=0
+ for(const v of rows)if(v.i!==u.i){
+   if(extra(BigInt(v.i))!==0n)throw Error('changed neighbor')
+   tested++
+ }
+ if(z(count(n+pow(u.d),k)+extra(n+pow(u.d)))!==u.bill-1)throw Error('changed class')
+ for(const [id,val] of [['real',a],['alternate',b]]){
+  const bits=binary(val,u.bill)
+  get(id).innerHTML='<span class="mark">'+bits.slice(0,1)+'</span> '+(bits.slice(1)||'<small>no bits left</small>')
+ }
+ set('audit',(u.bill===1?'Hide the highlighted bit. Nothing remains to compare. ':('Hide the highlighted bit. The remaining '+(u.bill-1)+(u.bill===2?' bit agrees. ':' bits agree. ')))+'The other '+tested+' addresses still agree through all '+t+' bits.')
+ set('witnessText','The alternative can never reach '+t+' zeros anywhere on this ending. One required bit was the last evidence protecting this class.')
+ show('offer',false);show('challenge',true)
+}
+get('remove').onclick=challenge
+get('restore').onclick=()=>inspect(focusRow.i)
+get('node').onchange=e=>inspect(+e.target.value)
+function plot(b){
+ const {t,copies,counts,m,k}=row
+ const c=counts[Math.min(b,t)]
+ get('precision').value=b
+ set('number',integer(c)+' compatible positions')
+ set('seen',b)
+ set('nView',b<t?'The count is still below its final value.':t===0?'Every reading has the same number of positions.':'The count stays here for any higher bits after the first '+t+' zeros.')
+ let s='<rect x="1" y="1" width="508" height="177" fill="#eef1e5" rx="10"/>'
+ const x=j=>19+(466*j)/(t+4),y=v=>159-124*v/copies
+ const points=[]
+ for(let i=0;i<=t+4;i++)points.push([x(i),y(counts[Math.min(i,t)])])
+ s+='<rect x="'+x(t)+'" y="5" width="'+(505-x(t))+'" height="168" fill="#dbeacf" rx="7"/>'
+ s+='<path d="M'+x(t)+' 5V174" stroke="#39694d" stroke-dasharray="4 4"/><text x="'+(x(t)+7)+'" y="23" font-size="14" fill="#254e41">Stable</text>'
+ let path='M'+points[0].join(' ')
+ points.slice(1).forEach(p=>{path+=' L'+p.join(' ')})
+ s+='<path d="'+path+'" fill="none" stroke="#2f7155" stroke-width="3.5" stroke-linejoin="round"/>'
+ points.forEach(([x,y],j)=>{
+   s+='<circle cx="'+x+'" cy="'+y+'" r="'+(b===j?8:4.5)+'" stroke="'+(b===j?'#9b4124':'#f7f6e8')+'" stroke-width="2" fill="'+(b===j?'#ffb780':'#2f7155')+'"/>'
+   s+='<text x="'+x+'" y="197" font-size="14" text-anchor="middle" font-weight="'+(b===j?800:500)+'" fill="#153e34">'+j+'</text>'
+ })
+ get('graph').innerHTML=s
+ get('previous').disabled=!t
+ set('reader',b?Math.ceil(Math.log2(c))+' private bits':'No visible count yet')
+ set('reason',b?'The reader must identify one of '+integer(c)+' positions in a period of 2 raised to '+(m+b)+' rows. Only the positions matching this public reading count.':'Without a public digit, this graph starts at one position per low '+m+'-bit address. There is only one future trace when no bits are observed.')
+}
+function fork(){
+ const {t,split,totals,k,counts}=row
+ show('flow',!!t)
+ if(!t){
+    set('tree','All addresses are free')
+    set('narrative','At 16 swaps there are always 16 positions per reading at every positive precision. The reader needs four private bits to identify one position.')
+    set('identity','The cost of checking an address and the cost of naming it are separate.')
+    return
+ }
+ set('tree','From '+(t-1)+' zeros to '+t+' bits')
+ const [mixed,toOne,toZero]=split
+ const box=(x,y,n,label,color)=>'<rect x="'+(x-56)+'" y="'+y+'" width="112" height="58" rx="9" fill="'+color+'"/><text x="'+x+'" y="'+(y+23)+'" fill="#19392e" font-size="21" font-family="Georgia" text-anchor="middle">'+integer(n)+'</text><text x="'+x+'" y="'+(y+43)+'" fill="#19392e" font-size="12" text-anchor="middle">'+label+'</text>'
+ let out=''
+ for(const [x,y,c] of [[69,121,'#92d5b9'],[210,121,'#ffbd80'],[210,300,'#ffbd80'],[351,300,'#92d5b9']]){
+   out+='<path d="M'+x+' 62 C'+x+' 119 '+y+' 107 '+y+' 168" stroke="'+c+'" fill="none" stroke-width="'+(x===210?3:7)+'" opacity=".9"/>'
+ }
+ out+=box(69,6,toZero,'Both to 0','#c6e2c4')+box(210,6,mixed,'One to each','#ffca99')+box(351,6,toOne,'Both to 1','#c6e2c4')
+ out+=box(121,168,totals[0],'New bit 0','#fdf0d7')+box(300,168,totals[1],'New bit 1','#fdf0d7')
+ get('flow').innerHTML=out
+ set('narrative','Each of the '+integer(counts[t-1])+' old positions can continue two ways. Exactly '+mixed+' send one continuation to either side.')
+ set('identity',(k===137?'The two addresses 98 and 2,146 have eleven low bits in common. The twelfth address bit separates them. ':'')+'Line widths illustrate routing. The boxes give the counts.')
+}
+get('precision').oninput=e=>plot(+e.target.value)
+get('previous').onclick=()=>plot(row.t-1)
+get('threshold').onclick=()=>plot(row.t)
+function gap(d){
+ get('gap').value=d;press('gap',d)
+ const n=41n+pow(d),S=count(n,20),depth=z(S)
+ if((depth>=41)!==(d===41))throw Error('gap')
+ set('gapText','2 raised to '+d)
+ set('testn','Row '+integer(n))
+ set('gapZ',d);set('countZ',depth)
+ set('trial',depth>=41?'Passes the zero test':'Fails the zero test')
+ set('explain',depth>=41?'The count contains other nonzero bits. The warning still fits.':'A later hit must have at least 41 zeros. This count falls short.')
+ set('inspect','The full count has '+S.toString(2).length+' binary digits, of which '+S.toString(2).replace(/0/g,'').length+' are ones.')
+}
+for(const r of tables){
+ const b=document.createElement('button')
+ b.dataset.k=r.k;b.textContent=r.k;b.onclick=()=>choose(r.k)
+ get('shelf').append(b);get('k').add(new Option(r.k+' swaps',r.k))
+}
+document.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>gap(+b.dataset.gap))
+get('gap').oninput=e=>gap(+e.target.value)
+get('k').onchange=e=>choose(+e.target.value)
+choose(137);gap(41)
+</script></body></html>

@@ -1,0 +1,37 @@
+import ReflectedPrice
+
+#print axioms Stripes.Lifted.WindowData.prices
+#print axioms Stripes.Lifted.WindowData.fits
+#print axioms Stripes.Lifted.WindowData.low_bits
+#print axioms Stripes.Lifted.WindowData.forced
+#print axioms Stripes.Lifted.WindowData.lift
+#print axioms Stripes.Lifted.far_below
+#print axioms Stripes.Lifted.if_short
+#print axioms Stripes.Lifted.WindowData.inside
+#print axioms Stripes.Lifted.WindowData.obtain_input
+#print axioms Stripes.Lifted.WindowData.choose
+#print axioms Stripes.Lifted.Choice.large
+#print axioms Stripes.Lifted.Choice.prices
+#print axioms Stripes.Lifted.Choice.inside
+#print axioms Stripes.Lifted.Choice.full
+#print axioms Stripes.Lifted.Choice.copy
+#print axioms Stripes.Lifted.Choice.hit
+#print axioms Stripes.Lifted.WindowData.from_seed
+#print axioms Stripes.Lifted.Choice.match_short
+#print axioms Stripes.Lifted.Choice.unique
+#print axioms Stripes.Lifted.Choice.seeds
+#print axioms Stripes.Lifted.Choice.automatic
+#print axioms Stripes.Lifted.Choice.evaluation
+#print axioms Stripes.Lifted.Choice.change
+#print axioms Stripes.Lifted.Choice.next
+#print axioms Stripes.Lifted.Choice.lift
+#print axioms Stripes.Lifted.Choice.row
+#print axioms Stripes.Lifted.WindowData.classify
+#print axioms Stripes.Lifted.Row.payment
+#print axioms Stripes.Lifted.Row.rule
+#print axioms Stripes.Lifted.Row.loss_iff
+#print axioms Stripes.Lifted.Row.missing
+#print axioms Stripes.Lifted.Row.progression
+#print axioms Stripes.Lifted.Choice.reflect
+#print axioms Stripes.Lifted.compare
+#print axioms Stripes.Lifted.WindowData.pair

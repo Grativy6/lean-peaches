@@ -11,7 +11,7 @@ sha256sum -c checkpoints/warning-lab.sources.sha256
 python3 -B examples/warning-lab/check_all.py
 ```
 
-The second command uses only Python 3.11+ and reads the 101 saved proof records. It matches the hashes of their Lean inputs, checks the named axiom lists against the allowed set and verifies that both replay outcomes are present. It does not run a proof checker or establish how the original measurements were made.
+The second command uses only Python 3.11+ and reads the 167 saved proof records. It matches the hashes of their Lean inputs, checks the named axiom lists against the allowed set and verifies that both replay outcomes are present. It does not run a proof checker or establish how the original measurements were made.
 
 ## Compile all recorded modules
 
@@ -23,7 +23,7 @@ lake env python3 -B examples/warning-lab/check_all.py --compile --jobs 2
 
 With the corresponding Lean toolchain on PATH and the built Mathlib packages on LEAN_PATH, the same command works without the `lake env` prefix. Set `--jobs 1` for less concurrent memory use. Several modules can need multiple GiB apiece. This is a substantial build. To inspect just one result, use a chapter replay below.
 
-The compiler check builds each of the **1,151 distinct pinned modules** once in temporary storage. Study folders share earlier sources. Multiple modules can have the same filename with different contents. The driver selects the version required by each pinned import and keeps those variants separate. It compares the resulting reports with each record, covering **5,858 distinct target names**. The counts include helpers and repeated studies can overlap. Display generators and teaching examples outside the recorded imports have their own tests.
+The compiler check builds each of the **1,939 distinct pinned modules** once in temporary storage. Study folders share earlier sources. Multiple modules can have the same filename with different contents. The driver selects the version required by each pinned import and keeps those variants separate. It compares the resulting reports with each record, covering **10,904 distinct target names**. The counts include helpers and repeated studies can overlap. Display generators and teaching examples outside the recorded imports have their own tests.
 
 ## Replay a proof export
 
@@ -37,17 +37,28 @@ lake env python3 -B examples/warning-lab/work/room-a-stripes/check_joint.py Ever
 
 The controls use Bash. An expected rejection is a deliberately false neighboring claim. To compile a single main study without either export reader, use that study’s `check.py --compile-only` when supported. Each [study map](MAP.md) names the matching driver, any additional audits and the finite checks. The four 4.24.0 workshops referenced in the cross-study notes keep their original separate toolchain. The bridges in this lab use the lab toolchain.
 
-The public copies of two stripe proof files omit a total of five trailing spaces. All 28 affected exports were regenerated from the cleaned sources and their SHA-256 digests matched the earlier exports. The [edition record](receipt-archives/2026-12-22-room-a-stripes/edition.json) lists both input hashes for each file. The checker reconstructs the earlier bytes in memory and verifies the revised pins. The original proof-reader results apply to those same exported bytes.
+The public copies of two stripe proof files omit a total of five trailing spaces. The first 28 affected exports and [37 additional exports](receipt-archives/2026-12-22-room-a-stripes/additional-exports.json) were regenerated from the cleaned sources and matched the earlier export digests. The [edition record](receipt-archives/2026-12-22-room-a-stripes/edition.json) lists both input hashes for each file. The checker reconstructs the earlier bytes in memory and verifies the revised pins. The original proof-reader results apply to those same exported bytes.
 
-The [stripe study](work/room-a-stripes/MAP.md#recheck-the-stripe-results) has 52 checked batches through [EveryDepthAudit](work/room-a-stripes/EveryDepthAudit.lean). Its [evidence directory](receipt-archives/2026-12-22-room-a-stripes/MAP.md) retains the relative paths used by the checks. In the two original stripe replay scripts, the missing-environment message names a local setup script. Supplying LEAN_PATH as above provides the required setup. Use the commands above from the repository root or run the individual scripts in their study folders.
+The [stripe study](work/room-a-stripes/MAP.md#recheck-the-stripe-results) has 96 checked batches through [LaneAudit](work/room-a-stripes/LaneAudit.lean). Its [evidence directory](receipt-archives/2026-12-22-room-a-stripes/MAP.md) retains the relative paths used by the checks. In the two original stripe replay scripts, the missing-environment message names a local setup script. Supplying LEAN_PATH as above provides the required setup. Use the commands above from the repository root or run the individual scripts in their study folders.
+
+The original seventeenth-block draft reused a theorem name from another study. The edition here uses `Window.OddSurvey`. Its [206-target replay](work/claim-window-many-blocks/replayed.json) and the [follow-up](work/claim-window-priced-nodes/MAP.md) use the same distinct names.
+
+For [LaneAudit](work/room-a-stripes/SEVENTEEN.md), the initial second-reader run timed out. It finished separately on the same export. [The two records](receipt-archives/2026-12-22-room-a-stripes/LaneAudit.json) count as one proof batch. Run `python3 -B work/room-a-stripes/seventeen_replay.py` in this directory to check the joined evidence or add `--fresh` for both readers. The latter can take hours.
 
 ## What was checked for this edition
 
-The release check compiled the recorded modules, matched every saved target and axiom list within its own source set and ran the 43 study browser checks. The saved chapter records retain their individual export results. There is no claim of a fresh second replay of every historical export in one environment. The interactive pages work offline. Their browser tests need Chrome, Node and Playwright.
+The release build compiled all 1,939 modules and compared the target names and axiom lists with the 167 saved records. Both proof readers checked each chapter when its record was created. The combined build uses the recorded reader results and does not rerun every historical export. The published source normalization above has an additional byte-for-byte export check.
+
+The 43 earlier experiments retain their browser checks. The 38 added lab pages were checked offline along with the updated lab gallery. The interactive tests use Chrome, Node and Playwright. [Fixed lamps](../before-one/fixed-lamps/README.md) has a separate build and browser check outside these totals.
 
 To reproduce the newest arithmetic and screen checks from the lab directory, try
 
 ```sh
+python3 -B work/claim-window-three-turns/survey.py
+python3 -B work/claim-window-prefix/survey.py
+python3 -B work/room-a-stripes/seventeen_check.py
+node work/claim-window-three-turns/browser.cjs
+node work/room-a-stripes/seventeen_reader.cjs
 python3 -B work/claim-window-exact-period/survey.py
 python3 -B work/claim-window-finite-bases/survey.py
 python3 -B work/room-a-stripes/returns_check.py
