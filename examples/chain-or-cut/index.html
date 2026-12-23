@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f5e9">
+<title>Chain or Cut · Lean PEACHES 43</title>
+<style>
+:root {
+ --paper:#f9f5e9;--white:#fffdf6;--ink:#143e34;--soft:#52665b;--rule:#c6cbbc;
+ --pine:#0d493d;--rust:#9e4028;--peach:#ffc295;--aqua:#a3e3cf;
+ --serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--sans)}
+main{max-width:1140px;width:92%;margin:auto;padding:16px 0 32px}
+svg{display:block}
+button{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #517be0;outline-offset:4px}
+#diagram :focus-visible,.panel :focus-visible{outline-color:var(--peach)}
+p,h1,h2,h3,figure{margin:0}
+p{text-wrap:pretty}
+h1,h2,h3{font:normal 2rem/1.04 var(--serif);letter-spacing:-.035em}
+.row,header,.brand,.tools,footer,.controls,.swatches{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.brand{font:700 1.2rem/1 var(--serif);letter-spacing:-.04em;gap:6px;flex-shrink:0}
+.brand span,.kicker{font:700 .77rem/1.4 var(--sans);letter-spacing:.135em;text-transform:uppercase}
+.brand span,.kicker{color:var(--rust)}
+.credit{font:italic 1.05rem var(--serif);text-align:right;color:var(--soft)}
+.hero{display:flex;align-items:center;gap:clamp(28px,5vw,95px);padding:29px 0 27px}
+h1{font-size:clamp(3.25rem,6.6vw,5.3rem);white-space:nowrap;letter-spacing:-.055em}
+h1 em{color:var(--rust);font-weight:400}
+.hero p{max-width:548px;font:normal clamp(1.17rem,2vw,1.53rem)/1.32 var(--serif);letter-spacing:-.022em}
+.lab{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(360px,1fr);border-radius:17px;box-shadow:0 0 0 1px #1c422823,0 5px 18px #293e1c09;background:var(--white);overflow:hidden}
+.panel{display:flex;flex-direction:column;background:radial-gradient(ellipse at 45% 65%,#1c5547 0,#143f36 74%);color:#fff8e7;padding:24px 29px 21px;min-width:0}
+.panel .kicker{color:var(--aqua)}
+.tools{flex-wrap:wrap}
+.tools button{display:flex;align-items:center;gap:6px;font-size:.93rem;line-height:1.4;min-height:35px}
+.tools button:hover{text-decoration:underline;text-underline-offset:4px}
+#instruction{font-size:1rem;color:#e5eadc;min-height:1.6em;margin-top:3px}
+#diagram{position:relative;aspect-ratio:600/290;width:100%;max-width:640px;margin:auto;isolation:isolate}
+#diagram > svg{width:100%;height:100%;overflow:visible}
+.trace{fill:none;stroke-width:3.1;stroke-linecap:round}
+.trace[data-state="?"]{stroke:#b7cabe;stroke-dasharray:5 8}
+.trace[data-state="1"]{stroke:var(--peach);stroke-width:4.6}
+.trace[data-state="0"]{stroke:var(--aqua);stroke-dasharray:1.3 7}
+.node{fill:#12372e;stroke:#b5cebc;stroke-width:1.7}
+.glyph{fill:none;stroke:#fff6e3;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nlabel{font:600 17px var(--sans);fill:#fff6e3;text-anchor:middle}
+.wire{position:absolute;width:clamp(38px,4.2vw,49px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:1.5px solid #c7d6c8;background:#194539;color:#fff8e7;border-radius:50%;font:600 1.39rem/1 var(--mono);box-shadow:0 0 0 5px #174739}
+.wire[data-state="1"]{background:var(--peach);border-color:var(--peach);color:#452d21}
+.wire[data-state="0"]{background:var(--aqua);border-color:var(--aqua);color:#134135}
+.wire:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.09)}
+#sr,#st{left:29%} #ro,#to{left:71%}
+#sr,#ro{top:33.1%} #st,#to{top:66.9%}
+.swatches{flex-wrap:wrap;justify-content:center;margin:3px 0 19px;gap:8px 23px}
+.swatches span{display:inline-flex;align-items:center;gap:6px;font-size:.91rem}
+.swatches b,.key b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 .87rem var(--mono)}
+.swatches b{border:1px solid #98b2a8}
+.swatches span:first-child b{color:#462413;background:var(--peach);border-color:var(--peach)}
+.swatches span:nth-child(2) b{color:var(--ink);background:var(--aqua);border-color:var(--aqua)}
+.controls{justify-content:flex-start;flex-wrap:wrap;gap:8px;border-top:1px solid #ffffff36;padding-top:17px}
+.controls button{border:1px solid #799889;padding:7px 15px;border-radius:30px;font-size:.94rem;min-height:40px}
+.controls button:hover,.controls button[aria-pressed=true]{color:var(--ink);background:#fff8e6;border-color:#fff8e6}
+.controls #play{background:var(--peach);border-color:var(--peach);color:#3e2e24;font-weight:600;margin-left:auto}
+.controls #play:hover{background:#ffdab0}
+.ticket{padding:27px 30px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:15px;position:relative;background:linear-gradient(135deg,#fffef9,#fefbec)}
+.ticket:after{content:"";position:absolute;top:0;bottom:0;left:-4px;width:8px;background:radial-gradient(circle at center,var(--white) 3px,transparent 3.4px) 0 0/8px 13px}
+code,.bits{font-family:var(--mono)}
+.bits{font-size:1.28rem;font-weight:600;letter-spacing:.1em}
+.ticket .row{border-bottom:1.5px dashed #acb9a9;padding-bottom:13px}
+#status{font-size:clamp(2.15rem,3.7vw,3.03rem);margin-bottom:10px;letter-spacing:-.045em}
+#status[data-kind=chain]{color:var(--rust)}
+#status[data-kind=open]{color:#634e2b}
+#why{font-size:1.03rem;min-height:4.65em}
+#count{font-size:.94rem;color:var(--soft);margin:0 0 8px}
+#worlds{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#worlds span{display:grid;place-items:center;border-radius:4px;line-height:1;padding:7px 1px;font:600 .95rem/1 var(--mono);letter-spacing:.075em;border:1px solid transparent}
+#worlds .out{background:#efeee5;color:#8e9287;font-weight:400;text-decoration:line-through}
+.chain{background:#ffd6b6;color:#7b311d}
+.cut{background:#c2e6d6;color:#133f35}
+.open{background:#eae6d7;color:#62593e}
+#costRow{display:flex;align-items:center;gap:12px;border-top:1.5px dashed #acb9a9;padding-top:13px}
+#cost{font:normal 2.55rem/1 var(--serif);letter-spacing:-.06em}
+#costWords{font-size:.94rem;line-height:1.33}
+.caption{margin:14px auto 0;color:var(--soft);line-height:1.53;font-size:.96rem}
+.caption b,.note strong{color:var(--ink)}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,85px);border-top:1px solid var(--rule);padding:32px 0;margin-top:28px}
+.study h2,.note h2{font-size:clamp(1.85rem,3.2vw,2.45rem);margin:7px 0 13px}
+.study p{margin-bottom:12px}
+.study .copy{align-self:center}
+.axisLabel{text-align:center;font-size:.83rem;letter-spacing:.035em;color:var(--soft)}
+#grid{display:grid;grid-template-columns:1.15fr repeat(9,minmax(0,1fr));gap:3px;font:600 .82rem/1 var(--mono);margin:5px 0 9px}
+#grid>*{display:grid;place-items:center;min-height:31px;border-radius:4px}
+#grid span{color:var(--soft);letter-spacing:.05em}
+#grid button{font-size:.94rem;position:relative}
+#grid button:hover,#grid button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0;z-index:1}
+#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--white)}
+.key{display:flex;justify-content:center;gap:7px 13px;align-items:center;font-size:.86rem;flex-wrap:wrap}
+.key span{display:flex;align-items:center;gap:5px}
+#readGrid{font-size:.92rem;padding:10px 0 0;text-align:center;min-height:3.5em;line-height:1.4}
+#locate{display:block;margin:5px auto;text-decoration:underline;text-underline-offset:3px;color:var(--pine);min-height:34px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 19px}
+.stats>div{padding:12px 10px;border-radius:8px;font-size:.92rem;line-height:1.3}
+.stats b{display:block;font:normal 2.1rem/1 var(--serif);margin-bottom:5px}
+.note{border-top:1px solid var(--rule);padding:25px 0}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.pairs section{padding:20px 24px;border-radius:12px}
+#forget{display:inline-flex;gap:11px;align-items:center;font-weight:600;margin-top:16px;background:var(--pine);color:var(--white);border-radius:22px;padding:9px 18px;font-size:.94rem}
+#forget:hover{background:var(--ink)}
+#forget:before{content:"";display:inline-block;width:11px;height:11px;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 2px var(--pine);background:var(--peach)}
+#forget[aria-pressed=true]:before{background:transparent}
+.pairs .row{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:11px}
+.pairs code{font-size:1.13rem;letter-spacing:.095em;background:#ffffffb8;padding:3px 9px;border-radius:5px;font-weight:600}
+.pairs h3{font-size:1.6rem;margin-bottom:6px}
+details{padding:14px 0;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font:normal 1.35rem/1.3 var(--serif);letter-spacing:-.02em}
+details p{margin-top:13px;max-width:82ch}
+footer{border-top:1px solid var(--rule);padding:15px 0 0;color:var(--soft);font-size:.9rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1070px){
+ .panel{padding:23px 22px}
+ .controls{gap:6px}
+ .controls button{padding:7px 10px;font-size:.87rem}
+ .ticket{padding:24px}
+ .swatches{gap:12px}
+}
+@media(max-width:910px){
+ main{max-width:715px}
+ .lab{grid-template-columns:1fr}
+ .hero{display:block;padding:20px 0}
+ .hero p{max-width:600px;margin-top:10px}
+ .ticket{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px 23px}
+ .ticket:after{width:100%;left:0;right:0;top:-4px;height:8px;background-size:13px 8px}
+ .ticket .row,#costRow{grid-column:1/-1}
+ #why{min-height:auto}
+ .study{grid-template-columns:1fr;padding:26px 0;gap:22px}
+ .wheel{width:min(480px,100%);margin:auto}
+ .controls button{padding:7px 14px;font-size:.95rem}
+ .wire{width:45px}
+}
+@media(max-width:620px){
+ .credit{font-size:.88rem;max-width:147px}
+ .panel,.ticket{padding:15px 16px}
+ .hero p{font-size:1.14rem}
+ .panel .kicker,.brand span,.kicker{font-size:.7rem}
+ .tools{gap:4px}
+ .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding-top:12px}
+ .controls button{font-size:.86rem;padding:6px 3px}
+ .controls #play{grid-column:1/-1;margin-left:0}
+ .swatches{margin:0 0 12px;gap:6px 11px}
+ .swatches span{font-size:.83rem;gap:4px}
+ .swatches b{height:18px;width:18px;font-size:.75rem}
+ #diagram{margin:5px auto 7px;aspect-ratio:600/330}
+ .wire{width:38px;box-shadow:0 0 0 3px #174739}
+ #sr,#ro{top:35.2%} #st,#to{top:64.8%}
+ .nlabel{font-size:22px}
+ #instruction{font-size:.92rem}
+ .ticket{display:flex;align-items:stretch;gap:14px}
+ .ticket .row{padding-bottom:7px}
+ #status{font-size:2.2rem}
+ #why{font-size:.97rem}
+ .pairs{grid-template-columns:1fr;gap:12px}
+ .pairs section{padding:17px}
+ .stats{gap:7px}
+ .stats>div{font-size:.82rem}
+ .study p,.note p,details p{font-size:.96rem}
+ #grid{gap:2px;font-size:.75rem}
+ .key{font-size:.81rem}
+ footer{font-size:.85rem;gap:4px}
+}
+@media(max-width:380px){
+ .brand svg{width:24px}
+ .brand{font-size:1rem}
+ .panel,.ticket{padding:13px}
+ .swatches span{font-size:.75rem}
+ .swatches{gap:7px}
+ .wire{width:34px}
+ .tools button{font-size:.84rem}
+ .stats>div{padding:10px 6px}
+ .controls button{font-size:.8rem}
+}
+@media print{.panel,#grid,.pairs,.stats,#worlds{print-color-adjust:exact;-webkit-print-color-adjust:exact} .lab,.pairs,.study{break-inside:avoid} .tools button,#locate{display:none}}
+footer a{color:var(--pine);text-underline-offset:4px}
+</style>
+<body>
+<main>
+<header class="mast row">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES · 43</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<section class="hero">
+ <h1>Chain <em>or</em> Cut</h1>
+ <p>Two teams publish the same result. Did one draw on the other’s work? Trace a particular contribution through review or pretraining.</p>
+</section>
+<section class="lab" aria-label="Interactive provenance diagram">
+ <div class="panel">
+  <div class="tools">
+   <div class="kicker" id="mode">01 &nbsp; / &nbsp; Trace the source</div>
+   <button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Clear links</button>
+  </div>
+  <p id="instruction">Select a link to change its reading.</p>
+  <div id="diagram">
+  <svg viewBox="0 0 600 290" aria-hidden="true">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#eee7d2"/></marker>
+      <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="1" fill="#e8ffeb" opacity=".12"/>
+      </pattern>
+    </defs>
+    <rect x="51" y="15" width="498" height="262" fill="url(#dots)"/>
+    <g marker-end="url(#arrow)">
+     <path class="trace" d="M82 132L264 61"/>
+     <path class="trace" d="M334 60L516 131"/>
+     <path class="trace" d="M82 158L264 229"/>
+     <path class="trace" d="M334 230L516 159"/>
+    </g>
+    <g transform="translate(48 145)">
+     <circle class="node" r="32"/>
+     <g class="glyph"><path d="M-12 -16H4L12 -8V16H-12ZM4 -16V-8H12M-6 -2H6M-6 4H6M-6 10H1"/></g>
+     <text class="nlabel" y="56">Source</text>
+    </g>
+    <g transform="translate(300 47)">
+     <circle class="node" r="32"/>
+     <g class="glyph"><circle cx="-3" cy="-4" r="11"/><path d="M5 4L16 15M-8 -4L-5 -1L2 -8"/></g>
+     <text class="nlabel" y="55">Review</text>
+    </g>
+    <g transform="translate(300 243)">
+     <circle class="node" r="32"/>
+     <g class="glyph"><path d="M-17 -7L0 -16L17 -7L0 2ZM-17 0L0 9L17 0M-17 7L0 16L17 7"/></g>
+     <text class="nlabel" y="-44">Pretraining</text>
+    </g>
+    <g transform="translate(552 145)">
+     <circle class="node" r="32"/>
+     <g class="glyph"><path d="M-17 14H17M-13 8V0M-3 8V-7M7 8V-3M16 8V-15M-16 -7L-5 -15L3 -10L11 -17"/></g>
+     <text class="nlabel" y="56">Result</text>
+    </g>
+  </svg>
+  <button class="wire" id="sr" aria-label="Source to review">?</button>
+  <button class="wire" id="ro" aria-label="Review to result">?</button>
+  <button class="wire" id="st" aria-label="Source to pretraining">?</button>
+  <button class="wire" id="to" aria-label="Pretraining to result">?</button>
+  </div>
+  <div class="swatches"><span><b>1</b> Carried</span><span><b>0</b> Ruled out</span><span><b>?</b> Unknown</span></div>
+  <div class="controls">
+   <button data-preset="101?">Last link</button>
+   <button data-preset="??11">Chain</button>
+   <button data-preset="0??0">Cut</button>
+   <button id="play">Try an audit →</button>
+  </div>
+ </div>
+ <div class="ticket" aria-live="polite" aria-atomic="true">
+   <div class="row"><span class="kicker">The receipt</span><span class="bits" id="receipt"></span></div>
+   <div><h2 id="status"></h2><p id="why"></p></div>
+   <figure>
+    <figcaption id="count"></figcaption>
+    <div id="worlds" aria-label="All 16 full histories"></div>
+   </figure>
+   <div id="costRow"><span id="cost"></span><div id="costWords"></div></div>
+ </div>
+</section>
+<p class="caption"><b>Read the top route first, then the bottom.</b> Each pair describes what came in and what went out. An earlier source could feed both routes. The intermediate steps can also supply the same idea independently. Every blank here can vary freely.</p>
+<section class="study">
+ <div class="copy">
+  <div class="kicker">02 &nbsp; / &nbsp; Every partial record</div>
+  <h2>42 of 81 settle it.</h2>
+  <p>There are three readings per link. Four links give 81 different receipts. Select a square to load its record into the diagram.</p>
+  <div class="stats">
+   <div class="chain"><b>17</b>confirm use</div>
+   <div class="cut"><b>25</b>rule it out</div>
+   <div class="open"><b>39</b>stay open</div>
+  </div>
+  <p><strong>Two readings can prove it. Finding those two can take four.</strong> In the audit, the first link you check on each route comes back 1. The second comes back 0. Whichever order you try, a route stays possible until its second reading.</p>
+  <p>Each full history has a two-link certificate. Choosing those links after seeing the whole history gives the witness an advantage over the auditor.</p>
+ </div>
+ <div class="wheel">
+  <p class="axisLabel">Review down the side · Pretraining across the top</p>
+  <div id="grid" role="group" aria-label="81 selectable receipts"></div>
+  <div class="key"><span><b class="chain">+</b> Source used</span><span><b class="cut">−</b> Independent</span><span><b class="open">?</b> Open</span></div>
+  <div id="readGrid" aria-live="polite"></div>
+  <button id="locate">View this receipt above ↑</button>
+ </div>
+</section>
+<section class="note">
+ <div class="kicker">03 &nbsp; / &nbsp; When the blanks are linked</div>
+ <h2>The same four question marks, opposite answers.</h2>
+ <p>Now suppose a witness can limit the history to exactly two alternatives. In both examples every individual link could be 0 or 1. Keep the pair together.</p>
+ <button id="forget" aria-pressed="false" aria-controls="compare">Forget which links go together</button>
+ <div class="pairs" id="compare" aria-live="polite">
+  <section class="chain">
+   <div class="row"><code>1100</code> or <code>0011</code></div>
+   <h3>A route always survives.</h3>
+   <p>One history carries the source through review. The other carries it through pretraining. Either way, the source contributed.</p>
+  </section>
+  <section class="cut">
+   <div class="row"><code>1010</code> or <code>0101</code></div>
+   <h3>Both routes always break.</h3>
+   <p>In one history the source reaches both intermediates and stops. In the other both intermediates supply their own work. Neither carries the source to the result.</p>
+  </section>
+ </div>
+ <p><strong>Try it above.</strong> Clear the links. The four blanks admit all 16 histories because the diagram has lost the information about which readings go together.</p>
+</section>
+<details>
+ <summary>What exactly does a link claim?</summary>
+ <p>Fix a particular piece of earlier work and a specific result. Each intermediate step has a place for an idea. A first link marked 1 says that the source supplied that idea to the intermediate step. A second link marked 1 says the result drew on the idea from that step. Both must hold on the same route for the source to contribute.</p>
+ <p>A document in a training set or an application opened by a reviewer establishes an opportunity. Establishing actual use requires stronger evidence. The example grants truthful readings and a complete list of routes. A document created after training cannot have entered that earlier training run.</p>
+ <p>“Independent” means independent of this source through the modeled routes. The experiment says nothing about intent, legal rights, credit, or any particular organization.</p>
+</details>
+<details>
+ <summary>What did Lean prove?</summary>
+ <p><code>exact_iff</code> checks whether the public record together with a receipt always determines the answer. It does exactly when no pair of opposite histories sharing a public record can share a receipt.</p>
+ <p><code>chain_or_cut</code> works for arbitrary directed graphs when both extreme graphs are admissible. A path made of confirmed links proves dependence. A cut blocking every possible path proves independence. When neither test passes, the two extremes give conflicting histories.</p>
+ <p><code>shortest_iff</code>, <code>adaptive_iff</code> and <code>census</code> give the two-link minimum, worst-case search cost for each record, and the counts above. These are counts of patterns, with no probabilities attached. The interactive is a separate implementation of the finite model.</p>
+</details>
+<footer>
+ <a href="../index.html">← All experiments</a>
+ <a href="README.md">Workshop notes</a>
+ <a href="ChainOrCut.lean">Lean proof</a>
+ <span>Workshop 43 · Offline</span>
+</footer>
+<noscript>Enable JavaScript to change the links. The two examples below the diagram can also be read on their own.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Source to review','Review to result','Source to pretraining','Pretraining to result'];
+const keys=['sr','ro','st','to'];
+const labels={'?':'unknown','1':'carried','0':'ruled out'};
+const title={chain:'Source used',cut:'Independent',open:'Still open'};
+const symbols={chain:'+',cut:'−',open:'?'};
+const histories=Array.from({length:16},(_,k)=>k.toString(2).padStart(4,'0'));
+const pairs=['00','01','0?','10','11','1?','?0','?1','??'];
+function carries(h){return h.slice(0,2)==='11'||h.slice(2)==='11'}
+function at(s,i,b){return s.slice(0,i)+b+s.slice(i+1)}
+function analyze(s){
+ const fitting=histories.filter(h=>Array.from(s).every((x,i)=>x==='?'||x===h[i]));
+ const yes=fitting.filter(carries),no=fitting.filter(h=>!carries(h));
+ const kind=!yes.length?'cut':!no.length?'chain':'open';
+ const depth=kind==='open'?Array.from(s).filter((b,i)=>b==='?'&&s[i^1]!=='0').length:0;
+ return {fitting,yes,no,kind,depth};
+}
+let record='101?', playing=false, moves=0;
+const cells=new Map();
+const historiesUI=histories.map(h=>{
+ const e=document.createElement('span'); e.textContent=h; $('worlds').append(e); return e;
+});
+function makeMap(){
+ const head=t=>{const s=document.createElement('span');s.textContent=t;$('grid').append(s)};
+ head('R/T');pairs.forEach(head);
+ for(const y of pairs){
+   head(y);
+   for(const x of pairs){
+     const r=y+x, v=analyze(r);
+     const b=document.createElement('button');
+     b.textContent=symbols[v.kind]; b.className=v.kind; b.dataset.card=r;
+     b.title=r+' · '+title[v.kind]+' · Remaining cost '+v.depth;
+     b.setAttribute('aria-label','Review '+y+', pretraining '+x+'. '+title[v.kind]);
+     b.setAttribute('aria-pressed','false');
+     b.addEventListener('click',()=>load(r));
+     $('grid').append(b); cells.set(r,b);
+   }
+ }
+}
+function explain(r,v){
+ if(playing && v.kind==='cut')return 'You found a zero on each route. Those two readings settle it. Finding them took all four questions.';
+ if(v.kind==='chain'){
+   const a=r.slice(0,2)==='11',b=r.slice(2)==='11';
+   return (a&&b?'Both routes carry the source. Either one alone would settle it.':
+    'Both links through '+(a?'review':'pretraining')+' carried the contribution. That one route settles it.');
+ }
+ if(v.kind==='cut')return 'Each route has a zero. The result is independent of this source along both routes shown.';
+ if(r==='101?')return 'The source reached both intermediates. Review stopped there. Did the result draw on what the model learned?';
+ if(r==='????')return 'Every history fits. Follow one route all the way through, or find a break on each route.';
+ return 'Two examples fit. In '+v.yes[0]+' the source contributes. In '+v.no[v.no.length-1]+' it does not. The public result stays the same.';
+}
+function render(){
+ const v=analyze(record), done=playing&&v.kind!=='open';
+ $('mode').textContent=playing?'Audit   /   '+moves+' of 4 read':'01   /   Trace the source';
+ $('instruction').textContent=playing?(done?'Audit complete. Try a different order.':'Choose an unread link. Try to finish in three readings.'):'Select a link to change its reading.';
+ $('play').textContent=playing?(done?'Audit again →':'Leave audit'):'Try an audit →';
+ const traces=document.querySelectorAll('.trace');
+ keys.forEach((id,i)=>{
+   const b=$(id), value=record[i], name=names[i]+', '+labels[value];
+   b.textContent=value; b.dataset.state=value; traces[i].dataset.state=value;
+   b.disabled=playing&&value!=='?';
+   const hint=playing?(b.disabled?'':'. Read this link'):'. Change to '+labels[{'?':'1','1':'0','0':'?'}[value]];
+   b.setAttribute('aria-label',name+hint); b.title=name+hint;
+ });
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(!playing&&record===b.dataset.preset)));
+ $('receipt').textContent=record;
+ $('status').textContent=title[v.kind]; $('status').dataset.kind=v.kind;
+ $('why').textContent=explain(record,v);
+ $('count').textContent=v.fitting.length+(v.fitting.length===1?' history fits':' histories fit')+' · '+v.yes.length+' with use, '+v.no.length+' without';
+ historiesUI.forEach((el,i)=>{
+   const h=histories[i], allowed=v.fitting.includes(h);
+   el.className=allowed?(carries(h)?'chain':'cut'):'out';
+   el.title=h+' · '+(allowed?'Fits':'Excluded')+' · '+(carries(h)?'Source used':'Independent');
+   el.setAttribute('aria-label',el.title);
+ });
+ $('cost').textContent=String(v.depth);
+ $('costWords').textContent=v.depth?'more '+(v.depth===1?'reading':'readings')+' needed in the worst case with optimal questions.':'more readings needed. This receipt settles it.';
+ for(const [r,b] of cells)b.setAttribute('aria-pressed',String(r===record));
+ $('readGrid').textContent=record+'  ·  '+title[v.kind]+'  ·  '+v.depth+' more '+(v.depth===1?'reading':'readings')+' in the worst case';
+}
+function load(r){record=r;playing=false;moves=0;render()}
+function take(i){
+ if(!playing){load(at(record,i,{'?':'1','1':'0','0':'?'}[record[i]]));return}
+ if(record[i]!=='?')return;
+ record=at(record,i,record[i^1]==='?'?'1':'0');
+ moves++;render();
+ const next=keys.find(id=>!$(id).disabled);
+ $(next||'play').focus({preventScroll:true});
+}
+keys.forEach((id,i)=>$(id).addEventListener('click',()=>take(i)));
+$('reset').addEventListener('click',()=>load('????'));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.preset)));
+$('play').addEventListener('click',()=>{
+ if(playing&&moves<4){load(record);return}
+ playing=true;record='????';moves=0;render();$('sr').focus({preventScroll:true});
+});
+$('locate').addEventListener('click',()=>{
+ document.querySelector('.lab').scrollIntoView({block:'start'});
+ $(keys.find(id=>!$(id).disabled)||'play').focus({preventScroll:true});
+});
+const kept=$('compare').innerHTML;
+$('forget').addEventListener('click',()=>{
+ const forget=$('forget').getAttribute('aria-pressed')==='false';
+ $('forget').setAttribute('aria-pressed',String(forget));
+ $('forget').textContent=forget?'Restore the two pairs':'Forget which links go together';
+ $('compare').innerHTML=forget?['First pair','Second pair'].map(name=>
+  '<section class="open"><div class="row"><code>????</code>'+name+'</div><h3>Still open.</h3><p>Each link takes both values. Once you lose the pairing, all 16 histories fit. Seven carry the source and nine do not.</p></section>'
+ ).join(''):kept;
+});
+makeMap();render();
+</script>
+</body>
+</html>

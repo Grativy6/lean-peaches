@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## Chain or Cut
+
+> We know the model learned the idea. Did it use it this time?
+
+[Change the last link](examples/chain-or-cut/index.html) in `101?`. Both histories give the same public result. In one the source contributed. In the other the same result came from elsewhere.
+
+[Workshop 43](examples/chain-or-cut/README.md) proves exactly when a receipt can tell the two apart. In this four-link experiment every history has a two-link certificate. Finding one can take all four questions, even when you get to choose the next question after each answer.
+
 ## The Other Bit
 
 > Both pulses put more dose at the ends. Why does a different drum win?
@@ -160,10 +168,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 42 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 43 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [Chain or Cut](examples/chain-or-cut/README.md) | [Try an audit](examples/chain-or-cut/index.html). How much evidence settles whether an earlier source contributed to a result? |
 | [The Other Bit](examples/other-bit/README.md) | [Swap the ends and middle](examples/other-bit/index.html). When does knowing the four amounts suffice to pick the cooler drum? |
 | [The Cost of Remembering](examples/cost-of-remembering/README.md) | [Find a difference](examples/cost-of-remembering/index.html). When do two histories with equal counts require opposite answers? |
 | [The Price of Honesty](examples/price-of-honesty/README.md) | [Set the tolls](examples/price-of-honesty/index.html). Can a single interruption every other turn defeat every finite budget? |
@@ -282,6 +291,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 43](examples/chain-or-cut/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/chain-or-cut/check.sh` to replay the [proof](examples/chain-or-cut/ChainOrCut.lean) and check all 81 partial records.
 
 [Workshop 42](examples/other-bit/README.md#replay) uses Lean 4.24.0 and Python 3.9 or newer. Run `sh examples/other-bit/check.sh` to replay the [proof](examples/other-bit/TheOtherBit.lean) and independently compare the peak heat across all twelve pulses.
 

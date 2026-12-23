@@ -35,6 +35,18 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## Chain or Cut
+
+> Could the result have come from somewhere else?
+
+In [Workshop 43](examples/chain-or-cut/README.md), two routes connect a source to a result. [Try the last link](examples/chain-or-cut/index.html). Review is already ruled out as a complete route, and the model learned the idea during pretraining. Changing whether it used the idea in this result flips the answer.
+
+A receipt is sufficient exactly when no two histories with the same public record and opposite answers can share it. When the unknown links can vary freely, a chain of confirmed transfers proves use. A verified break on every route proves independence from this source. Try **Forget which links go together** to see why a record of each link separately can lose a decisive fact.
+
+Among the 81 partial receipts, **17** confirm use, **25** rule it out and **39** leave it open. Try an audit to see why finding the two readings that settle a case can take four questions.
+
+[Lean proof](examples/chain-or-cut/ChainOrCut.lean) · [Replay](examples/chain-or-cut/README.md#replay) · [Source digests](checkpoints/chain-or-cut.sources.sha256)
+
 ## The Other Bit
 
 > If you can keep one bit about a pulse, which question should it answer?
@@ -351,6 +363,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 43](examples/chain-or-cut/README.md#replay), run `sha256sum -c checkpoints/chain-or-cut.sources.sha256` and `sh examples/chain-or-cut/check.sh` from the repository root. The independent Python control searches every possible next question.
 
 For [Workshop 42](examples/other-bit/README.md#replay), run `sha256sum -c checkpoints/other-bit.sources.sha256` and `sh examples/other-bit/check.sh` from the repository root. The independent Python control tracks the hottest points from the first pulse onward.
 
