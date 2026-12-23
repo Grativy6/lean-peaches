@@ -35,6 +35,30 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## A Lot of Future on a Tiny No
+
+> “No, that was a pause.” Does the speaker want a hint or another moment to think?
+
+[Workshop 46](examples/tiny-no/README.md) gives each possibility a vote. The correction rules out one reading, yet both plans still have support. [Open the experiment](examples/tiny-no/index.html) and press **Undo the no**. One plan leads by one. Put the correction back. The other wins by one.
+
+- Select **Only on turn 4**. Compare turns three, four and five. Which turn first reveals the difference? Which transcripts keep it?
+- Select **Never**. The vote still flips. If both plans always give the same reply, what would remembering the winner buy you?
+- Leave the plans on **Every turn** and change the review to **One unresolved**. Now compare it with passing every duty and choosing **Outside scope**. The replies agree for different reasons.
+
+The weights are illustrative. Both plans must already be permitted. For these two known histories one bit is necessary for replay exactly when some future input reveals a difference.
+
+[Lean proof](examples/tiny-no/TinyNo.lean) · [Replay](examples/tiny-no/README.md#reproduce-the-checks) · [Source digests](checkpoints/tiny-no.sources.sha256)
+
+## The Last No
+
+> The reader opened nine pages. Why did it underline only five?
+
+In [Workshop 45](examples/last-no/README.md), a book goes to the shelf whose reference it matches on more pages. [Open the book](examples/last-no/index.html), choose **Skip to eight** and try placing it. The survivors disagree on exactly one page. Open it. On every nine-page book, five matching votes prove the verdict. For every exact deterministic reader there is a book that makes it look at all nine.
+
+Jump to **the gremlin test**. One **x** at position eight rules out all nine starts of a standalone *gremlin* in a fifteen-character text. Seven starts would need that position to be a letter in the word. Two would need it to be a separator. Add a sixteenth character. Which start escaped?
+
+[Lean proof](examples/last-no/EarnedShelf.lean) · [Replay](examples/last-no/README.md#replay) · [Source digests](checkpoints/last-no.sources.sha256)
+
 ## Who Goes First?
 
 > If I fix a typo in the same conversation, what can I learn about the reply I missed?
@@ -375,6 +399,10 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 46](examples/tiny-no/README.md#reproduce-the-checks), run `sha256sum -c checkpoints/tiny-no.sources.sha256` and `sh examples/tiny-no/check.sh` from the repository root. The Python checks compare 164,800 pairs of states and 313,632 changes in integer votes.
+
+For [Workshop 45](examples/last-no/README.md#replay), run `sha256sum -c checkpoints/last-no.sources.sha256` and `sh examples/last-no/check.sh` from the repository root. The Python checks include text lengths zero through 42 and every partial reading of independently varying binary pages at odd lengths one through nine.
 
 For [Workshop 44](examples/who-goes-first/README.md#recheck-the-work), run `sha256sum -c checkpoints/who-goes-first.sources.sha256` and `sh examples/who-goes-first/check.sh` from the repository root. The Python check enumerates all 32,768 binary response tables and all 64 ways to select runs from the six orders.
 

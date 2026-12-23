@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e8">
+<title>The Last No · Lean PEACHES 45</title>
+<style>
+:root{--ink:#173632;--leaf:#116351;--mist:#d8eee1;--copper:#94421d;--peach:#f7c39b;--paper:#f6f2e8;--card:#fffdf7;--faint:#dcdacb;--mute:#52645d;--line:#bcc9bc;--ser:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 2rem/1.1 var(--ser);letter-spacing:-.035em}
+h1{font-size:clamp(3.6rem,6vw,5.2rem);line-height:1}
+h1 em{color:var(--copper);font-weight:normal}
+button,select{font:600 .9rem system-ui,sans-serif;color:inherit;border:1px solid var(--line);background:#fffef9;min-height:40px;padding:8px 13px;cursor:pointer;border-radius:7px}
+button:hover:not(:disabled),select:hover{border-color:var(--leaf);background:#e6f0e7}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bb650f;outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:1140px;width:93%;margin:auto;padding:17px 0 26px}
+.row,.mast,footer,.lede,.preferences,.action,.ledger,.legend,.key,.labelpair{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mast{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.3rem var(--ser);display:flex;align-items:center;gap:9px}
+.brand span,.caps,.minititle{font:700 .72rem/1.4 var(--mono);letter-spacing:.125em;text-transform:uppercase}
+.brand span,.caps{color:var(--copper)}
+.signature{font-size:.89rem;color:var(--mute);text-align:right}
+.lede{padding:23px 0 22px;gap:30px}
+.lede p{max-width:63ch;font-size:1.065rem;margin-top:11px}
+.drawing{width:26%;max-width:255px}
+.preferences{gap:16px;flex-wrap:wrap;justify-content:flex-start;margin:0 0 16px}
+label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.9rem}
+select{color:var(--ink);max-width:100%}
+.preferences button{margin-left:auto;background:transparent}
+.frame{background:var(--card);border:1px solid #d3d5c7;border-radius:16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(350px,1fr);overflow:hidden;box-shadow:0 5px 16px #1639320a}
+.left,.right{padding:clamp(21px,2.7vw,34px)}
+.left{display:flex;flex-direction:column;gap:14px}
+.right{background:#153835;color:#fff9ec;display:flex;flex-direction:column;gap:14px}
+.left h2{font-size:clamp(1.5rem,2.3vw,1.85rem);margin-top:6px}
+#how{font-size:.96rem;color:#3c544d;max-width:62ch}
+.numbers{font:600 .81rem var(--mono);color:var(--mute)}
+#pages,.ribbon{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+#pages{margin-top:4px}
+.page{background:#f9f4e7;border-color:#d0cbb9;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0;gap:8px;box-shadow:1px 3px 0 #e6e1d5;min-height:107px;overflow:hidden}
+.page b{font:600 .79rem var(--mono);color:var(--mute)}
+.page .icon{width:100%;max-width:31px;height:34px;display:grid;place-items:center}
+.page svg{width:100%;height:100%}
+.page small{font:600 .83rem var(--mono)}
+.page.known:disabled{opacity:1}
+.page.g{background:#e0f1e5;border-color:#90c3a8;color:#0b5946}
+.page.w{background:#ffe1cc;border-color:#ecac83;color:#833d18}
+.page.known.bonus{border-style:dashed;opacity:.53}
+.page.proof{box-shadow:0 3px 0 #a64d2b;border-width:2px;padding:8px 0}
+.page:enabled:hover{transform:translateY(-2px)}
+.legend{justify-content:flex-start;color:var(--mute);gap:14px;font-size:.81rem;flex-wrap:wrap}
+.key{gap:6px}
+.key b{font:700 .8rem var(--mono);padding:4px 6px;border-radius:4px;background:var(--mist);color:var(--leaf)}
+.key b.w{color:var(--copper);background:#ffe1cc}
+.key b.q{background:#ece8db;color:var(--mute)}
+.action{flex-wrap:wrap;gap:7px;justify-content:flex-start}
+.action .primary{color:var(--card);background:var(--leaf);border-color:var(--leaf)}
+.action .primary:hover:enabled{background:#0c4b3e}
+.caption{font-size:.855rem;color:var(--mute)}
+#log{padding-top:11px;border-top:1px solid var(--faint);margin-top:auto}
+.right .minititle{color:#a6dfc7}
+.right h2{font-size:clamp(1.8rem,2.8vw,2.45rem);margin-top:4px}
+.right p{color:#e2ebe4;font-size:.93rem}
+.ledger{align-items:flex-start}
+.ledger div{display:grid;gap:4px}
+.ledger b{font:normal 2.1rem/1 var(--ser);letter-spacing:-.03em}
+.ledger small{color:#c7dace;font-size:.84rem}
+.labelpair{margin-top:4px;font-size:.88rem}
+#leftLab{color:#a6e8c7}#rightLab{color:#ffc497}
+#bar{background:#f5b98d;height:9px;border-radius:8px;overflow:hidden;margin:7px 0}
+#green{background:#8addb6;height:100%}
+#note{margin-top:auto;padding:14px 0 0;border-top:1px solid #ffffff38}
+#note b{color:#fff4d9}
+#note p{margin-top:5px;font-size:.87rem}
+.evidence{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:32px;margin:22px 0 24px;padding:3px 10px}
+.evidence h3{font-size:1.66rem;margin-bottom:9px}
+.evidence p{font-size:.93rem;color:#384f49}
+.spread{display:grid;grid-template-columns:95px minmax(0,1fr);gap:8px 10px;align-items:center;font-size:.86rem;font-weight:600}
+.tile{font:600 .86rem var(--mono);display:grid;place-items:center;min-height:34px;border-radius:4px;border:1px solid #ced7c9}
+.tile.g{background:#d6eadc;color:#155744}.tile.w{background:#f9d5bb;color:#7e3a18;border-color:#e4bc9c}
+.tile.lock{border:2px solid #1e4f43}
+.tile.turn{outline:2px solid #af551b;outline-offset:1px}
+.tile.empty{color:var(--mute);border-style:dashed}
+#subnote{grid-column:1/-1;color:var(--mute);font-size:.81rem;font-weight:400}
+details,footer{border-top:1px solid var(--line);padding:15px 6px}
+summary{cursor:pointer;font:normal 1.4rem/1.4 var(--ser);letter-spacing:-.02em}
+details p{max-width:86ch;margin:9px 0 0;font-size:.95rem}
+footer{flex-wrap:wrap;color:var(--mute);font-size:.84rem}
+@media(max-width:910px){
+ .frame{grid-template-columns:1fr}.left,.right{padding:23px}.preferences{gap:10px}
+ main{max-width:735px}.drawing{width:23%}.evidence{gap:17px;grid-template-columns:1fr}.preferences button{margin-left:0}
+ .preferences label{flex-direction:column;align-items:flex-start;gap:4px;flex:auto}.preferences select{width:100%}
+ .preferences{align-items:flex-end}.right{gap:11px}.ledger{justify-content:flex-start;gap:clamp(23px,8vw,60px)}
+}
+@media(max-width:620px){
+ main{width:94%;padding-top:12px}.brand{gap:4px;font-size:1.07rem}.brand svg{width:25px}
+ .brand span{font-size:.61rem}.signature{font-size:.74rem;max-width:41%}.drawing{display:none}
+ .lede{padding:15px 0;gap:0}.lede p{font-size:.95rem}.lede h1{font-size:3.2rem}
+ .preferences{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;margin-bottom:12px}
+ .preferences label:first-child{grid-column:1/-1}.preferences label{font-size:.8rem}
+ .preferences button,select{font-size:.86rem;padding:8px 9px}
+ .left,.right{padding:16px 13px;gap:11px}.left h2{font-size:1.44rem}
+ .page{min-height:85px;gap:5px;padding:8px 0}.page.proof{padding:7px 0}.page .icon{max-width:25px;height:28px}
+ #pages,.ribbon{gap:4px}.page b,.page small{font-size:.74rem}
+ #how,.right p,.evidence p{font-size:.9rem}.legend{font-size:.75rem;gap:8px}
+ .key{gap:4px}.action button{font-size:.81rem;padding:7px 9px}.caption{font-size:.8rem}
+ .right h2{font-size:1.85rem}.ledger b{font-size:1.9rem}.ledger small{font-size:.77rem}.ledger{gap:10px;justify-content:space-between}.ledger small{max-width:80px}
+ .spread{grid-template-columns:75px minmax(0,1fr);gap:9px 5px;font-size:.8rem}.tile{min-height:29px;font-size:.78rem}
+ .evidence{padding:0 3px;margin:18px 0}.evidence h3{font-size:1.45rem}
+ summary{font-size:1.2rem}details p{font-size:.89rem}.mast{gap:7px}footer{gap:5px}
+}
+@media(max-width:365px){.legend{gap:5px}.key b{padding:3px 4px}.ledger{gap:5px}.ledger b{font-size:1.58rem}.ledger small{max-width:74px}.page .icon{width:19px}}
+
+html{scroll-padding-top:14px}
+.jump{color:var(--leaf);font-size:.88rem;text-underline-offset:4px;font-weight:600}
+.lede .jump{display:inline-block;margin-top:10px}
+#wordlab{margin:26px 0;padding:clamp(14px,2.2vw,26px);border:1px solid #d0cbbe;border-radius:14px;background:#fffcf3}
+#wordlab h2{margin:6px 0 12px;font-size:clamp(1.65rem,3.6vw,2.12rem)}
+#wordlab p{max-width:80ch;margin:9px 0;font-size:.95rem}
+#wordlab .action{margin:14px 0}
+#wordlab button{font-size:.85rem}
+#letters{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
+#letters button{display:grid;gap:5px;padding:8px 0;background:#f0ede3;border:1px solid #d3cebb;font-family:var(--mono);color:#68766d}
+#letters button.letter{background:#faddbe;border-color:#e1ad81;color:#884019}
+#letters button:hover{border-color:var(--copper)}
+#letters span{font-size:.7rem}
+#letters b{font-size:1.2rem}
+#readout{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #d8d7c6}
+#wordAnswer{font:normal 1.65rem var(--ser);color:#104c3c}
+#available{font-size:.85rem;font-weight:650}
+#wordlab .caption{font-size:.85rem}
+#wordlab .back{margin-top:16px;display:inline-block}
+@media(max-width:710px){#letters{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#wordlab .action button{font-size:.8rem;padding:5px 7px}}
+footer a{color:var(--leaf);text-underline-offset:4px}footer{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main id="top">
+<header class="mast">
+<div class="brand"><svg width="36" height="34" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean <span>PEACHES · 45</span></div>
+<div class="signature">Christopher D. Pang with Hearthline</div>
+</header>
+<div class="lede">
+<div><h1>The Last <em>No</em></h1>
+<p>Two shelves. Nine pages. How much must you read before you know where the book belongs? Fix the rule first, then open any page.</p><a class="jump" href="#wordlab">Jump to the gremlin test ↓</a></div>
+<svg class="drawing" viewBox="0 0 280 142" aria-hidden="true" stroke-linejoin="round">
+<g stroke="#164b3f" stroke-width="1.8">
+<rect x="10" y="115" width="260" height="10" rx="3" fill="#cb8357"/>
+<rect x="27" y="30" width="27" height="85" rx="3" fill="#edaa7a"/><rect x="54" y="15" width="32" height="100" rx="3" fill="#29705c"/>
+<rect x="86" y="39" width="20" height="76" rx="2" fill="#c7dac5"/>
+<path d="M33 44H48M33 50H48M33 100H48M92 52H100M92 59H100" fill="none"/>
+<path d="M59 26H81M59 102H81M70 86V67Q56 66 60 53Q71 57 70 66Q70 47 80 44Q82 60 70 62" stroke="#f5e2b2" fill="none"/>
+<rect x="181" y="26" width="25" height="89" rx="2" fill="#fcc99e"/><rect x="206" y="21" width="32" height="94" rx="3" fill="#913f23"/><rect x="238" y="38" width="15" height="77" rx="2" fill="#ecc885"/>
+<path d="M187 38H200M187 102H200M244 53H248M244 60H248"/>
+<path d="M211 33H232M211 99H232M216 80V61L212 56V44L218 51H225L231 44V56L226 61V80Z" stroke="#ffe0b6" fill="none"/>
+<rect x="126" y="13" width="34" height="86" rx="4" fill="#fffaf0" stroke-dasharray="4 5"/>
+<path d="m115 57-6 5 6 5m-6-5h12m50-5 6 5-6 5m6-5h-12" fill="none" stroke="#ad542a"/>
+</g><text x="143" y="68" fill="#a34a23" text-anchor="middle" font-family="Georgia,serif" font-size="37">?</text>
+</svg></div>
+<div class="preferences">
+<label>Shelf rule<select id="policy">
+<option value="majority">Closest match · five of nine</option>
+<option value="any">Any workshop page</option>
+<option value="parity">Odd or even · stress test</option>
+<option value="uniform">Closest match · uniform books only</option>
+</select></label>
+<label>Book<select id="book">
+<option value="hard">Make me read all nine</option><option value="quick">All workshop pages</option>
+<option value="quiet">All garden pages</option><option value="random">Random fixed book</option>
+</select></label>
+<button id="new" type="button">Start over</button>
+</div>
+<section class="frame">
+<div class="left">
+<div><div class="row"><span class="caps">The reading desk</span><span class="numbers" id="read">0 / 9 read</span></div>
+<h2 id="heading">Which book is it closest to?</h2></div>
+<p id="how"></p>
+<div id="pages" aria-label="Choose an unread page"></div>
+<div class="legend">
+<span class="key"><b>G</b> Garden</span><span class="key"><b class="w">W</b> Workshop</span><span class="key"><b class="q">?</b> Unread</span>
+</div>
+<div class="action"><button class="primary" id="next">Read next</button><button id="eight">Skip to eight</button><button id="undo">Undo</button></div>
+<p class="caption" id="log"></p>
+</div>
+<div class="right" aria-live="polite" aria-atomic="true">
+<div><div class="minititle" id="status">Shelf undecided</div><h2 id="verdict"></h2></div>
+<div class="ledger">
+<div><b id="survive">512</b><small id="liveLabel">books still possible</small></div>
+<div><b id="gone">0</b><small id="goneLabel">books ruled out</small></div>
+<div><b id="pairsCount">65,536</b><small id="pairsLabel">rival pairs</small></div>
+</div>
+<div><div class="labelpair"><span id="leftLab"></span><span id="rightLab"></span></div>
+<div id="bar"><div id="green"></div></div>
+<p id="effect"></p></div>
+<div id="note"><b id="price"></b><p id="why"></p></div>
+</div>
+</section>
+<section class="evidence">
+<div><h3 id="twotitle"></h3><p id="twostory"></p></div>
+<div class="spread" id="proofs"></div>
+</section>
+
+<section id="wordlab">
+<div class="caps">Change the unit · From pages to characters</div>
+<h2>Is there a gremlin in this book?</h2>
+<p>One occurrence of the exact lowercase word <strong>gremlin</strong> is enough. Check both ends. A neighboring letter, digit or underscore joins the word. The book edges count as separators. We use ASCII word characters.</p>
+<div class="action">
+<button id="center">15 · Center x</button>
+<button id="extend">16 · Add one character</button>
+<button id="seven">Seven letters</button>
+<button id="confirm">Check the boundary</button>
+<button id="blank">Clear</button>
+</div>
+<div id="letters" aria-label="Characters in reading order"></div>
+<p class="caption">? means unread. Tap a box to reveal an x or hide the character. Each pattern is a separate possible record.</p>
+<div aria-live="polite">
+<div id="readout"><span id="wordAnswer"></span><span id="available"></span></div>
+<p id="reason"></p></div>
+<p class="caption">A word can span pages. With no inserted space, “grem” followed by “lin.” gives a match. “gremlin” followed by “s” gives a longer word. The test concerns classification alone.</p>
+<a href="#top" class="jump back">Back to the reading desk ↑</a>
+</section>
+<details><summary>Why count pairs?</summary>
+<p>A Garden book and a Workshop book that both fit what you read form one rival pair. Each pair is a witness that the shelf is still open. Multiply the two shelf counts to get the number of pairs. With at least one book left, zero pairs means the answer is earned.</p>
+<p>For a particular answer like “Garden,” you can exclude every Workshop book. For “the shelf is settled,” either answer is allowed. There is no fixed list of individual books whose absence tests that condition for every possible nonempty set of candidates, as long as the shelves can differ. A single book always settles the question by itself. Two together can reopen it.</p>
+</details>
+<details><summary>Do I have to read the whole thing?</summary>
+<p>For one book, you need every page exactly when each page has a rival book that matches everywhere else and belongs on the other shelf, assuming the text decides placement. In the odd-or-even test, changing one page always changes the answer.</p>
+<p>Finding evidence can cost more than keeping it. Under a majority rule on 2k + 1 independent votes, any finished book has exactly k + 1 pages in a shortest proof. Every exact deterministic reader needs all 2k + 1 pages on some book.</p>
+</details>
+<details><summary>Can a “no” teach us something?</summary>
+<p>One reading can exclude half the candidate books while both shelves remain possible. With the candidate set fixed upfront and at least one survivor, a fact becomes newly certain exactly when its last possible counterexample disappears.</p>
+<p>Ruling out all rival shelves is enough if every candidate has a home. If two shelves are acceptable for the same book, proving a valid placement can leave another valid placement open. If every book was ruled out, the evidence or assumptions need checking.</p>
+</details>
+<details><summary>What can this experiment tell us?</summary>
+<p>This toy library has two reference books, one entirely about gardening and one entirely about workshop projects. Each observed page gives one perfectly reliable topic label. The closest reference agrees on more labels. The uniform option changes which books are admitted, keeping the same majority rule. The other two options change the rule itself. Changing either menu starts a new trial. Starting over draws a new book in random mode.</p>
+<p>Counts describe possibilities. The reader has no access to the book generator and must justify its decision from the pages alone. In the challenge setting, the generator chooses the next answer as you go. Every answer stays fixed within a run, so one complete book could have given this exact sequence. For a book set in advance, choose a fixed example or a random book.</p>
+<p>The experiment uses an enumeration independent of the Lean source. The proof also covers arbitrary observations and fixed shelf rules, and gives a separate test for signed similarity scores. Real pages may carry ambiguous or correlated evidence.</p>
+</details>
+<footer>
+<a href="../index.html">← All experiments</a>
+<a href="README.md">Workshop notes</a>
+<a href="EarnedShelf.lean">Lean proof</a>
+<span>Workshop 45 · Offline · Lean 4.24.0</span>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=Array.from({length:512},(_,n)=>n);
+const bit=(b,i)=>(b>>i)&1;
+const pop=n=>{let r=0;while(n){r++;n&=n-1}return r};
+const bookSet=p=>p==='uniform'?[0,511]:all;
+const names=['Garden','Workshop'];
+const decide=(p,b)=>p==='any'?Number(b!==0):p==='parity'?pop(b)%2:Number(pop(b)>=5);
+const ink=str=>'<svg viewBox="0 0 32 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+str+'</svg>';
+const pictures=[
+ ink('<path d="M16 32V17Q2 18 3 5Q16 5 16 17M16 22Q16 8 29 9Q29 22 16 22M7 32Q16 26 25 32"/>'),
+ ink('<path d="M11 13Q8 6 16 3L15 10L21 13L27 8Q30 18 19 20L10 31Q5 34 3 29Q2 27 4 25Z"/><circle cx="7.6" cy="27.4" r="1.3"/>'),
+ ink('<path d="M6 3H20L26 9V32H6ZM20 3V10H26M11 16H21M11 21H21M11 26H17" stroke-width="1.4"/>')];
+const rules={
+ majority:['Which book is it closest to?','Each page votes for Garden or Workshop. Five matching votes settle the closer shelf.'],
+ any:['Can you rule out the exception?','One workshop page sends the book to Workshop. Garden requires every page to be about gardening.'],
+ parity:['Can one more page flip the shelf?','An odd number of workshop pages means Workshop. An even number means Garden. This deliberately unusual rule makes every page matter.'],
+ uniform:['How much does a promise buy?','Keep the five-vote rule. A trusted promise says every page in this book has the same topic. Only two possible books remain at the start.']
+};
+let policy,mode,hidden,historyList;
+function start(){
+ policy=$('policy').value;
+ const uniform=policy==='uniform',hard=$('book').querySelector('option[value="hard"]');
+ hard.disabled=uniform;
+ if(uniform&&$('book').value==='hard')$('book').value='quick';
+ mode=$('book').value;
+ const pool=bookSet(policy);
+ hidden=mode==='quick'?511:mode==='quiet'?0:pool[Math.floor(Math.random()*pool.length)];
+ historyList=[];render();
+}
+function challenge(p,n){
+ if(p==='any')return 0;
+ return Number(n%2===0);
+}
+function step(i){
+ if(historyList.some(e=>e.i===i)||i>=9)return;
+ const v=mode==='hard'?challenge(policy,historyList.length):bit(hidden,i);
+ historyList.push({i,v});
+}
+function next(){
+ for(let i=0;i<9;i++)if(!historyList.some(e=>e.i===i)){step(i);break}
+}
+function solve(p,mask,b){
+ const pool=bookSet(p),groups=[[],[]];
+ for(const x of pool)if(((b^x)&mask)===0)groups[decide(p,x)].push(x);
+ const [g,w]=groups,size=g.length+w.length;
+ const which=!size?-2:(g.length&&w.length)?-1:Number(!g.length);
+ if(which===-2)return {which};
+ if(which===-1){
+  const set=new Set(w);
+  for(const x of g)for(let i=0;i<9;i++)if(set.has(x^(1<<i)))
+    return {which,g,w,size,pair:[x,x^(1<<i)],pivot:i};
+  return {which,g,w,size,pair:[g[0],w[0]],pivot:-1};
+ }
+ const rivals=pool.filter(x=>decide(p,x)!==which);
+ let proof=mask;
+ for(let part=mask;part;part=(part-1)&mask){
+  if(pop(part)<pop(proof)&&rivals.every(x=>((x^b)&part)!==0))proof=part;
+ }
+ if(!rivals.length)proof=0;
+ return {which,g,w,size,proof};
+}
+function drawRow(label,b,mask,pivot=-1){
+ const span=document.createElement('span');span.textContent=label;
+ const row=document.createElement('div');row.className='ribbon';
+ for(let i=0;i<9;i++){
+  const el=document.createElement('span'),v=bit(b,i);
+  el.className='tile '+(v?'w':'g')+(i===pivot?' turn':'')+(bit(mask,i)?' lock':'');
+  el.textContent=v?'W':'G';
+  row.append(el);
+ }
+ $('proofs').append(span,row);return row;
+}
+function render(){
+ const mask=historyList.reduce((m,{i})=>m|(1<<i),0),b=historyList.reduce((m,{i,v})=>m|(v<<i),0);
+ const n=historyList.length,cap=bookSet(policy).length;
+ const {which,g,w,size,pair,pivot,proof}=solve(policy,mask,b),won=which>=0;
+ const t=(id,v)=>$(id).textContent=v;
+ t('heading',rules[policy][0]);t('how',rules[policy][1]);t('read',n+' / 9 read');
+ for(let i=0;i<9;i++){
+  const key=$('pages').children[i],v=bit(mask,i)?bit(b,i):2;
+  key.disabled=v<2;
+  key.className='page '+(v<2?'known '+(v?'w':'g')+(won?(bit(proof,i)?' proof':' bonus'):''):'');
+  key.innerHTML='<b>'+(i+1)+'</b><span class="icon">'+pictures[v]+'</span><small>'+['G','W','?'][v]+'</small>';
+  key.setAttribute('aria-label','Page '+(i+1)+', '+(v<2?names[v]:'unread')+(won&&bit(proof,i)?', part of proof':''));
+ }
+ $('next').disabled=n===9;$('eight').disabled=n>=8;$('undo').disabled=!n;
+ t('next',n===9?'All read':won?'Read another':'Read next');
+ const context=mode==='hard'?'Challenge mode. Each new page is chosen as you read to keep both shelves open as long as possible.':'This book is fixed. The reader sees only the pages you open.';
+ t('log',context+(n?' Read order · '+historyList.map(e=>e.i+1).join(' → '):''));
+ t('survive',size);t('gone',cap-size);
+ const pairs=g.length*w.length;
+ t('pairsCount',pairs.toLocaleString('en-US'));t('pairsLabel',pairs===1?'rival pair':'rival pairs');
+ t('liveLabel',size===1?'book still possible':'books still possible');
+ t('goneLabel',cap-size===1?'book ruled out':'books ruled out');
+ t('leftLab','Garden · '+g.length);t('rightLab','Workshop · '+w.length);
+ $('green').style.width=(100*g.length/size)+'%';
+ t('status',won?'One shelf remains':'Both shelves possible');
+ t('verdict',won?names[which]+' wins.':n===0?'Where would you look?':size===2?'Two books left.':'Still undecided.');
+ const first=historyList.findIndex((e,i)=>{
+   const applied=historyList.slice(0,i+1).reduce((m,o)=>m|(1<<o.i),0);
+   return solve(policy,applied,b).which>=0;
+ });
+ const price=pop(proof||0);
+ t('effect',won?(size===1?'One book survives. No rival pair remains.':('All '+size+' surviving books belong on the ')+names[which]+' shelf.'):
+  n===0?'A rival pair is two possible books on opposite shelves. Can you eliminate the last pair?':(pairs===1?'The last pair agrees on everything you have read.':'Every Garden possibility still has a Workshop rival.'));
+ t('price',won?'First earned after '+(first+1)+' '+(first===0?'read':'reads')+' · shortest proof '+price:n===8?'One page left. Two different answers.':n?'What did that “no” buy?':'Try the last page first.');
+ t('why',won?(n===price?'Every page you read is needed in this proof.':'The solid underline marks a smallest proof. You can forget '+(n-price)+' of the pages you inspected and still justify the shelf.'):
+  n===0?'Page numbers carry no extra clues. The rule stays fixed throughout the trial.':n===1&&policy==='majority'?'You learned something about the book. The balance shifted from 256 on each shelf to 163 and 93. Neither count is zero.':n===8?'Choose the last page to settle it. Then see which pages you could keep as evidence.':
+  'The next page will eliminate '+size/2+' more books. The two rows below show why you cannot stop yet.');
+ $('proofs').replaceChildren();
+ if(won){
+  t('twotitle','Which pages prove it?');
+  t('twostory',(price===1?'Keep just the marked page.':'Keep the '+price+' marked pages.')+(policy==='uniform'?' The promise fixes every other topic.':price===9?' Change any one of them and the answer flips.':' Every way of filling in the other pages gives the same shelf.'));
+  for(const [name,subset] of [['Read',mask],['Keep',proof]]){
+    const row=drawRow(name,b,subset);
+    for(let i=0;i<9;i++)if(!bit(subset,i)){row.children[i].className='tile empty';row.children[i].textContent='·'}
+  }
+ }else{
+  t('twotitle',pivot<0?'Two books fit the promise.':'Try to tell these two apart.');
+  t('twostory',pivot<0?'These are the only two admissible books. Each lives on a different shelf.':
+   'Both books match every page you opened. They disagree only on page '+(pivot+1)+'. One goes on each shelf.');
+  drawRow('Garden',pair[0],mask,pivot);drawRow('Workshop',pair[1],mask,pivot);
+ }
+ const note=document.createElement('div');note.id='subnote';
+ note.textContent=won?'Dots are pages you can leave unspecified.':'Dark borders mark observed pages. '+(pivot<0?'Each row is a possible book.':'Copper marks the decisive difference for this pair.');
+ $('proofs').append(note);
+}
+for(let i=0;i<9;i++){
+ const button=document.createElement('button');
+ button.onclick=()=>{step(i);render()};$('pages').append(button);
+}
+$('policy').onchange=start;$('book').onchange=start;
+$('new').onclick=start;$('undo').onclick=()=>{historyList.pop();render()};
+$('next').onclick=()=>{next();render()};
+$('eight').onclick=()=>{while(historyList.length<8)next();render()};
+start();
+
+let letters='';
+function wordCheck(s){
+ const word='gremlin',starts=[],sure=[];
+ for(let i=0;i+7<=s.length;i++){
+  let fits=true,complete=true;
+  for(let j=-1;j<=7;j++){
+   const k=i+j;
+   if(k<0||k>=s.length)continue;
+   if(s[k]==='?'){complete=false;continue}
+   if(j===-1||j===7){if(/[A-Za-z0-9_]/.test(s[k]))fits=false}
+   else if(s[k]!==word[j])fits=false;
+  }
+  if(fits){starts.push(i+1);if(complete)sure.push(i+1)}
+ }
+ return {starts,sure};
+}
+function showText(s){
+ letters=s;
+ const {starts,sure}=wordCheck(s),n=s.length;
+ $('letters').replaceChildren();
+ Array.from(s).forEach((c,i)=>{
+  const btn=document.createElement('button');
+  const pos=document.createElement('span'),mark=document.createElement('b');
+  pos.textContent=i+1;mark.textContent=c;btn.append(pos,mark);
+  if(c!=='?')btn.className='letter';
+  btn.setAttribute('aria-label','Position '+(i+1)+(c==='?'?', unknown. Show x':', '+c+'. Hide character'));
+  btn.onclick=()=>{showText(s.slice(0,i)+(c==='?'?'x':'?')+s.slice(i+1));$('letters').children[i].focus({preventScroll:true})};
+  $('letters').append(btn);
+ });
+ const yes=sure.length>0,none=starts.length===0;
+ $('wordAnswer').textContent=yes?'Yes · Match earned':none?'No · Every start blocked':'Still open';
+ $('available').textContent=starts.length+' of '+(n-6)+' possible starts remain';
+ let reason;
+ if(s==='???????x???????')reason='One x at position 8 settles the question for the entire 15-character text. Starts 2 through 8 need a letter of gremlin here. Starts 1 and 9 need a separator. The x rules out both jobs.';
+ else if(s==='???????x????????')reason='Start 10 escapes. A space at 9 and gremlin at 10–16 would fit. Tap position 16 to block it with a second x.';
+ else if(yes)reason='Start '+sure[0]+' is verified, boundaries included. No choice of unread characters can undo that occurrence.';
+ else if(s.startsWith('gremlin?'))reason='The seven letters are there. What if the next character is an s? Try “Check the boundary” to see what a period would establish.';
+ else if(none)reason='Every possible start has an observed mismatch. All remaining characters can stay unread.';
+ else reason='Start '+starts[0]+' could still work. Filling every unread position with x would rule out all unconfirmed matches.';
+ $('reason').textContent=reason;
+}
+$('center').onclick=()=>showText('???????x???????');
+$('extend').onclick=()=>showText('???????x????????');
+$('seven').onclick=()=>showText('gremlin????????');
+$('confirm').onclick=()=>showText('gremlin.???????');
+$('blank').onclick=()=>showText('?'.repeat(letters.length));
+showText('???????x???????');
+</script>
+</body>
+</html>
