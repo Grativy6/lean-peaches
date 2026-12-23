@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A lot of future on a tiny no · Lean PEACHES 46</title>
+<style>
+:root{--ink:#173d36;--peach:#f6a879;--paper:#faf7ef;--copper:#9d422a;--line:#d6d6c6;--hint:#53685e;--night:#123b35;--light:#b6d4c6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1eee3;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:26px 32px}header,footer,.between,nav,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #bfc7ba;padding-bottom:14px;font-size:13px}header b{display:flex;align-items:center;gap:9px}
+.kicker,header b,dt,legend{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+h1,h2,.quote,.stat{font-family:Georgia,serif;font-weight:400;line-height:1.08}h1{font-size:clamp(2.4rem,5.3vw,4.45rem);letter-spacing:-.052em;margin:23px 0 10px}
+h1 em{color:var(--copper)}p{margin:0}.intro{max-width:790px;color:#405d52;margin-bottom:23px}
+.grid{display:grid;grid-template-columns:1fr 1.04fr;overflow:hidden;border-radius:18px;box-shadow:0 8px 36px #173d3610}
+.panel{background:var(--paper);padding:26px 28px;min-width:0}.dark{color:#fff7e3;background:var(--night)}
+label{cursor:pointer}input,select,button{font:inherit;accent-color:var(--copper);cursor:pointer}
+button,select{border-radius:7px;background:transparent;color:inherit;padding:6px 10px;border:1px solid #b3beaf;font-size:14px;min-width:0}
+button:hover,select:hover{border-color:currentColor}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #da8249;outline-offset:3px}
+select,option{background:var(--paper);color:var(--ink)}
+.quote{margin:12px 0 9px;font-size:clamp(23px,2.35vw,29px);letter-spacing:-.03em}.small{font-size:14px;color:var(--hint)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0 11px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:500;color:var(--hint)}td:last-child,th:last-child{text-align:right}
+td:first-child{padding-right:8px}td:nth-child(2){padding-right:8px}del{color:var(--copper);text-decoration-thickness:1.5px}
+.cut td{color:var(--copper)}.cut td:first-child{text-decoration:line-through}.a,.b{display:inline-block;font-size:12px;font-weight:700;line-height:22px;text-align:center;border-radius:5px;width:22px;background:#e8e8db}
+.b{background:#f8d8b9}.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.vote div{padding:12px;background:#efefe3;border-radius:9px}.vote .won{background:#fae3ce}
+.vote strong{display:block;font:24px/1.3 Georgia,serif}.numbers{font-variant-numeric:tabular-nums;font-size:13px}
+.settings{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px;font-size:14px;}
+.settings label{font-weight:550}.settings select{width:100%}
+.receipt{font-size:14px;min-height:3em}.unit{border-top:1px solid var(--line);margin-top:15px;padding-top:16px}
+.kicker{color:var(--copper)}.dark .kicker,.stat{color:var(--peach)}.dark .small{color:var(--light)}
+.dark select,.dark button{color:inherit;background:var(--night);border-color:#719189}.dark select{max-width:100%}
+.stat{font-size:clamp(47px,5.3vw,67px);letter-spacing:-.045em;margin-right:8px;font-variant-numeric:lining-nums}
+.big{display:flex;align-items:center;gap:8px;margin:14px 0 3px}.big span:last-child{font-size:14px;max-width:190px;line-height:1.35}
+canvas{display:block;width:100%;height:auto;margin:2px auto 0;aspect-ratio:2/1.02}
+.key{display:flex;gap:16px;justify-content:center;font-size:12px;margin-bottom:16px;color:var(--light)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--peach)}.key i.other{background:#82a29a}
+.steps{display:grid;grid-template-columns:auto minmax(40px,1fr) 24px;gap:12px;align-items:center;font-size:14px}
+input[type=range]{accent-color:var(--peach);width:100%;margin:0;height:24px}output{font-weight:bold;text-align:right}
+dl{margin:14px 0 11px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #4a6b60;padding-top:15px}
+dt{color:var(--light);letter-spacing:.85px;font-size:10px}dd{margin:2px 0 0;font:24px/1.2 Georgia,serif}
+#caption{font-size:14px;line-height:1.5;min-height:4.5em}.dark p.small{margin-top:7px;font-size:13px}
+details{border-block:1px solid #bec6b8;margin:20px 0}summary{font-weight:600;cursor:pointer;padding:14px 0}
+summary:after{content:"+";font:22px Georgia,serif}details[open] summary:after{content:"−"}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:14px;padding-bottom:20px}
+h2{margin:4px 0 9px;font-size:24px;letter-spacing:-.03em}footer{font-size:12px;color:var(--hint)}footer button{font-size:12px}
+@media(max-width:920px){main{max-width:660px;padding:20px}.grid,.notes{grid-template-columns:1fr}.panel{padding:22px 24px}h1{font-size:clamp(2.4rem,7vw,3.3rem)}}
+@media(max-width:480px){main{padding:14px 12px}.panel{padding:20px 16px}.settings{grid-template-columns:auto 1fr}.settings select{justify-self:end;max-width:175px}.vote{gap:6px}.vote div{padding:10px 8px}.vote strong{font-size:21px}.numbers{font-size:11px}header span{font-size:11px}header{gap:5px}dt{font-size:9px}dd{font-size:21px}.big{gap:3px}td:first-child{max-width:155px}.quote{font-size:24px}}
+footer a{color:var(--ink);text-underline-offset:3px}footer nav{width:100%;justify-content:flex-start;gap:12px 22px;padding-top:4px}
+</style></head>
+<body><main>
+<header><b><svg width="29" height="27" viewBox="0 0 29 27" aria-hidden="true"><path d="M14 8Q18 0 28 2Q24 10 14 8" fill="#356753"/><path d="M14 8C3 2 -5 16 14 26C32 19 26 3 14 8Z" fill="#f6a879" stroke="#98482a"/><path d="M11 2Q16 6 14 9Q20 15 14 25" stroke="#98482a" fill="none"/></svg>Lean Peaches · 46</b><span>Christopher D. Pang with Hearthline</span></header>
+<h1>A lot of future on a <em>tiny no.</em></h1>
+<p class="intro">Two ways to help are allowed. One correction tips a close vote. How far can it reach if the listener remembers it?</p>
+<div class="grid">
+<section class="panel">
+<div class="between"><span class="kicker">01 &nbsp; The correction</span><button type="button" id="toggle">Undo the no</button></div>
+<p class="quote">“No, that was a pause.”</p>
+<p class="small">A listener weighs three readings. Plan A offers an idea. Plan B leaves room to continue.</p>
+<table><thead><tr><th>Reading</th><th>Plan</th><th>Weight</th></tr></thead>
+<tbody><tr id="withdrawn"><td>The speaker finished.</td><td><span class="a">A</span></td><td id="smallvote"></td></tr>
+<tr><td>A pause invites a hint.</td><td><span class="a">A</span></td><td id="k"></td></tr>
+<tr><td>A pause asks for space.</td><td><span class="b">B</span></td><td id="plus"></td></tr></tbody></table>
+<div class="settings"><label for="scale">Start with k</label><select id="scale"><option value="1">1</option><option value="10">10</option><option value="1000">1,000</option><option selected value="1000000">1,000,000</option></select></div>
+<div class="vote"><div><span class="kicker">Before</span><strong>A wins by 1</strong><span class="numbers" id="prior"></span></div>
+<div id="win"><span class="kicker">For this topic</span><strong id="winner"></strong><span class="numbers" id="after"></span></div></div>
+<p class="receipt" id="mass"></p>
+<div class="unit">
+<p class="kicker" style="margin-bottom:12px">02 &nbsp; One record, two checks</p>
+<div class="settings"><label for="gate">Review</label><select id="gate"><option value="accept">All duties pass</option><option value="pending">One unresolved</option><option value="reject">One rejected</option></select>
+<label for="scope">Apply here?</label><select id="scope"><option value="in">Same topic</option><option value="out">Outside scope</option></select></div>
+<p class="small" style="margin-top:11px" id="record"></p></div>
+</section>
+<section class="panel dark">
+<div class="between"><label class="kicker" for="plan">03 &nbsp; Plans differ</label>
+<select id="plan"><option value="all">Every turn</option><option value="once">Only on turn 4</option><option value="odd">After one input type</option><option value="never">Never</option></select></div>
+<div class="big" aria-live="polite"><span class="stat" id="amount"></span><span id="total"></span></div>
+<canvas id="tree" width="1120" height="570" role="img" aria-label="Tree comparing the two histories"></canvas>
+<div class="key"><span><i></i>Different reply</span><span><i class="other"></i>Same reply</span></div>
+<div class="steps"><label for="depth">Future turns</label><input type="range" id="depth" min="1" max="12" value="12"><output for="depth" id="level">12</output></div>
+<dl><div><dt>Full threads</dt><dd id="threads"></dd></div><div><dt>First change</dt><dd id="first"></dd></div><div><dt>Extra memory</dt><dd id="memory"></dd></div></dl>
+<p id="caption"></p>
+<p class="small">Each turn has two possible messages. Feed both histories the same messages. Count a changed reply once at each distinct message prefix.</p>
+</section>
+</div>
+<details><summary>What did the listener actually learn?</summary>
+<div class="notes"><div><h2>One exclusion</h2><p>The correction rules out “finished.” Both plans still have support. To eliminate an answer, every live reading that supports it has to go. To change a vote, losing the lead is enough.</p></div>
+<div><h2>One admission</h2><p>Review applies to the whole named record. A failed or unresolved duty keeps it open. A successful review still leaves a second question. Does that record apply here? Neither step adds a new permitted action.</p></div>
+<div><h2>One bit at most</h2><p>For these two known histories and fixed plans, one bit can select the right replies. It is necessary exactly when some future input reveals a difference. The bit count excludes storing the plans, their scope and the record itself.</p></div></div>
+</details>
+<footer><span>Illustrative votes and fixed plans. This experiment uses no measured AI weights.</span><button id="reset" type="button">Reset experiment</button>
+<nav aria-label="Workshop links"><a href="../index.html">← All experiments</a><a href="README.md">Workshop notes</a><a href="TinyNo.lean">Lean proof</a></nav></footer>
+<noscript>This experiment needs JavaScript. All of it runs offline.</noscript>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), val=id=>el(id).value, say=(id,s)=>{el(id).textContent=s}, fmt=n=>n.toLocaleString('en-US');
+let present=true;
+function draw(n,mode,active){
+ const c=el('tree'),ctx=c.getContext('2d'),w=c.width,h=c.height,span=Math.PI*.947;
+ ctx.clearRect(0,0,w,h);
+ const pt=(d,j)=>{const angle=((j+.5)/2**d-.5)*span,r=(h-36)*d/n;return [w*.5+r*Math.sin(angle),h-16-r*Math.cos(angle)]};
+ let changed=0,first=0,paths=0,tail=0,ever=[false];
+ for(let d=1;d<=n;d++){
+   const row=[],next=[];tail=0;paths=0;
+   for(let j=0;j<2**d;j++){
+     const diff=active&&(mode==='all'||mode==='once'&&d===4||mode==='odd'&&j%2===1);
+     if(diff){changed++;tail++;if(!first)first=d}
+     next[j]=diff||ever[j>>1]; if(next[j])paths++;
+     row.push({diff,from:pt(d-1,j>>1),to:pt(d,j)});
+   }
+   ever=next;
+   for(const on of [false,true]){
+     ctx.strokeStyle=ctx.fillStyle=on?'#ffaf76':'#82a29a';ctx.lineWidth=Math.max(.8,4.7-.33*d);
+     ctx.globalAlpha=on?.96:.74;ctx.beginPath();
+     for(const {diff,from,to} of row)if(diff===on){ctx.moveTo(...from);ctx.lineTo(...to)}
+     ctx.stroke();
+     ctx.beginPath();
+     const rad=Math.max(1,8-.65*d);
+     for(const {diff,to} of row)if(diff===on){ctx.moveTo(to[0]+rad,to[1]);ctx.arc(...to,rad,0,Math.PI*2)}
+     ctx.fill()
+   }
+ }
+ ctx.globalAlpha=1;ctx.fillStyle='#fff7e3';ctx.beginPath();ctx.arc(w/2,h-16,10,0,Math.PI*2);ctx.fill();
+ c.setAttribute('aria-label',fmt(changed)+' changed replies over '+n+' turns across all binary message prefixes.');
+ return {changed,first,paths,tail};
+}
+function update(){
+ const k=+val('scale'),n=+val('depth'),mode=val('plan'),review=val('gate'),inside=val('scope')==='in',
+ passed=present&&review==='accept',on=passed&&inside,can=on&&mode!=='never';
+ say('toggle',present?'Undo the no':'Apply the no');say('k',fmt(k));say('plus',fmt(k+1));
+ el('withdrawn').classList.toggle('cut',on);el('smallvote').innerHTML=on?'<del>2</del> → 0':'2';
+ say('prior',fmt(k+2)+' vs '+fmt(k+1));say('after',fmt(k+(on?0:2))+' vs '+fmt(k+1));say('winner',(on?'B':'A')+' wins by 1');el('win').classList.toggle('won',on);
+ const fraction=2/(2*k+3);
+ say('mass',on?'Removed 2 of '+fmt(2*k+3)+' units ('+(k===1000000?'under 1 in a million':(fraction*100).toLocaleString('en-US',{maximumFractionDigits:4})+'%')+'). Both plans still have support.':'No weight removed here. A keeps its lead and both plans still have support.');
+ say('record',!present?'The candidate correction is absent. Both histories use the original vote.':!passed?'One duty is '+(review==='reject'?'rejected':'unresolved')+'. It stays on the record. The whole correction remains open.':inside?'Admitted once. The correction applies to this topic. Later uses add no new evidence.':'Admitted, but outside this topic. The original vote stands here.');
+ const {changed,first,paths,tail}=draw(n,mode,on);
+ say('level',n);say('amount',fmt(changed));say('total','of '+fmt(2**(n+1)-2)+' possible reply positions changed');
+ say('threads',fmt(2**n));say('first',first?'Turn '+first:can?'Turn 4*':'None');say('memory',can?'1 bit':'0 bits');
+ say('caption',!on?'Both histories select A for this topic. No extra memory is needed to reproduce these replies.':mode==='never'?'The vote flips. The two plans always give the same reply. For replay alone the listener can forget which plan won.':!first?'* The plans agree so far. Turn 4 would still reveal the difference. Extend the horizon to see why one bit matters.':mode==='all'?'Each individual thread has '+n+' changed '+(n===1?'reply':'replies')+'. The tree counts every route the conversation could take. One bit selects between plans the listener already has.':mode==='once'?'Turn 4 is the only split. At turn '+n+', '+fmt(tail)+' final replies differ. All '+fmt(paths)+' complete transcripts contain a difference.':'The plans disagree when the latest message takes the right branch. At turn '+n+', '+fmt(tail)+' final replies differ and '+fmt(paths)+' transcripts have differed at least once.');
+}
+el('toggle').onclick=()=>{present=!present;update()};
+el('reset').onclick=()=>{present=true;for(const [id,value] of Object.entries({scale:1000000,gate:'accept',scope:'in',plan:'all',depth:12}))el(id).value=value;update()};
+for(const control of document.querySelectorAll('select,input'))control.addEventListener('input',update);
+update();
+</script></body></html>
