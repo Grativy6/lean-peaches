@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Same Draw · Lean PEACHES 47</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173c34;--soft:#47625a;--rule:#cfd4c8;--dark:#123c36;--mint:#d6ebde;--peach:#ffb17c;--copper:#994720;--paper:#f5f2e8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:22px clamp(12px,4vw,34px)}
+header,footer,.row,.controls,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{font-size:13px;color:var(--soft);padding:12px 0}
+header{border-bottom:1px solid #b5c1b6;padding-top:0}footer{border-top:1px solid #b5c1b6;margin-top:18px}
+.brand{display:flex;align-items:center;gap:7px}
+.tag,.brand{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--copper)}
+.brand{color:var(--ink)}h1,h2,p{margin:0}
+h1,h2,.large{font-family:Georgia,serif;letter-spacing:-.04em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(49px,6.3vw,79px);margin:20px 0 7px}em{color:var(--copper)}
+.lead{max-width:710px;font-size:17px;color:var(--soft);margin-bottom:21px}h2{font-size:29px;margin:6px 0 9px}
+a{color:var(--ink);text-underline-offset:3px}
+button,input{cursor:pointer;font:inherit}button{font-weight:600;font-size:13px;background:#fffdf6;border:1px solid #b7c6b9;border-radius:8px;padding:8px 12px;color:inherit}button:hover{border-color:#ae582b}
+:focus-visible{outline:3px solid #da691c;outline-offset:3px}
+.lab{display:grid;grid-template-columns:minmax(300px,1fr) minmax(310px,1fr);gap:16px;align-items:start}
+section{min-width:0;border-radius:18px;border:1px solid var(--rule);background:#fffdf6;padding:22px}
+.dark{background:var(--dark);border-color:var(--dark);color:#fff9e8}
+.dark .tag{color:#ffd4ad}.dark p{color:#cee1dc}
+#tray{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:15px 0 12px}
+#tray button{position:relative;font:600 clamp(12px,1.4vw,15px)/1 system-ui,sans-serif;aspect-ratio:1.13;padding:0;border:0;border-radius:5px;background:#285249;color:#eff6ed;min-width:0}
+#tray button.flip{background:var(--peach);color:#59270d}
+#tray button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white, inset 0 0 0 4px var(--dark)}
+#tray button[aria-pressed=true]:after{content:"";position:absolute;background:currentColor;height:2px;left:37%;right:37%;bottom:13%}
+#tray button:focus-visible,#tray button:hover{outline:2px solid #fff;outline-offset:1px}
+.key{font-size:12px;justify-content:flex-start;gap:14px;color:#e3eee5}.key i{display:inline-block;height:10px;width:10px;border-radius:3px;background:#558278;margin-right:5px}.key i.flip{background:var(--peach)}.key i.mark{background:transparent;border:2px solid white}
+.dark p,.note{font-size:14px}.note{color:var(--soft)}
+#last{border-top:1px solid #4a6e65;padding-top:12px;margin-top:16px;color:#fff9e8;min-height:56px;font-size:15px}
+.stack{display:grid;gap:16px}.controls{justify-content:flex-start;gap:6px;margin-top:12px}
+.controls button.main{background:var(--ink);color:white;border-color:var(--ink)}
+label{display:grid;gap:10px;grid-template-columns:6em 1fr 2em;align-items:center;font-size:14px;margin-top:12px}output{font-weight:700;text-align:right}input{accent-color:var(--ink);width:100%;margin:0}
+.results{background:#f4e6ce;border-color:#e4ceb0}
+.large{font-size:clamp(26px,3.2vw,34px);margin:10px 0 5px}
+hr{height:1px;border:0;background:#d3bf9e;margin:15px 0}
+details{margin-top:15px;padding:14px 18px;background:#e2ebe0;border-radius:12px;color:var(--ink);font-size:15px}
+summary{font-weight:650;cursor:pointer}details p{margin-top:10px}
+@media(max-width:805px){main{max-width:575px}.lab{grid-template-columns:1fr}.stack{display:contents}.config{grid-row:1}section{padding:17px}#tray button{font-size:14px;aspect-ratio:1.16}}
+@media(max-width:430px){main{padding:13px 10px}header{font-size:11px;gap:6px}.brand{font-size:10px}section{padding:14px}.dark{padding:14px 10px}#tray{gap:3px}#tray button{font-size:12px;aspect-ratio:.94}.key{gap:9px;font-size:11px}#tray button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--dark)}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg width="30" height="28" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 19Q3 8 18 11C31 4 40 19 29 30Q16 41 4 19" fill="#ef9f6e"/><path d="M18 11C17 2 23 2 33 2C27 10 25 10 18 11" fill="#09685f"/><path d="M4 19L18 11L29 30L4 19M18 11L18 33" stroke="#723c2b" fill="none" stroke-width="1.3"/></svg>Lean Peaches · 47</span><span>Christopher D. Pang with Hearthline</span></header>
+<h1>The Same <em>Draw</em></h1>
+<p class="lead">You replayed draw 42. Both runs gave the same answer. Could the odds have changed from 60% to 80% without you seeing a thing?</p>
+<div class="lab">
+<section class="dark">
+<div class="row"><span class="tag">Draws 00–99</span><span id="changed"></span></div>
+<h2>Pick your evidence</h2>
+<p>Select a number to test it. Select it again to remove it. The colors show the whole comparison. Only the marked draws count as evidence.</p>
+<div id="tray" role="group" aria-label="Test draws"></div>
+<div class="key"><span><i></i>Same reply</span><span><i class="flip"></i>Different reply</span><span><i class="mark"></i>Tested</span></div>
+<p id="last" aria-live="polite"></p>
+</section>
+<div class="stack">
+<section class="config">
+<div class="row"><span class="tag">01 · The two runs</span><button id="reset">Reset</button></div>
+<h2>Where does A become B?</h2>
+<p class="note">A draw below a run’s threshold gives A. Every other draw gives B. The 100 draws are equally likely.</p>
+<label>Reference<input id="ref" type="range" value="60" min="0" max="100"><output id="refval" for="ref">60</output></label>
+<label>Alternative<input id="alt" type="range" value="80" min="0" max="100"><output id="altval" for="alt">80</output></label>
+<div class="controls"><button id="forty">Try 42 alone</button><button id="seventy">Try 70 alone</button></div>
+</section>
+<section class="results">
+<div class="row"><span class="tag">02 · What the tests settle</span><span id="count"></span></div>
+<div aria-live="polite"><div class="large" id="range"></div>
+<p id="known" class="note"></p></div>
+<div class="controls"><button id="edge" class="main">Test 59 and 60</button><button id="clear">Clear</button></div>
+<hr>
+<b>What if neither threshold is known?</b>
+<p class="note" id="unknown"></p>
+<div class="controls"><button id="except">All except 70</button><button id="all">All 100</button></div>
+</section>
+</div>
+</div>
+<details><summary>Why do two tests turn into a hundred?</summary>
+<p>Draw 59 is the only place where 59 and 60 disagree. Draw 60 is the only place where 60 and 61 disagree. Testing those two also catches every larger change away from 60. At an endpoint there is only one neighbor.</p>
+<p>If you have to choose a fixed test set before you know either threshold, leave out any draw d. Thresholds d and d + 1 now look identical on every test you kept. A reader who can adapt the next test to the last answer faces a different problem.</p>
+<p>This is a two-outcome threshold model. It assumes control over the draws. It cannot identify the cause of a changed threshold.</p>
+</details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop notes</a><a href="TheSameDraw.lean">Lean proof</a><span>Offline · Lean 4.24.0</span></footer>
+<noscript>This experiment uses JavaScript and runs offline.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),say=(id,t)=>$(id).textContent=t;
+const draws=Array.from({length:100},(_,i)=>i),thresholds=[...draws,100];
+const reply=(p,d)=>d<p?'A':'B',boundary=p=>[p-1,p].filter(d=>d>=0&&d<100);
+let marks=new Set([42]),focusDraw=42;
+function setTests(ds){marks=new Set(ds);focusDraw=ds.length===1?ds[0]:null;render()}
+const buttons=draws.map(d=>{
+  const b=document.createElement('button');b.textContent=String(d).padStart(2,'0');
+  b.onclick=()=>{if(marks.has(d))marks.delete(d);else marks.add(d);focusDraw=d;render()};
+  $('tray').append(b);return b;
+});
+function render(){
+ const p=+$('ref').value,q=+$('alt').value;
+ say('refval',p);say('altval',q);
+ let changed=0,hits=0;
+ for(const d of draws){
+   const a=reply(p,d),b=reply(q,d),diff=a!==b;
+   changed+=Number(diff);hits+=Number(diff&&marks.has(d));
+   const el=buttons[d];
+   el.classList.toggle('flip',diff);el.setAttribute('aria-pressed',String(marks.has(d)));
+   el.setAttribute('aria-label','Draw '+d+', reference '+a+', alternative '+b);
+   el.title='Draw '+d+' · '+a+' / '+b;
+ }
+ say('changed',changed+' of 100 differ');
+ say('count',marks.size+' tested');
+ const action=focusDraw===null?'':marks.has(focusDraw)?'Draw '+focusDraw+' gives '+reply(p,focusDraw)+' and '+reply(q,focusDraw)+'. ':'Removed draw '+focusDraw+'. ';
+ say('last',action+(!marks.size?'Select a draw to compare the runs.':p===q?'The thresholds are equal.':hits?hits===1?'One test reveals the change.':hits+' tests reveal the change.':'Your tests miss the change.'));
+ const matching=thresholds.filter(t=>[...marks].every(d=>reply(p,d)===reply(t,d)));
+ say('range',matching.length===1?'Only '+p+' fits.':'Thresholds '+matching[0]+'–'+matching[matching.length-1]+' fit.');
+ const needed=boundary(p),missing=needed.filter(d=>!marks.has(d));
+ say('edge','Test '+needed.join(' and '));
+ say('known',missing.length?matching.length+' thresholds match the reference on the marked draws. To isolate '+p+', you still need '+missing.join(' and ')+'.':'Every threshold other than '+p+' fails at least one marked test. '+(needed.length===1?'One test suffices here.':'Two tests suffice here.'));
+ const d=draws.find(i=>!marks.has(i));
+ say('unknown',d===undefined?'Every possible pair of distinct thresholds is separated. Remove any test to hide one pair.':'You skipped draw '+d+'. Thresholds '+d+' and '+(d+1)+' agree on every marked test.');
+}
+$('ref').oninput=$('alt').oninput=render;
+$('forty').onclick=()=>setTests([42]);$('seventy').onclick=()=>setTests([70]);
+$('edge').onclick=()=>setTests(boundary(+$('ref').value));$('clear').onclick=()=>setTests([]);
+$('except').onclick=()=>setTests(draws.filter(d=>d!==70));$('all').onclick=()=>setTests(draws);
+$('reset').onclick=()=>{$('ref').value=60;$('alt').value=80;setTests([42])};
+render();
+</script>
+</body></html>

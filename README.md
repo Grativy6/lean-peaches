@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## The Same Draw
+
+> You kept the draw fixed. The answer stayed the same. Did the odds stay the same too?
+
+[Try 42, then 70](examples/same-draw/index.html). The first draw misses a change from 60% to 80%. The second catches it.
+
+[Workshop 47](examples/same-draw/README.md) proves which two draws catch every change to a known threshold of 60. Choose **All except 70** to see how 99 tests can still miss a change when neither threshold is known.
+
 ## A Lot of Future on a Tiny No
 
 > “No, that was a pause.”
@@ -192,10 +200,11 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 46 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 47 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
+| [The Same Draw](examples/same-draw/README.md) | [Pick your tests](examples/same-draw/index.html). When do two draws suffice, and why can a fixed set need all 100? |
 | [A Lot of Future on a Tiny No](examples/tiny-no/README.md) | [Change one reading](examples/tiny-no/index.html). When does the listener need one bit to remember which future to follow? |
 | [The Last No](examples/last-no/README.md) | [Open the book](examples/last-no/index.html). How can you need all nine pages to find five that settle the shelf? |
 | [Who Goes First?](examples/who-goes-first/README.md) | [Swap two questions](examples/who-goes-first/index.html). Can a change in order hide until the third answer? |
@@ -318,6 +327,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 47](examples/same-draw/README.md#replay) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/same-draw/check.sh` to replay the [proof](examples/same-draw/TheSameDraw.lean) and check all 8,191 test sets across sizes zero through twelve.
 
 [Workshop 46](examples/tiny-no/README.md#reproduce-the-checks) uses Lean 4.24.0 and Python 3.8 or newer. Run `sh examples/tiny-no/check.sh` to replay the [proof](examples/tiny-no/TinyNo.lean) and check 51,012 small deterministic machines.
 
