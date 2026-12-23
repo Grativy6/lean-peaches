@@ -35,6 +35,16 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## Before One
+
+> How much evidence do you need to count to one?
+
+[Workshop 51](examples/before-one/README.md) starts with three possible sites. Each ring lights up if it contains at least one point. [Switch from the center to both ends](examples/before-one/index.html). Five arrangements fit the same two lights. Ask about the ends together. Which answer leaves exactly one arrangement?
+
+In **One more question**, try 42 sites. Read the six address bits for site 26, then add a point at 16. The address stays put. Ask the last question. Now turn the slider down to a single site and compare that point with an empty room. What does the last question have to ask this time?
+
+[Lean proof](examples/before-one/BeforeOne.lean) · [Replay](examples/before-one/README.md#replay) · [Source digests](checkpoints/before-one.sources.sha256)
+
 ## The warning bit lab
 
 [Workshop 50](examples/warning-lab/index.html) continues the fixed-width contract from [Workshop 34](examples/warning-bit/README.md). Every group of up to k changes gets its own name. Every larger group shares one warning. When does the extra name force the report to grow?
@@ -439,6 +449,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 51](examples/before-one/README.md#replay), run `sha256sum -c checkpoints/before-one.sources.sha256` and `sh examples/before-one/check.sh` from the repository root. The Python checks include all 8,190 occupancy patterns on boards of one through twelve sites.
 
 [Workshop 50](examples/warning-lab/REPLAY.md) uses Lean 4.37.0-rc1. Run `sha256sum -c checkpoints/warning-lab.sources.sha256` and `python3 -B examples/warning-lab/check_all.py` for the input checks. The [replay guide](examples/warning-lab/REPLAY.md) separates compilation, individual export checks and offline browser tests.
 
