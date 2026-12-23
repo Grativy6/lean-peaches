@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Before One · Lean PEACHES</title>
+<style>
+:root{--paper:#f5f1e7;--cream:#fffbf3;--ink:#153d38;--pine:#103b37;--muted:#4d655e;--peach:#ffb589;--copper:#9c4226;--sage:#bcdbca;--line:#ccd1c2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1150px;padding:22px 32px;margin:auto}button,input{font:inherit;accent-color:var(--peach)}
+button{background:transparent;color:inherit;cursor:pointer;border:1px solid #a9b7a8;border-radius:8px;padding:9px 14px;line-height:1.35;font-size:14px;font-weight:600}
+button:hover{border-color:currentColor}button:disabled{opacity:.72;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e4853e;outline-offset:3px}
+.flex,header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header span{display:flex;align-items:center;gap:10px}
+.cap,header,footer{font:700 11px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1.65px}
+header small,footer{font-size:11px;font-weight:600;letter-spacing:1.1px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.09;margin:0}h1{letter-spacing:-.052em;font-size:clamp(54px,7vw,83px)}h1 em{color:var(--copper)}
+h2{font-size:clamp(29px,3.2vw,40px);letter-spacing:-.03em;margin:10px 0 14px}
+h3{font-size:24px;margin:8px 0 12px}p{margin:0}p+p{margin-top:10px}
+.intro{padding:23px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.intro p{max-width:530px;color:var(--muted);font-size:16px}
+nav{justify-content:flex-start;gap:4px;margin:0 0 12px}
+nav button{border-radius:24px;border-color:transparent}nav button[aria-pressed=true]{background:var(--ink);color:white}
+.row{display:grid;grid-template-columns:1.23fr 1fr;border-radius:20px;overflow:hidden;box-shadow:0 5px 25px #26160808}
+[hidden]{display:none!important}.panel{padding:28px 30px;min-width:0;background:var(--cream)}
+.dark{background:var(--pine);color:var(--cream);position:relative}.dark .cap,.dark .hint{color:var(--sage)}
+.dark button{border-color:#5d8679}.dark button:hover{border-color:#f7efda}
+.dark button[aria-pressed=true],.dark .solid{color:var(--pine);background:var(--peach);border-color:var(--peach)}
+.hint{font-size:14px;color:var(--muted)}.dark .hint{font-size:13px}
+.bench{position:relative;max-width:540px;margin:8px auto 2px}
+.bench svg{width:100%;height:auto;display:block}
+#points button{display:grid;place-items:center;position:absolute;top:49.2%;width:11%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);color:#ffeadc;border:1px dashed #fff6;box-shadow:0 0 0 6px #103b3718;background:#103b37;padding:0;font-size:clamp(14px,2vw,21px);font-family:Georgia,serif}
+#points button[aria-pressed=true]{background:#ffba8a;box-shadow:0 0 24px #ffb5894f,0 0 0 5px #ffb58933;border:1px solid #ffddc5;color:var(--ink)}
+.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{font-size:13px;padding:8px 12px;flex:1 0 auto}
+.probe{margin-top:18px;padding-top:15px;border-top:1px solid #477067;display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;margin:0;cursor:pointer}
+#possible{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.worlds{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.worlds button{font-weight:500;letter-spacing:.05em;padding:8px 2px;font-size:12px;line-height:1.5}
+.worlds .out{border-color:#dbcfc1;color:#706861;text-decoration:line-through}
+.worlds .in{border-color:#75a18b;background:#e2eee2}.worlds button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-1px}
+.dots{display:flex;justify-content:center;gap:4px;margin:5px 0}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid currentColor}.dots .on{background:currentColor}
+.status{font:600 13px/1.5 ui-monospace,monospace;color:var(--copper);margin-top:8px;letter-spacing:.04em}
+.end{color:var(--muted);font-size:13px;margin-top:12px}.mark{color:var(--copper)}details{border-top:1px solid #c8cebf;margin-top:23px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;font:24px/1 Georgia,serif}details[open] summary:after{content:'−'}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;font-size:14px;padding:0 0 15px;color:var(--muted)}.notes h3{color:var(--ink)}code{font-size:.94em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:16px 0 4px;color:var(--muted)}
+#scale{display:flex;align-items:center;gap:14px;margin:14px 0}#n{flex:1;min-width:50px}output{font:28px Georgia,serif;color:var(--peach)}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:14px 0}
+#cells button{padding:8px 0;min-height:35px;font:13px ui-monospace,monospace;border-radius:6px}
+#cells .under{box-shadow:inset 0 -4px #74b5dc}
+#cells .under[aria-pressed=true]{box-shadow:inset 0 -4px #15668e}
+#records{display:flex;gap:5px;margin:12px 0 2px;flex-wrap:wrap}
+#records button{display:grid;min-width:40px;flex:1;gap:4px;font-size:12px;padding:7px 3px}
+#records b{font:23px Georgia,serif}#records button[aria-pressed=true]{background:var(--ink);color:white}
+#records .finalbit{border-color:var(--copper);color:var(--copper)}
+#records .finalbit[aria-pressed=true]{background:var(--copper);color:white}
+#finish{margin-top:12px;width:100%;background:var(--ink);color:white}
+#qtext{margin-top:12px;font-size:14px;min-height:3em}
+#strategy h2{font-size:32px}
+@media(max-width:850px){.row{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:10px}.intro{gap:10px}main{padding:16px 18px}.panel{padding:23px}.intro p{max-width:620px}.bench{max-width:465px}}
+@media(max-width:510px){header small{display:none}main{padding:14px 12px}nav button{font-size:13px;padding:8px 10px}.panel{padding:20px 16px}.intro{padding:15px 0}.intro p{font-size:15px}.worlds{gap:5px}#cells{gap:3px}#cells button{font-size:12px}.cap{letter-spacing:1.25px}.probe{font-size:14px}.choices button{padding:8px}#records button{min-width:31px}}
+footer a{color:var(--ink);text-underline-offset:3px}
+</style></head>
+<body><main>
+<header><span><svg width="34" height="33" viewBox="0 0 40 38" aria-hidden="true"><path d="M19 12C4 4 -3 24 16 35Q20 38 25 34C41 24 37 6 21 12" fill="#f3a477" stroke="#9c4226" stroke-width="1.4"/><path d="M19 12Q18 3 8 2Q10 11 19 12M20 10Q26 0 37 3Q31 11 20 10" fill="#34715c"/><path d="M19 12Q26 17 23 25" stroke="#ac542d" fill="none" stroke-width="1.5"/></svg>Lean PEACHES &nbsp; / &nbsp; The workshop</span><small>Christopher D. Pang &amp; Hearthline</small></header>
+<div class="intro"><h1>Before <em>One</em></h1><p>Can you prove there’s exactly one point? Each lamp answers a single question. <b>Is anything inside my ring?</b> Two points inside the same ring light it just as brightly as one.</p></div>
+<nav aria-label="Experiments"><button aria-pressed="true" id="first">01 &nbsp; The counterfeit</button><button aria-pressed="false" id="second">02 &nbsp; One more question</button></nav>
+<section class="row" id="trick">
+<div class="panel dark">
+<div class="flex"><span class="cap">Behind the screen</span><span id="actual" class="hint"></span></div>
+<div class="bench">
+<svg viewBox="0 0 520 295" role="img" aria-label="Ring A covers left and center. Ring B covers center and right.">
+<defs><pattern id="grain" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#b6d9c5" opacity=".18"/></pattern></defs>
+<rect width="520" height="275" fill="url(#grain)"/>
+<g stroke-width="2.2"><circle id="a" cx="183" cy="145" r="117"/><circle id="b" cx="337" cy="145" r="117"/></g>
+<g id="extra" fill="none" stroke="#a0cffa" stroke-dasharray="5 4" stroke-width="2.5">
+<circle cx="110" cy="145" r="40"/><circle cx="410" cy="145" r="40"/></g>
+<g fill="#fdf2dc" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="16">
+<text id="leftLamp" x="182" y="78"></text><text id="rightLamp" x="338" y="78"></text>
+<text x="110" y="193" font-size="14">Left</text><text x="260" y="193" font-size="14">Center</text><text x="410" y="193" font-size="14">Right</text>
+<text x="260" y="284" id="ends" fill="#b6dbfb"></text></g>
+</svg>
+<div id="points"><button style="left:21.154%" aria-label="Left site">L</button><button style="left:50%" aria-label="Center site">C</button><button style="left:78.846%" aria-label="Right site">R</button></div>
+</div>
+<div class="choices" id="presets"><button data-w="2">Center only</button><button data-w="5">Both ends</button><button data-w="0">Empty</button></div>
+<label class="probe"><input type="checkbox" id="third">Ask one more question about both ends</label>
+</div>
+<div class="panel">
+<div class="cap mark">What the observer can claim</div>
+<div aria-live="polite"><div class="status" id="lamps"></div><h2 id="verdict"></h2><p id="explain"></p></div>
+<div id="possible"><div class="flex"><span class="cap">Possible worlds</span><b id="count"></b></div>
+<div class="worlds" id="worlds"></div><p class="end">Green tiles match the readings. The outline shows the world you made. Select any tile to try it.</p></div>
+</div>
+</section>
+<section class="row" id="strategy" hidden>
+<div class="panel dark"><div class="flex"><span class="cap">Choose occupied sites</span><span id="howmany" class="hint"></span></div>
+<label id="scale">Sites <input type="range" min="1" max="64" value="42" id="n"><output id="num" for="n">42</output></label>
+<div id="cells" aria-label="Sites"></div>
+<div class="choices"><button id="single">One point</button><button id="twins">Add a hidden point</button><button id="clear">Empty</button><button id="reset">42 sites</button></div>
+<p class="hint" id="cellhint" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="cap mark">The optimal worst-case budget</div><h2 id="budget"></h2>
+<p id="how"></p><div id="records"></div><p id="qtext"></p>
+<button id="finish"></button>
+<div aria-live="polite"><div class="status" id="outcome"></div><p id="why" class="hint"></p></div></div>
+</section>
+<details><summary>What did we have to assume before One?</summary>
+<div class="notes"><div><h3>First, a frame</h3>We supply a set of possible sites, equality, and a rule that counts each occupied site once. Every subset is allowed, including the empty set. The readings are exact, and the world stays still during a trial.</div>
+<div><h3>Then, a witness</h3>Something must be present. If even one binary partition has occupied sites on both sides, uniqueness fails. When every partition is available, presence and the absence of such a split exactly characterize one.</div>
+<div><h3>What survives?</h3>For consistent presence readings, a yes rules out emptiness. Cross out every site covered by any no. You have earned one precisely when there was a yes and only one site remains. Two copies at one site still count as one site.</div></div></details>
+<details><summary>Why do we need an extra question?</summary>
+<div class="notes"><div><h3>The trap</h3>Imagine two different lone points that give the same answers until the last question. Put them both in. Every earlier answer stays the same. On the last question the pair must answer like at least one of those points.</div>
+<div><h3>The lower bound</h3>A correct detector must already distinguish all possible lone points before the last answer. With <i>k</i> earlier answers there are only 2<sup>k</sup> paths. Even a fully adaptive strategy has this limitation.</div>
+<div><h3>The construction</h3>Read the binary address lamps. If every lamp is dark, ask whether anything exists. Otherwise ask whether anything lies outside the indicated address. Only that last question depends on the answers.</div></div></details>
+<footer><a href="../index.html">← All experiments</a><a href="README.md">Workshop 51 notes</a><a href="BeforeOne.lean">Lean proof</a><a href="Verification.txt">Verification</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), txt=(id,v)=>$(id).textContent=v, press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const lang=(v,a,b)=>v+' '+(v===1?a:b), yn=v=>v?'YES':'NO';
+function tab(second){
+ $('trick').hidden=second;$('strategy').hidden=!second;
+ press($('first'),!second);press($('second'),second)
+}
+$('first').onclick=()=>tab(false);$('second').onclick=()=>tab(true);
+let mask=2;
+const names=['Empty','L','C','L + C','R','L + R','C + R','L C R'], boards=[0,1,2,3,4,5,6,7], size=w=>[1,2,4].filter(x=>x&w).length;
+for(const w of boards){
+ const a=document.createElement('button');
+ a.innerHTML='<span class="dots" aria-hidden="true">'+[1,2,4].map(i=>'<i class="'+(w&i?'on':'')+'"></i>').join('')+'</span>'+names[w];
+ a.onclick=()=>show(w);$('worlds').append(a)
+}
+[...$('points').children].forEach((b,i)=>b.onclick=()=>show(mask^(1<<i)));
+[...$('presets').children].forEach(b=>b.onclick=()=>show(Number(b.dataset.w)));
+$('third').onchange=()=>show(mask);
+function show(w){
+ mask=w;
+ const extra=$('third').checked, sensors=extra?[3,6,5]:[3,6];
+ const possible=boards.filter(v=>sensors.every(p=>Boolean(p&v)===Boolean(p&w)));
+ const allOne=possible.every(v=>size(v)===1), anyOne=possible.some(v=>size(v)===1);
+ for(const [i,el] of [...$('points').children].entries())press(el,!!(w&(1<<i)));
+ for(const el of $('presets').children)press(el,Number(el.dataset.w)===w);
+ for(const [i,el] of [...$('worlds').children].entries()){
+  el.className=possible.includes(i)?'in':'out';press(el,i===w);
+  el.setAttribute('aria-label',names[i]+(possible.includes(i)?', fits':', excluded'))
+ }
+ for(let i=0;i<2;i++){
+  const ring=$(i?'b':'a'),lit=!!(sensors[i]&w);
+  ring.setAttribute('fill',lit?'#ffc38b18':'#11393330');
+  ring.setAttribute('stroke',lit?'#ffbf8a':'#6e9686');
+  txt(i?'rightLamp':'leftLamp',(i?'B':'A')+' · '+yn(lit));
+ }
+ $('extra').style.display=extra?'':'none';txt('ends',extra?'Either end? '+yn(w&5):'');
+ txt('actual',lang(size(w),'point','points')+' placed');
+ txt('count',possible.length+' of 8');
+ txt('lamps',sensors.map((p,i)=>['A','B','Ends'][i]+' '+yn(w&p)).join('   /   '));
+ txt('verdict',allOne?'Exactly one.':anyOne?'Still unresolved.':w===0?'Empty.':'More than one.');
+ txt('explain',!w?'Neither ring lights up. Between them they cover every site. Each possible point has been ruled out.':
+ allOne?(w===2?'Both rings light up, so something is there. The last answer rules out both ends. Only the center survives.':
+ 'One ring is dark. That rules out two sites. The other ring is lit, so the remaining site must be occupied.'):
+ anyOne?'Try switching between “Center only” and “Both ends.” The lamps tell the very same story. Ask about the two ends together to break the tie.':
+ 'Both rings are lit. Only the center could do that alone, and the extra lamp says an end is occupied. Every surviving world has at least two points.')
+}
+show(mask);
+
+let n=42, active=new Set([26]), final=false, focus=0;
+function setup(v){
+ n=Number(v); $('n').value=n;txt('num',n);$('cells').replaceChildren();
+ for(let x=0;x<n;x++){
+  const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-label','Site '+x);
+  b.onclick=()=>{active.has(x)?active.delete(x):active.add(x);draw()};$('cells').append(b)
+ }
+ choose([n>=27?26:n-1])
+}
+function choose(xs){active=new Set(xs);draw()}
+$('n').oninput=e=>setup(e.target.value);
+$('single').onclick=()=>choose([n>=27?26:n-1]);
+$('clear').onclick=()=>choose([]);
+$('reset').onclick=()=>setup(42);
+$('twins').onclick=()=>{
+ const old=[...active],a=old.reduce((p,x)=>p|x,0);
+ const hidden=[16,8,4,2,1,...Array.from({length:n},(_,i)=>i)].find(x=>x<n && !active.has(x) && (x|a)===a);
+ if (hidden!==undefined){active.add(hidden);draw()}
+};
+$('finish').onclick=()=>{final=!final;focus=final?Math.ceil(Math.log2(n)):0;draw(true)};
+function draw(keep=false){
+ if(!keep){final=false;focus=0}
+ const k=Math.ceil(Math.log2(n)), sites=[...active], a=sites.reduce((p,x)=>p|x,0);
+ const contains=(q,x)=>q===k?(a===0||x!==a):!!(x & (1<<(k-1-q)));
+ const read=q=>sites.some(x=>contains(q,x));
+ const result=a===0?read(k):!read(k);
+ txt('howmany',lang(sites.length,'point','points')+' placed');
+ txt('budget',lang(n,'site','sites')+' · '+lang(k+1,'question','questions'));
+ txt('how',k?'The first '+lang(k,'answer','answers')+(k===1?' gives':' give')+' address '+a+'. '+(a>=n?'There is no such site. You could reject early here.':a===0?'An empty room gives the same reading as site 0 alone.':'Another site might be hiding inside those yes answers.'):'Even the only possible site could be empty. Ask whether anything is present.');
+ const old=document.activeElement,ret=old&&old.parentNode===$('records');
+ $('records').replaceChildren();
+ for(let i=0;i<k+(final?1:0);i++){
+  const b=document.createElement('button');b.className=i===k?'finalbit':'';
+  b.innerHTML=(i===k?'Last':'Q'+(i+1))+'<b>'+(read(i)?'1':'0')+'</b>';press(b,i===focus);
+  b.onclick=()=>{focus=i;draw(true)};$('records').append(b)
+ }
+ if(ret && $('records').children[focus])$('records').children[focus].focus();
+ [...$('cells').children].forEach((el,x)=>{
+    press(el,active.has(x));
+    el.classList.toggle('under', (k>0||final)&&contains(focus,x))
+ });
+ const allCovered=Array.from({length:n},(_,i)=>i).every(x=>active.has(x) || (x|a)!==a);
+ $('twins').hidden=n===1; $('twins').disabled=allCovered;
+ txt('twins',allCovered?'No more hidden sites':'Add a hidden point');
+ txt('qtext',!k&&!final?'The address needs no bits. There is just one place to look.':
+  (focus===k?(a===0?'Is any site occupied?':'Is any site outside '+a+' occupied?'):
+   'Is the bit worth '+(1<<(k-1-focus))+' on at any occupied site?')+'  '+yn(read(focus))+'.');
+ txt('cellhint',!k&&!final?'Select the site to toggle its occupancy.':'Peach marks occupied sites. A blue underline marks the sites tested by the selected question. Select any answer to see its region.');
+ txt('finish',final?'Hide the last answer':'Ask the last question  →');
+ txt('outcome',!final?'':result?'EXACTLY ONE  ·  SITE '+a:a===0?'EMPTY':'MORE THAN ONE');
+ txt('why',!final?(n===1?'Compare empty with occupied.':"Try “One point,” then “Add a hidden point.” The address will stay the same."):
+ a===0?(result?(n===1?'Something is present, and site 0 is the only possible site.':'Something exists, and the dark address lamps have ruled out every site except 0.'):'The last probe covered the whole room and found nothing.'):
+ result?'A lit bit proves presence. The final no rules out every other site.':
+ 'A lone point would have to live at the indicated address. The last yes rules out that possibility.')
+}
+setup(42);
+</script></body></html>
