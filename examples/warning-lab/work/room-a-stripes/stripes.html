@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two stripes · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--cream:#f8f5ed;--ink:#153b33;--muted:#50665d;--line:#cbd5c8;--leaf:#12634f;--pale:#e1eee5;--clay:#963f16;--peach:#f9d4ae;--white:#fffef9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:24px clamp(15px,3.3vw,40px) 40px}
+header,footer,.row,.line,.choices,.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row,.line{justify-content:space-between}
+header,footer{font-size:.88rem;color:var(--muted)}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+a{color:var(--leaf);text-underline-offset:3px}
+a:hover{color:var(--clay)}
+.brand{color:var(--ink);font-size:.79rem;letter-spacing:.14em;font-weight:800;display:flex;align-items:center;gap:10px}
+.fruit{display:inline-block;width:24px;height:22px;border-radius:55% 48% 55% 48%;background:#f6ab70;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:'';position:absolute;width:12px;height:7px;top:-6px;left:14px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,.big,.score{font:500 1.5rem/1.15 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.15rem,4.7vw,3.45rem);margin:25px 0 9px;text-wrap:balance}
+h2{font-size:1.55rem}
+h3,.label{font-size:.73rem;font-weight:800;letter-spacing:.105em;text-transform:uppercase}
+.lead{color:var(--muted);max-width:80ch}
+button,input{font:inherit;color:inherit;accent-color:var(--leaf);cursor:pointer}
+button{border:1px solid #b2c5b8;background:var(--white);border-radius:8px;padding:6px 11px}
+button:hover{border-color:var(--leaf);background:var(--pale)}
+:focus-visible{outline:3px solid #9d3f13;outline-offset:3px}
+.scale{margin:24px 0 0;border-block:1px solid var(--line);padding:13px 0;gap:16px}
+.scale label{font-weight:650}
+#depth{min-width:2ch;color:var(--clay)}
+input{min-width:130px;flex:1;height:32px;margin:0}
+.choices{gap:5px}
+.choices button{font-size:.88rem;padding:6px 10px}
+.choices [aria-pressed=true]{color:var(--white);background:var(--leaf)}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 25px}
+.numbers>div{display:flex;align-items:center;gap:12px}
+.numbers>div+div{border-left:1px solid var(--line);padding-left:18px}
+.score{font-size:clamp(1.62rem,3.25vw,2.3rem);white-space:nowrap}
+.small,.numbers p,footer{font-size:.87rem;line-height:1.42;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.55fr minmax(312px,1fr);gap:24px;align-items:start}
+.board{padding-top:16px}
+#matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:15px 0}
+.tile{font-size:1.13rem;font-weight:680;display:flex;align-items:center;flex-direction:column;gap:7px;border:1px solid var(--line);padding:10px 6px 9px;min-width:0}
+.tile.stripe{background:var(--peach);border-color:#dca87b;color:#7d3616}
+.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);border-color:var(--ink)}
+.tile:hover{border-color:var(--leaf)}
+.meter{height:6px;background:#dee4d9;border-radius:6px;width:100%;display:block;overflow:hidden}
+.meter i{display:block;border-radius:5px;height:100%;background:var(--leaf)}
+.stripe .meter{background:#f8ebe1}
+.stripe .meter i{background:var(--clay)}
+.dot{display:inline-block;border-radius:3px;background:var(--peach);width:1em;height:1em;vertical-align:middle;border:1px solid #dca87b;margin-right:5px}
+aside{padding:20px;border-radius:15px;border:1px solid var(--line);background:var(--white)}
+#ending{font-size:1.5rem}
+#bits{color:var(--muted);letter-spacing:.15em;font-size:.95rem}
+.big{font-size:clamp(1.8rem,3.1vw,2.35rem);color:var(--clay);margin:9px 0 2px;overflow-wrap:anywhere}
+#rows{display:grid;gap:10px;margin-top:13px}
+.line{display:grid;grid-template-columns:3ch 1fr minmax(9.5ch,auto);gap:12px}
+.line strong{text-align:right;font-size:.88rem}
+.line .meter{height:11px}
+#story{margin-top:16px;min-height:3em}
+details{margin-top:18px;border-top:1px solid var(--line);padding:13px 0 0}
+summary{cursor:pointer;font-weight:620}
+details p{margin-top:8px;overflow-wrap:anywhere}
+#fraction{font-size:.85rem}
+.note{margin:26px 0 17px;padding:14px 0;border-block:1px solid var(--line);font-size:.94rem;line-height:1.55}
+.note strong{color:var(--clay)}
+@media(max-width:915px){.numbers>div{display:block}.numbers p{margin-top:4px}.grid{gap:16px}#matrix{gap:6px}.tile{padding:10px 5px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.numbers{margin:18px 0 4px}.scale{gap:9px}.choices{width:100%;justify-content:space-between}.numbers>div+div{padding-left:10px}.numbers{gap:7px}.score{font-size:clamp(1.15rem,5.4vw,1.85rem)}.numbers p{font-size:.79rem}.tile{font-size:.96rem;gap:6px;min-height:47px}.brand{font-size:.73rem}#story{min-height:0}}
+@media(max-width:368px){main{padding-inline:12px}.numbers p{font-size:.73rem}.numbers>div+div{padding-left:6px}.score{font-size:1.05rem}.tile{padding-inline:3px}.choices button{padding:6px 8px}aside{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="fruit" aria-hidden="true"></span>CLEAN PEACHES</div><div>Room A &nbsp; / &nbsp; Binary roots</div></header>
+<h1>How good are the two stripes?</h1>
+<p class="lead">Divide the swap allowance by 32. A remainder of 14 or 27 predicts a loss of roots. Pick an ending below and see what changes as we read more digits of the root addresses.</p>
+<noscript>This reader needs JavaScript. The <a href="FREQUENCY.md">written table</a> gives the results at depth 71.</noscript>
+<div class="scale">
+ <label for="slider">Through depth <output id="depth">71</output></label>
+ <input id="slider" type="range" min="7" max="71" value="71" step="1">
+ <div class="choices" aria-label="Jump to a split depth">
+ <button data-depth="7">First loss</button><button data-depth="9">9</button><button data-depth="12">12</button><button data-depth="69">69</button><button data-depth="71">71</button>
+ </div>
+</div>
+<div class="numbers" aria-live="polite">
+ <div><span class="score" id="overall"></span><p>of all allowances show a loss</p></div>
+ <div><span class="score" id="precision"></span><p>of stripe predictions are right</p></div>
+ <div><span class="score" id="recall"></span><p>of losing allowances lie in the stripes</p></div>
+</div>
+<div class="grid">
+<section class="board">
+ <h2>Last five allowance bits</h2>
+ <p class="small">Each bar gives the share with a loss within that ending.</p>
+ <div id="matrix" aria-label="Choose a remainder modulo 32"></div>
+ <p class="small"><span class="dot"></span>The two original predictions. A sliver marks a positive share too small to see at scale.</p>
+ <p id="story"></p>
+</section>
+<aside aria-live="polite">
+ <div class="row"><h2 id="ending"></h2><code id="bits"></code></div>
+ <p class="big" id="ratio"></p><p class="small" id="desc"></p>
+ <h3 style="margin-top:19px">Read two more allowance bits</h3>
+ <p class="small">Four equally likely remainders modulo 128</p>
+ <div id="rows"></div>
+ <details><summary>Inspect the exact share</summary><p class="small">Among inputs with this ending, the fraction with at least one loss through the selected split depth is</p><p><code id="fraction"></code></p><p class="small" id="rounding"></p></details>
+</aside>
+</div>
+<p class="note"><strong>What counts here?</strong> Choose the allowance bits by fair coin flips. Count each input once, even when it loses two pairs. A zero means no loss seen through this depth. Deeper losses can still occur. The full table reaches depth 71. The chance of a new first loss beyond it is smaller than 1.25 × 10<sup>−18</sup> over all inputs by a separate written estimate.</p>
+<footer><a href="FREQUENCY.md">Proof and limits</a><a href="PLATEAU.md">Why the fifth place has to wait</a><a href="inspect.html">Inspect four missing places</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/frequency-verified/stripe-rates.json">Exact bounds</a></footer>
+</main>
+<script>
+'use strict'
+// Sparse increments [parent depth, ending mod 128, numerator, power of two].
+// Each weight is conditional on that ending, with earlier losses removed.
+const data='7 14 1 0|7 27 1 0|7 46 1 0|7 91 1 0|7 110 1 0|7 123 1 0|8 59 1 1|8 78 1 1|9 59 1 2|9 78 1 2|10 78 1 3|11 78 1 5|12 29 3 5|12 78 1 7|12 116 3 5|13 29 1 6|13 78 1 9|13 116 1 6|14 29 1 7|14 78 1 11|14 116 1 7|15 29 1 8|15 78 1 13|16 29 1 10|16 50 3 9|16 78 1 15|16 103 3 9|17 29 1 12|17 50 1 10|17 78 1 17|17 103 1 10|18 29 1 14|18 50 1 11|18 78 1 19|18 103 1 11|19 29 1 16|19 78 1 21|19 103 1 12|20 29 1 18|20 78 1 23|20 103 1 14|21 29 1 20|21 72 1 13|21 78 1 25|21 89 1 13|21 103 1 16|22 12 3 14|22 22 3 14|22 29 1 22|22 78 1 27|22 103 1 18|23 12 1 15|23 22 1 15|23 29 1 24|23 54 1 15|23 78 1 29|23 103 1 20|23 115 1 15|24 29 1 26|24 78 1 31|24 103 1 22|25 29 1 28|25 78 1 33|25 103 1 24|26 29 1 30|26 78 1 35|26 103 1 26|27 29 1 32|27 78 1 37|27 103 1 28|28 29 1 34|28 53 3 21|28 78 1 39|28 103 1 30|28 124 3 21|29 29 1 36|29 53 1 22|29 78 1 41|29 103 1 32|29 124 1 22|30 29 1 38|30 78 1 43|30 103 1 34|31 29 1 40|31 78 1 45|31 103 1 36|32 26 3 25|32 29 1 42|32 31 3 25|32 78 1 47|32 103 1 38|33 26 1 26|33 29 1 44|33 31 1 26|33 78 1 49|33 103 1 40|34 29 1 46|34 78 1 51|34 103 1 42|35 29 1 48|35 78 1 53|35 103 1 44|36 29 1 50|36 78 1 55|36 103 1 46|37 29 1 52|37 78 1 57|37 103 1 48|38 29 1 54|38 76 3 29|38 78 1 59|38 93 3 29|38 102 3 29|38 103 1 50|38 119 3 29|39 15 3 30|39 16 3 32|39 26 1 30|39 29 1 56|39 30 1 31|39 40 1 30|39 43 1 31|39 49 3 32|39 53 3 30|39 76 1 30|39 78 1 61|39 93 1 30|39 102 1 30|39 103 1 52|39 119 1 30|40 15 1 31|40 16 1 33|40 29 1 58|40 49 1 33|40 53 1 31|40 78 1 63|40 93 1 31|40 102 1 31|40 103 1 54|41 15 1 32|41 29 1 60|41 53 1 32|41 78 1 65|41 103 1 56|42 29 1 62|42 78 1 67|42 103 1 58|43 29 1 64|43 78 1 69|43 103 1 60|44 29 1 66|44 78 1 71|44 103 1 62|45 4 1 37|45 29 1 68|45 77 1 37|45 78 1 73|45 103 1 64|46 29 1 70|46 78 1 75|46 103 1 66|47 29 1 72|47 78 1 77|47 103 1 68|48 29 1 74|48 78 1 79|48 103 1 70|49 29 1 76|49 78 1 81|49 103 1 72|50 29 1 78|50 78 1 83|50 103 1 74|51 2 3 44|51 29 1 80|51 78 1 85|51 87 3 44|51 103 1 76|52 2 1 45|52 29 1 82|52 78 1 87|52 87 1 45|52 103 1 78|53 29 1 84|53 78 1 89|53 103 1 80|54 9 3 47|54 20 1 45|54 29 1 86|54 78 1 91|54 88 3 47|54 103 1 82|55 9 1 48|55 29 1 88|55 78 1 93|55 88 1 48|55 103 1 84|56 9 1 49|56 29 1 90|56 78 1 95|56 88 1 49|56 103 1 86|57 6 1 49|57 29 1 92|57 78 1 97|57 88 1 50|57 99 1 49|57 103 1 88|58 29 1 94|58 78 1 99|58 88 1 52|58 103 1 90|59 29 1 96|59 78 1 101|59 88 1 54|59 103 1 92|60 29 1 98|60 78 1 103|60 88 1 56|60 103 1 94|61 29 1 100|61 78 1 105|61 88 1 58|61 103 1 96|62 12 3 55|62 29 1 102|62 78 1 107|62 88 1 60|62 101 3 55|62 103 1 98|63 12 1 56|63 29 1 104|63 78 1 109|63 88 1 62|63 101 1 56|63 103 1 100|64 15 1 56|64 29 1 106|64 78 1 111|64 88 1 64|64 103 1 102|64 106 1 56|65 29 1 108|65 78 1 113|65 88 1 66|65 103 1 104|66 29 1 110|66 78 1 115|66 88 1 68|66 103 1 106|67 29 1 112|67 78 1 117|67 88 1 70|67 103 1 108|68 29 1 114|68 78 1 119|68 88 1 72|68 103 1 110|69 29 1 116|69 78 1 121|69 88 1 74|69 103 1 112|70 29 1 118|70 78 54043195528445953 123|70 88 1 76|70 103 1 114|71 16 3 63|71 25 3 62|71 29 1 120|71 57 3 62|71 62 1 60|71 71 1 60|71 75 3 62|71 78 36028797018963969 125|71 88 1 78|71 103 1 116|71 109 3 62|71 114 3 63'.split('|').map(s=>s.split(' ').map(BigInt))
+const by=id=>document.getElementById(id)
+const full=1n<<128n
+const format=(n,d,places)=>{
+ if(!n)return '0%'
+ if(n===d)return '100%'
+ const unit=10n**BigInt(places), val=(100n*n*unit+d/2n)/d
+ if(!val)return '<0.'+'0'.repeat(places-1)+'1%'
+ if(val===100n*unit)return '>99.'+'9'.repeat(places)+'%'
+ return (val/unit).toString()+'.'+(val%unit).toString().padStart(places,'0')+'%'
+}
+function exact(n,d){
+ while(!(n&1n)&&!(d&1n)){n>>=1n;d>>=1n}
+ return d===1n?String(n):n+' / '+d
+}
+let selected=14
+const tiles=Array.from({length:32},(_,b)=>{
+ const t=document.createElement('button')
+ t.className='tile'+(b===14||b===27?' stripe':'')
+ t.innerHTML='<span>'+b+'</span><span class="meter"><i></i></span>'
+ t.onclick=()=>{selected=b;draw()}
+ by('matrix').append(t)
+ return t
+})
+function meter(i,n,d){
+ i.style.width=(Number(n)*100/Number(d))+'%'
+ i.style.minWidth=n?'2px':'0'
+}
+function draw(){
+ const stage=Number(by('slider').value)
+ by('depth').value=stage
+ document.querySelectorAll('[data-depth]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.depth)===stage))
+ const bins=Array(128).fill(0n)
+ for(const [d,b,n,e] of data)if(d<=stage)bins[b]+=n<<(128n-e)
+ const sum=xs=>xs.reduce((a,b)=>a+b,0n)
+ const groups=tiles.map((_,n)=>sum([0,32,64,96].map(o=>bins[o+n])))
+ const total=sum(groups), positive=groups[14]+groups[27], each=4n*full
+ by('overall').textContent=format(total,128n*full,3)
+ by('precision').textContent=format(positive,2n*each,2)
+ by('recall').textContent=format(positive,total,2)
+ tiles.forEach((t,b)=>{
+  t.setAttribute('aria-pressed',b===selected)
+  t.setAttribute('aria-label','Ending '+b+' modulo 32, '+format(groups[b],each,6)+' with a loss')
+  t.title=t.getAttribute('aria-label')
+  meter(t.querySelector('i'),groups[b],each)
+ })
+ const count=groups[selected]
+ by('ending').textContent=selected+' mod 32'
+ by('bits').textContent=selected.toString(2).padStart(5,'0')
+ by('ratio').textContent=format(count,each,6)
+ by('desc').textContent='with a loss through depth '+stage
+ by('fraction').textContent=exact(count,each)
+ by('rounding').textContent='The displayed percentages are rounded. This fraction uses exact integer weights.'
+ const out=by('rows')
+ out.replaceChildren()
+ for(const o of [0,32,64,96]){
+  const b=o+selected,x=document.createElement('div')
+  x.className='line'
+  x.innerHTML='<span>'+b+'</span><span class="meter"><i></i></span><strong></strong>'
+  x.querySelector('strong').textContent=format(bins[b],full,3)
+  meter(x.querySelector('i'),bins[b],full)
+  out.append(x)
+ }
+ let words
+ if(selected===14||selected===27){
+  const b=selected===14?78:59
+  words='Three extensions lose at depth 7. The fourth, '+b+', '
+  words+=stage===7?'passes both places onward. Try depth 9.':'shows a loss on '+format(bins[b],full,4)+' of its inputs by this depth.'
+ }else if(!count)words=stage<71?'No loss yet for this ending. Try depth 71, or select 29 and move from depth 9 to 12.':'No loss through 71 for this ending. Every ending still has a longer extension that forces a loss.'
+ else words='This ending falls outside both stripes. The first loss here appears at depth '+data.find(([,b])=>Number(b%32n)===selected)[0]+'.'
+ by('story').textContent=words
+}
+by('slider').oninput=draw
+document.querySelectorAll('[data-depth]').forEach(t=>t.onclick=()=>{by('slider').value=t.dataset.depth;draw()})
+draw()
+</script>
+</body>
+</html>

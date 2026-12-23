@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the other stripe · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--page:#f8f5ed;--paper:#fffef9;--ink:#153b33;--sub:#456359;--leaf:#135e4c;--pale:#e2eee3;--line:#ccd7ca;--clay:#8b3816;--peach:#faddc4;--sand:#f2f0e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:24px clamp(13px,3.5vw,44px) 40px}
+header,footer,.brand,.row,.group,.bar,.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.bar,.row{justify-content:space-between}
+header,footer,.muted,.note{font-size:.89rem;color:var(--sub)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+a{color:var(--leaf);text-underline-offset:3px}
+a:hover{color:var(--clay)}
+.brand,.tag{color:var(--ink);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.fruit{display:inline-block;width:24px;height:22px;border-radius:55% 48% 55% 48%;background:#f6ab70;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:'';position:absolute;width:12px;height:7px;top:-6px;left:14px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,.number,.pair .word{font:500 1.55rem/1.16 Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.5vw,3.2rem);margin:23px 0 9px;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2.8vw,1.8rem)}
+.intro{max-width:79ch;color:var(--sub)}
+nav{display:flex;margin:22px 0 14px;gap:4px;padding:4px;background:#e5e8df;border-radius:11px;width:fit-content}
+button,select,input{font:inherit;color:inherit;background:var(--paper);border:1px solid #a0b8aa;border-radius:8px;padding:8px 12px;min-height:40px}
+button,select{cursor:pointer}
+button{font-weight:650;font-size:.94rem}
+button:hover,select:hover{background:var(--pale)}
+nav button{background:transparent;border-color:transparent}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #b94c18;outline-offset:3px}
+section{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:20px}
+#choice{font-size:.97rem;max-width:100%;font-weight:600}
+.chips{gap:6px}
+.chips button{padding:7px 11px}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1.2fr;margin:16px 0 20px;background:var(--sand);border-radius:11px;padding:13px 4px}
+.numbers>div{padding:0 16px}
+.numbers>div+div{border-left:1px solid #c6d1c4}
+.number{margin-top:4px;font-size:1.65rem}
+.summary{color:var(--sub);font-size:.9rem}
+.versus{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 145px;gap:10px;align-items:center;text-align:center}
+.columns{font-size:.82rem;color:var(--sub);margin-bottom:7px;font-weight:650}
+.pair{width:100%;background:transparent;border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:9px 12px;min-height:54px}
+.pair .word{font-size:1.37rem;overflow-wrap:anywhere}
+.pair .arrow{font-size:1.3rem}
+.pair .mark{font-size:.87rem;border-radius:7px;padding:5px 7px;color:var(--clay);background:var(--peach)}
+.pair .transfer{color:var(--leaf);background:var(--pale)}
+.pair[aria-pressed=true]{background:#e3eee4;color:var(--ink);border-color:var(--leaf);box-shadow:inset 3px 0 var(--leaf)}
+.pair[aria-pressed=true] .transfer{color:white;background:var(--leaf)}
+.pair .medium{font-size:1.15rem}
+#equation{font-weight:650;overflow-wrap:anywhere}
+#why{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+#meaning{margin:5px 0;color:var(--sub);overflow-wrap:anywhere}
+#full{font-size:.9rem}
+#longValues{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#longValues div{margin:9px 0;line-height:1.55}
+#longValues span{display:block;color:var(--sub);font-weight:650}
+#enter{margin-bottom:12px;overflow-wrap:anywhere}
+#value{width:7em;font-weight:650}
+#outcome{margin:16px 0 8px;font-size:1.08rem;font-weight:650}
+#message{margin:12px 0;color:var(--clay);font-weight:600}
+#arithmetic{background:var(--sand);padding:13px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+#see{margin-top:12px}
+.note{padding:14px 2px}
+details{padding:13px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:8px;max-width:89ch;font-size:.94rem}
+footer{border-top:1px solid var(--line);padding-top:15px}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ main{padding-top:15px}header a{font-size:.8rem}section{padding:13px}.intro{font-size:.95rem}nav{width:100%;margin:16px 0 10px}nav button{flex:1;font-size:.86rem;padding:6px}
+ .numbers{grid-template-columns:1fr 1fr;margin:12px 0;padding:12px 0;row-gap:12px}.numbers>div{padding:0 10px}.numbers>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #c6d1c4;padding-top:10px}.numbers .tag{font-size:.68rem}.number{font-size:1.4rem}
+ .versus{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr) 86px;gap:3px}.columns{font-size:.74rem}.pair{padding:7px 4px;min-height:48px}.pair .mark{font-size:.75rem;padding:4px 3px}.pair .arrow{font-size:1rem}.pair .word{font-size:1.1rem}.pair .long{font-size:.83rem}.chips button{padding:6px 9px;font-size:.88rem}
+ .bar .chips{gap:5px}.bar .tag{font-size:.71rem}.pair .medium{font:600 .82rem/1.3 system-ui,sans-serif}#enter{font-size:.93rem}.summary{font-size:.83rem}
+}
+@media(max-width:385px){.versus{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 71px}.pair .mark{font-size:.68rem}.tag,.brand{font-size:.67rem}#choice{font-size:.9rem}.pair .medium{font-size:.73rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><span class="fruit" aria-hidden="true"></span>Clean Peaches</span><a href="trails.html">The nine surprises →</a></header>
+<h1>Find the other stripe</h1>
+<p class="intro">Every even ending in one stripe has an odd partner in the other with the same outcome at this split. Pick a row to check the reflection.</p>
+<noscript>This reader needs JavaScript. <a href="REFLECTION.md">Read the proof</a>.</noscript>
+<nav aria-label="View">
+<button id="pairs" aria-pressed="true" aria-controls="paired">Compare endings</button>
+<button id="find" aria-pressed="false" aria-controls="lookup">Locate an allowance</button>
+</nav>
+<section id="paired" aria-label="Paired endings">
+<div class="bar"><div class="group"><label for="choice" class="tag">Address</label><select id="choice"></select></div><div id="presets" class="chips"></div></div>
+<div class="numbers">
+<div><div class="tag">Binary address</div><div id="binary" class="number"></div></div>
+<div><div class="tag">Split depth</div><div id="depth" class="number"></div></div>
+<div><div class="tag">Losing endings</div><div id="losses" class="number"></div></div>
+</div>
+<p id="enter"></p>
+<div class="versus columns"><span>Even</span><span></span><span>Odd</span><span>At this split</span></div>
+<div id="lines"></div>
+<div id="why" aria-live="polite"><p id="equation"></p><p id="meaning"></p></div>
+<details id="full" hidden><summary>Exact values for this pair</summary><div id="longValues"></div></details>
+</section>
+<section id="lookup" hidden aria-label="Find a candidate address">
+<div class="bar"><div class="group"><label class="tag" for="value">Allowance k</label><input type="number" inputmode="numeric" min="2" max="2049" id="value" value="78" aria-describedby="span"></div><div class="chips" id="examples"></div></div>
+<p id="span" class="muted">The lookup covers one full block of 2,048 inputs, from 2 to 2,049.</p>
+<p role="alert" id="message" hidden>Enter a whole number from 2 to 2,049.</p>
+<div id="reading" aria-live="polite">
+<div class="numbers">
+<div><div class="tag">Gap position p</div><div id="power" class="number"></div></div>
+<div><div class="tag">Address length n</div><div id="size" class="number"></div></div>
+<div><div class="tag">Only candidate</div><div id="candidate" class="number"></div></div>
+</div>
+<div id="arithmetic"></div>
+<p id="outcome"></p><p id="interpret"></p>
+<button id="see">See the paired endings →</button>
+</div>
+</section>
+<p class="note">The comparison uses 21 computed addresses. The theorem covers every binary address formed by a run of ones, one or more zeros and a final 10. Other addresses can also lose roots.</p>
+<details>
+<summary>What does a transfer mean?</summary>
+<p>Two places disappear at a losing split. At a transfer the split loses zero and the right child gets index three. A loss can still happen farther down. For example, 78 keeps the pair at address 10 and loses it at 138.</p>
+</details>
+<details>
+<summary>How often does this family lose a pair?</summary>
+<p>About 4.84333% of all allowances lose a pair directly at one of these addresses. Every allowance can enter at most one of them. The rate counts only these direct losses. It is the same for fair binary digits and for the limiting fraction of ordinary allowances.</p>
+</details>
+<footer><a href="REFLECTION.md">Why they reflect</a><a href="LOCATOR.md">How to locate one</a><a href="RUN-MASS.md">The exact rate</a><a href="RUNS.md">The family rule</a></footer>
+</main>
+<script>
+'use strict'
+const pairs=[[10,7,5,"14","78"],[18,12,10,"1012","2036"],[26,16,14,"7346","40114"],[34,21,20,"391112","0"],[50,28,26,"57129340","191347068"],[58,32,30,"234959514","234959514"],[66,39,37,"42874126096","180313079568"],[98,54,52,"3577889231848920","8081488859219416"],[114,62,60,"289996392523440908","289996392523440908"],[122,64,63,"1503528063828851946","0"],[130,72,71,"2156756791941026413600","0"],[194,103,101,"128311671671940489017717798704","5198914072584858095004530620208"],[226,117,115,"37594126514483054650092505951280120","120670876251040296706580447218801656"],[242,128,126,"18800517479538584928005945010358259756","188941700940007816659693248726242365484"],[250,129,127,"68192434869501792038013423328201149322","68192434869501792038013423328201149322"],[258,138,136,"9985152333594297462852007050927693361216","97097438265354544109475906553460355493952"],[386,200,199,"273030661285177141674285248186063860445773750474643958258784","0"],[450,231,229,"287247488956541179325069720595774905187850309467362357697598199205744","2012684075654182126183758686165031268300627552509958996488229255155568"],[482,248,246,"19624791288645590675553289364926767414698624076368010179064572101135380536","245781215580278784862215369460020337440616562876447236818630165866590711864"],[498,254,253,"10073180994465746182971158283344361540262858836494656374797659473748263785068","0"],[506,259,257,"51682220154657587526910796798756309296813529162308883489006986001465533206730","51682220154657587526910796798756309296813529162308883489006986001465533206730"]]
+const by=id=>document.getElementById(id)
+const fmt=x=>x.toLocaleString('en-US')
+const frac=(k,m)=>((k%m)+m)%m
+const modulus=d=>1n<<BigInt(d)
+const formatPower=d=>d<=16?fmt(modulus(d)):'2<sup>'+d+'</sup>'
+const panel=(p)=>{
+ const active=p==='pairs'
+ by('paired').hidden=!active
+ by('lookup').hidden=active
+ by('pairs').setAttribute('aria-pressed',String(active))
+ by('find').setAttribute('aria-pressed',String(!active))
+ if(!active)lookup()
+}
+by('pairs').onclick=()=>panel('pairs')
+by('find').onclick=()=>panel('find')
+function makeButton(id,k,fn){
+ const el=document.createElement('button')
+ el.textContent=fmt(k)
+ el.dataset.k=k
+ el.onclick=fn
+ by(id).append(el)
+}
+for(const [a] of pairs)by('choice').add(new Option(a+' · '+a.toString(2),String(a)))
+for(const a of [10,18,26,34])makeButton('presets',a,()=>compare(a))
+for(const k of [2,14,59,78,2036])makeButton('examples',k,()=>{by('value').value=k;lookup()})
+const brief=x=>x>99999999n?String(x).slice(0,3)+'…'+String(x).slice(-3):fmt(x)
+const word=x=>'<span class="word '+(x>9999n?'medium':'')+'" title="'+fmt(x)+'">'+brief(x)+'</span>'
+function compare(a,k){
+ by('choice').value=String(a)
+ for(const b of by('presets').children)b.setAttribute('aria-pressed',String(+b.dataset.k===a))
+ const [,d,e,raw,free]=pairs.find(r=>r[0]===a)
+ const u=BigInt(raw),A=BigInt(a),h=modulus(e),m=modulus(d),odd=frac(A-1n-u,h)
+ const stop=BigInt(free),count=stop?6:4
+ by('binary').textContent=a.toString(2)
+ by('depth').textContent=d
+ by('losses').innerHTML=count+' of '+formatPower(d)
+ by('enter').innerHTML='Entry words <strong>'+brief(u)+'</strong> and <strong>'+brief(odd)+'</strong> modulo '+formatPower(e)+'.'
+ by('full').open=false
+ by('full').hidden=m<=99999999n
+ const lines=by('lines')
+ lines.replaceChildren()
+ function focus(row,x,y,moved){
+  for(const b of lines.children)b.setAttribute('aria-pressed',String(b===row))
+  const total=m<=99999999n?fmt(x+y):x+y<m?fmt(x+y):formatPower(d)+' + '+fmt(a-1)
+  by('equation').innerHTML=(m<=99999999n?fmt(x)+' + '+fmt(y)+' = ':'These endings add to ')+total+'. Dividing by '+formatPower(d)+' leaves '+fmt(a-1)+'.'
+  by('meaning').innerHTML=moved?'Both keep the pair here and send index three to address '+(m<=99999999n?fmt(A+m):fmt(A)+' + '+formatPower(d))+'.':'Both lose two places at address '+fmt(a)+' and depth '+d+'.'
+  by('longValues').innerHTML=[['Even entry',u],['Odd entry',odd],['Even ending',x],['Odd ending',y],['Sum',x+y],['Modulus',m]].map(([name,z])=>'<div><span>'+name+'</span>'+fmt(z)+'</div>').join('')
+ }
+ let current
+ for(let x=u;x<m;x+=h){
+  const y=frac(A-1n-x,m)
+  const moved=stop!==0n&&x===stop
+  const row=document.createElement('button')
+  row.className='pair versus'
+  row.dataset.x=x;row.dataset.y=y
+  row.innerHTML=word(x)+'<span class="arrow">↔</span>'+word(y)+'<span class="mark '+(moved?'transfer':'')+'">'+(moved?'Transfer':'Pair lost')+'</span>'
+  row.onclick=()=>focus(row,x,y,moved)
+  lines.append(row)
+  if((k===undefined&&moved)||(k!==undefined&&[x,y].includes(BigInt(k)%m)))current=row
+ }
+ ;(current||lines.firstElementChild).click()
+}
+by('choice').onchange=()=>compare(+by('choice').value)
+function order(x){
+ if(x===0n)throw Error('Expected a nonzero value')
+ return (x&-x).toString(2).length-1
+}
+function height(k,p){
+ const m=2**p-3
+ if(p===3)return order(BigInt(k%2?2*k*k+17*k+31:2*k*k+11*k+10))-2
+ let x=0n,y=1n,c=1n
+ if(k<2**(p-1)){
+  for(let i=0;i<=k;i++){
+   const v=BigInt(2-2**p-i)
+   x=x*v+y*c;y*=v;c=-2n*c*BigInt(k-i)/BigInt(i+1)
+  }
+  return order(x)-order(y)
+ }
+ c=k%2?BigInt(m):1n
+ for(let i=k%2;i<=m;i+=2){
+  const v=BigInt(k+i+1)
+  x=x*v+y*c;y*=v
+  c=c*BigInt((m-i)*(m-i-1))/BigInt((i+1)*(i+2))
+ }
+ return order(x)-m
+}
+// For inputs in this block whose candidate is beyond the 21 rows,
+// compare the exact cleared first moment with its threshold.
+function firstTest(k,a,p){
+ const bits=x=>x.toString(2).split('1').length-1
+ const C=a+bits(a)+bits(k-a)-bits(k)
+ const T=C-Math.floor((C+p+1)/2)
+ let x=0n,y=1n,c=1n
+ for(let i=0;i<=k;i++){
+  if(i!==a){
+   const v=BigInt(a-i)
+   x=x*v+c*y;y*=v
+  }
+  c=-2n*c*BigInt(k-i)/BigInt(i+1)
+ }
+ return x===0n||order(x)-order(y)>=T
+}
+function lookup(){
+ const k=by('value').valueAsNumber
+ const valid=Number.isInteger(k)&&k>=2&&k<=2049
+ by('message').hidden=valid;by('reading').hidden=!valid
+ by('value').setAttribute('aria-invalid',String(!valid))
+ for(const b of by('examples').children)b.setAttribute('aria-pressed',String(+b.dataset.k===k))
+ if(!valid)return
+ const p=order(BigInt(k-k%2))+2
+ const v=height(k,p),n=p+1+v,a=2**n-2**p+2
+ by('power').textContent=p;by('size').textContent=n;by('candidate').textContent=fmt(a)
+ by('arithmetic').innerHTML=fmt(k-k%2)+' is the largest even number at or below '+fmt(k)+'. It has '+(p-2)+' trailing binary zero'+(p===3?'':'s')+'. The auxiliary sum has order '+v+'.<br>Address = 2<sup>'+n+'</sup> − 2<sup>'+p+'</sup> + 2 = '+fmt(a)+'.'
+ const info=pairs.find(r=>r[0]===a)
+ let state='first sum',msg='The allowance misses the entry words. There is no direct loss in this family.'
+ if(a>k){
+  state='above input'
+  msg='The candidate address exceeds the allowance, so it cannot host the required split.'
+ }else if(info){
+  const [,d,e,raw,except]=info
+  const word=k%2?frac(BigInt(a-1)-BigInt(k),modulus(d)):BigInt(k)%modulus(d)
+  if(word%modulus(e)===BigInt(raw)){
+   if(except!=='0'&&word===BigInt(except)){
+    state='transfer'
+    msg='Depth '+d+' keeps the pair and passes index three to '+fmt(BigInt(a)+modulus(d))+'. Check the later path separately.'
+   }else{
+    state='loss';msg='Two places disappear at address '+fmt(a)+' and depth '+d+'.'
+   }
+  }
+ }else if(firstTest(k,a,p)){
+  state='entry';msg='The first test passes. Check the right value in the proof.'
+ }
+ by('outcome').dataset.state=state
+ by('outcome').textContent=({'first sum':'Outside the entry words','above input':'Above the allowance','transfer':'Transfer','loss':'Direct loss','entry':'Entry'})[state]
+ by('interpret').textContent=msg
+ by('see').hidden=!info
+ by('see').onclick=()=>{compare(a,k);panel('pairs')}
+}
+by('value').oninput=lookup
+compare(10)
+</script>
+</body>
+</html>

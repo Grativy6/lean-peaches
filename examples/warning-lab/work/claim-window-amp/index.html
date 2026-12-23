@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The other count · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.05rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0}
+.stats>div{padding:0 19px}
+.stats>div+div{border-left:1px solid var(--line)}
+dt{color:var(--sub)}
+dd{font-size:1.93rem;margin:3px 0 2px}
+.win{color:var(--red)}
+.stage{background:linear-gradient(113deg,#123e36,#0a312d);padding:15px 21px 16px;color:#fffcf1}
+.stage .small,.stage small,.stage .label{color:var(--mint)}
+.stage button{background:transparent;border-color:#618779;color:var(--card);padding:6px 11px;min-height:33px}
+.stage button:hover{background:#295245}
+.stage button[aria-pressed=true]{color:#183e35;background:var(--honey);border-color:var(--honey)}
+
+section[hidden],div[hidden]{display:none}
+p,dd,.num{overflow-wrap:anywhere}
+main>section>.row{margin-bottom:12px}
+.small{line-height:1.5}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--peach);min-width:30px;flex:1;cursor:pointer}
+.line{display:flex;align-items:center;gap:12px;margin:7px 0}
+.card p,details p,.shelf p{margin-top:7px;font-size:.935rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.two .card:first-child{background:var(--soft)}
+.shelf{padding:16px 20px}
+.stage svg{width:100%;display:block}
+#numberLine{height:139px;margin:8px 0}
+#flag{font-size:.86rem;padding:5px 13px;border-radius:22px;color:#ffcca0;background:#051d1e88}
+#hop{width:86px;text-align:right}
+.detail{font:normal 1.35rem Georgia,serif}
+.letter{font-weight:640;color:var(--red)}
+.large{font:1.82rem/1.15 Georgia,serif;display:block;margin:7px 0 12px}
+.ribbon{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.ribbon button{flex:1;min-width:70px;font-size:1.05rem;line-height:1.3;padding:9px 7px}
+.ribbon button.ok{background:var(--soft)}
+.ribbon button.bad{background:#ffe4cf;color:#893617;border-color:#efb88f}
+.ribbon small{display:block;font-size:.73rem}
+.ribbon button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+.ribbon button[aria-pressed=true] small{color:#cbe9d8}
+#caseSelect{max-width:100%}
+#clocks,#factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.clock{background:#08292575;display:grid;justify-items:center;align-content:start;border:1px solid #497568;border-radius:13px;padding:8px 10px 12px;text-align:center}
+.clock svg{max-width:155px}
+.clock p{color:var(--mint);font-size:.85rem;margin-top:5px}
+.clock.mark{border-color:var(--peach)}
+.clock h3{font-size:1.3rem}
+#whichRow{font-size:1.4rem;overflow-wrap:anywhere;line-height:1.25}
+#answer{margin-top:12px;padding-top:12px;border-top:1px solid #507467}
+input[type=number]{border:1px solid #abbdac;border-radius:7px;padding:4px 6px;background:var(--card);font-weight:680;color:var(--ink);width:78px}
+#sky{height:255px;cursor:crosshair;margin:9px 0}
+#tip{font-size:.82rem;min-height:22px}
+.legend{gap:13px;font-size:.81rem;color:#cce8d9}
+.legend i{display:inline-block;border-radius:50%;background:#b5e6c9;width:9px;height:9px;margin-right:4px}
+.legend i.hollow{background:transparent;outline:1.7px solid var(--peach)}
+.legend i.sel{background:#ffbd86}
+#evidence{padding:10px 0 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:660}
+#twins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.ticket{background:#f5f1e6;border-radius:12px;padding:12px 14px;min-width:0}
+.ticket .num{font-size:1.15rem;letter-spacing:-.02em;color:var(--pine);font-weight:630}
+.ticket.neighbor{background:#ffedd9}
+.ticket.neighbor .num{color:var(--red)}
+.ticket small{display:block;margin-top:5px}
+#negative{margin-top:13px;padding:9px 0 0;border-top:1px solid var(--line)}
+#receiptDetails{font-size:.9rem}
+@media(max-width:940px){.intro p{max-width:685px}.stats>div{padding:0 13px}dt{font-size:.61rem}.stats small{font-size:.76rem}dd{font-size:1.6rem}}
+@media(max-width:710px){main{padding:13px 11px 24px}.brand{font-size:.63rem}.intro{margin:12px 0}.intro p{font-size:.91rem}h1{font-size:2.63rem}h2{font-size:1.38rem}nav,header,.flex,.row,.pager,.controls{gap:6px}button,select{font-size:.81rem;padding-inline:9px}.stats{grid-template-columns:1fr 1fr;row-gap:11px;padding:13px 0}.stats>div:nth-child(3){border:none}.stats small{display:block}.stage{padding:14px 12px}.shelf,details,.card{padding:12px 14px}#numberLine{height:126px}#twins,.two{grid-template-columns:1fr;gap:8px}.two{margin:10px 0}#clocks{gap:4px}.clock{padding:6px 1px 9px}.clock h3{font:650 .79rem system-ui,sans-serif}.clock p{font-size:.7rem}.clock small{font-size:.76rem}.line{gap:6px}.stage button{padding:5px 9px}.ribbon button{min-width:56px;padding-inline:5px}#sky{height:211px}.legend{font-size:.74rem}#whichRow{font-size:1rem}.shelf p,details p,.card p{font-size:.88rem}}
+@media(max-width:375px){main{padding-inline:7px}header button{padding-inline:6px}dd{font-size:1.42rem}.label{font-size:.62rem}.stage{padding-inline:8px}h1{font-size:2.3rem}.stats>div{padding-inline:9px}.stats small{font-size:.71rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><nav aria-label="Experiments"><button id="recordTab">The receipt</button><button id="clockTab">The clocks</button><button id="plotTab">Last collisions</button></nav></header>
+<section id="record">
+<div class="intro"><h1>The other count</h1><p>Two different counts can leave exactly the same remainders. Extend the checks one step at a time. How far back must you go to recover the count?</p></div>
+<div class="row"><div class="controls"><label class="label" for="caseSelect">Swaps / runs</label><select id="caseSelect"></select></div>
+<div class="controls"><button id="pair">7 / 27</button><button id="friends">42 / 137</button><button id="lone">17 / 83</button><button id="solve" class="warm">Resolve all</button></div></div>
+<div class="shell">
+<dl class="stats"><div><dt>Swaps / runs</dt><dd id="case"></dd><small id="rowStatus"></small></div>
+<div><dt>Same receipt</dt><dd id="options" class="win"></dd><small id="bitsNow"></small></div>
+<div><dt>Worst case</dt><dd id="worst"></dd><small id="bitsMax"></small></div>
+<div><dt>First full recovery</dt><dd id="cut"></dd><small>For every allowed count</small></div></dl>
+<div class="stage">
+<div class="row"><span class="label">Counts within the size estimate</span><span id="flag"></span></div>
+<svg id="numberLine" role="img" aria-label="Range of counts with dots at those matching the receipt"></svg>
+<div class="line"><button id="back" aria-label="Remove a check">−</button><input aria-label="Number of negative checks" type="range" step="1" min="0" id="extra"><button id="forth" aria-label="Add a check">+</button><span id="hop"></span></div>
+<div class="row"><small id="spacing"></small><small id="visible"></small></div></div>
+<div class="shelf">
+<div class="row"><h2>What survived?</h2><div class="controls"><button id="prev" aria-label="Previous possible count">←</button><button id="next" aria-label="Next possible count">→</button></div></div>
+<div id="twins"><div class="ticket"><span class="label">Exact count</span><div class="num" id="actual"></div><small id="realnote"></small></div>
+<div class="ticket neighbor"><span class="label" id="rivalLabel"></span><div class="num" id="rival"></div><small id="rivalnote"></small></div></div>
+<div id="negative"><p id="reason"></p><p id="receiptDetails" class="small"></p></div></div></div>
+<div class="two"><section class="card"><h3>The count and the hit</h3><p>Each subset of up to <i>k</i> swapped labels gets a distinct report. All larger subsets share one warning. If that warning is possible, it costs one extra bit exactly when the legal count is a power of two.</p><p>The remainder experiment asks a harder question. It must distinguish <em>every</em> integer in the allowed interval, even when both possibilities would give the same warning decision.</p></section>
+<section class="card"><h3>What is a negative check?</h3><p>Pascal’s rule also runs backward. We evaluate the polynomial at −1, −2 and so on. These are reference values. The number of physical runs stays positive.</p><p id="extraNote"></p></section></div>
+<details><summary>Inspect the arithmetic and the interval</summary><p id="bounds"></p><p id="bill"></p><p id="raw"></p><p>The true sum is shown separately for comparison. The decision test can use just the outer coefficient, the size estimate and predicted remainders. Lean proves this for every run count and allowance. Finding the last hit for an arbitrary even allowance remains open.</p></details>
+</section>
+<section id="clocksView" hidden>
+<div class="intro"><h1>Too big for the row</h1><p>At 7 swaps and 27 runs, all useful clocks agree eventually. They must agree on an exponent small enough to belong to row 27.</p></div>
+<div class="row"><div class="controls"><button id="twenty">Try 20</button><button id="huge" class="warm">Try 565</button><button id="allowed">Stay in range</button></div><label class="label">Exponent <input id="bText" type="number" min="0" max="659" step="1" value="20"></label></div>
+<div class="shell"><div class="stage">
+<div class="row"><span class="label" id="expLabel"></span><small>One full cycle · 660 positions</small></div>
+<div id="clocks"></div>
+<div class="line"><button id="earlier" aria-label="Previous exponent">−</button><input id="exponent" type="range" step="1" min="0" max="659" value="20" aria-label="Proposed exponent"><button id="later" aria-label="Next exponent">+</button></div>
+<div class="row"><small>Mint dot · required position</small><small>Peach hand · current position</small></div>
+<div id="answer"><div class="detail" id="whichRow"></div><p id="explainExp"></p></div></div>
+<div class="shelf"><h2>How much does row 27 allow?</h2><p>The exponent would have to be between 15 and 25 inclusive. Check each position below. The number on a button counts how many clocks agree.</p><div class="ribbon" id="allowedList"></div><p id="positionStatus" class="small"></p></div></div>
+<div class="two"><section class="card"><h3>Why only three?</h3><p>A modulus must be coprime to 2 and 7!, and row 27 must leave a remainder of at most 7. Only 11, 13 and 23 give a useful reading. The trivial modulus 1 rules out nothing.</p><p>These moduli demand positions 5, 1 and 4 on cycles of length 10, 12 and 11. All exponents satisfying the three tests are 565 plus a multiple of 660.</p></section>
+<section class="card"><h3>Go the other way</h3><p>With at least two swaps, the count at a hit past halfway lies strictly between two consecutive binomial coefficients in the same column. That gives one possible row for a given exponent. Landing there still requires a separate check.</p><div class="controls" style="margin-top:12px"><button id="real23">3 swaps · 2¹¹</button><button id="real90">2 swaps · 2¹²</button></div><p class="small" id="confirm">Try the two genuine exceptions.</p></section></div>
+</section>
+<section id="plotView" hidden>
+<div class="intro"><h1>The last collisions</h1><p>Keep just the nonnegative checks. Each dot is a row where two counts inside the size estimate can look the same. The horizontal axis uses a logarithmic scale.</p></div>
+<div class="row"><div class="controls"><button id="s16">16 swaps</button><button id="s17">17 swaps</button></div><div class="controls"><button id="special">Find row 83</button><button id="last" class="warm">Go to last</button></div></div>
+<div class="shell"><dl class="stats">
+<div><dt>All collisions</dt><dd id="allRows"></dd><small id="begins"></small></div><div><dt>True count involved</dt><dd id="actualRows"></dd><small>Same receipt as a rival</small></div><div><dt>Last collision</dt><dd id="lastRow" class="win"></dd><small id="square"></small></div><div><dt>Simple bound</dt><dd id="automatic"></dd><small>Always enough from here</small></div>
+</dl>
+<div class="stage"><div class="row"><span class="label">Private bits · worst case</span><div class="legend"><span><i></i>True collision</span><span><i class="hollow"></i>Other counts only</span><span><i class="sel"></i>Selected</span></div></div>
+<svg id="sky" role="img" aria-label="Required private bits per ambiguous row"></svg>
+<div class="line"><button id="lower" aria-label="Previous ambiguous row">←</button><input aria-label="Select an ambiguous row" type="range" min="0" step="1" id="dot"><button id="higher" aria-label="Next ambiguous row">→</button></div><div id="tip"></div></div>
+<div class="shelf"><div class="row"><h2 id="picked"></h2><button id="inspect" class="primary">Open this receipt</button></div><p id="diagnosis"></p></div></div>
+<div class="two"><section class="card"><h3>Why the gap matters</h3><p id="tail"></p><p>In the last stretch, ambiguity requires every entry of Pascal’s row for the allowance to divide the matching entry of the candidate row. The first nonconstant entry already forces the row number to be a multiple of the allowance.</p></section>
+<section class="card"><h3>What did we count?</h3><p>All integer rows above three times the allowance, with no upper cutoff in the theorem. The region starts at 49 or 52. It includes the first three rows already settled for the warning by an earlier theorem.</p><p>This measures the recovery of an exact count. A dot alone cannot establish another winning row.</p></section></div></section>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function set(id,t){$(id).textContent=t}
+function press(id,a){$(id).setAttribute('aria-pressed',a?'true':'false')}
+function fmt(x){return x.toLocaleString('en-US')}
+function bits(x){return x<=1n?0:(x-1n).toString(2).length}
+function slim(x,r=14){
+ const t=String(x)
+ return t.length>r?t.slice(0,4)+'…'+t.slice(-3)+' ('+t.length+' digits)':fmt(x)
+}
+function metric(x){return String(x).length<=8?fmt(x):'≈ '+Number(x).toExponential(2).replace('e+',' ×10^')}
+function gcd(x,y){while(y){const a=x%y;x=y;y=a}return x}
+function lcm(x,y){return x/gcd(x,y)*y}
+function mod(x,y){return (x%y+y)%y}
+function choose(n,k){
+ n=BigInt(n)
+ let s=1n
+ for(let i=1;i<=k;i++)s=s*(n+1n-BigInt(i))/BigInt(i)
+ return s
+}
+function anchor(k,a){
+ let s=1n,t=1n
+ for(let i=1;i<=k;i++){t=-t*BigInt(i-1+a)/BigInt(i);s+=t}
+ return s
+}
+function record(k,row){
+ const n=BigInt(row),K=BigInt(k),g=n+1n-2n*K,T=choose(n,k),W=(K*T-1n)/g
+ const low=T+1n,high=T+W,exp=T.toString(2).length,want=1n<<BigInt(exp)
+ let L=1n,M=1n,fac=1n,S=1n,term=1n
+ for(let i=1;i<=k;i++){
+    const j=BigInt(i)
+    L=lcm(L,j);fac*=j
+    term=term*(n+1n-j)/j;S+=term
+ }
+ let P=1n
+ for(let i=0;i<=k;i++){
+   const q=n-BigInt(i)
+   P*=gcd(L,q);M=lcm(M,q)
+   if(mod(L*(S-(1n<<BigInt(i))),q)!==0n)throw Error('prefix check')
+ }
+ const H=fac*L/P
+ if(H*P!==fac*L||S<low||S>high)throw Error('bad interval')
+ let first=-1,gain=1n
+ const steps=[]
+ for(let a=0;a<=2*k+1;a++){
+   const D=M/L,labels=1n+(W-1n)/D,start=low+(S-low)%D,options=1n+(high-start)/D
+   const next=n+BigInt(a+1),M2=lcm(M,next),jump=M2/M,shadow=anchor(k,a)
+   const price=1n+(K*L-1n)/((n-K)*g*H*gain)
+   if(price!==labels||options>labels||mod(L*(S-shadow),n+BigInt(a)))throw Error('wrong price')
+   steps.push({a,D,labels,start,options,jump,shadow,price})
+   if(first<0&&labels===1n)first=a
+   if(first>=0&&a>=first+1)break
+   M=M2;gain*=jump
+ }
+ if(first<0||first>2*k)throw Error('missing recovery')
+ return {k,n,S,T,L,W,H,exp,low,high,want,first,steps,hit:S===want}
+}
+const presets=[[7,27],[3,23],[2,90],[16,52],[17,55],[17,83],[42,137],[16,3136],[17,14161],[137,417]]
+const census=[{"k":16,"threshold":3420,"wide":[[49,19,19,1040],[50,6,5,3432],[51,8,7,2288],[52,10,9,1540],[54,5,4,3080],[55,110,110,112],[56,148,147,78],[57,11,10,1040],[58,20,20,520],[60,25,25,364],[64,11,10,715],[65,14,13,528],[66,118,118,56],[67,12,11,560],[68,15,14,420],[70,53,53,104],[71,3,3,1872],[72,4,4,1430],[76,2,2,4004],[77,2,2,3120],[78,99,99,40],[79,48,48,80],[80,59,58,63],[81,32,31,112],[84,2,2,2860],[85,2,2,2288],[88,4,4,910],[90,4,4,728],[91,161,160,16],[92,42,41,60],[93,31,30,80],[96,3,3,1001],[99,2,2,1040],[100,39,38,52],[104,9,9,210],[105,10,10,176],[106,20,20,88],[111,2,2,1456],[112,23,23,65],[114,3,3,520],[120,57,56,22],[121,6,6,208],[126,11,11,104],[130,2,2,616],[132,8,7,140],[133,13,12,80],[135,5,5,208],[136,6,5,182],[144,23,23,35],[145,8,7,112],[146,5,5,168],[148,3,3,260],[154,2,2,520],[155,2,2,624],[156,165,165,4],[157,2,2,560],[159,2,2,560],[168,5,5,130],[169,7,7,80],[170,8,8,72],[176,13,13,39],[180,2,2,364],[184,5,5,110],[190,5,4,104],[196,9,9,44],[198,10,10,40],[210,42,42,8],[211,21,21,16],[222,2,2,280],[224,7,7,45],[225,2,2,208],[231,2,2,208],[232,3,3,130],[235,3,3,112],[236,4,4,84],[240,2,2,143],[246,3,3,104],[247,3,3,80],[256,3,3,91],[261,2,2,176],[275,4,4,48],[276,7,7,28],[280,7,7,26],[286,3,3,56],[288,33,33,5],[289,3,3,80],[300,6,6,28],[301,10,10,16],[302,2,2,120],[310,2,2,104],[312,2,2,70],[330,2,2,104],[352,22,22,5],[364,5,5,20],[365,3,3,48],[366,13,13,8],[378,3,3,40],[379,2,2,80],[390,2,2,56],[400,7,7,13],[420,2,2,52],[430,2,2,56],[432,2,2,35],[442,2,2,40],[455,2,2,48],[456,31,31,2],[484,3,3,20],[496,8,8,7],[520,24,24,2],[560,2,2,33],[561,3,3,16],[576,3,3,13],[588,2,2,20],[616,2,2,26],[640,5,5,7],[651,2,2,16],[652,2,2,20],[715,2,2,16],[716,3,3,12],[730,3,3,8],[848,2,2,15],[861,2,2,16],[960,2,2,13],[1056,2,2,7],[1080,6,6,2],[1170,2,2,8],[1248,2,2,5],[1276,2,2,4],[1380,2,2,4],[1456,6,6,1],[1576,3,3,2],[1716,2,2,4],[2016,3,3,1],[2080,3,3,1],[2200,2,2,2],[2640,2,2,1],[3136,2,2,1]],"actual":137},{"k":17,"threshold":14458,"wide":[[52,419,418,748],[53,12,11,26180],[54,6,5,52360],[55,262,262,952],[56,6830,6829,34],[57,491,491,442],[58,23,23,8840],[59,22,22,8840],[60,29,29,6188],[61,28,27,6188],[62,2,2,136136],[63,2,2,97240],[64,12,12,12155],[65,726,725,187],[66,948,947,136],[67,129,129,952],[68,834,833,140],[69,47,47,2380],[70,61,60,1768],[71,58,57,1768],[72,220,220,442],[73,4,4,24310],[76,2,2,68068],[77,90,90,884],[78,112,111,680],[79,108,107,680],[80,4138,4138,17],[81,570,570,119],[82,69,69,952],[83,2,1,61880],[84,2,2,48620],[85,103,103,572],[86,3,3,19448],[87,3,3,19448],[88,4,4,15470],[89,4,4,15470],[90,5,4,12376],[91,357,357,136],[92,693,693,68],[93,135,135,340],[94,66,65,680],[95,5,5,10472],[96,3,3,17017],[97,3,3,17017],[99,5,5,8840],[100,43,42,884],[101,42,41,884],[102,49,48,728],[104,29,28,1190],[105,967,967,34],[106,22,22,1496],[107,21,21,1496],[108,9,9,3740],[110,3,3,12376],[111,3,3,12376],[112,126,126,221],[113,25,25,1105],[114,3,3,8840],[115,15,15,1768],[116,5,5,6188],[117,5,5,5236],[119,54,54,440],[120,63,62,374],[121,670,670,34],[122,13,13,1768],[125,4,4,6188],[126,12,12,1768],[127,12,12,1768],[128,2,2,12155],[129,2,2,12155],[130,2,2,10472],[131,2,2,10472],[132,39,38,476],[133,53,53,340],[134,26,26,680],[135,10,10,1768],[136,654,654,26],[137,6,6,3094],[140,2,2,9724],[141,2,2,9724],[143,23,22,680],[144,25,25,595],[145,123,122,119],[146,16,15,952],[147,104,104,136],[148,4,4,4420],[149,4,4,4420],[153,2,2,10010],[154,2,2,8840],[155,7,7,1768],[156,180,179,68],[157,177,176,68],[158,3,3,4760],[159,3,3,4760],[160,97,96,119],[161,5,5,2431],[165,2,2,6188],[168,5,5,2210],[169,60,59,170],[170,1243,1243,8],[171,73,72,136],[172,2,2,5236],[176,42,42,221],[177,41,41,221],[178,2,2,8840],[180,2,2,6188],[181,2,2,6188],[182,63,62,136],[183,2,2,7480],[184,5,5,1870],[185,22,22,374],[187,11,11,728],[189,2,2,4420],[190,5,5,1768],[191,5,5,1768],[192,34,34,221],[196,10,10,748],[197,10,10,748],[198,11,11,680],[199,11,11,680],[200,3,3,3094],[201,3,3,3094],[204,26,25,260],[209,11,11,595],[210,45,45,136],[211,45,45,136],[212,88,88,68],[213,2,2,4420],[217,2,2,4862],[220,7,7,884],[221,194,194,28],[222,6,6,952],[223,2,2,4760],[224,62,62,85],[225,307,306,17],[226,3,3,1768],[231,3,3,1768],[232,12,11,442],[233,3,3,2210],[234,8,7,680],[235,5,5,952],[236,10,10,476],[237,10,10,476],[238,11,11,440],[240,2,2,2431],[241,2,2,2431],[245,5,5,884],[246,3,3,1768],[247,32,31,136],[248,25,25,170],[255,38,38,104],[256,3,3,1547],[257,3,3,1547],[260,6,6,748],[261,6,5,748],[262,3,3,1496],[264,4,4,1190],[265,2,2,3094],[266,3,3,1768],[267,3,3,1768],[272,4,4,1001],[273,4,4,935],[275,25,25,136],[276,49,49,68],[277,7,7,476],[280,8,8,442],[281,8,8,442],[286,4,4,952],[287,23,23,136],[288,36,36,85],[289,599,598,5],[290,22,22,136],[297,7,7,442],[300,6,6,476],[301,41,41,68],[302,20,20,136],[303,4,4,680],[310,2,2,1768],[311,2,2,1768],[312,11,11,238],[313,3,3,1190],[315,2,2,1496],[316,4,4,748],[320,2,2,1547],[321,2,2,1547],[322,2,2,1768],[323,5,5,520],[325,35,34,68],[329,2,2,1870],[330,2,2,1768],[331,2,2,1768],[332,3,3,884],[336,10,10,221],[340,7,7,308],[341,5,5,476],[342,3,3,952],[345,5,5,442],[346,2,2,1768],[351,2,2,1496],[352,115,115,17],[353,23,23,85],[355,3,3,952],[357,37,37,52],[364,6,6,340],[365,27,27,68],[366,14,14,136],[367,14,14,136],[368,3,3,595],[374,4,4,520],[377,8,8,238],[378,3,3,680],[379,3,3,680],[380,25,25,68],[381,3,3,748],[385,8,8,221],[390,2,2,952],[391,28,28,56],[392,5,5,374],[400,7,7,221],[401,7,7,221],[407,11,11,136],[408,11,11,130],[416,8,8,187],[417,2,2,1309],[420,20,20,68],[421,2,2,884],[429,4,4,340],[430,10,10,136],[431,2,2,952],[432,11,11,119],[433,3,3,595],[441,3,3,442],[442,150,150,8],[443,2,2,680],[444,4,4,340],[445,3,3,476],[446,2,2,952],[455,9,9,136],[456,33,33,34],[457,33,33,34],[465,5,5,221],[472,3,3,374],[476,20,20,52],[477,2,2,884],[484,3,3,340],[485,15,15,68],[496,8,8,119],[497,56,55,17],[498,2,2,680],[500,2,2,884],[507,7,7,136],[510,16,16,56],[511,7,7,136],[512,4,4,221],[520,26,25,34],[521,25,25,34],[533,3,3,340],[534,2,2,680],[544,2,2,455],[560,4,4,187],[561,726,725,1],[562,6,6,136],[563,2,2,680],[572,2,2,476],[574,2,2,680],[575,6,6,136],[576,41,41,17],[577,4,4,221],[585,3,3,238],[588,2,2,340],[589,2,2,340],[595,7,7,104],[600,3,3,238],[611,5,5,136],[612,14,14,44],[616,2,2,442],[617,2,2,442],[625,4,4,187],[632,2,2,442],[640,33,33,17],[641,5,5,119],[651,4,4,136],[652,8,8,68],[653,2,2,340],[663,2,2,280],[665,15,15,34],[666,4,4,136],[672,3,3,221],[676,2,2,476],[677,2,2,476],[680,23,23,22],[693,2,2,340],[696,2,2,442],[697,3,3,182],[705,4,4,119],[715,4,4,136],[716,7,7,68],[717,7,7,68],[721,2,2,221],[728,3,3,170],[729,3,3,170],[730,4,4,136],[731,53,53,8],[737,2,2,221],[742,3,3,136],[745,2,2,374],[752,2,2,221],[765,8,8,52],[770,3,3,136],[771,3,3,136],[782,7,7,56],[784,5,5,85],[785,2,2,221],[793,3,3,170],[806,3,3,136],[807,3,3,136],[808,2,2,170],[816,4,4,91],[820,5,5,68],[833,6,6,55],[836,5,5,68],[847,3,3,136],[848,4,4,85],[849,4,4,85],[850,3,3,104],[861,5,5,68],[862,3,3,136],[871,3,3,136],[872,2,2,238],[875,3,3,136],[884,15,15,20],[885,5,5,68],[896,2,2,221],[897,17,17,17],[912,2,2,187],[913,4,4,85],[925,4,4,68],[926,2,2,136],[927,2,2,136],[936,2,2,238],[937,2,2,238],[940,4,4,68],[952,122,122,2],[960,2,2,221],[961,2,2,221],[962,2,2,136],[969,2,2,130],[976,2,2,187],[990,2,2,136],[992,2,2,119],[1001,7,7,34],[1002,2,2,136],[1003,6,6,40],[1015,2,2,136],[1016,7,7,34],[1017,7,7,34],[1037,4,4,52],[1040,2,2,119],[1056,2,2,119],[1057,12,12,17],[1067,2,2,136],[1071,2,2,104],[1080,6,6,34],[1081,6,6,34],[1092,3,3,68],[1095,2,2,136],[1105,26,26,7],[1106,2,2,136],[1122,22,22,8],[1135,2,2,136],[1156,4,4,52],[1157,3,3,68],[1170,2,2,136],[1171,2,2,136],[1172,3,3,68],[1190,2,2,104],[1200,9,9,17],[1211,2,2,136],[1212,3,3,68],[1224,3,3,70],[1225,5,5,34],[1226,2,2,136],[1235,2,2,136],[1248,2,2,85],[1249,2,2,85],[1265,2,2,119],[1275,2,2,88],[1276,2,2,68],[1277,2,2,68],[1326,16,16,8],[1365,2,2,68],[1377,2,2,91],[1380,2,2,68],[1381,2,2,68],[1408,2,2,85],[1421,2,2,68],[1445,26,26,4],[1456,6,6,17],[1457,6,6,17],[1485,2,2,68],[1496,7,7,14],[1512,3,3,34],[1521,6,6,17],[1547,2,2,88],[1564,5,5,20],[1576,3,3,34],[1577,3,3,34],[1612,2,2,68],[1632,7,7,13],[1640,3,3,34],[1641,3,3,34],[1652,2,2,68],[1666,10,10,8],[1716,2,2,68],[1717,19,19,4],[1732,2,2,68],[1772,2,2,68],[1785,34,34,2],[1836,2,2,44],[1872,4,4,17],[1887,2,2,56],[2016,4,4,17],[2017,4,4,17],[2040,2,2,26],[2057,4,4,14],[2080,3,3,17],[2081,3,3,17],[2096,3,3,17],[2136,2,2,34],[2145,3,3,17],[2159,2,2,40],[2200,2,2,34],[2201,2,2,34],[2227,6,6,8],[2278,2,2,40],[2305,3,3,17],[2312,2,2,26],[2380,10,10,4],[2431,5,5,8],[2432,3,3,17],[2448,2,2,35],[2457,2,2,34],[2465,3,3,13],[2576,2,2,17],[2577,2,2,17],[2601,3,3,14],[2640,2,2,17],[2641,2,2,17],[2652,2,2,28],[2656,2,2,17],[2720,5,5,7],[2822,4,4,8],[2873,3,3,10],[2941,7,7,4],[2992,24,24,1],[3136,2,2,17],[3137,2,2,17],[3185,2,2,17],[3201,2,2,17],[3213,2,2,20],[3536,17,17,1],[3655,2,2,8],[3825,2,2,11],[3927,2,2,8],[4097,13,13,1],[4216,6,6,2],[4369,3,3,5],[4488,2,2,10],[4811,2,2,8],[4930,2,2,8],[5372,2,2,4],[5525,2,2,4],[6205,2,2,4],[6800,5,5,1],[7021,2,2,4],[7140,2,2,4],[8177,4,4,1],[8296,2,2,2],[8857,2,2,2],[9520,3,3,1],[11441,2,2,1],[14161,2,2,1]],"actual":481}]
+let current,depth,rank,which=16,point=0
+function showTab(tab){
+ for(const [id,key] of [['record','record'],['clocksView','clock'],['plotView','plot']]){
+   $(id).hidden=tab!==key;press(key+'Tab',key===tab)
+ }
+ if(tab==='plot')drawChart()
+ if(tab==='record')drawLine()
+}
+function openRow(k,row,extra=0){
+ current=record(k,row)
+ const index=presets.findIndex(x=>x[0]===k&&BigInt(x[1])===current.n)
+ if($('caseSelect').options.length>presets.length)$('caseSelect').remove(presets.length)
+ if(index<0)$('caseSelect').add(new Option(k+' / '+fmt(current.n)+' · graph',presets.length))
+ $('caseSelect').value=index<0?presets.length:index
+ for(const [t,j] of [['pair',0],['friends',6],['lone',5]])press(t,j===index)
+ set('case',k+' / '+fmt(current.n))
+ set('rowStatus',current.hit?'Warning costs one bit':'No extra bit')
+ set('cut',current.first?'−'+current.first:'At zero')
+ $('extra').max=Math.min(current.steps.length-1,Math.max(2,current.first))
+ set('bounds','The outer term is '+fmt(current.T)+'. The allowed count runs from '+fmt(current.low)+' through '+fmt(current.high)+'. Only 2^'+current.exp+' could work as a power of two.')
+ set('extraNote','All '+(k+1)+' original references are in place at zero. At each new step, compare the scaled count with the scaled reference, modulo the row number plus the step.')
+ useDepth(extra)
+}
+function useDepth(a){
+ const {S,k,n,W,steps,first,L,H}=current
+ depth=a
+ const z=steps[depth],actual=(S-z.start)/z.D
+ rank=z.options===1n?0n:actual>0n?actual-1n:actual+1n
+ set('options',metric(z.options));set('bitsNow',bits(z.options)+(bits(z.options)===1?' private bit':' private bits')+' for this record')
+ set('worst',metric(z.labels));set('bitsMax',bits(z.labels)+(bits(z.labels)===1?' bit':' bits')+' for any record')
+ $('extra').value=a;$('back').disabled=a===0;$('forth').disabled=a===+$('extra').max
+ set('hop',a?'Through −'+a:'At zero')
+ set('flag',z.options===1n?(z.labels===1n?'Every count recovered':'Actual count recovered'):'More than one answer')
+ set('spacing','Spacing · '+slim(z.D))
+ set('visible',z.options>60n?'Dots sampled · '+metric(z.options)+' matches':'Every match shown')
+ set('bill','The multiplier L is '+fmt(L)+'. The column ratio is '+fmt(H)+'. There are '+fmt(W)+' integers in the interval. The exact spacing is '+fmt(z.D)+'.')
+ set('raw','The maximum number of counts per receipt is '+fmt(z.labels)+'. This particular one has '+fmt(z.options)+'. The value at '+(a?'−'+a:'zero')+' is '+fmt(z.shadow)+'.')
+ let note
+ if(k===7&&n===27n){
+  note=['The two counts have the same original remainders. Compare them after adding the check at −1.',
+  'The check at −1 leaves both counts. Its modulus is 28, which already divides the multiplier 420.',
+  'At −2, the reference value is −4. Modulo 29 the scaled true count leaves 2, while the rival leaves 20.'][a]
+ }else if(z.labels>z.options)note='The same interval can hold an extra match for a different remainder. For this particular receipt the shorter list is enough.'
+ else if(z.labels===1n)note='Even the most crowded receipt now has room for only one count.'
+ else note='These counts are separated by multiples of '+slim(z.D)+'. Every check retained so far gives the same reply for each of them.'
+ set('reason',note)
+ const next=steps[a+1]
+ set('receiptDetails',a>=first?'Full recovery starts '+(first?'at −'+first:'with the original inputs')+'. This cutoff refers to consecutive checks.':
+ 'The next check multiplies the spacing by '+fmt(z.jump)+'. '+(next?'Worst-case labels after it · '+fmt(next.labels)+'.':''))
+ compare()
+}
+function compare(){
+ const {S,steps}=current,z=steps[depth],r=z.start+rank*z.D
+ set('actual',fmt(S));set('realnote','Position '+fmt((S-z.start)/z.D+1n)+' of '+fmt(z.options))
+ set('rivalLabel',r!==S?'Another possible count':z.options===1n?'Only possible count':'Same count selected')
+ set('rival',fmt(r));set('rivalnote','Position '+fmt(rank+1n)+' of '+fmt(z.options))
+ $('prev').disabled=rank===0n
+ $('next').disabled=rank===z.options-1n
+ drawLine()
+}
+function drawLine(){
+ if(!current||$('record').hidden)return
+ const {S,low,high,W,steps}=current,z=steps[depth],svg=$('numberLine'),w=svg.clientWidth,h=svg.clientHeight,margin=16,y=h/2
+ const X=v=>margin+(w-2*margin)*Number((v-low)*100000000n/(W-1n))/1e8
+ const line=(a,b,c,d,color,stroke=1)=>'<path stroke="'+color+'" stroke-width="'+stroke+'" d="M'+a+' '+b+' L'+c+' '+d+'"/>'
+ const label=(x,y,v,side,c)=>'<text fill="'+c+'" font-size="13" font-weight="560" text-anchor="'+side+'" x="'+x+'" y="'+y+'">'+v+'</text>'
+ let art=line(margin,y,w-margin,y,'#79ad99',2)
+ const amount=Number(z.options>60n?60n:z.options)
+ for(let i=0;i<amount;i++){
+   const a=BigInt(i)*(z.options-1n)/BigInt(Math.max(1,amount-1)),x=X(z.start+a*z.D)
+   art+='<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#b7e4c7"/>'
+ }
+ for(const pos of [margin,w-margin])art+=line(pos,y-8,pos,y+8,'#9bcab1')
+ const rival=z.start+rank*z.D
+ function dot(v,above,title,col){
+   const x=X(v),up=above?-1:1,r=above?8:6,spot=y+up*31,px=Math.max(61,Math.min(w-61,x))
+   art+=line(x,y,x,spot,col,1.6)
+   art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#0f3c32" stroke-width="2" fill="'+col+'"/>'
+   art+=label(px,above?spot-8:spot+18,title,'middle',col)
+ }
+ dot(S,true,'True count','#ffb681')
+ if(rival!==S)dot(rival,false,'Candidate','#e2f7ce')
+ else art+=label(w/2,y+43,z.options===1n?'Only one match':'True count selected','middle','#c5e5cb')
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=art
+}
+presets.forEach(([k,n],i)=>$('caseSelect').add(new Option(k+' / '+fmt(n),i)))
+$('caseSelect').onchange=e=>{const t=presets[+e.target.value];if(t)openRow(...t)}
+$('extra').oninput=e=>useDepth(+e.target.value)
+$('prev').onclick=()=>{if(rank>0n){rank--;compare()}}
+$('next').onclick=()=>{if(rank+1n<current.steps[depth].options){rank++;compare()}}
+$('back').onclick=()=>useDepth(depth-1)
+$('forth').onclick=()=>useDepth(depth+1)
+$('pair').onclick=()=>openRow(7,27);$('friends').onclick=()=>openRow(42,137,4);$('lone').onclick=()=>openRow(17,83)
+$('solve').onclick=()=>useDepth(current.first)
+function locate(k,b,depth=b+1){
+ const x=1n<<BigInt(b)
+ let left=1n
+ for(let d=depth-1;d>=0;d--){
+   const mid=left+(1n<<BigInt(d))
+   if(choose(mid,k)<=x)left=mid
+ }
+ return left-1n
+}
+const dials=[[11,10,5],[13,12,1],[23,11,4]]
+const agree=b=>dials.filter(([,c,r])=>b%c===r).length
+function dial(m,c,r,b){
+ const t=b%c,pos=360*t/c,tar=360*r/c
+ let marks=''
+ for(let j=0;j<c;j++)marks+='<path d="M0 -63V-53" stroke="#79ad99" stroke-width="2.1" transform="rotate('+360*j/c+')"/>'
+ return '<div class="clock '+(r===t?'mark':'')+'"><svg viewBox="0 0 150 150" aria-hidden="true"><g transform="translate(75,75)"><circle r="68" fill="#092d29" stroke="#649687"/>'+marks+
+  '<circle cy="-58" r="6.7" fill="#a6efd1" transform="rotate('+tar+')"/><g transform="rotate('+pos+')"><path stroke="#ffa969" stroke-width="3.3" stroke-linecap="round" d="M0 -32V-58"/><circle cy="-58" r="3.7" fill="#ffb987"/></g>'+
+  '<text y="10" fill="#ffcf99" font-family="Georgia,serif" text-anchor="middle" font-size="34">'+t+'</text></g></svg>'+
+  '<h3>Modulus '+m+'</h3><p>Need '+r+' mod '+c+'</p><small>'+(t===r?'Matches':'Misses')+'</small></div>'
+}
+let b=20
+function clockAt(e){
+ b=Math.min(659,Math.max(0,Math.floor(Number(e)||0)))
+ const landed=locate(7,b,Math.max(4,b+1)),x=1n<<BigInt(b),matches=agree(b)
+ const fits=choose(landed+1n,7)<x&&x<choose(landed+2n,7)
+ set('expLabel','Exponent '+b+' · '+matches+' of 3 match')
+ $('earlier').disabled=b===0;$('later').disabled=b===659
+ $('exponent').value=b;$('bText').value=b
+ $('clocks').innerHTML=dials.map(a=>dial(...a,b)).join('')
+ let title
+ if(b===565)title='All agree. This exponent is too large for row 27.'
+ else if(b===20)title='The only exponent left by the outer term misses all three clocks.'
+ else if(b>=15&&b<=25)title='Inside the size limit, with '+matches+' of 3 matches.'
+ else title='Outside the allowed range of exponents.'
+ set('whichRow',title)
+ set('explainExp',fits?'The two neighboring binomial coefficients put 2^'+b+' at row '+fmt(landed)+'.':'This power falls on a binomial boundary. No strict bracket holds.')
+ set('positionStatus',b===565?'Lean checked the enormous row above. It is not a hit.':
+   b===20?'At row 27 the last coefficient is 888,030. The next power is 1,048,576. The true sum is 1,285,624.':
+   'Clock agreement is a necessary test, and the bracket gives a possible position. A separate check is still needed to prove a hit.')
+ press('twenty',b===20);press('huge',b===565)
+ for(const el of $('allowedList').children)el.setAttribute('aria-pressed',+el.value===b?'true':'false')
+}
+for(let i=15;i<=25;i++){
+ const el=document.createElement('button')
+ el.innerHTML=i+'<small>'+agree(i)+' / 3</small>';el.value=i
+ el.className=agree(i)?'ok':''
+ el.onclick=()=>clockAt(i);$('allowedList').append(el)
+}
+$('twenty').onclick=()=>clockAt(20);$('huge').onclick=()=>clockAt(565)
+$('allowed').onclick=()=>clockAt(b>=15&&b<25?b+1:15)
+$('exponent').oninput=e=>clockAt(e.target.value)
+$('bText').onchange=e=>clockAt(e.target.value)
+$('earlier').onclick=()=>clockAt(b-1);$('later').onclick=()=>clockAt(b+1)
+function exception(k,v){
+ const row=locate(k,v),q=record(k,row)
+ set('confirm','At '+k+' swaps the bracket gives row '+fmt(row)+'. Its exact count is '+fmt(q.S)+' = 2^'+v+'. The warning costs one bit.')
+}
+$('real90').onclick=()=>exception(2,12);$('real23').onclick=()=>exception(3,11)
+const state=()=>census.find(x=>x.k===which)
+const chart=()=>state().wide
+let points=[]
+function drawChart(){
+ if($('plotView').hidden)return
+ const svg=$('sky'),W=svg.clientWidth,H=svg.clientHeight,x0=30,y0=H-25,x1=W-14
+ const wide=chart(),minN=3*which+1,maxN=state().threshold
+ const maxBits=Math.max(...wide.map(x=>bits(BigInt(x[1])))),Y=c=>y0-(y0-15)*(c/maxBits)
+ const X=n=>x0+(x1-x0)*Math.log(n/minN)/Math.log(maxN/minN)
+ let bg='',dots='',front=''
+ const label=(x,y,v,side)=>'<text x="'+x+'" y="'+y+'" fill="#cee4d4" font-size="11" text-anchor="'+side+'">'+v+'</text>'
+ for(let j=0;j<=maxBits;j++){
+   if(j%2&&j!==1&&j!==maxBits)continue
+   bg+='<path d="M'+x0+' '+Y(j)+'H'+x1+'" stroke="#4a7669" stroke-width=".7"/>'+label(x0-9,Y(j)+4,j,'end')
+ }
+ const marks=which===16?[49,100,200,500,1000,2000,3420]:[52,100,200,500,1000,2000,5000,14458]
+ marks.forEach((x,i)=>{if(W>520||!(i%2)||i===marks.length-1)bg+=label(X(x),H-4,fmt(x),i===marks.length-1?'end':'middle')})
+ points=[]
+ wide.forEach(([n,c,v],i)=>{
+   const x=X(n),y=Y(bits(BigInt(c))),rare=v===1
+   points.push([x,y])
+   const circle='<circle cx="'+x+'" cy="'+y+'" r="'+(rare?6:3.5)+'" fill="'+(rare?'#10352d':'#a6e0bf')+'" fill-opacity="'+(rare?1:.75)+'" stroke="'+(rare?'#ffb983':'#124539')+'" stroke-width="'+(rare?2:1)+'"/>'
+   if(rare)front+=circle
+   else dots+=circle
+   if(i===point)front+='<path d="M'+x+' 4V'+y0+'" stroke="#ffbd86" stroke-dasharray="3 4"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#ffbd86" stroke="#fff" stroke-width="1.3"/>'
+ })
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=bg+dots+front
+}
+function selectPoint(i){
+ const [n,c,v,t]=chart()[i]
+ point=i;$('dot').value=i
+ $('lower').disabled=i===0;$('higher').disabled=i===chart().length-1
+ set('tip','Row '+fmt(n)+' · '+c+' worst-case labels · '+v+' matching the true receipt')
+ set('picked','Row '+fmt(n)+' / '+which+' swaps')
+ const exceptional=v===1,last=i===chart().length-1
+ set('diagnosis',exceptional?'Two counts in the size interval can agree. This row’s true receipt identifies its count uniquely. This is the sole such row at 17 swaps.':
+    last?'One alternative agrees with the true count. Lean proves that no later row in this column needs a private bit.':
+    'The true record needs '+bits(BigInt(v))+(bits(BigInt(v))===1?' bit':' bits')+' to name one of '+v+' counts. The column multiplier is '+fmt(t)+'.')
+ drawChart()
+}
+function chartAt(k,pick){
+ which=k
+ const s=state(),n=s.wide.at(-1)[0]
+ press('s16',k===16);press('s17',k===17)
+ set('allRows',s.wide.length);set('actualRows',s.actual);set('lastRow',fmt(n))
+ set('begins','From row '+(3*k+1));set('square',Math.sqrt(n)+' squared');set('automatic',fmt(s.threshold))
+ set('tail','After '+fmt(n)+' there are just 17 multiples to check before the simple bound takes effect. Lean rules out all 17. The squares mark these two endpoints. Other allowances need not end on a square.')
+ $('dot').max=s.wide.length-1
+ selectPoint(pick??s.wide.length-1)
+}
+$('sky').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ let best=Infinity,idx=0
+ points.forEach(([u,v],i)=>{const d=(x-u)**2+(y-v)**2;if(d<best){best=d;idx=i}})
+ selectPoint(idx)
+}
+$('s16').onclick=()=>chartAt(16);$('s17').onclick=()=>chartAt(17)
+$('last').onclick=()=>selectPoint(chart().length-1)
+$('special').onclick=()=>chartAt(17,census[1].wide.findIndex(t=>t[0]===83))
+$('lower').onclick=()=>selectPoint(point-1);$('higher').onclick=()=>selectPoint(point+1)
+$('dot').oninput=e=>selectPoint(+e.target.value)
+$('inspect').onclick=()=>{openRow(which,chart()[point][0]);showTab('record')}
+$('recordTab').onclick=()=>showTab('record');$('plotTab').onclick=()=>showTab('plot');$('clockTab').onclick=()=>showTab('clock')
+window.addEventListener('resize',()=>{drawChart();drawLine()})
+openRow(7,27);clockAt(20);chartAt(16);showTab('record')
+</script></body></html>

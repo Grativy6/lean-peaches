@@ -1,0 +1,40 @@
+import SampleAudit
+import FirstSurvivor
+
+#print axioms Window.Samples.wrap
+#print axioms Window.Samples.exponent_mod
+#print axioms Window.Samples.count_mod
+#print axioms Window.Samples.smallReading_eq
+#print axioms Window.Samples.gate_exact
+#print axioms Window.Samples.passage
+#print axioms Window.Samples.pc0
+#print axioms Window.Samples.pc1
+#print axioms Window.Samples.pc2
+#print axioms Window.Samples.pc3
+#print axioms Window.Samples.pc4
+#print axioms Window.Samples.pc5
+#print axioms Window.Samples.pc6
+#print axioms Window.Samples.pc7
+#print axioms Window.Samples.pc8
+#print axioms Window.Samples.pc9
+#print axioms Window.Samples.pc10
+#print axioms Window.Samples.pc11
+#print axioms Window.Samples.pc12
+#print axioms Window.Samples.pc13
+#print axioms Window.Samples.pc14
+#print axioms Window.Samples.pc15
+#print axioms Window.Samples.all_pairs
+#print axioms Window.Samples.short_ending
+#print axioms Window.Samples.belt_mod
+#print axioms Window.Samples.gate_to_high
+#print axioms Window.Samples.first_pass
+#print axioms Window.Samples.end_size
+#print axioms Window.Samples.joined_first
+#print axioms Window.Samples.bracket
+#print axioms Window.Samples.only_joint
+#print axioms Window.Samples.earliest
+#print axioms Window.Samples.second_meter
+#print axioms Window.Samples.third_meter
+#print axioms Window.Samples.counterfeit
+#print axioms Window.Samples.beyond585
+#print axioms Window.Samples.final_interval

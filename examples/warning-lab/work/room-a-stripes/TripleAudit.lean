@@ -1,0 +1,30 @@
+import MiddleSpacing
+
+#print axioms Stripes.Three.column_order
+#print axioms Stripes.Three.step_order
+#print axioms Stripes.Three.single_peak
+#print axioms Stripes.Three.interval_divides
+#print axioms Stripes.Three.common_prefix
+#print axioms Stripes.Three.inherited
+#print axioms Stripes.Three.at_birth
+#print axioms Stripes.Three.six_cost
+#print axioms Stripes.Three.test_floor
+#print axioms Stripes.Three.next_scale
+#print axioms Stripes.Three.central_digit
+#print axioms Stripes.Three.central_not_both
+#print axioms Stripes.Three.mismatch
+#print axioms Stripes.Three.unique_gap
+#print axioms Stripes.Three.aligned
+#print axioms Stripes.Three.same_fraction
+#print axioms Stripes.Three.separation
+#print axioms Stripes.Three.first_bin
+#print axioms Stripes.Three.refined_bin
+#print axioms Stripes.Three.center_unit
+#print axioms Stripes.Three.twice_middle
+#print axioms Stripes.Three.center_large
+#print axioms Stripes.Three.step_cost
+#print axioms Stripes.Three.middle_floor
+#print axioms Stripes.Three.interior
+#print axioms Stripes.Three.one_bin_wide
+#print axioms Stripes.Three.row_jump
+#print axioms Stripes.Three.at_most_one

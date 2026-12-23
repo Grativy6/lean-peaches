@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sixty-four ones · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0}
+.stats>div{padding:0 19px}
+.stats>div+div{border-left:1px solid var(--line)}
+dt{color:var(--sub)}
+dd{font-size:1.93rem;margin:3px 0 2px}
+.win{color:var(--red)}
+.stage{background:linear-gradient(113deg,#123e36,#0a312d);padding:15px 21px 16px;color:#fffcf1}
+.stage .small,.stage small,.stage .label{color:var(--mint)}
+.stage button{background:transparent;border-color:#618779;color:var(--card);padding:6px 11px;min-height:33px}
+.stage button:hover{background:#295245}
+.stage button[aria-pressed=true]{color:#183e35;background:var(--honey);border-color:var(--honey)}
+
+section[hidden],div[hidden]{display:none}
+dd,p,.num{overflow-wrap:anywhere}
+.small{line-height:1.49}
+main>section>.row{margin-bottom:13px}
+.card p,details p,.shelf p{margin-top:7px;font-size:.935rem}
+.two{display:grid;grid-template-columns:1.12fr 1fr;gap:12px;margin:13px 0}
+.two .card:first-child{background:var(--soft)}
+.shelf{padding:16px 20px}
+.legend{font-size:.82rem;gap:16px;color:var(--mint)}
+.legend i{display:inline-block;vertical-align:0;border-radius:2px;background:#5c9581;margin-right:5px;width:10px;height:10px}
+.legend i.fire{background:var(--peach)}
+.legend i.story{background:transparent;outline:1.3px solid var(--mint)}
+#bits{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:3px;margin:17px 0 10px;padding-bottom:5px}
+#bits button{padding:0;min-height:36px;border-radius:5px;background:#092c29;color:#93b3a7;border-color:#365c53;font:500 1rem Consolas,monospace;position:relative}
+#bits button[data-bit="1"]{background:#57947f;color:white;border-color:#669c88}
+#bits button.core{background:#ffb47f;color:#142f29;border-color:#ffd096;font-weight:800}
+#bits button.edited{outline:1.7px solid #f8ffbd;outline-offset:0}
+#bits button:focus-visible,#bits button:hover{outline:2px solid white;outline-offset:1px;z-index:1}
+#position{min-height:22px;color:#b2d4c5;font-size:.82rem}
+#window{height:106px;display:block;width:100%;margin:17px 0 2px}
+#windowTitle{font-size:.86rem}
+#wordStatus{font:normal 1.22rem Georgia,serif;color:var(--honey)}
+#sumHead{font-size:1.25rem}
+#where{margin-top:12px;padding-top:13px;border-top:1px solid var(--line)}
+.line{display:flex;align-items:center;gap:10px;margin-top:9px}
+input[type=range]{width:70px;flex:1;accent-color:var(--honey);cursor:pointer}
+input[type=number]{background:var(--card);border:1px solid #aab8a7;color:var(--ink);border-radius:7px;padding:6px 8px;width:156px}
+.stage .row+.row{margin-top:9px}
+.stage svg{display:block;width:100%}
+#curve{height:232px;cursor:crosshair;touch-action:pan-y}
+#output{font-size:1.04rem;min-width:81px}
+#rowLabel{width:102px;text-align:right}
+#wordStatus.fail{color:#ffceaa}
+#binaryOffset{font-size:.89rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#histTitle{font-weight:680}
+#rule{font-weight:680;color:var(--red)}
+#statsNote{font-size:.82rem}
+#pressure{margin-top:12px}
+.wbar{display:grid;grid-template-columns:92px 1fr 155px;align-items:center;gap:16px;margin:15px 0;width:100%;font-size:1rem;text-align:left}
+.wbar strong{text-align:right}
+.wbar i{display:block;background:#294e45;height:12px;border-radius:6px;overflow:hidden}
+.wbar em{display:block;background:#add8b7;height:100%}
+.wbar[aria-pressed=true] i{background:#efad7e}
+.wbar[aria-pressed=true] em{background:#963c18}
+.record{font-family:Georgia,serif;font-size:1.4rem;line-height:1.28}
+#placement{font-size:1rem;margin:17px 0 3px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:660}
+#tiny{font-size:.79rem}
+#bitsWrap{padding-top:2px}
+#power{font-size:1.48rem;letter-spacing:0}
+#power sup{font-size:1.18rem}
+#mark{font-weight:700}
+@media(max-width:970px){.intro p{max-width:710px}.stats>div{padding:0 11px}dt{font-size:.62rem}.stats small{font-size:.77rem}dd{font-size:1.65rem}#bits{grid-template-columns:repeat(32,minmax(0,1fr))}#power sup{font-size:.95rem}}
+@media(max-width:720px){main{padding:13px 12px 26px}.intro{margin:12px 0}.intro p{font-size:.92rem}h1{font-size:2.53rem}h2{font-size:1.4rem}.brand{font-size:.62rem;gap:7px}.row,nav,header,.flex{gap:7px}button,select{font-size:.81rem;min-height:36px;padding:7px 9px}.stats{grid-template-columns:1fr 1fr;row-gap:13px;padding:13px 0}.stats>div:nth-child(3){border:none}.stats small{display:block;font-size:.75rem}.shelf,.card,details{padding:13px 14px}.stage{padding:13px 12px}#bits{grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:12px 0 8px}#bits button{font-size:.86rem;min-height:30px}.legend{font-size:.76rem;gap:10px}.two{grid-template-columns:1fr;margin:10px 0;gap:10px}.shelf p,.card p,details p{font-size:.89rem}.stage button{padding:5px 7px;font-size:.78rem}.wbar{grid-template-columns:58px 1fr 105px;gap:8px;font-size:.83rem}#curve{height:191px}#position{min-height:38px}#power{font-size:1.43rem}.label{font-size:.64rem}.record{font-size:1.23rem}#rowLabel{width:84px;font-size:.85rem}}
+@media(max-width:365px){main{padding-inline:8px}dt{font-size:.55rem}#bits button{font-size:.74rem}.shelf,.card,details{padding-inline:10px}.stage{padding-inline:9px}#power sup{font-size:.83rem}h1{font-size:2.36rem}nav button{font-size:.76rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><nav aria-label="Views"><button id="signalTab">The signal</button><button id="turnTab">The turn at 23</button><button id="gapTab">Spacing</button></nav></header>
+<section id="signal">
+<div class="intro"><h1>Sixty-four ones</h1><p>With 16 swaps, a second winning row would leave a distinctive string of ones in one of two square roots. We checked both strings, bit by bit.</p></div>
+<div class="row"><div class="flex"><button id="even">Even exponent</button><button id="odd">Odd exponent</button></div><div class="flex"><button class="warm" id="inject">Plant 64 ones</button><button id="restore">Restore</button></div></div>
+<div class="shell">
+<dl class="stats"><div><dt>Only winning row</dt><dd class="win">33</dd><small>16 swaps, below the limit</small></div><div><dt>Run limit</dt><dd id="power">2<sup>33,554,432</sup></dd><small>Strict upper bound</small></div><div><dt>Verified longest</dt><dd id="record"></dd><small>One occurrence</small></div><div><dt>Required by test</dt><dd>64</dd><small>Consecutive ones</small></div></dl>
+<div class="stage">
+<div class="row"><span class="label" id="source"></span><div class="legend"><span><i class="fire"></i>Longest run here</span><span><i></i>Other ones</span><span><i class="story"></i>Edited bit</span></div></div>
+<div id="bitsWrap"><div id="bits" aria-label="Ninety-six consecutive binary digits"></div><div class="row"><span id="wordStatus" aria-live="polite"></span><span id="binaryOffset"></span></div><div id="position"></div></div>
+<svg id="window" role="img" aria-label="Bit windows by length. Number of matches on a logarithmic scale."></svg>
+<div class="row"><small>Full recorded stream · logarithmic height</small><small id="windowTitle"></small></div>
+<div class="line"><button id="less" aria-label="Shorter window">−</button><input aria-label="Length of bit window" id="win" type="range" min="1" max="64" step="1"><button id="more" aria-label="Longer window">+</button><span id="rowLabel"></span></div>
+</div>
+<div class="shelf"><h2 id="sumHead"></h2><p id="compare"></p><p id="where" class="small"></p></div></div>
+<div class="two"><section class="card"><h3>What is a win?</h3><p>Each subset of up to 16 swaps among <i>n</i> labeled runs gets a report. All larger subsets share one warning. When overflow is possible, the warning costs another bit exactly when the legal count is a power of two.</p><p>At 33 runs the count is 2³². The earlier result rules out a second hit below 2<sup>8192</sup>. The two square roots take the proof much farther.</p></section>
+<section class="card"><h3>Why search for ones?</h3><p>At a later hit, the square root of the scaled count would sit just below an integer. After scaling it by 2<sup>64</sup>, its integer part would end with 64 ones. One stream tests even exponents, the other odd.</p><p>Lean verifies the entire prefixes. The 96 digits above show the longest run in each. Changing them only edits your local example. A run in the copy demonstrates the test. It cannot establish a hit.</p></section></div>
+<details><summary>How far does the proof reach?</summary>
+<p>The streams are √(2¹⁶ · 16!) and √(2 · 2¹⁶ · 16!), each extended to 268,435,520 binary places after the point. Each stored integer also includes 31 digits before the point. The two checked prefixes rule out a second hit for every row with at most 33,554,432 binary digits.</p>
+<p>A hit farther out would require a zero, then at least 33,554,406 ones, then either 01 or 10. The latter ending can extend the run by one more bit. That condition on an unknown continuation leaves the infinite tail open.</p>
+<p>Index zero in the Lean record is the rightmost bit of the scaled integer. The excerpt displays the most significant bit on the left. The full-word histogram comes from an independent integer calculation. The longest run and its unique starting index in each stream are Lean theorems.</p></details>
+</section>
+<section id="turn" hidden>
+<div class="intro"><h1>The turn at 23</h1><p>Shift the row to <i>x</i> = 2<i>n</i> − <i>k</i> + 3. Compare the scaled count with <i>x</i><sup>k</sup>. At 23 swaps the leading correction vanishes. At 24 the sign changes as the row grows.</p></div>
+<div class="row"><div class="flex"><label class="label" for="k">Swaps</label><select id="k"></select><button id="k23">23</button><button id="k24">24</button></div><div class="flex"><button id="lo">Row 561</button><button class="warm" id="hi">Row 562</button></div></div>
+<div class="shell">
+<dl class="stats"><div><dt>Current row</dt><dd id="row"></dd><small id="x"></small></div><div><dt>Second correction</dt><dd id="quadratic"></dd><small>Coefficient of xᵏ⁻²</small></div><div><dt>Third correction</dt><dd id="cubic"></dd><small>Coefficient of xᵏ⁻³</small></div><div><dt>Scaled count</dt><dd id="sign" class="win"></dd><small>Relative to xᵏ</small></div></dl>
+<div class="stage"><div class="row"><span class="label" id="chartTitle"></span><div class="legend"><span><i></i>Above</span><span><i class="fire"></i>Below</span></div></div>
+<svg id="curve" role="img" aria-label="Correction divided by x to the power k minus two"></svg>
+<div class="line"><button id="prev" aria-label="Previous row">←</button><input id="n" type="range" min="220" max="1100" step="1" aria-label="Row number"><button id="next" aria-label="Next row">→</button><span id="output"></span></div>
+<small>Vertical axis · (scaled count − xᵏ) / xᵏ⁻² &nbsp; · &nbsp; horizontal axis · row number</small></div>
+<div class="shelf"><h2 id="state"></h2><p id="meaning"></p><p class="small" id="statsNote"></p></div></div>
+<div class="two"><section class="card"><h3>Where did 23 come from?</h3><p>The scale is 2ᵏ times <i>k</i> factorial. Centering cancels the term in xᵏ⁻¹ for every k. Six times the next coefficient is <strong>k(k−1)(23−k)</strong>.</p><p>At 23 the next surviving term is 85,008 x²⁰. One extra power of x has disappeared. This improves the separation between potential hits with matching exponent remainders.</p></section>
+<section class="card"><h3>The distinction that matters</h3><p>A coefficient changes at an allowance, while the full count can cross at a particular row. At 24 the second correction is negative, but the other terms keep the count above the central power through row 561.</p><p>The signs at displayed points use exact integers. The line interpolates the samples for viewing.</p></section></div>
+<details><summary>Exact integers at this row</summary><p id="raw"></p><p id="diff"></p></details></section>
+<section id="gap" hidden>
+<div class="intro"><h1>The price of parity</h1><p>Suppose more winning rows exist. How many could share the same range of binary lengths? A few low bits of their exponents separate them across different branches.</p></div>
+<div class="row"><label class="flex"><span class="label">Start at 2 raised to</span><input type="number" min="33554432" max="1000000000" step="1" value="33554432" id="width"></label><button id="reset">First open range</button></div>
+<div class="shell"><dl class="stats"><div><dt>Bits kept</dt><dd id="tags"></dd><small>From the exponent</small></div><div><dt>At most</dt><dd id="cap"></dd><small>Possible wins in range</small></div><div><dt>Binary lengths</dt><dd id="levels"></dd><small>Covered by the rule</small></div><div><dt>Exponent gap</dt><dd id="delta"></dd><small>For identical tags</small></div></dl>
+<div class="stage"><div class="row"><span class="label">Choose the number of exponent bits</span><small>Bar length · covered binary lengths</small></div>
+<div id="pressure"></div><div id="placement"></div></div>
+<div class="shelf"><h2 id="claim"></h2><p id="labelInfo"></p><p class="small" id="tiny"></p></div></div>
+<div class="two"><section class="card"><h3>How to read the tags</h3><p>At a win the count equals 2<sup>b</sup>. Keeping one bit tells us whether <i>b</i> is even or odd. If two wins in the displayed range had the same bit, their exponents would be farther apart than the range permits.</p></section><section class="card"><h3>What remains unknown</h3><p>These are upper bounds. No additional winning row is known at 16 swaps. The bars show what a proof guarantees if an extra hit occurs.</p></section></div>
+</section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const fmt=v=>v.toLocaleString('en-US')
+function set(id,t){$(id).textContent=t}
+function press(id,y){$(id).setAttribute('aria-pressed',y?'true':'false')}
+const words=[{"parity":0,"bits":268435551,"fraction":268435520,"sha256":"8de0f2d69580bef92437045ace75bb14301c46f37ac0f1b1d74c29d9c29008d5","maximum":27,"counts":[134225067,67110620,33552121,16771677,8384922,4191744,2096462,1049117,524376,261679,130416,64917,32372,16088,7948,3954,1968,969,487,251,126,67,33,17,10,5,1,0],"excerpts":[{"low":55081218,"offset":55081184,"bits":"101111101101111010000011111000110101111111111111111111111111110111000010000110010111000110110110"}],"probes":[[0,"21359512150850877103544815057"],[1,"10679756075425438551772407528"],[128,"2309258913002570890243351196"],[8192,"55462513265513104908846295510"],[1048576,"28442111561150926495603579952"],[16777216,"61188020506089177561258545567"],[33554432,"36749833348525595403029067732"],[134217728,"20075564193397329893629603569"],[268435392,"20078483228147288666935544569"],[55081184,"59071156222347700408097010102"]]},{"parity":1,"bits":268435551,"fraction":268435520,"sha256":"d9259471cab456b74094870861165a985b2cec91f4f0c89facadb5b4efb0f4f9","maximum":28,"counts":[134211035,67096399,33541523,16763836,8377880,4187338,2093390,1045560,522507,261357,130490,65045,32509,16203,8086,4013,1992,968,483,244,120,62,31,17,9,5,3,1,0],"excerpts":[{"low":57787263,"offset":57787229,"bits":"110001000100011011010010101111000011111111111111111111111111110110011100111000110110101100111010"}],"probes":[[0,"68730516458541307182007733897"],[1,"34365258229270653591003866948"],[128,"3997892893116965313834367195"],[8192,"67785213983353277192776323812"],[1048576,"50521672978552617985538581667"],[16777216,"73790959845710152308035539446"],[33554432,"16902040087932551610701032570"],[134217728,"60171891680543554690307596640"],[268435392,"42905460128582847028508243389"],[57787229,"60744681901917632003351735098"]]}]
+let stream=0,chars=[],win=27
+const word=()=>words[stream],sample=()=>word().excerpts[0]
+function longest(bits){
+ let length=0,at=0,consecutive=0
+ for(let i=0;i<bits.length;i++){
+   consecutive=bits[i]==='1'?consecutive+1:0
+   if(consecutive>length){length=consecutive;at=i-length+1}
+ }
+ return {length,at}
+}
+const label=(x,y,v,anchor='middle',color='#c1dfcd')=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="'+color+'" text-anchor="'+anchor+'">'+v+'</text>'
+function histogram(){
+ if($('signal').hidden)return
+ const svg=$('window'),W=svg.clientWidth,h=svg.clientHeight,col=W/64
+ const c=word().counts,top=Math.log2(c[0]+1)
+ let art=''
+ for(let j=1;j<=64;j++){
+  const count=c[j-1]||0
+  const height=count?(h-26)*Math.log2(count+1)/top:1
+  const color=j===win?'#ffbc89':count?'#8ec9ac':'#50756c'
+  const width=Math.max(2,col-2)
+  if(j===win)art+='<rect x="'+((j-1)*col)+'" y="1" width="'+col+'" height="'+(h-20)+'" rx="3" fill="#ffffff22"/>'
+  art+='<rect fill="'+color+'" x="'+((j-1)*col+1)+'" y="'+(h-22-height)+'" width="'+width+'" height="'+height+'" rx="1.7"/>'
+  if(j===1||j%8===0)art+=label((j-0.5)*col,h-4,j,j===1?'start':j===64?'end':'middle')
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+h);svg.innerHTML=art
+}
+function slider(i){
+ win=i;const w=word(),count=w.counts[i-1]||0
+ $('win').value=i;$('less').disabled=i===1;$('more').disabled=i===64
+ set('rowLabel',i+(i===1?' digit':' digits'))
+ set('windowTitle',fmt(count)+(count===1?' match':' matches'))
+ set('sumHead','A window of '+(i===1?'one digit':i+' consecutive ones'))
+ set('compare',count?'There '+(count===1?'is one starting position':'are '+fmt(count)+' starting positions')+' with this many consecutive ones in the full stream. Overlapping windows count separately.':
+   'No position in the full prefix reaches this length. The record is '+w.maximum+'. The proof needs only the absence of a 64-digit run.')
+ histogram()
+}
+function renderCopy(){
+ const s=sample(),best=longest(chars),edited=chars.join('')!==s.bits
+ for(const [i,el] of Array.from($('bits').children).entries()){
+   const changed=s.bits[i]!==chars[i]
+   el.textContent=chars[i];el.dataset.bit=chars[i]
+   el.classList.toggle('core',i>=best.at&&i<best.at+best.length)
+   el.classList.toggle('edited',changed)
+   el.setAttribute('aria-pressed',changed?'true':'false')
+   el.setAttribute('aria-label','Bit '+fmt(s.offset+95-i)+' is '+chars[i]+'. Flip in the copy')
+ }
+ $('restore').disabled=!edited
+ set('source',edited?'Edited copy · 96 digits':'Recorded excerpt · 96 digits')
+ set('wordStatus',(edited?'Copy · ':'')+best.length+(best.length===1?' consecutive one':' consecutive ones')+(best.length>=64?' · test triggered':''))
+ set('binaryOffset',best.length?'Low index '+fmt(s.offset+96-best.at-best.length):'No ones')
+ set('position',edited?'Only this copy has changed. The full-stream graph and proof use the recorded digits.':'Flip a digit here, or plant a run to try the test on a copy.')
+}
+function showStream(j){
+ stream=j;press('even',j===0);press('odd',j===1)
+ const w=word(),s=sample()
+ chars=s.bits.split('')
+ set('record',w.maximum+' ones')
+ set('where','The '+(stream?'odd':'even')+' stream is √'+fmt(1371195958099968000n*(1n+BigInt(stream)))+'. The recorded run starts at low index '+fmt(s.low)+' of the scaled integer. Reading the fractional digits left to right, it occupies positions '+fmt(w.fraction-s.low-w.maximum+1)+' through '+fmt(w.fraction-s.low)+'.')
+ const div=$('bits')
+ div.replaceChildren()
+ for(let i=0;i<96;i++){
+   const b=document.createElement('button'),t=s.offset+95-i
+   b.onclick=()=>{chars[i]=chars[i]==='1'?'0':'1';renderCopy()}
+   b.title='Low index '+fmt(t)+' · Fractional position '+fmt(w.fraction-t)
+   b.onfocus=b.onmouseenter=()=>set('position',b.title+' · Recorded '+s.bits[i]+' · Here '+chars[i])
+   div.append(b)
+ }
+ renderCopy();slider(w.maximum)
+}
+$('even').onclick=()=>showStream(0);$('odd').onclick=()=>showStream(1)
+$('inject').onclick=()=>{chars=('0'.repeat(16)+'1'.repeat(64)+'0'.repeat(16)).split('');renderCopy();slider(64)}
+$('restore').onclick=()=>showStream(stream)
+$('win').oninput=e=>slider(+e.target.value)
+$('more').onclick=()=>slider(win+1);$('less').onclick=()=>slider(win-1)
+$('window').style.cursor='pointer'
+$('window').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect()
+ slider(Math.min(64,1+Math.max(0,Math.floor(64*(e.clientX-r.left)/r.width))))
+}
+let k=24,n=562,values=[],bits=1,u=33554432
+function normalized(k,n){
+ let t=1n,total=1n,scale=1n
+ for(let i=1;i<=k;i++){
+   t=t*BigInt(n-i+1)/BigInt(i)
+   total+=t;scale*=BigInt(2*i)
+ }
+ const x=BigInt(2*n-k+3),a=scale*total,b=x**BigInt(k),error=a-b
+ return {x,a,b,error,y:Number(error)/Number(x**BigInt(k-2))}
+}
+function curve(){
+ if($('turn').hidden)return
+ const svg=$('curve'),w=svg.clientWidth,h=svg.clientHeight
+ const left=44,right=w-12,low=h-23,top=18
+ const bottom=Math.min(0,...values),high=Math.max(0,...values)
+ const span=high-bottom||1
+ const X=i=>left+(right-left)*(i-220)/880
+ const Y=v=>low-(low-top)*(v-bottom)/span
+ const zero=Y(0)
+ let art=''
+ for(const i of [220,440,660,880,1100]){
+   art+='<path d="M'+X(i)+' '+top+'V'+low+'" stroke="#376657"/>'+label(X(i),h-5,fmt(i),i===1100?'end':'middle')
+ }
+ art+='<path d="M'+left+' '+zero+'H'+right+'" stroke="#d5e4c9" stroke-dasharray="4 4"/>'
+ art+=label(left-6,zero+4,'0','end')
+ const markers=[high,bottom].filter(z=>z!==0)
+ for(const v of markers)art+=label(left-4,Y(v)+4,Math.round(v),'end')
+ for(let i=1;i<values.length;i++){
+   const v=values[i],x=X(i+220),y=Y(v)
+   art+='<path d="M'+X(i+219)+' '+Y(values[i-1])+'L'+x+' '+y+'" fill="none" stroke="'+(v>0?'#9cdbb5':'#ffb583')+'" stroke-width="2.6" stroke-linecap="round"/>'
+ }
+ const cx=X(n),cy=Y(values[n-220])
+ art+='<path d="M'+cx+' 6V'+low+'" stroke="#fff" stroke-width="1.3"/><circle cx="'+cx+'" cy="'+cy+'" r="5.2" stroke="#fff" stroke-width="2" fill="#c76935"/>'
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=art
+}
+function rowAt(r){
+ n=r;$('n').value=n
+ set('output','Row '+fmt(n))
+ $('prev').disabled=n===220;$('next').disabled=n===1100
+ const data=normalized(k,n),c=k*(k-1)*(23-k)/6,d=8*k*(k-1)*(k-2)
+ set('row',fmt(n));set('x','x = '+fmt(data.x))
+ set('quadratic',fmt(c));set('cubic',fmt(d));set('sign',data.error>0n?'Above':'Below')
+ set('chartTitle','The correction at '+k+' swaps')
+ set('state',k===24?'Row '+n+(n<562?' is still above.':' is below.'):k===23?'The second correction is exactly zero.':k<23?'The first correction is positive.':'The first correction is negative.')
+ set('meaning',k===24?'The last row above the central power is 561. From row 562 onward every shifted value is below it.':k<=23?'For every positive x, the whole polynomial is above the central power. At 23 the next term carries the sign.':'The negative correction wins eventually. This graph displays finite samples for this allowance.')
+ set('statsNote','At the selected row the plotted value is '+data.y.toFixed(6)+'. The limiting coefficient is '+fmt(c)+'.')
+ set('raw','Scaled count = '+fmt(data.a)+'. Central power = '+fmt(data.b)+'.')
+ set('diff','Exact difference = '+fmt(data.error)+'.')
+ press('lo',k===24&&n===561);press('hi',k===24&&n===562)
+ curve()
+}
+function allowance(v,at=n){
+ k=v;$('k').value=k
+ values=Array.from({length:881},(_,i)=>normalized(k,i+220).y)
+ press('k23',v===23);press('k24',v===24)
+ rowAt(at)
+}
+for(let i=3;i<=30;i++)$('k').add(new Option(i,i))
+$('k').onchange=e=>allowance(+e.target.value)
+$('k23').onclick=()=>allowance(23);$('k24').onclick=()=>allowance(24)
+$('lo').onclick=()=>allowance(24,561);$('hi').onclick=()=>allowance(24,562)
+$('n').oninput=e=>rowAt(+e.target.value);$('prev').onclick=()=>rowAt(n-1);$('next').onclick=()=>rowAt(n+1)
+$('curve').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect()
+ rowAt(Math.max(220,Math.min(1100,220+Math.round((e.clientX-r.left-33)*880/(r.width-45)))))
+}
+const rules=[[2,22,114688,52691639992343],[4,15,64,53189133],[8,8,4,47312],[16,3,1,1701]]
+function windowFor(i){
+ const [p,s]=rules[i-1]
+ return Math.floor((p*(u-s)-1)/16)
+}
+function showGap(){
+ const [p,s,a,start]=rules[bits-1],w=windowFor(bits),delta=p*(u-s)
+ $('width').value=u
+ set('tags',bits);set('cap',p);set('levels',fmt(w));set('delta',fmt(delta))
+ set('claim','At most '+p+' hits in this interval')
+ $('placement').innerHTML='From 2<sup>'+fmt(u)+'</sup> inclusive to 2<sup>'+fmt(u+w)+'</sup> exclusive.'
+ set('labelInfo','If two exponents agree modulo '+p+', their difference must be at least '+fmt(delta)+'. This interval allows at most '+fmt(16*w)+' steps between exponents. So each tag can occur at most once.')
+ set('tiny','The proof uses the '+(p===2?'square':p===4?'fourth':p===8?'eighth':'sixteenth')+' root, an integer spacing of '+fmt(a)+' and a bound valid from row '+fmt(start)+'.')
+ for(const b of $('pressure').children){
+   const j=+b.value
+   b.setAttribute('aria-pressed',j===bits?'true':'false')
+   b.innerHTML='<span>'+j+(j===1?' bit':' bits')+'</span><i><em style="width:'+100*windowFor(j)/windowFor(4)+'%"></em></i><strong>'+fmt(windowFor(j))+'</strong>'
+ }
+}
+for(let j=1;j<=4;j++){
+ const b=document.createElement('button')
+ b.value=j;b.className='wbar';b.onclick=()=>{bits=j;showGap()}
+ $('pressure').append(b)
+}
+$('width').onchange=e=>{u=Math.min(1e9,Math.max(33554432,Math.round(+e.target.value||0)));showGap()}
+$('reset').onclick=()=>{u=33554432;showGap()}
+function tab(which){
+ for(const key of ['signal','turn','gap']){
+   $(key).hidden=which!==key;press(key+'Tab',key===which)
+ }
+ histogram();curve()
+}
+for(const id of ['signal','turn','gap'])$(id+'Tab').onclick=()=>tab(id)
+window.addEventListener('resize',()=>{histogram();curve()})
+allowance(24,562);showGap();showStream(0);tab('signal')
+</script></body></html>

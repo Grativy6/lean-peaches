@@ -12,6 +12,14 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 
 [Replay all three projects](interop/SEVENTEEN.md) · [Explore the proof](examples/two-readings/README.md) · [Inspect the Book's two signatures](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen)
 
+## The warning bit lab
+
+> Can seven meters agree at every precision and still miss an impossible answer?
+
+[Open Workshop 50](examples/warning-lab/index.html). Ask for another digit. Make every later row keep the earlier endings. At 18 swaps, the seven meters keep matching 2⁴⁰⁶⁸. [Uncover base 67](examples/warning-lab/work/claim-window-finite-bases/index.html). Its first digit rules out every row.
+
+The lab continues [the warning bit](examples/warning-bit/README.md) with the classifications through 15 swaps, an exact period for every modulus and a [guide to the remaining questions](examples/warning-lab/README.md#unresolved). [Explore the two stripes](examples/warning-lab/work/room-a-stripes/again.html) to see why counting binary roots and finding actual hits require different evidence.
+
 ## One Bit, Two Mirrors
 
 > Can one advance bit save a broken mirror?
@@ -216,7 +224,7 @@ What takes a new argument?
 
 ## Explore the workshop
 
-**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 49 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
+**[Download the offline workshop](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip)**, extract it and open `examples/index.html`. Explore the [thirteen-study collection](examples/orchard.html), the 50 numbered experiments and [19 room studies](examples/point-and-ring/rooms/README.md) in your browser without an account, model or Lean installation. The proofs and the Rust reader are optional.
 
 | Try this | What to watch for |
 | --- | --- |
@@ -345,6 +353,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 **Ordinary RH reconstruction.** The [larger proof at this repository’s root](RECONSTRUCTION.md) builds `CleanPeaches.riemannHypothesis : _root_.RiemannHypothesis` using the credited community development, Mathlib and Tau Ceti. Its 797 community support modules and source origins are documented. [Walk the argument](THE-RH-ROUTE.md) · [Source replay](REPRODUCTION.md)
 
 ## Reproducibility and credit
+
+[Workshop 50](examples/warning-lab/REPLAY.md) uses Lean 4.37.0-rc1. Run `sha256sum -c checkpoints/warning-lab.sources.sha256` and `python3 -B examples/warning-lab/check_all.py` for the input checks. The [replay guide](examples/warning-lab/REPLAY.md) separates compilation, individual export checks and offline browser tests.
 
 [Workshop 49](examples/one-bit-two-mirrors/README.md#replay) uses Lean 4.24.0 and Python 3. Run `sh examples/one-bit-two-mirrors/check.sh` to check the [fixed first half](examples/one-bit-two-mirrors/OneBitTwoMirrors.lean), the bit count and [which positions survive any number of small moves](examples/one-bit-two-mirrors/Finish.lean).
 

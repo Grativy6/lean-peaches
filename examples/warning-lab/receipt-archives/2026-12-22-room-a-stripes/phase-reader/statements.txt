@@ -1,0 +1,29 @@
+Stripes.Phase.distinct_complex (k : ℕ) : (overC k).roots.toFinset.card = k
+Stripes.Phase.simple_in_domain.{u_1} (k : ℕ) {A : Type u_1} [CommRing A] [IsDomain A] [CharZero A] (z : A)
+  (root : (Polynomial.aeval z) (Window.Settling.cleared k) = 0) :
+  (Polynomial.aeval z) (Polynomial.derivative (Window.Settling.cleared k)) ≠ 0
+Stripes.Phase.simple_binary (k : ℕ) : Window.Roots.Simple (Window.Settling.binaryPolynomial k)
+Stripes.Phase.nonzero_test (k : ℕ) : Window.Settling.testNumber k 0 ≠ 0
+Stripes.Phase.always_count {k : ℕ} (hk : 0 < k) :
+  ∃ c,
+    Window.Census.forest k (Window.Settling.deadline k 0) 0 = some c ∧
+      (Window.Rung.seeds k (Window.Settling.deadline k 0)).length = (Window.Roots.places k).card
+Stripes.Phase.always_settled {k : ℕ} (hk : 0 < k) : ∃ J c, Window.Census.Settled k J c
+Stripes.Phase.fewer_iff_split (k : ℕ) :
+  (Window.Roots.places k).card < k ↔ ∃ d a, d < horizon k ∧ a < 2 ^ d ∧ 2 ≤ Stripes.loss (Window.Settling.cleared k) a d
+Stripes.Phase.total_loss (k : ℕ) : (Window.Roots.places k).card + lost (Window.Settling.cleared k) 0 0 (horizon k) = k
+Stripes.Phase.exact_words {k : ℕ} (hk : 0 < k) :
+  candidateWords k (horizon k) =
+    Finset.image (fun z => ((Window.Settling.view (horizon k)) z).val) (Window.Roots.places k)
+Stripes.Phase.word_count {k : ℕ} (hk : 0 < k) : (candidateWords k (horizon k)).card = (Window.Roots.places k).card
+Stripes.Phase.even_of_evidence {k : ℕ} {S : ℕ → ℕ → ℕ} (e : Stripes.Parity.Evidence (Window.Settling.cleared k) k S)
+  (small : k < 2 ^ 72) : Even (k - (Window.Roots.places k).card)
+def Window.Roots.Simple : Polynomial Window.Settling.D → Prop :=
+fun P => ∀ (x : Window.Settling.D), P.IsRoot x → Polynomial.eval x (Polynomial.derivative P) ≠ 0
+def Window.Settling.deadline : ℕ → ℕ → ℕ :=
+fun k y => 2 * (k.log2 + ((Window.Settling.testNumber k y).natAbs.trailingZeros + 1))
+def Stripes.Phase.horizon : ℕ → ℕ :=
+fun k => (Window.Settling.testNumber k 0).natAbs.trailingZeros + 1
+def Stripes.Phase.candidateWords : ℕ → ℕ → Finset ℕ :=
+fun k q =>
+  Finset.image (fun n => n % 2 ^ q) ({n ∈ Finset.range (2 ^ (q + q)) | 2 ^ (q + q) ∣ k.factorial * Window.K.ways n k})

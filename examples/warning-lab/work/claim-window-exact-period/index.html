@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a shift disappear? · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+a{color:var(--pine)}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:15px}
+.intro p{max-width:440px}
+h1{font-size:clamp(2.5rem,5.1vw,3.85rem)}
+h2{font-size:1.78rem}
+h2+p,p+p,summary+p{margin-top:9px}
+.card{padding:20px;min-width:0}
+.dark{background:#123f36;color:#fffdf6}
+.dark .label,.dark .small{color:#cae2d8}
+.label{color:#49695c}
+.legend{font-size:.8rem;margin:11px 0;gap:14px}
+.key::before{content:'';display:inline-block;vertical-align:-1px;width:12px;height:12px;background:#cce7d2;border-radius:3px;margin-right:6px}
+.key.bad::before{background:#ffc696}
+.gap{margin:14px 0}
+.rule{margin:17px 0;border-top:1px solid var(--line)}
+.dark .rule{border-color:#ffffff38}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair label{display:flex;flex-direction:column;gap:4px;font-size:.86rem}
+input{min-width:0;accent-color:var(--pine)}
+input[type=range]{width:100%;flex:1}
+input[type=text],input[type=number]{padding:8px;border-radius:7px;background:#fffef9;border:1px solid #bdccbc;width:100%}
+button{padding:7px 11px}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.stats{padding:13px;border-radius:11px;background:#e6efe0;margin:15px 0}
+.stats.diff{background:#ffebd7}
+.block{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.block button{min-width:0;padding:4px 0 7px;background:#d7ecd9;border:1px solid #b2d6bc;border-radius:7px}
+.block button.diff{background:#ffd3ae;border-color:#ecb282;color:#763414}
+.block button.now{outline:2px solid #185c4e;outline-offset:1px}
+.block button small{display:block;font-weight:400;font-size:.72rem;border-bottom:1px solid #00332926;color:inherit;margin-bottom:4px}
+.block button b{display:block;font-size:.95rem}
+.big{font:400 2.1rem/1.2 Georgia,serif;color:#ffc090;overflow-wrap:anywhere}
+.break{overflow-wrap:anywhere}
+#formula{margin:10px 0;font-size:.94rem}
+#inspect{font-size:.91rem;line-height:1.55;background:#f3efdf;padding:12px 14px;border-radius:10px;margin-top:13px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:640}
+footer{font-size:.8rem;color:var(--sub);padding-top:14px}
+@media(max-width:910px){.layout{grid-template-columns:100%}.intro p{max-width:95%}main{max-width:740px}}
+@media(max-width:560px){main{padding:11px}.card,details{padding:14px}.block{grid-template-columns:repeat(6,minmax(0,1fr))}.flex button,.bar button{font-size:.8rem;padding:7px 8px}.label,.brand{font-size:.66rem}h2{font-size:1.5rem}.big{font-size:1.9rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Lean Peaches &nbsp; / &nbsp; The warning bit</div><span class="label">Exact periods · Offline</span></header>
+<div class="intro"><h1>When does a shift<br>disappear?</h1><p>Move one counter ahead. Watch both on the same meter. When do matching readings guarantee they’ll keep agreeing forever?</p></div>
+<nav aria-label="Presets" class="gap">
+<button id="full" class="primary">17 swaps · base 42</button><button id="edge" class="warm">Wait for reading 17</button><button id="odd">The 23-run exception</button><button id="prime">A larger prime</button>
+</nav>
+<div class="layout">
+<div class="card">
+<div class="pair">
+<label>Allowed swaps k<input type="number" min="1" max="64" value="17" id="k" required></label>
+<label>Meter modulus m<input type="number" min="1" max="999" value="42" id="m" required></label>
+<label>First row<input type="text" inputmode="numeric" pattern="[0-9]+" maxlength="60" value="1" id="start" required></label>
+<label>Forward shift D<input type="text" inputmode="numeric" pattern="[0-9]+" maxlength="60" value="42336" id="jump" required></label>
+</div>
+<div class="bar"><button id="set">Use exact period</button><button id="half">Halve the shift</button><button id="plus">Step both forward</button></div>
+<div id="status" class="stats" aria-live="polite"></div>
+<div class="row"><label for="n" class="small">Readings shown</label><input type="range" min="1" max="17" value="17" id="n" style="max-width:54%"><output id="length"></output></div>
+<div class="legend"><span class="key">Agree</span><span class="key bad">Disagree</span><span>Top and bottom are counts modulo m.</span></div>
+<div id="strip" class="block"></div><div class="break" id="inspect"></div></div>
+<aside class="card dark">
+<div class="label">Least positive period</div>
+<div class="big" id="period"></div>
+<div id="formula" class="break"></div>
+<p class="small">For each prime dividing the meter modulus, keep its largest power at most k. Multiply those powers by the modulus.</p>
+<div class="rule"></div>
+<div class="label">Shared divisor of the differences</div><div class="big" id="common"></div>
+<p id="gloss" class="break"></p>
+<div class="rule"></div>
+<h2>Why k readings?</h2>
+<p>Each forward difference lowers the allowance by one. After k matching readings, nothing can break the tie.</p>
+<p class="small">Try <b>Wait for reading 17</b>. The first sixteen agree in binary. Move the slider one step right. No smaller fixed number than k works across all meters and starting rows.</p>
+</aside>
+</div>
+<details><summary>What does the odd case tell us?</summary>
+<p>For n labeled runs, S(n,k) counts subsets of up to k changes. When n is greater than k, a single overflow label costs an extra bit exactly at a power of two. If k is odd and at least three, set the shift to n + 1. At a real hit, the common divisor shown on the right must divide four. If k + 1 is not a power of two, the divisor has to be one.</p>
+<p>At three swaps and 23 runs, S = 2,048. Set D = 24. The common divisor is four at every starting row. This shows why a universal two would be too small. Passing this test alone does not prove a hit.</p></details>
+<details><summary>Inspect the calculation</summary>
+<p>The common divisor uses all k differences, even if you reveal fewer. The page recomputes each count by integer binomial arithmetic, takes the greatest common divisor of the differences and checks it against D divided by gcd(D, lcm(1,…,k)). A modulus hides the shift precisely when it divides that result.</p>
+<p class="break" id="raw"></p></details>
+<footer>Lean PEACHES · 23 December 2026 · Fixed-width reports with one shared overflow label</footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),seq=n=>Array.from({length:n},(_,i)=>i)
+function count(n,k){let s=1n,t=1n;for(let j=1n;j<=k;j++){t=t*(n+1n-j)/j;s+=t}return s}
+function gcd(x,y){while(y){[x,y]=[y,x%y]}return x}
+function calc(k,m,a,d){
+ let L=1n;for(let i=1n;i<=k;i++)L=L*i/gcd(L,i)
+ let left=m,period=m,units=[]
+ for(let p=2n;p<=left;p++)if(left%p===0n){
+   let u=1n;while(u*p<=k)u*=p
+   units.push(u);period*=u
+   while(left%p===0n)left/=p
+ }
+ let common=0n;
+ const rows=seq(k).map(i=>{
+  const x=count(a+BigInt(i),k),y=count(a+BigInt(i)+d,k)
+  common=gcd(common,y-x)
+  return [x,y,x%m,y%m]
+ })
+ if(common!==d/gcd(L,d)||rows.every(t=>t[2]===t[3])!==(d%period===0n))throw Error('Cross-check failed')
+ return {L,period,units,common,rows}
+}
+let active=0,now=null;
+function valid(){return ['k','m','start','jump'].every(id=>$(id).checkValidity()&&$(id).value!=='')}
+function draw(){
+ if(!valid()){$('status').textContent='Enter whole numbers within the marked limits to update the last valid readings.';return}
+ const k=+$('k').value,m=BigInt($('m').value),a=BigInt($('start').value),d=BigInt($('jump').value)
+ const r=calc(k,m,a,d);now=r;
+ $('n').max=k;const limit=+$('n').value;active=Math.min(active,limit-1)
+ $('length').textContent=limit+' / '+k
+ const t=r.rows.slice(0,limit),bad=t.findIndex(v=>v[2]!==v[3])
+ $('period').textContent=fmt(r.period);$('common').textContent=fmt(r.common)
+ $('formula').textContent=[m,...r.units].map(fmt).join(' × ')+' = '+fmt(r.period)
+ $('gloss').textContent='Any positive modulus dividing '+fmt(r.common)+' hides this entire shift. '+(r.common===0n?'A zero shift always works.':m+' '+(r.common%m===0n?'does.':'does not.'))
+ $('status').className='stats'+(bad<0?'':' diff')
+ $('status').textContent=bad>=0?'Reading '+(bad+1)+' is the first difference.':limit===k?'All '+k+' agree. Every later reading must agree too.':'All '+limit+' shown agree. The general k-reading guarantee needs '+(k-limit)+' more.'
+ $('strip').innerHTML=t.map(([x,y,u,v],i)=>'<button class="'+(u===v?'':'diff ')+(i===active?'now':'')+'" aria-label="Reading '+(i+1)+', '+u+' and '+v+'"><small>'+(i+1)+'</small><b>'+u+'</b><b>'+v+'</b></button>').join('')
+ const [x,y,u,v]=t[active]
+ $('inspect').textContent='Reading '+(active+1)+' compares row '+fmt(a+BigInt(active))+' with row '+fmt(a+BigInt(active)+d)+'. Their counts leave '+u+' and '+v+'.'
+ $('raw').textContent='LCM = '+fmt(r.L)+'. Selected counts in full — '+x+' and '+y+'.'
+ for(const [j,b] of Array.from($('strip').children).entries())b.onclick=()=>{active=j;draw();$('strip').children[j].focus({preventScroll:true})}
+ $('half').disabled=d<2n;$('plus').disabled=String(a+1n).length>60
+}
+function preset(k,m,a,d,w=k){$('k').value=k;$('m').value=m;$('start').value=a;$('jump').value=d;$('n').max=k;$('n').value=w;active=0;draw()}
+$('full').onclick=()=>preset(17,42,1,42336)
+$('edge').onclick=()=>preset(17,2,1,1,16)
+$('odd').onclick=()=>preset(3,4,0,24)
+$('prime').onclick=()=>preset(18,67,42,67)
+$('set').onclick=()=>{if(valid()){$('jump').value=now.period;draw()}}
+$('half').onclick=()=>{if(valid()){$('jump').value=BigInt($('jump').value)/2n;draw()}}
+$('plus').onclick=()=>{if(valid()){$('start').value=BigInt($('start').value)+1n;draw()}}
+for(const id of ['k','m','start','jump','n'])$(id).oninput=()=>{if(id==='k'&&valid()){$('n').max=$('k').value;$('n').value=$('k').value}draw()}
+draw()
+</script></body></html>

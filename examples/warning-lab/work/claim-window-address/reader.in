@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One digit later · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+main{max-width:1050px}h1{font-size:clamp(40px,5.7vw,66px)}
+.intro p{max-width:457px}.bar{padding:14px 19px;margin-bottom:13px}
+label{font-weight:620}.bar span{margin-right:4px}.bar .flex{gap:6px}
+.tiles{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:14px}
+.entry{margin:15px 0 2px;display:flex;gap:16px;align-items:stretch}
+.card h2,.green h2{font-size:clamp(22px,3.4vw,28px);margin:4px 0 10px}
+.grade{font:600 17px ui-monospace,Consolas,monospace;background:#f5f3e9;color:var(--ink);border-radius:7px;padding:6px 8px}
+.green{padding:19px 21px;border-radius:17px;color:#fff9e9;background:#153e37}
+.green .small{color:#d0e6db}.green h2{color:var(--honey)}
+.big{font:400 62px/1 Georgia,serif;letter-spacing:-3px;color:var(--peach)}
+#machine{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:140px;border-bottom:1px solid #94b8a8;margin:9px 0 36px}
+#machine button{position:relative;min-width:0;border:0;background:transparent;display:flex;flex-flow:column;justify-content:end;align-items:center;padding:0;gap:3px}
+#machine button:focus-visible,#machine button:hover{background:#256253}
+#machine i{height:var(--h);width:80%;max-width:46px;border-radius:4px 4px 0 0;background:#5d9785}
+#machine button[aria-pressed=true] i{background:var(--peach)}
+#machine b{font:600 14px ui-monospace,Consolas,monospace}#machine span{position:absolute;top:calc(100% + 6px);font:14px ui-monospace,Consolas,monospace;color:#d5eadf}
+#machine button[aria-pressed=true] span,#machine button[aria-pressed=true] b{color:var(--peach);font-weight:700}
+#places{font:16px/1.35 ui-monospace,Consolas,monospace;color:var(--honey);word-break:break-all;letter-spacing:1px}
+#statement{margin:6px 0;min-height:46px}
+#dial{width:100%;accent-color:var(--pine);cursor:pointer;margin:9px 0 4px}
+.trace{padding:14px 0;border-bottom:1px solid var(--line)}.trace .row{gap:6px}
+.word{display:flex;gap:5px;align-items:center;justify-content:space-between;margin-top:8px}
+.word span{font:650 clamp(15px,2vw,20px) ui-monospace,Consolas,monospace;flex:1;text-align:center;border-radius:7px;padding:6px 0;border:1px solid #b4cec0;color:#145648;background:#e5efe3}
+.word span.hide{color:#79887d;background:transparent;border:1px dashed #b2bdac}
+.word span.flip{background:#ffcea8;border-color:#e7a369;color:#71310a}
+.word strong{font:600 16px ui-monospace,Consolas,monospace;min-width:52px;text-align:right}
+#result{background:#f4eddc;padding:11px 13px;border-radius:9px;margin:13px 0 7px}
+#result[data-found=true]{background:#e0f0dd}
+#result b{display:block;margin-bottom:2px}.foot{font-size:.84rem;color:var(--sub)}
+#test{margin-top:14px}#test .row{gap:12px;align-items:baseline}#test p{max-width:85ch}
+#table{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+#table b{background:#edefdf;display:inline-block;padding:5px 7px;min-width:32px;text-align:center;border-radius:5px;font:550 15px ui-monospace,Consolas,monospace}
+#table .chosen{background:var(--pine);color:var(--card)}
+.picker{gap:8px;flex-wrap:wrap;display:flex;align-items:center}
+.picker select{max-width:198px}
+details{margin:14px 0}summary{font-weight:650;cursor:pointer}details p{margin-top:10px;max-width:80ch}
+sup{font-size:.72em}footer{margin-top:12px}
+@media(max-width:760px){.intro{gap:9px}.tiles{grid-template-columns:1fr}.card,.green{padding:16px}
+main{padding:12px}button,select{font-size:.83rem;padding:7px 10px}
+.bar .flex{gap:4px}.trace .small{font-size:.78rem;overflow-wrap:anywhere}.picker select{width:145px}.word strong{min-width:45px}
+#machine{height:132px}.picker,.bar .row{gap:6px}.small{font-size:.81rem}#statement{min-height:0}}
+</style></head><body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><span class="label">Row recovery &nbsp; / &nbsp; 16 · 18 · 20</span></header>
+<div class="intro"><h1>One digit later</h1><p>Two rows passed the same count check. Read the square fit from right to left. How many low bits of the row number does each new digit settle?</p></div>
+<div class="card bar"><div class="row">
+<div class="flex"><span class="label">Swap limit</span><button data-k="16">16</button><button data-k="18">18</button><button data-k="20">20</button></div>
+<div class="picker"><label for="depth">Known zeros in count</label><select id="depth"></select></div>
+<button id="reset">Reset</button></div></div>
+<div class="tiles">
+<section class="card">
+<div class="row"><span class="label">Two possible rows</span><button id="toggle">Read next digit</button></div>
+<h2 id="title">One last digit hidden</h2>
+<label class="row" for="dial">Observed digits <span id="number" class="grade"></span></label>
+<input id="dial" min="0" max="7" value="6" step="1" type="range">
+<div id="traces"></div>
+<div id="result" aria-live="polite"><b id="verdict"></b><p id="why"></p></div>
+<p class="foot">Both examples have legal counts divisible by the chosen power of two. Neither count is a power of two. These are deliberate false alarms.</p>
+</section>
+<section class="green">
+<span class="label">Across all qualifying rows</span><div class="entry">
+<b class="big" id="guarantee"></b><div><h2>row bits settled</h2><div class="small">Worst case at this precision</div></div>
+</div>
+<div id="machine" aria-label="Choose how many digits to read" role="group"></div>
+<div class="small">Observed digits along the bottom · row bits above</div>
+<p id="statement"></p><p id="places"></p>
+</section>
+</div>
+<section id="test" class="card">
+<div class="row"><h2 id="book"></h2><span class="small" id="limit"></span></div>
+<p id="bookText"></p><div id="table"></div><div class="small" id="footnote"></div>
+</section>
+<details><summary>What if I keep reading but weaken the count check?</summary>
+<p>At 20 swaps and only five guaranteed zeros, the addresses 13 and 404 have opposite parity and agree through the full period's eight useful digits. Both can be continued to the same longer reading, however many places you request, on arbitrarily late rows.</p>
+<p>With six guaranteed zeros, seven digits suffice to recover the lowest eight row bits. With at least seven zeros, there are only 20 possible seven-digit readings. The 16-swap version needs seven count zeros and eight observed digits. The exact tests in this chapter allow no trade between these two minimums.</p>
+</details>
+<details><summary>Where are these digits, and when would a warning actually cost a bit?</summary>
+<p>The count is the number of subsets of n labeled runs with size at most the swap limit k. If n exceeds k, a single extra warning increases the width exactly when that count is a power of two.</p>
+<p>The square fit H is an integer polynomial evaluated at 2n − k + 3. The same low ending appears on every row. We skip it, then read the next digits starting at the low end. The display shows the most significant digit on the left.</p>
+<p id="skip"></p>
+<p>In a genuine additional hit, the same reading can be taken directly from a square root formed using the count exponent. One can then recover a candidate row. The candidate's exact count must still be tested. No extra hit is claimed.</p>
+</details>
+<footer class="small">CLEAN PEACHES · Offline study · Hearthline for Chris Pang · 22 December 2026</footer></main>
+<script>
+const panels=__DATA__
+const $=s=>document.getElementById(s),put=(s,x)=>$(s).textContent=String(x)
+const fmt=x=>x.toLocaleString('en-US')
+let k=20
+function setup(key){
+ k=key
+ const panel=panels.find(x=>x.k===k),L=panel.L
+ $('depth').replaceChildren(...panel.depths.map((c,i)=>new Option(c.d+(i===1?' · hit floor':''),i)))
+ $('depth').value='1';$('dial').max=L;$('dial').value=L-1
+ for (const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',String(Number(b.dataset.k)===k))
+ render()
+}
+function render(){
+ const info=panels.find(v=>v.k===k),{L,t}=info
+ const s=info.depths[Number($('depth').value)],{cap,d,res,hot}=s
+ const l=Number($('dial').value),last=l===L,base=1n<<BigInt(4+d)
+ const low=w=>w%(2**l)
+ const rows=hot.map(w=>base+BigInt(res.find(r=>r[0]===w)[1]))
+ put('toggle',last?'Hide last digit':'Read next digit')
+ put('title',last?'The readings split':L-l===1?'One last digit hidden':(L-l)+' digits hidden')
+ put('number',l+' of '+L)
+ $('traces').replaceChildren(...hot.map((w,i)=>{
+    const el=document.createElement('div')
+    el.className='trace'
+    const txt=fmt(rows[i]),key=i?'B':'A'
+    const labels=document.createElement('div');labels.className='row'
+    const a=document.createElement('strong');a.textContent='Row '+key
+    const b=document.createElement('span');b.className='small';b.textContent=txt
+    labels.append(a,b)
+    const block=document.createElement('div');block.className='word'
+    for(let j=L-1;j>=0;j--){
+      const x=document.createElement('span')
+      x.className=j>=l?'hide':j===L-1?'flip':''
+      x.textContent=j>=l?'?':(w>>j)&1; block.append(x)
+    }
+    const num=document.createElement('strong');num.textContent=l?low(w):'∅'
+    block.append(num);el.append(labels,block);return el
+ }))
+ $('result').dataset.found=String(last)
+ put('verdict',last?'Different readings.':'The readings still agree.')
+ put('why',last?'The final bit separates '+hot[0]+' from '+hot[1]+'. Use the count check to continue reconstructing the row.':l?'Both show '+low(hot[0])+'. The hidden part still matters.':'Start with only the divisibility condition.')
+ put('guarantee',cap[l])
+ $('machine').style.gridTemplateColumns='repeat('+(L+1)+',minmax(0,1fr))'
+ $('machine').replaceChildren(...cap.map((v,j)=>{
+  const b=document.createElement('button')
+  b.setAttribute('aria-pressed',String(j===l));b.setAttribute('aria-label',j+' digits, '+v+' row bits')
+  const bar=document.createElement('i');bar.style.setProperty('--h',Math.max(3,Math.round(v*77/cap[L]))+'%')
+  const num=document.createElement('b');num.textContent=v
+  const lab=document.createElement('span');lab.textContent=j
+  b.append(num,bar,lab)
+  b.onclick=()=>{$('dial').value=j;render()};return b
+ }))
+ const u=cap[l],v=rows[0]%(1n<<BigInt(u))
+ put('statement',u?'For row A, the guaranteed low '+(u===1?'bit is':'bits are')+' shown here. More precision can depend on the reading.':'No row bit is guaranteed from the low end yet. Two different branches can still agree.')
+ put('places',u?v.toString(2).padStart(u,'0').replace(/\B(?=(\d{4})+(?!\d))/g,' '):'· · ·')
+ const labels=[...new Set(res.map(r=>r[0]))].sort((a,b)=>a-b),matching=labels.filter(w=>low(w)===low(hot[0]))
+ put('book',labels.length+' possible full readings')
+ put('limit',res.length+' candidate rows modulo 2^'+(d+4))
+ put('bookText','Of the '+(1<<L)+' possible '+L+'-digit patterns, '+labels.length+' occur. '+matching.length+(matching.length===1?' matches':' match')+' row A at the current precision.')
+ $('table').replaceChildren(...labels.map(w=>{const b=document.createElement('b');b.textContent=w;if(matching.includes(w))b.className='chosen';return b}))
+ put('footnote','Naming one full reading takes '+Math.ceil(Math.log2(labels.length))+' fixed bits. Every displayed reading remains possible at arbitrarily high finite divisibility.')
+ put('skip','At '+k+' swaps, H always has exactly '+t+' trailing zero bits. Skip those plus the next one. The count test used here is divisibility by 2^'+d+'.')
+}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>setup(Number(b.dataset.k))
+$('depth').onchange=render
+$('dial').oninput=render
+$('toggle').onclick=()=>{let a=$('dial');a.value=Number(a.value)+(a.value===a.max?-1:1);render()}
+$('reset').onclick=()=>setup(20)
+setup(20)
+</script></body></html>

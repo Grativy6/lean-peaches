@@ -1,0 +1,41 @@
+import Through41
+import Examples
+
+#print axioms Window.Binary.eval_plus
+#print axioms Window.Binary.eval_scale
+#print axioms Window.Binary.eval_linear
+#print axioms Window.Binary.eval_trim
+#print axioms Window.Binary.eval_shift
+#print axioms Window.Binary.child_iff
+#print axioms Window.Binary.shared_spec
+#print axioms Window.Binary.required
+#print axioms Window.Binary.collect_iff
+#print axioms Window.Binary.column_step
+#print axioms Window.Binary.build_sound
+#print axioms Window.Binary.threshold_forced
+#print axioms Window.Binary.survivors_iff
+#print axioms Window.Binary.exact_test
+#print axioms Window.Binary.later_iff
+#print axioms Window.Binary.odd_after_iff
+#print axioms Window.Binary.odd_result
+#print axioms Window.Binary.top
+#print axioms Window.Binary.factorial_pos
+#print axioms Window.Binary.available
+#print axioms Window.Binary.periodRows_iff
+#print axioms Window.Binary.pick_spec
+#print axioms Window.Binary.first_spec
+#print axioms Window.Binary.jump_spec
+#print axioms Window.Binary.no_skip
+#print axioms Window.Binary.fixed_iff
+#print axioms Window.Binary.agree
+#print axioms Window.Binary.walk_progress
+#print axioms Window.Binary.complete_interval
+#print axioms Window.Binary.stop_odd
+#print axioms Window.Binary.two_controls
+#print axioms Window.Binary.three_controls
+#print axioms Window.Binary.fourteen_step
+#print axioms Window.Binary.sixteen_step
+#print axioms Window.Binary.after_thirteen
+#print axioms Window.Binary.exception
+#print axioms Window.Binary.odd_to_forty_one
+#print axioms Window.Binary.three_again

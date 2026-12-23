@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The nine surprises · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--page:#f8f5ed;--paper:#fffef9;--ink:#153b33;--sub:#4b655d;--leaf:#12634f;--pale:#deeee3;--line:#cdd7ca;--clay:#8b3614;--peach:#f9d4ae;--cream:#f7efe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:23px clamp(15px,3.5vw,42px) 38px}
+header,footer,.brand,.spread,.samples,.counts,.input,.buttons,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.spread{justify-content:space-between}
+header,footer,.note,.line{font-size:.88rem;color:var(--sub)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+a{color:var(--leaf);text-underline-offset:3px}
+a:hover{color:var(--clay)}
+.brand,.tag{color:var(--ink);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.fruit{display:inline-block;width:24px;height:22px;border-radius:55% 48% 55% 48%;background:#f6ab70;position:relative;transform:rotate(-12deg)}
+.fruit:before{content:'';position:absolute;width:12px;height:7px;top:-6px;left:14px;background:var(--leaf);border-radius:10px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,.big,.counts b{font:500 1.6rem/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.1rem,4.6vw,3.35rem);margin:22px 0 9px;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.1vw,2.1rem)}
+.intro{max-width:75ch;color:var(--sub)}
+.counts{justify-content:space-between;margin:18px 0;padding:15px 20px;border-radius:13px;background:var(--ink);color:white}
+.counts div{display:flex;align-items:center;gap:9px}
+.counts b{font-size:2rem;color:#ffdcaf}
+.counts span{font-size:.89rem}
+.counts em{font-size:1.3rem;font-style:normal;color:#cddfd1}
+.layout{display:grid;grid-template-columns:minmax(260px, 0.93fr) minmax(0,1.9fr);gap:16px;align-items:start}
+aside,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px}
+aside h3{margin:0 0 8px}
+.input{gap:8px;justify-content:space-between}
+button,input{font:inherit;color:inherit;background:var(--paper);border:1px solid #a2b9aa;border-radius:8px;min-height:39px;padding:6px 11px}
+input{width:6.4em;font-weight:700}
+button{cursor:pointer;font-size:.94rem;font-weight:620}
+button:hover{border-color:var(--leaf);background:var(--pale)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b94c18;outline-offset:3px}
+#invalid{margin-top:8px;font-weight:600;color:var(--clay)}
+.buttons{gap:6px;margin-top:9px}
+.set{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.set p{font-size:.89rem}
+.label{border-radius:20px;padding:5px 11px;font-size:.85rem;font-weight:700;background:var(--pale);color:var(--leaf)}
+.miss{background:var(--peach);color:var(--clay)}
+.line{margin:8px 0 14px;gap:6px}
+#summary{margin:12px 0 0}
+#trail{list-style:none;margin:16px 0;padding:0}
+#trail li{position:relative;margin-left:6px;padding:0 0 14px 21px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center}
+#trail li:last-child{padding-bottom:0}
+#trail li::before{content:'';position:absolute;left:-5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--leaf);z-index:1}
+#trail li:not(:last-child)::after{content:'';position:absolute;top:8px;bottom:-8px;left:0;width:1px;background:#82aa94}
+#trail li.paid::before{background:#c35c21}
+#trail .what{font-size:.91rem;color:var(--sub)}
+#trail b{font:500 1.25rem Georgia,serif;grid-row:1/3;grid-column:2;background:var(--pale);padding:9px 14px;border-radius:9px;white-space:nowrap}
+#trail li.paid b{background:var(--peach);color:var(--clay)}
+#total{padding:12px 15px;border-radius:9px;background:var(--cream);font-size:.98rem}
+#total strong{font:500 1.32rem Georgia,serif}
+#explain{font-size:.87rem;margin-top:11px;color:var(--sub)}
+details{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:8px;max-width:88ch;font-size:.94rem}
+footer{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:850px){.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 16px;gap:13px}.counts em{display:none}.counts b{font-size:1.75rem}.counts div{gap:6px}aside,article{padding:15px}#trail b{padding:7px 9px}}
+@media(max-width:710px){main{padding-top:16px}.layout{display:flex;flex-direction:column;gap:12px}aside,article{width:100%}.counts{margin:14px 0}.counts span{font-size:.8rem}.set{margin-top:9px;padding-top:9px}.set p{font-size:.85rem}.buttons{margin-top:6px}.input{justify-content:flex-start}.buttons button{font-size:.86rem;padding:5px 9px;min-height:36px}.note{font-size:.81rem}.brand{font-size:.73rem}header a{font-size:.79rem}}
+@media(max-width:430px){#trail li{grid-template-columns:1fr auto;gap:5px}#trail b{grid-row:1/2;grid-column:2;font-size:1.04rem}#trail .what{grid-column:1/-1}.counts b{font-size:1.52rem}.counts{padding:13px}.counts div{align-items:flex-start;flex-direction:column;gap:2px}aside,article{padding:13px}.intro{font-size:.94rem}#trail strong{font-size:.92rem}.input{justify-content:space-between}.buttons{gap:5px}.buttons button{padding:5px 8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><span class="fruit" aria-hidden="true"></span>Clean Peaches</span><a href="stripes.html">All 32 endings →</a></header>
+<h1>The nine surprises in two stripes</h1>
+<p class="intro">The first guess predicted a missing pair when the swap allowance left remainder 14 or 27 after division by 32. Pick a number from the census to see where the pair went.</p>
+<div class="counts" aria-label="128 predicted minus 5 kept plus 4 missed gives 127 losing allowances">
+<div><b>128</b><span>predicted losses</span></div><em>−</em>
+<div><b>5</b><span>kept every root</span></div><em>+</em>
+<div><b>4</b><span>missed by the guess</span></div><em>=</em>
+<div><b>127</b><span>lost a pair</span></div>
+</div>
+<noscript>This comparison needs JavaScript. <a href="RUNS.md">Read the results</a>.</noscript>
+<div class="layout">
+<aside>
+<div class="input"><label for="number" class="tag">Allowance k</label><input type="number" id="number" min="2" max="2048" value="2036" inputmode="numeric" aria-describedby="range"></div>
+<div class="note" id="range">Whole numbers from 2 to 2,048</div>
+<div class="buttons" id="ordinary" aria-label="Examples that agree with the guess"></div>
+<div class="set"><p><strong>Five kept every root</strong></p><div class="buttons" id="saved"></div></div>
+<div class="set"><p><strong>Four losses outside the stripes</strong></p><div class="buttons" id="escaped"></div></div>
+</aside>
+<p role="alert" id="invalid" hidden>Enter a whole number from 2 to 2,048.</p>
+<article id="result" aria-live="polite">
+<div class="spread"><h2 id="title"></h2><span class="label" id="guess"></span></div>
+<div id="reading" class="line"></div>
+<p id="summary"></p>
+<ol id="trail"></ol>
+<div id="total"></div>
+<p id="explain">At each split, read the parent index and its two children. Loss equals 1 + parent − left − right. The final root count comes from the full finite census.</p>
+</article>
+</div>
+<details>
+<summary>Why does a pair move?</summary>
+<p>The address is the low binary part of the row being tested. At depth d the next bit keeps the same address on the left or adds 2<sup>d</sup> on the right. Allowance endings decide which splits are reached.</p>
+<p>At index 2 → (0, 1), two places disappear. At 2 → (0, 3), all places survive and we follow the 3. A later 3 → (1, 1) loses two. A 3 → (2, 2) separates into two branches with no loss at that split.</p>
+<p>At address 10 there are 96 direct losses and 32 transfers. Of these transfers, 27 lose a pair later and five separate. Address 18 contributes three direct losses and one transfer followed by a loss.</p>
+</details>
+<details>
+<summary>Which parts were proved?</summary>
+<p>Lean proves the rule at 10, 18 and every binary address made of a run of ones, one or more zeros and a final 10. It checks the transfer paths on display. The complete numerical census supplies the upper bound on the number missing for these individual inputs. Other addresses can matter outside the tested range.</p>
+</details>
+<footer><a href="RUNS.md">The family rule</a><a href="SEEDS.md">The two tests</a><a href="two-trees.html">Two larger trees</a><a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md">Evidence</a></footer>
+</main>
+<script>
+'use strict'
+const paths={"59":[[138,8,3,1],[138,9,2,2]],"78":[[138,8,3,1],[138,9,3,1],[138,10,1,1]],"187":[[138,8,1,1]],"206":[[138,8,1,1]],"315":[[138,8,1,1]],"334":[[138,8,1,1]],"443":[[138,8,1,3],[394,9,1,1]],"462":[[138,8,1,3],[394,9,1,1]],"571":[[138,8,3,1],[138,9,1,1]],"590":[[138,8,3,1],[138,9,1,3],[650,10,2,2]],"699":[[138,8,1,1]],"718":[[138,8,1,1]],"827":[[138,8,1,1]],"846":[[138,8,1,1]],"955":[[138,8,1,3],[394,9,2,2]],"974":[[138,8,1,3],[394,9,1,1]],"1083":[[138,8,3,1],[138,9,2,2]],"1102":[[138,8,3,1],[138,9,1,1]],"1211":[[138,8,1,1]],"1230":[[138,8,1,1]],"1339":[[138,8,1,1]],"1358":[[138,8,1,1]],"1467":[[138,8,1,3],[394,9,1,1]],"1486":[[138,8,1,3],[394,9,3,1],[394,10,1,1]],"1595":[[138,8,3,1],[138,9,1,1]],"1614":[[138,8,3,1],[138,9,1,1]],"1723":[[138,8,1,1]],"1742":[[138,8,1,1]],"1851":[[138,8,1,1]],"1870":[[138,8,1,1]],"1979":[[138,8,1,3],[394,9,2,2]],"1998":[[138,8,1,3],[394,9,1,3],[906,10,1,1]],"2036":[[4114,13,1,1]]}
+const el=id=>document.getElementById(id)
+const field=el('number')
+const fmt=n=>n.toLocaleString('en-US')
+const presets={ordinary:[14,78,27,16],saved:[59,590,955,1083,1979],escaped:[29,1012,1053,2036]}
+for(const [group,ks] of Object.entries(presets)){
+ for(const n of ks){
+  const b=document.createElement('button')
+  b.textContent=fmt(n)
+  b.dataset.k=n
+  b.addEventListener('click',()=>{field.value=n;render()})
+  el(group).append(b)
+ }
+}
+function render(){
+ const k=field.valueAsNumber
+ const valid=Number.isInteger(k)&&k>=2&&k<=2048
+ el('invalid').hidden=valid
+ el('result').hidden=!valid
+ field.setAttribute('aria-invalid',String(!valid))
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.k===k))
+ if(!valid)return
+ const stripe=[14,27].includes(k%32)
+ const other=[29,1012].includes(k%1024)
+ const path=paths[k]
+ const a=stripe?10:other?18:0,d=stripe?7:12
+ const records=a?[[a,d,2,0,path?3:1],...(path||[]).map(([x,h,l,r])=>[x,h,3,l,r])]:[]
+ const lost=records.reduce((s,[x,h,t,l,r])=>s+1+t-l-r,0)
+ const last=records.at(-1),correct=stripe===(lost>0)
+ el('title').textContent='Allowance '+fmt(k)
+ el('guess').textContent=correct?'Guess matched':stripe?'False alarm':'Missed loss'
+ el('guess').classList.toggle('miss',!correct)
+ el('reading').textContent='Remainder '+k%32+' modulo 32'+(a?' · '+fmt(k%(2**d))+' modulo '+fmt(2**d):'')
+ el('summary').textContent=!a?'This allowance enters neither of the two paths that account for all losses in this census.':!path?'The pair disappears at the first split shown.':lost?
+  'The split at '+a+' keeps every place. Follow the 3 to address '+fmt(last[0])+', where the pair disappears.':
+  'The larger index moves to the right and eventually splits into two equal indices. The full census finds every root.'
+ el('trail').innerHTML=records.map(([x,h,t,l,r])=>{
+  const cost=1+t-l-r
+  const note=cost?'Two places disappear.':l===r?'Both branches keep their places.':l===3?'Keep the address and follow the left child.':'Add '+fmt(2**h)+' and follow the right child.'
+  return '<li class="'+(cost?'paid':'')+'"><strong>'+fmt(x)+' · depth '+h+'</strong><b>'+t+' → ('+l+', '+r+')</b><span class="what">'+note+'</span></li>'
+ }).join('')
+ el('trail').hidden=!a
+ el('total').innerHTML='<strong>'+fmt(k-lost)+'</strong> distinct 2-adic roots · '+(lost?'two missing':'all present')
+ el('explain').hidden=!a
+}
+field.addEventListener('input',render)
+render()
+</script>
+</body>
+</html>

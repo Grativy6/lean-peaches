@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The warning bit lab · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f5eb;--ink:#143c34;--pine:#145d4d;--peach:#ffc08c;--sub:#4c6b61;--line:#c8d2c1;--ivory:#fffef8;--copper:#9c431d}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:14px 26px 34px}
+header,footer,.brand,nav,.bar,.entry,.tags,.caption{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brand,.label{font-size:.72rem;font-weight:760;text-transform:uppercase;letter-spacing:.12em}
+.brand{gap:9px}
+header{padding-bottom:11px;border-bottom:1px solid var(--line)}
+footer{margin-top:26px;padding:14px 0;border-top:1px solid var(--line);font-size:.83rem;color:var(--sub)}
+nav{gap:16px}
+a{color:var(--pine);text-underline-offset:3px}
+nav a{font-size:.89rem;font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 2.02rem/1.1 Georgia,serif;letter-spacing:-.036em}
+h1{font-size:clamp(3rem,6vw,5.15rem);line-height:.99;letter-spacing:-.056em;margin:13px 0 16px}
+.hero{display:grid;grid-template-columns:.89fr 1.11fr;align-items:center;gap:35px;margin:27px 0}
+.hero .label{color:var(--copper)}
+.lead{max-width:470px;line-height:1.55}
+.lead+p{margin-top:14px}
+.board{border-radius:22px;background:#103f37;color:white;padding:22px}
+.board h2{font-size:1.83rem}
+.board .label{color:var(--peach)}
+.board p{color:#cee7db;font-size:.9rem;margin-top:6px}
+.grid{display:grid;grid-template-columns:25px repeat(17,minmax(0,1fr));align-items:center;gap:4px;margin:17px 0 14px}
+.grid span{font-size:.76rem;text-align:center;color:#cae0d4}
+.grid b{font-weight:650;color:#183e34;text-align:center;line-height:2.2;background:#bfe4d0;border-radius:5px;font-size:.87rem}
+.grid b.diff{color:#642a0d;background:var(--peach)}
+.grid .blank{background:#ffffff10;border:1px dashed #7b9b8f;color:#bbd8ca;line-height:2.05}
+.bar{gap:11px}
+.board .bar a{color:#fff4d7;font-size:.86rem}
+button,input{font:inherit;color:inherit}
+button{background:var(--ivory);border:1px solid #b6c6b1;border-radius:22px;cursor:pointer;padding:8px 14px;font-size:.86rem;font-weight:620}
+button:hover{border-color:var(--pine)}
+button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.board button{background:var(--peach);border:0;border-radius:10px;color:#542808}
+.board button:hover{background:#ffdbba}
+:focus-visible{outline:3px solid #d8753b;outline-offset:3px}
+#outcome{min-height:2.9em;margin-top:12px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:29px}
+.pick{display:flex;flex-direction:column;background:var(--ivory);padding:17px 18px;border-radius:17px;border:1px solid var(--line);text-decoration:none;color:inherit}
+.pick:hover{border-color:var(--pine);box-shadow:0 4px 13px #203d2810}
+.pick svg{width:100%;height:72px;display:block;margin-bottom:13px}
+.pick h3{font-size:1.67rem;margin-bottom:7px}
+.pick p{font-size:.92rem;color:var(--sub);margin-bottom:12px}
+.pick strong{margin-top:auto;color:var(--pine);font-size:.9rem}
+.caption p,.summary{color:var(--sub);font-size:.88rem}
+.caption{border-top:1px solid var(--line);padding:20px 0 14px}
+.tags{justify-content:flex-start;gap:6px}
+input{width:min(255px,100%);border:1px solid #afbcaa;border-radius:9px;padding:9px 12px;background:var(--ivory)}
+section.group{margin:24px 0}
+.group h3{font-size:1.42rem;margin-bottom:11px}
+.group .rows{background:var(--ivory);padding:0 16px;border-radius:14px;border:1px solid var(--line)}
+.entry{flex-wrap:nowrap;gap:17px;padding:12px 0}
+.entry+.entry{border-top:1px solid #e1e3d8}
+.entry>a:first-child{flex:1;font-weight:670;color:var(--ink);text-decoration:none;min-width:160px}
+.entry>a:first-child:hover{text-decoration:underline}
+.entry p{flex:1.8;font-size:.9rem;color:var(--sub)}
+.entry .link{font-size:.85rem;font-weight:650}
+[hidden]{display:none!important}
+.summary{margin:12px 0}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:17px}.lead{max-width:none}h1 br{display:none}.routes{grid-template-columns:repeat(2,1fr)}.pick:last-child{grid-column:1/-1}.grid b{font-size:.88rem}}
+@media(max-width:625px){main{padding:10px 12px 24px}header{gap:9px}nav{gap:13px}.hero{margin:17px 0}.board{padding:16px}.routes{grid-template-columns:1fr;gap:10px}.pick{padding:14px}.pick svg{height:58px}.grid{grid-template-columns:13px repeat(17,minmax(0,1fr));gap:2px}.grid span{font-size:.56rem}.grid b{font-size:.68rem;border-radius:3px}.grid .blank{line-height:2}.tags button{font-size:.79rem;padding:7px 11px}input{width:100%}.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.entry p{grid-column:1/-1;grid-row:2}.entry>a:first-child{min-width:0}.group .rows{padding:0 12px}.brand{font-size:.67rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Lean Peaches &nbsp; / &nbsp; Workshop 50</div><nav><a href="../index.html">All experiments</a><a href="MAP.md">Study map</a><a href="REPLAY.md">Replay</a></nav></header>
+<div class="hero">
+<div><div class="label">Fixed-width reports · 43 experiments</div>
+<h1>The warning<br> bit lab</h1>
+<p class="lead">You have to name every group of up to <i>k</i> changed runs. When does adding one word for “too many” cost everyone an extra bit?</p>
+<p><a href="../warning-bit/index.html">Try the original experiment →</a></p></div>
+<div class="board"><div class="label">Two counters · one row apart</div>
+<h2 style="margin-top:8px">Can you trust sixteen agreements?</h2>
+<p>Allow 17 swaps. Read only whether each count is odd (1) or even (0). A starts at row 1, B at row 2.</p>
+<div id="line" class="grid" aria-hidden="true"></div>
+<div class="bar"><button id="toggle" aria-expanded="false">Read the seventeenth</button><a href="work/claim-window-exact-period/index.html">Try another meter →</a></div>
+<p id="outcome" aria-live="polite">Both counters read zero sixteen times. One more reading is still available.</p></div></div>
+<div class="routes">
+<a class="pick" href="work/claim-window-fourteen/index.html">
+<svg viewBox="0 0 310 74" aria-hidden="true"><rect width="310" height="74" rx="11" fill="#e2ede0"/><path d="M22 38H284" stroke="#417667" stroke-width="2"/><circle cx="26" cy="38" r="7" fill="#215c4e"/><circle cx="69" cy="38" r="7" fill="#215c4e"/><circle cx="112" cy="38" r="7" fill="#215c4e"/><circle cx="155" cy="38" r="20" fill="#ffb67e"/><circle cx="198" cy="38" r="7" fill="#215c4e"/><circle cx="241" cy="38" r="7" fill="#215c4e"/><circle cx="284" cy="38" r="7" fill="#215c4e"/><text x="155" y="44" text-anchor="middle" font-family="Georgia" font-size="19" fill="#58240e">29</text></svg>
+<h3>Only twenty-nine</h3><p>At fourteen swaps, prove no larger row ever needs another bit.</p><strong>Check the unbounded result →</strong></a>
+<a class="pick" href="work/claim-window-finite-bases/index.html">
+<svg viewBox="0 0 310 74" aria-hidden="true"><rect width="310" height="74" rx="11" fill="#123e37"/><rect x="17" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="31" y="35" text-anchor="middle" font-size="13" fill="#143c34">2</text><text x="31" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="52" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="66" y="35" text-anchor="middle" font-size="13" fill="#143c34">17</text><text x="66" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="87" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="101" y="35" text-anchor="middle" font-size="13" fill="#143c34">19</text><text x="101" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="122" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="136" y="35" text-anchor="middle" font-size="13" fill="#143c34">29</text><text x="136" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="157" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="171" y="35" text-anchor="middle" font-size="13" fill="#143c34">37</text><text x="171" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="192" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="206" y="35" text-anchor="middle" font-size="13" fill="#143c34">43</text><text x="206" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="227" y="13" width="28" height="48" rx="6" fill="#bee1c9"/><text x="241" y="35" text-anchor="middle" font-size="13" fill="#143c34">113</text><text x="241" y="52" text-anchor="middle" font-size="14" fill="#143c34">✓</text><rect x="262" y="13" width="28" height="48" rx="6" fill="#ffbf89"/><text x="276" y="35" text-anchor="middle" font-size="13" fill="#143c34">67</text><text x="276" y="52" text-anchor="middle" font-size="14" fill="#143c34">?</text></svg>
+<h3>Seven meters</h3><p>Agree on every digit you ask for. Change the base and catch the mistake.</p><strong>Uncover meter eight →</strong></a>
+<a class="pick" href="work/room-a-stripes/again.html">
+<svg viewBox="0 0 310 74" aria-hidden="true"><rect width="310" height="74" rx="11" fill="#f4e3ce"/><g fill="none" stroke="#276752" stroke-width="2"><path d="M25 37H72L113 16H180L225 35H285M72 37L113 58H179L225 35"/></g><g fill="#276752"><circle cx="25" cy="37" r="6"/><circle cx="112" cy="16" r="6"/><circle cx="112" cy="58" r="6"/><circle cx="225" cy="35" r="6"/></g><circle cx="272" cy="35" r="19" fill="#ffb17c"/><text x="272" y="41" text-anchor="middle" font-family="Georgia" font-size="18" fill="#633111">72</text></svg>
+<h3>Back to 138</h3><p>Follow one binary address from a split at depth nine to a loss at 72.</p><strong>Explore the two stripes →</strong></a>
+</div>
+<div class="caption"><div><h2>Choose a question</h2><p id="count" aria-live="polite">43 experiments and two proof guides</p></div><input id="find" type="search" placeholder="Search the lab" aria-label="Search titles and questions"></div>
+<div class="tags"><button data-g="-1" aria-pressed="true">Everything</button><button data-g="0" aria-pressed="false">Hits</button><button data-g="1" aria-pressed="false">Measurements</button><button data-g="2" aria-pressed="false">Bounds</button><button data-g="3" aria-pressed="false">Stripes</button></div>
+<section class="group" id="track0"><h3>Where does the extra bit appear?</h3><div class="rows"><div class="entry"><a href="work/claim-window-ten/index.html">Ten swaps</a><p>Why 21 is the only run count that needs another bit.</p><a class="link" href="work/claim-window-ten/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-eleven/README.md">Eleven swaps</a><p>How a divisor bound cuts an infinite search to 173 candidates.</p><a class="link" href="work/claim-window-eleven/MAP.md">Proof map ↗</a></div>
+<div class="entry"><a href="work/claim-window-twelve/index.html">Twelve swaps</a><p>Why 25 is the only hit.</p><a class="link" href="work/claim-window-twelve/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-thirteen/index.html">Thirteen swaps</a><p>How far to read to isolate 27.</p><a class="link" href="work/claim-window-thirteen/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-fourteen/index.html">Fourteen swaps</a><p>A proof for every run count. The sole hit is 29.</p><a class="link" href="work/claim-window-fourteen/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-center/index.html">After halfway</a><p>A gap after the first hit, for every positive allowance.</p><a class="link" href="work/claim-window-center/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-odd-blocks/index.html">Four times the LCM</a><p>A sharp bound and finite search for each odd allowance from three up.</p><a class="link" href="work/claim-window-odd-blocks/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-binary/index.html">Whole branches</a><p>Skip impossible rows without jumping past a hit.</p><a class="link" href="work/claim-window-binary/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-narrow/index.html">The narrow search</a><p>Why stopping at six trailing zeroes would miss row 23.</p><a class="link" href="work/claim-window-narrow/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-ladders/index.html">Eighteen ladders</a><p>A bound on the number of hits through a given row.</p><a class="link" href="work/claim-window-ladders/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-finite/index.html">The last bell</a><p>Exactly which allowances have a last hit?</p><a class="link" href="work/claim-window-finite/README.md">Guide ↗</a></div></div></section>
+<section class="group" id="track1"><h3>What can the receiver recover?</h3><div class="rows"><div class="entry"><a href="work/claim-window-exact-period/index.html">When does a shift disappear?</a><p>Find the least repeating shift for any meter and test the seventeenth reading.</p><a class="link" href="work/claim-window-exact-period/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-finite-bases/index.html">Seven meters</a><p>Match every chosen base. Then turn on base 67.</p><a class="link" href="work/claim-window-finite-bases/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-nineteen/index.html">One digit further</a><p>Two consistent histories that no single natural row can realize.</p><a class="link" href="work/claim-window-nineteen/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-collision-limit/index.html">Seven questions</a><p>How many questions to find a threshold? How many answers must you keep?</p><a class="link" href="work/claim-window-collision-limit/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-prime-band/index.html">How small is no?</a><p>Follow two possible endings until one disappears, then both.</p><a class="link" href="work/claim-window-prime-band/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-sixteen/index.html">Four bits to remember</a><p>A present count can hide sixteen futures.</p><a class="link" href="work/claim-window-sixteen/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-two-readings/index.html">Two readings and a missing bit</a><p>Find the first digit at which a straight-line prediction breaks.</p><a class="link" href="work/claim-window-two-readings/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-cover/index.html">Six endings, 167 futures</a><p>Distinguish possible continuations of the same reading.</p><a class="link" href="work/claim-window-cover/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-stable/index.html">One more bit</a><p>When does a sharper meter need more memory?</p><a class="link" href="work/claim-window-stable/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-settling/index.html">The two futures of 378</a><p>Keep the reading fixed or follow the exceptional path.</p><a class="link" href="work/claim-window-settling/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-live/index.html">One bit, four ways</a><p>Change who gets a bit and when they receive it.</p><a class="link" href="work/claim-window-live/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-delay/index.html">Three clocks</a><p>Compare the information carried by three remainders.</p><a class="link" href="work/claim-window-delay/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-amp/index.html">The other count</a><p>Use neighboring rows to tell two possible counts apart.</p><a class="link" href="work/claim-window-amp/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-growing/index.html">Move one bit</a><p>Trade one leading digit for a trailing one and test the result.</p><a class="link" href="work/claim-window-growing/README.md">Guide ↗</a></div></div></section>
+<section class="group" id="track2"><h3>How far do the bounds reach?</h3><div class="rows"><div class="entry"><a href="work/claim-window-shorter/index.html">One per root</a><p>A common checked range through allowance 64 and ceilings on later hits.</p><a class="link" href="work/claim-window-shorter/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-tilt/index.html">Sixty-four ones</a><p>At sixteen swaps, check a range extending to 33,554,432 binary places.</p><a class="link" href="work/claim-window-tilt/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-even-roots/index.html">The thirty-third digit</a><p>Where a run of ones ends at allowances 18 and 20.</p><a class="link" href="work/claim-window-even-roots/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-scale/index.html">Hidden zeros</a><p>How scaling changes the available precision.</p><a class="link" href="work/claim-window-scale/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-address/index.html">One digit later</a><p>How the address of a root affects the required precision.</p><a class="link" href="work/claim-window-address/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-slots/index.html">Seventeen slots</a><p>Why each sufficiently late hit needs its own binary root.</p><a class="link" href="work/claim-window-slots/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-roots/index.html">The missing pair</a><p>At allowance 46, why two missing roots matter.</p><a class="link" href="work/claim-window-roots/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-witness/index.html">The long pause</a><p>Long strings of trailing zeroes can constrain later rows.</p><a class="link" href="work/claim-window-witness/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-crossover/README.md">From roots to hits</a><p>Join the stripe proofs to bounds on the number of late hits.</p><a class="link" href="work/claim-window-crossover/MAP.md">Proof map ↗</a></div>
+<div class="entry"><a href="work/claim-window-missing-words/index.html">44 for the wrong reason</a><p>How two different root addresses acquire the same label.</p><a class="link" href="work/claim-window-missing-words/README.md">Guide ↗</a></div>
+<div class="entry"><a href="work/claim-window-derivative/index.html">The missing 42</a><p>Count the roots behind a changing number of matches.</p><a class="link" href="work/claim-window-derivative/README.md">Guide ↗</a></div></div></section>
+<section class="group" id="track3"><h3>Where do binary roots disappear?</h3><div class="rows"><div class="entry"><a href="work/room-a-stripes/again.html">Back to 138</a><p>All valid depths at one address, including a loss at depth 72.</p><a class="link" href="work/room-a-stripes/AGAIN.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/frontier.html">Four endings left</a><p>A later split can change a previously separated pair.</p><a class="link" href="work/room-a-stripes/FOUR-LEFT.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/after.html">Where the mirror breaks</a><p>Compare the fates of 187 and 462.</p><a class="link" href="work/room-a-stripes/AFTER.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/paired.html">Find the other stripe</a><p>Reflection pairs two families of endings.</p><a class="link" href="work/room-a-stripes/REFLECTION.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/trails.html">Nine surprises</a><p>Trace the original predictions and the losses that occurred later.</p><a class="link" href="work/room-a-stripes/RUNS.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/two-trees.html">Compare two trees</a><p>Why the first difference and the first loss can be at different depths.</p><a class="link" href="work/room-a-stripes/FORK.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/stripes.html">The two stripes</a><p>Explore the binary endings that predict a missing pair.</p><a class="link" href="work/room-a-stripes/FREQUENCY.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/phase.html">Every root is simple</a><p>Inspect why a repeated root is impossible for the cleared count.</p><a class="link" href="work/room-a-stripes/SIMPLE.md">Guide ↗</a></div>
+<div class="entry"><a href="work/room-a-stripes/inspect.html">Four missing places</a><p>Open the binary root census and inspect the proof.</p><a class="link" href="work/room-a-stripes/README.md">Guide ↗</a></div></div></section>
+<p class="summary">The exact list for every allowance remains open. See <a href="README.md">which results hold for every row</a> and which stop at a finite bound.</p>
+<footer><span>Christopher D. Pang with Hearthline · 23 December 2026</span><a href="../index.html">Back to Lean PEACHES</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let shown=false,filter=-1;
+function row(n){let s=1,t=1;for(let i=1;i<=17;i++){t=t*(n+1-i)/i;s+=t}return s%2}
+function draw(){
+ let r='';
+ for(let j=0;j<3;j++){
+  r+='<span>'+['','A','B'][j]+'</span>';
+  for(let i=0;i<17;i++){
+   if(!j)r+='<span>'+(i+1)+'</span>';
+   else r+=i===16&&!shown?'<b class="blank">?</b>':'<b class="'+(i===16?'diff':'')+'">'+row(i+j)+'</b>'
+  }
+ }
+ $('line').innerHTML=r;
+ $('toggle').setAttribute('aria-expanded',String(shown));
+ $('toggle').textContent=shown?'Cover it again':'Read the seventeenth';
+ $('outcome').textContent=shown?'Reading 17 gives A = 0 and B = 1. At this allowance, seventeen consecutive matches would have guaranteed agreement forever.':'Both counters read zero sixteen times. One more reading is still available.'
+}
+$('toggle').onclick=()=>{shown=!shown;draw()};draw();
+function apply(){
+ let seen=0;const q=$('find').value.toLowerCase().trim();
+ document.querySelectorAll('.group').forEach((s,i)=>{
+  let sub=0;
+  for(const r of s.querySelectorAll('.entry')){
+    r.hidden=(filter!==-1&&filter!==i)||!r.textContent.toLowerCase().includes(q);
+    if(!r.hidden)sub++;
+  }
+  s.hidden=!sub;seen+=sub;
+ });
+ $('count').textContent=seen===45?'43 experiments and two proof guides':seen?seen+(seen===1?' result':' results'):'No matches. Clear the search or choose Everything.';
+ for(const b of document.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',String(+b.dataset.g===filter))
+}
+for(const b of document.querySelectorAll('[data-g]'))b.onclick=()=>{filter=+b.dataset.g;apply()};
+$('find').oninput=apply;
+</script></body></html>

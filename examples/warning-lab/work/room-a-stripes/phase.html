@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every root is simple · CLEAN PEACHES</title>
+<style>
+:root{--bg:#f8f5ec;--paper:#fffef9;--fg:#123d36;--sage:#45685e;--line:#cbd7ca;--green:#176050;--mint:#e4efe6;--rust:#933e18;--hot:#ffc38e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:22px clamp(16px,3vw,34px) 35px}
+header,nav,.bar,.tabs,.scale,.legend,.step,.counts,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,.step,footer{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:4px}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:.12em;font-weight:800;font-size:.78rem}
+.brand i{display:inline-block;width:24px;height:22px;background:#f4a36a;border-radius:43% 55% 53% 58%;position:relative;transform:rotate(-13deg)}
+.brand i:before{content:'';position:absolute;width:12px;height:7px;left:14px;top:-6px;border-radius:10px 0;background:var(--green)}
+h1,h2,p,h3{margin:0}
+h1{font:500 clamp(2.2rem,4.8vw,3.7rem)/1.08 Georgia,serif;margin:24px 0 10px;letter-spacing:-.03em}
+h2{font:500 clamp(1.28rem,2.7vw,1.55rem)/1.25 Georgia,serif}
+h3{font-size:1.04rem}
+.small,footer,nav,.legend{font-size:.88rem;color:var(--sage)}
+.intro{max-width:76ch}
+.bar{margin:20px 0 16px;padding:15px 20px;background:var(--fg);color:white;border-radius:15px}
+.scale{flex:1 1 300px}
+.scale label{display:inline-block;font-size:.93rem}
+output{font:600 1.4rem system-ui;color:var(--hot);min-width:1.6em}
+input{flex:1;min-width:70px;accent-color:var(--hot);cursor:pointer;margin:0}
+button{cursor:pointer;color:var(--fg);border:1px solid var(--line);border-radius:40px;min-height:34px;min-width:34px;font:600 .92rem system-ui;background:var(--paper);padding:4px 10px}
+button:hover{border-color:var(--green);background:var(--mint)}
+button[aria-pressed=true]{background:var(--green);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #e98340;outline-offset:3px}
+.tabs{gap:6px}
+.bar button{color:white;background:transparent;border-color:#739288}
+.bar button[aria-pressed=true]{background:var(--hot);color:var(--fg);border-color:var(--hot)}
+.bar button:hover{border-color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(330px,1fr);gap:16px}
+section{padding:clamp(14px,2.2vw,25px);border:1px solid var(--line);border-radius:16px;background:var(--paper);min-width:0}
+section>p{margin:8px 0}
+#plot{display:block;width:100%;margin:3px 0 7px}
+#plot text{font-family:system-ui,sans-serif;fill:var(--sage);font-size:14px}
+#plot .num{font-size:14px;fill:var(--green);font-weight:750;paint-order:stroke;stroke:#fffef9;stroke-width:3px;pointer-events:none}
+#plot .dot{cursor:pointer}
+#plot .dot:hover .core{stroke:#df6b28;stroke-width:4}
+.legend{gap:6px 16px;justify-content:center}
+.legend i{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:5px}
+.solid{background:var(--green)}
+.hollow{border:2px solid var(--green)}
+.single{background:#df6b28}
+#choice{margin:14px 0}
+#coor{font-size:1.1rem;overflow-wrap:anywhere}
+.calc{background:var(--mint);border-radius:12px;padding:12px 15px;margin-top:12px;font-size:.92rem}
+.calc .step{padding:4px 0}
+.calc .step+ .step{border-top:1px solid #cadaCE}
+.calc b{font-family:ui-monospace,Consolas,monospace;font-size:1rem}
+#total{color:var(--rust)}
+#interpret{margin:13px 0}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:.78rem;background:#ffebd7;color:var(--rust);font-weight:600}
+.counts{align-items:stretch;margin-top:16px;gap:16px}
+.counts section{flex:1 1 330px}
+strong.value{font:500 2.1rem Georgia,serif;display:block;color:var(--green);min-width:1.4em;text-align:right}
+.counts .step{align-items:baseline}
+details{border-block:1px solid var(--line);padding:12px 0;margin-top:18px}
+summary{cursor:pointer;font-weight:650}
+details p{margin:10px 0;max-width:86ch}
+footer{margin-top:19px}
+[hidden]{display:none!important}
+@media(max-width:825px){.grid{grid-template-columns:1fr}.scale{flex:1 1 100%}.legend{font-size:.78rem}#plot text,#plot .num{font-size:18px}.bar{padding:13px}}
+@media(max-width:470px){.step{gap:5px}.legend{gap:3px 7px}.calc{padding:10px}.scale{gap:8px}button{padding:4px 8px}.small{font-size:.85rem}#plot text,#plot .num{font-size:21px}.step h2{max-width:80%}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><i></i>CLEAN PEACHES</span><nav><a href="inspect.html">Four missing places</a> · Room A</nav></header>
+<h1>Every root is simple</h1>
+<p class="intro">Could two roots be hiding in the same place? For the cleared binomial sum, each pair has its own turn number. Together they account for the entire degree.</p>
+<div class="bar"><div class="scale"><label for="k">Swap allowance</label><output id="number" for="k">14</output><input type="range" id="k" min="1" max="17" value="14" step="1"></div>
+<div class="tabs" id="presets"><span>Try</span><button>3</button><button>8</button><button>14</button><button>17</button></div></div>
+<div class="grid">
+<section>
+<div class="step"><h2>Complex roots</h2><span class="badge">Numerical plot</span></div>
+<p class="small">Select a dot or a numbered pair. The dashed line connects mirror images across the real axis.</p>
+<svg viewBox="0 0 540 380" id="plot" role="img" aria-label="Approximate complex roots and their conjugates"></svg>
+<div class="legend"><span><i class="solid"></i>Upper</span><span><i class="hollow"></i>Conjugate</span><span><i class="single"></i>Real root for odd k</span></div>
+</section>
+<section>
+<h2>Read the turn number</h2>
+<div class="tabs" id="choice" aria-label="Root pair"></div>
+<div aria-live="polite">
+<h3 id="title"></h3>
+<p id="coor"></p>
+<div class="calc" id="bill">
+<div class="step"><span>Angles of the factors</span><b id="factors"></b></div>
+<div class="step"><span>Angle of the integral</span><b id="integral"></b></div>
+<div class="step"><span>Exponential correction</span><b id="correction"></b></div>
+<div class="step"><span>Total turns</span><b id="total"></b></div>
+</div>
+<p id="interpret"></p>
+</div>
+<p class="small">One full turn is 2π radians. Keeping all the turns distinguishes roots that would look identical if we kept only a final direction.</p>
+</section>
+</div>
+<div class="counts">
+<section><div class="step"><h2>Distinct complex roots</h2><strong id="complex" class="value"></strong></div><p id="explain"></p><p class="small">The Lean proof works for every allowance. No root can repeat, even when we change the number system to the binary integers.</p></section>
+<section><div class="step"><h2>Distinct binary roots</h2><strong id="binary" class="value"></strong></div><p id="words"></p><p class="small">A polynomial can have fewer roots in the binary integers. These counts come from exact integer readings. A surviving address need not contain an actual hit.</p></section>
+</div>
+<details>
+<summary>How the proof earns one root per turn</summary>
+<p>Start with Fₖ(z) = k! times the sum of the binomial coefficients from 0 through k. Form the remainder C(z) = 1 − Fₖ(z) / (k! · 2ᶻ). To find a root we need C(z) to have length one and angle equal to a whole number of turns.</p>
+<p>There is a region where we can track the full angle continuously. At the bottom the length is too small, and at the top it is too large. The left side has too many turns for each target and the right side has too few. The square crossing theorem gives a point meeting both conditions together.</p>
+<p>The upper roots have distinct turn numbers. Conjugation gives an equally large lower set. For odd k, −1 provides the remaining root. The degree leaves no room for another copy of any root.</p>
+<p>The plot uses approximate polynomial roots and numerical integration. Values are rounded independently. The proofs use exact identities and inequalities, with no plotted coordinates as inputs.</p>
+<p><a href="SIMPLE.md">Proof in words</a> · <a href="ROOT-LAW.md">Binary count rule</a> · <a href="PhaseCount.lean">Complex proof in Lean</a> · <a href="AlwaysSimple.lean">Transfer</a> · <a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md">Checks</a></p>
+</details>
+<footer><span>CLEAN PEACHES &nbsp;·&nbsp; 22 December 2026</span><span>Local, offline examples · k = 1 to 17</span></footer>
+<noscript>Enable JavaScript to select examples.</noscript>
+</main>
+<script>
+'use strict'
+const demo=[{"k":1,"p":[],"raw":1,"roots":1,"q":1},{"k":2,"p":[[1,-0.5,1.322875656,1.115026728,0.030910004,0.145936732]],"raw":2,"roots":2,"q":1},{"k":3,"p":[[1,0.5,2.397915762,1.217282688,0.047250103,0.264532792]],"raw":17,"roots":3,"q":7},{"k":4,"p":[[1,1.703007315,3.344357553,1.310824964,0.058117204,0.368942168],[2,-0.703007315,1.099875335,2.1052278,0.016108027,0.121335827]],"raw":8,"roots":4,"q":5},{"k":5,"p":[[1,3.020304057,4.199875715,1.3972936,0.066027449,0.463321049],[2,-0.020304057,2.117473219,2.2062584,0.027336587,0.233594987]],"raw":24,"roots":5,"q":11},{"k":6,"p":[[1,4.413239438,4.986552416,1.477989927,0.072115565,0.550105492],[2,0.86705838,3.081563796,2.303937179,0.03601416,0.339951339],[3,-0.780297818,0.987723056,3.098406144,0.01055729,0.108963435]],"raw":56,"roots":6,"q":19},{"k":7,"p":[[1,5.860918235,5.71873368,1.553893127,0.076984991,0.630878119],[2,1.884445165,3.995881661,2.397828951,0.042987924,0.440816874],[3,-0.2453634,1.946975648,3.195947773,0.018838298,0.21478607]],"raw":668,"roots":7,"q":35},{"k":8,"p":[[1,7.350574997,6.406367238,1.625744841,0.080991499,0.70673634],[2,2.994300813,4.865599971,2.488012972,0.048749313,0.536762285],[3,0.476790929,2.888365832,3.292887289,0.025750876,0.318638164],[4,-0.821666739,0.917057541,4.093446826,0.007720945,0.101167771]],"raw":128,"roots":8,"q":33},{"k":9,"p":[[1,8.873750899,7.056690533,1.694117951,0.084360624,0.778478575],[2,4.174264111,5.695834853,2.574741023,0.053610948,0.628351971],[3,1.325802785,3.805141656,3.388144637,0.03163022,0.419774856],[4,-0.373817796,1.829456119,4.187634381,0.014187193,0.201821574]],"raw":448,"roots":9,"q":47},{"k":10,"p":[[1,10.424504079,7.67516685,1.759464217,0.087243306,0.846707522],[2,5.409725229,6.491084019,2.658299313,0.057782796,0.716082109],[3,2.269225898,4.695143848,3.481253966,0.036703974,0.51795794],[4,0.244241046,2.743051575,4.282762707,0.019844709,0.302607415],[5,-0.847696252,0.867165229,5.089640325,0.006023435,0.09566376]],"raw":1280,"roots":10,"q":65},{"k":11,"p":[[1,11.998472862,8.266042063,1.822146668,0.089744908,0.911891576],[2,6.690523823,7.255175329,2.738963024,0.061411958,0.800374981],[3,3.286648061,5.558590688,3.572074368,0.041137128,0.613211496],[4,0.982193524,3.647649884,4.377563402,0.024837308,0.402400711],[5,-0.45783827,1.741991668,5.180890801,0.011281887,0.192172689]],"raw":69120,"roots":11,"q":97},{"k":12,"p":[[1,13.592343463,8.832694582,1.882461921,0.091941514,0.974403435],[2,8.009262842,7.991345006,2.816982552,0.064605049,0.881587601],[3,4.364126586,6.396628215,3.660610267,0.045051686,0.705661953],[4,1.8121234,4.537770005,4.471321344,0.02927546,0.500596804],[5,0.087861082,2.629150736,5.274011759,0.016030367,0.290042125],[6,-0.865717373,0.829420876,6.08659614,0.004903746,0.091499886]],"raw":3072,"roots":12,"q":95},{"k":13,"p":[[1,15.203527756,9.377865407,1.940655864,0.093889617,1.034545481],[2,9.360363169,8.70233603,2.892581037,0.067441529,0.960022566],[3,5.491613066,7.210723677,3.746931453,0.04853972,0.795471173],[4,2.715899076,5.411029282,4.563683488,0.033249358,0.596932847],[5,0.746129935,3.517492691,5.367711251,0.020330804,0.388042055],[6,-0.517533002,1.673495266,6.17530761,0.009308706,0.184616316]],"raw":8704,"roots":13,"q":115},{"k":14,"p":[[1,16.82995811,9.903815034,1.996934942,0.095632145,1.092567087],[2,10.739496185,9.390487176,2.965955869,0.069982018,1.035937887],[3,6.661578137,8.002406014,3.831135752,0.051672075,0.882807827],[4,3.680767644,6.266590994,4.654484949,0.036831583,0.691316532],[5,1.492608692,4.400000889,5.461161615,0.024236803,0.485398418],[6,-0.025399406,2.53681591,6.26647842,0.01337753,0.27985595],[7,-0.879009363,0.799509986,7.084085487,0.004114696,0.088200183]],"raw":15360,"roots":12,"q":147},{"k":15,"p":[[1,18.46995125,10.412433841,2.051474415,0.09720238,1.148676795],[2,12.143224742,10.057806724,3.037281431,0.07227368,1.109555111],[3,7.868207973,8.773154638,3.913330896,0.054504223,0.967835119],[4,4.697301544,7.104407032,4.743662028,0.040080526,0.783742555],[5,2.311184175,5.272877095,5.553893744,0.027798458,0.581692201],[6,0.572511229,3.408239932,6.358855629,0.017133903,0.375989531],[7,-0.562380914,1.617878262,7.17059236,0.00788841,0.178480771]],"raw":356096,"roots":15,"q":173},{"k":16,"p":[[1,20.12211476,10.905321799,2.104424545,0.098626565,1.20305111],[2,13.568766175,10.706031683,3.106712017,0.074353845,1.181065863],[3,9.106903965,9.524354516,3.993625548,0.057080289,1.050705837],[4,5.758280904,7.92483594,4.831207022,0.043043445,0.874250467],[5,3.190300909,6.134094062,5.645640038,0.031059725,0.676699762],[6,1.254591553,4.280071338,6.451566107,0.020601947,0.472168054],[7,-0.111693641,2.459967777,7.259944444,0.01143379,0.271378233],[8,-0.889264625,0.775003209,8.081965326,0.003531323,0.085496649]],"raw":32768,"roots":16,"q":177},{"k":17,"p":[[1,21.785280971,11.383847356,2.155915291,0.099925705,1.255840997],[2,15.013830331,11.336674978,3.174384549,0.076252495,1.250637044],[3,10.373955753,10.257281735,4.072124892,0.059435864,1.131560756],[4,6.858025732,8.728441752,4.917143577,0.045758915,0.962902492],[5,4.121259812,6.982627247,5.736249865,0.034058212,0.770308077],[6,2.006407934,5.14773558,6.54407774,0.023809125,0.567886865],[7,0.438700666,3.31502415,7.350950498,0.014755673,0.365706171],[8,-0.597461199,1.5714841,8.166541324,0.006821345,0.173362669]],"raw":131072,"roots":17,"q":207}];
+const el=id=>document.getElementById(id);
+let active=1;
+const svg=el('plot');
+function make(tag,attrs,parent=svg,text=''){
+ const obj=document.createElementNS(svg.namespaceURI,tag);
+ for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,String(v));
+ obj.textContent=text;parent.append(obj);return obj;
+}
+function plot(row){
+ svg.replaceChildren();
+ const right=Math.max(3,...row.p.map(p=>p[1]))+2;
+ const high=Math.max(2,...row.p.map(p=>p[2]))+1;
+ const scale=Math.min(455/(right+2.5),320/(2*high));
+ const X=x=>270+scale*(x-(right-2.5)/2),Y=y=>190-scale*y;
+ const stride=scale>42?1:scale>24?2:5;
+ const line=(x1,y1,x2,y2,stroke,more={})=>make('line',{x1,y1,x2,y2,stroke,...more});
+ const text=(x,y,t,anchor='middle',cls='')=>make('text',{x,y,'text-anchor':anchor,class:cls},svg,t);
+ for(let i=Math.ceil(-2/stride)*stride;i<=right;i+=stride){
+  line(X(i),16,X(i),355,'#dfe7df');
+  if(i>0)text(X(i),Y(0)+24,i);
+ }
+ for(let j=stride;j<=high;j+=stride){
+  for(const i of [j,-j]){
+   line(30,Y(i),510,Y(i),'#dfe7df');
+   text(X(0)-28,Y(i)+5,String(i),'end');
+  }
+ }
+ line(25,Y(0),511,Y(0),'#78978c',{'stroke-width':1.2});
+ line(X(0),13,X(0),358,'#78978c',{'stroke-width':1.2});
+ text(515,Y(0)-9,'Re','end');
+ text(X(0)+12,22,'Im','start');
+ function dot(j,x,y,fill,stroke){
+  const g=make('g',{class:'dot','data-pair':j});
+  make('title',{},g,j?'Pair '+j:'Real root −1');
+  if(j===active)make('circle',{cx:X(x),cy:Y(y),r:13,fill:'#ffd4a1'},g);
+  make('circle',{cx:X(x),cy:Y(y),r:6.2,fill,stroke,'stroke-width':2.6,class:'core'},g);
+  make('circle',{cx:X(x),cy:Y(y),r:13,fill:'transparent'},g);
+  g.onclick=()=>choose(j);
+ }
+ for(const [j,x,y] of row.p){
+  line(X(x),Y(y),X(x),Y(-y),j===active?'#ad4a19':'#90ab9d',{'stroke-width':j===active?2:1,'stroke-dasharray':'4 4'});
+  dot(j,x,y,'#176050','#176050');dot(j,x,-y,'#fffef9','#176050');
+  text(X(x)+15,Y(y)+5,j,'start','num');
+ }
+ if(row.k%2)dot(0,-1,0,'#df6b28','#a94716');
+}
+function choose(j){
+ active=j;
+ const r=demo[+el('k').value-1],k=r.k;
+ el('number').value=k;
+ el('choice').replaceChildren();
+ const add=(id,label)=>{
+  const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(id===j));
+  b.onclick=()=>{choose(id);el('choice').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+  el('choice').append(b);
+ };
+ r.p.forEach(p=>add(p[0],p[0]));
+ if(k%2)add(0,'−1');
+ el('bill').hidden=!j;
+ if(j){
+  const [,x,y,a,b,c]=r.p[j-1];
+  el('title').textContent='Pair '+j+' of '+r.p.length;
+  el('coor').textContent=x.toFixed(4)+' ± '+y.toFixed(4)+'i';
+  el('factors').textContent=a.toFixed(5);el('integral').textContent='+ '+b.toFixed(5);
+  el('correction').textContent='− '+c.toFixed(5);el('total').textContent='≈ '+j;
+  el('interpret').textContent='At the upper dot the total reaches '+j+(j===1?' full turn.':' full turns.')+' The lower dot has the same real part and the opposite imaginary part.';
+ }else{
+  el('title').textContent='The real root';el('coor').textContent='−1';
+  el('interpret').textContent='At −1 the binomial coefficients alternate between 1 and −1. For odd k there are an even number of terms. They cancel in pairs.';
+ }
+ el('complex').textContent=k;el('binary').textContent=r.roots;
+ el('explain').textContent=(k===1?'No conjugate pairs':r.p.length+' above the axis and '+r.p.length+' below')+(k%2?', plus the real root at −1.':'.');
+ el('words').textContent='From '+r.raw.toLocaleString('en-US')+' successful '+(2*r.q)+'-bit '+(r.raw===1?'input':'inputs')+', keep only '+r.q+' low '+(r.q===1?'bit':'bits')+'. That leaves '+r.roots+(r.roots===1?' address.':' distinct addresses.');
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===k)));
+ plot(r);
+}
+function pick(){choose(+el('k').value===1?0:1)}
+el('k').oninput=pick;
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{el('k').value=b.textContent;pick()});
+pick();
+</script></body></html>

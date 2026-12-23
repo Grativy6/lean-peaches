@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven meters · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+body{background:#faf6ea}
+header{padding:2px 0 13px}
+header button{border-radius:22px}
+.intro{margin:22px 0}
+.intro p{max-width:496px}
+h1{font-size:clamp(2.6rem,5.2vw,4.2rem);letter-spacing:-.05em}
+h2{font-size:1.85rem}
+h3{font-size:1.45rem}
+h2+p,h3+p,p+p{margin-top:8px}
+.label{color:var(--sub)}
+.earth{color:#984620;margin:0 0 6px}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:15px}
+.panel{background:#fffef9;border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.dark{background:#103e37;border-color:#103e37;color:#fffef6}
+.dark .small,.dark .label{color:#cee6db}
+.dark h2{margin-top:10px}
+.bar{height:1px;margin:16px 0;background:var(--line)}
+.dark .bar{background:#ffffff38}
+.small{font-size:.845rem}
+.med{font-size:.925rem}
+.big{font:400 2.35rem/1.12 Georgia,serif;letter-spacing:-.025em}
+.peach,.dark .big{color:#ffc18a}
+input{accent-color:var(--pine);min-width:0}
+input[type=range]{flex:1;width:100%}
+select,button{min-height:36px}
+button.primary[aria-pressed=true]{background:var(--pine)}
+button.pale{background:#ffd0a6;color:#632a0c;border-color:#ffc998}
+button.pale:hover{background:#ffbd80}
+.fill{flex:1}
+.wide{width:100%}
+.num{font:600 .86rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.readout{display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:space-between;align-items:center;border-radius:12px;padding:10px 13px;background:#f2eee2;margin:14px 0 11px}
+.coin{padding:3px 9px;border-radius:12px;background:#e1efe0;color:#175645;font-weight:700;font-size:.8rem}
+.control{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.control button{padding:5px 11px}
+.chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chips button{padding:5px;min-width:40px;flex:1}
+.stats{display:flex;align-items:stretch;gap:14px;margin:14px 0}
+.stats>div{flex:1;min-width:0;padding-left:10px;border-left:2px solid #aecbb9}
+.stats .big{font-size:1.95rem}
+.meterButtons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
+.meterButtons button{background:#e7efe3;border-color:#c1d3bc;color:#134939;padding:11px 2px;border-radius:12px;min-width:0}
+.meterButtons button:hover{border-color:#5e947d}
+.meterButtons button[aria-pressed=true]{background:var(--pine);color:white}
+.meterButtons span{display:block;line-height:1.25}
+.meterButtons .base{font:500 1.8rem/1.2 Georgia,serif}
+.tick{font-size:.74rem;margin-top:4px}
+.subhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:17px 0 8px}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.strip span{text-align:center;border-radius:5px;position:relative;padding:5px 0;font-size:.82rem}
+.y{background:#d6ebd7;color:#125043}
+.unread{background:#f0eee7;color:#a9a69d}
+.latest{background:#ffcca3;color:#713513;box-shadow:inset 0 0 0 1px #e2935e}
+.gap{margin:12px 0}
+.legend{gap:7px 14px;margin:9px 0}
+.note{background:#ecf2e7;border:1px solid #d4e4ce;padding:12px 14px;border-radius:11px}
+.note strong{font-weight:680}
+.accent{background:#f9eada;border-color:#f1d3b3}
+#compare{min-height:42px}
+.swatch{display:inline-block;background:#c5e5cb;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.swatch.last{background:#ffb67d}
+.swatch.blank{background:#e6e3da}
+.swatch.white{background:#c1e9ce}
+.swatch.orange{background:#ffbc8b}
+.dark p{font-size:.935rem}
+.dark button{min-height:41px}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:13px 0}
+.nums span{font-size:.8rem;line-height:1.35;background:#ffffff14;color:#aac8bd;text-align:center;min-width:0;padding:4px 0;border-radius:4px}
+.nums .available{color:#154938;background:#c1e9ce;font-weight:650}
+.nums .wanted{color:#783617;background:#ffbc8b;font-weight:750;outline:2px solid white}
+.info{margin-top:13px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:680}
+details p{margin-top:10px}
+pre{max-height:265px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f0eee4;font:13px/1.47 ui-monospace,Consolas,monospace;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.cards section{border:1px solid var(--line);background:#f1f1e5;padding:12px;min-width:0;border-radius:11px;overflow-wrap:anywhere}
+.cards .num{min-height:34px;margin:6px 0 9px;display:block}
+.cards h3{margin:7px 0}
+.status{font-weight:670;color:var(--sub)}
+.status.ok{color:#11634e}
+.status.bad{color:#9d361b}
+.plates{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0}
+.plates button{padding:7px 0;border-width:1px;font-size:.84rem;border-color:#d3d7c9}
+.plates button.pick{outline:2px solid var(--pine);outline-offset:1px}
+.plates button.live{background:#d1ead5;color:#174e40}
+.plates button.lost{background:#f6e1d3;color:#933d1b}
+#rule{font-size:1.68rem}
+footer{border-top:1px solid var(--line);font-size:.82rem;color:var(--sub);margin:20px 0;padding-top:12px}
+.dark strong{color:#ffcd9f}
+.long{overflow-wrap:anywhere}
+@media(max-width:935px){main{max-width:740px;padding:12px 15px}.layout{grid-template-columns:100%}.intro p{max-width:100%}header{gap:10px}.intro{gap:12px}.panel{padding:16px}.nums{grid-template-columns:repeat(14,minmax(0,1fr))}}
+@media(max-width:590px){main{padding:8px 10px 24px}nav{width:100%;gap:5px}nav button{flex:1;padding:6px 4px;font-size:.8rem}.brand,.label{font-size:.67rem}.panel,details{padding:14px}.intro{margin:14px 2px}.strip{grid-template-columns:repeat(7,1fr);gap:3px}.strip span{padding:3px 0}.chips button{min-width:28px}.meterButtons{gap:4px}.meterButtons .base{font-size:1.19rem}.tick{font-size:.62rem}.meterButtons button{padding:10px 0;border-radius:8px}.legend{gap:5px 9px;font-size:.74rem}.control{gap:6px}.stats>div{padding-left:6px}.stats{gap:8px}.stats .big{font-size:1.65rem}.cards{gap:7px}.cards section{padding:10px}.cards h3{font-size:1.21rem}.cards .num{font-size:.74rem}.nums{grid-template-columns:repeat(10,minmax(0,1fr))}.plates{grid-template-columns:repeat(7,1fr)}.subhead{gap:5px}.subhead h3{font-size:1.28rem}select{max-width:100%}#depth{order:5;flex:1 0 100%}.big{font-size:2rem}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div><nav aria-label="Experiments">
+<button data-page="meters" aria-pressed="true">Seven meters</button><button data-page="bit" aria-pressed="false">One more bit</button><button data-page="quiet" aria-pressed="false">A quiet digit</button>
+</nav></header>
+<section id="meters">
+<div class="intro"><div><div class="label earth">The warning bit &nbsp; / &nbsp; A test for the observer</div><h1>Seven meters</h1></div><p>Count the possible groups of swapped runs. A power of two fills the record exactly. If seven meters agree with a proposed power, how many more digits would settle it?</p></div>
+<div class="layout">
+<div class="panel">
+<div class="row"><span class="label">Swap allowance</span><div id="limits" class="chips"></div></div>
+<div class="readout" aria-live="polite"><div><span class="label">Target &nbsp; </span><span id="power" class="big"></span></div><span class="coin" id="score"></span><div><span class="small">Row &nbsp; </span><b id="row" class="num"></b></div></div>
+<div class="control"><label class="small" for="depth">Digits per meter</label>
+<button class="tight" id="less" aria-label="One fewer digit">−</button><input id="depth" type="range" min="1" max="42" value="7"><button id="more" aria-label="One more digit">+</button><button id="first">1</button><button id="last">42</button></div>
+<div id="metersList" class="meterButtons"></div>
+<div class="subhead"><h3 id="watch"></h3><span class="small">Lowest digit first · decimal labels</span></div>
+<div class="strip" id="strip"></div>
+<div class="legend small"><span><i class="swatch"></i>Agrees</span><span><i class="swatch last"></i>Last read</span><span><i class="swatch blank"></i>Outside this test</span></div>
+<p id="compare" class="med long"></p>
+<div class="note med info"><strong id="rowSize"></strong><p id="carryInfo"></p></div>
+<div class="control info"><button id="inspect" class="primary">Inspect this row</button><button id="save">Save readings</button></div>
+<div id="raw" hidden><pre id="receipt"></pre></div>
+</div>
+<aside class="panel dark">
+<div class="label">One new question</div><h2>Turn on meter eight</h2>
+<p>The first seven can keep agreeing at every finite precision. The row grows as you ask for more digits. Every earlier row ending stays intact.</p>
+<div class="bar"></div><div class="label">Base 67 · first digit</div>
+<div id="answer" class="big gap">Covered</div><button id="reveal" class="wide pale">Uncover base 67</button>
+<p id="why" class="info"></p>
+<div id="eighth" hidden>
+<div class="nums" id="spectrum"></div>
+<div class="legend small"><span><i class="swatch white"></i>Possible count</span><span><i class="swatch orange"></i>Target</span></div>
+</div>
+<div class="bar"></div><p class="small">Try changing the allowance. These seven targets are the first members of seven infinite families. Adding 5,544 to any displayed exponent repeats this disagreement.</p></aside>
+</div>
+<details><summary>Where does the moving row come from?</summary>
+<p>With n labeled runs and allowance k, the count S(n,k) is the sum of the binomial coefficients in row n through column k. If n &gt; k, a single overflow label costs one additional bit precisely when S(n,k) is a power of two.</p>
+<p>The target exponent is 2k + 4,032. We find a binary ending and one ending for the product of the six odd bases. We join them using the Chinese remainder theorem. Taking a larger representative of the same class gives us a row above the target. The count is bigger than 2ᵇ and agrees with 2ᵇ modulo 2ᵇ⁺¹. All higher powers of two would give zero there.</p>
+<p>This page carries enough information for 42 levels and recomputes each displayed count. Lean proves the unbounded construction. The finite panel must be fixed before the target is chosen. Fix the actual row instead, and enough digits will expose any unequal count.</p>
+</details>
+<details><summary>What if we choose a different set of bases?</summary>
+<p>For every k ≥ 2 and any fixed finite nonempty set of bases greater than one, some infinite arithmetic progression of impossible target powers passes all those count tests. Even a sequence that keeps every earlier row ending and every earlier count ending can be wrong about existence. The proof that such a progression always exists uses the earlier finiteness theorem. The displayed families have a separate explicit proof using base 67.</p>
+<p>For k = 0 and 1, checking every precision does settle the existence question in the candidate range b ≥ 2k. At k = 1 every such b occurs. At k = 0 only b = 0 occurs.</p>
+</details></section>
+<section id="bit" hidden>
+<div class="intro"><div><div class="label earth">Checking a supplied row</div><h1>One more bit</h1></div><p>Now the target is genuine. Two rows agree on every visible low digit, even if you follow them forward. Can one answer tell you which row actually fills the record?</p></div>
+<div class="layout"><div class="panel">
+<div class="control"><label>Swaps <select id="bk"></select></label><label>Base <select id="bp"><option>2</option><option>17</option><option>19</option></select></label><label>Extra digits <select id="bd"><option>0</option><option>1</option><option>2</option><option>7</option></select></label></div>
+<div class="readout"><span class="small" id="btarget"></span><b id="bwidth"></b></div>
+<div class="cards" id="both"></div><div class="control"><label for="forward">Rows ahead</label><input id="forward" type="range" min="0" max="42" value="0"><output id="offset" for="forward">0</output></div>
+<p id="agree" class="med note info"></p>
+<button id="carry" class="primary wide info">Reveal the carry at the original rows</button>
+</div><aside class="panel dark"><div class="label">A question about size</div><h2>Does the count spill past the visible digits?</h2><p>The target fits inside the meter. If the count matches the target there, only one thing is missing.</p><div class="bar"></div><div id="oneBit" class="big">?</div><p id="carryWhy"></p><div class="bar"></div><p class="small">One bit is necessary in the worst case for this equality check, when the observer sees only the low digits of the row and all its future counts. The experimenter can inspect the true inputs separately.</p></aside></div>
+<details><summary>Inspect the two inputs and the shift</summary><pre id="bdata"></pre>
+<p>Write M for the meter modulus. Move from n to n + k! × 2ᵇ⁺¹ × M. The cleared count is an integer polynomial. This shift preserves the count modulo M at every common forward offset. The carry refers to the starting rows, even while the slider shows later readings.</p></details>
+</section><section id="quiet" hidden>
+<div class="intro"><div><div class="label earth">One digit late</div><h1>A quiet digit</h1></div><p>The first row digit is fixed. The second count digit stays the same for every next row digit. At the third, does the meter recover its full range?</p></div>
+<div class="layout"><div class="panel">
+<label class="small">Allowance &nbsp; / &nbsp; base &nbsp; / &nbsp; starting row digit</label>
+<div class="control gap"><select id="where" aria-label="Address"></select><button id="linear">Try row 6</button></div>
+<div class="stats"><div><div class="label">Row choices</div><div class="big" id="tries"></div></div><div><div class="label">Second digits</div><div class="big">1</div></div><div><div class="label">Third digits</div><div class="big" id="seen"></div></div></div>
+<div class="label">Choose the next digit of the exponent</div>
+<div id="third" class="plates"></div>
+<div class="legend small"><span><i class="swatch"></i>Possible at depth 3</span><span><i class="swatch" style="background:#f6d5c3"></i>Fails at depth 3</span></div>
+<div class="note med"><div class="label">Proposed power</div><div class="big" id="qpower"></div><p id="found"></p></div>
+<p class="small info" id="exp"></p></div>
+<aside class="panel dark"><div class="label">Which shape came back?</div><h2 id="shape"></h2><div class="bar"></div><div class="big" id="rule"></div><p id="mechanism"></p><div class="bar"></div><p class="small">Put n = r + pt. Subtract the original count at r, remove the two factors of p and read the next digit. The displayed expression is this normalized digit modulo p.</p></aside></div>
+<details><summary>What happens beyond the third digit?</summary>
+<p>When the linear term survives and the quadratic term vanishes modulo the base, every later digit is reachable after the second check. The 818 example passes every count test in base 29. One base-37 digit rules it out. For the square cases, each deeper check reduces to membership in a translated and scaled set of squares. A single successful third digit need not continue forever.</p></details>
+</section>
+<footer>Claim Window &nbsp; / &nbsp; CLEAN PEACHES &nbsp; · &nbsp; 23 December 2026 &nbsp; · &nbsp; Offline reader<br>All three experiments keep the fixed-width labeled-run contract. The general classification of exact hits remains open.</footer>
+</main>
+<script>
+'use strict';
+const data=[{"k":14,"b":4060,"binary":"49039192137338987660593134384379169192133067415071823840222349678853563201442418814199904822743101528460003193436976713926211361404501908812007956919123083486295330717346020419169294763045785724175969494173341130275306275894581282173896293872915753966926198079664821475444024835035811463799025474723578688814312302302345213622244036875141704112280423341033588652410596790462309026019051852741626608206841318592510729963928265511866016067525603348510766115905353846439157912777253951972631582290164854742426277468394651163596789219034033600155881860558670685398094446285701774589846562769461726544113809797212468811239066225339059374774873005266197230428430782348790457852443772742217193176721469628416594551650220237970811281080366853120381829224544500911448557941424300287353868575561880528910989270537533701684398199313420614082257079631739284897328895736136280409059327600605122885647980337390634435925027167208052335487635031836419927644681154391337520770351710250878357211926789548583486093649832355465129815008331820616743423114896729455757204854584595555222457578813257820785266085729419223350903079336257506664703168007183233038322690818150386394656482522051976515518861222697213754061485737118006686293754447636488","q":"93140380353595018814281504074012026557452253891870461384843961833340904142114587533411872194319312089836210161437275243047785218902106240067700408941225514172106693856138006269555750833963871782651337196363456651214376643772549726985350640406980099266263558077462582392981752787281294579221497575677941557423724585536929235592731672591883055284696097936981680629744884618931500180010247489385401"},{"k":16,"b":4064,"binary":"3510584987279362588014612257220470680553353392650115712322574760070002874051085512387788167778295888053224997408740438363090912023717348853813325745782696753190881107720999397570960213861690725177235058290385234465121576367922120043104424157648798286997956870909404467280285066350732588223310800119200574868973762860311369442559883838220074785355348526906558140793685982066884783205590117146053669133923675062906579872452633856398244484511687842528813493514788476106934473410915851917886988489131026962083080474339269499190787743002476265149258119145997760702036479428071596095372549666577249125055811779219426211188739205186354856045384585827853158924654067140840963564762131651550550151132396101017421363481031119441297818937954611166767568052695622607179186871102853138217285424311911806636364081140027007879119514244309274188614729453085777694153884491235203909267395434696509628649600174322805907295980036595907256468160023232978815669187325408049979176851071603465748671677845662009479464576699077678945282054843162938752241645627781823724911973783888313804602318284072698689482784823686189696075739989103559643822225725007653986955898044341691896817097833305591240704475557374187161949101372259940073042839534125973520","q":"1611389570621522591050245953425846212033222186081534816260719017519967828768074807065472670582711963676621530821891046751142347955771721588312306362774990576601343810258971258107446689120881493579875494415800274660902433815004869371651033535006702439165492660271730879816487319274468630077319614698156508326995347692964853348013191541636574270277149428337937326483619081656042955794614260547633174"},{"k":18,"b":4068,"binary":"70407199409233338497363017889684123667925686095437213384536261238110548401123613907938791641403071129893662478944633925163857763243738003996517171670004510083798476661359883265507642813504505237757073034962011387972804622114548313294005177242489383264388746702206770368677102216642761000847642413017472899038766783089341038976030101763441714515932867487369672454776901595040042576043536684085289073479982813993632641938459191475921648525050187356264875609554214686963741004529761723091335202831667876018342009468423432398927396795220248383590833969414827632338267024187776975241536261826415119242894873079468598734440674680574756754255981470130183982320611753859653172691502665978099850780375205667426165028951436549825875579736924944559829195035219161973717375478998720983267665757127397697006305531594831995182484804880272239376883232615455392078695978449121567771645010171541035165749208877194169984087468985146666884517748777356387001380858753933629871227975418948793182280135276959910625330131351441787993594064362420252846914035013431193581314041903777248987027847470127225628372571355347211243811754770191765673383511478163850945554498680067575186365031677771709663939269967680172433482105179526600545708409469742874640","q":"309051606548451873135056868550001202619581306969522485420568035715108175013907501317347254054640177188269551945703196679206732651220790168732314307800093882757016621386873169524939676162722264525219791792996570134585936679146893694585689360480126754486545313904924480873928923284582767873944455187648803461999314417247007692720011101431664341331021113646707709153722041894412691628594916665266773391"},{"k":20,"b":4072,"binary":"1603575511928040710757111942370543241550543893168841365754235578533480349459367363224800171241294541070686665705477713229723125698757544673255583637499969276150115764151902519326257037489105524407014264497542466586274092773014998393231346940378465880762150246878597729202774429242687703684420824600624052779052796587343045015128249069400843697804815751866568366647578510358038562046665541586845581931135217741995083650041425788132934342726686253018287626613649447424581763125480934682378556564528554127620806696764532595379826786066635685316203939801107654235040419766427276899486504062957615902846670629469003628443771487522148020666084331755672681020179979770906742247610954397176919540458443658870818636529227770774351814097622181152484667513066657699523094306036384135583593785428466271498531542448992524959979456419252680685391287214621566677331706713928360567799815159294561792481571442807551922088132999884904856853139667699496600451788483524773014443853647497289807221577334406175752183374005961028627258150194852124187759918925512554646924863377460178747003670443012170401889446832353155998479440624750733650559692318864211185118369947889406941846203214596593309418770197288169868321445417071650579974332531347104464912","q":"364059474171050472553810975703113669928813191460585979992048465182479327912148485902945764420473766349897237273218829563104948524307824286963801737015543790110316955675062721535448902034009881288197095332523802794424488087025418470845366211222536347791023473602769651349697677778565461687056903433484467624922652858865085062647672539887224037959723272925901501285602280684794446370296534379053606557"},{"k":22,"b":4076,"binary":"29190679662921247685294060950832986693970918550455646576340587471958401127663244304001606936241997224306122281986162704152077305256981626088814645140896334385327623045972193243739715077151362694244692124450460059057326629863393132414031680714742169120503400245395316051310968128734244114986915078040201169930052697326623100749553324837920902457142464210289461956364528395205797415503814922276299829874370464465630715715904020303542227149725913884133198647362433910116745244156829352592577969741371966290132321379398052303058620806607448713976162571993879429955763528921470023728816155111564133698973076849361980277714040454380824768044526122164477769930629539145276405400669472390804017795043409206070354172907691486281382627760779995541424565016698100089841266319427263237623661058404683221747484352408851312499050084420171441149306452719186966314569757648062634957462587763286663293716481888295217380975207470145569192461460092987587382081380847205395291358190741547604779241725698997951576008205753128456505404103063328307355626727485954124027776490438201027717935467157531252951630532202796704721882850157445918590115711490365642087804757720936384512424970919404320035865452984309716202096756017215277693699118916450139504656","q":"888133734485766617044584251502870624544654805181833979539868947953982440414968852260847826889157319098102808263165490292169112931786563044442093723717931783641739191442296673712581150365608985067427356848261586219355619603006429585126947086804606397307644837322325638740420954842439848383647554048873425201215827416870158124408363282087084531138729864306245039493018865611167223271348476888737824969782"},{"k":24,"b":4080,"binary":"451533245596974061649312729612067291364564013303967374202692171906207546986285770888259822156155250914687759125496151791398339305115526797379734864810368405017458561273295344201694389442892977604531722568614858780663806155453852099897954687252959737762970248867314863790276181894273310568842624842920017682139557780501153839851843212941625411876604584181681923360594447028290381352663691519732820820418769607191060379634639854476223072558784574477786038949821773805188015155730915154433217727275721586660423812961012917991441307197080906742132114727646420948326320753776120282844721362620685743453561294745090661916355106830057715785088077535238557502471506898462919967673780203354649314124856222867725949810201122625258755710486230843251470791203877924502976915347977769833532558668262717393661085808042923051146195270398062240197999744616960962477635577685536408038947695137297880734081498427325498902583367470777405643401365070884250989055063392701325930324319678986038408101920390768043957411448356790289035544570076651701574067529647071023934505439751539762995205681449219709131364618707487227695123370397306017896090761878154885537610489694333270964298920891166875619388445356211560728200105626934404775583367133529616941072","q":"46122352677097339378361774511403937793308463418324224858959940563022428431908493639514852265150649467021506817257979581312555790743527108482773184840399988160155279829065482265877171488430479251932921546410493395175257210112874501589206258686818253847305290163392175888082197103751439997718301313813698748011486934597396494449040227634301785233742498625240231509621842139121759367351651211106659216481711"},{"k":26,"b":4084,"binary":"3866973044641371900031342038885190157892759577347991598531277351043598383949991825973170759723079994308582962532837881760771921726492760648831709258318668352498619697984913260096200777722781777645074434017812516407757177850736324770547344287072423840729886120575116993763805830142359769996655423885055201182982485222240830568283866597187699782028965582816568892310938269026661647352642188735861087175497987666723859338979913007124247499276742068597714022975100962102683088890049039739494075559814863140619233604707209055383233508565439082392832643463832951151706144068357036433749353418941700875209648715966142254724286783685279724566046995111975480889513804132007176421978033459934319848880804805725624144749640945315121047224072879074909856034772565700668090435453968712136191332859767414577163938391078788496212939651547878848503460491965671572858371270047530959366337864563908402552663181082555355731413357924893188080029572388084665926002168004095108768738858077727500441173273043444806105330613754628241673157976305003892028572417666713303502863598218293523614661913495556624769683144037892143061621814902077374506075604568396094756796815718207465168182797536451397696040920998559198636917951989725900853567777371194334904336","q":"65818305052469012566214548612676661744085552816568537435760525203374205291263857032490569470607880013077280454878877866542222247697541416750419177347367322487318801409669890006069718984650609571890740589143317562525717858911912502347330368026795942216708407939900503841065432283139529309467741945326437732574205912010417831727535396469072059890769379324951351855636126246775821747289200421288591919532589916"}],bases=[2,17,19,29,37,43,113],M=1684027361n;
+const $=id=>document.getElementById(id),say=(id,x)=>$(id).textContent=x,html=(id,x)=>$(id).innerHTML=x;
+const seq=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toLocaleString('en-US');
+function brief(n,places=16){let a=String(n);return a.length<=places?a:a.slice(0,6)+'…'+a.slice(-7)}
+function fact(k){let a=1n;for(let i=2n;i<=k;i++)a*=i;return a}
+function count(k,x){
+ let n=BigInt(x),s=1n,t=1n;
+ for(let i=1n;i<=k;i++){t=t*(n+1n-i)/i;s+=t}
+ return s
+}
+function check(ok,what){if(!ok)throw Error(what)}
+const bits=x=>x.toString(2).length;
+function page(id){for(const e of document.querySelectorAll('[data-page]')){
+ let on=e.dataset.page===id;e.setAttribute('aria-pressed',on);$(e.dataset.page).hidden=!on}}
+for(const e of document.querySelectorAll('[data-page]'))e.onclick=()=>page(e.dataset.page)
+let entry=data[2],d=7,active=19,uncover=false,raw='';
+function readRow(e,j){
+ const F=fact(e.k),R=(F/(F&-F))*M**BigInt(j),L=2n**BigInt(e.b+bits(e.k))
+ return BigInt(e.binary)+(R+BigInt(e.q)%R)*L
+}
+function show(){
+ const {k,b}=entry,Y=2n**BigInt(b),n=readRow(entry,d),s=count(k,n);
+ check(n>Y&&s>Y&&s%(2n*Y)===Y,'original width');
+ for(const el of $('limits').children)el.setAttribute('aria-pressed',String(+el.dataset.k===k));
+ $('less').disabled=d===1;$('more').disabled=d===42;$('depth').value=d;
+ html('power','2<sup>'+fmt(b)+'</sup>');say('row',brief(n));$('row').title=String(n);
+ say('score','7 of 7 agree · '+d+' digit'+(d===1?'':'s'));
+ let notes=['Seven meters · CLEAN PEACHES','Allowance k = '+k,'Target = 2^'+b,'Depth = '+d,'Row n = '+n,'Actual count bit length = '+bits(s),'Count greater than target = yes','Count mod 2^'+(b+1)+' = 2^'+b,''];
+ html('metersList',bases.map(p=>{
+   const m=BigInt(p)**BigInt(d),y=Y%m;
+   check(s%m===y,'target '+p);
+   if(d>1)check((n-readRow(entry,d-1))%(m/BigInt(p))===0n,'earlier row');
+   notes.push('Base '+p+'  Count and target mod '+m+' = '+y+'  Row remainder = '+n%m);
+   return '<button data-p="'+p+'" aria-pressed="'+(p===active)+'"><span class="base">'+p+'</span><span class="tick">✓ '+d+'/'+d+'</span></button>'
+ }).join(''))
+ for(const e of $('metersList').children)e.onclick=()=>{active=+e.dataset.p;show();$('metersList').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ say('watch','Base '+active+' · '+d+' places');
+ const P=BigInt(active),mod=P**BigInt(d);
+ html('strip',seq(42).map(i=>{
+   let y=i<d?Y/(P**BigInt(i))%P:'·';
+   return '<span class="'+(i>=d?'unread':i===d-1?'latest':'y')+'" title="Place '+(i+1)+'">'+y+'</span>'
+ }).join(''));
+ say('compare','Count and target both leave '+fmt(s%mod)+' modulo '+fmt(mod)+'.');
+ say('rowSize','Same earlier endings. A row with '+fmt(bits(n))+' bits.');
+ say('carryInfo','Its count is larger than the target. It still agrees through binary digit '+fmt(b+1)+'. This row is a false match. Could a different row work?');
+ const all=new Set(seq(67).map(i=>Number(count(k,i)%67n))),digit=Number(Y%67n);
+ check(!all.has(digit),'67 must reject');
+ say('answer',uncover?'Missing '+digit:'Covered');
+ say('reveal',uncover?'Cover base 67':'Uncover base 67');
+ say('why',uncover?'The target needs '+digit+'. None of the 67 row endings gives that result. Every row repeats one of them because 67 is prime and larger than the allowance.':'Is there even one row whose count matches the target here?');
+ $('eighth').hidden=!uncover;
+ html('spectrum',seq(67).map(i=>'<span class="'+(all.has(i)?'available':digit===i?'wanted':'')+'">'+i+'</span>').join(''));
+ notes.push('',uncover?'Target digit mod 67 = '+digit+'  Unattainable.':'Base 67 remains covered.','One row is shown here. The general proof is in the companion kit.');
+ raw=notes.join('\n');say('receipt',raw);
+}
+html('limits',data.map(e=>'<button data-k="'+e.k+'">'+e.k+'</button>').join(''));
+for(const el of $('limits').children)el.onclick=()=>{entry=data.find(e=>e.k===+el.dataset.k);show()};
+function move(n){d=n;show()}
+$('depth').oninput=()=>move(+$('depth').value);
+$('less').onclick=()=>move(d-1);$('more').onclick=()=>move(d+1);
+$('first').onclick=()=>move(1);$('last').onclick=()=>move(42);
+$('reveal').onclick=()=>{uncover=!uncover;show()};
+$('inspect').onclick=()=>{$('raw').hidden=!$('raw').hidden;say('inspect',$('raw').hidden?'Inspect this row':'Close readings')};
+$('save').onclick=()=>{
+ const out=new Blob([raw+'\n'],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(out);
+ a.download='Seven-meters-'+entry.k+'-'+d+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const opts=x=>x.map(v=>'<option>'+v+'</option>').join('');
+html('bk',opts([2,3,...data.map(e=>e.k)]));$('bk').value='18';
+let open=false;
+function compare(){
+ const k=+$('bk').value,p=BigInt($('bp').value),b=2*k,Y=2n**BigInt(b),a=BigInt(b+1),i=BigInt($('forward').value);
+ let q=0n;while(p**q<=Y)q++;q+=BigInt($('bd').value);
+ const m=p**q,z=a+fact(k)*2n*Y*m,t=count(k,z),x=count(k,a+i)%m,y=count(k,z+i)%m;
+ check(count(k,a)===Y&&t>Y&&t%(2n*Y)===Y&&x===y&&a%m===z%m,'carry');
+ say('btarget','Target 2^'+b+' = '+fmt(Y));say('bwidth',q+' base-'+p+' digits');
+ html('both',[a,z].map((row,j)=>'<section><div class="label">Row '+(j?'B':'A')+' · low digits</div><h3>'+fmt(row%m)+'</h3><div class="small">Count '+i+' ahead</div><span class="num">'+fmt(count(k,row+i)%m)+'</span><span class="status '+(open?j?'bad':'ok':'')+'">'+(open?j?'Carries · false match':'Fits · exact hit':'Carry hidden')+'</span></section>').join(''));
+ say('offset',i);say('agree','The two count readings agree at offset '+i+' modulo '+fmt(m)+'. The proof covers every nonnegative offset, beyond the slider too.');
+ say('oneBit',open?'A fits. B spills.':'?');say('carryWhy',open?'The count at A fits inside the observed digits. The count at B has more digits, even though exactly the same ending is visible.':'No amount of reading future rows at this same precision will distinguish them.');
+ say('carry',open?'Cover the carry':'Reveal the carry at the original rows');
+ say('bdata','M = '+m+'\nA = '+a+'\nB = '+z+'\nS(A) = '+Y+'\nS(B) = '+t)
+}
+for(const id of ['bk','bp','bd'])$(id).onchange=compare;
+$('forward').oninput=compare;$('carry').onclick=()=>{open=!open;compare()};
+const rows=[[18,19,10],[22,29,1],[22,29,4],[22,29,6],[22,29,13],[26,37,17]];
+html('where',rows.map(([k,p,r],i)=>'<option value="'+i+'">'+k+' swaps · base '+p+' · row '+r+'</option>').join(''));
+function inspect(i,j=1){
+ const [k,p,r]=rows[i],P=BigInt(p),m=P**3n,origin=count(k,r);
+ $('where').value=i;
+ const values=seq(p).map(t=>count(k,r+p*t)%m),digit=values.map(v=>Number((v-origin%m+m)%m/(P*P)));
+ const size=new Set(values).size;
+ check(new Set(values.map(v=>v%(P*P))).size===1,'quiet');
+ const g=(digit[2]-2*digit[1]+p*2)*((p+1)/2)%p,lin=(digit[1]-g+p)%p;
+ check(digit.every((v,t)=>(g*t*t+lin*t)%p===v),'shape')
+ say('tries',p);say('seen',size);
+ const exp=j=>r+p*(p-1)*j;
+ const valid=h=>values.includes(2n**BigInt(exp(h))%m);
+ html('third',seq(p).map(h=>'<button class="'+(valid(h)?'live':'lost')+(h===j?' pick':'')+'" data-h="'+h+'" aria-label="Index '+h+', '+(valid(h)?'passes':'fails')+'">'+h+'</button>').join(''));
+ for(const b of $('third').children)b.onclick=()=>{inspect(i,+b.dataset.h);$('third').children[+b.dataset.h].focus({preventScroll:true})};
+ html('qpower','2<sup>'+fmt(exp(j))+'</sup>');
+ const good=seq(p).filter(t=>values[t]===2n**BigInt(exp(j))%m)
+ say('found',good.length?'Row digits '+good.join(', ')+' work for the next place. '+(size===p?'This whole exponent class keeps matching at every depth.':'A later digit can still matter.'):'No row digit works. Two places matched, but the third rules this power out.');
+ say('exp','Index j chooses the exponent '+r+' + '+fmt(p*(p-1))+'j. The rows tested are '+r+' + '+p+'t for t from 0 to '+(p-1)+'.');
+ say('shape',g?'A translated square':'The full range');
+ say('rule',lin+'t'+(g?' + '+g+'t²':'')+' mod '+p);
+ say('mechanism',g?'The square pairs up the choices on either side of a turning point. Only '+size+' of '+p+' digits appear.':'The linear coefficient has an inverse. Once the first two digits match, each new row digit can supply any next count digit.')
+}
+$('where').onchange=()=>inspect(+$('where').value);
+$('linear').onclick=()=>inspect(3);
+show();compare();inspect(0);
+</script></body></html>

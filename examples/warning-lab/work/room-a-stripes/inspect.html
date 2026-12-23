@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four missing · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--cream:#f7f4eb;--ink:#143f36;--muted:#49685e;--rust:#973d14;--line:#cbd6c9;--leaf:#18634f;--light:#e3eee2;--warm:#ffd7ab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,100%);margin:auto;padding:26px clamp(16px,3vw,36px) 40px}
+header,footer,.line,.picks,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+a{color:var(--leaf);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:.78rem;display:flex;gap:9px;align-items:center}
+.fruit{background:#f4a567;height:22px;width:24px;border-radius:48% 54% 54% 58%;transform:rotate(-12deg);display:inline-block;position:relative}
+.fruit:before{content:'';position:absolute;width:12px;height:7px;top:-6px;left:14px;border-radius:10px 0;background:var(--leaf)}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2rem,5vw,3.6rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:22px 0 8px}
+h2{font:500 1.48rem/1.2 Georgia,serif;letter-spacing:-.02em}
+.small,.sub,footer{font-size:.89rem;color:var(--muted)}
+.summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:17px;background:var(--ink);color:white;border-radius:16px;padding:18px 24px;margin:21px 0}
+.summary small{display:block;color:#d2dfd3}
+.summary b{font-weight:560;font-size:clamp(1.1rem,2.5vw,1.58rem);letter-spacing:.005em}
+.summary .minus{color:#ffd4ab;background:#34574b;border-radius:10px;padding:6px 16px;line-height:1.2;text-align:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px}
+section{padding:clamp(16px,2.5vw,26px);border:1px solid var(--line);background:#fffef9;border-radius:17px;min-width:0}
+section>p,.detail p{margin-top:9px}
+form{display:flex;gap:7px;margin-top:16px}
+input,button{font:inherit;color:inherit;border:1px solid #9eb1a6;border-radius:8px;background:#fff;padding:8px 12px;min-width:0}
+input{flex:1;font-size:1.1rem;width:100%;font-variant-numeric:tabular-nums}
+button{cursor:pointer;transition:background-color .12s}
+button:hover{background:#e3eee2}
+button:focus-visible,input:focus-visible{outline:3px solid #d37634;outline-offset:3px}
+form button{background:var(--leaf);color:white;font-weight:640;border-color:var(--leaf)}
+form button:hover{background:var(--ink)}
+.picks{margin:10px 0 17px;gap:6px;align-items:stretch}
+.picks button{border-radius:30px;font-size:.84rem;padding:5px 11px;background:var(--cream);border-color:var(--line)}
+.picks button:hover{background:var(--warm)}
+.answer{background:var(--light);border-radius:13px;padding:16px 17px;margin:10px 0 15px}
+.answer.no{background:#fbe9da;color:#773412}
+#answer{font-size:1.4rem;font-weight:680}
+#result{font-size:.94rem;margin-top:4px;overflow-wrap:anywhere}
+.bits{font:600 clamp(.98rem,2vw,1.19rem)/1.65 ui-monospace,Consolas,monospace;letter-spacing:.05em;display:flex;flex-wrap:wrap;gap:1px 8px;margin:8px 0;overflow-wrap:anywhere}
+mark{color:var(--ink);background:var(--warm)}
+h3{font-size:.93rem;margin:16px 0 4px}
+#map{display:grid;grid-template-columns:repeat(19,1fr);gap:4px;margin:20px 0 10px;cursor:pointer}
+.tile{min-width:0;aspect-ratio:1;background:#d3e1d5;border-radius:3px}
+.tile:hover{outline:2px solid var(--ink)}
+.gain{background:var(--leaf)}
+.loss{background:#d67b43}
+.current{outline:2px solid var(--ink);outline-offset:2px;border:2px solid #fff}
+.key{gap:9px 14px;font-size:.8rem;color:var(--muted)}
+.key i{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border-radius:2px}
+.browse{display:flex;gap:5px}
+.browse button{padding:4px 10px;font-size:.96rem}
+.detail{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;overflow-wrap:anywhere}
+.detail b{font-size:1.08rem}
+.detail p{font-size:.93rem}
+details{margin-top:18px;padding:13px 0;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:640}
+details p{margin:10px 0;max-width:80ch}
+footer{margin-top:16px}
+#error{color:var(--rust);font-weight:bold}
+#width{overflow-wrap:anywhere;min-width:0}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.summary{gap:12px;padding:16px}.summary .minus{order:3}.summary b{font-size:1.1rem}}
+@media(max-width:610px){.summary{display:grid;grid-template-columns:1fr auto;gap:9px}.summary .minus{grid-column:2;grid-row:1/3;padding:8px}.minus small{max-width:5em}.summary b{font-size:clamp(.92rem,4.35vw,1.23rem)}.summary div{grid-column:1}#map{grid-template-columns:repeat(16,1fr)}.picks button{padding:6px 10px}.key{font-size:.77rem}}
+@media(max-width:353px){.summary{display:flex}.picks{gap:6px}form button{padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><i class="fruit"></i>CLEAN PEACHES</span><span class="small">Room A &nbsp;·&nbsp; Binary roots &nbsp;·&nbsp; Offline</span></header>
+<h1>Four missing places</h1>
+<p>One very large swap allowance. Just 148 regions to check. Choose a number to see whether a root shares its last few binary digits.</p>
+<div class="summary">
+<div><small>Swap allowance k</small><b>1,082,027,908,414,798</b></div>
+<div class="minus"><b>−4</b><small>missing</small></div>
+<div><small>Distinct binary roots</small><b>1,082,027,908,414,794</b></div>
+</div>
+<div class="grid">
+<section>
+<h2><label for="number">Try an ending</label></h2>
+<p class="sub">Enter a nonnegative whole number in decimal.</p>
+<form id="entry"><input id="number" inputmode="numeric" autocomplete="off" value="64" aria-describedby="error"><button type="submit">Check</button></form>
+<div id="error" role="alert"></div>
+<div class="picks"><button data-n="64">64</button><button data-n="99">99</button><button data-n="1681428156776480">Reserved word</button><button data-n="1082027908414798">k</button><button data-n="1082027908414799">k + 1</button></div>
+<div id="reply" class="answer" aria-live="polite"><div id="answer"></div><p id="result"></p></div>
+<div class="line"><span class="sub" id="width"></span><span class="sub">Lowest bit at right</span></div>
+<div class="bits" id="bits"></div>
+<p class="small">The <mark>peach digits</mark> choose the region. All the displayed bits choose an address inside it.</p>
+<h3>What this tells you</h3>
+<p class="small">A root is an infinite binary integer solving the cleared equation. Sharing an ending with one does not establish that your input is itself a root or a hit.</p>
+</section>
+<section>
+<div class="line"><h2>All 148 regions</h2><div class="browse"><button id="prev" aria-label="Previous region">←</button><button id="next" aria-label="Next region">→</button></div></div>
+<p class="sub">Choose a tile or use the arrows to test a sample. Each tile is one region, regardless of its size.</p>
+<div id="map" aria-hidden="true"></div>
+<div class="key"><span><i class="loss"></i>8 lose one</span><span><i class="tile"></i>137 unchanged</span><span><i class="gain"></i>3 gain one</span></div>
+<div class="detail"><b id="region"></b><p id="test"></p><p id="reserved"></p><p id="local"></p></div>
+</section>
+</div>
+<details><summary>Why the tiles add up to four missing places</summary>
+<p>We start with <b>k + 1</b> interpolation indices, from 0 through k. Each region accounts for its own indices. The 148 checks remove 49 early indices and reserve 44 addresses for roots that already exist in the short polynomials.</p>
+<p>That gives <b>k + 1 − 49 + 44 = k − 4</b> distinct addresses with a root. Separately, two disjoint splits each lose two degrees and leave room for at most k − 4 roots. Because both totals agree, every counted address contains exactly one root. All other addresses at the indicated widths are empty.</p>
+<p>The colors compare each region with its interpolation index count. They measure a different quantity from the two local degree losses.</p>
+<h3>Why the width matters</h3>
+<p>Try the two numbers below. Both end in 49 binary zeros. Their next bit differs. The first address is empty at 50 bits, and the second holds a root. Stopping at 49 would hide the distinction.</p>
+<div class="picks"><button data-n="0">0</button><button data-n="562949953421312">2⁴⁹</button></div>
+<p><a href="EXACT.md">Derivation</a> &nbsp;·&nbsp; <a href="FourExact.lean">Exact count in Lean</a> &nbsp;·&nbsp; <a href="AtK.lean">Address theorem</a> &nbsp;·&nbsp; <a href="../../receipt-archives/2026-12-22-room-a-stripes/MAP.md">Verification records</a></p>
+</details>
+<footer><span>CLEAN PEACHES &nbsp;·&nbsp; 22 December 2026</span><span>Local reader of the checked tree. JavaScript tested separately.</span></footer>
+<noscript>Enable JavaScript to inspect individual addresses.</noscript>
+</main>
+<script>
+'use strict'
+const K=1082027908414798n;
+const records=`0,6,44,-1,50,16906686068982,16906686068981
+32,6,91,1681428156776480,51,16906686068981,16906686068981
+16,7,93,2959432531050512,52,8453343034491,8453343034491
+80,7,46,-1,50,8453343034490,8453343034490
+48,6,46,-1,50,16906686068981,16906686068981
+8,7,100,19052474878617608,55,8453343034491,8453343034491
+72,7,47,-1,50,8453343034491,8453343034491
+40,6,97,4556376185503784,53,16906686068981,16906686068981
+24,7,92,1861657332547608,51,8453343034491,8453343034491
+88,7,47,-1,50,8453343034490,8453343034490
+56,6,47,-1,50,16906686068981,16906686068981
+4,7,47,-1,50,8453343034491,8453343034490
+68,8,49,-1,50,4226671517246,4226671517246
+196,8,100,9746473729226692,54,4226671517245,4226671517246
+36,6,96,2629482057826340,52,16906686068981,16906686068981
+20,7,95,3090741731524628,52,8453343034491,8453343034491
+84,7,48,-1,50,8453343034490,8453343034490
+52,6,48,-1,50,16906686068981,16906686068981
+12,7,93,1314945863893004,51,8453343034491,8453343034491
+76,7,48,-1,50,8453343034491,8453343034491
+44,6,94,1829587348619308,51,16906686068981,16906686068981
+28,7,93,1623957199388700,51,8453343034491,8453343034491
+92,7,48,-1,50,8453343034490,8453343034490
+60,6,48,-1,50,16906686068981,16906686068981
+2,6,46,-1,50,16906686068982,16906686068981
+34,6,93,1519799947493410,51,16906686068981,16906686068981
+18,7,101,18925407331942418,55,8453343034491,8453343034491
+82,7,48,-1,50,8453343034490,8453343034490
+50,6,48,-1,50,16906686068981,16906686068981
+10,8,52,-1,50,4226671517246,4226671517245
+138,9,56,-1,50,2113335758623,2113335758623
+394,9,55,-1,50,2113335758622,2113335758622
+74,7,52,-1,50,8453343034491,8453343034491
+42,6,99,2643225953173546,52,16906686068981,16906686068981
+26,7,95,1999471827222554,51,8453343034491,8453343034491
+90,7,50,-1,50,8453343034490,8453343034490
+58,6,50,-1,50,16906686068981,16906686068981
+6,7,96,2547552969342598,52,8453343034491,8453343034491
+70,7,49,-1,50,8453343034491,8453343034491
+38,7,102,19082024300052518,55,8453343034491,8453343034491
+102,7,49,-1,50,8453343034490,8453343034490
+22,7,102,18117981879926806,55,8453343034491,8453343034491
+86,7,49,-1,50,8453343034490,8453343034490
+54,6,49,-1,50,16906686068981,16906686068981
+14,7,94,1781233319378958,51,8453343034491,8453343034491
+78,7,49,-1,50,8453343034491,8453343034491
+46,6,95,1407374883553326,51,16906686068981,16906686068981
+30,7,96,2934381786169374,52,8453343034491,8453343034491
+94,7,49,-1,50,8453343034490,8453343034490
+62,6,49,-1,50,16906686068981,16906686068981
+1,6,46,-1,50,16906686068982,16906686068981
+33,6,95,2677585691541537,52,16906686068981,16906686068981
+17,7,93,1158097728962577,51,8453343034491,8453343034491
+81,7,48,-1,50,8453343034490,8453343034490
+49,6,48,-1,50,16906686068981,16906686068981
+9,7,94,1138384898611209,51,8453343034491,8453343034491
+73,7,49,-1,50,8453343034491,8453343034491
+41,6,95,1917548278841385,51,16906686068981,16906686068981
+25,7,98,5440682571333657,53,8453343034491,8453343034491
+89,7,49,-1,50,8453343034490,8453343034490
+57,6,49,-1,50,16906686068981,16906686068981
+5,6,50,-1,50,16906686068982,16906686068981
+37,9,97,1180978567446565,51,2113335758623,2113335758623
+293,9,98,1513101462907685,51,2113335758623,2113335758624
+165,8,53,-1,50,4226671517245,4226671517245
+101,7,52,-1,50,8453343034490,8453343034490
+21,7,96,1403583878660117,51,8453343034491,8453343034491
+85,7,51,-1,50,8453343034490,8453343034490
+53,6,51,-1,50,16906686068981,16906686068981
+13,7,99,2693631687864333,52,8453343034491,8453343034491
+77,7,52,-1,50,8453343034491,8453343034491
+45,6,96,1090715534753837,50,16906686068981,16906686068981
+29,8,99,1410860652167197,51,4226671517246,4226671517246
+157,8,100,2164055816829597,51,4226671517245,4226671517246
+93,7,54,-1,50,8453343034490,8453343034490
+61,6,53,-1,50,16906686068981,16906686068981
+3,6,49,-1,50,16906686068982,16906686068981
+35,7,96,2204383374737443,51,8453343034491,8453343034491
+99,55,104,-1,55,1,0
+18014398509482083,55,104,-1,55,0,0
+9007199254741091,54,102,-1,54,0,0
+4503599627370595,53,100,-1,53,0,0
+2251799813685347,52,98,-1,52,0,0
+1125899906842723,51,96,-1,51,0,0
+562949953421411,50,94,-1,50,1,1
+281474976710755,49,93,-1,50,2,2
+140737488355427,48,92,-1,50,4,4
+70368744177763,47,91,-1,50,8,8
+35184372088931,46,90,-1,50,15,15
+17592186044515,45,89,-1,50,31,31
+8796093022307,44,88,-1,50,62,62
+4398046511203,43,87,-1,50,123,123
+2199023255651,42,86,-1,50,246,246
+1099511627875,41,85,-1,50,492,492
+549755813987,40,84,-1,50,984,984
+274877907043,39,83,-1,50,1968,1968
+137438953571,38,82,-1,50,3936,3936
+68719476835,37,81,-1,50,7873,7873
+34359738467,36,80,-1,50,15746,15746
+17179869283,35,79,-1,50,31491,31491
+8589934691,34,78,-1,50,62982,62982
+4294967395,33,77,-1,50,125965,125965
+2147483747,32,76,-1,50,251929,251929
+1073741923,31,75,-1,50,503859,503859
+536871011,30,74,-1,50,1007717,1007717
+268435555,29,73,-1,50,2015434,2015434
+134217827,28,72,-1,50,4030868,4030868
+67108963,27,71,-1,50,8061736,8061736
+33554531,26,70,-1,50,16123472,16123472
+16777315,25,69,-1,50,32246945,32246945
+8388707,24,68,-1,50,64493889,64493889
+4194403,23,67,-1,50,128987778,128987778
+2097251,22,66,-1,50,257975556,257975556
+1048675,21,65,-1,50,515951113,515951113
+524387,20,64,-1,50,1031902226,1031902226
+262243,19,63,-1,50,2063804452,2063804452
+131171,18,62,-1,50,4127608904,4127608904
+65635,17,61,-1,50,8255217807,8255217807
+32867,16,60,-1,50,16510435614,16510435614
+16483,15,59,-1,50,33020871228,33020871228
+8291,14,58,-1,50,66041742457,66041742457
+4195,13,57,-1,50,132083484914,132083484914
+2147,12,56,-1,50,264166969828,264166969828
+1123,11,55,-1,50,528333939656,528333939656
+611,10,54,-1,50,1056667879311,1056667879311
+355,9,53,-1,50,2113335758622,2113335758622
+227,8,52,-1,50,4226671517245,4226671517245
+19,7,97,2371184813408275,52,8453343034491,8453343034491
+83,7,50,-1,50,8453343034490,8453343034490
+51,6,50,-1,50,16906686068981,16906686068981
+11,7,103,19016855178567691,55,8453343034491,8453343034491
+75,7,50,-1,50,8453343034491,8453343034491
+43,6,96,1477743627730987,51,16906686068981,16906686068981
+27,7,97,3129336794185755,52,8453343034491,8453343034491
+91,7,50,-1,50,8453343034490,8453343034490
+59,6,50,-1,50,16906686068981,16906686068981
+7,7,99,5576957330150407,53,8453343034491,8453343034491
+71,7,50,-1,50,8453343034491,8453343034491
+39,6,96,1363394418442279,51,16906686068981,16906686068981
+23,7,97,2844247334060055,52,8453343034491,8453343034491
+87,7,50,-1,50,8453343034490,8453343034490
+55,6,50,-1,50,16906686068981,16906686068981
+15,7,103,19057407432851471,55,8453343034491,8453343034491
+79,7,50,-1,50,8453343034490,8453343034490
+47,6,94,47,50,16906686068981,16906686068981
+31,7,97,2903397892096031,52,8453343034491,8453343034491
+95,7,50,-1,50,8453343034490,8453343034490
+63,6,50,-1,50,16906686068981,16906686068981`;
+const table=records.split('\n').map(line=>{
+ const [a,d,c,x,H,tags,roots]=line.split(',').map(BigInt);
+ return {a,d,c,x,H,tags,roots,base:1n<<d,span:1n<<H};
+});
+const el=id=>document.getElementById(id);
+const fmt=v=>v.toLocaleString('en-US');
+let current=0;
+function classify(n){
+ const index=table.findIndex(r=>n%r.base===r.a);
+ const r=table[index], y=n%r.span;
+ const old=y===r.x, fresh=y>r.c&&y<=K;
+ return {index,r,y,old,fresh,ok:old||fresh};
+}
+function show(n){
+ el('number').value=String(n);
+ el('number').removeAttribute('aria-invalid');
+ el('error').textContent='';
+ const {index,r,y,old,fresh,ok}=classify(n);
+ current=index;
+ el('reply').classList.toggle('no',!ok);
+ el('answer').textContent=ok?'Exactly one root':'No root';
+ el('result').textContent='At '+r.H+' bits the ending is '+fmt(y)+'. '+(old?'This is the address reserved by the short polynomial.':fresh?'That index supplies its own root.':y<=r.c?'The ending is below or at the cutoff and has no reservation.':'This ending is above k and has no reservation.');
+ el('width').textContent='Last '+r.H+' bits of '+fmt(n);
+ const bits=y.toString(2).padStart(Number(r.H),'0');
+ const left=bits.length-Number(r.d);
+ el('bits').replaceChildren();
+ let chunk;
+ for(let i=0;i<bits.length;i++){
+  if(!i||(bits.length-i)%4===0){chunk=document.createElement('span');el('bits').append(chunk)}
+  const digit=document.createElement(i>=left?'mark':'span');digit.textContent=bits[i];chunk.append(digit);
+ }
+ el('map').childNodes.forEach((tile,i)=>tile.classList.toggle('current',i===index));
+ el('region').textContent='Region '+(index+1)+' · '+fmt(r.a)+' modulo '+fmt(r.base);
+ el('test').textContent='Keep endings above '+fmt(r.c)+' through k in this region. The test reads '+r.H+' bits.';
+ el('reserved').textContent=r.x<0n?'There is no reserved address here.':'Also keep the reserved address '+fmt(r.x)+'.';
+ el('local').textContent=fmt(r.tags)+(r.tags===1n?' index here accounts for ':' indices here account for ')+fmt(r.roots)+(r.roots===1n?' distinct root.':' distinct roots.');
+}
+function select(i){
+ const r=table[(i+table.length)%table.length];
+ show(r.x<0n?r.a:r.x);
+}
+table.forEach((r,i)=>{
+ const t=document.createElement('span');
+ t.className='tile'+(r.roots<r.tags?' loss':r.roots>r.tags?' gain':'');
+ t.title='Region '+(i+1)+' · '+fmt(r.a)+' modulo '+fmt(r.base);
+ t.addEventListener('click',()=>select(i));el('map').append(t);
+});
+el('entry').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=el('number').value.trim();
+ if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(input)){
+  el('number').setAttribute('aria-invalid','true');
+  el('error').textContent='Enter digits only, with optional thousands separators. The last result is still shown.';return;
+ }
+ show(BigInt(input.replaceAll(',','')));
+});
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>show(BigInt(b.dataset.n))));
+el('prev').onclick=()=>select(current-1);
+el('next').onclick=()=>select(current+1);
+show(64n);
+</script>
+</body></html>

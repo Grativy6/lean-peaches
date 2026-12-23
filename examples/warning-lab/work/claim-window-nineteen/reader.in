@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One digit further · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+
+body{background:#f8f6ed}
+header{padding:3px 0 13px}
+nav button{border-radius:22px}
+.intro{margin:22px 0}
+.intro p{max-width:490px}
+h1{font-size:clamp(2.7rem,5vw,4rem)}
+.label{color:var(--sub);line-height:1.4}
+.over{color:var(--red);margin-bottom:7px}
+.cols{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(308px,1fr);gap:14px;align-items:stretch}
+.panel{background:#fffef9;border:1px solid var(--line);padding:20px;border-radius:18px;min-width:0}
+.dark{background:#103f36;color:#fffdf4;border-color:#103f36}
+.dark .label,.dark .small{color:#c6dfd5}
+.dark h2{font-size:1.85rem}
+h2+p,h3+p,.small+p,p+p,summary+p{margin-top:8px}
+.rule{border-top:1px solid var(--line);margin:15px 0}
+.dark .rule{border-color:#ffffff38}
+.big{font:400 2.32rem/1.12 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stats{display:flex;justify-content:space-between;gap:6px;margin:12px 0 14px}
+.stats>div{flex:1;border-left:2px solid #a6c6ae;padding-left:12px}
+.dark input,#presets button{color:var(--ink)}#presets button:hover{background:#ffcba1}.dark .big,.peach{color:#ffc295}
+input{min-width:0;accent-color:var(--pine)}
+input[type=range]{flex:1;min-width:70px}
+input[type=number],input[type=text]{background:white;border:1px solid #b7c9b9;border-radius:8px;padding:7px;width:138px}
+button.tight{padding:6px 10px;font-size:.83rem}
+button.fill{flex:1}
+button.done{background:#ffbd8d;color:#532f16;border-color:#ffbd8d}
+button.done:hover{background:#ffd2ad}
+.full{width:100%}
+.pill{display:inline-flex;gap:7px;align-items:center;padding:5px 9px;color:var(--pine);font-size:.79rem;background:var(--soft);border-radius:7px}
+.pill::before,.key::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pine)}
+.pill.east{background:#ffead7;color:#753819}
+.east::before{background:var(--red)}
+.belt{margin-top:13px}
+.tray{background:#f8f7ee;border:1px solid #e4e3d2;border-radius:13px;padding:11px 13px;margin:9px 0}
+.tray .name{display:flex;min-width:0;align-items:center;gap:10px;font-size:.88rem}
+.name b{overflow-wrap:anywhere;font-weight:650}
+.tiles{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px}
+.tiles button{margin:0;padding:0;min-width:0;min-height:36px;font-weight:650;font-size:.78rem;background:#e5f1e5;border-color:#c5d8c9;color:#1e5d47;border-radius:6px;position:relative}
+.tiles button:hover,.tiles button.sel{outline:2px solid #cd6a3a;outline-offset:1px}
+.tiles .lost,.matrix .lost{background:#f7dfd2;border-color:#eac0aa;color:#903b11}
+.tiles .stay,.matrix .stay{background:#17614f;border-color:#17614f;color:white}
+.tiles .open{background:#ffc184;color:#693518;border-color:#bf764a}
+.tiles .open:after,.tiles .stay:after{content:"";height:2px;width:9px;left:calc(50% - 4.5px);bottom:3px;background:currentColor;border-radius:3px;position:absolute}
+.tray .tiles{margin-top:9px}
+.tip{background:#eff2e5;border-radius:12px;padding:11px 13px}
+.med{font-size:.93rem}
+#chosen,#activeB,#curB,#sizeB,#tested,#comparison,.long{overflow-wrap:anywhere}
+#chosen{display:block;margin:4px 0 8px;font:600 1.18rem/1.22 ui-monospace,Consolas,monospace}
+.actions{margin-top:13px}
+.mint{color:#afe5ce}
+summary{font-weight:650;cursor:pointer}
+details{margin-top:14px}
+details[open] summary{margin-bottom:9px}
+.info{margin:15px 0 7px}
+.legend{gap:9px 16px}
+.key{display:flex;gap:6px;align-items:center;font-size:.83rem;color:var(--sub)}
+.key.n::before{background:#d6855e}.key.w::before{background:#ffb36d}
+.rails{margin:14px 0 12px}
+.rail{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+.rail button{min-height:32px;padding:0;border-radius:7px;background:#f3efde;border-color:#dedbca;font-size:.81rem}
+.rail button[aria-pressed=true]{background:var(--pine)}
+.rail button.echo:not([aria-pressed=true]){color:#923606;background:#ffdeb3}
+.matrix{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin:13px 0}
+.matrix button{padding:0;min-width:0;min-height:16px;border-radius:3px;border:0}
+.matrix button.dir{background:#ab4524}
+.matrix button.pick{outline:2px solid #101b19;outline-offset:1px;background:#ffbd8d}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:14px}
+.cards>*{min-width:0}
+.spaced{margin:14px 0}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.both>div{padding:10px 12px;border:1px solid #ffffff45;border-radius:12px}
+footer{font-size:.8rem;color:var(--sub);margin:18px 0;border-top:1px solid var(--line);padding:13px 0}
+@media(max-width:935px){main{max-width:745px;padding:12px 15px}.cols{grid-template-columns:100%}.intro p{max-width:100%}header{gap:12px}.intro{gap:14px}.panel{padding:16px}}
+@media(max-width:635px){main{padding:8px 10px}header{gap:8px}nav{width:100%;gap:5px}nav button{flex:1;min-width:0;padding:4px;font-size:.77rem}.intro{margin:14px 3px}.brand,.label{font-size:.65rem}.tray{padding:9px}.tiles{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.tiles button{min-height:30px}.rail{grid-template-columns:repeat(7,minmax(0,1fr))}.big{font-size:1.86rem}.panel,.card,details{padding:13px}.cards{grid-template-columns:100%}.stats>div{padding-left:7px}.stats .label{letter-spacing:.06em;font-size:.63rem}.stats{gap:3px}.flex{gap:7px}.flex button{font-size:.8rem;padding:6px 9px}.matrix{gap:3px}.matrix button{min-height:14px}.tray .name{flex-wrap:wrap}.dark h2{font-size:1.65rem}.key{font-size:.76rem}#chosen{font-size:1.04rem}.rail button{min-height:35px}#level{order:5;flex:1 0 100%}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="37" viewBox="0 0 40 42" aria-hidden="true">
+<path d="M20 14Q17 7 9 5Q20 2 22 12Q26 1 36 3Q34 12 21 13" fill="#417157"/>
+<path d="M21 12C-3 1 -4 35 20 39C42 36 46 3 21 12Z" fill="#ffb280" stroke="#994d25" stroke-width="1.3"/>
+<path d="M21 13Q28 20 20 31" fill="none" stroke="#b8622e" stroke-width="1.45" stroke-linecap="round"/>
+</svg>Clean Peaches &nbsp; / &nbsp; Claim Window</div><nav aria-label="Experiments">
+<button data-page="paths" aria-pressed="true">Two histories</button><button data-page="branch" aria-pressed="false">One open branch</button><button data-page="windows" aria-pressed="false">Sliding window</button>
+</nav></header>
+<section id="paths">
+<div class="intro"><div><div class="label over">Sixteen swaps &nbsp; · &nbsp; Base 19</div><h1>One digit further</h1></div>
+<p>Could the number of ways to swap at most 16 labeled runs be exactly 2<sup>1031</sup>? Even a meter that reads as many digits as you like can miss the problem.</p></div>
+<div class="cols"><div class="panel">
+<div class="flex"><button id="prev" class="tight" aria-label="Previous depth">−</button><input type="range" id="level" min="3" max="342" value="3" aria-label="Digit depth"><button id="next" class="tight" aria-label="Next depth">+</button><button class="tight" data-depth="3">Start</button><button class="tight" data-depth="243">243 digits</button><button class="tight" data-depth="342">342 digits</button></div>
+<div class="stats"><div><div class="label">Depth</div><div class="big" id="depth">3</div></div><div><div class="label">Pass now</div><div class="big" id="now">38</div></div><div><div class="label">Can extend</div><div class="big" id="extends">?</div></div></div>
+<p class="med">Choose a digit to add on the left of either row ending. All 38 choices pass the current count test. Which ones could still work if you read one more digit?</p>
+<div id="routes" class="belt"></div>
+<div class="flex actions"><button class="primary fill" id="peek">Test one more digit</button><button class="warm" id="follow">Follow both →</button></div>
+<div class="tip info" aria-live="polite"><div class="label" id="picked">Selected row ending</div><strong id="chosen"></strong><div id="why" class="med"></div></div>
+<div id="zoom" class="small"></div>
+</div>
+<aside class="panel dark"><div class="label">The other measurement</div>
+<h2 style="margin-top:10px">How much more do we need to see?</h2>
+<div class="rule"></div><p>The first digit of the count already pins the row to <span class="peach">5 modulo 19</span>. Both histories retain that digit.</p>
+<p>The earlier square-root estimate gives a second reading that any other exact solution must match.</p>
+<div class="both spaced"><div><div class="label">Required</div><div class="big" id="wanted">?</div></div><div><div class="label">Observed</div><div class="big" id="actual">?</div></div></div>
+<button class="full done" id="second">Read its first digit</button>
+<div class="med spaced" id="verdict" aria-live="polite"></div>
+<div class="rule"></div><p class="small">The two paths give consistent endings at every precision. A natural number would eventually add only zeroes on the left. Neither path does.</p>
+</aside></div>
+<details><summary>What exactly is being counted?</summary><p>For n labeled runs let S(n) be the sum of binomial coefficients from column 0 to 16. For n &gt; 16, a fixed-width record of all allowed groups needs an extra bit to add one shared overflow warning precisely when S(n) is a power of two. The known row n = 33 gives 2³².</p>
+<p>A match at depth d means that S(n) and 2<sup>1031</sup> have the same remainder modulo 19<sup>d</sup>. In each row above, 0 to 18 are possible next base-19 digits. Numbers shown in full are written in decimal. The browser recomputes the selected count. Reveal the next test to check all nineteen extensions.</p>
+<p>After the first two digits, the endings 214 and 290 lead to the only two histories that can always extend. The proof covers every depth. This page carries 340 further digits of each. A proposed exact answer other than 33 must match the second polynomial H(2n − 13) to the integer just above the scaled square root. Its first digit alone settles this example.</p></details>
+</section>
+<section id="branch" hidden>
+<div class="intro"><div><div class="label over">The exponent &nbsp; · &nbsp; One more place</div><h1>One open branch</h1></div>
+<p>Keep only the count meter. In a full period of exponents, one class still has both futures. Some of its extensions pass at every depth. Others eventually fail.</p></div>
+<div class="cols">
+<div class="panel"><div class="row"><h2>Follow the undecided class</h2><button class="tight" id="home">Start again</button></div>
+<div class="stats"><div><div class="label">Depth now</div><div class="big" id="stage"></div></div><div><div class="label">Fail next</div><div class="big" id="blocked"></div></div><div><div class="label">Stay open</div><div class="big">1</div></div></div>
+<div class="tip med"><div class="label">Current exponent class</div><div id="curB"></div></div>
+<p class="med info">Add a multiple of the current period. Choose a digit to inspect that whole class.</p>
+<div class="tiles" id="children"></div>
+<div class="legend spaced"><span class="key n">Fails</span><span class="key">Passes at every depth</span><span class="key w">Still open</span></div>
+<div class="tray med"><b id="activeB"></b><p id="result"></p></div>
+<div class="flex"><button id="before" class="tight">← Back</button><button class="primary fill" id="deeper">Follow the open class →</button></div>
+<div class="rule"></div><div class="label">42 certified digits · earliest on the left</div>
+<div class="rail rails" id="ribbon"></div><p class="small">Select any step. The peach squares mark digit 17. The theorem continues past the displayed strip.</p></div>
+<aside class="panel dark"><div class="label">Check an exponent</div>
+<h2 style="margin-top:9px">Where does it leave?</h2>
+<p class="med">Test the exponent b in 2<sup>b</sup>. Enter a whole number up to 75 digits long.</p>
+<form id="testB" class="flex spaced"><input aria-label="Exponent" type="text" id="exponent" maxlength="75" inputmode="numeric" value="45833" required pattern="[0-9]+" style="flex:1"><button class="done">Check</button></form>
+<div class="flex" id="presets"></div>
+<div class="rule"></div><div class="label" id="statusLabel">First failure</div><div id="tested" class="big"></div><p class="med" id="detail"></p><div class="rule"></div>
+<p class="small">A pass says that a row exists at every finite precision for this meter. The other tab shows exactly why the matching rows matter.</p>
+</aside></div>
+<details><summary>Why does the price alternate?</summary>
+<p>For the first digit, exponents congruent to 17 modulo 18 fail. Among those congruent to 5 modulo 18, only 5 modulo 342 survives the second digit. All remaining classes outside 5 modulo 18 have a match at every depth.</p>
+<p>Write an exponent in the open class as 5 + 342j. Compare the base-19 digits of j to the strip from the low end. At the first different digit subtract the open digit, double the difference and take the remainder modulo 19. At an even position, starting with position zero, the class survives forever exactly when the remainder is a nonzero square. At an odd position every difference fails. A square has an even number of trailing zero digits before its first nonzero digit.</p>
+<p>Every fixed exponent eventually leaves the open class. The full Lean test uses an integer polynomial of degree 15. This small reader stops at the end of its strip.</p></details></section><section id="windows" hidden>
+<div class="intro"><div><div class="label over">How often does it fail?</div><h1>Sliding window</h1></div><p>Take consecutive exponents anywhere along the number line. At these special lengths, the number eventually ruled out by the count meter can vary by just one.</p></div>
+<div class="cols"><div class="panel">
+<div class="row"><label>Start &nbsp;<input type="number" min="0" max="500000" step="1" id="start" value="0" required></label>
+<label>Length &nbsp;<select id="length"><option>18</option><option selected>342</option><option value="6498">6,498</option><option value="123462">123,462</option></select></label></div>
+<div class="flex actions"><button id="left">−1</button><button id="right">+1</button><button id="reset" class="tight">First 342</button><button class="tight" id="rare">First 712</button><button class="tight" id="from6">Start at 6</button></div>
+<div class="stats"><div><div class="label">Ruled out</div><div class="big" id="reject"></div></div><div><div class="label">Still match</div><div class="big" id="pass"></div></div><div><div class="label">Can vary by</div><div class="big">1</div></div></div>
+<div class="tip med" id="comparison" aria-live="polite"></div><p class="med info" id="traceText"></p>
+<div class="matrix" id="matrix"></div>
+<div class="legend"><span class="key">Matches</span><span class="key n">Fails</span><span class="key w">Deciding exponent</span></div>
+<p class="small info" id="strip"></p><button class="tight" id="examine">Inspect deciding exponent →</button></div>
+<aside class="panel dark"><div class="label">Long-run fraction rejected</div><div class="big" style="margin-top:8px">79 / 720</div>
+<p>About 10.97% of candidate exponents fail this one test. The fraction approaches that value even if the starting point changes.</p>
+<div class="rule"></div><h2>One late arrival</h2><p>Start at 0 with a length of 6,498. Every complete window within the first 250,000 exponents loses 713. Try <b>First 712</b>, then step back one.</p>
+<p class="small">This first occurrence comes from a direct calculation. Lean proves that both counts are possible and no others are.</p><div class="rule"></div><div class="label">Independently checked</div><p id="testedTotal" class="med"></p></aside></div>
+<details><summary>Why is there only one vote left?</summary><p>For L = 18 × 19ᵏ, the first k + 1 digits rule out the integer part of 79L / 720 in every period. Exactly one class per period has an unsettled future. Its representative in the chosen window either fails later or keeps matching. The same argument works across the join between periods.</p></details></section>
+<footer>Claim Window &nbsp; / &nbsp; CLEAN PEACHES &nbsp; · &nbsp; 23 December 2026 &nbsp; · &nbsp; Offline experiment<br>16 swaps among labeled runs. The count uses the first 17 binomial coefficients. The full classification of exact powers remains open.</footer></main>
+<script>
+'use strict';
+const D=__DATA__, $=id=>document.getElementById(id),say=(id,v)=>$(id).textContent=v,fmt=x=>x.toLocaleString('en-US'), indices=n=>Array.from({length:n},(_,i)=>i),digits=indices(19);
+function tab(id){
+ for(const e of document.querySelectorAll('[data-page]')){
+   const on=e.dataset.page===id;e.setAttribute('aria-pressed',on);$(e.dataset.page).hidden=!on
+ }
+}
+for(const e of document.querySelectorAll('[data-page]'))e.onclick=()=>tab(e.dataset.page);
+const abbreviated=x=>String(x).length<19?fmt(x):String(x).slice(0,6)+'…'+String(x).slice(-8);
+const target=2n**1031n, prime=19n;
+function ways(n){
+ let s=1n,t=1n;for(let i=1n;i<=16n;i++){t=t*(n-i+1n)/i;s+=t}return s
+}
+const historyRows=D.paths.map((path,a)=>{let n=a?290n:214n,m=361n;return path.map(d=>{const last=n;n+=m*BigInt(d);m*=prime;return last})});
+let level=3,reveal=false,chosen=0,col=0,meter=false;
+function rowAt(a,i){return historyRows[a][level-3]+prime**BigInt(level-1)*BigInt(i)}
+function redraw(){
+ say('depth',level);$('level').value=level;$('prev').disabled=level===3;$('next').disabled=$('follow').disabled=level===342;
+ say('extends',reveal?2:'?');
+ $('routes').innerHTML=historyRows.map((v,a)=>'<div class="tray"><div class="name"><span class="pill '+(a?'east':'')+'">'+(a?'East':'West')+'</span><b>From '+abbreviated(v[level-3])+'</b></div><div class="tiles">'+digits.map(i=>{
+    const ok=i===D.paths[a][level-3],sel=chosen===a&&col===i;
+    return '<button data-a="'+a+'" data-i="'+i+'" aria-label="'+(a?'East':'West')+' '+i+(reveal?(ok?', extends':', ends'):'')+'" class="'+(reveal?(ok?'stay':'lost'):'')+(sel?' sel':'')+'">'+i+'</button>'
+ }).join('')+'</div></div>').join('');
+ for(const b of $('routes').querySelectorAll('button'))b.onclick=()=>{chosen=+b.dataset.a;col=+b.dataset.i;redraw();$('routes').querySelector('.sel').focus({preventScroll:true})};
+ const n=rowAt(chosen,col),m=prime**BigInt(level);
+ if((ways(n)-target)%m!==0n)throw Error('Count check');
+ say('picked',(chosen?'East':'West')+' · digit '+col+' · row ending in decimal');
+ say('chosen',abbreviated(n));$('chosen').title=String(n);
+ let msg='The selected ending matches the count through all '+level+' digits.';
+ if(reveal){
+   const live=digits.filter(a=>(ways(n+m*BigInt(a))-target)%(19n*m)===0n);
+   if(live.length!==(D.paths[chosen][level-3]===col?19:0))throw Error('History check');
+   msg=live.length?'All 19 possible next digits work for one more step. Only one keeps going indefinitely.':'All 19 ways of adding one more digit fail. This ending matched perfectly until now.'
+ }
+ say('why',msg);say('peek',reveal?'Hide next test':'Test one more digit');
+ say('zoom',level>=243?'The modulus is now larger than the target itself. The count on the changing row can exceed the target by a multiple of that modulus.':'One more digit multiplies the modulus by 19. Row endings are compared at the same precision.')
+}
+function depth(d){level=d;col=0;chosen=0;redraw()}
+$('level').oninput=()=>depth(+$('level').value);
+for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>depth(+b.dataset.depth);
+$('prev').onclick=()=>depth(level-1);$('next').onclick=()=>depth(level+1);
+$('follow').onclick=()=>{level++;col=D.paths[chosen][level-3];reveal=true;redraw()};
+$('peek').onclick=()=>{reveal=!reveal;redraw()};
+const H=[3764683449368576n, 370199211540480n, 18649572966400n, 724020756480n, 25276317696n, 880803840n, 9175040n, 0n, 65536n];
+function second(){
+ let x=0n;for(let i=H.length-1;i>=0;i--)x=H[i]-3n*x;
+ const a=(target*1371195958099968000n)<<32n;
+ let y=1n<<564n;while(y*y>a)y=(y+a/y)/2n;
+ if(x%19n!==7n||(y+1n)%19n!==13n||(y+1n)**2n<=a)throw Error('Second reading check');
+ say('wanted',meter?(y+1n)%19n:'?');say('actual',meter?x%19n:'?');
+ say('second',meter?'Cover second meter':'Read its first digit');
+ say('verdict',meter?'The required digit is 13. At row address 5 the actual digit is 7. Both histories fail this check immediately. No row has count 2¹⁰³¹.':'Keep this meter covered to see how far the first one can take you.')
+}
+$('second').onclick=()=>{meter=!meter;second()};
+const sq=new Set([1,4,9,16,6,17,11,7,5]);
+let base=[5n],period=[342n];
+for(const d of D.digits){base.push(base.at(-1)+BigInt(d)*period.at(-1));period.push(period.at(-1)*19n)}
+function inspect(b,max=42){
+ if(b%18n===17n)return [1,'Remainder 17 modulo 18 never occurs as an exponent for this count modulo 19.'];
+ if(b%18n!==5n)return [0,'This starting class has a responsive row at every depth.'];
+ if(b%342n!==5n)return [2,'The first digit forces row address 5. The next requires exponent 5 modulo 342.'];
+ let j=b/342n;
+ for(let k=0;k<max;k++){
+  const d=Number(j%19n),a=D.digits[k],v=(d-a+19)%19;
+  if(v){
+   const r=2*v%19;
+   const intro='At position '+k+', digit '+d+' differs from '+a+'. ';
+   if(k%2)return [k+3,intro+'The first difference lies at an odd position.'];
+   return [sq.has(r)?0:k+3,intro+'The doubled difference leaves '+r+' modulo 19, '+(sq.has(r)?'a square.':'a nonsquare.')]
+  }
+  j/=19n
+ }
+ return [null,'Matches all '+max+' displayed digits. A deeper check is needed.']
+}
+let k=0,sel=1;
+function stage(i,j=D.digits[i]){
+ k=i;sel=j;
+ const p=period[i],u=base[i],a=D.digits[i],b=u+p*BigInt(j);
+ say('stage',i+2);say('blocked',i%2?18:9);
+ say('curB',fmt(u)+' modulo '+fmt(p));say('activeB','Exponent '+fmt(b));
+ $('before').disabled=!i;$('deeper').disabled=i===41;
+ $('children').innerHTML=digits.map(x=>{
+   const r=inspect(u+p*BigInt(x),i+1)[0];
+   return '<button class="'+(r===null?'open':r===0?'stay':'lost')+(x===j?' sel':'')+'" data-digit="'+x+'" aria-label="Digit '+x+', '+(r===null?'open':r===0?'passes':'fails')+'">'+x+'</button>'
+ }).join('');
+ for(const e of $('children').children)e.onclick=()=>{stage(k,+e.dataset.digit);$('children').children[sel].focus({preventScroll:true})};
+ say('result',j===a?'Open at depth '+(i+3)+'. One of the next 19 possibilities will keep both futures open.':inspect(b,i+1)[0]===0?'This whole class matches the count meter at every precision.':'This whole class fails at depth '+(i+3)+'.');
+ for(const e of $('ribbon').children)e.setAttribute('aria-pressed',String(+e.dataset.step===k));
+}
+$('ribbon').innerHTML=D.digits.map((d,i)=>'<button data-step="'+i+'" class="'+(d===17?'echo':'')+'" title="Position '+i+', digit '+d+'" aria-label="Position '+i+', digit '+d+'">'+d+'</button>').join('');
+for(const b of $('ribbon').children)b.onclick=()=>stage(+b.dataset.step);
+$('before').onclick=()=>stage(k-1);$('deeper').onclick=()=>stage(k+1);$('home').onclick=()=>stage(0);
+function test(x){
+ const b=BigInt(x),[r,s]=inspect(b);
+ $('exponent').value=b.toString();say('statusLabel',r===null?'Displayed limit':r?'First failure':'Count test');
+ say('tested',r===null?'Open at 44':r?'Depth '+r:'All depths');say('detail',s)
+}
+$('testB').onsubmit=e=>{e.preventDefault();test($('exponent').value)};
+$('presets').innerHTML=[17,23,347,689,1031,45833].map(j=>'<button data-p="'+j+'">'+fmt(j)+'</button>').join('');
+for(const b of $('presets').children)b.onclick=()=>test(b.dataset.p);
+let at=0,size=342,special=5;
+function windowAt(s,n){
+ at=Math.min(500000,Math.max(0,s));size=n;$('start').value=at;$('length').value=size;
+ $('left').disabled=at===0;$('right').disabled=at===500000;
+ const ix=[18,342,6498,123462].indexOf(size);
+ const first=ix===0?5:Number(base[ix-1]);
+ special=at+((first-at)%size+size)%size;
+ const status=inspect(BigInt(special))[0],lo=Math.floor(79*size/720),cost=lo+(status?1:0);
+ say('reject',fmt(cost));say('pass',fmt(size-cost));
+ say('comparison','Exponents '+fmt(at)+' to '+fmt(at+size-1)+'. The first '+(ix+1)+' digit'+(ix?'s':'')+' rule out '+fmt(lo)+'. Exponent '+fmt(special)+(status?' also fails at depth '+status+'.':' keeps matching.'));
+ const count=Math.min(size,342),offset=at+Math.min(size-count,Math.max(0,special-at-170));
+ say('traceText',size>count?'Zoomed to 342 consecutive exponents around the deciding entry.':'Each square is one exponent. Read left to right, then down.');
+ $('matrix').innerHTML=indices(count).map(i=>{
+  const x=offset+i,d=inspect(BigInt(x))[0],label=fmt(x)+(d?' · fails at '+d:' · all depths');
+  return '<button class="'+(x===special?'pick':d?'lost':'stay')+'" title="'+label+'" aria-label="'+label+'" data-x="'+x+'"></button>'
+ }).join('');
+ for(const e of $('matrix').children)e.onclick=()=>{test(e.dataset.x);tab('branch');$('exponent').focus()};
+ say('strip',fmt(offset)+'–'+fmt(offset+count-1)+' shown. Select a square to test its exponent.');
+}
+$('start').oninput=()=>{if($('start').checkValidity())windowAt(+$('start').value,size)};
+$('length').onchange=()=>windowAt(at,+$('length').value);
+$('left').onclick=()=>windowAt(at-1,size);$('right').onclick=()=>windowAt(at+1,size);
+$('reset').onclick=()=>windowAt(0,342);$('from6').onclick=()=>windowAt(6,342);$('rare').onclick=()=>windowAt(286260,6498);
+$('examine').onclick=()=>{test(special);tab('branch');$('exponent').focus()};
+say('testedTotal',fmt(D.failed)+' of the first 500,000 exponents failed. The digit rule and the polynomial test agreed on all 500,000.');
+redraw();second();stage(0);test(45833);windowAt(0,342);
+</script></body></html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing pair · Claim Window</title>
+<style>
+:root{color-scheme:light;--bg:#faf6ec;--paper:#fffdf7;--fg:#123d36;--mid:#4b6961;--green:#176050;--line:#d0d7c9;--lt:#e6efe4;--hot:#9f4119;--glow:#ffb77c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1116px;margin:auto;padding:20px 24px 38px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.value{font:400 1.65rem/1.08 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.55rem,5.8vw,4.5rem);letter-spacing:-.05em}
+h3{font-size:1.24rem}
+header,.line,.group,nav,.hero,.pick,.legend,.stats{display:flex;gap:10px;align-items:center}
+header,.line,.hero{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header,.label,dt{letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:.7rem}
+.hero{margin:16px 0;gap:12px}
+.hero p{max-width:505px;font-size:.96rem}
+button,input{font:inherit}
+button{border:1px solid #b5c2b7;background:transparent;border-radius:9px;padding:8px 12px;font-weight:650;color:inherit;cursor:pointer;font-size:.87rem}
+button:hover{background:var(--lt)}
+button[aria-pressed=true],button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover{background:var(--fg)}
+button:disabled{opacity:.42;cursor:default}
+input{color:var(--fg);accent-color:var(--green)}
+input[type=number]{width:82px;border:1px solid #becabf;border-radius:9px;padding:7px;font-weight:bold;background:var(--paper)}
+input[type=range]{width:100%;min-width:54px;margin:0;cursor:pointer}
+:focus-visible{outline:3px solid #dd641e;outline-offset:3px}
+nav,.pick,.legend{flex-wrap:wrap;gap:7px}
+nav{border-block:1px solid var(--line);padding:10px 0}
+nav small{margin-left:auto}
+.row{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start;margin:16px 0}
+aside,article{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:18px 20px}
+article{background:var(--fg);color:#f7faf2;border-color:var(--fg)}
+article .line{align-items:baseline}
+article h2{font-size:1.5rem}
+small,.dim{font-size:.87rem;color:var(--mid)}
+article small{color:#cfe3d4}
+.legend{font-size:.76rem;color:#e1ede3;margin-top:10px;gap:12px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{display:block;width:12px;height:10px;border-radius:3px;background:var(--c)}
+canvas{display:block;width:100%;height:480px;cursor:crosshair;margin-top:6px;touch-action:pan-y}
+#lifts{height:486px}
+#selection{line-height:1.4}
+aside h2{font-size:2.12rem;margin:5px 0 8px}
+aside p{font-size:.94rem}
+aside .label{color:var(--hot)}
+.pick{margin:12px 0}
+.pick button{font-size:.81rem;padding:6px 9px}
+.stats{border-block:1px solid var(--line);margin:12px 0;padding:10px 0;gap:16px}
+.stats>div{flex:1}
+.value{display:block;font-size:2rem;margin:4px 0}
+.heat{color:var(--hot)}
+.result{padding:12px 14px;background:var(--lt);border-radius:10px;font-size:.92rem;margin-top:12px}
+.result strong{display:block;margin-bottom:4px}
+.warm{background:#ffe5c9}
+#credits{margin-top:10px}
+.steps{display:grid;grid-template-columns:auto 1fr auto;gap:10px;margin:9px 0}
+.steps button{font-size:.94rem;padding:6px 12px}
+.rule{border-top:1px solid var(--line);padding-top:11px;margin-top:13px}
+#caps{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:15px 0}
+#caps dd{font-weight:650;overflow-wrap:anywhere}
+section[hidden]{display:none}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px;max-width:82ch;font-size:.96rem}
+footer{font-size:.82rem;color:var(--mid);margin-top:15px}
+@media(max-width:960px){.hero p{max-width:none}article,aside{padding:15px}.row{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}nav small{margin:0}}
+@media(max-width:770px){.row{grid-template-columns:1fr}aside{grid-row:1}main{padding:14px}.hero{gap:9px}.hero p{font-size:.91rem}.pick{gap:6px}.stats{gap:9px}.value{font-size:1.7rem}aside h2{font-size:1.8rem}}
+@media(max-width:510px){.hero{margin:12px 0}.group{gap:6px}main{padding:11px}article,aside{padding:13px}header,.label,dt{font-size:.63rem;letter-spacing:.08em}button{padding:7px 9px;font-size:.82rem}p,aside p,small,.dim{font-size:.86rem}.row{margin:10px 0}canvas{height:462px}#lifts{height:470px}.legend{gap:7px}.stats>div{min-width:0}aside h2{font-size:1.65rem}}
+</style></head><body><main>
+<header><div class="group"><svg viewBox="0 0 30 30" width="25" height="25" aria-hidden="true"><path fill="#197061" d="M14 8Q10 1 2 2Q5 10 14 8M15 9Q17 0 26 1Q24 9 15 9"/><path fill="#ee976c" d="M15 10C4 4-4 18 9 27Q15 32 21 27C34 18 26 4 15 10"/><path fill="none" stroke="#b8582d" stroke-width="1.3" d="M15 10Q19 17 15 23"/></svg> Clean Peaches</div><span>Claim Window · Offline</span></header>
+<div class="hero"><h1>The missing pair</h1><p>Each sufficiently late hit needs its own binary root. At 46 swaps there are only 44 roots. Together with the first hit at 93, that leaves <strong>at most 45 hits across all run counts.</strong></p></div>
+<nav aria-label="Experiment"><button id="tab1" aria-pressed="true">Find the missing pairs</button><button id="tab2" aria-pressed="false">Open the 46-swap proof</button><small>22 December 2026 · Full arithmetic stays local</small></nav>
+<section id="survey">
+<div class="row">
+<article><div class="line"><h2>Where the pairs go missing</h2><small>2 to 2,048 swaps</small></div>
+<small>Each row covers 32 allowances. Add the column to the row label.</small>
+<canvas id="grid" tabindex="0" aria-label="Branch survey. Click a cell or use arrow keys to select an allowance."></canvas>
+<div class="legend"><span><i style="--c:#487267"></i>All roots</span><span><i style="--c:#ffb477"></i>Two missing</span><span><i style="--c:#80e4ed"></i>Rule exception</span><span><i style="--c:#fffdf0"></i>Selected</span></div>
+</article>
+<aside>
+<div class="line"><label class="label" for="k">Swap allowance</label><input id="k" type="number" value="46" min="2" max="2048"></div>
+<div class="steps"><button id="prev" aria-label="Previous allowance">−</button><input type="range" min="2" max="2048" id="ks" value="46" aria-label="Allowance"><button id="next" aria-label="Next allowance">+</button></div>
+<h2 id="selection" aria-live="polite"></h2>
+<div class="stats"><div><div class="label">Allowance</div><span class="value" id="allow"></span></div><div><div class="label">Roots</div><span class="value" id="roots"></span></div><div><div class="label">Missing</div><span class="value heat" id="gap"></span></div></div>
+<p id="evidence"></p>
+<div id="disc" class="result"></div>
+<div class="pick" aria-label="Select a case"><button data-k="14">14</button><button data-k="46">46</button><button data-k="206">206</button><button data-k="590">590</button><button data-k="1023">1,023</button><button data-k="2047">2,047</button></div>
+<div class="rule"><h3>Try a rule and break it</h3>
+<p style="margin-top:7px">Guess that columns 14 and 27 always lose a pair, and every other column stays full. The rule misses nine cases.</p>
+<div class="pick"><button id="mistake" class="primary">Next exception</button><button id="overlay" aria-pressed="true">Show exceptions</button></div>
+<p class="dim" id="why"></p></div>
+</aside></div>
+</section>
+<section id="forty" hidden>
+<div class="row">
+<article><div class="line"><h2>748 positions · 44 branches</h2><small>17 stages</small></div>
+<small>Select a tile. Read from left to right for more binary precision.</small>
+<canvas id="lifts" tabindex="0" aria-label="Rows of branch positions for 46 swaps. Select a tile or navigate using the arrow keys."></canvas>
+<div class="legend"><span><i style="--c:#719489"></i>156 saturated</span><span><i style="--c:#ffb477"></i>6 copies of 93</span><span><i style="--c:#287f70"></i>586 excluded</span><span><i style="--c:white"></i>Selected</span></div></article>
+<aside><div class="label">Early positions · Lean checked</div><h2 id="which"></h2>
+<div class="pick"><button id="row93">Row 93</button><button id="after">One lift later</button><button id="last">Final stage</button></div>
+<label class="label" for="branch">Branch <span id="bn"></span> of 44</label><div class="steps"><button id="up" aria-label="Previous branch">−</button><input type="range" id="branch" min="1" max="44"><button id="down" aria-label="Next branch">+</button></div>
+<label class="label" for="stage">Stage <span id="sn"></span> of 16, starting at 0</label><div class="steps"><button id="left" aria-label="Earlier stage">−</button><input type="range" id="stage" min="0" max="16"><button id="right" aria-label="Later stage">+</button></div>
+<dl id="caps"><div><dt>Starting residue</dt><dd id="start"></dd></div><div><dt>Input bits fixed</dt><dd id="width"></dd></div><div><dt>Row modulo 131,071</dt><dd id="rem"></dd></div><div><dt>Count modulo 131,071</dt><dd id="tested"></dd></div></dl>
+<div id="proof" class="result" role="status"></div>
+<p id="credits" class="dim">The early check reaches 2<sup>131,075</sup> runs, exclusive. From 2<sup>102,674</sup> onward, any two hits need different roots. The ranges overlap. The 44 slots for additional hits could all be empty.</p></aside>
+</div>
+</section>
+<details><summary>What counts as a hit?</summary><p>At n labeled runs, a report names every possible subset of up to k swaps. Larger subsets share a single overflow warning. A hit occurs if overflow is possible and the legal reports fill a power of two exactly. The warning then increases the minimum fixed width by one bit.</p><p>At 2k + 1, exactly one member of every complementary pair is legal. That always gives a hit. The question is whether any other row rings.</p></details>
+<details><summary>What is the connection to a root?</summary><p>Multiply the count by k! to obtain a polynomial with integer coefficients. A binary root gives a consistent way to force more and more low zero bits in that polynomial. A successful branch test counts exactly the distinct roots in the 2-adic integers. Even a perfect sequence of low zeros does not show that a particular positive count has no odd factor.</p><p>For k from sixteen onward, the proof forces each sufficiently late hit to determine one root. Distinct hits that late must determine distinct roots. An unused root can remain unused forever.</p></details>
+<details><summary>Why can’t just one go missing?</summary><p>After a successful census all the binary roots are simple. Remove each linear factor once. A single remaining degree would give another root. If two degrees remain, they form a quadratic with no binary root. Its discriminant must be a nonsquare. Removing a linear factor changes the discriminant by a nonzero square.</p><p>A square alone cannot force all the roots to be present for arbitrary polynomials. Lean checked that x³ − 3x + 1 has discriminant 81 and no binary root. Whether this kind of failure occurs in the counting family stays open here.</p></details>
+<details><summary>What did the survey check?</summary><p>The chart contains 2,047 finite branch calculations. Exactly 127 allowances have two missing branches. The other 1,920 have full counts. These results are computed observations. The separately marked small cases and general implications were checked in Lean. PARI/GP computed the full integer discriminants through 256, independently of the branch survey.</p><p>The two low-precision tests behave differently at 14. Eight output bits leave a partial list of length twelve with an unfinished search. A successful calculation at 32 bits also gives twelve, and justifies the count. At 1,023 the lower-budget run looked two short. It took more precision to resolve. A stopped computation earns no deficit.</p></details>
+<footer>Hearthline for Chris Pang · CLEAN PEACHES · No network or saved data</footer>
+</main>
+<script>
+'use strict'
+const census=__CENSUS__, discs=__DISCS__, data=__DATA__
+const E=id=>document.getElementById(id)
+const set=(id,x)=>E(id).textContent=x
+const fmt=v=>v.toLocaleString('en-US')
+const mistakes=census.filter(([k,c])=>(k>c)!==[14,27].includes(k%32)).map(r=>r[0])
+const checked=new Set([2,3,14,27,29,46,78,91,110,123])
+let page=1,k=46,branch=data.findIndex(a=>a[0]===93)/17,stage=5,overlay=true
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,Math.floor(x||a)))
+const cols={normal:'#487267',marked:'#ffb477',error:'#80e4ed',quiet:'#719489',out:'#287f70'}
+const scales={}
+function remCount(n){
+ let choose=1n,tot=1n
+ for(let j=1n;j<=46n&&j<=BigInt(n);j++){
+  choose=choose*(BigInt(n)+1n-j)/j
+  tot+=choose
+ }
+ return Number(tot%131071n)
+}
+function type(a){return a[3]<=32&&a[4]<=46?'quiet':a[3]<=32&&a[4]===93?'marked':'out'}
+function draw(){
+ const root=page===1, id=root?'grid':'lifts'
+ const cv=E(id),w=cv.clientWidth,h=cv.clientHeight
+ if(!w||!h)return
+ const c=cv.getContext('2d'),ratio=Math.max(2,devicePixelRatio||1)
+ cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio);c.scale(ratio,ratio)
+ const n=root?32:17,m=root?65:44,l=root?37:31,t=24
+ const dx=(w-l-4)/n,dy=(h-t-5)/m
+ scales[id]={n,m,l,t,dx,dy}
+ c.fillStyle='#d6e7d9';c.font='11px system-ui';c.textAlign='right'
+ for(let row=0;row<m;row++){
+  if(row%4===0||(!root&&row===43))c.fillText(root?32*row:row+1,l-6,t+dy*(row+.5)+3)
+ }
+ c.textAlign='center'
+ for(let col=0;col<n;col++)if(!root?(w>394||col%2===0):[0,4,8,11,14,17,20,23,27,31].includes(col)){
+  c.fillStyle=root&&[14,27].includes(col)?'#ffc696':'#c2d9d1'
+  c.fillText(col,l+dx*(col+.5),14)
+ }
+ const cursor=root?k:branch*17+stage,cy=Math.floor(cursor/n),cx=cursor%n
+ c.fillStyle='#ffffff15';c.fillRect(l,t+cy*dy,n*dx,dy);c.fillRect(l+cx*dx,t,dx,m*dy)
+ for(let i=root?2:0;i<=(root?2048:747);i++){
+  const x=l+dx*(i%n),y=t+dy*Math.floor(i/n)
+  const err=root&&overlay&&mistakes.includes(i)
+  c.fillStyle=err?cols.error:root?(census[i-2][1]===i?cols.normal:cols.marked):cols[type(data[i])]
+  c.fillRect(x+1,y+.75,dx-2,dy-1.5)
+ }
+ c.lineWidth=2;c.strokeStyle='#fffcf3'
+ c.strokeRect(l+cx*dx-.25,t+cy*dy-.5,dx+.5,dy+1)
+}
+function select(n){
+ k=clamp(n,2,2048)
+ const [,r,vis,missing,h]=census[k-2], d=discs[k-2]
+ E('k').value=k;E('ks').value=k
+ E('prev').disabled=k===2;E('next').disabled=k===2048
+ set('allow',fmt(k));set('roots',fmt(r));set('gap',fmt(k-r))
+ set('selection',k===r?'Every branch is present.':'Two branches are missing.')
+ let reason=checked.has(k)?'Lean proved this count. ':'Computed in the finite survey. '
+ if(k===46)reason+='Only row 93 is confirmed. The full list has between 1 and 45 hits.'
+ else if(k===14)reason+='At eight bits the list also had length 12, but that search was incomplete.'
+ else if(k===3)reason+='There are 17 positions in the stable period and three distinct roots.'
+ else reason+='The search visited '+fmt(vis)+' nodes. The largest slope valuation on a surviving leaf was '+h+'.'
+ set('evidence',reason)
+ let message,title
+ if(d){
+  const [,v,u]=d
+  title=v%2||u!==1?'Nonsquare discriminant':'Passes the binary square test'
+  message='The exponent of two is '+fmt(v)+'. The odd part leaves '+u+' modulo 8. '
+  message+=v%2?'The exponent is odd. Even a remainder of 1 cannot save it.':u!==1?'An odd square must leave remainder 1.':'Both necessary checks pass. This alone would not count the roots.'
+ }else{
+  title='Outside the discriminant survey'
+  message='The independent discriminant calculation ends at 256. This branch count comes from the low-digit search.'
+ }
+ E('disc').className='result'+(d&&(d[1]%2||d[2]!==1)?' warm':'')
+ E('disc').innerHTML='<strong>'+title+'</strong>'+message
+ for(const z of document.querySelectorAll('[data-k]'))z.setAttribute('aria-pressed',String(+z.dataset.k===k))
+ const predicted=[14,27].includes(k%32)
+ set('why','At '+fmt(k)+', column '+k%32+' predicts '+(predicted?'a missing pair':'a full count')+'. '+(mistakes.includes(k)?'The calculation disagrees.':'The calculation agrees.'))
+ E('overlay').setAttribute('aria-pressed',String(overlay))
+ draw()
+}
+function show(b,j){
+ branch=clamp(b,0,43);stage=clamp(j,0,16)
+ const pos=17*branch+stage,a=data[pos]
+ const [r,h,,length,low,u]=a,outcome=type(a),rem=remCount(u)
+ const desc=length<=32?'Row '+fmt(low):fmt(length)+'-bit row'
+ set('which',desc)
+ set('bn',branch+1);set('sn',stage)
+ E('branch').value=branch+1;E('stage').value=stage
+ E('up').disabled=branch===0;E('down').disabled=branch===43;E('left').disabled=stage===0;E('right').disabled=stage===16
+ set('start',fmt(r)+' mod '+fmt(2**(5+h)));set('width',fmt(2**(stage+1)+3+h))
+ set('rem',fmt(u));set('tested',fmt(rem))
+ let title,reason
+ if(outcome==='marked'){title='Confirmed hit · one extra bit';reason='The count is 2⁹². Six positions refer to this same row.'}
+ else if(outcome==='quiet'){title='Overflow cannot happen';reason='Every subset is legal here. The message needs no extra answer.'}
+ else{title='This row is excluded';reason='The legal count leaves '+fmt(rem)+'. A power of two would leave one of 1, 2, 4, …, 65,536 modulo 131,071.'}
+ if(length>32)reason+=' The low 32 input bits give '+fmt(low)+'.'
+ E('proof').className='result'+(outcome==='marked'?' warm':'')
+ E('proof').innerHTML='<strong>'+title+'</strong>'+reason
+ draw()
+}
+function switchPage(q){
+ page=q
+ E('survey').hidden=q!==1;E('forty').hidden=q!==2
+ E('tab1').setAttribute('aria-pressed',String(q===1));E('tab2').setAttribute('aria-pressed',String(q===2))
+ if(q===1)select(k);else show(branch,stage)
+}
+function choose(id,i){
+ if(id==='grid'){if(i>=2&&i<=2048)select(i)}
+ else if(i>=0&&i<748)show(Math.floor(i/17),i%17)
+}
+for(const id of ['grid','lifts']){
+ const cv=E(id)
+ cv.onclick=e=>{
+   const {n,m,l,t,dx,dy}=scales[id]
+   const col=Math.floor((e.offsetX-l)/dx),r=Math.floor((e.offsetY-t)/dy)
+   if(col>=0&&col<n&&r>=0&&r<m)choose(id,r*n+col)
+ }
+ cv.onkeydown=e=>{
+   const {n}=scales[id],stride={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[e.key]
+   if(!stride)return
+   e.preventDefault()
+   choose(id,(id==='grid'?k:branch*17+stage)+stride)
+ }
+}
+E('tab1').onclick=()=>switchPage(1);E('tab2').onclick=()=>switchPage(2)
+E('k').onchange=e=>select(+e.target.value)
+E('ks').oninput=e=>select(+e.target.value)
+E('branch').oninput=e=>show(+e.target.value-1,stage);E('stage').oninput=e=>show(branch,+e.target.value)
+E('prev').onclick=()=>select(k-1);E('next').onclick=()=>select(k+1)
+E('up').onclick=()=>show(branch-1,stage);E('down').onclick=()=>show(branch+1,stage)
+E('left').onclick=()=>show(branch,stage-1);E('right').onclick=()=>show(branch,stage+1)
+E('row93').onclick=()=>show(data.findIndex(a=>a[0]===93)/17,5)
+E('after').onclick=()=>show(data.findIndex(a=>a[0]===93)/17,6)
+E('last').onclick=()=>show(branch,16)
+E('mistake').onclick=()=>select(mistakes.find(a=>a>k)||mistakes[0])
+E('overlay').onclick=()=>{overlay=!overlay;select(k)}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>select(+b.dataset.k)
+window.addEventListener('resize',draw)
+switchPage(1)
+</script></body></html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three clocks · Claim Window</title>
+<style>
+:root{color-scheme:light;--paper:#faf6eb;--ink:#133d36;--pine:#125748;--soft:#e5eddf;--sub:#4d695f;--line:#ccd4c5;--card:#fffdf6;--red:#933b18;--peach:#ffb27c;--honey:#ffdbad;--mint:#c5e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:14px 24px 35px;margin:auto}
+header,nav,.flex,.row,.intro,.legend,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.row,.intro{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.label,.brand,dt{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,dd{font:400 1.64rem/1.13 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,6.3vw,4.6rem);line-height:1.02;letter-spacing:-.052em}
+.intro{margin:19px 0 17px}
+.intro p{max-width:536px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid #b0bfb0;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:670}
+button:hover,select:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#0b4335}
+button:disabled{cursor:default;opacity:.5}
+button.warm,button.warm[aria-pressed=true]{color:var(--red);background:#ffe7d0;border-color:#edb68f}
+button.warm:hover{background:#ffdbb6}
+:focus-visible{outline:3px solid #ef8548;outline-offset:2px}
+.small,small{font-size:.84rem;color:var(--sub)}
+.shell,.card,details{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.card,details{padding:17px 20px}
+.shell{overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0}
+.stats>div{padding:0 19px}
+.stats>div+div{border-left:1px solid var(--line)}
+dt{color:var(--sub)}
+dd{font-size:1.93rem;margin:3px 0 2px}
+.win{color:var(--red)}
+.stage{background:linear-gradient(113deg,#123e36,#0a312d);padding:15px 21px 16px;color:#fffcf1}
+.stage .small,.stage small,.stage .label{color:var(--mint)}
+.stage button{background:transparent;border-color:#618779;color:var(--card);padding:6px 11px;min-height:33px}
+.stage button:hover{background:#295245}
+.stage button[aria-pressed=true]{color:#183e35;background:var(--honey);border-color:var(--honey)}
+#dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 14px}
+.clock{text-align:center;display:grid;justify-items:center;align-content:start}
+.clock svg{display:block;max-width:100%;width:190px;height:auto}
+.clock h3{font-size:1.18rem}
+.clock p{font-size:.85rem;color:#bcdcca;margin-top:3px}
+#verdict{background:#092b2899;border:1px solid #527367;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:10px 15px;border-radius:11px}
+#reason{flex:1;min-width:min(100%,320px);font-size:.91rem}
+#status{font:normal 1.36rem Georgia,serif;color:var(--peach)}
+.shelf{padding:15px 20px 17px}
+#rows{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:7px;margin-top:11px}
+#rows button{padding:6px 0;position:relative;font-size:.93rem;min-width:0}
+#rows button.save{border-color:#dd8b4c;box-shadow:inset 0 -4px #f1a361}
+#rows button.miss{background:#ffe4c6;color:var(--red)}
+#rows button.miss[aria-pressed=true]{background:#99401b;color:white;border-color:#99401b}
+.two{display:grid;grid-template-columns:1.12fr 1fr;gap:13px;margin:14px 0}
+.two p,details p,.desc{font-size:.91rem;margin-top:8px}
+.two .card:first-child{background:var(--soft)}
+#saved{margin-top:12px;min-height:32px;gap:7px}
+#saved button{min-height:31px;padding:4px 9px}
+#msg{min-height:2.9em;color:var(--pine);font-weight:650}
+#cost{font-size:.98rem}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:650}
+#tree{display:block;width:100%;height:197px;touch-action:pan-y;cursor:crosshair;margin:9px 0}
+#inspect{display:flex;align-items:center;gap:14px}
+#depth{flex:1;accent-color:var(--peach);width:60px;margin:0}
+.stage .pager{flex-wrap:nowrap;gap:7px}
+.legend{gap:14px;color:#e4ebdd;font-size:.84rem}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--mint)}
+.legend i.burn{background:var(--peach)}
+.legend i.keep{outline:2px solid white;background:transparent}
+#cells{display:flex;align-items:end;gap:5px;flex-wrap:wrap;margin:12px 0}
+#cells button{position:relative;min-width:43px;min-height:54px;padding:5px;font-size:.93rem}
+#cells span{display:block;font-weight:500;font-size:.71rem}
+#cells .odd:not([aria-pressed=true]){color:var(--red);background:#ffdebb}
+#inspect output{min-width:97px}
+#summary{font-weight:640}
+code{word-break:break-word;font-size:.95em}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:880px){.intro p{max-width:685px}.stats>div{padding:0 11px}.stats small{font-size:.8rem}dt{font-size:.64rem}#rows{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:680px){main{padding:13px 12px 26px}.brand{font-size:.62rem;gap:6px}.intro{margin:12px 0 14px}.intro p{font-size:.92rem}.stats{grid-template-columns:1fr 1fr;row-gap:12px}.stats>div{padding:0 12px}dt{font-size:.61rem}.stats>div:nth-child(3){border:none}dd{font-size:1.59rem}.stats small{display:block;font-size:.76rem}.stage{padding:14px 10px}.shelf,.card,details{padding:14px 12px}h2{font-size:1.4rem}#verdict{padding:9px 12px}.clock h3{font:650 .78rem system-ui,sans-serif;letter-spacing:0}.clock p{font-size:.73rem;line-height:1.25}#status{font-size:1.2rem}#reason{font-size:.84rem}.two{grid-template-columns:1fr}.shelf .row{gap:5px}button,select{padding:7px 9px;font-size:.8rem}#rows{gap:5px}#rows button{font-size:.82rem}#saved{gap:6px}#tree{height:154px}header{padding-bottom:7px}.small{font-size:.79rem}#inspect{gap:7px}.legend{gap:9px;font-size:.75rem}.stage .label{font-size:.65rem}#msg{min-height:0}#inspect output{min-width:76px;font-size:.81rem}}
+@media(max-width:380px){#rows{grid-template-columns:repeat(6,minmax(0,1fr))}.clock h3{font-size:.7rem}h1{font-size:2.42rem}.clock p{font-size:.68rem}.shelf,.card,details{padding:11px 9px}.stats>div{padding:0 8px}main{padding-inline:7px}}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}
+.report{padding:20px 16px;text-align:center;border-radius:13px;background:#082e29b3;border:1px solid #427365}
+.report .label{color:var(--mint)}.report h3{color:#ffcc98;margin:12px 0;font-size:1.7rem}
+.tokens{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:16px 0}
+.token{border:1px solid #4c796b;border-radius:10px;padding:10px 13px;font-size:.8rem;line-height:1.4;color:var(--mint)}
+.token strong{display:block;color:var(--card);margin-top:6px;font:1.45rem Georgia,serif}
+.report .bits{font-size:.91rem;color:#f3ead4}
+#truth{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);line-height:1.65;overflow-wrap:anywhere}
+#truth b{color:var(--red)}
+@media(max-width:680px){.twins{gap:7px}.report{padding:12px 5px}.report h3{font-size:1.12rem}.tokens{gap:5px;margin:12px 0}.token{display:flex;justify-content:space-between;align-items:center;width:94%;padding:6px;font-size:.72rem}.token strong{margin:0;font-size:1.06rem}.report .bits{font-size:.77rem}nav{gap:6px}nav button{padding-inline:8px}}</style></head>
+<body><main>
+<header><div class="brand"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path fill="#ec9258" d="M13 6C3 0 -4 16 13 23 30 16 23 0 13 6"/><path fill="#28644c" d="M13 6Q13 -1 23 1Q21 6 13 6"/><path fill="none" stroke="#a54d23" d="M13 6Q16 11 13 19"/></svg>CLEAN PEACHES &nbsp; / &nbsp; Claim Window</div><nav aria-label="View"><button id="clocksTab">Three clocks</button><button id="branchTab">The branches</button><button id="blindTab">Blind spot</button></nav></header>
+<section id="clocks">
+<div class="intro"><h1>Three clocks</h1><p>Allow <b>17</b> swaps. A winning row has exactly 2<sup>b</sup> legal reports. Each clock tells us where that same exponent <i>b</i> has to land. Two incompatible readings rule the row out.</p></div>
+<div class="shell">
+<dl class="stats">
+<div><dt>After halfway</dt><dd id="candidates"></dd><small>Degree candidates</small></div>
+<div><dt>Divisor test</dt><dd id="maybes"></dd><small>Rows to settle</small></div>
+<div><dt>Still open</dt><dd id="left"></dd><small>With these clocks</small></div>
+<div><dt>Known winner</dt><dd class="win">35</dd><small>Halfway · 2³⁴ reports</small></div>
+</dl>
+<div class="stage">
+<div class="row"><span id="which" class="label"></span><div class="pager"><button id="back" aria-label="Previous row">←</button><button id="forth" aria-label="Next row">→</button><button id="pin">Pin row</button></div></div>
+<div id="dials"></div>
+<div id="verdict" aria-live="polite"><div id="status"></div><p id="reason"></p></div>
+</div>
+<div class="shelf"><div class="row"><b>Inspect a row</b><span class="small">Peach underline = pinned · Peach fill = still open</span></div><div id="rows"></div></div>
+</div>
+<div class="two">
+<section class="card"><h2>What did the next room get?</h2>
+<p>Pin up to three rows. Another trio might reject every row you sent, then miss one you kept home.</p>
+<div class="flex" id="saved"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="flex"><button id="other" class="primary">Try another trio</button><button id="original">Original</button><button id="hint" class="warm">Show the key</button><button id="reset">Clear</button></div></section>
+<section class="card"><h2>Why these clocks?</h2>
+<p>Each dial uses its own modulus. For modulus <i>m</i>, take the remainder of the row number divided by <i>m</i>. If it is at most 17, the count there is a power of two we already know.</p>
+<p>Doubling repeats on a cycle. The dial shows the exponent’s position in that cycle. Compare two positions on their common cycle to check whether a single exponent could fit both.</p><p class="small">The dials inspect different consequences of one count. Agreement alone leaves the row open.</p></section>
+</div>
+<details id="survey"><summary>Explore all 28 identifying triples</summary>
+<p>Of the 1,330 ways to pin three distinct rows, the survey found 28 that single out the original clocks. Every one includes either <b>142</b> or <b>143</b>. Try swapping them. The clock positions move, but the pairwise conflicts stay the same.</p>
+<div class="flex" style="margin-top:12px"><button id="keyPrev" aria-label="Previous identifying trio">←</button><select id="keyIndex" aria-label="Identifying rows"></select><button id="keyNext" aria-label="Next identifying trio">→</button><button id="applyKey" class="primary">Pin this trio</button></div>
+<p class="small">The count of 28 comes from a separate finite comparison. Lean proves the minimum and a specific identifying trio.</p></details>
+<details><summary>What the proof covers</summary>
+<p>There are <i>n</i> labeled runs. Any set of at most 17 swaps needs its own report. When overflow is possible it gets one shared report. A hit means that extra symbol raises the optimal fixed width. For 17 swaps the only hit is 35.</p>
+<p>The degree and divisor tests leave 21 rows. The three original clocks rule them all out. Lean proves that no two clocks can do it under this rule, and that every working trio is a permutation of the same three. The proof allows arbitrary moduli coprime to 2 and 17! with their exact periods.</p>
+<p>Lean also proves that two pinned rows never identify the trio and that 38, 47 and 142 suffice. For other selections this page searches the possible trios. A modulus above the largest pinned row cannot contribute and can be replaced by 1. A displayed alternate is a concrete witness. A conclusion from the page alone is a finite calculation.</p>
+<p>The tree builds integer polynomial coefficients. Their constant terms include scaled counts. Zero final power questions still require arithmetic. A second proof skips the tree. It uses 18 clocks on all 451 later rows from the divisor test.</p></details>
+</section>
+<section id="branches" hidden>
+<div class="intro"><h1>The first change</h1><p>How long can a branch keep showing the same number of trailing zeros before it changes? Every delay takes a share of the same degree budget.</p></div>
+<div class="row" style="margin-bottom:12px"><div class="flex"><label class="label" for="swaps">Swaps</label><select id="swaps"></select></div><div class="flex"><button id="row23">Row 23 trap</button><button id="full17">Full at 17</button><button id="lost46" class="warm">Lost pair at 46</button></div></div>
+<div class="shell">
+<dl class="stats">
+<div><dt>Allowance</dt><dd id="capacity"></dd><small>Initial degree</small></div>
+<div><dt>Available</dt><dd id="available"></dd><small>Degree left</small></div>
+<div><dt>Varying</dt><dd id="varying"></dd><small>Open branches</small></div>
+<div><dt>Steps spent</dt><dd id="used"></dd><small>First changes</small></div>
+</dl>
+<figure class="stage">
+<div class="row"><span class="label">Each bar shows one level</span><div class="legend"><span><i></i>First steps</span><span><i class="burn"></i>Extra steps</span><span><i class="keep"></i>Available</span></div></div>
+<svg id="tree" role="img" aria-label="Total available degree, number of varying branches and extra steps by level"></svg>
+<div id="inspect"><div class="pager"><button id="before" aria-label="Previous level">←</button><button id="after" aria-label="Next level">→</button></div><input id="depth" aria-label="Depth" type="range" min="0" step="1"><output id="now" for="depth"></output></div></figure>
+<div class="shelf">
+<div class="row"><h2 id="stride"></h2><select id="cell" aria-label="Branch"></select></div>
+<p class="small" id="explain"></p>
+<div id="cells"></div>
+<p id="summary" aria-live="polite"></p><p id="sub" class="desc"></p></div>
+</div>
+<div class="two"><section class="card"><h2>When can we stop?</h2><p>On this branch, the normalized degree is <b id="cost"></b>. Matching depths at offset zero and all offsets through this degree guarantee that depth stays fixed forever. A hit later in the branch would have to beat the earlier depths.</p></section>
+<section class="card"><h2>Can we get the places back?</h2><p>The degrees of two children add to at most their parent’s degree. A branch can be quiet and still have a positive degree. Try 46 at level seven, then move to eight. The degree that disappears stays gone.</p><p class="small" id="range"></p></section></div>
+</section>
+<section id="blind" hidden>
+<div class="intro"><h1>The blind spot</h1><p>Two rows go into a handoff. The only answers carried forward are which clocks disagree. Can a reader recover whether the warning costs a bit?</p></div>
+<div class="row" style="margin-bottom:14px"><div class="flex"><label class="label" for="blindk">Swaps</label><select id="blindk"></select></div><div class="flex"><button id="compareRows">Just conflicts</button><button id="compareDials">Individual readings</button><button id="compareBit">Keep one bit</button></div></div>
+<div class="shell">
+<div class="stage">
+<div class="row"><span class="label" id="windows"></span><small id="blindscore"></small></div>
+<div class="twins" id="twins"></div>
+<div class="row" style="justify-content:center"><button id="swap">Swap the two inputs ⇄</button><button id="openInputs">Reveal inputs</button></div>
+</div>
+<div class="shelf" aria-live="polite"><h2 id="question"></h2><p class="desc" id="answer"></p><div id="truth" hidden></div></div></div>
+<div class="two"><section class="card"><h2>Where did the difference go?</h2>
+<p>At halfway, each legal report can be paired with one illegal complement. The legal count is an exact power of two. One more run raises the count but leaves it strictly below the next power of two.</p>
+<p>A clock either stays silent or moves ahead one step. The relative positions remain compatible. Passing on only the disagreement bits erases the change.</p></section>
+<section class="card"><h2>How far does this go?</h2><p>Lean proves the collision for every odd allowance from three up and every valid pair of clocks. Even keeping the whole conflict table cannot settle the question.</p>
+<p>The row’s last bit suffices when those two neighbors are the only possibilities. The same shortcut has no general guarantee for wider windows.</p></section></div></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),set=(id,x)=>$(id).textContent=x
+const fmt=n=>n.toLocaleString('en-US')
+const press=(b,y)=>b.setAttribute('aria-pressed',y?'true':'false')
+function tz(v){return (v&-v).toString(2).length-1}
+function count(k,n){
+ let term=1n,s=1n
+ for(let j=1;j<=k&&j<=n;j++){
+   term=term*BigInt(n-j+1)/BigInt(j)
+   s+=term
+ }
+ return s
+}
+function weight(k,r,q){
+ let p=[1n],f=[1n]
+ const a=BigInt(r),b=BigInt(q)
+ for(let j=0;j<k;j++){
+   const c=a-BigInt(j)
+   p.push(0n);f.push(0n)
+   for(let i=j+1;i>=0;i--){
+     f[i]=f[i]*c+(i?b*f[i-1]:0n)
+     p[i]=p[i]*BigInt(j+1)+f[i]
+   }
+ }
+ let e=0,low=Infinity
+ for(let i=0;i<=k;i++)if(p[i]!==0n){
+   const z=tz(p[i])
+   if(z<=low){low=z;e=i}
+ }
+ return e
+}
+function gcd(a,b){while(b){const r=a%b;a=b;b=r}return a}
+const sizes=new Map([[1,8],[2,7],[3,5],[5,9],[7,13],[9,17],[11,21],[13,25],
+ [15,29],[16,33],[17,33],[19,37],[21,41],[23,45],[46,10]])
+const plans=new Map()
+function work(k,measure=false){
+ if(plans.has(k)&&(!measure||plans.get(k).diagnosed))return plans.get(k)
+ const L=sizes.get(k),levels=[],candidates=[]
+ let active=[0],bound=1
+ if(k%2&&k>1){
+   for(let j=1;j<=k;j++)bound=bound*j/gcd(bound,j)
+   if((k&(k+1))===0)bound*=4
+   if(!Number.isSafeInteger(bound))throw Error('unsafe divisor')
+ }
+ for(let d=0;d<L;d++){
+   const stride=2**d,live=[],next=[]
+   for(const r of active){
+     const e=weight(k,r,stride)
+     if(e===0)continue
+     let delay=0
+     if(measure){
+       const a=tz(count(k,r))
+       for(let i=1;i<=e;i++)if(tz(count(k,r+i*stride))!==a){delay=i;break}
+     }
+     live.push([r,e,delay]);next.push(r)
+     if(r+stride>2*k+1)candidates.push(r+stride)
+   }
+   levels.push(live)
+   active=next.concat(next.map(r=>r+stride))
+ }
+ const picked=k%2&&k>1?candidates.filter(n=>bound%(n+1)===0):candidates
+ const obj={k,L,levels,candidates,picked,diagnosed:measure}
+ plans.set(k,obj);return obj
+}
+const subject=work(17),rows=subject.picked
+const original=[19,37,67],alternates=[[19,37,61],[19,29,67],[19,41,67],[19,59,67]]
+const table=new Map()
+const factorial17=Array.from({length:17},(_,i)=>i+1).reduce((x,y)=>x*y,1)
+for(let i=1;i<=Math.max(...rows);i++){
+ if(gcd(factorial17,i)!==1)continue
+ let t=1
+ for(let j=1;j<=i;j++){
+   t=t*2%i
+   if(t===1%i){table.set(i,j);break}
+ }
+}
+// The 17-swap search excludes small moduli. Keep a separate period
+// lookup for other allowances in the blind test.
+const menu17=[...table.keys()]
+for(const m of [5,7,11,13,17]){let x=1;for(let i=1;i<=m;i++){x=x*2%m;if(x===1){table.set(m,i);break}}}
+function pairFor(k,n,p,q){
+ const u=n%p,v=n%q
+ if(u>k||v>k)return null
+ const c=gcd(table.get(p),table.get(q))
+ return u%c===v%c?null:{p,q,c,a:u%c,b:v%c}
+}
+function pair(n,p,q){return pairFor(17,n,p,q)}
+function fail(n,t){
+ for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){
+   const blocked=pair(n,t[i],t[j]);if(blocked)return blocked
+ }
+ return null
+}
+function equivalent(t,u){return t.every((v,i)=>v===u[i])}
+function alternative(ns){
+ for(const t of alternates)if(ns.every(n=>fail(n,t)))return t
+ // At least two usable moduli are no larger than the smallest selected
+ // row. A modulus above the largest row can be replaced by 1.
+ const low=Math.min(...ns),max=Math.max(...ns)
+ const menu=menu17.filter(m=>m<=max)
+ for(let i=0;i<menu.length&&menu[i]<=low;i++)
+ for(let j=i;j<menu.length&&menu[j]<=low;j++)
+ for(let u=j;u<menu.length;u++){
+   const t=[menu[i],menu[j],menu[u]]
+   if(!equivalent(t,original)&&ns.every(n=>fail(n,t)))return t
+ }
+ return null
+}
+let panel=original,n=38,pins=[],other
+const short=x=>x.join(' · ')
+function dial(m){
+ const period=table.get(m),r=n%m,ok=r<=17,value=r%period,hue=ok?'#ffbd8c':'#8eb2a1'
+ const angle=i=>360*i/period
+ const count=Math.min(period,96)
+ let marks=''
+ for(let i=0;i<count;i++){
+   const tick=Math.floor(i*period/count)
+   marks+='<path d="M0 -66 V'+(tick%3?-61:-58)+'" stroke="'+(ok?'#a1ccbb':'#517d6e')+'" stroke-width="1.4" transform="rotate('+angle(tick)+')"/>'
+ }
+ const line=ok?'<g transform="rotate('+angle(value)+')"><path d="M0 -40 L0 -60" stroke="'+hue+'" stroke-width="3"/><circle cy="-66" r="5.5" fill="#ffac6e" stroke="#183e34" stroke-width="1.5"/></g>':''
+ const txt=ok?'b ≡ '+value+' (mod '+period+')':'No reading'
+ return '<section class="clock"><svg viewBox="0 0 164 164" aria-hidden="true"><g transform="translate(82,82)">'+
+  '<circle r="72" fill="#092e29" stroke="#5a8877"/><circle r="48" fill="#153e35" stroke="#436b5e"/>'+marks+line+
+  '<text text-anchor="middle" y="6" fill="'+hue+'" font-family="Georgia,serif" font-size="40">'+(ok?value:'–')+'</text>'+
+  '<text y="26" fill="#b1cfbc" font-size="11" text-anchor="middle">mod '+period+'</text></g></svg>'+
+  '<h3>'+fmt(n)+' mod '+m+' = '+r+'</h3><p>'+txt+'</p></section>'
+}
+function show(){
+ const missing=rows.filter(r=>!fail(r,panel)),current=fail(n,panel)
+ set('candidates',subject.candidates.length);set('maybes',rows.length);set('left',missing.length)
+ set('which','Row '+fmt(n)+'  /  Clocks '+short(panel))
+ $('dials').innerHTML=panel.map(dial).join('')
+ set('status',current?'Row ruled out':'Still open')
+ if(current){
+   const {p,q,c,a,b}=current
+   set('reason','On a shared cycle of '+c+', clock '+p+' requires position '+a+' and clock '+q+' requires '+b+'. No exponent can land on both.')
+ }else{
+   const available=panel.filter(m=>n%m<=17).length
+   set('reason',available<2?'Fewer than two clocks can read this row. A remainder above 17 is outside the known prefix.':'All available positions are compatible. This test alone cannot decide whether the count is a power of two.')
+ }
+ for(const b of $('rows').children){
+   const a=Number(b.dataset.row)
+   b.classList.toggle('save',pins.includes(a));b.classList.toggle('miss',missing.includes(a));press(b,a===n)
+   b.setAttribute('aria-label','Row '+a+(pins.includes(a)?', pinned':'')+(missing.includes(a)?', open':', ruled out'))
+ }
+ const fixed=pins.includes(n)
+ $('pin').disabled=!fixed&&pins.length>=3
+ set('pin',fixed?'Unpin row':'Pin row');press($('pin'),fixed)
+ $('saved').replaceChildren()
+ for(const r of pins){
+   const b=document.createElement('button')
+   b.textContent=r+' ×';b.setAttribute('aria-label','Unpin '+r)
+   b.onclick=()=>toggle(r);$('saved').append(b)
+ }
+ if(!pins.length)set('saved','No rows pinned yet.')
+ other=alternative(pins)
+ const known=[38,47,142].every(r=>pins.includes(r))
+ const altOK=pins.every(r=>fail(r,panel))
+ let msg
+ if(!altOK)msg='The selected trio misses a pinned row. Switch to Original to test the full handoff.'
+ else if(!other)msg=known?'Only 19 · 37 · 67 can cover those rows. Lean checked this key.':'Only 19 · 37 · 67 fit. The page checked the possible trios for this selection.'
+ else if(!equivalent(panel,original))msg=(pins.length?'This trio passes your handoff. ':'')+'It misses '+missing.length+' of the 21 rows. Try row '+missing[0]+'.'
+ else msg=pins.length?'Another trio can rule out every pinned row. Try '+short(other)+'.':'Start with 38 and 47. Can a different trio look just as good?'
+ set('msg',msg)
+ $('other').disabled=!other||equivalent(other,panel)
+ press($('original'),equivalent(panel,original))
+}
+function toggle(r){
+ if(pins.includes(r))pins=pins.filter(x=>x!==r)
+ else if(pins.length<3)pins.push(r)
+ show()
+}
+for(const r of rows){
+ const el=document.createElement('button')
+ el.dataset.row=r;el.textContent=fmt(r)
+ el.onclick=()=>{n=r;show()}
+ $('rows').append(el)
+}
+function move(step){n=rows[(rows.indexOf(n)+rows.length+step)%rows.length];show()}
+$('back').onclick=()=>move(-1);$('forth').onclick=()=>move(1)
+$('pin').onclick=()=>toggle(n)
+$('original').onclick=()=>{panel=original;show()}
+$('other').onclick=()=>{if(other){panel=other;n=rows.find(x=>!fail(x,panel))||n;show()}}
+$('hint').onclick=()=>{panel=original;pins=[38,47,142];n=142;show()}
+$('reset').onclick=()=>{panel=original;pins=[];n=38;show()}
+show()
+
+const keys=[[38,47,142],[38,47,143],[38,142,194],[38,142,263],[38,142,1039],[38,143,194],[38,143,263],[38,143,1039],[39,47,142],[39,47,143],[39,142,194],[39,142,263],[39,142,1039],[39,143,194],[39,143,263],[39,143,1039],[41,142,194],[41,143,194],[43,142,194],[43,143,194],[44,142,194],[44,143,194],[47,142,194],[47,143,194],[142,194,263],[142,194,527],[143,194,263],[143,194,527]]
+keys.forEach((key,i)=>$('keyIndex').add(new Option((i+1)+' / '+keys.length+' · '+short(key),i)))
+function useKey(i){
+ $('keyIndex').value=i
+ pins=keys[i].slice();n=pins.find(x=>x===142||x===143);panel=original;show()
+ $('which').scrollIntoView({block:'center'})
+}
+$('keyNext').onclick=()=>{$('keyIndex').value=(+$('keyIndex').value+1)%keys.length}
+$('keyPrev').onclick=()=>{$('keyIndex').value=(+$('keyIndex').value+keys.length-1)%keys.length}
+$('applyKey').onclick=()=>useKey(+$('keyIndex').value)
+let garden,level=0,slot=0
+function stats(list){
+ return {degree:list.reduce((s,x)=>s+x[1],0),live:list.filter(x=>x[2]>0).length,spent:list.reduce((s,x)=>s+x[2],0)}
+}
+function plot(){
+ if(!garden||$('branches').hidden)return
+ const svg=$('tree'),W=svg.clientWidth,H=svg.clientHeight,{k,levels,L}=garden
+ const gap=W/L,w=Math.min(gap*.72,60),scale=(H-30)/k
+ let marks=''
+ for(let i=0;i<L;i++){
+   const x=gap*(i+.5),y=H-21,{degree,live,spent}=stats(levels[i])
+   const lab=L<15||i===level||((i%5===0)&&Math.abs(i-level)>1)
+   marks+='<g transform="translate('+(x-w/2)+','+y+')">'+
+      (i===level?'<rect rx="6" x="-3" y="'+(-y+1)+'" width="'+(w+6)+'" height="'+(y+18)+'" fill="#ffffff20"/>':'')+
+      '<rect y="'+(-live*scale)+'" width="'+w+'" height="'+(live*scale)+'" fill="#a7d4b6"/>'+
+      '<rect y="'+(-spent*scale)+'" width="'+w+'" height="'+((spent-live)*scale)+'" fill="#f7a871"/>'+
+      '<rect y="'+(-degree*scale)+'" width="'+w+'" height="'+(degree*scale)+'" fill="none" stroke="'+(i===level?'#ffcd98':'#e8f0d8')+'" stroke-width="'+(i===level?2.7:1)+'" rx="2"/>'+
+      (lab?'<text x="'+(w/2)+'" y="15" font-size="12" fill="'+(i===level?'#ffbd8a':'#d9e3d2')+'" text-anchor="middle">'+i+'</text>':'')+'</g>'
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ svg.innerHTML=marks
+}
+function branchAt(index){
+ const {k,levels}=garden,layer=levels[level]
+ slot=index;$('cell').value=index
+ const [r,e,j]=layer[index],stride=2**level
+ set('stride','Start '+fmt(r)+' · Step '+fmt(stride))
+ set('cost',e)
+ set('explain','Offset above, trailing zeros below. Select a reading for the row number and exact value.')
+ let at=Math.max(3,e+1)
+ const cells=$('cells');cells.replaceChildren()
+ const a=tz(count(k,r))
+ for(let i=0;i<at;i++){
+   const row=r+i*stride,s=count(k,row),z=tz(s),b=document.createElement('button')
+   b.innerHTML='<span>×'+i+'</span>'+z
+   b.classList.toggle('odd',z!==a)
+   b.title='Row '+fmt(row)+' · '+z+' trailing zeros'
+   b.onclick=()=>{
+     for(const c of cells.children)press(c,c===b)
+     set('summary','Row '+fmt(row)+' gives '+fmt(s)+' reports. '+z+' trailing zeros.')
+     $('summary').style.overflowWrap='anywhere'
+   }
+   cells.append(b)
+ }
+ cells.children[j||0].click()
+ const win=k===3&&level===3&&r===7
+ const quiet=k===46&&level===7&&r===10
+ const text=win?'Rows 7 and 15 both have six zeros. Row 23 has eleven and wins. The delay is two. The only other branch changes on its first step.':
+   quiet?'The three depths match. By the degree-two test they will match forever. Both children have degree zero. The two places disappear at level eight.':
+   j?'First change at step '+j+'. This branch uses '+j+' of the '+stats(layer).degree+' available steps on this level. A change by itself cannot prove a hit.':
+   'Every depth through step '+e+' matches. The all-row certificate keeps the rest of this branch at depth '+a+'.'
+ set('sub',text)
+}
+function showLevel(d,r){
+ level=d
+ const {k,L,levels}=garden,layer=levels[level]
+ const {degree,live,spent}=stats(layer)
+ set('capacity',k);set('available',degree);set('varying',live);set('used',spent)
+ $('depth').value=d;set('now','Level '+d+' / '+(L-1))
+ $('before').disabled=d===0;$('after').disabled=d===L-1
+ $('cell').innerHTML=layer.map((a,i)=>'<option value="'+i+'">Branch '+fmt(a[0])+' · degree '+a[1]+'</option>').join('')
+ const i=layer.findIndex(x=>x[0]===r)
+ branchAt(Math.max(0,i))
+ plot()
+}
+function viewTree(k,d,r){
+ garden=work(k,true)
+ $('swaps').value=k;$('depth').max=garden.L-1
+ showLevel(d,r)
+ set('range','Shown through level '+(garden.L-1)+'. '+(k%2===1&&k>1?'The odd cutoff covers every possible hit here.':'These displayed levels are a finite selection.'))
+}
+for(const [k] of sizes)$('swaps').add(new Option(k,k))
+$('swaps').onchange=e=>{const k=+e.target.value;viewTree(k,Math.min(5,sizes.get(k)-1))}
+$('cell').onchange=e=>branchAt(+e.target.value)
+$('depth').oninput=e=>showLevel(+e.target.value)
+$('before').onclick=()=>showLevel(level-1)
+$('after').onclick=()=>showLevel(level+1)
+$('row23').onclick=()=>viewTree(3,3,7)
+$('full17').onclick=()=>viewTree(17,5,3)
+$('lost46').onclick=()=>viewTree(46,7,10)
+$('tree').onclick=e=>{
+ const b=e.currentTarget.getBoundingClientRect()
+ showLevel(Math.max(0,Math.min(garden.L-1,Math.floor((e.clientX-b.left)/b.width*garden.L))))
+}
+function tab(tree){
+ $('blind').hidden=true;press($('blindTab'),false)
+ $('clocks').hidden=tree;$('branches').hidden=!tree
+ press($('clocksTab'),!tree);press($('branchTab'),tree)
+ if(tree){if(garden)plot();else viewTree(3,3,7)}
+}
+$('branchTab').onclick=()=>tab(true);$('clocksTab').onclick=()=>tab(false)
+window.addEventListener('resize',plot)
+let view='conflicts',flip=false,exposed=false
+for(let k=3;k<=23;k+=2)$('blindk').add(new Option(k,k))
+$('blindk').value=17
+function nearby(k){
+ const primes=[]
+ for(let m=k+1;primes.length<3;m++){
+   let prime=true
+   for(let j=2;j*j<=m;j++)if(m%j===0){prime=false;break}
+   if(prime)primes.push(m)
+ }
+ return primes
+}
+function drawBlind(){
+ const k=Number($('blindk').value),a=2*k+1,b=a+1
+ const meters=nearby(k),inputs=flip?[b,a]:[a,b]
+ set('windows','Hidden row is '+a+' or '+b)
+ set('blindscore','Moduli '+short(meters))
+ set('openInputs',exposed?'Cover inputs':'Reveal inputs')
+ press($('compareRows'),view==='conflicts');press($('compareDials'),view==='dials');press($('compareBit'),view==='bit')
+ $('twins').innerHTML=inputs.map((row,i)=>{
+   const data=view==='dials'?meters.map(m=>['Mod '+m,row%m>k?'–':row%m%table.get(m)]):
+     [[0,1],[0,2],[1,2]].map(([j,t])=>[meters[j]+' × '+meters[t],pairFor(k,row,meters[j],meters[t])?1:0])
+   const blocks=data.map(([label,r])=>'<span class="token">'+label+'<strong>'+r+'</strong></span>').join('')
+   const title=view==='dials'?'Clock positions':view==='bit'?'Last bit = '+row%2:'No conflicts'
+   const result=view==='bit'?(row%2?'Warning costs one bit':'Width stays put'):view==='dials'?'A dash means no reading':'Three pairs · identical replies'
+   return '<section class="report"><span class="label">Report '+(i?'B':'A')+(exposed?' · row '+row:'')+'</span><h3>'+title+'</h3><div class="tokens">'+blocks+'</div><div class="bits">'+result+'</div></section>'
+ }).join('')
+ set('question',view==='bit'?'The last bit settles this pair.':view==='dials'?'The positions can change.':'Which report needs another bit?')
+ set('answer',view==='bit'?'Of the two possible rows, only '+a+' is odd. That one is exactly halfway.':view==='dials'?'Compare each position before reducing the report to conflicts. Changing both sides of a comparison can leave the result untouched.':'Swap the inputs. The conflict reports stay identical, even though the correct answer changes hands. Try keeping the last bit of the row number.')
+ $('truth').hidden=!exposed
+ $('truth').innerHTML=exposed?inputs.map((row,i)=>{
+   const value=count(k,row)
+   return '<div>Report '+(i?'B':'A')+' · Row '+row+' · '+fmt(value)+' legal reports · <b>'+((value&(value-1n))===0n?'One bit needed':'No extra bit')+'</b></div>'
+ }).join(''):''
+}
+$('blindk').onchange=drawBlind
+$('swap').onclick=()=>{flip=!flip;drawBlind()}
+$('openInputs').onclick=()=>{exposed=!exposed;drawBlind()}
+$('compareRows').onclick=()=>{view='conflicts';drawBlind()}
+$('compareDials').onclick=()=>{view='dials';drawBlind()}
+$('compareBit').onclick=()=>{view='bit';drawBlind()}
+$('blindTab').onclick=()=>{tab(false);$('clocks').hidden=true;$('blind').hidden=false;press($('blindTab'),true);press($('clocksTab'),false);drawBlind()}
+tab(false)
+</script></body></html>
