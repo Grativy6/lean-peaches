@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf5e9">
+<title>The Other Bit · Lean PEACHES 42</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#fcf5e9; --page:#fffdf7; --ink:#153e34; --pine:#135546; --quiet:#486458;
+  --rust:#a53d20; --peach:#ffcea2; --rule:#cfceba; --mint:#e9f0e4;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans",sans-serif }
+main { width:92%; max-width:1140px; margin:auto; padding:20px 0 36px }
+h1,h2,h3,p,figure,ol,dl,dd { margin:0 }
+h1,h2 { font:400 1.86rem/1.12 var(--serif); letter-spacing:-.035em }
+h3 { font:600 1.23rem/1.3 var(--serif); letter-spacing:-.02em }
+p { text-wrap:pretty }
+svg { display:block }
+button { border:0; padding:0; color:inherit; background:none; font:inherit; cursor:pointer; touch-action:manipulation }
+a { color:var(--pine); text-underline-offset:4px }
+:focus-visible { outline:3px solid #2877d2; outline-offset:3px }
+[hidden] { display:none!important }
+.row,.brand,.workshop,button,.track { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.mast { border-bottom:1px solid #b5c1ac; padding-bottom:13px }
+.brand { font:700 1.26rem var(--serif); letter-spacing:-.04em; gap:7px }
+.brand span { font:700 .82rem Arial,"Liberation Sans",sans-serif; color:var(--rust); letter-spacing:.13em }
+.credit { font:italic 1.06rem var(--serif); color:var(--quiet); text-align:right }
+.hero { position:relative; isolation:isolate; padding:28px 0 31px }
+h1 { font-size:clamp(2.5rem,5.7vw,4.6rem); line-height:1.03; letter-spacing:-.05em }
+h1 em { color:var(--rust) }
+.hero p { font-size:clamp(1rem,1.52vw,1.125rem); margin-top:12px; max-width:min(63%,673px) }
+.art { position:absolute; right:0; top:2%; width:36%; height:96%; z-index:-1 }
+.lab { display:grid; grid-template-columns:minmax(0,1.48fr) minmax(394px,1fr); background:var(--page); box-shadow:0 3px 0 #5345230b,0 0 0 1px #cdcdb8; border-radius:17px }
+.board { padding:20px 29px 26px; display:flex; flex-direction:column; min-width:0 }
+#reset { color:var(--pine); min-height:39px; font-size:.91rem; font-weight:600; gap:6px }
+#reset:hover { text-decoration:underline; text-underline-offset:3px }
+.guide { color:var(--quiet); font-size:.97rem }
+.chart { position:relative; height:123px; margin:39px 0 44px 38px }
+.axis { position:absolute; inset:0; color:var(--quiet); font:.78rem/1 var(--mono) }
+.axis div { position:absolute; top:0; width:100%; border-top:1px dashed #cfd4c3 }
+.axis div:nth-child(2) { top:50% }
+.axis div:last-child { top:100%; border-top:1px solid #92aa94 }
+.axis span { position:absolute; right:calc(100% + 8px); transform:translateY(-50%) }
+.bars { list-style:none; padding:0; height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.6%; margin:0 2% }
+.bars li { height:100%; position:relative; text-align:center; color:var(--rust) }
+.bars li:nth-child(2),.bars li:nth-child(3) { color:var(--pine) }
+.bar { position:absolute; bottom:0; width:100%; height:var(--height); background:linear-gradient(#f3a572,#e98252); box-shadow:inset 0 0 0 1px #ad461f, inset 0 4px #ffcfa0; border-radius:6px 6px 0 0 }
+.bars li:nth-child(2) .bar,.bars li:nth-child(3) .bar { background:linear-gradient(#69a486,#397864); box-shadow:inset 0 0 0 1px #26644e, inset 0 4px #a7cca6 }
+.bars b { position:absolute; bottom:calc(var(--height) + 5px); left:50%; transform:translateX(-50%); font:600 1.15rem/1.1 var(--serif); font-variant-numeric:tabular-nums }
+.bars span { position:absolute; top:calc(100% + 5px); width:100%; left:0; color:var(--quiet); font-size:.87rem }
+.controls { margin-top:auto; border-top:1px solid var(--rule); padding-top:13px }
+label { font:600 1.25rem/1.3 var(--serif); letter-spacing:-.02em }
+output { color:var(--rust); font:400 1.74rem/1.1 var(--serif); font-variant-numeric:tabular-nums }
+.track { color:var(--quiet); font:.82rem var(--mono); gap:13px; margin:1px 0 8px }
+#share { display:block; flex:1; min-width:0; appearance:none; height:44px; padding:0; margin:0; background:none; cursor:pointer }
+#share::-webkit-slider-runnable-track { height:7px; border-radius:6px; background:linear-gradient(to right,#b54d2d var(--progress),#d9dfcf var(--progress)) }
+#share::-moz-range-track { height:7px; border-radius:6px; background:linear-gradient(to right,#b54d2d var(--progress),#d9dfcf var(--progress)) }
+#share::-webkit-slider-thumb { appearance:none; margin-top:-9px; width:25px; height:25px; border:2px solid #953916; background:#f79360; box-shadow:inset 0 0 0 3px #ffe3b8,0 2px 1px #523b202e; border-radius:50% }
+#share::-moz-range-thumb { box-sizing:border-box; width:25px; height:25px; border:2px solid #953916; background:#f79360; box-shadow:inset 0 0 0 3px #ffe3b8,0 2px 1px #523b202e; border-radius:50% }
+.presets { display:grid; grid-template-columns:repeat(4,1fr) 1.35fr; gap:9px }
+.presets button { justify-content:center; border-radius:8px; border:1px solid #a2b5a7; min-height:44px; box-shadow:0 2px #dfe3d5; font-weight:600; color:var(--pine) }
+#swap { grid-column:1 / -1; background:#faf6ec; border-color:#bdcabb; gap:10px }
+#swap:disabled { opacity:.6; cursor:default }
+.presets button:hover { background:var(--mint); border-color:var(--pine) }
+.presets button[aria-pressed=true] { color:var(--page); background:var(--pine); border-color:var(--ink); box-shadow:0 2px var(--ink) }
+.analysis { background:linear-gradient(140deg,#174f41,#103b33); color:var(--page); border-radius:0 17px 17px 0; padding:29px; display:flex; flex-direction:column; gap:22px; min-width:0 }
+.caps { font:700 .75rem/1.4 var(--mono); letter-spacing:.11em; text-transform:uppercase; color:#e4ebd8 }
+#verdict { font-size:clamp(2.1rem,3.4vw,2.72rem); color:var(--peach); margin:6px 0 5px }
+#gap { color:#f1f4e9; font-variant-numeric:tabular-nums }
+.peaks { display:grid; grid-template-columns:1fr 1fr; background:var(--page); color:var(--ink); text-align:center; border-radius:10px; margin-top:15px; padding:12px 0; font-size:.94rem }
+.peaks div+div { border-left:1px solid var(--rule) }
+.peaks dt { font-weight:600 }
+.peaks dd { margin-top:4px; font:500 clamp(.88rem,1.37vw,1.1rem) var(--mono); letter-spacing:-.04em }
+.peaks [data-lower=true] { color:var(--rust) }
+.peaks [data-lower=true] dd { font-weight:700 }
+.bits { margin-top:auto; border-top:1px solid #ecf2db55; padding-top:17px }
+.bits h3 { margin-bottom:10px; font-weight:400; font-size:1.42rem }
+.bits .row { margin:8px 0; font-size:.97rem }
+.bits dd { background:#dcead7; color:var(--pine); min-width:53px; text-align:center; font:600 .9rem/1.65 var(--mono); border-radius:5px }
+.bits dd[data-state=Yes] { color:#802e16; background:#ffcea2 }
+.bits p { color:#edf4e7; margin-top:12px; font-size:.95rem }
+details { margin-top:19px; background:var(--page); border:1px solid var(--rule); border-radius:13px }
+summary { list-style:none; display:flex; align-items:center; gap:12px; cursor:pointer; font:400 1.48rem/1.28 var(--serif); letter-spacing:-.025em; padding:17px 25px }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; margin-left:auto; font:1.6rem/1 Arial,sans-serif }
+details[open] summary::after { content:"−" }
+summary:hover { color:var(--rust) }
+.explain { margin:0 25px 22px; border-top:1px solid var(--rule); padding-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px 34px; font-size:.97rem; color:#335246 }
+.explain h3 { margin-bottom:5px; color:var(--ink) }
+.explain em { color:var(--rust) }
+.workshop { flex-wrap:wrap; gap:12px 24px; margin-top:22px; padding:16px 0 0; border-top:1px solid var(--rule); font-size:.9rem; color:var(--quiet) }
+.workshop span { margin-left:auto }
+@media(max-width:1050px) {
+  .board,.analysis { padding:21px }
+  .hero { padding:23px 0 }
+  .presets { gap:6px }
+}
+@media(max-width:885px) {
+  .lab { grid-template-columns:minmax(0,1fr) }
+  .analysis { border-radius:0 0 17px 17px; display:grid; grid-template-columns:1fr 1.08fr; align-items:center; gap:22px }
+  .bits { border:0; padding:0 0 0 21px; border-left:1px solid #ecf2db55; margin:0 }
+  .bits .row,.bits p { font-size:.9rem }
+  .chart { height:100px }
+}
+@media(max-width:710px) {
+  main { padding-top:12px }
+  .mast { padding-bottom:10px }
+  .brand { font-size:1.1rem; gap:5px }
+  .brand span { font-size:.71rem; letter-spacing:.09em }
+  .credit { font-size:.94rem }
+  h1 { font-size:8.6vw; line-height:1 }
+  .hero { padding:20px 0 }
+  .art { top:10px; right:0; width:40%; height:calc(9vw + 21px) }
+  .hero p { max-width:none; font-size:.98rem; margin-top:17px }
+  .analysis { display:flex; align-items:stretch; gap:16px; padding:20px }
+  .bits { padding:15px 0 0; border:0; border-top:1px solid #ecf2db55 }
+  .peaks { padding:9px 0; margin-top:11px; font-size:.9rem }
+  .peaks dd { font-size:1rem }
+  #verdict { font-size:2.1rem; margin:4px 0 }
+  #gap { font-size:.95rem }
+  .explain { grid-template-columns:1fr; margin:0 17px 18px }
+  summary { padding:17px; font-size:1.3rem }
+  .workshop { font-size:.85rem; gap:12px 18px }
+}
+@media(max-width:515px) {
+  .credit { max-width:136px; font-size:.85rem }
+  .brand svg { width:26px }
+  .hero { padding:16px 0 }
+  h1 { font-size:10.2vw; line-height:.96 }
+  h1 em { display:block }
+  .art { top:7px; width:50%; height:calc(19vw + 20px) }
+  .hero p { margin-top:10px; font-size:.94rem }
+  .board { padding:12px 15px 18px }
+  h2 { font-size:1.52rem }
+  label { font-size:1.12rem }
+  output { font-size:1.4rem }
+  .guide { font-size:.88rem }
+  output[data-tie=true] { font-size:1.08rem }
+  #reset { font-size:.82rem }
+  .chart { height:89px; margin:28px 0 36px 30px }
+  .axis { font-size:.69rem }
+  .axis span { right:calc(100% + 5px) }
+  .bars b { font-size:1rem }
+  .bars span { font-size:.78rem }
+  .controls { padding-top:10px }
+  .track { margin:0 0 4px; gap:9px; font-size:.75rem }
+  .presets { font-size:.88rem; grid-template-columns:repeat(4,1fr) 1.55fr; gap:5px }
+  .analysis { padding:17px 16px }
+  .bits h3 { font-size:1.29rem }
+  .workshop span { margin-left:0 }
+}
+@media(max-width:365px) {
+  .brand { gap:3px }
+  .brand span { font-size:.65rem }
+  .credit { font-size:.8rem; max-width:118px }
+  .board { padding-inline:11px }
+  .presets { font-size:.79rem; gap:4px }
+  h2 { font-size:1.4rem }
+  .peaks dd { font-size:.87rem }
+  .bars b { font-size:.86rem }
+  output[data-tie=true] { font-size:.97rem }
+  .bits .row { font-size:.83rem }
+}
+@media print {
+  .analysis,.analysis * { color:var(--ink)!important; background:white }
+  .workshop,#reset,.presets,.track { display:none }
+  .lab { break-inside:avoid }
+  .bars { print-color-adjust:exact }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast row">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true">
+      <path fill="#1c6049" d="M19 14Q21 1 36 4Q30 14 19 14"/><path d="M21 18Q20 10 12 6" stroke="#73432c" stroke-width="3" fill="none"/>
+      <path fill="#eb8052" d="M20 15C8 9-1 23 9 34Q14 40 23 41C46 36 43 8 20 15Z"/>
+      <path d="M19 15Q32 22 23 39" stroke="#ae4329" fill="none" stroke-width="2.1"/><path d="M10 24Q11 19 15 19" stroke="#ffd8a8" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </svg>
+    Lean <span>PEACHES · 42</span>
+  </div>
+  <div class="credit">Christopher D. Pang with Hearthline</div>
+</header>
+<section class="hero">
+  <h1>The Other <em>Bit</em></h1>
+  <p>Two drums catch the same twelve pulses. One turns 60° per interval, the other 150°. <strong>Which has the lower peak heat?</strong> Try 26% at each end of a pulse, then 27%.</p>
+  <svg class="art" viewBox="0 0 405 180" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#a43d20"/><stop offset=".12" stop-color="#ec8252"/><stop offset=".27" stop-color="#ffce88"/><stop offset=".43" stop-color="#f59154"/><stop offset=".79" stop-color="#b04b2a"/><stop offset="1" stop-color="#74391e"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2=".6" y2="1">
+        <stop stop-color="#ffdea5"/><stop offset=".5" stop-color="#ee9861"/><stop offset="1" stop-color="#b8502b"/>
+      </linearGradient>
+      <radialGradient id="cap" cx=".22" cy=".15" r=".95">
+        <stop stop-color="#ffdda1"/><stop offset=".75" stop-color="#f99855"/><stop offset="1" stop-color="#d66c3d"/>
+      </radialGradient>
+      <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v4" stroke="#72331f" stroke-width="1.4"/></pattern>
+      <g id="drum" stroke="#803d24" stroke-width="1.65">
+        <ellipse cx="107" cy="162" rx="88" ry="8" stroke="none" fill="#e5d9bf"/>
+        <path d="M48 158l13-52h78l19 52Z" fill="#83a177" stroke="#284f41"/>
+        <path d="M147 158l-17-45h20l22 45Z" fill="#396753" stroke="#284f41"/>
+        <rect x="37" y="155" width="141" height="9" rx="3" fill="#316950" stroke="#284f41"/>
+        <g transform="rotate(-11 98 95)">
+          <path d="M65 35h76a44 56 0 0 1 0 112H65Z" fill="url(#copper)"/>
+          <path d="M141 35a44 56 0 0 1 0 112h-9a44 56 0 0 0 0-112Z" fill="url(#copper)"/>
+          <path d="M129 36a44 56 0 0 1 0 110" stroke="#ffbf7a" fill="none" stroke-width="2.5"/>
+          <path d="M75 36a44 56 0 0 1 0 110h-8a44 56 0 0 0 0-110Z" fill="url(#copper)"/>
+          <path d="M164 119q-11 26-35 27H79q11-5 19-12Z" stroke="none" opacity=".65" fill="url(#hatch)"/>
+          <path d="M97 48h55m-45 14h52m-45 6h21" fill="none" stroke="#ffdb9b" stroke-width="2.5"/>
+          <path d="M120 105h42m-46 6h32m-42 13h49" stroke="#8d4127" fill="none" stroke-width="1.15"/>
+          <ellipse cx="64" cy="91" rx="44" ry="56" fill="url(#rim)"/>
+          <ellipse cx="64" cy="91" rx="36" ry="47" fill="#b35330"/>
+          <ellipse cx="61.5" cy="93" rx="33" ry="44.5" fill="url(#cap)" stroke="#ffcc8b" stroke-width="1"/>
+          <path d="M28 72Q36 43 58 40" stroke="#ffe5b4" stroke-width="3" fill="none"/>
+          <g fill="#803d24" stroke="none">
+            <circle cx="64" cy="57" r="2.1"/><circle cx="64" cy="125" r="2.1"/>
+            <circle cx="37" cy="91" r="2.1"/><circle cx="89" cy="91" r="2.1"/>
+            <circle cx="45" cy="67" r="2.1"/><circle cx="81" cy="115" r="2.1"/>
+            <circle cx="45" cy="115" r="2.1"/><circle cx="81" cy="67" r="2.1"/>
+          </g>
+          <ellipse cx="63" cy="91" rx="15" ry="20" fill="url(#rim)"/>
+          <path d="M63 80H40a8 11 0 0 0 0 22h23a8 11 0 0 0 0-22Z" fill="#3d7059" stroke="#1b503e"/>
+          <path d="M41 83h20" stroke="#9dba87" stroke-width="2.5"/>
+          <ellipse cx="40" cy="91" rx="8" ry="11" fill="#88a879" stroke="#1b503e"/>
+          <path d="M38 94l4-6" stroke="#1b503e" stroke-width="2"/>
+        </g>
+      </g>
+    </defs>
+    <use href="#drum"/>
+    <use href="#drum" x="203"/>
+    <g fill="none" stroke="#27604c" stroke-width="3.7">
+      <path d="M9 86Q14 45 52 32m-14-6 16 5-9 14"/>
+      <path d="M214 108C206 57 243 15 294 35m-9-14 11 15-17 3"/>
+    </g>
+    <g fill="#d96a36">
+      <path d="M111 5l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM338 3l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+      <circle cx="135" cy="12" r="2.6"/><circle cx="91" cy="27" r="2.2"/><circle cx="319" cy="21" r="2.6"/><circle cx="306" cy="13" r="1.7"/><circle cx="361" cy="19" r="2"/>
+    </g>
+  </svg>
+</section>
+<noscript>Enable JavaScript to move the dose between slices. The two examples and the model are explained below.</noscript>
+<div class="lab" hidden>
+  <section class="board" aria-labelledby="shape">
+    <div class="row"><h2 id="shape">Shape one pulse</h2>
+      <button id="reset"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 .4 5"/></svg>Reset</button>
+    </div>
+    <p class="guide" id="guide">Four equal time slices share the dose. All twelve pulses use this shape.</p>
+    <figure class="chart" aria-label="Dose in each time slice">
+      <div class="axis" aria-hidden="true"><div><span>50%</span></div><div><span>25%</span></div><div><span>0%</span></div></div>
+      <ol class="bars">
+        <li><div class="bar"></div><span>First</span> <b></b></li>
+        <li><div class="bar"></div><span>Second</span> <b></b></li>
+        <li><div class="bar"></div><span>Third</span> <b></b></li>
+        <li><div class="bar"></div><span>Last</span> <b></b></li>
+      </ol>
+    </figure>
+    <div class="controls">
+      <div class="row"><label for="share">Dose in each end slice</label><output for="share" id="percent"></output></div>
+      <div class="track">
+        <span aria-hidden="true">0%</span>
+        <input type="range" min="0" max="50" step="0.01" value="26" id="share" aria-describedby="guide">
+        <span aria-hidden="true">50%</span>
+      </div>
+      <div class="presets" role="group" aria-label="Set the dose in each end slice">
+        <button id="p20" data-share="20">20%</button>
+        <button id="p26" data-share="26">26%</button>
+        <button id="p27" data-share="27">27%</button>
+        <button id="p30" data-share="30">30%</button>
+        <button id="tie">Show tie</button>
+        <button id="swap"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h15l-4-4M18 13H3l4 4"/></svg>Swap ends and middle</button>
+      </div>
+    </div>
+  </section>
+  <section class="analysis" aria-label="Peak heat comparison">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="caps">Lower peak heat</div>
+      <h2 id="verdict"></h2>
+      <p id="gap"></p>
+      <dl class="peaks" aria-label="Peak heat index by advance per interval">
+        <div><dt>60°</dt><dd id="peak60"></dd></div>
+        <div><dt>150°</dt><dd id="peak150"></dd></div>
+      </dl>
+    </div>
+    <div class="bits">
+      <h3>Two ways to spend one bit</h3>
+      <dl>
+        <div class="row"><dt>Are the ends heavier?</dt><dd id="heavier"></dd></div>
+        <div class="row"><dt>Above <span id="threshold">26.304767…%</span> per end?</dt><dd id="above"></dd></div>
+      </dl>
+      <p id="finding">At 26% and 27%, the first answer stays yes. The second answer flips with the winner.</p>
+    </div>
+  </section>
+</div>
+<details id="bit">
+  <summary>Which question picks the winner?</summary>
+  <div class="explain">
+    <section>
+      <h3>Try the two neighbors</h3>
+      <p>With shares <strong>26%, 24%, 24%, 26%</strong>, the 60° drum has the lower peak. Move one percentage point from each middle slice to the adjacent end. At <strong>27%, 23%, 23%, 27%</strong>, 150° wins. The ends carry more than the middle in both cases.</p>
+    </section>
+    <section>
+      <h3>Move the cutoff</h3>
+      <p>Call the share in each end slice <em>a</em>. Each middle slice gets 50% − <em>a</em>. The ends are heavier whenever <em>a</em> exceeds 25%. The winner switches at about <strong>26.304767%</strong> per end. Below that tie, choose 60°. Above it, choose 150°.</p>
+    </section>
+    <section>
+      <h3>One bit, with a promise</h3>
+      <p>If a tie is ruled out, ask one question. Is <em>a</em> above the true cutoff? A yes picks 150° and a no picks 60°. With no information you would always make the same choice, and one of the two examples would defeat it.</p>
+    </section>
+    <section>
+      <h3>Keep the four amounts</h3>
+      <p>Set 26% and swap. Both layouts favor 60°. Set 27% and swap. Now the choice flips. Given the four amounts and symmetry, you need the layout bit exactly when the larger amount reaches the cutoff, if ties count separately.</p>
+    </section>
+    <section>
+      <h3>Read the whole percentages</h3>
+      <p>If every share is a whole percentage, there is no tie. With at most 26% per end, pick 60°. With at least 27% per end, pick 150°. The exact threshold is strictly between 26.30476743% and 26.30476744%.</p>
+    </section>
+    <section>
+      <h3>What about equality?</h3>
+      <p>At the cutoff, neither drum wins. A device that must report a tie needs three distinct messages. The rounded digits on screen are for display. Comparing against those digits alone can misclassify a pulse arbitrarily close to the tie.</p>
+    </section>
+  </div>
+</details>
+<details id="model">
+  <summary>How do the drums heat up?</summary>
+  <div class="explain">
+    <section>
+      <h3>Set the clock</h3>
+      <p>Each drum starts cold. Pulses begin one interval apart and have a window of 0.35 interval. A uniform 300° footprint sweeps continuously, leaving a 60° shadow. Heat halves every three intervals. No heat moves between wall points.</p>
+    </section>
+    <section>
+      <h3>Keep the dose fixed</h3>
+      <p>At the same instant within each of the twelve pulses, each point sees ten hits and two misses, apart from moving edges. Every point receives one unit of dose overall. Symmetry keeps the mean arrival time at 0.175 interval after onset.</p>
+    </section>
+    <section>
+      <h3>Find the hottest point</h3>
+      <p>The browser compares the largest local readings over the entire run. It checks angles where a moving edge meets a slice boundary. At those angles all events fall on ticks of 1/80 interval. It integrates constant input and exponential cooling over each tick.</p>
+    </section>
+    <section>
+      <h3>Look at 210°</h3>
+      <p>With at least 25% in each end slice, both drums reach a maximum at 210° at the end of the last pulse. The 60° drum misses the entire pulse five intervals before the last. The 150° drum misses parts of two different pulses instead. Both also miss the first pulse.</p>
+    </section>
+    <section>
+      <h3>Count 16 ticks, then 12</h3>
+      <p>The shadow switches which pulse is missed at tick 16 of 28. Compare the contribution of the first 16 ticks after an extra interval of cooling with that of the last 12. If the first is larger, 60° wins. That boundary falls inside the third slice.</p>
+    </section>
+    <section>
+      <h3>What did Lean check?</h3>
+      <p>The proof checks the 364 candidate readings and the rule for every symmetric share. The workshop notes give the separate argument that reduces the continuous wall to these readings. The slider uses hundredths of a percentage point.</p>
+    </section>
+    <section>
+      <h3>Read the numbers</h3>
+      <p>These are dimensionless heat indices for this ideal wall. The browser uses floating-point arithmetic and finds the crossing by repeatedly halving the search interval. “Show tie” selects that crossing to browser precision. The model predicts neither temperature nor film quality.</p>
+    </section>
+  </div>
+</details>
+<footer class="workshop">
+  <a href="../index.html">← All experiments</a>
+  <a href="README.md">Workshop notes</a>
+  <a href="TheOtherBit.lean">Lean proof</a>
+  <a href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor/second-pass">The Second Pass · source experiment ↗︎</a>
+  <span>Workshop 42 · Offline</span>
+</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const bars = document.querySelectorAll(".bars li");
+const presets = document.querySelectorAll("[data-share]");
+
+// Time and angle are in ticks and the distance swept in one tick.
+// A lit tick receives 1/7 of a slice's share at 1/10 dose per hit.
+const rate = Math.LN2 / 240;
+const retain = Math.exp(-rate);
+const add = -Math.expm1(-rate) / (70 * rate);
+const coast = Math.exp(-52 * rate);
+function makeDrum(speed) {
+  const turn = 360 * 80 / speed, shadow = turn / 6;
+  const angles = new Set();
+  // Zero is the 150° edge of the initial shadow. Include both edge
+  // positions each time the rate changes, across all twelve pulses.
+  for (let j = 0; j < 12; j++) {
+    for (let k = 0; k <= 4; k++) {
+      for (const edge of [0,shadow]) angles.add((80*j + 7*k + edge) % turn);
+    }
+  }
+  return function peak(a) {
+    const doses = [add*a, add*(.5-a), add*(.5-a), add*a];
+    let best = 0;
+    for (const x of angles) {
+      let heat = 0;
+      for (let j = 0; j < 12; j++) {
+        for (let u = 0; u < 28; u++) {
+          // Test the midpoint of this tick. No edge can cut its interior.
+          const inLight = (x + 5*turn - 80*j - u - .5) % turn >= shadow;
+          heat *= retain;
+          if (inLight) heat += doses[Math.floor(u/7)];
+          if (heat > best) best = heat;
+        }
+        heat *= coast;
+      }
+    }
+    return best;
+  };
+}
+const slow = makeDrum(60), fast = makeDrum(150);
+function crossing() {
+  let lo = 0, hi = .5;
+  for (let i = 0; i < 54; i++) {
+    const mid = (lo + hi) / 2;
+    if (slow(mid) < fast(mid)) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+const cutoff = crossing();
+$("threshold").textContent = (cutoff * 100).toFixed(6) + "…%";
+function answer(id, value) {
+  $(id).textContent = $(id).dataset.state = value ? "Yes" : "No";
+}
+function render(pct, atTie = false, mirror = false) {
+  const a = atTie ? cutoff : mirror ? .5 - cutoff : pct/100;
+  const other = atTie ? 60 : mirror ? 0 : (50-pct)/100 > cutoff ? 150 : 60;
+  $("swap").disabled = a === .25;
+  $("swap").onclick = () => render(Number((50-pct).toFixed(8)), mirror, atTie);
+  const first = slow(a), second = fast(a);
+  const values = [a,.5-a,.5-a,a];
+  const show = value => Number((100*value).toFixed(atTie || mirror ? 3 : 2)) + "%";
+  $("share").value = String(100*a);
+  $("share").style.setProperty("--progress", 200*a + "%");
+  $("percent").dataset.tie = String(atTie || mirror);
+  $("percent").textContent = atTie ? $("threshold").textContent : mirror ? "≈ 23.695233%" : show(a);
+  $("share").setAttribute("aria-valuetext", atTie ? "Tie, approximately " + (100*a).toFixed(6) + "%" : show(a));
+  bars.forEach((bar,i) => {
+    bar.style.setProperty("--height", 200*values[i] + "%");
+    bar.querySelector("b").textContent = show(values[i]);
+  });
+  presets.forEach(button => button.setAttribute("aria-pressed", String(!atTie && +button.dataset.share === pct)));
+  $("tie").setAttribute("aria-pressed", String(atTie));
+  $("verdict").textContent = atTie ? "The drums tie" : (first < second ? "60° wins" : "150° wins");
+  $("gap").textContent = atTie ? "Both drums reach the same peak." :
+    "Its peak is lower by " + Math.abs(second-first).toFixed(9) + ".";
+  $("peak60").textContent = first.toFixed(9);
+  $("peak150").textContent = second.toFixed(9);
+  $("peak60").parentElement.dataset.lower = String(!atTie && first < second);
+  $("peak150").parentElement.dataset.lower = String(!atTie && first > second);
+  answer("heavier", a > .25);
+  answer("above", a > cutoff);
+  $("finding").textContent = atTie ?
+    "At the tie, swapping the same four amounts gives 60° the lower peak. Reporting the tie separately takes a third message." :
+    mirror ? "Swap these four amounts back to see the tie. The two layouts have the same mean arrival time." :
+    a === .25 ? "All four shares are equal. Swapping them has no effect." :
+    other === (first < second ? 60 : 150) ?
+    "Swap the ends and middle. Both layouts favor 60°. For these four amounts, you can forget the order." :
+    "Swap the ends and middle. The same four amounts will favor "+other+"° instead. Here the order matters.";
+}
+$("share").addEventListener("input", event => render(+event.target.value));
+presets.forEach(button => button.addEventListener("click", () => render(+button.dataset.share)));
+$("tie").addEventListener("click", () => render(100*cutoff, true));
+$("reset").addEventListener("click", () => render(26));
+render(26);
+document.querySelector(".lab").hidden = false;
+</script>
+</body>
+</html>

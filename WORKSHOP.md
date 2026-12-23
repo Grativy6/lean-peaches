@@ -35,6 +35,20 @@ The [one-file example](examples/ReadingNine.lean) counts answers on exactly thre
 
 [The general receipt theorem](CleanPeaches/Translation/Receipts.lean) asks how many labels a decoder needs on each reachable reading. [RowOnNine](CleanPeaches/Translation/RowOnNine.lean) derives the minimum fixed-width costs on this board. There are infinitely many integer pairs with reading nine if we remove the three-pair restriction.
 
+## The Other Bit
+
+> If you can keep one bit about a pulse, which question should it answer?
+
+[Workshop 42](examples/other-bit/README.md) follows two rotating drums through twelve pulses. One advances 60° per interval, the other 150°. Both receive the same dose. The drum with the lower peak heat index wins.
+
+[Try 26% per end, then 27%](examples/other-bit/index.html). Both pulses put more dose at the ends, yet the winner changes. Now choose **Swap ends and middle** at each setting. At 26% you can forget the order. At 27% you need it.
+
+For this symmetric four-slice model, the switch lies between **26.30476743% and 26.30476744% per end**. Away from the tie, one bit is necessary and sufficient. Every working bit separates the same two groups, up to swapping the labels. Reporting the tie separately takes a third message.
+
+Lean checks 364 candidate readings and proves the classification over all symmetric shares. The [workshop notes](examples/other-bit/README.md#where-the-formal-proof-starts) give the separate argument reducing the continuous wall to those readings.
+
+[Lean proof](examples/other-bit/TheOtherBit.lean) · [Proof map](examples/other-bit/README.md#lean-map) · [Replay](examples/other-bit/README.md#replay) · [Source digests](checkpoints/other-bit.sources.sha256)
+
 ## The Cost of Remembering
 
 > Can you remember that you charged once and still charge twice for the same thing?
@@ -337,6 +351,8 @@ lake env lean -DwarningAsError=true checks/LayerAudit.lean
 The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
+
+For [Workshop 42](examples/other-bit/README.md#replay), run `sha256sum -c checkpoints/other-bit.sources.sha256` and `sh examples/other-bit/check.sh` from the repository root. The independent Python control tracks the hottest points from the first pulse onward.
 
 For [Workshop 41](examples/cost-of-remembering/README.md#replay), run `sha256sum -c checkpoints/cost-of-remembering.sources.sha256` and `sh examples/cost-of-remembering/check.sh` from the repository root. The independent checks enumerate small listeners over all finite histories and test bit masks for zero through eight IDs.
 
