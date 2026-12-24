@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 152 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 153 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -13,6 +13,7 @@
 | Which collision fools three meters at once? | [#034 · The ring inside the collision](guide/034.md) |
 | Can a page require you to read it first? | [#151 · Free to Open](guide/151.md) |
 | A worker gets seven passes, a failure and a round of applause. What did the pitch change? | [#152 · The Pitch and the Weld](guide/152.md) |
+| A reader stays three times as long. Is that good news for the reader? | [#153 · One More Reply](guide/153.md) |
 
 ## Open offline
 

@@ -4,9 +4,9 @@
 
 ## Human notes
 
-23 December 2026 · Chris Pang and Chat Hearthline named the guide. Chris asked Hearthline to make it the entrance to Lean PEACHES. This edition includes The Pitch and the Weld at #152. The first 151 entries retain their accession order, including Free to Open at #151. The gallery has its own workshop numbering. One destination may contain several experiments.
+23 December 2026 · Chris Pang and Chat Hearthline named the guide. Chris asked Hearthline to make it the entrance to Lean PEACHES. Gen 2 opens with The Pitch and the Weld at #152 and One More Reply at #153. The first 151 entries retain their accession order, including Free to Open at #151. The gallery has its own workshop numbering. One destination may contain several experiments.
 
-The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The Pitch and the Weld has three reading links supplied by the authors and no formal dependence on those three studies.
+The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the reading link from #152 to #153 are suggestions by the study authors. None asserts a Lean dependency.
 
 ## Machine routes
 
@@ -15,11 +15,11 @@ The published studies retain their credit and revision links. The four entries w
 3. For relationships, filter the master `edges` by `from` or `to`. The analogy kind has no direction. A walk neither requires nor certifies a prerequisite.
 4. For a comparison use [original pairs](data/pairs.json) and [wider evidence](data/gaps.json). An absent pair is outside that comparison. See the [graph schema](audit/README.md#data-layout).
 
-The interactive routes are `index.html#peach/152`, `index.html#tree/17`, `index.html#trace?from=116&to=150`, `index.html#gaps/12-150` and `index.html#gate`. [Free to Open](specimen-151/index.html) also keeps its original one-entry reading and proof graph. Its local reading mark is separate.
+The interactive routes are `index.html#peach/153`, `index.html#tree/17`, `index.html#trace?from=116&to=150`, `index.html#gaps/12-150` and `index.html#gate`. [Free to Open](specimen-151/index.html) also keeps its original one-entry reading and proof graph. Its local reading mark is separate.
 
 ## Maintain the edition
 
-The master stores 152 cards and 495 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 153 cards and 496 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 

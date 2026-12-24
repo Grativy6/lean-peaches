@@ -121,6 +121,7 @@ Follow one relation through changes, or distinguish something from the record it
 - [#150 · What the first 83 bits missed](150.md) — Can two starts agree for eighty-three bits and still disagree?
 - [#151 · Free to Open](151.md) — Can a page be its own strict prerequisite?
 - [#152 · The Pitch and the Weld](152.md) — Does a yes tell you what the worker can do, or what the pitch changed?
+- [#153 · One More Reply](153.md) — Can a platform keep you longer while making the visit worth less?
 
 ## ★★★★ Advanced
 
