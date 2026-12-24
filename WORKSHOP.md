@@ -308,6 +308,8 @@ The [Lean layer](CleanPeaches/Translation/Permits.lean) calls a claim supported 
 
 ## When does an inequality become an equality?
 
+[Follow the signed row from the pencil example to the community code](bridges/community-row/README.md). The translation and the measurement ask different questions.
+
 An integral row combines several coordinates into one scalar. If a scale passes every coordinate test, it also passes the scalar test. This inclusion gives a volume bound. To go the other way one needs a return condition on the vector divided by the row value.
 
 Under the stated finite-place hypotheses, the [volume proof](CleanPeaches/Layer/FinitePlace.lean) and the [decoder proof](CleanPeaches/Layer/RowLayer.lean) show that exact decoding, the return condition and equality in the volume bound coincide. The lemma `at_11880` exhibits a choice supplied by the community construction. [Strict example](CleanPeaches/Layer/Strict.lean) · [Community PR #11880](https://github.com/leanprover-community/riemann-hypothesis/pull/11880)

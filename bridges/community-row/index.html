@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>One signed row · Lean PEACHES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#123f37;font:17px/1.53 'Segoe UI',system-ui,sans-serif}
+header{background:#113f36;color:#fff8e4;padding:25px 0 35px}main,header>div{width:92%;max-width:1020px;margin:auto}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(37px,5vw,61px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:20px 0 12px}
+h2{font-size:32px}header p{max-width:720px;color:#e1ecde}small{font:600 13px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:#984221}
+.between,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.between{justify-content:space-between}
+a{color:#116453;text-underline-offset:4px}a:hover{color:#883913}header small,header a,header a:hover{color:#ffd29d}
+.board{border:1px solid #d6dcca;background:#fffef8;padding:24px 30px;border-radius:16px;margin:24px 0}
+button{font:600 16px/1.3 'Segoe UI',sans-serif;border:1px solid #96aa91;color:#14493d;background:#fffefa;padding:9px 15px;border-radius:24px;cursor:pointer}
+button[aria-pressed=true]{background:#16483c;color:#fffaf1}button:hover{box-shadow:0 0 0 2px #ffab74}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e78344;outline-offset:4px}
+input{accent-color:#115e4f;width:200px}output{font:bold 24px Georgia,serif;min-width:1.5em}
+#calc{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:12px;margin:18px 0}
+.cell{border-radius:12px;padding:18px 10px;background:#e9f1e0}.miss{background:#ffead7;color:#813514}
+.cell b{display:block;font-size:15px}.cell small{display:block;color:inherit}.num,#formula{font:normal clamp(26px,4vw,40px) Georgia,serif;margin:8px 0}
+#formula{text-align:center;margin-top:22px}#meaning{padding:12px 18px;border-left:4px solid #b4653b;background:#faf5e7;margin:14px 0}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}.track{border-top:2px solid #b96536;padding:16px 0 0}
+.track h3{margin:5px 0 10px}.flex a{margin-right:10px}footer{margin:30px 0;border-top:1px solid #cdd9c8;padding-top:20px;font-size:15px}
+p{max-width:78ch}.note{font-size:14px;color:#496457}
+@media(max-width:705px){.tracks{grid-template-columns:1fr}.board{padding:17px 12px}#calc{gap:5px}.cell{padding:12px 3px}.cell b{font-size:13px}
+.cell small{font-size:11px}.num{font-size:22px}input{width:130px}.between{gap:14px}button{padding:9px 11px}body{font-size:16px}}
+</style></head>
+<body>
+<header><div><div class="between"><small>● &nbsp; Lean PEACHES / the signed row</small><a href="ROUTES.md">Compare 23 steps ↗</a></div>
+<h1>When can nine speak for two numbers?</h1>
+<p>Triple the first number and subtract the second. Both pairs give nine. Can you tell which pair divides evenly into bundles of nine?</p></div></header>
+<main>
+<section class="board" aria-label="Signed row experiment">
+<div class="between"><div class="flex"><button id="a" aria-pressed="true">10 and 21</button><button id="b" aria-pressed="false">9 and 18</button></div>
+<div class="flex"><label for="size">Bundle size</label><input type="range" min="1" max="12" id="size" value="9"><output id="d" for="size">9</output></div></div>
+<div id="formula"></div><div id="calc"></div>
+<p id="meaning" aria-live="polite"></p>
+<div class="between"><button id="reset">Try nine again</button><span class="note">Exact integer division · no rounding</span></div>
+</section>
+<h2>What does the proof need?</h2>
+<p>If both inputs divide evenly, the output does too. At bundle size nine, switching pairs shows why the converse can fail. In the proof, multiplying by a common scale plays the part of dividing by the bundle size.</p>
+<div class="tracks"><section class="track"><small>01 / Moving a point</small><h3>The forward direction is enough.</h3>
+<p>The scaled coordinates are already integral. Their signed sum is integral too. We can add the resulting displacement or subtract it to undo the move.</p>
+<div class="flex"><a href="https://github.com/Grativy6/lean-peaches/blob/92e9e25d51053725a5329aeda3a88b06ce2269a8/CleanPeaches/Row.lean#L38-L43">PEACHES row ↗</a>
+<a href="https://github.com/leanprover-community/riemann-hypothesis/blob/cd181234705059a5719c24808d66945e79a23cab/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean#L136-L188">Community box ↗</a></div></section>
+<section class="track"><small>02 / Measuring the set</small><h3>Both directions matter here.</h3>
+<p>To replace all coordinate tests by one reading, every scale passing the reading must also pass the coordinates. The first pair shows what can go wrong.</p>
+<div class="flex"><a href="https://github.com/Grativy6/lean-peaches/blob/92e9e25d51053725a5329aeda3a88b06ce2269a8/CleanPeaches/Row.lean#L45-L64">Return test ↗</a>
+<a href="https://github.com/leanprover-community/riemann-hypothesis/blob/cd181234705059a5719c24808d66945e79a23cab/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean#L245-L250">Community measure ↗</a></div></section></div>
+<section class="board"><small>03 / A checked connection</small><h2>Two paths, 23 steps each.</h2>
+<p>The two saved paths end at different lemmas. A separate Lean test inserts the actual PEACHES row theorem into a copy of the community proof. The compiled caller uses it. The receiving bound keeps its type. The original community source is unchanged.</p>
+<div class="flex"><a href="ROUTES.md">Walk the paths</a><a href="result.txt">Check receipt</a><a href="MAP.md">Reproduce it</a><a href="HIDDEN.md">Follow a missing rule</a></div></section>
+<footer class="flex"><a href="README.md">Signed-row guide</a><a href="https://github.com/Grativy6/lean-peaches/blob/92e9e25d51053725a5329aeda3a88b06ce2269a8/THE-RH-ROUTE.md">Ordinary RH route ↗</a><a href="https://github.com/Grativy6/lean-peaches/blob/92e9e25d51053725a5329aeda3a88b06ce2269a8/peachedex/guide/025.md">Peachédex #025 ↗</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let other=false;
+function card(tag,value,den){
+ const r=value%den;
+ return '<div class="cell '+(r?'miss':'')+'"><small>'+tag+'</small><div class="num">'+value+' / '+den+'</div><b>'+(r?'Left over '+r:'Whole · '+value/den)+'</b></div>'
+}
+function draw(){
+ const n=Number(el('size').value),x=other?9:10,y=other?18:21,z=3*x-y;
+ el('a').setAttribute('aria-pressed',String(!other));el('b').setAttribute('aria-pressed',String(other));el('d').value=n;
+ el('formula').textContent='3 × '+x+' − '+y+' = '+z;
+ el('calc').innerHTML=card('First',x,n)+card('Second',y,n)+card('Output',z,n);
+ el('meaning').textContent=z%n?'The reading itself has a remainder. The reverse test cannot start here. Try a divisor of nine.':
+ x%n||y%n?'The reading passes while at least one input fails. The reading cannot certify both inputs.':
+ 'Both inputs and the reading pass. Switch pairs at size nine to test what the reading alone can tell you.'
+}
+el('a').onclick=()=>{other=false;draw()};el('b').onclick=()=>{other=true;draw()};el('size').oninput=draw;
+el('reset').onclick=()=>{other=false;el('size').value=9;draw()};draw();
+</script></body></html>
