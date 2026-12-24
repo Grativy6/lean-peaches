@@ -155,3 +155,4 @@
 - [#151 · Free to Open](151.md) · ★★★ · Following a report
 - [#152 · The Pitch and the Weld](152.md) · ★★★ · Promises and measurements
 - [#153 · One More Reply](153.md) · ★★★ · Promises and measurements
+- [#154 · Every Timestamp](154.md) · ★★★ · What a record reveals
