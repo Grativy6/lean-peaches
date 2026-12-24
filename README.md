@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 153 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 154 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -9,6 +9,7 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[Did anyone check 17 twice?](peachedex/guide/001.md)** Follow two matching reports to their sources.
 - **[The Pitch and the Weld](peachedex/guide/152.md)** Seven passes, one failure and a round of applause. What did the pitch change?
 - **[One More Reply](peachedex/guide/153.md)** A visit triples in length. Did the reader come out ahead?
+- **[Every Timestamp](peachedex/guide/154.md)** Ten explanations alternate with ten penalties. Can nine penalties come first?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
 
 For the interactive guide, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open **`peachedex/index.html`**. The guide works offline. [Read on GitHub](peachedex/README.md) · [Original gallery](examples/DIRECTORY.md) · [Build and replay](#reproducibility-and-credit)
@@ -44,6 +45,12 @@ In the ledger case, B's path goes through A. [`TwoReadings.ledger_echo`](example
 The lab continues [the warning bit](examples/warning-bit/README.md) with the classifications through 15 swaps, an exact period for every modulus and a [guide to the remaining questions](examples/warning-lab/README.md#unresolved). [Explore the two stripes](examples/warning-lab/work/room-a-stripes/again.html) to see why counting binary roots and finding actual hits require different evidence.
 
 [Test a 4,201-bit count](examples/warning-lab/work/claim-window-prefix/index.html) or [link two green checks](examples/warning-lab/work/claim-window-three-turns/index.html#pair). The lab includes [all odd allowances through 137](examples/warning-lab/work/claim-window-many-blocks/README.md) and a [binary-root census through 2,048](examples/warning-lab/work/room-a-stripes/CENSUS.md). The general warning-bit classification remains open.
+
+## Every Timestamp
+
+[Keep the times and change the links](examples/every-timestamp/index.html). Each case has one explanation and one penalty. The record keeps the order and loses the case numbers. How many penalties came before their own explanation? The gap between the lowest and highest possible counts tells you exactly how many links you may have to recover.
+
+[Peachédex #154](peachedex/guide/154.md) · [On the board](WORKSHOP.md#every-timestamp) · [Lean and replay](examples/every-timestamp/README.md#replay) · [Optimal audit](examples/every-timestamp/AUDIT.md) · [Why one bit can cost as much as the full count](examples/every-timestamp/CELL.md)
 
 ## One More Reply
 

@@ -2,13 +2,15 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+[Every Timestamp · Peachédex 154](every-timestamp/README.md) asks what the order reveals when the case numbers disappear.
+
 [One More Reply · Peachédex 153](one-more-reply/README.md) asks what a longer visit tells you about the reader.
 
 [The Pitch and the Weld · Peachédex 152](the-pitch-and-the-weld/README.md) asks what a work trial and a vote establish.
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 153 entries below include 146 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 154 entries below include 147 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -41,6 +43,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Eleven swaps](warning-lab/work/claim-window-eleven/README.md) | Warnings | lean-peaches |
 | [Every root is simple](warning-lab/work/room-a-stripes/phase.html) | Binary roots | lean-peaches |
 | [Every sufficient bit](every-sufficient-bit/index.html) | Information | lean-peaches |
+| [Every Timestamp · Peachédex 154](every-timestamp/index.html) | Information | lean-peaches |
 | [Find the other stripe](warning-lab/work/room-a-stripes/paired.html) | Binary roots | lean-peaches |
 | [Five in a row, never six](warning-lab/work/room-a-stripes/timing.html) | Binary roots | lean-peaches |
 | [Five shapes, twelve chairs](solids/index.html) | Geometry | lean-peaches |

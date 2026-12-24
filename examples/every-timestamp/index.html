@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Timestamp · Lean PEACHES</title>
+<style>
+:root{--paper:#f6f3eb;--white:#fffdf8;--ink:#1b3533;--dim:#556763;--line:#d9ded3;--teal:#10685f;--sea:#e2f1e9;--rust:#ac4027;--peach:#ffebe0;--gold:#925611;--warm:#fbefcb;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+main{width:min(100% - 48px,1000px);margin:clamp(22px,5vw,60px) auto 44px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.08}
+h1{font-size:clamp(40px,6.5vw,74px);letter-spacing:-.051em}
+h2{font-size:clamp(25px,3.1vw,34px);letter-spacing:-.035em}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}
+.intro{max-width:810px;font-size:clamp(16px,1.9vw,19px);line-height:1.55}
+button{color:inherit;background:var(--white);border:1px solid #cdd5ca;padding:8px 14px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:580;line-height:1.4;cursor:pointer;min-height:38px}
+button:disabled{opacity:.46;cursor:default}
+button:hover:not(:disabled){background:#edf2e9;border-color:#80a59a}
+button:focus-visible,summary:focus-visible,.viewport:focus-visible{outline:3px solid #956300;outline-offset:3px}
+.plain{border:0;background:transparent;color:var(--teal);padding-inline:10px}
+.primary,.primary:hover:not(:disabled),.chip[aria-pressed=true],.chip[aria-pressed=true]:hover{color:white;background:var(--ink);border-color:var(--ink)}
+.primary:hover:not(:disabled){background:var(--teal)}
+.e{color:var(--teal);font-weight:650}.p{color:var(--rust);font-weight:650}
+.controls,.group,.row,.legend,.mode,.metrics{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls,.row{justify-content:space-between}
+.controls{margin:24px 0 13px;gap:12px}
+.quantity{font-size:14px;font-weight:560;gap:10px}
+.step{display:inline-flex;align-items:center;border-radius:10px;border:1px solid #cdd5ca;overflow:hidden;background:var(--white)}
+.step button{border:none;border-radius:0;padding:4px 10px;font-size:20px;width:38px}
+.step output{font-size:16px;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+article{border:1px solid #d3dace;background:var(--white);border-radius:20px;box-shadow:0 5px 18px #284f4010;overflow:hidden}
+.bar{padding:22px 26px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+small,.muted,.hint{color:var(--dim);font-size:14px;line-height:1.5}
+.metric{font-family:var(--serif);font-size:clamp(34px,4vw,46px);line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;letter-spacing:-.035em}
+.metrics{gap:14px}
+.metrics span{font-size:15px;line-height:1.3;font-weight:560;max-width:168px}
+.legend{gap:18px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.key{width:14px;height:14px;border-radius:5px;display:inline-block}
+.key.e{background:var(--teal);border-radius:50%}.key.p{background:var(--rust)}
+.viewport{width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#acb8ac transparent}
+#stage{position:relative;height:247px;margin:0 12px}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#events{position:absolute;left:0;right:0;bottom:48px;display:flex;justify-content:space-around}
+.slot{flex:1;display:flex;justify-content:center;position:relative}
+.event{width:var(--event);height:var(--event);min-height:0;padding:0;border:1.5px solid transparent;line-height:1;font-size:var(--letter);border-radius:24%;font-weight:650;display:flex;align-items:center;justify-content:center;gap:1px}
+.event sub{font-size:.64em;line-height:1;position:relative;top:.24em}
+.event.e,.event.e:hover:not(:disabled){background:var(--sea);border-color:#88b6a9;border-radius:50%}
+.event.p,.event.p:hover:not(:disabled){background:var(--peach);border-color:#e7a38f}
+.event:hover:not(:disabled){filter:brightness(.95)}
+.event[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.event:disabled{opacity:1}
+.event.done{box-shadow:0 0 0 3px var(--gold)}
+.event.mark{outline:2px dashed var(--gold);outline-offset:2px}
+.stamp{position:absolute;top:calc(100% + 9px);font:13px/1.1 ui-monospace,monospace;color:#5f716c}
+.stamp.mark,.stamp.done{color:var(--gold);font-weight:700}
+.hint{padding:0 26px 16px;min-height:37px}
+.pairing{border-top:1px solid var(--line);padding:16px 26px 20px;background:#fafaf5}
+.chip{padding:7px 8px;font-size:15px;min-width:37px;font-variant-numeric:tabular-nums}
+#counts{gap:6px}
+.chip.blocked{opacity:.39;text-decoration:line-through;cursor:default}
+#example{margin-top:10px}
+#pickerLabel{font-size:14px;font-weight:600}
+#auditPanel{padding:21px 26px 23px;border-top:1px solid var(--line)}
+#auditPanel p{max-width:710px}
+#introAudit{margin:9px 0 0}
+#auditSummary{margin:10px 0 15px}
+#checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.check{height:6px;background:var(--warm);border-radius:3px;flex:1;max-width:40px}.check.known{background:var(--gold)}
+details{border-bottom:1px solid #cbd4c9;padding:14px 2px}
+aside{margin-top:12px}
+summary{cursor:pointer;font-weight:610;color:var(--teal)}
+details p{margin:10px 0 0;max-width:810px}
+.math{font-family:var(--serif);font-size:1.14em;font-style:italic}
+#formula{display:block;font-family:var(--serif);font-size:22px;margin-top:12px}
+footer{margin-top:20px;max-width:750px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+main{width:calc(100% - 24px);margin-top:23px}header{gap:4px}
+.intro{line-height:1.5}.bar{gap:12px;padding:17px 14px 0}.hint,.pairing,#auditPanel{padding-inline:14px}
+#stage{margin:0 5px;height:201px}.legend{font-size:13px;gap:12px}
+.controls{margin-top:16px}.controls .group{gap:6px}
+button{padding:8px 10px;font-size:13px}
+.metrics span{font-size:14px;max-width:165px}
+.row{gap:10px}.hint{font-size:13px}
+#events{bottom:45px}.chip{min-width:32px;padding:6px}
+#auditPanel .row{align-items:flex-start}#introAudit{font-size:15px}
+#example{margin-top:8px}.stamp{font-size:12px}#reset{padding:4px}
+}
+@media(max-width:355px){
+h1{font-size:clamp(29px,10.5vw,37px)}
+.controls .group button{padding-inline:7px;font-size:12px}
+.controls .step button{font-size:18px}
+.controls .group{gap:4px}
+}
+#binary{padding:20px 26px 22px;border-top:1px solid var(--line);background:#faf8f0}
+#binary p{margin:10px 0 0;max-width:760px}
+#binary details{border-bottom:0;padding-bottom:0}
+#cells{overflow:auto}
+#cells table{border-spacing:4px;font-size:13px;margin:10px auto;font-variant-numeric:tabular-nums}
+#cells td,#cells th{text-align:center;padding:2px;min-width:31px;height:29px;border-radius:5px}
+#cells td{background:#efeee5;color:#7a817b}
+#cells .ask{background:#f6e3ba;color:#624014;font-weight:700}
+#cells .yes{background:var(--teal);color:#fff}
+@media(max-width:620px){#binary{padding:18px 14px}#cells table{border-spacing:2px}#cells td,#cells th{min-width:24px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Every Timestamp</h1><button type="button" class="plain" id="reset">Reset</button></header>
+<p class="intro">Each incident has one <span class="e">explanation</span> and one <span class="p">penalty</span>. We kept every event in order and lost the links between them. <strong>How often did the penalty come first?</strong></p>
+<div class="controls">
+<div class="group quantity">Incidents <div class="step"><button id="less" aria-label="Remove one incident">−</button><output id="n">5</output><button id="more" aria-label="Add one incident">+</button></div></div>
+<div class="group"><button id="alternate">Alternate</button><button id="group">Group</button><button id="reverse">Reverse</button><button id="shuffle">Shuffle</button></div>
+</div>
+<article>
+<div class="bar">
+<div class="metrics" aria-live="polite"><strong id="interval" class="metric"></strong><span id="metricLabel">possible counts with the penalty first</span></div>
+<div class="legend"><span class="e"><i class="key e"></i>Explanation first</span><span class="p"><i class="key p"></i>Penalty first</span></div>
+</div>
+<div class="viewport" id="viewport" role="region" aria-label="Chronological event log. Scroll sideways for a long timeline." tabindex="0">
+<div id="stage"><canvas id="arcs" aria-hidden="true"></canvas><div id="events"></div></div>
+</div>
+<div class="hint"><span id="scroll" hidden>Scroll sideways to see all events. </span><span id="hint"></span></div>
+<div class="pairing">
+<div class="row"><div class="group"><span id="pickerLabel">Try a count</span><div class="group" id="counts" role="group" aria-labelledby="pickerLabel"></div></div><button id="show"></button></div>
+<p class="muted" id="example" aria-live="polite"></p>
+<div class="visuallyHidden" id="matching"></div>
+</div>
+<div id="auditPanel">
+<div class="row"><h2 id="auditTitle">Recover the count</h2><button id="audit" class="primary">Start audit</button></div>
+<p id="introAudit"></p>
+<div id="auditTools" hidden>
+<div id="checks" aria-hidden="true"></div>
+<p id="auditSummary" aria-live="polite"></p>
+<div class="group"><button id="next" class="primary">Check next</button><button id="undo">Undo check</button><button id="hard">Try the hardest pairing</button></div>
+</div>
+</div>
+<section id="binary">
+<h2>What if the archive only says yes or no?</h2>
+<p id="binaryIntro"></p>
+<details id="binaryDetail"><summary>See the fixed list of questions</summary>
+<p id="binaryNote"></p>
+<div id="cells" tabindex="0" role="region" aria-label="Penalty by explanation questions"></div>
+<p class="muted" id="keyText"></p>
+<p>Imagine the explanations as equally spaced points on a clock. Place each penalty at the number of explanations that came before it, counting a full turn as zero. Choose the meeting point that makes everyone’s total walk as short as possible. The distance walked is exactly the number of questions you need in the worst case.</p>
+</details></section>
+</article>
+<aside>
+<details id="why"><summary>Why every count in the interval works</summary>
+<p>At each cut in the log, let <span class="math">H</span> be explanations so far minus penalties so far. Include the starting cut at zero. This is the negative of the running excess of penalties, <span class="math">H = −d</span>. Every excess penalty has to precede its partner. Every excess explanation does too. For <span class="math">n</span> incidents, the full log therefore allows</p>
+<span id="formula"></span>
+<p>Number each kind of event separately, starting at 1. To realize a count <span class="math">k</span>, match the first <span class="math">k</span> penalties in order to the last <span class="math">k</span> explanations. Match the rest in order to the first explanations.</p>
+<p>By the time penalty <span class="math">k + i</span> happens, at least <span class="math">i</span> explanations have appeared, since <span class="math">H ≥ −k</span>. By explanation <span class="math">n − k + j</span>, at least <span class="math">j</span> penalties have appeared, since <span class="math">H ≤ n − k</span>. Exactly the first <span class="math">k</span> penalties precede their partners.</p>
+</details>
+<details><summary>How the audit picks its events</summary>
+<p>Choose a cut where <span class="math">H</span> is lowest and follow the log to a cut where it is highest. Wrap around the end if needed. The shaded stretch has <span class="math">h = max H − min H</span> more explanations than penalties.</p>
+<p>Mark every penalty inside that stretch and every explanation outside. This marks <span class="math">w = n − h</span> events. Asking for any one event’s partner recovers a link. If both ends are marked, a single answer can settle two marks.</p>
+<p>After accounting for <span class="math">q</span> marked ends in <span class="math">m</span> recovered links, the shaded stretch has surplus <span class="math">h + q − m</span> among remaining events. The remaining range of heights is at least that large. The width is therefore at most <span class="math">w − q</span>.</p>
+<p>For the hardest pairing, start just after a minimum cut and pair the first explanation with the first penalty, the second with the second, and so on. In that circular reading every explanation precedes its partner. Removing any links only lowers that height profile, so after <span class="math">m</span> answers the width is at least <span class="math">n − m − h = w − m</span>. Rotating a log preserves the range of heights. Even a plan that chooses each next question after seeing the answers can need all <span class="math">w</span> checks.</p>
+</details>
+</aside>
+<footer>The example assumes distinct times and exactly one event of each kind per incident. Sequence alone cannot establish what someone understood or justify a penalty.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let log='EPEPEPEPEP', k=3, visible=true, selected=-1, audit=false, audited=[], hovered=-1;
+const n=()=>log.length/2;
+function bounds(s) {
+  let low=0, high=0, a=0, b=0, x=0;
+  for(let j=0;j<s.length;j++) {
+    x += s[j]==='E'?1:-1;
+    if(x<low) {low=x; a=j+1}
+    if(x>high) {high=x; b=j+1}
+  }
+  const inside=i=>a<=b?i>=a&&i<b:i>=a||i<b;
+  return {l:-low,u:s.length/2-high,w:s.length/2-(high-low),low,high,a,b,inside};
+}
+function positions(t){return Array.from(log,(_,i)=>i).filter(i=>log[i]===t)}
+function pairs(){
+  const E=positions('E'),P=positions('P');
+  return P.map((p,j)=>({p,e:E[(j+n()-k)%n()]}));
+}
+function state(){
+  const B=bounds(log), L=pairs(), seen=new Set(),marked=[];
+  for(let i=0;i<log.length;i++) if(B.inside(i)===(log[i]==='P'))marked.push(i);
+  let early=0;
+  for(const {p,e} of L) if(audited.includes(p)||audited.includes(e)) {
+    seen.add(p);seen.add(e);if(p<e)early++;
+  }
+  const residual=bounds([...log].filter((_,i)=>!seen.has(i)).join(''));
+  const next=marked.filter(i=>!seen.has(i));
+  return {B,L,seen,marked,next,l:early+residual.l,u:early+residual.u,width:residual.w};
+}
+function setLog(s,v){
+  log=s;const B=bounds(log);k=v===undefined?Math.min(B.u,Math.max(B.l,k)):v;
+  visible=true;audited=[];audit=false;selected=-1;hovered=-1;render();
+}
+function text(id,t){$(id).textContent=t}
+function enabled(id,v){$(id).disabled=!v}
+function pick(i) {
+  if(audit) {
+    if(state().next.includes(i)){audited.push(i);hovered=-1;render()}
+    return;
+  }
+  if(selected<0){selected=i;render();return}
+  const v=[...log];
+  [v[selected],v[i]]=[v[i],v[selected]];
+  if(v.join('')===log){selected=-1;render();return}
+  const wasVisible=visible;setLog(v.join(''));visible=wasVisible;render()
+}
+function eventName(i){return log[i]+(positions(log[i]).indexOf(i)+1)}
+function cellPlan(){
+  const E=positions('E'), P=positions('P'), size=E.length;
+  if(!size) return {c:0,rows:[],cost:0};
+  let best=null;
+  for(let c=0;c<size;c++){
+    const start=c===0?0:E[c-1]+1;
+    const pos=i=>(i-start+log.length)%log.length;
+    const rows=P.map(p=>{
+      const earlier=E.filter(e=>pos(e)<pos(p));
+      return earlier.length*2<=size ? earlier : E.filter(e=>pos(e)>pos(p))
+    });
+    const cost=rows.reduce((a,row)=>a+row.length,0);
+    if(!best||cost<best.cost)best={c,rows,cost};
+  }
+  return best;
+}
+function renderCells(B,L){
+  const {c,rows,cost}=cellPlan(),E=positions('E'), show=visible&&!audit;
+  $('binary').hidden=!B.w;
+  if(!B.w)return;
+  text('binaryIntro','“Do this penalty and this explanation belong together?” For this log the worst case takes '+cost+(cost===1?' question':' questions')+', even to learn just whether the count is odd or even. A lookup that names the partner takes '+B.w+(B.w===1?' check.':' checks.'));
+  text('binaryNote','Start '+(c?'immediately after explanation '+c:'at the beginning')+'. For each penalty, compare the explanations before it with those after it in this reading order. Ask about every explanation on the smaller side. One yes puts the partner on that side. All no answers put it on the other.');
+  let grid='<table aria-label="Fixed list of questions"><thead><tr><th></th>'+E.map((_,j)=>'<th scope="col">E'+(j+1)+'</th>').join('')+'</tr></thead><tbody>';
+  for(let i=0;i<rows.length;i++){
+    grid+='<tr><th scope="row">P'+(i+1)+'</th>';
+    for(const e of E){
+      const ask=rows[i].includes(e),yes=show&&ask&&L[i].e===e;
+      grid+='<td class="'+(yes?'yes':ask?'ask':'')+'">'+(!ask?'·':show?(yes?'Y':'N'):'?')+'</td>';
+    }
+    grid+='</tr>';
+  }
+  $('cells').innerHTML=grid+'</tbody></table>';
+  text('keyText',show?'Y and N show the answers for your chosen pairing. A dot means you can skip the question.':'Each question mark is a proposed link to test. A dot means you can skip it. Show links outside the audit to see the answers.');
+}
+function render(){
+  const active=document.activeElement?.id;
+  const {B,L,seen,marked,next,l,u,width}=state();
+  text('n',n());enabled('less',n()>0);enabled('more',n()<12);
+  for(const a of ['alternate','group','shuffle','reverse'])enabled(a,n()>0);
+  text('interval',l===u?l:l+'–'+u);
+  text('metricLabel',l===u?'exact count with the penalty first':'possible counts with the penalty first');
+  $('counts').replaceChildren();
+  for(let j=B.l;j<=B.u;j++){
+    const b=document.createElement('button');b.id='k'+j;b.textContent=j;b.className='chip';
+    if(!audit) b.setAttribute('aria-pressed',visible&&j===k?'true':'false');
+    b.disabled=audit;
+    if(audit) {b.classList.toggle('blocked',j<l||j>u);b.style.opacity=(j<l||j>u)?'.42':'1';if(!width&&j===k)b.classList.add('primary')}
+    b.onclick=()=>{k=j;selected=-1;visible=true;render()};$('counts').append(b)
+  }
+  const host=$('events');host.replaceChildren();
+  for(let i=0;i<log.length;i++) {
+    const slot=document.createElement('div');slot.className='slot';
+    const b=document.createElement('button'), stamp=document.createElement('span');
+    b.id='event'+i;b.className='event '+log[i].toLowerCase();
+    b.innerHTML=log[i]+'<sub>'+eventName(i).slice(1)+'</sub>';b.setAttribute('aria-pressed',selected===i?'true':'false');
+    b.setAttribute('aria-label','Event '+(i+1)+', '+(log[i]==='E'?'explanation ':'penalty ')+eventName(i).slice(1)+(audit&&next.includes(i)?', check its partner':''));
+    b.onclick=()=>pick(i);
+    b.onmouseenter=()=>{hovered=i;draw()};b.onmouseleave=()=>{hovered=-1;draw()};
+    b.onfocus=()=>{hovered=i;draw()};b.onblur=()=>{hovered=-1;draw()};
+    b.disabled=audit&&(!next.includes(i)||!width);
+    stamp.className='stamp';stamp.textContent=i+1;
+    if(audit&&marked.includes(i)){
+      const done=seen.has(i);b.classList.add(done?'done':'mark');stamp.classList.add(done?'done':'mark');
+      stamp.textContent=(done?'✓':'◆')+(i+1)
+    }
+    slot.append(b,stamp);host.append(slot)
+  }
+  text('hint',!n()?'An empty log forces zero. Add an incident to begin.':audit?(width?'The shaded stretch may wrap around. Choose a gold ◆ to reveal its link.':'The count is settled. You can undo a check or end the audit.'):selected<0?'Time runs left to right. Select any two events to swap their positions.':'Event '+(selected+1)+' selected. Choose a different type to swap, or select it again to cancel.');
+  text('pickerLabel',audit?'Still possible':'Try a count');
+  $('show').hidden=audit||!n();text('show',visible?'Hide links':'Show links');
+  const narration=L.filter(({p})=>audit?seen.has(p):visible).map(({p,e})=>eventName(Math.min(p,e))+' before '+eventName(Math.max(p,e))).join('. ');
+  text('matching',narration);
+  text('example',audit?(width?'The visible links leave '+(width+1)+' possible counts.':'All compatible pairings now give the same count.') : !n()?'There are no events to match.':visible?k+' of '+n()+' incidents have the penalty first in this pairing. '+(B.w?'Try another count with the same timestamps.':'Every pairing gives this count.'):'The original event log. Choose a count to see a matching that achieves it.');
+  text('audit',audit?'End audit':'Start audit');
+  $('audit').hidden=!B.w;
+  text('auditTitle',audit?'Recover the count':B.w?'How many checks are enough?':'Order alone settles this log');
+  const times=B.w===1?'check':'checks';
+  text('introAudit',!B.w?'No links need checking. The timing alone fixes the count.':audit?'Each check asks which event belongs with a marked event. The gold marks were chosen before any links were revealed.':'A fixed plan needs at most '+B.w+' '+times+'. That guarantee is optimal. Start with your chosen pairing hidden and see how many checks it takes.');
+  $('auditTools').hidden=!audit;
+  if(audit) {
+    const q=B.w-next.length;
+    $('checks').innerHTML=Array.from({length:B.w},(_,i)=>'<span class="check'+(i<q?' known':'')+'"></span>').join('');
+    text('auditSummary',audited.length+' '+(audited.length===1?'link':'links')+' checked · '+q+' of '+B.w+' marks covered · Remaining width '+width+' ≤ '+(B.w-q)+'.');
+    enabled('next',width>0);enabled('undo',audited.length>0);enabled('hard',k!==B.l||audited.length>0)
+  }
+  renderCells(B,L);
+  text('formula','−min H = '+B.l+'     ≤     k     ≤     '+B.u+' = n − max H');
+  layout();
+  if(active&&$(active)&&active!=='viewport'&&document.activeElement!==$(active))$(active).focus({preventScroll:true});
+}
+function layout(){
+  const stage=$('stage'), compact=$('viewport').clientWidth<330;
+  stage.style.minWidth=(n()*2*(compact&&n()<=5?28:32))+'px';
+  $('scroll').hidden=$('viewport').scrollWidth<=$('viewport').clientWidth;
+  const cell=stage.clientWidth/Math.max(log.length,1);
+  stage.style.setProperty('--event',Math.min(48,cell*.77)+'px');
+  stage.style.setProperty('--letter',Math.min(20,Math.max(13,cell*.42))+'px');
+  draw();
+}
+function draw(){
+  const c=$('arcs'), a=$('stage'), W=a.clientWidth,H=a.clientHeight,d=Math.min(3,window.devicePixelRatio||1);
+  if(!W||!H)return;
+  c.width=Math.round(W*d);c.height=Math.round(H*d);
+  const ctx=c.getContext('2d');ctx.scale(d,d);
+  if(!n()){ctx.fillStyle='#687570';ctx.font='italic 20px Georgia';ctx.textAlign='center';ctx.fillText('No events',W/2,H/2);return}
+  const {B,L,seen}=state(),step=W/log.length,x=i=>step*(i+.5),s=Math.min(48,step*.77),y=$('events').offsetTop;
+  ctx.fillStyle='#fbf0d1';
+  if(audit)for(let i=0;i<log.length;i++)if(B.inside(i))ctx.fillRect(i*step,y-15,step+.25,H-y+9);
+  ctx.strokeStyle='#c4cdc0';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(step*.18,y+s/2);ctx.lineTo(W-step*.18,y+s/2);ctx.stroke();
+  const shown=L.filter(({p})=>audit?seen.has(p):visible);
+  const focused=shown.some(({p,e})=>hovered===p||hovered===e);
+  if(!shown.length) {
+    ctx.fillStyle='#5e726b';ctx.font='italic 18px Georgia';ctx.textAlign='center';
+    ctx.fillText(audit?'Check a marked event below':'The links are hidden',W/2,y*.48)
+  }
+  for(const {p,e} of shown){
+    const on=hovered===p||hovered===e;ctx.globalAlpha=focused&&!on?.18:1;
+    const h=Math.min(y-14,28+(y-48)*Math.pow(Math.abs(e-p)/Math.max(1,log.length-1),.84));
+    const col=p<e?'#b7432c':'#167468';ctx.strokeStyle=col;ctx.fillStyle=col;
+    ctx.lineWidth=on?3.8:2.2;
+    const u=x(Math.min(p,e)),v=x(Math.max(p,e)),t=y-6;
+    ctx.beginPath();ctx.moveTo(u,t);ctx.bezierCurveTo(u,t-1.31*h,v,t-1.31*h,v,t);ctx.stroke();
+    ctx.beginPath();ctx.arc(u,t,3,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(v,t+4);ctx.lineTo(v-4.5,t-4);ctx.lineTo(v+4.5,t-4);ctx.closePath();ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+$('more').onclick=()=>setLog(log+'EP');
+$('less').onclick=()=>{let s=log;for(const c of 'EP'){let i=s.lastIndexOf(c);s=s.slice(0,i)+s.slice(i+1)}setLog(s)};
+$('reset').onclick=()=>setLog('EPEPEPEPEP',3);
+$('alternate').onclick=()=>setLog('EP'.repeat(n()),Math.max(0,n()-1));
+$('group').onclick=()=>setLog('E'.repeat(n())+'P'.repeat(n()));
+$('reverse').onclick=()=>setLog([...log].reverse().join(''));
+$('shuffle').onclick=()=>{const a=[...log];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}setLog(a.join(''))};
+$('show').onclick=()=>{visible=!visible;render()};
+$('audit').onclick=()=>{audit=!audit;selected=-1;hovered=-1;audited=[];visible=true;render()};
+$('hard').onclick=()=>{k=bounds(log).l;audited=[];render()};
+$('next').onclick=()=>{const i=state().next[0];if(i!==undefined)pick(i)};
+$('undo').onclick=()=>{audited.pop();render()};
+window.addEventListener('resize',layout);render();
+</script>
+</body>
+</html>

@@ -4,6 +4,20 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## Every Timestamp
+
+> One explanation, one penalty. Repeat ten times. How many penalties could have come before their own explanation?
+
+[Peachédex 154 · Gen 2, entry 03](peachedex/guide/154.md) keeps every timestamp and erases the case numbers. Pair neighbors and the answer is zero. Save the first explanation for the last penalty. Match each of the first nine penalties to the explanation immediately after it. **Now the answer is nine.**
+
+[Try your own order](examples/every-timestamp/index.html). Start at zero. Add one for each penalty and subtract one for each explanation. Your highest reading is the smallest possible answer. Add your lowest reading to the number of pairs to get the largest. A single rotation of the partners realizes any chosen count in between.
+
+**The difference between those answers is the exact number of links you need to inspect in the worst case.** Pick the entries in advance or let each answer guide your next move. [The audit proof](examples/every-timestamp/AUDIT.md) shows why both cost the same here.
+
+[Now make the archive answer only yes or no](examples/every-timestamp/CELL.md). You can ask whether a particular penalty and explanation belong together. For the ten alternating pairs, nine full link inspections become **25 yes-or-no questions** in the worst case. Even if all you want is odd or even, you still need all 25.
+
+[Study and assumptions](examples/every-timestamp/README.md) · [Lean proof of the interval](examples/every-timestamp/EveryTimestamp.lean) · [Proof map](examples/every-timestamp/README.md#proof-map) · [Replay](examples/every-timestamp/README.md#replay) · [Source digests](checkpoints/every-timestamp.sources.sha256)
+
 ## One More Reply
 
 > Can a platform keep you longer while making the visit worth less?
