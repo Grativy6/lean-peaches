@@ -1,8 +1,8 @@
 # PEACHES directory
 
-[Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
+[Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
-[The Pitch and the Weld · Peachédex 152](the-pitch-and-the-weld/README.md) opens Gen 2 with a work trial and a vote.
+[The Pitch and the Weld · Peachédex 152](the-pitch-and-the-weld/README.md) asks what a work trial and a vote establish.
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
