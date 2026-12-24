@@ -2,11 +2,13 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+[One More Reply · Peachédex 153](one-more-reply/README.md) asks what a longer visit tells you about the reader.
+
 [The Pitch and the Weld · Peachédex 152](the-pitch-and-the-weld/README.md) asks what a work trial and a vote establish.
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 152 entries below include 145 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 153 entries below include 146 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -70,6 +72,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [One more bit](warning-lab/work/claim-window-stable/index.html) | Warnings | lean-peaches |
 | [One more leading bit](warning-lab/work/room-a-stripes/families.html) | Binary roots | lean-peaches |
 | [One more power](remainders/index.html) | Information | lean-peaches |
+| [One More Reply · Peachédex 153](one-more-reply/index.html) | Evidence | lean-peaches |
 | [One per root](warning-lab/work/claim-window-shorter/index.html) | Warnings | lean-peaches |
 | [One place left for a prime](warning-lab/work/claim-window-inside/index.html) | Warnings | lean-peaches |
 | [One possible rival](warning-lab/work/claim-window-critical-odd/index.html) | Warnings | lean-peaches |

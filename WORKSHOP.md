@@ -4,6 +4,18 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## One More Reply
+
+> Can a platform keep you longer while making the visit worth less?
+
+[Peachédex 153 · Gen 2, entry 02](peachedex/guide/153.md) gives you four replies worth **6, 1, 6, 3**. Each costs four points to read. You know the order and can leave for free, even before the first reply. Where would you stop?
+
+[Exchange the first two replies](examples/one-more-reply/index.html). The best visit goes from one reply to three. The reader's payoff falls from two points to one. **The long visit always paid one point. What disappeared was a better reason to leave early.**
+
+Switch to **Case B**. The lengths match, but the reader gains a point. With one neighboring swap and different unique best stops, a single question settles it. Did the exchange straddle the old exit? Try **Two swaps** to break the test. Then **Count the exits** to see how total reading time can rise while a reader leaves altogether.
+
+[Study and assumptions](examples/one-more-reply/README.md) · [Single Lean file](examples/one-more-reply/OneMoreReply.lean) · [Proof map](examples/one-more-reply/README.md#proof-map) · [Replay](examples/one-more-reply/README.md#replay) · [Source digests](checkpoints/one-more-reply.sources.sha256)
+
 ## The Pitch and the Weld
 
 > The room said yes. Could the speaker do the work? Did the pitch change the vote?
