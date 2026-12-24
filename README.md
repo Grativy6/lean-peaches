@@ -32,6 +32,12 @@ The lab continues [the warning bit](examples/warning-bit/README.md) with the cla
 
 [Test a 4,201-bit count](examples/warning-lab/work/claim-window-prefix/index.html) or [link two green checks](examples/warning-lab/work/claim-window-three-turns/index.html#pair). The lab includes [all odd allowances through 137](examples/warning-lab/work/claim-window-many-blocks/README.md) and a [binary-root census through 2,048](examples/warning-lab/work/room-a-stripes/CENSUS.md). The general warning-bit classification remains open.
 
+## The Pitch and the Weld
+
+[Try the ninth trial](examples/the-pitch-and-the-weld/index.html). A listener says yes after seven passes and one failure. Which job should you test next? Even a perfect work record leaves a second question. Would the listener have said yes anyway?
+
+[Peachédex 152 · Gen 2, entry 01](examples/the-pitch-and-the-weld/README.md) · [On the board](WORKSHOP.md#the-pitch-and-the-weld) · [Lean and replay](examples/the-pitch-and-the-weld/README.md#replay)
+
 ## Free to Open
 
 Can a peach be its own strict prerequisite? [Try Peachédex 151](examples/free-to-open/index.html). Two records can contain each link once and disagree about whether adding an arrow would close a cycle. Keep the links that occur together. [Proof and saved receipts](examples/free-to-open/README.md)

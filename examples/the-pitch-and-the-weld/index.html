@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>The Pitch and the Weld · Peachédex</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#182f41;--muted:#4b5c60;--paper:#fbf7e9;--rust:#a63816;--line:#cfc8ae;--light:#fbdfb5;--teal:#155e56;--yellow:#ffd079}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.48 system-ui,sans-serif;background:#ece7d5;background-image:linear-gradient(#75683f0a 1px,transparent 1px),linear-gradient(90deg,#75683f0a 1px,transparent 1px);background-size:22px 22px}
+main,header>div{max-width:1110px;margin:auto;padding:0 25px}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid #de753d}
+.flex,header>div,.brand,nav,.top,.controls,footer{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+header>div,.top,.spread,footer{justify-content:space-between}
+header>div{min-height:64px;padding-block:10px}
+.brand{font:700 25px Georgia;letter-spacing:-.06em}
+.mono,.eyebrow,small{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.mono{color:var(--yellow)}.eyebrow{color:var(--rust)}
+h1,h2,h3,p,dl{margin:0}h1,h2,h3,strong.serif{font-family:Georgia,serif;line-height:1.03}
+h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.053em}
+h2{font-size:30px;letter-spacing:-.035em}h3{font-size:24px;letter-spacing:-.03em}
+.hero{display:flex;align-items:center;gap:22px;padding:22px 0 20px}
+.lede{font-size:17px;margin:10px 0 0;max-width:745px}
+.crest{width:155px;margin:0 20px 0 auto;flex:none}
+button,select{font:650 14px/1.2 system-ui;color:var(--ink);padding:9px 12px;cursor:pointer;background:var(--paper);border:1px solid #acac98;border-radius:6px}
+button:hover,select:hover{background:#f9e2b6}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d65922;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav{gap:6px;margin:0 0 14px;border-bottom:2px solid var(--ink);align-items:stretch}
+nav button{border-radius:7px 7px 0 0;border:none;background:transparent;padding:13px 18px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+.box{background:var(--paper);border:1px solid #b7b69f;border-radius:12px;box-shadow:0 3px 0 #29332813;padding:20px}
+.band{margin-top:16px}
+.eyebrow{display:block;margin-bottom:6px}
+.dim,.explain{font-size:14px;color:var(--muted)}
+.explain{margin-top:11px}
+.controls{gap:6px}
+.job{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 0}
+.job b{font-size:15px}.job small{display:block;font-size:11px;letter-spacing:.045em}
+.jobs{margin-top:13px}.job:last-child{border-bottom:1px solid var(--line)}
+.job button{padding:10px 11px;min-width:84px;font-variant-numeric:tabular-nums}
+.pos{background:#dfefe6;color:#114e46;border-color:#90b0a0}
+.neg{background:#fbe5d3;color:#943715;border-color:#d4a788}
+.job .due{color:var(--rust)}.job .ok{color:var(--teal)}
+.notice{padding:11px 13px;border-left:4px solid #cf6328;background:#f4ead2;font-size:14px;margin-top:13px}
+.notice strong{display:block;margin-bottom:3px;font-size:15px}
+.controls label{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.picks label{font-size:14px;font-weight:650}
+.picks select{width:100%;margin-top:4px;display:block;background:white}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.profile{padding:10px 12px;background:#e0ede5;border:1px solid #8dafa5;border-radius:7px;color:#154d46}
+.profile b{display:block;font-size:14px}.profile small{font-size:10px;letter-spacing:.03em}
+.profile.off{background:#eeebdf;border-color:#d8d4c4;color:#68665d}
+.profile.off b{text-decoration:line-through}
+.stats{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:17px 20px;border-radius:10px}
+.stats strong{display:block;font:700 31px/1.15 Georgia;color:var(--yellow);font-variant-numeric:lining-nums}
+.stats small{font-size:11px}
+footer{font-size:13px;color:var(--muted);padding:19px 0 30px}
+#file{width:0;height:0;opacity:0;position:absolute}
+.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:14px}
+.voters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.person{display:grid;justify-items:center;padding:12px 0;gap:9px;background:#f1ecda;border-radius:8px}
+.person b{font-size:14px}
+.person button{width:90%;padding:9px 2px}
+.person .up{background:var(--teal);color:white;border-color:var(--teal)}
+.person .down{background:#f8f6ef}
+span.count{display:inline-block;background:var(--ink);color:var(--yellow);border-radius:40px;padding:5px 11px;font-weight:bold;font-size:14px}
+.note p,.note h3{margin:10px 0}
+.note{max-width:80ch;font-size:16px}
+#notes .box{padding:22px 5%}
+#notes h3{margin-top:24px}
+#notes h3:first-child{margin-top:2px}
+code{font-size:14px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.crest{width:112px;margin:0}main{max-width:710px}}
+@media(max-width:580px){main,header>div{padding-inline:13px}.brand{font-size:22px}.crest{display:none}.hero{padding:17px 0 13px}.lede{font-size:15px}.mono,.eyebrow{font-size:11px}.box{padding:15px}.grid{gap:12px}nav{gap:1px}nav button{padding:12px 9px;font-size:13px}.top{gap:8px}.job{gap:4px}.job button{padding:10px 6px;min-width:64px;font-size:13px}.job b{font-size:14px}.job small{font-size:10px}h2{font-size:26px}.stats{grid-template-columns:1fr 1fr}.picks{gap:7px}.voters{gap:3px}.person b,.person small{font-size:11px;letter-spacing:0}.person button{font-size:12px}.controls label{font-size:13px}button,select{padding:8px}.picks label{font-size:13px}.profile{padding:8px}.profile small{font-size:9px}.profile b{font-size:13px}}
+</style>
+<header><div><div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><path fill="#ffaf73" d="M19 11C-1 3-7 27 20 38C44 28 43 4 21 11Q34 26 19 36Q29 24 19 11Z"/><path fill="#b6d59e" d="M19 10Q6 10 5 0Q16 0 19 10M20 10Q35 13 38 2Q26 0 20 10"/></svg>Peachédex</div><span class="mono">152 &nbsp; / &nbsp; Gen 2 · 01</span></div></header>
+<main><div class="hero"><div><h1>The Pitch and the Weld</h1><p class="lede">The room says yes. Can the speaker do the work? Did the pitch change the vote? Try to answer both from the same record.</p></div>
+<svg viewBox="0 0 170 142" class="crest" role="img" aria-label="An illustrated peach with a welder’s visor and golden sparks">
+<g stroke="#a63816" stroke-width="3" stroke-linecap="round"><path d="M28 64 6 60m25-8L15 41m18 39L9 89m119-44 11-19m0 28 19-6m-16 24 22 4m-33 11 19 13"/></g>
+<g transform="rotate(-8 85 77)" stroke="#182f41" stroke-width="3" stroke-linejoin="round"><path fill="#7fa480" d="M83 37Q87 2 131 9Q117 38 83 37ZM80 35Q53 38 45 9Q77 9 80 35Z"/>
+<path fill="#f29758" d="M83 36C23 11 5 97 77 127Q84 132 91 128C158 98 144 13 83 36Z"/>
+<path fill="#e26330" d="M76 42Q107 66 83 117Q122 66 76 42Z" stroke="none"/>
+<path fill="#23485a" d="M28 52L134 52 131 91 33 91Z"/><path fill="#102d3e" d="M41 59H123V84H41Z"/>
+<path stroke="#f9cc7e" stroke-width="4" d="M55 79 72 64m-2 15 17-15m12 14 12-13"/>
+<path fill="none" d="M76 105q8 7 17 0"/></g>
+<path fill="#d97724" d="M142 87l4 13 14 4-14 4-4 14-4-14-14-4 14-4Z"/></svg></div>
+<nav aria-label="Experiments"><button data-panel="shop" aria-pressed="true">Workbench</button><button data-panel="room" aria-pressed="false">Four voters</button><button data-panel="notes" aria-pressed="false">Proof notes</button></nav>
+<section id="shop">
+<div class="grid"><div class="box">
+<div class="top"><div><span class="eyebrow">01 &nbsp; The work</span><h2 id="work">Still open</h2></div><div class="controls"><button id="undo">Undo</button><button id="reset">Clear trials</button></div></div>
+<p class="explain">Require all four jobs. Click a result to log one fresh trial. The sample gives repair one pass and one failure.</p>
+<div class="jobs" id="jobs"></div>
+<div class="flex spread band"><div class="controls">
+<label>False fails <select id="a"></select></label>
+<label>False passes <select id="b"></select></label></div>
+<button id="demo">Restore 7 of 8</button></div>
+<p class="explain">These limits apply across the whole log. Each job has a stable underlying result. A recorded result can be wrong within the limits.</p>
+<div class="notice" id="advice" role="status"></div>
+</div>
+<div class="box"><div class="top"><div><span class="eyebrow">02 &nbsp; The audience</span><h2 id="won">Still open</h2></div><span class="count" id="survivors"></span></div>
+<p class="explain">Count a win only if the pitch turns a no into a yes. Compare the same listener at the same moment in two possible histories.</p>
+<div class="picks"><label>With the pitch<select id="heard"></select></label><label>Without the pitch<select id="silent"></select></label></div>
+<p class="explain">The silent vote is a hypothetical control. An earlier vote alone cannot supply it.</p>
+<div class="profiles" id="profiles" aria-live="polite"></div>
+<div id="why" class="notice"></div>
+<details class="band"><summary style="cursor:pointer;font-size:14px;font-weight:700">Inspect the surviving histories</summary>
+<p class="explain">Pair any remaining work table with any remaining listener. The letters name the underlying jobs that fall short. Error counts show what it costs to explain this log.</p>
+<table style="font-size:13px;width:100%;text-align:left;margin:10px 0"><thead><tr><th>Weak jobs</th><th>False fails</th><th>False passes</th></tr></thead><tbody id="proofs"></tbody></table>
+<div class="dim" id="listeners"></div></details></div></div>
+<div class="stats band" aria-live="polite"><div><small>Fixed plan</small><strong id="fixed"></strong></div><div><small>Adaptive plan</small><strong id="adaptive"></strong></div><div><small>Work trials logged</small><strong id="logged"></strong></div><div><small>Work trials left¹</small><strong id="left"></strong></div></div>
+<p class="explain">Both plan costs start from a blank log. ¹ Exact worst case left with optimal choices from here. Counting the work trials only. A missing control may be a separate obstacle.</p>
+<div class="flex spread band"><div class="controls"><button id="save">Save receipt ↓</button><button id="open">Open receipt ↑</button><input id="file" type="file" accept=".json,application/json" tabindex="-1" aria-label="Load workbench receipt"></div>
+<span class="dim" id="msg" role="status">Workbench receipts stay on your device.</span></div>
+</section>
+<section id="room" hidden><div class="box"><span class="eyebrow">The vote totals can stay exactly the same</span><h2>Whose hands went up?</h2>
+<p class="lede">Keep two approvals in each world. Change who says yes. Each column follows one person under both conditions.</p>
+<div class="controls band" id="examples"><button data-swap="0">Same two</button><button data-swap="1">Swap one</button><button data-swap="2">Swap both</button></div>
+<div class="voters" id="voters"></div>
+<div class="stats"><div><small>Without pitch</small><strong id="baseCount"></strong></div><div><small>With pitch</small><strong id="heardCount"></strong></div><div><small>Gained</small><strong id="gain"></strong></div><div><small>Lost</small><strong id="loss"></strong></div></div>
+<div id="interval" role="status" class="notice"></div>
+<p class="explain">Tap any vote to flip it. These hypothetical pairs assume the same people in two versions of the decision. Two separate audiences or two successive polls would require further assumptions.</p></div></section>
+<section id="notes" hidden><div class="box"><div class="note">
+<span class="eyebrow">The formal question</span><h2>What can this record settle?</h2>
+<p>A reader can recover a fact exactly when no two allowed histories sharing a record disagree about it. Try to break a conclusion by building the rival history. A blank with no possible history means the assumptions need attention.</p>
+<h3>The audition</h3>
+<p>A worker makes a pitch. One listener says yes. Maybe the pitch changed their mind. Maybe the work spoke for itself. Both explanations give you the same speech and the same applause. A listener who would also say yes without the pitch was never a new yes.</p>
+<p>We let any possible work table coexist with any possible audience response. “Won” means a positive change for this listener on this occasion. The experiment says nothing about motive or a general talent for persuasion.</p>
+<h3>Try the ninth trial</h3>
+<p>Restore the sample. Allow one false pass and one false failure. The first three jobs have two passes each. The repair has one of each. Two possible work tables remain. A qualified worker could have suffered a false failure. A worker who falls short on repair could have received a false pass.</p>
+<p>Test repair once more. Either answer settles the work. Choose the vote without the pitch to settle the other question. Restore and try the other outcome.</p>
+<h3>Why steering helps</h3>
+<p>Call the global allowances for false failures and false passes <i>a</i> and <i>b</i>. With <i>n</i> required jobs, n &gt; 0, the exact fixed cost is <b>n(a + b + 1)</b>. A plan written in advance must cover the possibility of every error hitting the same job, whichever job it is.</p>
+<p>The adaptive cost is <b>n(b + 1) + a</b>. Choose any job still short of b + 1 passes. Stop when all jobs clear that bar or failures exceed a. After any unresolved log, add the missing passes across the jobs and the unused false-failure allowance. That sum is exactly the worst case left.</p>
+<p>These are conditional guarantees. If a rehearsed demonstration or a faulty judge can fake unlimited passes, a longer stack of passing receipts cannot certify the work. Replaying a recording adds no fresh trial.</p>
+<h3>The audience</h3>
+<p>With N people, C silent approvals and P approvals with the pitch, the number won over can be any integer between <b>max(0, P − C)</b> and <b>min(P, N − C)</b>. If nobody could turn away, the gain equals P − C. That premise needs its own support.</p>
+<p class="dim">The Lean package contains 57 public theorems. The browser is an independent illustration. Theorem index in the companion README.</p></div></div></section>
+<footer><span>Chris Pang &amp; Hearthline &nbsp; · &nbsp; Peachédex 152</span><a style="color:var(--teal)" href="../index.html">← All experiments</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
+const put=(id,value)=>$(id).textContent=value;
+const names=["Flat seam","Vertical seam","Round joint","Repair"];
+const jobCode=i=>String.fromCharCode(65+i);
+const starting=[1,1,2,2,3,3,4,-4];
+let trials=[...starting];
+function options(id,pairs,init){for(const [value,label] of pairs)$(id).add(new Option(label,value));$(id).value=init}
+for(const key of ["a","b"])options(key,[0,1,2,3].map(i=>[i,i]),1);
+for(const key of ["heard","silent"])options(key,[["?","Unknown"],["1","Yes"],["0","No"]],key==="heard"?"1":"?");
+const tip=(id,title,body)=>$(id).replaceChildren(Object.assign(document.createElement("strong"),{textContent:title}),document.createTextNode(body));
+all("[data-panel]").forEach(btn=>btn.onclick=()=>{for(const b of all("[data-panel]")){b.setAttribute("aria-pressed",String(b===btn));$(b.dataset.panel).hidden=b!==btn}});
+names.forEach((name,i)=>{
+ const d=document.createElement("div");
+ d.className="job";
+ d.innerHTML='<div><b>'+jobCode(i)+' · '+name+'</b><small id="need'+i+'"></small></div><button class="pos" id="p'+i+'"></button><button class="neg" id="f'+i+'"></button>';
+ $("jobs").append(d);
+ for(const action of [1,-1]){const btn=$((action===1?"p":"f")+i);btn.onclick=()=>{trials.push((i+1)*action);render()}}
+});
+const labels=["Neither","Work only","Pitch only","Both"];
+$("profiles").innerHTML=labels.map((label,i)=>'<div class="profile" id="cell'+i+'"><small></small><b>'+label+'</b></div>').join("");
+function current(){return {format:"peachedex.pitch-weld.1",a:+$("a").value,b:+$("b").value,heard:$("heard").value,silent:$("silent").value,trials:[...trials]}}
+function inspect(r){
+ const yes=[0,0,0,0],no=[0,0,0,0];
+ for(const t of r.trials)(t>0?yes:no)[Math.abs(t)-1]++;
+ const work=[];
+ for(let table=0;table<16;table++){
+  let falsePass=0,falseFail=0;
+  for(let i=0;i<4;i++){if((table>>i)&1)falseFail+=no[i];else falsePass+=yes[i]}
+  if(falsePass<=r.b&&falseFail<=r.a)work.push(table)
+ }
+ const matches=(setting,v)=>setting==="?"||+setting===v;
+ const people=[];
+ for(const c of [0,1])for(const p of [0,1])if(matches(r.silent,c)&&matches(r.heard,p))people.push([c,p]);
+ const possible=new Set();
+ for(const t of work)for(const [c,p] of people)possible.add(Number(t===15)+2*Number(!c&&p));
+ const left=work.length===0?null:work.includes(15)&&work.length>1?r.a-no.reduce((x,y)=>x+y)+yes.reduce((s,y)=>s+Math.max(0,r.b+1-y),0):0;
+ return {yes,no,work,people,profiles:[...possible].sort(),left}
+}
+function render(){
+ const r=current(), {yes,no,work,people,profiles,left}=inspect(r), n=profiles.length;
+ $("proofs").innerHTML=work.length?[...work].reverse().map(t=>{
+  let missing=[],fails=0,passes=0;
+  for(let i=0;i<4;i++)if((t>>i)&1)fails+=no[i];else{missing.push(jobCode(i));passes+=yes[i]}
+  return "<tr><td>"+(missing.join(", ")||"None")+"</td><td>"+fails+"</td><td>"+passes+"</td></tr>"
+ }).join(""):'<tr><td colspan="3">No work table fits.</td></tr>';
+ put("listeners","Silent vote → vote with pitch. "+people.map(([x,y])=>(x?"Yes":"No")+" → "+(y?"yes":"no")).join(" · "));
+ const ok=work.includes(15),bad=work.some(i=>i!==15),live=ok&&bad;
+ put("work",!work.length?"Inconsistent log":live?"Work still open":ok?"All four jobs met":"Falls short");
+ const flips=people.map(([c,p])=>!c&&!!p);
+ put("won",flips.every(Boolean)?"Won this vote":flips.some(Boolean)?"Effect still open":"No new yes");
+ put("survivors",n+" of 4 profiles");
+ put("fixed",4*(r.a+r.b+1));put("adaptive",4*(r.b+1)+r.a);
+ put("logged",trials.length);put("left",left===null?"—":left);
+ $("undo").disabled=!trials.length;
+ let choices=[];
+ for(let i=0;i<4;i++){
+  for(const key of ["p","f"]){
+   const act=key==="p"?"Pass":"Fail",count=key==="p"?yes[i]:no[i],id=key+i;
+   put(id,act+" · "+count);$(id).setAttribute("aria-label","Log "+act.toLowerCase()+" for "+names[i]+", "+count+" so far")
+  }
+  const need=Math.max(0,r.b+1-yes[i]);
+  if(need)choices.push(jobCode(i));
+  $("need"+i).className=need?"due":"ok";
+  put("need"+i,!work.length?"Check log":!need?"Covered":live?need+" to cover":"Below bar");
+  const active=profiles.includes(i), cell=$("cell"+i);
+  cell.classList.toggle("off",!active);
+  cell.firstChild.textContent=active?"Possible":"Ruled out"
+ }
+ if(!work.length)tip("advice","No table fits.","Check the transcript, task stability and error limits. An impossible record earns no verdict.");
+ else if(live)tip("advice",choices.length===1?"Test job "+choices[0]+" next.":"Optimal next jobs · "+choices.join(", "),work.length+" work tables fit. "+(left===1?"Either result on that job settles the work.":"Use fresh trials on any job below the bar."));
+ else if(ok)tip("advice","Every job is covered.","No weak job can explain this many passes within the false-pass limit.");
+ else tip("advice","A fully capable table cannot fit.","Too many failures. "+work.length+" possible work table"+(work.length===1?" remains.":"s remain."));
+ if(n===4)tip("why","One record. Four possible stories.",(r.heard==="1"?"Test the work and supply the silent vote in either order.":r.silent==="0"?"Test the work and supply the vote with the pitch.":"Test the work and fill in the missing votes."));
+ else if(!n)tip("why","No coherent joint verdict.","Repair the work log first. The audience reading above is still a separate observation.");
+ else if(n===1)tip("why","Both questions settled.",["The work falls short and the pitch won no new yes.","All jobs meet the standard. The pitch won no new yes.","The pitch won a yes. At least one job falls short.","All four jobs meet the standard and the pitch won a yes."][profiles[0]]);
+ else if(live)tip("why","The vote is settled.","The log fits both full coverage and a missing skill. A vote cannot supply a missing trial.");
+ else tip("why","The work is settled.",r.heard==="1"?"We still need the silent vote. Would this listener have said yes anyway?":"Fill in the missing vote information to check whether the pitch brought a new yes.");
+ put("msg","Workbench receipts stay on your device.")
+}
+$("reset").onclick=()=>{trials=[];render()};
+$("demo").onclick=()=>{trials=[...starting];$("a").value=$("b").value="1";$("heard").value="1";$("silent").value="?";render()};
+$("undo").onclick=()=>{trials.pop();render()};
+for(const id of ["heard","silent","a","b"])$(id).onchange=render;
+render();
+$("save").onclick=()=>{
+ const r=current(), file=URL.createObjectURL(new Blob([JSON.stringify({...r,results:inspect(r)},null,2)],{type:"application/json"}));
+ const el=document.createElement("a");el.href=file;el.download="Weld-receipt-"+trials.length+".json";el.click();setTimeout(()=>URL.revokeObjectURL(file),30000);
+ put("msg","Receipt exported. Reopen to check the record.")
+};
+$("open").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+ const file=$("file").files[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  const r=JSON.parse(await file.text());
+  if(r.format!==current().format||![r.a,r.b].every(k=>[0,1,2,3].includes(k))||![r.heard,r.silent].every(v=>["?","0","1"].includes(v))||!Array.isArray(r.trials)||!r.trials.every(t=>Number.isInteger(t)&&Math.abs(t)>0&&Math.abs(t)<=4)||JSON.stringify(r.results)!==JSON.stringify(inspect(r)))throw Error();
+  trials=r.trials;for(const key of ["a","b","heard","silent"])$(key).value=String(r[key]);
+  render();put("msg","Recomputed all profiles. Receipt matches.")
+ }catch{put("msg","Receipt mismatch. Kept the current record.")}
+ $("file").value=""
+};
+let votes=[3,3];
+for(let i=0;i<4;i++){
+ const d=document.createElement("div");d.className="person";
+ d.innerHTML='<b>Voter '+(i+1)+'</b><small>Silent</small><button id="v0'+i+'"></button><small>Pitch</small><button id="v1'+i+'"></button><b id="move'+i+'"></b>';
+ $("voters").append(d);
+ for(const j of [0,1])$("v"+j+i).onclick=()=>{votes[j]^=1<<i;hall()}
+}
+function hall(){
+ let c=0,p=0,g=0,l=0;
+ for(let i=0;i<4;i++){
+  const [u,v]=votes.map(row=>(row>>i)&1);
+  c+=u;p+=v;g+=Number(v>u);l+=Number(u>v);
+  for(const j of [0,1]){
+   const b=$("v"+j+i),yes=j?v:u;
+   b.textContent=yes?"Yes":"No";b.className=yes?"up":"down";b.setAttribute("aria-label","Voter "+(i+1)+(j?" with pitch, ":" without pitch, ")+b.textContent)
+  }
+  put("move"+i,v>u?"Gained":u>v?"Lost":"Same")
+ }
+ put("baseCount",c);put("heardCount",p);put("gain",g);put("loss",l);
+ const lo=Math.max(0,p-c),hi=Math.min(p,4-c);
+ tip("interval",lo===hi?"The totals alone force "+lo+" gained.":"The totals alone allow "+lo+" to "+hi+" gained.","The paired votes above show "+g+" gained and "+l+" lost. The net change is "+(p>c?"+":"")+(p-c)+".");
+ for(const b of all("[data-swap]"))b.setAttribute("aria-pressed",String(votes[0]===3&&votes[1]===[3,5,12][+b.dataset.swap]))
+}
+for(const b of all("[data-swap]"))b.onclick=()=>{votes=[3,[3,5,12][+b.dataset.swap]];hall()};
+hall();
+</script></html>

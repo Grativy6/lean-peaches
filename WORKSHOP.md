@@ -4,6 +4,16 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## The Pitch and the Weld
+
+> The room said yes. Could the speaker do the work? Did the pitch change the vote?
+
+[Peachédex 152 · Gen 2, entry 01](examples/the-pitch-and-the-weld/README.md) starts with seven passes and a failure. Allow one false pass and one false failure across all four jobs. [Give the flat seam another pass](examples/the-pitch-and-the-weld/index.html). All four stories still fit. Undo it and test **Repair** instead. Either result settles the work. What would the listener have said without the pitch?
+
+In **Four voters**, switch from **Same two** to **Swap both**. Two hands go up either way. How many people changed their minds?
+
+[Single Lean file](examples/the-pitch-and-the-weld/PitchAndWeld.lean) · [Proof map](examples/the-pitch-and-the-weld/README.md#workshop-map) · [Replay](examples/the-pitch-and-the-weld/README.md#replay) · [Source digests](checkpoints/the-pitch-and-the-weld.sources.sha256)
+
 ## Thirteen studies
 
 [Open the two paths](examples/orchard.html) · [Experiment index](examples/index.html) · [Study map](MAP.md)
