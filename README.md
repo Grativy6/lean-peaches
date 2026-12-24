@@ -1,5 +1,17 @@
 # Lean PEACHES
 
+[![Peachédex · 152 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+
+**[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
+
+Try one question. Predict the answer, change something and follow the evidence as far as it goes.
+
+- **[Did anyone check 17 twice?](peachedex/guide/001.md)** Follow two matching reports to their sources.
+- **[The Pitch and the Weld](peachedex/guide/152.md)** Seven passes, one failure and a round of applause. What did the pitch change?
+- **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
+
+For the interactive guide, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open **`peachedex/index.html`**. The guide works offline. [Read on GitHub](peachedex/README.md) · [Original gallery](examples/DIRECTORY.md) · [Build and replay](#reproducibility-and-credit)
+
 **What can you still tell from a record after some information has been lost?**
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
@@ -36,7 +48,7 @@ The lab continues [the warning bit](examples/warning-bit/README.md) with the cla
 
 [Try the ninth trial](examples/the-pitch-and-the-weld/index.html). A listener says yes after seven passes and one failure. Which job should you test next? Even a perfect work record leaves a second question. Would the listener have said yes anyway?
 
-[Peachédex 152 · Gen 2, entry 01](examples/the-pitch-and-the-weld/README.md) · [On the board](WORKSHOP.md#the-pitch-and-the-weld) · [Lean and replay](examples/the-pitch-and-the-weld/README.md#replay)
+[Peachédex #152](examples/the-pitch-and-the-weld/README.md) · [On the board](WORKSHOP.md#the-pitch-and-the-weld) · [Lean and replay](examples/the-pitch-and-the-weld/README.md#replay)
 
 ## Free to Open
 

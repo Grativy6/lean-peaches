@@ -1,0 +1,45 @@
+# Peachédex
+
+[![Peachédex • 152 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+
+[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
+
+**Can you tell what somebody did from the record they left?** Try one of these. Guess before opening the entry.
+
+| Start with a question | Try it |
+| --- | --- |
+| Two reports say 17 is prime. B copied A. How many checks do you have? | [#001 · Follow a report](guide/001.md) |
+| A musician changes their mind. Can a private vote survive the handoff? | [#017 · The seventeenth chair](guide/017.md) |
+| Which collision fools three meters at once? | [#034 · The ring inside the collision](guide/034.md) |
+| Can a page require you to read it first? | [#151 · Free to Open](guide/151.md) |
+| A worker gets seven passes, a failure and a round of applause. What did the pitch change? | [#152 · The Pitch and the Weld](guide/152.md) |
+
+## Open offline
+
+[Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
+
+Search for a name, idea or number like `#17`. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+
+## When two arrows don’t join
+
+Suppose a proof in A supplies a result to page B. A second proof on B supplies something to C. Is there a continuous trail from A to C?
+
+In the first map, 853 ordered pairs of different studies connect through the warning lab. Of these, 430 have a continuous trail of named references. That leaves 423 pairs to investigate.
+
+[Follow #12 to #150](audit/README.md) to see a route that looked impossible until a previously unassigned result came back. **67 of the 423 trails reappear** in the larger record. For the other 356 you can check a closed set of declarations that separates the endpoints in this edition.
+
+## Reading key
+
+A star rates the simplest explanation of the central idea that keeps the assumptions and limits intact. The first move, prior knowledge, proof effort and number of earlier stops on a suggested walk are separate. An open question belongs to its cited study. Other authors or later work may have answered it.
+
+| Connection | What earns it |
+| --- | --- |
+| Proof use | An earlier name occurs in the particular Lean body. In the lab, 2,294 uses give 296 distinct study arrows. |
+| Documented development | The source says how the work developed. A date alone is insufficient. |
+| Mathematical comparison | The stated implication, counterexample or comparison, with its conditions. |
+| Reading suggestion | A reason the first question might make the second easier to see. Start at either. |
+| Resemblance | A shared structure with an explicit limit. No direction is implied. |
+
+The [map](MAP.md) separates these records and gives the verification commands. Every entry can be read on its own. The [original gallery](../examples/DIRECTORY.md) and [research routes](../README.md#two-routes-to-the-zeta-question) remain available.
+
+*Gotta prove ’em all.*

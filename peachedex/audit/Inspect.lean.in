@@ -1,0 +1,45 @@
+import Lean
+--%imports%
+
+open Lean Elab Command
+
+/- Inspect the transitive value references of the recorded targets in one
+   import environment. Only traverse constants belonging to this lab.
+   Imported libraries are terminals. The type of a declaration is not an
+   independent edge. A type argument used in its value still counts. -/
+run_cmd do
+  let env ← getEnv
+  let owners : List String := --%modules%
+  let owners : Std.HashSet Name := .ofList (owners.map String.toName)
+  let src (n : Name) : Name := match env.getModuleIdxFor? n with
+    | some i => env.header.moduleNames[i.toNat]!
+    | none => .anonymous
+  let targets : List String := --%targets%
+  let mut todo := (targets.map String.toName).toArray
+  let mut seen : Std.HashSet Name := {}
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let mod := src n
+    unless owners.contains mod do throwError "unassigned declaration {n}"
+    let some ci := env.find? n | throwError "unresolved {n}"
+    let mut refs := #[]
+    let body := ci.value? (allowOpaque := true)
+    if let some e := body then
+      for name in e.getUsedConstants do
+        let fromMod := src name
+        if owners.contains fromMod then
+          todo := todo.push name
+          refs := refs.push (toJson [toString fromMod,toString name])
+    let kind := match ci with
+      | .thmInfo _ => "theorem"
+      | .defnInfo _ => "definition"
+      | .opaqueInfo _ => "opaque"
+      | .axiomInfo _ => "axiom"
+      | _ => "structural"
+    if body.isNone && kind != "structural" then
+      throwError "missing body {n} ({kind})"
+    let row := Json.arr #[toJson (toString mod), toJson (toString n), toJson kind,Json.arr refs]
+    IO.println ("@peach " ++ row.compress)

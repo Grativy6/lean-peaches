@@ -1,0 +1,156 @@
+# Numbered collection
+
+[Start here](../README.md) · [Open questions](OPEN.md)
+
+- [#001 · Did anyone check 17 twice?](001.md) · ★ · Following a report
+- [#002 · One question, four replies](002.md) · ★★ · Promises and measurements
+- [#003 · Claim Window](003.md) · ★★★ · Promises and measurements
+- [#004 · Two keys signed the same mistake](004.md) · ★★ · Following a report
+- [#005 · The little NAND machine](005.md) · ★★★ · Following a report
+- [#006 · 400 radio writers](006.md) · ★★★ · Following a report
+- [#007 · Can we catch a wrong measurement?](007.md) · ★★ · Promises and measurements
+- [#008 · The seventeenth block](008.md) · ★★ · The warning bit
+- [#009 · The first step out](009.md) · ★★★ · Finding the last hit
+- [#010 · One possible rival](010.md) · ★★★ · Finding the last hit
+- [#011 · Which shifts copy a whole pattern?](011.md) · ★★★★ · Shifting a pattern
+- [#012 · Forty-four in a row](012.md) · ★★★ · Full stretches
+- [#013 · How many lose a pair?](013.md) · ★★★ · Predicting missing pairs
+- [#014 · Five in a row, never six](014.md) · ★★★ · Following a split
+- [#015 · One more leading bit](015.md) · ★★★ · Following a split
+- [#016 · A lot of future on a tiny no](016.md) · ★★ · Changing a decision
+- [#017 · The seventeenth chair](017.md) · ★★★ · Private memory
+- [#018 · The shape of a No](018.md) · ★★★ · Private memory
+- [#019 · The Last No](019.md) · ★★ · Finding a witness
+- [#020 · The Price of Honesty](020.md) · ★★★ · Changing a decision
+- [#021 · The Cost of Remembering](021.md) · ★★★ · Private memory
+- [#022 · What did we count twice?](022.md) · ★★★ · What a record reveals
+- [#023 · Who Goes First?](023.md) · ★★★ · Changing a decision
+- [#024 · The Same Draw](024.md) · ★★ · Finding a witness
+- [#025 · Chain or Cut](025.md) · ★★★ · Following a report
+- [#026 · One Stamp for Every Book](026.md) · ★★★★ · What a record reveals
+- [#027 · Closing Time](027.md) · ★★ · What a record reveals
+- [#028 · The Lawmarker](028.md) · ★★★ · Changing a decision
+- [#029 · The Truthful Cherry-Picker](029.md) · ★★★ · Following a report
+- [#030 · The Returning Witness](030.md) · ★★★ · Following a report
+- [#031 · The Missing Peach](031.md) · ★★ · What a record reveals
+- [#032 · What Survives Renaming?](032.md) · ★★★★ · Symmetry and choice
+- [#033 · Can You Break It?](033.md) · ★★ · Finding a witness
+- [#034 · The ring inside the collision](034.md) · ★★★ · Reading a shape
+- [#035 · What moved?](035.md) · ★★★★ · Reading a shape
+- [#036 · Five shapes, twelve chairs](036.md) · ★★★ · Shared arrows
+- [#037 · How many arrows does a solid need?](037.md) · ★★★★ · Shared arrows
+- [#038 · What did the last question mean?](038.md) · ★★★★ · Reading a shape
+- [#039 · One Bit, Two Mirrors](039.md) · ★★★ · Symmetry and choice
+- [#040 · One beat too late](040.md) · ★★★★ · Clock histories
+- [#041 · The nineteenth gap](041.md) · ★★★ · Symmetry and choice
+- [#042 · Where did Five go?](042.md) · ★★★ · What a record reveals
+- [#043 · Two Beats Early](043.md) · ★★★ · Clock readings
+- [#044 · EEEOEEE and the clock hidden in 137](044.md) · ★★ · Clock readings
+- [#045 · When a finish becomes a stop](045.md) · ★★★★ · Clock histories
+- [#046 · Nineteen in one file](046.md) · ★★★ · Clock readings
+- [#047 · Which histories count?](047.md) · ★★ · Weights on histories
+- [#048 · One more beat](048.md) · ★★★★ · Weights on histories
+- [#049 · Where the clocks forget](049.md) · ★★★★ · Clock histories
+- [#050 · Did the pace change?](050.md) · ★★★★ · Clock histories
+- [#051 · The cost of a follow-up](051.md) · ★★★★ · Private memory
+- [#052 · The quiet vote](052.md) · ★★★ · Weights on histories
+- [#053 · The warning bit](053.md) · ★★ · The warning bit
+- [#054 · One bit of warning](054.md) · ★★★ · The moving recorder
+- [#055 · Divide by zero](055.md) · ★★ · Which answer survives?
+- [#056 · Four, again.](056.md) · ★★★ · Which answer survives?
+- [#057 · The hidden prime](057.md) · ★★★ · Promises and measurements
+- [#058 · Prime ribbons](058.md) · ★★★ · Which answer survives?
+- [#059 · What does the order cost?](059.md) · ★★★ · The moving recorder
+- [#060 · Spend the unused deletion](060.md) · ★★ · Following a report
+- [#061 · Every sufficient bit](061.md) · ★★★ · Which answer survives?
+- [#062 · The seventeenth cut](062.md) · ★★★ · Damaged answers
+- [#063 · One question in 108](063.md) · ★★★★ · Damaged answers
+- [#064 · The twelfth question](064.md) · ★★★ · Damaged answers
+- [#065 · The Other Bit](065.md) · ★★★ · Promises and measurements
+- [#066 · One more power](066.md) · ★★★★ · Remainder reports
+- [#067 · What the last digit kept](067.md) · ★★★ · Remainder reports
+- [#068 · A permanent reader with 409 addresses](068.md) · ★★★★ · The moving recorder
+- [#069 · Six addresses, one swap](069.md) · ★★★ · Reading Pascal’s triangle
+- [#070 · When the price stays the same](070.md) · ★★★★ · Reading Pascal’s triangle
+- [#071 · The first prime that has to go](071.md) · ★★★★ · Reading Pascal’s triangle
+- [#072 · Same handle, different primes](072.md) · ★★★ · Reading Pascal’s triangle
+- [#073 · Where did 17 come from?](073.md) · ★★ · Remainder reports
+- [#074 · What gives away Seventeen?](074.md) · ★★★ · Remainder reports
+- [#075 · The last sign](075.md) · ★★★★ · Remainder reports
+- [#076 · Ten swaps](076.md) · ★★ · The warning bit
+- [#077 · Eleven swaps](077.md) · ★★★ · The warning bit
+- [#078 · Twelve swaps](078.md) · ★★ · The warning bit
+- [#079 · Thirteen swaps](079.md) · ★★★ · The warning bit
+- [#080 · Fourteen swaps](080.md) · ★★ · The warning bit
+- [#081 · After halfway](081.md) · ★★ · Ruling out later hits
+- [#082 · Four times the LCM](082.md) · ★★★ · Finding the last hit
+- [#083 · Whole branches](083.md) · ★★★ · Finding the last hit
+- [#084 · The narrow search](084.md) · ★★★ · Finding the last hit
+- [#085 · Eighteen ladders](085.md) · ★★★★ · Finding the last hit
+- [#086 · The last bell](086.md) · ★★★ · Finding the last hit
+- [#087 · When does a shift disappear?](087.md) · ★★★ · What a meter misses
+- [#088 · Seven meters](088.md) · ★★★★ · What a meter misses
+- [#089 · One digit further](089.md) · ★★★★ · What a meter misses
+- [#090 · Seven questions](090.md) · ★★ · Choosing what to send
+- [#091 · How small is no?](091.md) · ★★★ · What a meter misses
+- [#092 · Four bits to remember](092.md) · ★★★ · Memory for the next reading
+- [#093 · Two readings and a missing bit](093.md) · ★★★ · What a meter misses
+- [#094 · Six endings, 167 futures](094.md) · ★★★ · Memory for the next reading
+- [#095 · One more bit](095.md) · ★★★ · Memory for the next reading
+- [#096 · The two futures of 378](096.md) · ★★★★ · Memory for the next reading
+- [#097 · One bit, four ways](097.md) · ★★★★ · Choosing what to send
+- [#098 · Three clocks](098.md) · ★★★ · Choosing what to send
+- [#099 · The other count](099.md) · ★★★ · What a meter misses
+- [#100 · Move one bit](100.md) · ★★★ · What a meter misses
+- [#101 · One per root](101.md) · ★★★★ · Finding the last hit
+- [#102 · Sixty-four ones](102.md) · ★★★ · Ruling out later hits
+- [#103 · The thirty-third digit](103.md) · ★★★ · Reading the square
+- [#104 · Hidden zeros](104.md) · ★★★★ · Reading the square
+- [#105 · One digit later](105.md) · ★★★★ · Reading the square
+- [#106 · Seventeen slots](106.md) · ★★★ · Counting possible hits
+- [#107 · The missing pair](107.md) · ★★★ · Counting possible hits
+- [#108 · The long pause](108.md) · ★★★★ · Counting possible hits
+- [#109 · From roots to hits](109.md) · ★★★★ · Counting possible hits
+- [#110 · 44 for the wrong reason](110.md) · ★★★ · Reading the square
+- [#111 · The missing 42](111.md) · ★★★★ · Reading root labels
+- [#112 · Back to 138](112.md) · ★★★ · Following a split
+- [#113 · Four endings left](113.md) · ★★★ · Following a split
+- [#114 · Where the mirror breaks](114.md) · ★★★ · Following a split
+- [#115 · Find the other stripe](115.md) · ★★★ · Following a split
+- [#116 · Nine surprises](116.md) · ★★★ · Predicting missing pairs
+- [#117 · Compare two trees](117.md) · ★★★★ · Following a split
+- [#118 · The two stripes](118.md) · ★★★★ · Predicting missing pairs
+- [#119 · Every root is simple](119.md) · ★★★★ · Reading root labels
+- [#120 · Four missing places](120.md) · ★★★ · Predicting missing pairs
+- [#121 · Who needs thirteen?](121.md) · ★★★★★ · Choosing what to send
+- [#122 · When a missing pair moves](122.md) · ★★★★ · Shifting a pattern
+- [#123 · Before One · Fixed lamps](123.md) · ★★★ · Choosing what to send
+- [#124 · Two readings of 968](124.md) · ★★★ · Memory for the next reading
+- [#125 · The third answer](125.md) · ★★★ · Memory for the next reading
+- [#126 · Two full neighbours](126.md) · ★★★ · Two full neighbours
+- [#127 · Beyond the first interval](127.md) · ★★★ · Two full neighbours
+- [#128 · Beyond every fixed multiple](128.md) · ★★★ · Ruling out later hits
+- [#129 · Thirteen offsets](129.md) · ★★★★ · Testing offsets
+- [#130 · Beyond every fixed multiple of k²](130.md) · ★★★★ · Ruling out later hits
+- [#131 · One zero costs two](131.md) · ★★★ · Testing offsets
+- [#132 · The twentieth bit](132.md) · ★★★★ · Testing offsets
+- [#133 · A power beyond the square](133.md) · ★★★★ · Ruling out later hits
+- [#134 · One bit removes the last integer](134.md) · ★★★ · Testing offsets
+- [#135 · The price of a block](135.md) · ★★ · Choosing what to send
+- [#136 · Which digit could you skip?](136.md) · ★★★ · Two full neighbours
+- [#137 · One place left for a prime](137.md) · ★★★ · Ruling out later hits
+- [#138 · A 1 in every window](138.md) · ★★★ · Two full neighbours
+- [#139 · The same four bits](139.md) · ★★★ · Ruling out later hits
+- [#140 · How far does the promise reach?](140.md) · ★★★★ · Testing offsets
+- [#141 · The second question](141.md) · ★★★★ · Ruling out later hits
+- [#142 · Two passes, one guarantee](142.md) · ★★★★ · Testing offsets
+- [#143 · The old eighteen](143.md) · ★★★★ · Ruling out later hits
+- [#144 · 64 bits for twelve million widths](144.md) · ★★★★ · Testing offsets
+- [#145 · One takes six](145.md) · ★★★★ · Choosing what to send
+- [#146 · Two stripes counted exactly](146.md) · ★★★ · Full stretches
+- [#147 · The seventeenth test](147.md) · ★★★★ · Ruling out later hits
+- [#148 · Two transfers, one start](148.md) · ★★★★ · Full stretches
+- [#149 · Three paths to no](149.md) · ★★★★ · Ruling out later hits
+- [#150 · What the first 83 bits missed](150.md) · ★★★ · Full stretches
+- [#151 · Free to Open](151.md) · ★★★ · Following a report
+- [#152 · The Pitch and the Weld](152.md) · ★★★ · Promises and measurements
