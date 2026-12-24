@@ -1,5 +1,7 @@
 # From a box on the floor to a zero of zeta
 
+[Walk between the two proofs](bridges/community-row/README.md) · [Try a disappearing source dependency](bridges/community-row/HIDDEN.md) · [Proof map](MAP.md)
+
 Chris’s pencil question was whether a signed reading can be carried back to the things that produced it. Try three times the first piece minus the second. From 10 and 21 that gives 9. Take nine as the size of a bundle. The readout makes one whole bundle. The original pieces leave remainders of one and three. A forward calculation can lose a return test in a way you can see before opening a proof assistant. That is why the original row in [#11880](https://github.com/Grativy6/riemann-hypothesis/blob/ee0ce0a0e089397c9750dd8b21d317af2343c289/src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean#L155-L160) matters here.
 
 ## What has to happen between a box and a prime

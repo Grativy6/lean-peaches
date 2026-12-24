@@ -11,6 +11,7 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[One More Reply](peachedex/guide/153.md)** A visit triples in length. Did the reader come out ahead?
 - **[Every Timestamp](peachedex/guide/154.md)** Ten explanations alternate with ten penalties. Can nine penalties come first?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
+- **[Follow one signed row into a community proof](bridges/community-row/README.md)** Start with three times ten minus twenty-one. Which direction of the argument does each step really need?
 
 For the interactive guide, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open **`peachedex/index.html`**. The guide works offline. [Read on GitHub](peachedex/README.md) · [Original gallery](examples/DIRECTORY.md) · [Build and replay](#reproducibility-and-credit)
 
@@ -398,6 +399,8 @@ lean --run examples/clocks/EEEOEEE.lean 137
 | Find the other examples and proofs | [Project map](MAP.md) |
 
 ## Two routes to the zeta question
+
+[Compare the signed-row step with the community edition](bridges/community-row/README.md) · [Why a proof dependency can disappear from a search](bridges/community-row/HIDDEN.md)
 
 **Independent certificate through height 53.** The [standalone Mathlib package](certificates/height-53/README.md) proves the critical-line conclusion for nontrivial zeros with absolute imaginary part at most 53. It uses checked arithmetic and a tail estimate. The unrestricted result remains open on this route. [Exact theorem](certificates/height-53/clients/HeightFiftyThree.lean#L15) · [What an exception above 53 would imply](certificates/height-53/clients/INDEPENDENT.md)
 
