@@ -4,6 +4,18 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## The bell at the pie fair
+
+*Christmas 2026 · Christopher D. Pang with Hearthline*
+
+[The Pie Fair](#the-pie-fair) gave Mara a reason to keep individual sales private. [Three Reviewers](#three-reviewers) gave us a ring of locally plausible claims that can fail together. What if the fair has exactly one wrong sign?
+
+**[166 · The Bell at the Pie Fair](peachedex/guide/166.md).** Seventeen bakers each sell zero pies or one. Every pair sign reads one. Jo can find the correction by opening up to six individual books. Try [opening the ring](examples/bell-at-the-fair/index.html) instead. Five reads now suffice and two end sales can remain open. Turn to four stalls in a line. Why can a perfect total leave the answer undecided?
+
+**[167 · Under the Cloth](peachedex/guide/167.md).** Mara announces the right amount and covers signs 1, 2 and 3 before the repair. In [the cover experiment](examples/bell-at-the-fair/covers.html) change just one thing. Make her start at the mistake every time. Look at how many sales are suddenly certain. Then compare preserving possibilities with preserving odds.
+
+[Full argument](examples/bell-at-the-fair/README.md) · [59 new named Lean results](examples/bell-at-the-fair/MAP.md) · [Independent enumeration](examples/bell-at-the-fair/results/masks.txt) · [Replay](examples/bell-at-the-fair/README.md#replay)
+
 ## The Christmas Councils
 
 *Christmas Eve 2026 · Christopher D. Pang with Hearthline*

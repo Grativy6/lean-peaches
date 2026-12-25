@@ -134,6 +134,8 @@ Follow one relation through changes, or distinguish something from the record it
 - [#163 · The Blind Review](163.md) — How much must two reviewers reveal to check a secret draw?
 - [#164 · The Same B 🍐](164.md) — Peach saw A → B. Pear saw B → C. Was it the same B?
 - [#165 · Three Reviewers 🔔](165.md) — Can three reviewers agree on every overlap and still rule out every draw?
+- [#166 · The Bell at the Pie Fair](166.md) — Can Jo find the right correction without learning every baker’s sales?
+- [#167 · Under the Cloth](167.md) — How many signs must Mara hide to repair one without exposing any individual sale?
 
 ## ★★★★ Advanced
 

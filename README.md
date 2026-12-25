@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 165 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 167 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -17,6 +17,8 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[The Blind Review](#the-blind-review)** How much of a secret draw must two reviewers give away to check it?
 - **[The Same B](#the-same-b)** 🍐 Can two honest reviewers agree on B and still be looking at different draws?
 - **[Three Reviewers](#three-reviewers)** 🔔 Can the reviewers agree on every overlap and still rule out every draw?
+- **[The Bell at the Pie Fair](peachedex/guide/166.md)** What changes when seventeen bakers stand in a line instead of a ring?
+- **[Under the Cloth](peachedex/guide/167.md)** Mara covers three signs. Can her rule reveal which one she fixed?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
@@ -27,6 +29,12 @@ For the interactive guide, [download the repository](https://github.com/Grativy6
 **What can you still tell from a record after some information has been lost?**
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
+
+## A bell at the pie fair
+
+The baker at A sells one pie or none. Each neighboring pair reports a total of one. One total is wrong. On a ring of seventeen stalls, an observer who opens individual books to find the correction learns every sale. Open the ring into a line and the ends can keep a secret.
+
+[Play the fair](examples/bell-at-the-fair/index.html) · [Try the covers](examples/bell-at-the-fair/covers.html) · [Read the argument](examples/bell-at-the-fair/README.md) · [Source map and checks](examples/bell-at-the-fair/MAP.md)
 
 ## The Christmas Councils
 

@@ -24,6 +24,8 @@ The five new reading suggestions connect the trilogy with [Divide by zero](guide
 
 🔔 [Three Reviewers](../examples/christmas-councils/three/README.md) follows The Same B as a reading suggestion. The three reviewers agree on every overlap. Can any draw fit? Read the [shared statements](../examples/christmas-councils/three/common/Triangle.terms), the proofs in [Lean](../examples/christmas-councils/three/lean/Triangle.lean) and [Rocq](../examples/christmas-councils/three/rocq/Triangle.v), and the [verification record](../examples/christmas-councils/three/results/Verification.txt).
 
+25 December 2026 · Christopher D. Pang with Hearthline. Chris asked for [The Bell at the Pie Fair](guide/166.md) and [Under the Cloth](guide/167.md) in the public orchard. Open the [fair](../examples/bell-at-the-fair/index.html) or the [cloth](../examples/bell-at-the-fair/covers.html) offline. The [proof map](../examples/bell-at-the-fair/MAP.md) identifies the imported results from #158 and #165. Six links record the origins, comparisons and a reading suggestion. The warning lab term audit retains its existing scope.
+
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
 ## Machine routes
@@ -37,7 +39,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 165 cards and 514 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 167 cards and 520 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 
