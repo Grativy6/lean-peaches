@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 158 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 159 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -19,6 +19,7 @@
 | Put the transmitter away. Can the same ruler identify a floor as it moves? | [#156 · The Moving Shadow](guide/156.md) |
 | Why does looking every third tick work when every fourth tick fails? | [#157 · Every Third Tick](guide/157.md) |
 | The school paper wants one more total. Which pair can leave all three sales records in play? | [#158 · The Pie Fair](guide/158.md) |
+| Two yes votes and a no. Why can a confirmed refusal settle more than another no? | [#159 · Who Gets the Veto?](guide/159.md) |
 
 ## Open offline
 

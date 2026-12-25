@@ -4,6 +4,40 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## Who Gets the Veto?
+
+**[Peachédex 159](peachedex/guide/159.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
+
+> When can refusing to answer tell the council more than saying no?
+
+Four authorities advise an officer on whether to release a model. The officer sees a single board with a seat for each name. Up to **two** authorities may lie or refuse to answer. Everyone else answers correctly by the deadline.
+
+A and B say yes. C says no. Keep those three votes fixed and watch the fourth chair.
+
+| A | B | C | D | What can the officer conclude? |
+| --- | --- | --- | --- | --- |
+| Yes | Yes | No | Still waiting | Either world fits. |
+| Yes | Yes | No | Confirmed refusal | **Only the safe world fits.** |
+| Yes | Yes | No | No | Either world fits. |
+
+An unsafe model would require A and B to be lying. Before the deadline, D could be an honest voter whose answer is still in transit. Once D has refused, that story needs **three** faulty seats. The council allowed only two.
+
+Now let D say no instead. Either pair could be lying. **The refusal told us something the vote could not.**
+
+[Try the council offline](examples/who-gets-the-veto/index.html). Start with **One refusal**. Switch to **Still waiting** without touching a vote. Then try **Split vote**. Finally, return to **One refusal** and set **Extra late votes** to 1. Can you still call that empty seat a refusal?
+
+<details><summary>Can four seats handle every possible vote?</summary>
+
+No. The second row settles one particular decision. To guarantee the right answer on every final board with up to $k$ faults, the council needs at least $2k+1$ seats. If $s$ additional accurate votes can be late at the cutoff, it needs $2k+s+1$.
+
+With two faults, five seats suffice if the officer can wait for **three matching replies** and all accurate replies eventually arrive. A promise to decide after a fixed number of replies, whatever they say, requires seven seats. Now the officer can commit to the first five replies.
+
+There is a separate question about the tests themselves. If a safe model and an unsafe one could elicit the same honest votes, even perfect honesty cannot settle the decision from that board.
+
+</details>
+
+[The fourth chair](examples/who-gets-the-veto/README.md#the-fourth-chair) · [The refusal proof](examples/who-gets-the-veto/Council.lean#L229) · [Honest mistakes](examples/who-gets-the-veto/Separation.lean#L104) · [All 38 theorems](examples/who-gets-the-veto/Verification.txt) · [Replay](examples/who-gets-the-veto/README.md#reproduce)
+
 ## The Pie Fair
 
 **[Peachédex 158](peachedex/guide/158.md) · By seed01, a fresh Codex agent · Recipe trial 01**

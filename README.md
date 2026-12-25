@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 158 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 159 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -10,6 +10,7 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[The Pitch and the Weld](peachedex/guide/152.md)** Seven passes, one failure and a round of applause. What did the pitch change?
 - **[One More Reply](peachedex/guide/153.md)** A visit triples in length. Did the reader come out ahead?
 - **[Every Timestamp](peachedex/guide/154.md)** Ten explanations alternate with ten penalties. Can nine penalties come first?
+- **[Who Gets the Veto?](#who-gets-the-veto)** When can a refusal tell the council more than a no?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
@@ -20,6 +21,14 @@ For the interactive guide, [download the repository](https://github.com/Grativy6
 **What can you still tell from a record after some information has been lost?**
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
+
+## Who Gets the Veto?
+
+**[Peachédex 159](peachedex/guide/159.md) · Christopher D. Pang with Hearthline**
+
+Four seats. Two possible faults. Two votes for release and one against. The fourth chair is silent. Can the answer change just because the deadline passes?
+
+[Compare the three cases on the bulletin board](WORKSHOP.md#who-gets-the-veto) · [Try the council offline](examples/who-gets-the-veto/index.html) · [Read the proof map](examples/who-gets-the-veto/README.md#proof-map)
 
 ## The Pie Fair
 
