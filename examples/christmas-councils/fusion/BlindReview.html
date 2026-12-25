@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blind Review · Lean PEACHES</title>
+<style>
+:root{color-scheme:dark;--ink:#fff2d8;--peach:#ffbe8f;--text:#c7dcd5;--rule:#365a5b;--mint:#9be4bf;--red:#ffafa1;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#24443f,transparent 760px),#0d2026;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,92%);margin:auto;padding:16px 0 30px}
+h1,h2,p{margin:0}
+h1,h2{font:400 32px/1.05 var(--serif);letter-spacing:-.025em}
+h1{font-size:clamp(49px,6vw,76px);letter-spacing:-.043em}
+h1 i,.peach{color:var(--peach)}
+p{color:var(--text)}
+header,footer,.identity,.row,.hero,.settings,.stats,.stamp{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header,footer,.cap,.hint{font:600 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--text)}
+header{padding-bottom:13px;border-bottom:1px solid var(--rule)}
+.identity,.cap{color:var(--peach)}
+.identity{gap:10px}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:11px}
+.hero{margin:19px 0 22px;flex-wrap:nowrap;gap:22px}
+.hero p{max-width:640px;margin-top:9px;font-size:clamp(16px,1.55vw,18px);color:#d7e7e1}
+.scene{width:31%;flex:none;display:block}
+button,select{font:600 15px/1.35 system-ui,sans-serif;border:1px solid #4a706f;border-radius:8px;background:#18363a;color:var(--ink);cursor:pointer;min-height:44px;padding:8px 11px}
+select{background:#10292d;max-width:100%}
+button:hover,select:hover{border-color:var(--mint);background:#235053}
+button[aria-pressed=true]{color:#193535;background:var(--peach);border-color:var(--peach)}
+:focus-visible{outline:3px solid #fff0ac;outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}
+.steps button{display:flex;align-items:center;text-align:left;gap:10px;padding:11px 14px}
+.steps small{font:600 13px/1 var(--mono);opacity:.85}
+.console{display:grid;grid-template-columns:38% 62%;overflow:hidden;background:#142e34;border:1px solid var(--rule);border-radius:17px}
+.draw,.check{padding:clamp(16px,2vw,24px);min-width:0}
+.draw{background:radial-gradient(circle at 50% 36%,#245047,transparent 52%),#173432;border-right:1px solid var(--rule)}
+#ring{display:block;width:100%;max-width:330px;margin:0 auto;user-select:none}
+.legend{display:flex;gap:7px 16px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.legend span:before{content:"";display:inline-block;border-radius:100%;width:10px;height:10px;margin-right:6px;background:var(--peach)}
+.legend span+span:before{background:var(--mint)}
+.settings{margin-top:17px;padding-top:15px;border-top:1px solid var(--rule)}
+.settings label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text)}
+.settings select{padding:6px 7px}
+.check label{display:block;min-width:0}
+.row label{font-weight:600}
+#scheme{font-size:14px;max-width:100%}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.note{padding:14px;border:1px solid var(--rule);border-radius:11px;background:#193b3d;min-width:0}
+.note select{display:block;width:100%;margin-top:6px}
+.note p{margin-top:9px;font-size:14px}
+.note strong{color:var(--ink)}
+.stamp{margin-top:10px;padding-top:10px;border-top:1px dashed #54817b;font-size:14px;font-weight:600;gap:4px}
+.stamp output{display:grid;place-items:center;width:34px;height:34px;border:1px solid #e6ad71;border-radius:50%;font:700 19px/1 var(--mono);background:#753e34;color:#ffe2b8;box-shadow:inset 0 0 0 3px #64332e}
+.verdict{margin:16px 0 14px;padding:12px 16px 13px;border-left:3px solid currentColor;background:#112a2e;color:var(--mint)}
+.verdict.wrong{color:var(--red);background:#352a2c}
+.verdict h2{font-size:clamp(24px,2.5vw,30px)}
+.verdict p{margin-top:6px;font-size:15px;color:#d5e5df}
+.stats{font-size:14px;font-weight:600;color:var(--mint)}
+#groups{font:500 14px/1.55 var(--mono);color:var(--text);margin-top:7px;overflow-wrap:anywhere}
+#lesson{font-size:15px;margin-top:5px}
+.caption{margin-top:15px;border-left:2px solid var(--peach);padding-left:15px;color:#d5e3de}
+details{margin-top:15px;border:1px solid var(--rule);border-radius:11px;background:#132c30;overflow-wrap:anywhere}
+summary{padding:14px 18px;cursor:pointer;color:var(--peach);font-weight:600}
+summary:hover{color:var(--mint)}
+.proof{padding:0 18px 16px}
+.proof p+p{margin-top:12px}
+b{color:var(--ink)}
+code{font:600 14px/1.4 var(--mono);color:var(--peach)}
+@media(max-width:880px){.settings{justify-content:center}.steps button{padding:9px;gap:7px;font-size:14px}.note{padding:11px}.notes{gap:8px}.hero .scene{width:29%}.check{padding:15px}.row{gap:6px}.settings label{flex-direction:column;gap:4px}.settings select{min-width:66px}}
+@media(max-width:720px){main{max-width:550px}.console{grid-template-columns:1fr}.draw{border:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) 94px;align-items:center;gap:6px}.draw .cap{grid-column:1/-1}.settings{flex-direction:column;margin:0;padding:0;border:0;gap:16px}.legend{grid-column:1/-1}#ring{max-width:246px}.steps{grid-template-columns:1fr 1fr}.steps button{padding-left:13px}.hero .scene{display:none}.hero{margin:17px 0}.caption{font-size:15px}.settings label{gap:2px}.note select{font-size:14px}header,footer{font-size:11px}}
+@media(max-width:425px){h1{font-size:clamp(35px,10.4vw,44px)}.draw,.check{padding:12px}.draw{grid-template-columns:minmax(0,1fr) 78px}.steps{gap:6px}.steps button{font-size:13px;gap:5px;padding:8px}.note{padding:9px}.cap,.hint{font-size:11px;letter-spacing:.045em}.stamp{font-size:13px}.stamp output{width:30px;height:30px}.note p{font-size:13px}.verdict{padding:11px}.legend{font-size:13px}.note select{padding:5px}.row{gap:8px}#scheme{font-size:13px}}
+.proof pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto;border-left:2px solid var(--mint);padding:12px;background:#0e2123;font:13px/1.55 var(--mono);color:var(--text)}
+.proof a{color:var(--peach);display:inline-block;padding:6px 0}
+.proof code{color:var(--mint)}
+
+.councils{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font:600 14px/1.45 system-ui,sans-serif}
+.councils a{color:var(--mint);text-decoration:none;padding:8px 0}
+.councils a:hover,.councils a:focus-visible{text-decoration:underline}
+.councils a.pear{color:#c5df88}
+header a{color:inherit;text-decoration:none}
+header a:hover,header a:focus-visible{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="identity"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path d="M17 12Q6 6 3 18Q2 28 18 34Q33 28 33 17Q31 6 17 12" fill="#f6ad83"/><path d="M18 12Q18 1 31 3Q29 12 18 12" fill="#90d6b4"/><path d="M14 10Q24 17 18 30M18 12Q17 6 13 4" fill="none" stroke="#1a3735" stroke-width="1.8"/></svg>Lean PEACHES</div>
+<a href="../index.html">The Christmas Councils · V</a>
+</header>
+<div class="hero">
+<div>
+<h1>The <i>Blind</i> Review</h1>
+<p>A legal draw picks a leader and fills the remaining seats in clockwise order, skipping nobody. Two trusted reviewers each send the checker one note. Can they catch every broken rule without giving away the leader?</p>
+</div>
+<svg class="scene" viewBox="0 0 500 240" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#294b52"/><stop offset="1" stop-color="#48666b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffcc8a" stop-opacity=".44"/><stop offset="1" stop-color="#ef9950" stop-opacity="0"/></radialGradient>
+<g id="tree">
+<path d="M0 0L-11 27H-6L-17 46H-11L-24 68H24L11 46H17L6 27H11Z" fill="#113d40"/>
+<path d="M0 0L-8 20L0 15L7 18ZM-13 39L-3 32L4 34L11 36L3 30L-4 30ZM-20 61L-3 52L7 55L17 55L6 49L-4 48Z" fill="#bad7d1"/>
+</g>
+<g id="window">
+<rect width="12" height="16" rx="1" fill="#ffd48b" stroke="#ab6649" stroke-width="1.6"/>
+<path d="M6 0V16M0 7H12" stroke="#945136" stroke-width="1"/>
+<circle cx="6" cy="7" r="22" fill="url(#glow)"/>
+</g>
+<g id="hall">
+<path d="M-39 0V-48L0 -84L39 -48V0" fill="currentColor" stroke="#152f36" stroke-width="2"/>
+<path d="M-26 -57V-79H-17V-60" fill="#9e6248" stroke="#183339" stroke-width="2"/>
+<path d="M-30 -79H-13" stroke="#e6efdf" stroke-width="5" stroke-linecap="round"/>
+<path d="M-45 -45L0 -86L45 -45" fill="none" stroke="#122e32" stroke-width="10" stroke-linejoin="round"/>
+<path d="M-46 -48L0 -90L46 -48" fill="none" stroke="#e2ede1" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-9 0V-19Q0 -32 9 -19V0" fill="#122e32" stroke="#dfa679" stroke-width="2"/>
+<use href="#window" x="-29" y="-36"/><use href="#window" x="17" y="-36"/>
+<circle cy="-57" r="7" fill="#f9d69c" stroke="#7d493b" stroke-width="3"/>
+<path d="M-5 -57H5M0 -63V-51" stroke="#966453" stroke-width="1.6"/>
+<path d="M-36 -50Q0 -29 36 -50" stroke="#77c0a5" stroke-width="3" fill="none"/>
+<path d="M-31 -47Q0 -31 31 -47" stroke="#ffda90" stroke-width="3.8" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>
+</g>
+<path id="star" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z" fill="#ffdd98"/>
+<pattern id="snow" width="66" height="53" patternUnits="userSpaceOnUse"><circle cx="33" cy="11" r="1.7" fill="#ecf4e5"/><circle cx="12" cy="37" r="1.3" fill="#d0e8e3"/><circle cx="55" cy="32" r="1.1" fill="#e3e9d7"/></pattern>
+<clipPath id="border"><rect x="1" y="1" width="498" height="238" rx="116"/></clipPath>
+</defs>
+<g clip-path="url(#border)">
+<rect width="500" height="240" fill="url(#sky)"/>
+<circle cx="365" cy="54" r="70" fill="url(#glow)"/>
+<circle cx="365" cy="54" r="24" fill="#ffe6ac"/>
+<path d="M0 150L107 46L186 114L277 34L354 117L458 59L500 112V240H0" fill="#3c565c"/>
+<path d="M73 79L107 46L137 71L116 62L107 66L97 60ZM218 86L277 34L327 88L298 71L294 76L279 58L265 68L263 59Z" fill="#92b5b5"/>
+<rect width="500" height="174" fill="url(#snow)" opacity=".76"/>
+<use href="#star" x="71" y="48"/><use href="#star" x="194" y="34"/><use href="#star" x="317" y="68"/><use href="#star" x="425" y="51"/>
+<path d="M0 132Q111 95 199 131T500 131V240H0" fill="#77a2a0"/>
+<use href="#tree" x="43" y="94"/><use href="#tree" x="127" y="80"/><use href="#tree" x="239" y="68"/><use href="#tree" x="260" y="87"/><use href="#tree" x="366" y="102"/><use href="#tree" x="469" y="86"/>
+<use href="#hall" x="188" y="164" color="#a64f45"/>
+<use href="#hall" x="313" y="165" color="#316460"/>
+<path d="M0 169Q138 129 249 162T500 158V240H0" fill="#bad4cf"/>
+<use href="#hall" x="88" y="199" color="#28706a"/>
+<use href="#hall" x="413" y="196" color="#aa5644"/>
+<g transform="translate(246 88) scale(1.55)"><use href="#tree"/><use href="#star"/><path d="M-9 22Q0 28 9 22M-13 41Q0 47 13 41M-19 61Q0 67 19 61" stroke="#ffd188" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 6" fill="none"/></g>
+<path d="M0 197Q95 185 161 199T328 197T500 196V240H0" fill="#e0ece3"/>
+<path d="M142 216Q194 212 239 221T345 216" fill="none" stroke="#a4c6c0" stroke-width="2"/>
+</g>
+<rect x="1" y="1" width="498" height="238" rx="116" stroke="#bf9d75" stroke-width="1.5" fill="none"/>
+</svg>
+</div>
+<div class="steps" role="group" aria-label="Load a draw">
+<button type="button"><small>01</small>Draw ABC</button>
+<button type="button"><small>02</small>Draw CDA</button>
+<button type="button"><small>03</small>Add E · ADE</button>
+<button type="button"><small>04</small>Repair ADE</button>
+</div>
+<div class="console">
+<section class="draw" aria-label="Draw">
+<div class="cap">The actual draw · clockwise</div>
+<svg id="ring" viewBox="0 0 320 320" role="img"></svg>
+<div class="settings">
+<label>Names <select id="n"></select></label>
+<label>Seats <select id="r"></select></label>
+</div>
+<div class="legend"><span>Leader</span><span>Followers</span></div>
+</section>
+<section class="check" aria-label="Review">
+<div class="row"><label for="scheme">Code for both notes</label>
+<select id="scheme"><option value="alt">Alternate 0 and 1</option><option value="best">Fewest reliable symbols</option></select></div>
+<div class="notes">
+<div class="note">
+<label for="leader" class="cap">1 · Leader</label>
+<select id="leader"></select>
+<p id="first"></p>
+<div class="stamp">Sends <output id="one" for="leader scheme"></output></div>
+</div>
+<div class="note">
+<label for="block" class="cap">2 · Followers</label>
+<select id="block"></select>
+<p id="second"></p>
+<div class="stamp">Sends <output id="two" for="block scheme"></output></div>
+</div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="verdict" id="box">
+<h2 id="result"></h2>
+<p id="why"></p>
+</div>
+<div class="stats"><span id="count"></span><span id="minimum"></span></div>
+<p id="groups"></p>
+<p id="lesson"></p>
+</div>
+</section>
+</div>
+<p class="caption"><b>What the checker knows.</b> Both reviewers see part of the same draw. Names never repeat and the followers already form a clockwise run. The reviewers can’t talk. Each uses a fixed rule on their own view. The checker sees only the two notes and accepts when they match.</p>
+<details>
+<summary>Why does adding E change the answer?</summary>
+<div class="proof">
+<p>With four names and three seats, one bit per reviewer works. A and C can share a symbol. Try putting A in front of the followers after C. You’d get <b>A · D · A</b>. The promise against repeats rules that out. The same protection works for B and D.</p>
+<p>Slip E between D and A. Now <b>A · D · E</b> is possible. It sends the very same notes as <b>C · D · E</b> if A and C share a leader symbol. If the second reviewer groups A and C, compare <b>A · D · E</b> with <b>A · B · C</b>. Even a checker using a different decision rule can’t separate identical notes.</p>
+<p>For any two different names on the five-name ring, at least one lies outside the other’s two followers. Either reviewer merging that pair would let a legal and an illegal draw send identical notes. <b>Each reviewer needs five symbols.</b> That takes three bits per note with a fixed-length binary code.</p>
+</div>
+</details>
+<details>
+<summary>How few symbols work on any ring?</summary>
+<div class="proof">
+<p>Take <b>N</b> names and <b>r</b> seats, including the leader, with <b>2 ≤ r ≤ N</b>. A follower block identifies the name immediately before it. Call that name <b>j</b> and the actual leader <b>i</b>. The rule holds exactly when <b>i = j</b>.</p>
+<p>Two names may share a symbol only if each lies in the other’s follower block. Otherwise one crossed draw is possible, and an identical pair of notes hides a broken rule. This applies independently to each reviewer. Equivalently, the two clockwise distances must both be at least <b>h = N − r + 1</b>.</p>
+<p>Walk around any group sharing a symbol. Every gap is at least h, so at most <b>q = ⌊N / h⌋</b> names fit. Each reviewer therefore needs at least <b>M = ⌈N / q⌉</b> symbols.</p>
+<p>To hit that bound, number names from zero. For name x, send <code>⌊((q × x) mod N) / q⌋</code>. A step of d names with 1 ≤ d &lt; h moves the remainder by q × d around the ring. That distance and its complement are both at least q because q × h ≤ N. So the two remainders can’t land in the same group of q consecutive numbers. Matching symbols now guarantee a legal draw.</p>
+<p id="numbers"></p>
+<p>At <b>N ≥ 2r − 1</b> every symbol identifies a single name. Below that threshold a shared symbol is possible. With all names seated, no illegal draw fits the promises and one constant symbol suffices.</p>
+</div>
+</details>
+<details>
+<summary>What can the public actually learn?</summary>
+<div class="proof">
+<p>A trusted checker can announce a single bit, <b>accept</b> or <b>reject</b>. Its private notes may reveal much more. With five names and three seats, even the smallest reliable code tells the checker exactly who led and which followers were drawn.</p>
+<p>This test checks the clockwise rule under the stated promises. Always picking A and then its proper followers would pass every time. The notes alone can’t show that the choice was fair, or that anyone reported the real draw.</p>
+</div>
+</details>
+<details>
+<summary>Could the reviewers still use one bit each?</summary>
+<div class="proof">
+<p>For a three-seat council, let the reviewers see overlapping pairs of actual seats. The first checks whether the second name follows the first. The other checks whether the third name follows the second. Accept if both send yes. Neither reviewer needs to see all three names.</p>
+<p>Try to fool them. Show one reviewer A → B and the other D → E. Both send yes. Where is the three-person panel? <b>The reviewers need a way to know that the middle seat belongs to the same person in the same draw.</b> The overlap makes the small reports work. The earlier lower bound applies when their views are separate.</p>
+</div></details>
+<details>
+<summary>Would the votes and the complete attendance list be enough?</summary>
+<div class="proof">
+<p>Five names. A, B and C attended. A said no. C said yes. B’s vote is covered. Suppose the leader lied and both followers told the truth.</p>
+<p><b>A led B and C.</b> The draw followed the rule. C told the truth and the model is safe.</p>
+<p><b>C led A and B.</b> Those followers came after E. The draw broke the rule. A told the truth and the model is unsafe.</p>
+<p>Even the attendance list is identical. Anyone free to invent an explanation can tell the first story in both cases. The checker needs evidence tied to the actual seating.</p>
+</div></details>
+<details>
+<summary>Read the proof and replay the checks</summary>
+<div class="proof">
+<p>Lean 4.37.0-rc1 verified 24 named theorems. Look for <code>review_iff</code> for the minimum, <code>public_names</code> for the threshold, <code>two_links</code> for the overlapping review and <code>same_roll</code> for the attendance puzzle.</p>
+<p>Save the files together to replay the proof with <code>python3 verify.py</code>. Add <code>--dual</code> to use leanexport, leanchecker and lean4lean. Run <code>python3 check.py</code> for the independent finite tests.</p>
+<p><a href="data:application/octet-stream;base64,aW1wb3J0IFN0ZAoKLy0hCiMgVGhlIEJsaW5kIFJldmlldwpDaHJpc3RvcGhlciBELiBQYW5nIHdpdGggSGVhcnRobGluZSDCtyBBIHNlcXVlbCB0byBUaGUgT3BlbiBEcmF3CgpBIHB1YmxpYyByaW5nIGhhcyBOIG5hbWVzIGFuZCBhIHBhbmVsIGhhcyByIHNlYXRzLCAyIOKJpCByIOKJpCBOLgpPbmx5IG9uZSBxdWVzdGlvbiBpcyBiZWluZyBhdWRpdGVkLiBEaWQgdGhlIGxlYWRlciBzaXQgaW1tZWRpYXRlbHkgYmVmb3JlCnRoZSByIOKIkiAxIGZvbGxvd2VycyBpbiBjbG9ja3dpc2Ugb3JkZXI/CgpUd28gaW5kZXBlbmRlbnQgb2JzZXJ2ZXJzIHNlZSB0aGUgc2FtZSByZWFsIHNlYXRpbmcuIE9uZSBzZWVzIHRoZSBsZWFkZXIgaS4KVGhlIG90aGVyIHNlZXMgYW4gb3JkZXJlZCBibG9jayBvZiByIOKIkiAxIGNvbnNlY3V0aXZlIGZvbGxvd2Vycywgc28gY2FuIHJlYWQKb2ZmIHRoZSBuYW1lIGoganVzdCBiZWZvcmUgdGhhdCBibG9jay4gVGhlIGxlYWRlciBjYW5ub3QgYWxzbyBiZSBhIGZvbGxvd2VyLgpXZSBtdXN0IGFjY2VwdCBleGFjdGx5IGkgPSBqLCBpbmNsdWRpbmcgYWNyb3NzIHRoZSBlbmQgb2YgdGhlIHJpbmcuCgpFYWNoIG9ic2VydmVyIHNlbmRzIG9uZSBtZXNzYWdlIGRldGVybWluZWQgYnkgdGhlaXIgb3duIG9ic2VydmF0aW9uLiBCb3RoCmNvZGVzIGFyZSBwdWJsaWMuIFRoZSBjaGVja2VyIHNlZXMganVzdCB0aGUgdHdvIG1lc3NhZ2VzLiBUaGVyZSBpcyBubyBwcml2YXRlCmNvbW1vbiBpbnB1dCwgdm90ZSByZWNvcmQgb3IgY29udmVyc2F0aW9uIGluIHRoaXMgZXhwZXJpbWVudC4gTWVzc2FnZSBjb3VudHMKcmVmZXIgdG8gZGlzdGluZ3Vpc2hhYmxlIGxhYmVscywgbm90IHRoZSBsZW5ndGhzIG9mIHZhcmlhYmxlLWxlbmd0aCBzdHJpbmdzLgoKVGhlIG1haW4gcmVzdWx0IGlzIHJldmlld19pZmYuIFB1dCBoID0gTiArIDEg4oiSIHIsIHEgPSBOIC8gaCAoZmxvb3IgZGl2aXNpb24pLgpFYWNoIHNpZGUgbmVlZHMgYXQgbGVhc3QgY2VpbChOL3EpIGxhYmVscywgYW5kIHRoYXQgbWFueSBzdWZmaWNlIHRvZ2V0aGVyLgpBdCBOIOKJpSAyciDiiJIgMSBlYWNoIG1lc3NhZ2UgYWxvbmUgaWRlbnRpZmllcyBpdHMgc2VuZGVyJ3Mgd2hvbGUgb2JzZXJ2YXRpb24uClRoZSBwdWJsaWMgY2FuIHJlY2VpdmUgYSBzaW5nbGUgdmVyZGljdCBpZiBpdCB0cnVzdHMgdGhlIGNoZWNrZXIuIE5vIHZlcmRpY3QKYWJvdXQgc2VhdGluZyBjZXJ0aWZpZXMgdGhlIGZhaXJuZXNzIG9mIHRoZSBkcmF3IG9yIHRoZSBmaWRlbGl0eSBvZiB0aGUgaW5wdXQuCi0vCgpuYW1lc3BhY2UgQmxpbmRSZXZpZXcKCmRlZiBTcGFjZWQge04gOiBOYXR9IHvOsSA6IFR5cGV9IChoIDogTmF0KSAoYyA6IEZpbiBOIOKGkiDOsSkgOiBQcm9wIDo9CiAg4oiAIGkgaiwgaS52YWwgPCBqLnZhbCDihpIgYyBpID0gYyBqIOKGkgogICAgaCDiiaQgai52YWwgLSBpLnZhbCDiiKcgaCDiiaQgTiArIGkudmFsIC0gai52YWwKCi8tLSBEaXN0YW5jZSBmcm9tIHRoZSBwcmVkZWNlc3NvciBvZiB0aGUgb2JzZXJ2ZWQgYmxvY2sgdG8gdGhlIGFjdHVhbCBsZWFkZXIuIC0vCmRlZiBzdGVwcyB7TiA6IE5hdH0gKGogaSA6IEZpbiBOKSA6IE5hdCA6PQogIGlmIGoudmFsIOKJpCBpLnZhbCB0aGVuIGkudmFsIC0gai52YWwgZWxzZSBOICsgaS52YWwgLSBqLnZhbAoKLy0tIERpc3RhbmNlcyAxIHRocm91Z2ggciDiiJIgMSB3b3VsZCBwdXQgYSBwZXJzb24gaW4gdHdvIHNlYXRzLiAtLwpkZWYgUG9zc2libGUge04gOiBOYXR9IChyIDogTmF0KSAoaSBqIDogRmluIE4pIDogUHJvcCA6PQogIGkgPSBqIOKIqCByIOKJpCBzdGVwcyBqIGkKCmRlZiBFeGFjdCB7TiA6IE5hdH0ge86xIM6yIDogVHlwZX0gKHIgOiBOYXQpIChhIDogRmluIE4g4oaSIM6xKSAoYiA6IEZpbiBOIOKGkiDOsikKICAgIChjaGVjayA6IM6xIOKGkiDOsiDihpIgQm9vbCkgOiBQcm9wIDo9CiAg4oiAIGkgaiwgUG9zc2libGUgciBpIGog4oaSIChjaGVjayAoYSBpKSAoYiBqKSA9IHRydWUg4oaUIGkgPSBqKQoKZGVmIENhblJldmlldyAoTiByIHUgdiA6IE5hdCkgOiBQcm9wIDo9CiAg4oiDIChhIDogRmluIE4g4oaSIEZpbiB1KSAoYiA6IEZpbiBOIOKGkiBGaW4gdikgKGNoZWNrIDogRmluIHUg4oaSIEZpbiB2IOKGkiBCb29sKSwKICAgIEV4YWN0IHIgYSBiIGNoZWNrCgovLS0gQSBmZWFzaWJsZSBjcm9zc2VkIHNlYXRpbmcgbXVzdCBsb29rIGRpZmZlcmVudCBmcm9tIEJPVEggdmFsaWQgc2VhdGluZ3MuIC0vCnRoZW9yZW0gc2VwYXJhdGUge04gciA6IE5hdH0ge86xIM6yIDogVHlwZX0ge2EgOiBGaW4gTiDihpIgzrF9IHtiIDogRmluIE4g4oaSIM6yfQogICAge2NoZWNrIDogzrEg4oaSIM6yIOKGkiBCb29sfSAob2sgOiBFeGFjdCByIGEgYiBjaGVjaykKICAgIHtpIGogOiBGaW4gTn0gKG5lIDogaSDiiaAgaikgKHBhaXIgOiBQb3NzaWJsZSByIGkgaikgOgogICAgYSBpIOKJoCBhIGog4oinIGIgaSDiiaAgYiBqIDo9IGJ5CiAgaGF2ZSBmYWlsIDo9IGZ1biBwID0+IG5lICgob2sgaSBqIHBhaXIpLm1wIHApCiAgY29uc3RydWN0b3IKICDCtyBpbnRybyBlCiAgICBhcHBseSBmYWlsCiAgICBydyBbZV0KICAgIGV4YWN0IChvayBqIGogKE9yLmlubCByZmwpKS5tcHIgcmZsCiAgwrcgaW50cm8gZQogICAgYXBwbHkgZmFpbAogICAgcncgW+KGkCBlXQogICAgZXhhY3QgKG9rIGkgaSAoT3IuaW5sIHJmbCkpLm1wciByZmwKCi8tLSBJZiB0aGUgc2FtZSBsYWJlbCBpcyByZXVzZWQsIGJvdGggcG9zc2libGUgd2F5cyB0byBjcm9zcyB0aGUgdHdvIGRyYXdzCiAgICBtdXN0IGJlIHJ1bGVkIG91dCBieSB0aGUgbm8tZHVwbGljYXRlcyBwcm9taXNlLiAtLwp0aGVvcmVtIHNwYWNpbmcge04gciA6IE5hdH0ge86xIM6yIDogVHlwZX0ge2EgOiBGaW4gTiDihpIgzrF9IHtiIDogRmluIE4g4oaSIM6yfQogICAge2NoZWNrIDogzrEg4oaSIM6yIOKGkiBCb29sfSAob2sgOiBFeGFjdCByIGEgYiBjaGVjaykgOgogICAgU3BhY2VkIChOKzEtcikgYSDiiKcgU3BhY2VkIChOKzEtcikgYiA6PSBieQogIGhhdmUgZ2FwcyA6IOKIgCBpIGogOiBGaW4gTiwgaS52YWwgPCBqLnZhbCDihpIgKGEgaSA9IGEgaiDiiKggYiBpID0gYiBqKSDihpIKICAgICAgTisxLXIg4omkIGoudmFsIC0gaS52YWwg4oinIE4rMS1yIOKJpCBOICsgaS52YWwgLSBqLnZhbCA6PSBieQogICAgaW50cm8gaSBqIGx0IGUKICAgIGhhdmUgbmUgOiBpIOKJoCBqIDo9IGJ5IG9tZWdhCiAgICBoYXZlIHggOiBzdGVwcyBqIGkgPCByIDo9IGJ5CiAgICAgIGFwcGx5IENsYXNzaWNhbC5ieUNvbnRyYWRpY3Rpb24KICAgICAgaW50cm8gaAogICAgICBvYnRhaW4g4p+oaGEsIGhi4p+pIDo9IHNlcGFyYXRlIG9rIG5lIChPci5pbnIgKGJ5IG9tZWdhKSkKICAgICAgZXhhY3QgZS5lbGltIGhhIGhiCiAgICBoYXZlIHkgOiBzdGVwcyBpIGogPCByIDo9IGJ5CiAgICAgIGFwcGx5IENsYXNzaWNhbC5ieUNvbnRyYWRpY3Rpb24KICAgICAgaW50cm8gaAogICAgICBvYnRhaW4g4p+oaGEsIGhi4p+pIDo9IHNlcGFyYXRlIG9rIChOZS5zeW1tIG5lKSAoT3IuaW5yIChieSBvbWVnYSkpCiAgICAgIGV4YWN0IGUuZWxpbSAoTmUuc3ltbSBoYSkgKE5lLnN5bW0gaGIpCiAgICBzaW1wIG9ubHkgW3N0ZXBzLCBpdGVfZXFfcmlnaHQgKE5hdC5ub3RfbGUubXByIGx0KSwgaXRlX2VxX2xlZnQgKE5hdC5sZV9vZl9sdCBsdCldIGF0IHggeQogICAgb21lZ2EKICBleGFjdCDin6hmdW4gaSBqIGx0IGUgPT4gZ2FwcyBpIGogbHQgKC5pbmwgZSksIGZ1biBpIGogbHQgZSA9PiBnYXBzIGkgaiBsdCAoLmluciBlKeKfqQoKLy0tIENvbnZlcnNlbHksIGEgY29kZSB3aXRoIHRoZXNlIGdhcHMgd29ya3Mgb24gYm90aCBzaWRlcyBieSBjb21wYXJpbmcgbGFiZWxzLiAtLwp0aGVvcmVtIGNvbXBhcmVfc3BhY2VkIHtOIHIgOiBOYXR9IHvOsSA6IFR5cGV9IFtEZWNpZGFibGVFcSDOsV0ge2MgOiBGaW4gTiDihpIgzrF9CiAgICAoc3AgOiBTcGFjZWQgKE4rMS1yKSBjKSA6IEV4YWN0IHIgYyBjIChmdW4geCB5ID0+IGRlY2lkZSAoeCA9IHkpKSA6PSBieQogIGludHJvIGkgaiBwb3NzCiAgc2ltcCBvbmx5IFtkZWNpZGVfZXFfdHJ1ZV9lcV0KICByZWZpbmUg4p+oZnVuIGUgPT4gP18sIGZ1biBlID0+IGNvbmdyQXJnIGMgZeKfqQogIHJjYXNlcyBwb3NzIHdpdGggaCB8IGgKICDCtyBleGFjdCBoCiAgdW5mb2xkIHN0ZXBzIGF0IGgKICBzcGxpdCBhdCBoCiAgwrcgYnlfY2FzZXMgbHQgOiBqLnZhbCA8IGkudmFsCiAgICDCtyBoYXZlIDo9IHNwIGogaSBsdCBlLnN5bW0KICAgICAgb21lZ2EKICAgIG9tZWdhCiAgwrcgaGF2ZSA6PSBzcCBpIGogKGJ5IG9tZWdhKSBlCiAgICBvbWVnYQoKLy0tIEF0IHRoZSBsYXJnZS1yaW5nIHRocmVzaG9sZCB0aGVyZSBpcyBubyByb29tIHRvIHJlcGVhdCBldmVuIG9uZSBsYWJlbC4gLS8KdGhlb3JlbSBwdWJsaWNfbmFtZXMge04gciA6IE5hdH0ge86xIM6yIDogVHlwZX0ge2EgOiBGaW4gTiDihpIgzrF9IHtiIDogRmluIE4g4oaSIM6yfQogICAge2NoZWNrIDogzrEg4oaSIM6yIOKGkiBCb29sfSAob2sgOiBFeGFjdCByIGEgYiBjaGVjaykgKHdpZGUgOiAyKnIg4omkIE4rMSkgOgogICAgRnVuY3Rpb24uSW5qZWN0aXZlIGEg4oinIEZ1bmN0aW9uLkluamVjdGl2ZSBiIDo9IGJ5CiAgaGF2ZSBpbmogOiDiiIAge86zIDogVHlwZX0ge2MgOiBGaW4gTiDihpIgzrN9LCBTcGFjZWQgKE4rMS1yKSBjIOKGkiBGdW5jdGlvbi5JbmplY3RpdmUgYyA6PSBieQogICAgaW50cm8gzrMgYyBzcCBpIGogZQogICAgYnlfY2FzZXMgbHQgOiBpLnZhbCA8IGoudmFsCiAgICDCtyBoYXZlIDo9IHNwIGkgaiBsdCBlCiAgICAgIG9tZWdhCiAgICBieV9jYXNlcyBndCA6IGoudmFsIDwgaS52YWwKICAgIMK3IGhhdmUgOj0gc3AgaiBpIGd0IGUuc3ltbQogICAgICBvbWVnYQogICAgb21lZ2EKICBleGFjdCDin6hpbmogKHNwYWNpbmcgb2spLjEsIGluaiAoc3BhY2luZyBvaykuMuKfqQoKLy0hICMjIEhvdyBtYW55IHN0YXJ0cyBjYW4gc2hhcmUgb25lIHJlcG9ydD8gLS8KCi8tLSBBIHNvcnRlZCBsaXN0IG9mIHN0YXJ0cyB3aXRoIG9uZSByZXBvcnQgc3BhbnMgYXQgbGVhc3Qgb25lIGdhcCBwZXIgc3RlcC4gLS8KcHJpdmF0ZSB0aGVvcmVtIHNwYW5fYm91bmQge04gaCA6IE5hdH0ge86xIDogVHlwZX0ge2MgOiBGaW4gTiDihpIgzrF9CiAgICAoZ29vZCA6IFNwYWNlZCBoIGMpIChhIDogRmluIE4pICh4cyA6IExpc3QgKEZpbiBOKSkKICAgIChzb3J0ZWQgOiAoYSA6OiB4cykuUGFpcndpc2UgKMK3IDwgwrcpKSAoc2FtZSA6IOKIgCBpIOKIiCB4cywgYyBhID0gYyBpKSA6CiAgICDiiIMgeiDiiIggYSA6OiB4cywgYS52YWwgKyB4cy5sZW5ndGggKiBoIOKJpCB6LnZhbCA6PSBieQogIGluZHVjdGlvbiB4cyBnZW5lcmFsaXppbmcgYSB3aXRoCiAgfCBuaWwgPT4gZXhhY3Qg4p+oYSwgYnkgc2ltcCwgYnkgc2ltcOKfqQogIHwgY29ucyBiIGJzIGloID0+CiAgICBvYnRhaW4g4p+oYmVmb3JlLCByZXN04p+pIDo9IExpc3QucGFpcndpc2VfY29ucy5tcCBzb3J0ZWQKICAgIGhhdmUgZXEgOj0gc2FtZSBiIChieSBzaW1wKQogICAgaGF2ZSBhYiA6IGEudmFsIDwgYi52YWwgOj0gYmVmb3JlIGIgKGJ5IHNpbXApCiAgICBoYXZlIGdhcCA6PSAoZ29vZCBhIGIgYWIgZXEpLjEKICAgIG9idGFpbiDin6h6LCBoeiwgZGlzdOKfqSA6PSBpaCBiIHJlc3QgZnVuIGkgaGkgPT4KICAgICAgZXEuc3ltbS50cmFucyAoc2FtZSBpIChMaXN0Lm1lbV9jb25zX29mX21lbSBiIGhpKSkKICAgIHJlZmluZSDin6h6LCBMaXN0Lm1lbV9jb25zX29mX21lbSBhIGh6LCA/X+KfqQogICAgcncgW0xpc3QubGVuZ3RoX2NvbnMsIE5hdC5zdWNjX211bF0KICAgIG9tZWdhCgovLS0gVGhlIGNsb3NpbmcgZ2FwIGZyb20gdGhlIGxhc3Qgc3RhcnQgYmFjayB0byB0aGUgZmlyc3QgY291bnRzIHRvby4gLS8KcHJpdmF0ZSB0aGVvcmVtIG9uZV9yZXBvcnQge04gaCA6IE5hdH0ge86xIDogVHlwZX0ge2MgOiBGaW4gTiDihpIgzrF9CiAgICAoaHBvcyA6IDAgPCBoKSAoaE4gOiBoIOKJpCBOKSAoZ29vZCA6IFNwYWNlZCBoIGMpCiAgICAoeHMgOiBMaXN0IChGaW4gTikpIChzb3J0ZWQgOiB4cy5QYWlyd2lzZSAowrcgPCDCtykpCiAgICAodSA6IM6xKSAoc2FtZSA6IOKIgCBpIOKIiCB4cywgYyBpID0gdSkgOiB4cy5sZW5ndGgg4omkIE4gLyBoIDo9IGJ5CiAgYXBwbHkgKE5hdC5sZV9kaXZfaWZmX211bF9sZSBocG9zKS5tcHIKICBjYXNlcyB4cyB3aXRoCiAgfCBuaWwgPT4gc2ltcAogIHwgY29ucyBhIHRhaWwgPT4KICAgIGhhdmUgZXEgOiDiiIAgaSDiiIggdGFpbCwgYyBhID0gYyBpIDo9IGZ1biBpIGhpID0+CiAgICAgIChzYW1lIGEgKGJ5IHNpbXApKS50cmFucyAoc2FtZSBpIChMaXN0Lm1lbV9jb25zX29mX21lbSBhIGhpKSkuc3ltbQogICAgb2J0YWluIOKfqHosIGh6LCBkaXN04p+pIDo9IHNwYW5fYm91bmQgZ29vZCBhIHRhaWwgc29ydGVkIGVxCiAgICBydyBbTGlzdC5sZW5ndGhfY29ucywgTmF0LnN1Y2NfbXVsXQogICAgcmNhc2VzIExpc3QubWVtX2NvbnMubXAgaHogd2l0aCByZmwgfCBoegogICAgwrcgb21lZ2EKICAgIMK3IGhhdmUgYmVmb3JlIDogYS52YWwgPCB6LnZhbCA6PSAoTGlzdC5wYWlyd2lzZV9jb25zLm1wIHNvcnRlZCkuMSB6IGh6CiAgICAgIGhhdmUgY2xvc2luZyA6PSAoZ29vZCBhIHogYmVmb3JlIChlcSB6IGh6KSkuMgogICAgICBvbWVnYQoKLy0tIFJlbW92ZSBvbmUgcG9zc2libGUgcmVwb3J0IGF0IGEgdGltZSBhbmQgY2hhcmdlIGl0IGF0IG1vc3QgTiAvIGggc3RhcnRzLiAtLwpwcml2YXRlIHRoZW9yZW0gcmVwb3J0X2NhcGFjaXR5IHtOIGggbSA6IE5hdH0gKGhwb3MgOiAwIDwgaCkgKGhOIDogaCDiiaQgTikKICAgIChjIDogRmluIE4g4oaSIEZpbiBtKSAoZ29vZCA6IFNwYWNlZCBoIGMpCiAgICAodXMgOiBMaXN0IChGaW4gbSkpICh4cyA6IExpc3QgKEZpbiBOKSkgKHNvcnRlZCA6IHhzLlBhaXJ3aXNlICjCtyA8IMK3KSkKICAgIChjb3ZlcnMgOiDiiIAgaSDiiIggeHMsIGMgaSDiiIggdXMpIDogeHMubGVuZ3RoIOKJpCB1cy5sZW5ndGggKiAoTiAvIGgpIDo9IGJ5CiAgaW5kdWN0aW9uIHVzIGdlbmVyYWxpemluZyB4cyB3aXRoCiAgfCBuaWwgPT4KICAgIGNhc2VzIHhzIHdpdGgKICAgIHwgbmlsID0+IHNpbXAKICAgIHwgY29ucyBhIHRhaWwgPT4gZXhhY3QgKExpc3Qubm90X21lbV9uaWwgKGNvdmVycyBhIChieSBzaW1wKSkpLmVsaW0KICB8IGNvbnMgdSB1cyBpaCA9PgogICAgbGV0IHAgOj0gZnVuIGkgPT4gZGVjaWRlIChjIGkgPSB1KQogICAgaGF2ZSBwYXJ0IDo9IExpc3QubGVuZ3RoX2VxX2NvdW50UF9hZGRfY291bnRQIChsIDo9IHhzKSBwCiAgICBzaW1wIG9ubHkgW0xpc3QuY291bnRQX2VxX2xlbmd0aF9maWx0ZXJdIGF0IHBhcnQKICAgIGhhdmUgZmlyc3QgOj0gb25lX3JlcG9ydCBocG9zIGhOIGdvb2QgXyAoc29ydGVkLmZpbHRlciBwKSB1IGZ1biBpIGhpID0+CiAgICAgIG9mX2RlY2lkZV9lcV90cnVlIChMaXN0Lm1lbV9maWx0ZXIubXAgaGkpLjIKICAgIGhhdmUgcmVzdCA6PSBpaCBfIChzb3J0ZWQuZmlsdGVyIChmdW4gaSA9PiBkZWNpZGUgKMKscCBpID0gdHJ1ZSkpKSBmdW4gaSBoaSA9PiBieQogICAgICBvYnRhaW4g4p+obWVtLCBkaWZm4p+pIDo9IExpc3QubWVtX2ZpbHRlci5tcCBoaQogICAgICBoYXZlIG5lIDogYyBpIOKJoCB1IDo9IGJ5IHNpbXBhIFtwXSB1c2luZyBkaWZmCiAgICAgIGV4YWN0IChMaXN0Lm1lbV9jb25zLm1wIChjb3ZlcnMgaSBtZW0pKS5yZXNvbHZlX2xlZnQgbmUKICAgIHJ3IFtMaXN0Lmxlbmd0aF9jb25zLCBOYXQuc3VjY19tdWxdCiAgICBvbWVnYQoKdGhlb3JlbSBsb3dlcl9ib3VuZCB7TiBoIG0gOiBOYXR9IChocG9zIDogMCA8IGgpIChoTiA6IGgg4omkIE4pCiAgICAoYyA6IEZpbiBOIOKGkiBGaW4gbSkgKGdvb2QgOiBTcGFjZWQgaCBjKSA6IE4g4omkIG0gKiAoTiAvIGgpIDo9IGJ5CiAgc2ltcGEgb25seSBbTGlzdC5sZW5ndGhfZmluUmFuZ2VdIHVzaW5nCiAgICByZXBvcnRfY2FwYWNpdHkgaHBvcyBoTiBjIGdvb2QgKExpc3QuZmluUmFuZ2UgbSkgKExpc3QuZmluUmFuZ2UgTikKICAgICAgKExpc3QucGFpcndpc2VfbHRfZmluUmFuZ2UgTikgKGZ1biBpIF8gPT4gTGlzdC5tZW1fZmluUmFuZ2UgKGMgaSkpCgoKLy0hICMjIENvbnN0cnVjdCB0aGUgcmVwb3J0cyAtLwoKLy0tIFR3byBwb3NpdGlvbnMgaW4gb25lIGJ1Y2tldCBvZiB3aWR0aCBxIGFyZSBsZXNzIHRoYW4gcSBhcGFydC4gLS8KdGhlb3JlbSBzYW1lX2J1Y2tldCB7eCB5IHEgOiBOYXR9IChwb3MgOiAwIDwgcSkgKGUgOiB4IC8gcSA9IHkgLyBxKSA6CiAgICB4IDwgeSArIHEg4oinIHkgPCB4ICsgcSA6PSBieQogIGhhdmUgeGxvIDo9IE5hdC5kaXZfbXVsX2xlX3NlbGYgeCBxCiAgaGF2ZSB5bG8gOj0gTmF0LmRpdl9tdWxfbGVfc2VsZiB5IHEKICBoYXZlIHhoaSA6PSBOYXQubHRfZGl2X211bF9hZGQgKGEgOj0geCkgcG9zCiAgaGF2ZSB5aGkgOj0gTmF0Lmx0X2Rpdl9tdWxfYWRkIChhIDo9IHkpIHBvcwogIHJ3IFtlXSBhdCB4bG8geGhpCiAgb21lZ2EKCi8tLSBNb3ZlIGF0IGxlYXN0IHEgcGxhY2VzIGluIGVpdGhlciBkaXJlY3Rpb24gYW5kIHRoZSBidWNrZXQgbXVzdCBjaGFuZ2UuIC0vCnRoZW9yZW0gYnVja2V0X2NoYW5nZXMge04geCB6IHEgOiBOYXR9IChwb3MgOiAwIDwgcSkgKGxvIDogcSDiiaQgeikgKGhpIDogeitxIOKJpCBOKSA6CiAgICAoeCAlIE4pIC8gcSDiiaAgKCh4K3opICUgTikgLyBxIDo9IGJ5CiAgaW50cm8gZQogIHJ3IFvihpAgTmF0Lm1vZF9hZGRfbW9kXSBhdCBlCiAgaGF2ZSBoeCA6PSBOYXQubW9kX2x0IHggKHNob3cgMCA8IE4gYnkgb21lZ2EpCiAgaGF2ZSBiIDo9IHNhbWVfYnVja2V0IHBvcyBlCiAgYnlfY2FzZXMgbHQgOiB4ICUgTiArIHogPCBOCiAgwrcgcncgW05hdC5tb2RfZXFfb2ZfbHQgbHRdIGF0IGIKICAgIG9tZWdhCiAgwrcgcncgW05hdC5tb2RfZXFfc3ViX21vZCAoYnkgb21lZ2EgOiB4ICUgTiArIHog4omlIE4pLAogICAgICAgIE5hdC5tb2RfZXFfb2ZfbHQgKGJ5IG9tZWdhIDogeCAlIE4gKyB6IC0gTiA8IE4pXSBhdCBiCiAgICBvbWVnYQoKZGVmIGxhYmVsIChOIHEgaSA6IE5hdCkgOiBOYXQgOj0gKHEgKiBpICUgTikgLyBxCgp0aGVvcmVtIHNob3J0X2FyYyB7TiBoIHEgaSBkIDogTmF0fSAocG9zIDogMCA8IHEpIChmaXQgOiBxKmgg4omkIE4pCiAgICAoaGQgOiAwIDwgZCkgKHNtYWxsIDogZCA8IGgpIDogbGFiZWwgTiBxIGkg4omgIGxhYmVsIE4gcSAoaStkKSA6PSBieQogIHVuZm9sZCBsYWJlbAogIHJ3IFtOYXQubXVsX2FkZF0KICBhcHBseSBidWNrZXRfY2hhbmdlcyBwb3MKICDCtyBzaW1wYSB1c2luZyBOYXQubXVsX2xlX211bF9sZWZ0IHEgKHNob3cgMSDiiaQgZCBmcm9tIGhkKQogIMK3IHNpbXBhIFtOYXQubXVsX2FkZF0gdXNpbmcgTmF0LmxlX3RyYW5zIChOYXQubXVsX2xlX211bF9sZWZ0IHEgKHNob3cgZCsxIOKJpCBoIGZyb20gc21hbGwpKSBmaXQKCi8tLSBNdWx0aXBseSBieSBxIGFyb3VuZCB0aGUgY2lyY2xlLCB0aGVuIGdyb3VwIGNvbnNlY3V0aXZlIHJlc2lkdWVzIGJ5IHEuIC0vCnRoZW9yZW0gbGFiZWxfc3BhY2luZyB7TiBoIHEgOiBOYXR9IChwb3MgOiAwIDwgcSkgKGZpdCA6IHEqaCDiiaQgTikgOgogICAgU3BhY2VkIGggKGZ1biBpIDogRmluIE4gPT4gbGFiZWwgTiBxIGkudmFsKSA6PSBieQogIGludHJvIGkgaiBsdCBlCiAgY2hhbmdlIGxhYmVsIE4gcSBpLnZhbCA9IGxhYmVsIE4gcSBqLnZhbCBhdCBlCiAgY29uc3RydWN0b3IKICDCtyBhcHBseSBDbGFzc2ljYWwuYnlDb250cmFkaWN0aW9uCiAgICBpbnRybyBiYWQKICAgIGhhdmUgaGggOj0gc2hvcnRfYXJjIChpIDo9IGkudmFsKSAoZCA6PSBqLnZhbC1pLnZhbCkgcG9zIGZpdCAoYnkgb21lZ2EpIChieSBvbWVnYSkKICAgIHJ3IFtOYXQuYWRkX3N1Yl9vZl9sZSAoTmF0LmxlX29mX2x0IGx0KV0gYXQgaGgKICAgIGV4YWN0IGhoIGUKICDCtyBhcHBseSBDbGFzc2ljYWwuYnlDb250cmFkaWN0aW9uCiAgICBpbnRybyBiYWQKICAgIGhhdmUgaGggOj0gc2hvcnRfYXJjIChpIDo9IGoudmFsKSAoZCA6PSBOK2kudmFsLWoudmFsKSBwb3MgZml0IChieSBvbWVnYSkgKGJ5IG9tZWdhKQogICAgcncgW05hdC5hZGRfc3ViX29mX2xlIChzaG93IGoudmFsIOKJpCBOK2kudmFsIGJ5IG9tZWdhKSwgTmF0LmFkZF9jb21tIE5dIGF0IGhoCiAgICBhcHBseSBoaAogICAgcncgW+KGkCBlXQogICAgdW5mb2xkIGxhYmVsCiAgICBydyBbTmF0Lm11bF9hZGQsIE5hdC5hZGRfbXVsX21vZF9zZWxmX3JpZ2h0XQoKdGhlb3JlbSBsYWJlbF9maXRzIHtOIHEgbSA6IE5hdH0gKG5wb3MgOiAwIDwgTikgKHBvcyA6IDAgPCBxKSAoY2FwIDogTiDiiaQgbSpxKQogICAgKGkgOiBGaW4gTikgOiBsYWJlbCBOIHEgaS52YWwgPCBtIDo9CiAgKE5hdC5kaXZfbHRfaWZmX2x0X211bCBwb3MpLm1wciAoTmF0Lmx0X29mX2x0X29mX2xlIChOYXQubW9kX2x0IF8gbnBvcykgY2FwKQoKdGhlb3JlbSBidWlsZCB7TiByIHUgdiA6IE5hdH0gKGhyIDogMiDiiaQgcikgKGhuIDogciDiiaQgTikKICAgIChsZWZ0IDogTiDiiaQgdSAqIChOIC8gKE4rMS1yKSkpIChyaWdodCA6IE4g4omkIHYgKiAoTiAvIChOKzEtcikpKSA6CiAgICBDYW5SZXZpZXcgTiByIHUgdiA6PSBieQogIGxldCBxIDo9IE4gLyAoTisxLXIpCiAgaGF2ZSBucCA6IDAgPCBOIDo9IGJ5IG9tZWdhCiAgaGF2ZSBxcCA6IDAgPCBxIDo9IE5hdC5kaXZfcG9zIChieSBvbWVnYSkgKGJ5IG9tZWdhKQogIGhhdmUgc3AgOj0gbGFiZWxfc3BhY2luZyBxcCAoTmF0LmRpdl9tdWxfbGVfc2VsZiBOIChOKzEtcikpCiAgcmVmaW5lIOKfqGZ1biBpID0+IOKfqGxhYmVsIE4gcSBpLnZhbCwgbGFiZWxfZml0cyBucCBxcCBsZWZ0IGnin6ksCiAgICAgICAgICBmdW4gaiA9PiDin6hsYWJlbCBOIHEgai52YWwsIGxhYmVsX2ZpdHMgbnAgcXAgcmlnaHQgauKfqSwKICAgICAgICAgIGZ1biB4IHkgPT4gZGVjaWRlICh4LnZhbCA9IHkudmFsKSwgP1/in6kKICBleGFjdCBjb21wYXJlX3NwYWNlZCBzcAoKLy0hICMjIFRoZSBzaGFycCBhbnN3ZXIgLS8KCi8tLSBDZWlsaW5nIGZvcm0gb2YgdGhlIGV4YWN0IG1pbmltdW0gcGVyIHJldmlld2VyLiAtLwpkZWYgbWluaW11bSAoTiByIDogTmF0KSA6PSAoTi0xKSAvIChOIC8gKE4rMS1yKSkgKyAxCgp0aGVvcmVtIGVub3VnaF9sYWJlbHMge04gciBtIDogTmF0fSAoaHIgOiAyIOKJpCByKSAoaG4gOiByIOKJpCBOKSA6CiAgICBtaW5pbXVtIE4gciDiiaQgbSDihpQgTiDiiaQgbSAqIChOIC8gKE4rMS1yKSkgOj0gYnkKICBoYXZlIHFwIDogMCA8IE4gLyAoTisxLXIpIDo9IE5hdC5kaXZfcG9zIChieSBvbWVnYSkgKGJ5IG9tZWdhKQogIHVuZm9sZCBtaW5pbXVtCiAgcncgW+KGkCBOYXQubHRfaWZmX2FkZF9vbmVfbGUsIE5hdC5kaXZfbHRfaWZmX2x0X211bCBxcF0KICBvbWVnYQoKLy0tIERpZmZlcmVudCBtZXNzYWdlIGFscGhhYmV0cyBhcmUgYWxsb3dlZC4gTW9yZSByb29tIG9uIG9uZSBzaWRlIG5ldmVyCiAgICBjb21wZW5zYXRlcyBmb3IgYSBzaG9ydGFnZSBvbiB0aGUgb3RoZXIuIC0vCnRoZW9yZW0gcmV2aWV3X2lmZiB7TiByIHUgdiA6IE5hdH0gKGhyIDogMiDiiaQgcikgKGhuIDogciDiiaQgTikgOgogICAgQ2FuUmV2aWV3IE4gciB1IHYg4oaUIG1pbmltdW0gTiByIOKJpCB1IOKIpyBtaW5pbXVtIE4gciDiiaQgdiA6PSBieQogIHJ3IFtlbm91Z2hfbGFiZWxzIGhyIGhuLCBlbm91Z2hfbGFiZWxzIGhyIGhuXQogIGNvbnN0cnVjdG9yCiAgwrcgcmludHJvIOKfqGEsIGIsIGNoZWNrLCBva+KfqQogICAgZXhhY3Qg4p+obG93ZXJfYm91bmQgKGJ5IG9tZWdhKSAoYnkgb21lZ2EpIGEgKHNwYWNpbmcgb2spLjEsCiAgICAgICAgICAgbG93ZXJfYm91bmQgKGJ5IG9tZWdhKSAoYnkgb21lZ2EpIGIgKHNwYWNpbmcgb2spLjLin6kKICDCtyByaW50cm8g4p+obCwgc+KfqQogICAgZXhhY3QgYnVpbGQgaHIgaG4gbCBzCgovLS0gRXhhY3RseSB0aGUgcmluZyB0aHJlc2hvbGQgZnJvbSBUaGUgT3BlbiBEcmF3LCBub3cgZm9yIGEgZGlmZmVyZW50IHF1ZXN0aW9uLiAtLwp0aGVvcmVtIGZ1bGxfaWZmIHtOIHIgOiBOYXR9IChociA6IDIg4omkIHIpIChobiA6IHIg4omkIE4pIDoKICAgIG1pbmltdW0gTiByID0gTiDihpQgMipyIOKJpCBOKzEgOj0gYnkKICBoYXZlIGhwIDogMCA8IE4rMS1yIDo9IGJ5IG9tZWdhCiAgaGF2ZSBocSA6IDAgPCBOIC8gKE4rMS1yKSA6PSBOYXQuZGl2X3BvcyAoYnkgb21lZ2EpIGhwCiAgYnlfY2FzZXMgd2lkZSA6IDIqciDiiaQgTisxCiAgwrcgaGF2ZSBzbWFsbCA6IE4gLyAoTisxLXIpIDwgMiA6PSAoTmF0LmRpdl9sdF9pZmZfbHRfbXVsIGhwKS5tcHIgKGJ5IG9tZWdhKQogICAgaGF2ZSBvbmUgOiBOIC8gKE4rMS1yKSA9IDEgOj0gYnkgb21lZ2EKICAgIHVuZm9sZCBtaW5pbXVtCiAgICBydyBbb25lLE5hdC5kaXZfb25lXQogICAgb21lZ2EKICDCtyBoYXZlIHR3byA6IDIg4omkIE4gLyAoTisxLXIpIDo9IChOYXQubGVfZGl2X2lmZl9tdWxfbGUgaHApLm1wciAoYnkgb21lZ2EpCiAgICBoYXZlIGxlc3MgOiBtaW5pbXVtIE4gciDiiaQgTi0xIDo9IGJ5CiAgICAgIGFwcGx5IChlbm91Z2hfbGFiZWxzIGhyIGhuKS5tcHIKICAgICAgaGF2ZSA6PSBOYXQubXVsX2xlX211bF9sZWZ0IChOLTEpIHR3bwogICAgICBvbWVnYQogICAgb21lZ2EKCnRoZW9yZW0gZm91cl9uYW1lcyAodSB2IDogTmF0KSA6CiAgICBDYW5SZXZpZXcgNCAzIHUgdiDihpQgMiDiiaQgdSDiiKcgMiDiiaQgdiA6PSByZXZpZXdfaWZmIChieSBkZWNpZGUpIChieSBkZWNpZGUpCgp0aGVvcmVtIGZpdmVfbmFtZXMgKHUgdiA6IE5hdCkgOgogICAgQ2FuUmV2aWV3IDUgMyB1IHYg4oaUIDUg4omkIHUg4oinIDUg4omkIHYgOj0gcmV2aWV3X2lmZiAoYnkgZGVjaWRlKSAoYnkgZGVjaWRlKQoKLy0tIEEgbGVhZHMgQydzIGJsb2NrLiBBdCBmb3VyIG5hbWVzIGl0IHJlcGVhdHMgQSwgYXQgZml2ZSBpdCBzZWF0cyBBLEQsRS4KICAgIFRoZSBvbGQgdHdvLWxhYmVsIHJ1bGUgYWNjZXB0cyB0aGUgZml2ZS1uYW1lIHZpb2xhdGlvbi4gLS8KdGhlb3JlbSBvbGRfcnVsZV9mYWlscyA6CiAgICDCrCBQb3NzaWJsZSAzICgwIDogRmluIDQpIDIg4oinIFBvc3NpYmxlIDMgKDAgOiBGaW4gNSkgMiDiiKcKICAgICgwIDogRmluIDUpIOKJoCAyIOKIpyBsYWJlbCA0IDIgMCA9IGxhYmVsIDQgMiAyIOKIpyBsYWJlbCA1IDEgMCDiiaAgbGFiZWwgNSAxIDIgOj0gYnkKICB1bmZvbGQgUG9zc2libGUgc3RlcHMgbGFiZWwKICBkZWNpZGUKCi8tISAjIyBXaGF0IGRpZCB0aGUgY2hlY2tlciBzZWU/IC0vCgovLS0gQSB0cnVzdGVkIG9ic2VydmVyIHdobyBzZWVzIGJvdGggcGFydHMgY2FuIHNlbmQgYSBzaW5nbGUgdmVyZGljdC4KICAgIEF0IGZpdmUgbmFtZXMgb25lIGNvbnN0YW50IG1lc3NhZ2UgY2Fubm90IGFuc3dlciB0aGUgc2FtZSBxdWVzdGlvbi4gLS8KZGVmIEpvaW50IHtOIDogTmF0fSB7zrEgOiBUeXBlfSAociA6IE5hdCkgKHJlcG9ydCA6IEZpbiBOIOKGkiBGaW4gTiDihpIgzrEpCiAgICAocmVhZCA6IM6xIOKGkiBCb29sKSA6IFByb3AgOj0KICDiiIAgaSBqLCBQb3NzaWJsZSByIGkgaiDihpIgKHJlYWQgKHJlcG9ydCBpIGopID0gdHJ1ZSDihpQgaSA9IGopCgp0aGVvcmVtIG9uZV92ZXJkaWN0IChOIHIgOiBOYXQpIDoKICAgIEpvaW50IChOIDo9IE4pIHIgKGZ1biBpIGogPT4gZGVjaWRlIChpID0gaikpIGlkIDo9IGJ5CiAgaW50cm8gaSBqIF8KICBzaW1wCgp0aGVvcmVtIG5vX2NvbnN0YW50IChhIDogVW5pdCDihpIgQm9vbCkgOgogICAgwqwgSm9pbnQgKE4gOj0gNSkgMyAoZnVuIF8gXyA9PiAoKSkgYSA6PSBieQogIGludHJvIG9rCiAgaGF2ZSBwIDo9IChvayAwIDAgKE9yLmlubCByZmwpKS5tcHIgcmZsCiAgZXhhY3Qgb2xkX3J1bGVfZmFpbHMuMi4yLjEgKChvayAwIDIgb2xkX3J1bGVfZmFpbHMuMi4xKS5tcCBwKQoKLy0tIEEgcmVwb3J0IGlzIHN1ZmZpY2llbnQgZXhhY3RseSB3aGVuIG5vIHR3byBhbGxvd2VkIG9ic2VydmF0aW9ucyB3aXRoCiAgICBkaWZmZXJlbnQgY29tcGxpYW5jZSBhbnN3ZXJzIGNhbiBnaXZlIHRoZSBzYW1lIHJlcG9ydC4gRXhpc3RlbmNlIGhlcmUKICAgIGlzIG1hdGhlbWF0aWNhbC4gVGhlIGNvbnN0cnVjdGl2ZSByaW5nIGNoZWNrZXIgYWJvdmUgb25seSB1c2VzIGVxdWFsaXR5LiAtLwp0aGVvcmVtIGpvaW50X2lmZiB7TiByIDogTmF0fSB7zrEgOiBUeXBlfSAocmVwb3J0IDogRmluIE4g4oaSIEZpbiBOIOKGkiDOsSkgOgogICAgKOKIgyByZWFkLCBKb2ludCByIHJlcG9ydCByZWFkKSDihpQKICAgIOKIgCBpIGosIFBvc3NpYmxlIHIgaSBqIOKGkiDiiIAgayBsLCBQb3NzaWJsZSByIGsgbCDihpIKICAgICAgcmVwb3J0IGkgaiA9IHJlcG9ydCBrIGwg4oaSIChpID0gaiDihpQgayA9IGwpIDo9IGJ5CiAgY29uc3RydWN0b3IKICDCtyByaW50cm8g4p+ocmVhZCwgb2vin6kgaSBqIGlqIGsgbCBrbCBlcQogICAgcncgW+KGkCBvayBpIGogaWosIOKGkCBvayBrIGwga2wsIGVxXQogIMK3IGludHJvIHNlcAogICAgY2xhc3NpY2FsCiAgICByZWZpbmUg4p+oZnVuIHogPT4gZGVjaWRlICjiiIMgaywgcmVwb3J0IGsgayA9IHopLCA/X+KfqQogICAgaW50cm8gaSBqIGlqCiAgICBydyBbZGVjaWRlX2VxX3RydWVfZXFdCiAgICBjb25zdHJ1Y3RvcgogICAgwrcgcmludHJvIOKfqGssIGjin6kKICAgICAgZXhhY3QgKHNlcCBrIGsgKE9yLmlubCByZmwpIGkgaiBpaiBoKS5tcCByZmwKICAgIMK3IHJpbnRybyByZmwKICAgICAgZXhhY3Qg4p+oaSwgcmZs4p+pCgovLS0gVHdvIGluZGVwZW5kZW50IG9ic2VydmVycyBjYW4gYWxzbyBjaGVjayBhZGphY2VudCBsaW5rcyBvZiBhIHRyaXBsZS4KICAgIElmIHRoZXkgZ2VudWluZWx5IHNlZSB0aGUgc2FtZSBtaWRkbGUgc2VhdCwgb25lIGJpdCBmcm9tIGVhY2ggc3VmZmljZXMuCiAgICBUaGUgb2JzZXJ2ZXJzIGhlcmUgZWFjaCBzZWUgdHdvIHBsYWNlcy4gVGhpcyBjaGFuZ2VzIHRoZWlyIGlucHV0cy4gLS8KdGhlb3JlbSB0d29fbGlua3Mge86xIDogVHlwZX0gW0RlY2lkYWJsZUVxIM6xXSAobmV4dCA6IM6xIOKGkiDOsSkgKGEgYiBjIDogzrEpIDoKICAgIChkZWNpZGUgKG5leHQgYSA9IGIpICYmIGRlY2lkZSAobmV4dCBiID0gYykpID0gdHJ1ZSDihpQKICAgICAgbmV4dCBhID0gYiDiiKcgbmV4dCBiID0gYyA6PSBieSBzaW1wCgovLS0gV2l0aG91dCB0aGUgY29tbW9uIG1pZGRsZSwgQeKGkkIgYW5kIETihpJFIGJvdGggcGFzcyBvbiBhIGZpdmUtbmFtZSByaW5nLgogICAgVGhvc2UgdHdvIG9ic2VydmF0aW9ucyBjYW5ub3QgZGVzY3JpYmUgb25lIHRocmVlLXBlcnNvbiBjaGFpbi4gLS8KdGhlb3JlbSB0d29fcm9vbXMgOgogICAgbGV0IG5leHQgOj0gZnVuIG4gOiBOYXQgPT4gKG4rMSkgJSA1CiAgICBuZXh0IDAgPSAxIOKIpyBuZXh0IDMgPSA0IOKIpyDCrCDiiIMgYiwgbmV4dCAwID0gYiDiiKcgbmV4dCBiID0gNCA6PSBieQogIGRzaW1wCiAgb21lZ2EKCi8tISAjIyBDYW4gYSBwdWJsaWMgdm90ZSBhdXRoZW50aWNhdGUgaXRzIG93biBkcmF3PyAtLwoKLy0tIEF0IGZpdmUgbmFtZXMgd2UgY2FuIHNob3cgdGhlIHB1YmxpYyBldmVuIHRoZSBlbnRpcmUgc2V0IG9mIHBhcnRpY2lwYW50cy4KICAgIFRoZSBsZWFkZXIgdm90ZXMgYWdhaW5zdCB0aGUgdHJ1dGgsIEIncyByZXBseSBpcyBjb3ZlcmVkLCBhbmQgYW55IG90aGVyCiAgICBmb2xsb3dlciB2b3RlcyB0aGUgdHJ1dGguIEhlcmUgaiBkZW5vdGVzIHRoZSBwZXJzb24ganVzdCBiZWZvcmUgdGhlIGJsb2NrLiAtLwpkZWYgc2VhdGVkIChpIGogeCA6IEZpbiA1KSA6IEJvb2wgOj0KICBkZWNpZGUgKHggPSBpIOKIqCBzdGVwcyBqIHggPSAxIOKIqCBzdGVwcyBqIHggPSAyKQoKZGVmIGJvYXJkIChpIGogOiBGaW4gNSkgKHRydXRoIDogQm9vbCkgKHggOiBGaW4gNSkgOiBPcHRpb24gQm9vbCA6PQogIGlmICFzZWF0ZWQgaSBqIHggfHwgeC52YWwgPT0gMSB0aGVuIG5vbmUKICBlbHNlIHNvbWUgKGlmIHggPT0gaSB0aGVuICF0cnV0aCBlbHNlIHRydXRoKQoKLy0tIEEgbGVhZHMgQixDIGxlZ2FsbHkuIEMgbGVhZHMgQSxCIGlsbGVnYWxseS4gQm90aCBzZWxlY3QgdGhlIHNhbWUgcGVvcGxlCiAgICBhbmQgbGVhdmUgdGhlIHNhbWUgdm90ZXMuIFRoZSBjb21tb24gdHJ1dGggY2FuIGV2ZW4gYmUgb3Bwb3NpdGUuIC0vCnRoZW9yZW0gc2FtZV9yb2xsIDoKICAgIFBvc3NpYmxlIDMgKDAgOiBGaW4gNSkgMCDiiKcgUG9zc2libGUgMyAoMiA6IEZpbiA1KSA0IOKIpwogICAgKDIgOiBGaW4gNSkg4omgIDQg4oinIHNlYXRlZCAwIDAgPSBzZWF0ZWQgMiA0IOKIpwogICAgYm9hcmQgMCAwIHRydWUgPSBib2FyZCAyIDQgZmFsc2Ug4oinCiAgICBib2FyZCAwIDAgdHJ1ZSAwID0gc29tZSBmYWxzZSDiiKcgYm9hcmQgMCAwIHRydWUgMiA9IHNvbWUgdHJ1ZSA6PSBieQogIHJlZmluZSDin6hPci5pbmwgcmZsLCBPci5pbnIgP18sIGJ5IGRlY2lkZSwgP18sID9fLCBieSBkZWNpZGUsIGJ5IGRlY2lkZeKfqQogIMK3IGRlY2lkZQogIMK3IGZ1bmV4dCB4CiAgICBleGFjdCAoYnkgZGVjaWRlIDog4oiAIHksIHNlYXRlZCAwIDAgeSA9IHNlYXRlZCAyIDQgeSkgeAogIMK3IGZ1bmV4dCB4CiAgICBleGFjdCAoYnkgZGVjaWRlIDog4oiAIHksIGJvYXJkIDAgMCB0cnVlIHkgPSBib2FyZCAyIDQgZmFsc2UgeSkgeAoKLy0tIEV2ZW4gYW4gYXJiaXRyYXJpbHkgbG9uZyBleHRyYSBzdG9yeSBjYW5ub3QgaGVscCBpZiBlaXRoZXIgd29ybGQgaXMKICAgIGFsbG93ZWQgdG8gb2ZmZXIgdGhlIHZlcnkgc2FtZSBzdG9yeS4gQSByZWFsIGF1ZGl0IG5lZWRzIHNvbWUgb2JzZXJ2YXRpb24KICAgIHRoYXQgaXMgdGllZCB0byB0aGUgZXZlbnQuIC0vCnRoZW9yZW0gdW5ib3VuZF9zdG9yeSB7zrEgOiBUeXBlfSAoYWNjZXB0IDogKEZpbiA1IOKGkiBCb29sKSDihpIgKEZpbiA1IOKGkiBPcHRpb24gQm9vbCkg4oaSIM6xIOKGkiBCb29sKQogICAgKGNhblBhc3MgOiDiiIMgbXNnLCBhY2NlcHQgKHNlYXRlZCAwIDApIChib2FyZCAwIDAgdHJ1ZSkgbXNnID0gdHJ1ZSkgOgogICAg4oiDIG1zZywgYWNjZXB0IChzZWF0ZWQgMiA0KSAoYm9hcmQgMiA0IGZhbHNlKSBtc2cgPSB0cnVlIDo9IGJ5CiAgb2J0YWluIOKfqF8sIF8sIF8sIG5hbWVzLCB2b3RlcywgX+KfqSA6PSBzYW1lX3JvbGwKICBydyBb4oaQIG5hbWVzLCDihpAgdm90ZXNdCiAgZXhhY3QgY2FuUGFzcwoKZW5kIEJsaW5kUmV2aWV3Cg==" download="BlindReview.lean">BlindReview.lean</a> · <a href="data:application/octet-stream;base64,TGVhbiAodmVyc2lvbiA0LjM3LjAtcmMxLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCAwYjc3ZTEyOTUyYWQzOTA3N2Q4MGQ4YmQ2YjY2ZDYwMWYyMjVjMzIxLCBSZWxlYXNlKQpCbGluZFJldmlldy5sZWFuIFNIQS0yNTYgZTZlNTU2YjVhZDY0MTk0ZGFjOWVkNmY1NmFmZWIxMWU1MmZlYWQ5ODZlZThkNTQ0M2YzYmI2NDMyZDNjYWFiZgpDb21waWxlZCBhbmQgaW1wb3J0ZWQgMSBMZWFuIG1vZHVsZShzKSB3aXRoIHdhcm5pbmdzIGFzIGVycm9ycy4KQ2hlY2tlZCAyNCBuYW1lZCBwdWJsaWMgdGhlb3JlbXMuCgpCbGluZFJldmlldy5sZWFuICAyNCBuYW1lZCBwdWJsaWMgdGhlb3JlbXMKICA1MSAgQmxpbmRSZXZpZXcuc2VwYXJhdGUKICA2OCAgQmxpbmRSZXZpZXcuc3BhY2luZwogIDkwICBCbGluZFJldmlldy5jb21wYXJlX3NwYWNlZAogMTA3ICBCbGluZFJldmlldy5wdWJsaWNfbmFtZXMKIDE4MyAgQmxpbmRSZXZpZXcubG93ZXJfYm91bmQKIDE5MyAgQmxpbmRSZXZpZXcuc2FtZV9idWNrZXQKIDIwMyAgQmxpbmRSZXZpZXcuYnVja2V0X2NoYW5nZXMKIDIxOCAgQmxpbmRSZXZpZXcuc2hvcnRfYXJjCiAyMjcgIEJsaW5kUmV2aWV3LmxhYmVsX3NwYWNpbmcKIDI0NiAgQmxpbmRSZXZpZXcubGFiZWxfZml0cwogMjUwICBCbGluZFJldmlldy5idWlsZAogMjY3ICBCbGluZFJldmlldy5lbm91Z2hfbGFiZWxzCiAyNzYgIEJsaW5kUmV2aWV3LnJldmlld19pZmYKIDI4NyAgQmxpbmRSZXZpZXcuZnVsbF9pZmYKIDMwNCAgQmxpbmRSZXZpZXcuZm91cl9uYW1lcwogMzA3ICBCbGluZFJldmlldy5maXZlX25hbWVzCiAzMTIgIEJsaW5kUmV2aWV3Lm9sZF9ydWxlX2ZhaWxzCiAzMjYgIEJsaW5kUmV2aWV3Lm9uZV92ZXJkaWN0CiAzMzEgIEJsaW5kUmV2aWV3Lm5vX2NvbnN0YW50CiAzNDAgIEJsaW5kUmV2aWV3LmpvaW50X2lmZgogMzYxICBCbGluZFJldmlldy50d29fbGlua3MKIDM2NyAgQmxpbmRSZXZpZXcudHdvX3Jvb21zCiAzODcgIEJsaW5kUmV2aWV3LnNhbWVfcm9sbAogNDAyICBCbGluZFJldmlldy51bmJvdW5kX3N0b3J5CgojcHJpbnQgYXhpb21zCidCbGluZFJldmlldy5zZXBhcmF0ZScgZG9lcyBub3QgZGVwZW5kIG9uIGFueSBheGlvbXMKJ0JsaW5kUmV2aWV3LnNwYWNpbmcnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LmNvbXBhcmVfc3BhY2VkJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5wdWJsaWNfbmFtZXMnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3Lmxvd2VyX2JvdW5kJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5zYW1lX2J1Y2tldCcgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBDbGFzc2ljYWwuY2hvaWNlLCBRdW90LnNvdW5kXQonQmxpbmRSZXZpZXcuYnVja2V0X2NoYW5nZXMnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LnNob3J0X2FyYycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBDbGFzc2ljYWwuY2hvaWNlLCBRdW90LnNvdW5kXQonQmxpbmRSZXZpZXcubGFiZWxfc3BhY2luZycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0LCBDbGFzc2ljYWwuY2hvaWNlLCBRdW90LnNvdW5kXQonQmxpbmRSZXZpZXcubGFiZWxfZml0cycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQonQmxpbmRSZXZpZXcuYnVpbGQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LmVub3VnaF9sYWJlbHMnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LnJldmlld19pZmYnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LmZ1bGxfaWZmJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5mb3VyX25hbWVzJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5maXZlX25hbWVzJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5vbGRfcnVsZV9mYWlscycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQonQmxpbmRSZXZpZXcub25lX3ZlcmRpY3QnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0KJ0JsaW5kUmV2aWV3Lm5vX2NvbnN0YW50JyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHRdCidCbGluZFJldmlldy5qb2ludF9pZmYnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LnR3b19saW5rcycgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQonQmxpbmRSZXZpZXcudHdvX3Jvb21zJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdCidCbGluZFJldmlldy5zYW1lX3JvbGwnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KJ0JsaW5kUmV2aWV3LnVuYm91bmRfc3RvcnknIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF0KU2hhcmVkIGV4cG9ydCBTSEEtMjU2IDVjNGMyY2FjZTIxNDg2MjEwMTNlZTBiYmM3NDQ2MTRmZjBmYjNhZTFkNzQ4NzYzN2VkODY0ZTMxYTBkNDFhY2UKTGVhbiBkZWZhdWx0IGtlcm5lbCBhY2NlcHRzIHRoZSBzb2x1dGlvbgpsZWFuNGxlYW4gYWNjZXB0ZWQgdGhlIHNhbWUgZXhwb3J0IGluY2x1ZGluZyBhbGwgMjQgbmFtZWQgdGhlb3JlbXMuCg==" download="Verification.txt">Verification.txt</a> · <a href="data:application/octet-stream;base64,bGVhbnByb3Zlci9sZWFuNDp2NC4zNy4wLXJjMQo=" download="lean-toolchain">lean-toolchain</a> · <a href="data:application/octet-stream;base64,IiIiVmVyaWZ5IFRoZSBCbGluZCBSZXZpZXcgd2l0aCBMZWFuIDQuMzcuMC1yYzEgYW5kIFB5dGhvbiAzLjEwIG9yIGxhdGVyLiIiIgppbXBvcnQgYXJncGFyc2UKZnJvbSBoYXNobGliIGltcG9ydCBzaGEyNTYKaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgcmUKaW1wb3J0IHNodXRpbAppbXBvcnQgc3VicHJvY2VzcwppbXBvcnQgdGVtcGZpbGUKCkhFUkUgPSBQYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50CkZMQUdTID0gKCdsZWFuJywgJy1qMScsICctRHdhcm5pbmdBc0Vycm9yPXRydWUnKQpBTExPV0VEID0geydwcm9wZXh0JywgJ0NsYXNzaWNhbC5jaG9pY2UnLCAnUXVvdC5zb3VuZCd9CgojIEFzayBMZWFuIGZvciB0aGUgbW9kdWxlIGFuZCBzb3VyY2UgcG9zaXRpb24gb2YgZWFjaCBwdWJsaWMgdGhlb3JlbS4KIyBDb21waWxlci1nZW5lcmF0ZWQgZXF1YXRpb25zIHdpdGhvdXQgYSBkZWNsYXJhdGlvbiByYW5nZSBhcmUgZXhjbHVkZWQuCkNBVEFMT0cgPSAiIiIKb3BlbiBMZWFuCnJ1bl9jbWQgZG8KICBsZXQgZW52IOKGkCBnZXRFbnYKICBmb3IgbSBpbiBbTU9EVUxFU10gZG8KICAgIGxldCBzb21lIGkgOj0gZW52LmdldE1vZHVsZUlkeD8gbSB8IHRocm93RXJyb3IgIm1pc3NpbmcgbW9kdWxlIgogICAgZm9yIGRlY2wgaW4gZW52LmhlYWRlci5tb2R1bGVEYXRhW2kudG9OYXRdIS5jb25zdGFudHMgZG8KICAgICAgbGV0IC50aG1JbmZvIHRobSA6PSBkZWNsIHwgY29udGludWUKICAgICAgaWYgaXNQcml2YXRlTmFtZSB0aG0ubmFtZSB0aGVuIGNvbnRpbnVlCiAgICAgIGxldCBzb21lIHIg4oaQIGZpbmREZWNsYXJhdGlvblJhbmdlcz8gdGhtLm5hbWUgfCBjb250aW51ZQogICAgICBJTy5wcmludGxuIHMhInttfSB7ci5zZWxlY3Rpb25SYW5nZS5wb3MubGluZX0ge3RobS5uYW1lfSIKIiIiCgoKZGVmIHJ1bihyb290LCAqY21kLCBvdXRwdXQ9Tm9uZSk6CiAgICBwID0gc3VicHJvY2Vzcy5ydW4oY21kLCBjd2Q9cm9vdCwgZW52PWRpY3Qob3MuZW52aXJvbiwgTEVBTl9QQVRIPXN0cihyb290KSksCiAgICAgICAgICAgICAgICAgICAgICAgc3Rkb3V0PW91dHB1dCBvciBzdWJwcm9jZXNzLlBJUEUsIHN0ZGVycj1zdWJwcm9jZXNzLlBJUEUpCiAgICB0ZXh0ID0gKHAuc3Rkb3V0IG9yIGInJykuZGVjb2RlKCd1dGYtOCcpCiAgICBpZiBwLnJldHVybmNvZGUgb3IgcC5zdGRlcnIgb3IgJ3NvcnJ5QXgnIGluIHRleHQ6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKGYie2NtZFswXX0gZmFpbGVkXG57dGV4dFstMTgwMDpdfVxue3Auc3RkZXJyLmRlY29kZSgpWy0xMDAwOl19IikKICAgIHJldHVybiB0ZXh0CgoKZGVmIGNoZWNrX2V4cG9ydChyb290LCBuYW1lcyk6CiAgICB0YXJnZXQgPSByb290IC8gJ3Byb29mLm5kanNvbicKICAgIHdpdGggdGFyZ2V0Lm9wZW4oJ3diJykgYXMgc3RyZWFtOgogICAgICAgIHJ1bihyb290LCAnbGVhbmV4cG9ydCcsICdCbGluZEF1ZGl0JywgJy0tJywgKm5hbWVzLCBvdXRwdXQ9c3RyZWFtKQogICAgZGlnZXN0ID0gc2hhMjU2KHRhcmdldC5yZWFkX2J5dGVzKCkpLmhleGRpZ2VzdCgpCiAgICBwcmludCgnU2hhcmVkIGV4cG9ydCBTSEEtMjU2JywgZGlnZXN0LCBmbHVzaD1UcnVlKQogICAgZmlyc3QgPSBydW4ocm9vdCwgJ2xlYW5jaGVja2VyJywgJy0tZnJvbS1leHBvcnQnLCB0YXJnZXQubmFtZSkKICAgIGlmICdMZWFuIGRlZmF1bHQga2VybmVsIGFjY2VwdHMnIG5vdCBpbiBmaXJzdDoKICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ1VuZXhwZWN0ZWQga2VybmVsIG91dHB1dCcpCiAgICBwcmludChmaXJzdC5zdHJpcCgpLCBmbHVzaD1UcnVlKQogICAgc2Vjb25kID0gcnVuKHJvb3QsICdsZWFuNGxlYW4nLCAnLXYnLCAnLS1pbXBvcnQnLCB0YXJnZXQubmFtZSkKICAgIHNlZW4gPSB7cy5zcGxpdCgnYWRkaW5nIHRobURlY2wgJywgMSlbMV0uc3BsaXQoKVswXQogICAgICAgICAgICBmb3IgcyBpbiBzZWNvbmQuc3BsaXRsaW5lcygpIGlmICdhZGRpbmcgdGhtRGVjbCAnIGluIHN9CiAgICBtaXNzaW5nID0gc2V0KG5hbWVzKSAtIHNlZW4KICAgIGlmIG1pc3Npbmcgb3IgZGlnZXN0ICE9IHNoYTI1Nih0YXJnZXQucmVhZF9ieXRlcygpKS5oZXhkaWdlc3QoKToKICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoZidTZWNvbmQgcmVhZGVyIG1pc21hdGNoLiBNaXNzaW5nIHtzb3J0ZWQobWlzc2luZyl9JykKICAgIHByaW50KGYnbGVhbjRsZWFuIGFjY2VwdGVkIHRoZSBzYW1lIGV4cG9ydCBpbmNsdWRpbmcgYWxsIHtsZW4obmFtZXMpfSBuYW1lZCB0aGVvcmVtcy4nKQoKCmRlZiB2ZXJpZnkocm9vdCwgZHVhbCk6CiAgICBwaW4gPSByb290IC8gJ2xlYW4tdG9vbGNoYWluJwogICAgc2h1dGlsLmNvcHlmaWxlKEhFUkUgLyBwaW4ubmFtZSwgcGluKQogICAgdmVyc2lvbiA9IHJ1bihyb290LCAnbGVhbicsICctLXZlcnNpb24nKS5zdHJpcCgpCiAgICBwcmludCh2ZXJzaW9uLCBmbHVzaD1UcnVlKQogICAgZXhwZWN0ZWQgPSBwaW4ucmVhZF90ZXh0KCkuc3RyaXAoKS5yZW1vdmVwcmVmaXgoJ2xlYW5wcm92ZXIvbGVhbjQ6dicpCiAgICBpZiBub3QgdmVyc2lvbi5zdGFydHN3aXRoKGYnTGVhbiAodmVyc2lvbiB7ZXhwZWN0ZWR9LCcpOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcignVXNlIHRoZSBzdXBwbGllZCBsZWFuLXRvb2xjaGFpbi4nKQogICAgcGFydHMgPSB7fQogICAgc291cmNlcyA9IFtIRVJFIC8gJ0JsaW5kUmV2aWV3LmxlYW4nXQogICAgZm9yIHNyYyBpbiBzb3VyY2VzOgogICAgICAgIHBhdGggPSByb290IC8gc3JjLm5hbWUKICAgICAgICBzaHV0aWwuY29weWZpbGUoc3JjLCBwYXRoKQogICAgICAgIHBhcnRzW3BhdGguc3RlbV0gPSBbXQogICAgICAgIHByaW50KHBhdGgubmFtZSwgJ1NIQS0yNTYnLCBzaGEyNTYocGF0aC5yZWFkX2J5dGVzKCkpLmhleGRpZ2VzdCgpLCBmbHVzaD1UcnVlKQogICAgICAgIHJ1bihyb290LCAqRkxBR1MsICctbycsIHBhdGguc3RlbSArICcub2xlYW4nLCBwYXRoLm5hbWUpCiAgICBpZiBub3QgcGFydHMgb3IgeydCbGluZEF1ZGl0JywgJ0JsaW5kSW52ZW50b3J5J30gJiBwYXJ0cy5rZXlzKCk6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCdNaXNzaW5nIHNvdXJjZXMgb3IgcmVzZXJ2ZWQgbW9kdWxlIG5hbWUnKQogICAgaW1wb3J0cyA9ICcnLmpvaW4oZidpbXBvcnQge219XG4nIGZvciBtIGluIHBhcnRzKQogICAgY2F0YWxvZyA9IENBVEFMT0cucmVwbGFjZSgnTU9EVUxFUycsICcsICcuam9pbignYCcgKyBtIGZvciBtIGluIHBhcnRzKSkKICAgIChyb290IC8gJ0JsaW5kSW52ZW50b3J5LmxlYW4nKS53cml0ZV90ZXh0KCdpbXBvcnQgTGVhblxuJyArIGltcG9ydHMgKyBjYXRhbG9nLCBlbmNvZGluZz0ndXRmLTgnKQogICAgZm9yIGxpbmUgaW4gcnVuKHJvb3QsICpGTEFHUywgJ0JsaW5kSW52ZW50b3J5LmxlYW4nKS5zcGxpdGxpbmVzKCk6CiAgICAgICAgbW9kdWxlLCBudW1iZXIsIG5hbWUgPSBsaW5lLnNwbGl0KG1heHNwbGl0PTIpCiAgICAgICAgcGFydHNbbW9kdWxlXS5hcHBlbmQoKGludChudW1iZXIpLCBuYW1lKSkKICAgIG5hbWVzID0gW25hbWUgZm9yIGl0ZW1zIGluIHBhcnRzLnZhbHVlcygpIGZvciBfLCBuYW1lIGluIHNvcnRlZChpdGVtcyldCiAgICBpZiBub3QgbmFtZXMgb3IgbGVuKHNldChuYW1lcykpICE9IGxlbihuYW1lcyk6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCdFbXB0eSBvciBkdXBsaWNhdGUgdGhlb3JlbSBpbnZlbnRvcnknKQogICAgYXVkaXQgPSBpbXBvcnRzICsgJycuam9pbihmJyNwcmludCBheGlvbXMge259XG4nIGZvciBuIGluIG5hbWVzKQogICAgKHJvb3QgLyAnQmxpbmRBdWRpdC5sZWFuJykud3JpdGVfdGV4dChhdWRpdCwgZW5jb2Rpbmc9J3V0Zi04JykKICAgIHJlcG9ydCA9IHJ1bihyb290LCAqRkxBR1MsICctbycsICdCbGluZEF1ZGl0Lm9sZWFuJywgJ0JsaW5kQXVkaXQubGVhbicpCiAgICBzZWVuID0gc2V0KCkKICAgIGZvciBsaW5lIGluIHJlcG9ydC5zcGxpdGxpbmVzKCk6CiAgICAgICAgbWF0Y2ggPSByZS5mdWxsbWF0Y2goCiAgICAgICAgICAgIHIiJyguKyknICg/OmRvZXMgbm90IGRlcGVuZCBvbiBhbnkgYXhpb21zfGRlcGVuZHMgb24gYXhpb21zOiBcWyhbXl1dKylcXSkiLCBsaW5lKQogICAgICAgIGlmIG5vdCBtYXRjaCBvciBtYXRjaFsxXSBpbiBzZWVuIG9yIChtYXRjaFsyXSBhbmQgc2V0KG1hdGNoWzJdLnNwbGl0KCcsICcpKSAtIEFMTE9XRUQpOgogICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ1VuZXhwZWN0ZWQgYXhpb20gcmVwb3J0OiAnICsgbGluZSkKICAgICAgICBzZWVuLmFkZChtYXRjaFsxXSkKICAgIGlmIHNlZW4gIT0gc2V0KG5hbWVzKToKICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ0F4aW9tIHJlcG9ydCBhbmQgdGhlb3JlbSBpbnZlbnRvcnkgZGlzYWdyZWUnKQogICAgcHJpbnQoZidDb21waWxlZCBhbmQgaW1wb3J0ZWQge2xlbihzb3VyY2VzKX0gTGVhbiBtb2R1bGUocykgd2l0aCB3YXJuaW5ncyBhcyBlcnJvcnMuJykKICAgIHByaW50KGYnQ2hlY2tlZCB7bGVuKG5hbWVzKX0gbmFtZWQgcHVibGljIHRoZW9yZW1zLicpCiAgICBmb3IgbW9kdWxlLCBpdGVtcyBpbiBwYXJ0cy5pdGVtcygpOgogICAgICAgIHByaW50KGYnXG57bW9kdWxlfS5sZWFuICB7bGVuKGl0ZW1zKX0gbmFtZWQgcHVibGljIHRoZW9yZW1zJykKICAgICAgICBmb3IgbnVtYmVyLCBuYW1lIGluIHNvcnRlZChpdGVtcyk6CiAgICAgICAgICAgIHByaW50KGYne251bWJlcjo0fSAge25hbWV9JykKICAgIHByaW50KCdcbiNwcmludCBheGlvbXMnKQogICAgcHJpbnQocmVwb3J0LnN0cmlwKCksIGZsdXNoPVRydWUpCiAgICBpZiBkdWFsOgogICAgICAgIGNoZWNrX2V4cG9ydChyb290LCBuYW1lcykKCgppZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249X19kb2NfXykKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoJy0tZHVhbCcsIGFjdGlvbj0nc3RvcmVfdHJ1ZScsIGhlbHA9J1J1biBsZWFuZXhwb3J0LCBsZWFuY2hlY2tlciBhbmQgbGVhbjRsZWFuLicpCiAgICBvcHRpb25zID0gcGFyc2VyLnBhcnNlX2FyZ3MoKQogICAgd2l0aCB0ZW1wZmlsZS5UZW1wb3JhcnlEaXJlY3RvcnkoKSBhcyB0bXA6CiAgICAgICAgdmVyaWZ5KFBhdGgodG1wKSwgb3B0aW9ucy5kdWFsKQo=" download="verify.py">verify.py</a> · <a href="data:application/octet-stream;base64,IiIiQ2hlY2sgdGhlIGNvbnN0cnVjdGlvbiBvbiBhY3R1YWwgYmxvY2tzLiBTZWFyY2ggc21hbGwgY2FzZXMgd2l0aG91dCBhc3N1bWluZyBhIGZvcm11bGEuIiIiCmZyb20gaXRlcnRvb2xzIGltcG9ydCBwcm9kdWN0CgpkZWYgcGFydGl0aW9ucyhuLCBncm91cHM9MCwgcHJlZml4PSgpKToKICAgIGlmIG5vdCBuOgogICAgICAgIHlpZWxkIHByZWZpeAogICAgZWxzZToKICAgICAgICBmb3IgdiBpbiByYW5nZShncm91cHMrMSk6CiAgICAgICAgICAgIHlpZWxkIGZyb20gcGFydGl0aW9ucyhuLTEsbWF4KGdyb3Vwcyx2KzEpLHByZWZpeCsodiwpKQoKZGVmIHRlc3QobixyKToKICAgICMgRWFjaCB2b3RlciBjYW4gbGVhZC4gRGVyaXZlIHRoZSBibG9jayBkaXJlY3RseSBieSBzZWF0aW5nIGZvbGxvd2Vycy4KICAgIGJsb2Nrcz1bdHVwbGUoKGorZCklbiBmb3IgZCBpbiByYW5nZSgxLHIpKSBmb3IgaiBpbiByYW5nZShuKV0KICAgIHNlYXRpbmdzPVsoaSxqKSBmb3IgaSxqIGluIHByb2R1Y3QocmFuZ2UobiksIHJlcGVhdD0yKSBpZiBpIG5vdCBpbiBibG9ja3Nbal1dCiAgICBxPW4vLyhuKzEtcikKICAgIGxhYmVscz1bKHEqaSVuKS8vcSBmb3IgaSBpbiByYW5nZShuKV0KICAgIHRhcmdldD0obitxLTEpLy9xCiAgICBhc3NlcnQgbGVuKHNldChsYWJlbHMpKT09dGFyZ2V0CiAgICBhc3NlcnQgYWxsKChsYWJlbHNbaV09PWxhYmVsc1tqXSk9PShpPT1qKSBmb3IgaSxqIGluIHNlYXRpbmdzKQogICAgaWYgbjw9ODoKICAgICAgICAjIEdpdmUgdGhlIG90aGVyIHJldmlld2VyIHVubGltaXRlZCBsYWJlbHMuIFRlc3QgYWxsIHBhcnRpdGlvbnMgb2YgdGhpcwogICAgICAgICMgcmV2aWV3ZXIncyBpbnB1dHMgdXAgdG8gcmVsYWJlbGluZy4gQSBjb25mbGljdCBkZWZlYXRzIGFueSBkZWNpc2lvbiBydWxlLgogICAgICAgIGZvciBzaWRlIGluIFswLDFdOgogICAgICAgICAgICBsZWFzdD1uCiAgICAgICAgICAgIGZvciBjb2RlIGluIHBhcnRpdGlvbnMobik6CiAgICAgICAgICAgICAgICBtPW1heChjb2RlKSsxCiAgICAgICAgICAgICAgICBpZiBtPj1sZWFzdDoKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgbm90ZXM9e30KICAgICAgICAgICAgICAgIGZvciBpLGogaW4gc2VhdGluZ3M6CiAgICAgICAgICAgICAgICAgICAgcGFpcj0oY29kZVtpXSwgaikgaWYgc2lkZT09MCBlbHNlIChpLGNvZGVbal0pCiAgICAgICAgICAgICAgICAgICAgaWYgbm90ZXMuc2V0ZGVmYXVsdChwYWlyLGk9PWopIT0oaT09aik6CiAgICAgICAgICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgIGxlYXN0PW0KICAgICAgICAgICAgYXNzZXJ0IGxlYXN0PT10YXJnZXQsKHNpZGUsbGVhc3QsdGFyZ2V0KQogICAgcmV0dXJuIGxlbihzZWF0aW5ncykKCmlmIF9fbmFtZV9fPT0nX19tYWluX18nOgogICAgc2l6ZXM9W3Rlc3QobixyKSBmb3IgbiBpbiByYW5nZSgyLDY1KSBmb3IgciBpbiByYW5nZSgyLG4rMSldCiAgICBwcmludChmJ0NoZWNrZWQge2xlbihzaXplcyk6LH0gcmluZ3MgYW5kIHBhbmVsIHNpemVzLCB7c3VtKHNpemVzKTosfSBhZG1pc3NpYmxlIHNlYXRpbmdzLicpCiAgICBwcmludCgnSW5kZXBlbmRlbnQgc2VhcmNoIHRocm91Z2ggZWlnaHQgbmFtZXMgZm91bmQgdGhlIHNhbWUgbWluaW11bSBvbiBlYWNoIHNpZGUuJykK" download="check.py">check.py</a> · <a href="data:application/octet-stream;base64,Q2hlY2tlZCAyLDAxNiByaW5ncyBhbmQgcGFuZWwgc2l6ZXMsIDIsMTE4LDQ4MCBhZG1pc3NpYmxlIHNlYXRpbmdzLgpJbmRlcGVuZGVudCBzZWFyY2ggdGhyb3VnaCBlaWdodCBuYW1lcyBmb3VuZCB0aGUgc2FtZSBtaW5pbXVtIG9uIGVhY2ggc2lkZS4K" download="Cases.txt">Cases.txt</a></p>
+<p><b>Verification</b></p><pre tabindex="0" id="verification">Checked 2,016 rings and panel sizes, 2,118,480 admissible seatings.
+Independent search through eight names found the same minimum on each side.
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BlindReview.lean SHA-256 e6e556b5ad64194dac9ed6f56afeb11e52fead986ee8d5443f3bb6432d3caabf
+Compiled and imported 1 Lean module(s) with warnings as errors.
+Checked 24 named public theorems.
+
+BlindReview.lean  24 named public theorems
+  51  BlindReview.separate
+  68  BlindReview.spacing
+  90  BlindReview.compare_spaced
+ 107  BlindReview.public_names
+ 183  BlindReview.lower_bound
+ 193  BlindReview.same_bucket
+ 203  BlindReview.bucket_changes
+ 218  BlindReview.short_arc
+ 227  BlindReview.label_spacing
+ 246  BlindReview.label_fits
+ 250  BlindReview.build
+ 267  BlindReview.enough_labels
+ 276  BlindReview.review_iff
+ 287  BlindReview.full_iff
+ 304  BlindReview.four_names
+ 307  BlindReview.five_names
+ 312  BlindReview.old_rule_fails
+ 326  BlindReview.one_verdict
+ 331  BlindReview.no_constant
+ 340  BlindReview.joint_iff
+ 361  BlindReview.two_links
+ 367  BlindReview.two_rooms
+ 387  BlindReview.same_roll
+ 402  BlindReview.unbound_story
+
+#print axioms
+&#x27;BlindReview.separate&#x27; does not depend on any axioms
+&#x27;BlindReview.spacing&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.compare_spaced&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.public_names&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.lower_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.same_bucket&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.bucket_changes&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.short_arc&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.label_spacing&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.label_fits&#x27; depends on axioms: [propext]
+&#x27;BlindReview.build&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.enough_labels&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.review_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.full_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.four_names&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.five_names&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.old_rule_fails&#x27; depends on axioms: [propext]
+&#x27;BlindReview.one_verdict&#x27; depends on axioms: [propext]
+&#x27;BlindReview.no_constant&#x27; depends on axioms: [propext]
+&#x27;BlindReview.joint_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.two_links&#x27; depends on axioms: [propext]
+&#x27;BlindReview.two_rooms&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.same_roll&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;BlindReview.unbound_story&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+Shared export SHA-256 5c4c2cace2148621013ee0bbc744614ff0fb3ae1d7487637ed864e31a0d41ace
+Lean default kernel accepts the solution
+lean4lean accepted the same export including all 24 named theorems.
+</pre>
+<p><b>Lean source</b></p><pre tabindex="0" id="leanSource">import Std
+
+/-!
+# The Blind Review
+Christopher D. Pang with Hearthline · A sequel to The Open Draw
+
+A public ring has N names and a panel has r seats, 2 ≤ r ≤ N.
+Only one question is being audited. Did the leader sit immediately before
+the r − 1 followers in clockwise order?
+
+Two independent observers see the same real seating. One sees the leader i.
+The other sees an ordered block of r − 1 consecutive followers, so can read
+off the name j just before that block. The leader cannot also be a follower.
+We must accept exactly i = j, including across the end of the ring.
+
+Each observer sends one message determined by their own observation. Both
+codes are public. The checker sees just the two messages. There is no private
+common input, vote record or conversation in this experiment. Message counts
+refer to distinguishable labels, not the lengths of variable-length strings.
+
+The main result is review_iff. Put h = N + 1 − r, q = N / h (floor division).
+Each side needs at least ceil(N/q) labels, and that many suffice together.
+At N ≥ 2r − 1 each message alone identifies its sender&#x27;s whole observation.
+The public can receive a single verdict if it trusts the checker. No verdict
+about seating certifies the fairness of the draw or the fidelity of the input.
+-/
+
+namespace BlindReview
+
+def Spaced {N : Nat} {α : Type} (h : Nat) (c : Fin N → α) : Prop :=
+  ∀ i j, i.val &lt; j.val → c i = c j →
+    h ≤ j.val - i.val ∧ h ≤ N + i.val - j.val
+
+/-- Distance from the predecessor of the observed block to the actual leader. -/
+def steps {N : Nat} (j i : Fin N) : Nat :=
+  if j.val ≤ i.val then i.val - j.val else N + i.val - j.val
+
+/-- Distances 1 through r − 1 would put a person in two seats. -/
+def Possible {N : Nat} (r : Nat) (i j : Fin N) : Prop :=
+  i = j ∨ r ≤ steps j i
+
+def Exact {N : Nat} {α β : Type} (r : Nat) (a : Fin N → α) (b : Fin N → β)
+    (check : α → β → Bool) : Prop :=
+  ∀ i j, Possible r i j → (check (a i) (b j) = true ↔ i = j)
+
+def CanReview (N r u v : Nat) : Prop :=
+  ∃ (a : Fin N → Fin u) (b : Fin N → Fin v) (check : Fin u → Fin v → Bool),
+    Exact r a b check
+
+/-- A feasible crossed seating must look different from BOTH valid seatings. -/
+theorem separate {N r : Nat} {α β : Type} {a : Fin N → α} {b : Fin N → β}
+    {check : α → β → Bool} (ok : Exact r a b check)
+    {i j : Fin N} (ne : i ≠ j) (pair : Possible r i j) :
+    a i ≠ a j ∧ b i ≠ b j := by
+  have fail := fun p =&gt; ne ((ok i j pair).mp p)
+  constructor
+  · intro e
+    apply fail
+    rw [e]
+    exact (ok j j (Or.inl rfl)).mpr rfl
+  · intro e
+    apply fail
+    rw [← e]
+    exact (ok i i (Or.inl rfl)).mpr rfl
+
+/-- If the same label is reused, both possible ways to cross the two draws
+    must be ruled out by the no-duplicates promise. -/
+theorem spacing {N r : Nat} {α β : Type} {a : Fin N → α} {b : Fin N → β}
+    {check : α → β → Bool} (ok : Exact r a b check) :
+    Spaced (N+1-r) a ∧ Spaced (N+1-r) b := by
+  have gaps : ∀ i j : Fin N, i.val &lt; j.val → (a i = a j ∨ b i = b j) →
+      N+1-r ≤ j.val - i.val ∧ N+1-r ≤ N + i.val - j.val := by
+    intro i j lt e
+    have ne : i ≠ j := by omega
+    have x : steps j i &lt; r := by
+      apply Classical.byContradiction
+      intro h
+      obtain ⟨ha, hb⟩ := separate ok ne (Or.inr (by omega))
+      exact e.elim ha hb
+    have y : steps i j &lt; r := by
+      apply Classical.byContradiction
+      intro h
+      obtain ⟨ha, hb⟩ := separate ok (Ne.symm ne) (Or.inr (by omega))
+      exact e.elim (Ne.symm ha) (Ne.symm hb)
+    simp only [steps, ite_eq_right (Nat.not_le.mpr lt), ite_eq_left (Nat.le_of_lt lt)] at x y
+    omega
+  exact ⟨fun i j lt e =&gt; gaps i j lt (.inl e), fun i j lt e =&gt; gaps i j lt (.inr e)⟩
+
+/-- Conversely, a code with these gaps works on both sides by comparing labels. -/
+theorem compare_spaced {N r : Nat} {α : Type} [DecidableEq α] {c : Fin N → α}
+    (sp : Spaced (N+1-r) c) : Exact r c c (fun x y =&gt; decide (x = y)) := by
+  intro i j poss
+  simp only [decide_eq_true_eq]
+  refine ⟨fun e =&gt; ?_, fun e =&gt; congrArg c e⟩
+  rcases poss with h | h
+  · exact h
+  unfold steps at h
+  split at h
+  · by_cases lt : j.val &lt; i.val
+    · have := sp j i lt e.symm
+      omega
+    omega
+  · have := sp i j (by omega) e
+    omega
+
+/-- At the large-ring threshold there is no room to repeat even one label. -/
+theorem public_names {N r : Nat} {α β : Type} {a : Fin N → α} {b : Fin N → β}
+    {check : α → β → Bool} (ok : Exact r a b check) (wide : 2*r ≤ N+1) :
+    Function.Injective a ∧ Function.Injective b := by
+  have inj : ∀ {γ : Type} {c : Fin N → γ}, Spaced (N+1-r) c → Function.Injective c := by
+    intro γ c sp i j e
+    by_cases lt : i.val &lt; j.val
+    · have := sp i j lt e
+      omega
+    by_cases gt : j.val &lt; i.val
+    · have := sp j i gt e.symm
+      omega
+    omega
+  exact ⟨inj (spacing ok).1, inj (spacing ok).2⟩
+
+/-! ## How many starts can share one report? -/
+
+/-- A sorted list of starts with one report spans at least one gap per step. -/
+private theorem span_bound {N h : Nat} {α : Type} {c : Fin N → α}
+    (good : Spaced h c) (a : Fin N) (xs : List (Fin N))
+    (sorted : (a :: xs).Pairwise (· &lt; ·)) (same : ∀ i ∈ xs, c a = c i) :
+    ∃ z ∈ a :: xs, a.val + xs.length * h ≤ z.val := by
+  induction xs generalizing a with
+  | nil =&gt; exact ⟨a, by simp, by simp⟩
+  | cons b bs ih =&gt;
+    obtain ⟨before, rest⟩ := List.pairwise_cons.mp sorted
+    have eq := same b (by simp)
+    have ab : a.val &lt; b.val := before b (by simp)
+    have gap := (good a b ab eq).1
+    obtain ⟨z, hz, dist⟩ := ih b rest fun i hi =&gt;
+      eq.symm.trans (same i (List.mem_cons_of_mem b hi))
+    refine ⟨z, List.mem_cons_of_mem a hz, ?_⟩
+    rw [List.length_cons, Nat.succ_mul]
+    omega
+
+/-- The closing gap from the last start back to the first counts too. -/
+private theorem one_report {N h : Nat} {α : Type} {c : Fin N → α}
+    (hpos : 0 &lt; h) (hN : h ≤ N) (good : Spaced h c)
+    (xs : List (Fin N)) (sorted : xs.Pairwise (· &lt; ·))
+    (u : α) (same : ∀ i ∈ xs, c i = u) : xs.length ≤ N / h := by
+  apply (Nat.le_div_iff_mul_le hpos).mpr
+  cases xs with
+  | nil =&gt; simp
+  | cons a tail =&gt;
+    have eq : ∀ i ∈ tail, c a = c i := fun i hi =&gt;
+      (same a (by simp)).trans (same i (List.mem_cons_of_mem a hi)).symm
+    obtain ⟨z, hz, dist⟩ := span_bound good a tail sorted eq
+    rw [List.length_cons, Nat.succ_mul]
+    rcases List.mem_cons.mp hz with rfl | hz
+    · omega
+    · have before : a.val &lt; z.val := (List.pairwise_cons.mp sorted).1 z hz
+      have closing := (good a z before (eq z hz)).2
+      omega
+
+/-- Remove one possible report at a time and charge it at most N / h starts. -/
+private theorem report_capacity {N h m : Nat} (hpos : 0 &lt; h) (hN : h ≤ N)
+    (c : Fin N → Fin m) (good : Spaced h c)
+    (us : List (Fin m)) (xs : List (Fin N)) (sorted : xs.Pairwise (· &lt; ·))
+    (covers : ∀ i ∈ xs, c i ∈ us) : xs.length ≤ us.length * (N / h) := by
+  induction us generalizing xs with
+  | nil =&gt;
+    cases xs with
+    | nil =&gt; simp
+    | cons a tail =&gt; exact (List.not_mem_nil (covers a (by simp))).elim
+  | cons u us ih =&gt;
+    let p := fun i =&gt; decide (c i = u)
+    have part := List.length_eq_countP_add_countP (l := xs) p
+    simp only [List.countP_eq_length_filter] at part
+    have first := one_report hpos hN good _ (sorted.filter p) u fun i hi =&gt;
+      of_decide_eq_true (List.mem_filter.mp hi).2
+    have rest := ih _ (sorted.filter (fun i =&gt; decide (¬p i = true))) fun i hi =&gt; by
+      obtain ⟨mem, diff⟩ := List.mem_filter.mp hi
+      have ne : c i ≠ u := by simpa [p] using diff
+      exact (List.mem_cons.mp (covers i mem)).resolve_left ne
+    rw [List.length_cons, Nat.succ_mul]
+    omega
+
+theorem lower_bound {N h m : Nat} (hpos : 0 &lt; h) (hN : h ≤ N)
+    (c : Fin N → Fin m) (good : Spaced h c) : N ≤ m * (N / h) := by
+  simpa only [List.length_finRange] using
+    report_capacity hpos hN c good (List.finRange m) (List.finRange N)
+      (List.pairwise_lt_finRange N) (fun i _ =&gt; List.mem_finRange (c i))
+
+
+/-! ## Construct the reports -/
+
+/-- Two positions in one bucket of width q are less than q apart. -/
+theorem same_bucket {x y q : Nat} (pos : 0 &lt; q) (e : x / q = y / q) :
+    x &lt; y + q ∧ y &lt; x + q := by
+  have xlo := Nat.div_mul_le_self x q
+  have ylo := Nat.div_mul_le_self y q
+  have xhi := Nat.lt_div_mul_add (a := x) pos
+  have yhi := Nat.lt_div_mul_add (a := y) pos
+  rw [e] at xlo xhi
+  omega
+
+/-- Move at least q places in either direction and the bucket must change. -/
+theorem bucket_changes {N x z q : Nat} (pos : 0 &lt; q) (lo : q ≤ z) (hi : z+q ≤ N) :
+    (x % N) / q ≠ ((x+z) % N) / q := by
+  intro e
+  rw [← Nat.mod_add_mod] at e
+  have hx := Nat.mod_lt x (show 0 &lt; N by omega)
+  have b := same_bucket pos e
+  by_cases lt : x % N + z &lt; N
+  · rw [Nat.mod_eq_of_lt lt] at b
+    omega
+  · rw [Nat.mod_eq_sub_mod (by omega : x % N + z ≥ N),
+        Nat.mod_eq_of_lt (by omega : x % N + z - N &lt; N)] at b
+    omega
+
+def label (N q i : Nat) : Nat := (q * i % N) / q
+
+theorem short_arc {N h q i d : Nat} (pos : 0 &lt; q) (fit : q*h ≤ N)
+    (hd : 0 &lt; d) (small : d &lt; h) : label N q i ≠ label N q (i+d) := by
+  unfold label
+  rw [Nat.mul_add]
+  apply bucket_changes pos
+  · simpa using Nat.mul_le_mul_left q (show 1 ≤ d from hd)
+  · simpa [Nat.mul_add] using Nat.le_trans (Nat.mul_le_mul_left q (show d+1 ≤ h from small)) fit
+
+/-- Multiply by q around the circle, then group consecutive residues by q. -/
+theorem label_spacing {N h q : Nat} (pos : 0 &lt; q) (fit : q*h ≤ N) :
+    Spaced h (fun i : Fin N =&gt; label N q i.val) := by
+  intro i j lt e
+  change label N q i.val = label N q j.val at e
+  constructor
+  · apply Classical.byContradiction
+    intro bad
+    have hh := short_arc (i := i.val) (d := j.val-i.val) pos fit (by omega) (by omega)
+    rw [Nat.add_sub_of_le (Nat.le_of_lt lt)] at hh
+    exact hh e
+  · apply Classical.byContradiction
+    intro bad
+    have hh := short_arc (i := j.val) (d := N+i.val-j.val) pos fit (by omega) (by omega)
+    rw [Nat.add_sub_of_le (show j.val ≤ N+i.val by omega), Nat.add_comm N] at hh
+    apply hh
+    rw [← e]
+    unfold label
+    rw [Nat.mul_add, Nat.add_mul_mod_self_right]
+
+theorem label_fits {N q m : Nat} (npos : 0 &lt; N) (pos : 0 &lt; q) (cap : N ≤ m*q)
+    (i : Fin N) : label N q i.val &lt; m :=
+  (Nat.div_lt_iff_lt_mul pos).mpr (Nat.lt_of_lt_of_le (Nat.mod_lt _ npos) cap)
+
+theorem build {N r u v : Nat} (hr : 2 ≤ r) (hn : r ≤ N)
+    (left : N ≤ u * (N / (N+1-r))) (right : N ≤ v * (N / (N+1-r))) :
+    CanReview N r u v := by
+  let q := N / (N+1-r)
+  have np : 0 &lt; N := by omega
+  have qp : 0 &lt; q := Nat.div_pos (by omega) (by omega)
+  have sp := label_spacing qp (Nat.div_mul_le_self N (N+1-r))
+  refine ⟨fun i =&gt; ⟨label N q i.val, label_fits np qp left i⟩,
+          fun j =&gt; ⟨label N q j.val, label_fits np qp right j⟩,
+          fun x y =&gt; decide (x.val = y.val), ?_⟩
+  exact compare_spaced sp
+
+/-! ## The sharp answer -/
+
+/-- Ceiling form of the exact minimum per reviewer. -/
+def minimum (N r : Nat) := (N-1) / (N / (N+1-r)) + 1
+
+theorem enough_labels {N r m : Nat} (hr : 2 ≤ r) (hn : r ≤ N) :
+    minimum N r ≤ m ↔ N ≤ m * (N / (N+1-r)) := by
+  have qp : 0 &lt; N / (N+1-r) := Nat.div_pos (by omega) (by omega)
+  unfold minimum
+  rw [← Nat.lt_iff_add_one_le, Nat.div_lt_iff_lt_mul qp]
+  omega
+
+/-- Different message alphabets are allowed. More room on one side never
+    compensates for a shortage on the other. -/
+theorem review_iff {N r u v : Nat} (hr : 2 ≤ r) (hn : r ≤ N) :
+    CanReview N r u v ↔ minimum N r ≤ u ∧ minimum N r ≤ v := by
+  rw [enough_labels hr hn, enough_labels hr hn]
+  constructor
+  · rintro ⟨a, b, check, ok⟩
+    exact ⟨lower_bound (by omega) (by omega) a (spacing ok).1,
+           lower_bound (by omega) (by omega) b (spacing ok).2⟩
+  · rintro ⟨l, s⟩
+    exact build hr hn l s
+
+/-- Exactly the ring threshold from The Open Draw, now for a different question. -/
+theorem full_iff {N r : Nat} (hr : 2 ≤ r) (hn : r ≤ N) :
+    minimum N r = N ↔ 2*r ≤ N+1 := by
+  have hp : 0 &lt; N+1-r := by omega
+  have hq : 0 &lt; N / (N+1-r) := Nat.div_pos (by omega) hp
+  by_cases wide : 2*r ≤ N+1
+  · have small : N / (N+1-r) &lt; 2 := (Nat.div_lt_iff_lt_mul hp).mpr (by omega)
+    have one : N / (N+1-r) = 1 := by omega
+    unfold minimum
+    rw [one,Nat.div_one]
+    omega
+  · have two : 2 ≤ N / (N+1-r) := (Nat.le_div_iff_mul_le hp).mpr (by omega)
+    have less : minimum N r ≤ N-1 := by
+      apply (enough_labels hr hn).mpr
+      have := Nat.mul_le_mul_left (N-1) two
+      omega
+    omega
+
+theorem four_names (u v : Nat) :
+    CanReview 4 3 u v ↔ 2 ≤ u ∧ 2 ≤ v := review_iff (by decide) (by decide)
+
+theorem five_names (u v : Nat) :
+    CanReview 5 3 u v ↔ 5 ≤ u ∧ 5 ≤ v := review_iff (by decide) (by decide)
+
+/-- A leads C&#x27;s block. At four names it repeats A, at five it seats A,D,E.
+    The old two-label rule accepts the five-name violation. -/
+theorem old_rule_fails :
+    ¬ Possible 3 (0 : Fin 4) 2 ∧ Possible 3 (0 : Fin 5) 2 ∧
+    (0 : Fin 5) ≠ 2 ∧ label 4 2 0 = label 4 2 2 ∧ label 5 1 0 ≠ label 5 1 2 := by
+  unfold Possible steps label
+  decide
+
+/-! ## What did the checker see? -/
+
+/-- A trusted observer who sees both parts can send a single verdict.
+    At five names one constant message cannot answer the same question. -/
+def Joint {N : Nat} {α : Type} (r : Nat) (report : Fin N → Fin N → α)
+    (read : α → Bool) : Prop :=
+  ∀ i j, Possible r i j → (read (report i j) = true ↔ i = j)
+
+theorem one_verdict (N r : Nat) :
+    Joint (N := N) r (fun i j =&gt; decide (i = j)) id := by
+  intro i j _
+  simp
+
+theorem no_constant (a : Unit → Bool) :
+    ¬ Joint (N := 5) 3 (fun _ _ =&gt; ()) a := by
+  intro ok
+  have p := (ok 0 0 (Or.inl rfl)).mpr rfl
+  exact old_rule_fails.2.2.1 ((ok 0 2 old_rule_fails.2.1).mp p)
+
+/-- A report is sufficient exactly when no two allowed observations with
+    different compliance answers can give the same report. Existence here
+    is mathematical. The constructive ring checker above only uses equality. -/
+theorem joint_iff {N r : Nat} {α : Type} (report : Fin N → Fin N → α) :
+    (∃ read, Joint r report read) ↔
+    ∀ i j, Possible r i j → ∀ k l, Possible r k l →
+      report i j = report k l → (i = j ↔ k = l) := by
+  constructor
+  · rintro ⟨read, ok⟩ i j ij k l kl eq
+    rw [← ok i j ij, ← ok k l kl, eq]
+  · intro sep
+    classical
+    refine ⟨fun z =&gt; decide (∃ k, report k k = z), ?_⟩
+    intro i j ij
+    rw [decide_eq_true_eq]
+    constructor
+    · rintro ⟨k, h⟩
+      exact (sep k k (Or.inl rfl) i j ij h).mp rfl
+    · rintro rfl
+      exact ⟨i, rfl⟩
+
+/-- Two independent observers can also check adjacent links of a triple.
+    If they genuinely see the same middle seat, one bit from each suffices.
+    The observers here each see two places. This changes their inputs. -/
+theorem two_links {α : Type} [DecidableEq α] (next : α → α) (a b c : α) :
+    (decide (next a = b) &amp;&amp; decide (next b = c)) = true ↔
+      next a = b ∧ next b = c := by simp
+
+/-- Without the common middle, A→B and D→E both pass on a five-name ring.
+    Those two observations cannot describe one three-person chain. -/
+theorem two_rooms :
+    let next := fun n : Nat =&gt; (n+1) % 5
+    next 0 = 1 ∧ next 3 = 4 ∧ ¬ ∃ b, next 0 = b ∧ next b = 4 := by
+  dsimp
+  omega
+
+/-! ## Can a public vote authenticate its own draw? -/
+
+/-- At five names we can show the public even the entire set of participants.
+    The leader votes against the truth, B&#x27;s reply is covered, and any other
+    follower votes the truth. Here j denotes the person just before the block. -/
+def seated (i j x : Fin 5) : Bool :=
+  decide (x = i ∨ steps j x = 1 ∨ steps j x = 2)
+
+def board (i j : Fin 5) (truth : Bool) (x : Fin 5) : Option Bool :=
+  if !seated i j x || x.val == 1 then none
+  else some (if x == i then !truth else truth)
+
+/-- A leads B,C legally. C leads A,B illegally. Both select the same people
+    and leave the same votes. The common truth can even be opposite. -/
+theorem same_roll :
+    Possible 3 (0 : Fin 5) 0 ∧ Possible 3 (2 : Fin 5) 4 ∧
+    (2 : Fin 5) ≠ 4 ∧ seated 0 0 = seated 2 4 ∧
+    board 0 0 true = board 2 4 false ∧
+    board 0 0 true 0 = some false ∧ board 0 0 true 2 = some true := by
+  refine ⟨Or.inl rfl, Or.inr ?_, by decide, ?_, ?_, by decide, by decide⟩
+  · decide
+  · funext x
+    exact (by decide : ∀ y, seated 0 0 y = seated 2 4 y) x
+  · funext x
+    exact (by decide : ∀ y, board 0 0 true y = board 2 4 false y) x
+
+/-- Even an arbitrarily long extra story cannot help if either world is
+    allowed to offer the very same story. A real audit needs some observation
+    that is tied to the event. -/
+theorem unbound_story {α : Type} (accept : (Fin 5 → Bool) → (Fin 5 → Option Bool) → α → Bool)
+    (canPass : ∃ msg, accept (seated 0 0) (board 0 0 true) msg = true) :
+    ∃ msg, accept (seated 2 4) (board 2 4 false) msg = true := by
+  obtain ⟨_, _, _, names, votes, _⟩ := same_roll
+  rw [← names, ← votes]
+  exact canPass
+
+end BlindReview
+</pre>
+</div></details>
+<nav aria-label="Christmas Councils" class="councils"><a href="../OpenDraw.html">← The Open Draw</a><a href="../../../peachedex/index.html#peach/163">Peachédex 163</a><a class="pear" href="TheSameB.html">The Same B · First pear →</a><a href="../index.html">All six councils ↑</a></nav>
+<footer><span>Christopher D. Pang with Hearthline</span><span>Offline experiment</span></footer>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const letters = 'ABCDEFGHIJKL'
+const steps = [...document.querySelectorAll('.steps button')]
+const list = n => Array.from({length:n},(_,x)=>x)
+function options(id, values, selected, label=String) {
+  const control = $(id)
+  control.replaceChildren(...values.map(x=>new Option(label(x),x)))
+  control.value = selected
+}
+function model(n,r,scheme){
+  const h=n-r+1, q=Math.floor(n/h), minimum=Math.ceil(n/q)
+  const code=x=>scheme==='best'?Math.floor(((q*x)%n)/q):x%2
+  const block=x=>list(r-1).map(d=>letters[(x+d+1)%n]).join('')
+  const possible=(i,j)=>!block(j).includes(letters[i])
+  const names=list(n)
+  const groups=names.reduce((a,x)=>{ const s=code(x); a[s]=(a[s]||'')+letters[x]; return a },[])
+  const cases=names.flatMap(i=>names.filter(j=>possible(i,j)).map(j=>[i,j]))
+  const failures=cases.filter(([i,j])=>(code(i)===code(j))!==(i===j))
+  return {h,q,minimum,code,block,possible,names,groups,cases,failures}
+}
+function ring(n,i,followers){
+  const draw=letters[i]+followers
+  $('ring').setAttribute('aria-label','Clockwise ring '+letters.slice(0,n)+'. Draw '+draw)
+  let svg='<circle cx="160" cy="160" r="124" fill="#0e2b2d" stroke="#89a99b" stroke-width="1.6"/><circle cx="160" cy="160" r="92" fill="#163938" stroke="#4a7570" stroke-dasharray="2 6"/>'
+  for (let x=0;x<n;x++){
+    const angle=360*x/n, a=angle*Math.PI/180
+    const fill=x===i?'#ffbe8f':followers.includes(letters[x])?'#9be4bf':'#25454a'
+    const text=fill==='#25454a'?'#dce8e1':'#102b2c'
+    svg+='<path d="M155 30L165 36L155 42" transform="rotate('+(angle+180/n)+' 160 160)" stroke="#a2bcb1" fill="none" stroke-width="2.5"/>'
+    svg+='<g transform="translate('+(160+124*Math.sin(a))+' '+(160-124*Math.cos(a))+')"><circle r="23" fill="'+fill+'" stroke="#122e2c" stroke-width="3"/><text y="8" text-anchor="middle" font-size="22" font-weight="650" fill="'+text+'">'+letters[x]+'</text></g>'
+  }
+  svg+='<g text-anchor="middle"><path d="M160 93L163 102L171 105L163 108L160 117L157 108L149 105L157 102Z" fill="#ffce93"/><text x="160" y="141" font-size="13" letter-spacing="2" fill="#c2d7cf">DRAW</text><text x="160" y="177" font-family="monospace" font-size="'+Math.min(33,225/draw.length)+'" font-weight="600" fill="#fff2d8">'+draw+'</text><text x="160" y="209" font-size="16" fill="#c2d7cf">'+draw.length+' seats</text></g>'
+  $('ring').innerHTML=svg
+}
+const presets=[[4,3,0,0,'alt'],[4,3,2,2,'alt'],[5,3,0,2,'alt'],[5,3,0,2,'best']]
+function show(n,r,i,j,scheme){
+  const {h,q,minimum,code,block,possible,names,groups,cases,failures}=model(n,r,scheme)
+  if(!possible(i,j)) j=i
+  options('n',list(10).map(x=>x+3),n)
+  options('r',list(n-1).map(x=>x+2),r)
+  options('leader',names,i,x=>letters[x])
+  options('block',names.filter(x=>possible(i,x)),j,block)
+  $('scheme').value=scheme
+  steps.forEach((b,k)=>b.setAttribute('aria-pressed',String(presets[k].join() === [n,r,i,j,scheme].join())))
+  const match=code(i)===code(j), legal=i===j
+  ring(n,i,block(j))
+  $('first').innerHTML='I see <strong>'+letters[i]+'</strong> lead.'
+  $('second').innerHTML=(r===2?'This follows':'These follow')+' <strong>'+letters[j]+'</strong>.'
+  $('one').value=code(i)
+  $('two').value=code(j)
+  $('box').classList.toggle('wrong',match!==legal)
+  $('result').textContent=match?(legal?'Accepted · legal draw':'Accepted · illegal draw'):'Rejected · illegal draw'
+  const actual=letters[i]+block(j)
+  const expected=letters[j]+block(j)
+  let why=actual+' follows the rule. '
+  if(!legal) why=block(j)+' follows '+letters[j]+', so '+actual+' breaks the rule. '
+  if(match!==legal) why+='The legal draw '+expected+' sends the same two notes. Switch to the reliable code.'
+  else if(!legal) why+='The notes differ, so the checker caught it.'
+  else if(n===4 && r===3 && i%2===0) why+='ABC and CDA both send 0 and 0. Swapping their leaders would repeat a name.'
+  else if(r===n) why+='Every other leader would repeat a name.'
+  else why+='The two notes agree.'
+  $('why').textContent=why
+  $('count').textContent=(cases.length-failures.length)+' of '+cases.length+' draws judged correctly'
+  $('count').style.color=failures.length?'var(--red)':'var(--mint)'
+  $('minimum').textContent='Minimum per reviewer · '+minimum+(minimum===1?' symbol':' symbols')
+  $('groups').textContent=groups.map((g,k)=>k+' → '+g).join('  ·  ')
+  let lesson=minimum===n?'Every reliable note reveals a name to the checker.':minimum===1?'The promise alone settles the draw. No information needs to travel.':'A shared symbol can keep the checker guessing about the leader.'
+  if(failures.length){const [a,b]=failures[0]; lesson='The shortcut misses '+failures.length+(failures.length===1?' draw':' draws')+', including '+letters[a]+block(b)+'.'}
+  else if(groups.length>minimum) lesson='This works, but you can use fewer symbols.'
+  $('lesson').textContent=lesson
+  $('numbers').innerHTML='<b>On this ring</b> we have N = '+n+', r = '+r+', h = '+h+' and q = '+q+'. Each reviewer needs exactly '+minimum+(minimum===1?' symbol.':' symbols.')
+}
+steps.forEach((b,k)=>b.onclick=()=>show(...presets[k]))
+document.querySelectorAll('select').forEach(s=>s.onchange=()=>{
+  const n=+$('n').value, r=Math.min(n,+$('r').value), i=+$('leader').value%n, j=+$('block').value%n
+  show(n,r,i,j,$('scheme').value)
+})
+show(...presets[0])
+</script>
+</body>
+</html>
