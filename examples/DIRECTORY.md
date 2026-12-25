@@ -2,6 +2,8 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+[The elevator trilogy · Peachédex 155–157](elevator/README.md) follows one floor from a single reading to a lifetime of observations. [Try the experiments](elevator/index.html) · [A recipe for growing a peach](elevator/RECIPE.md)
+
 [Every Timestamp · Peachédex 154](every-timestamp/README.md) asks what the order reveals when the case numbers disappear.
 
 [One More Reply · Peachédex 153](one-more-reply/README.md) asks what a longer visit tells you about the reader.
@@ -10,7 +12,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 154 entries below include 147 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 157 entries below include 150 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -43,6 +45,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Eleven swaps](warning-lab/work/claim-window-eleven/README.md) | Warnings | lean-peaches |
 | [Every root is simple](warning-lab/work/room-a-stripes/phase.html) | Binary roots | lean-peaches |
 | [Every sufficient bit](every-sufficient-bit/index.html) | Information | lean-peaches |
+| [Every Third Tick · Peachédex 157](elevator/Every-Third-Tick.html) | Information | lean-peaches |
 | [Every Timestamp · Peachédex 154](every-timestamp/index.html) | Information | lean-peaches |
 | [Find the other stripe](warning-lab/work/room-a-stripes/paired.html) | Binary roots | lean-peaches |
 | [Five in a row, never six](warning-lab/work/room-a-stripes/timing.html) | Binary roots | lean-peaches |
@@ -100,6 +103,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [The first step out](warning-lab/work/claim-window-high-divisors/index.html) | Warnings | lean-peaches |
 | [The hidden prime](precision/index.html) | Information | lean-peaches |
 | [The last bell](warning-lab/work/claim-window-finite/index.html) | Warnings | lean-peaches |
+| [The Last Meter · Peachédex 155](elevator/The-Last-Meter.html) | Information | lean-peaches |
 | [The Last No](last-no/index.html) | Consent | lean-peaches |
 | [The last sign](spectral/index.html) | Primes | lean-peaches |
 | [The Lawmarker](lawmarker/index.html) | Evidence | lean-peaches |
@@ -108,6 +112,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [The missing 42](warning-lab/work/claim-window-derivative/index.html) | Warnings | lean-peaches |
 | [The missing pair](warning-lab/work/claim-window-roots/index.html) | Warnings | lean-peaches |
 | [The Missing Peach](missing-peach/index.html) | Evidence | lean-peaches |
+| [The Moving Shadow · Peachédex 156](elevator/The-Moving-Shadow.html) | Information | lean-peaches |
 | [The narrow search](warning-lab/work/claim-window-narrow/index.html) | Warnings | lean-peaches |
 | [The nineteenth gap](ring-handoff/index.html) | Geometry | lean-peaches |
 | [The old eighteen](warning-lab/work/claim-window-exponents/index.html) | Warnings | lean-peaches |
@@ -173,4 +178,4 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 
 The [half-range study](warning-lab/work/room-a-stripes/HALF.md) also has a second experiment, [Would five more bits do it?](warning-lab/work/room-a-stripes/half.html).
 
-23 December 2026 · Christopher D. Pang with Hearthline.
+24 December 2026 · Christopher D. Pang with Hearthline.

@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 154 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 157 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -15,12 +15,15 @@
 | A worker gets seven passes, a failure and a round of applause. What did the pitch change? | [#152 · The Pitch and the Weld](guide/152.md) |
 | A reader stays three times as long. Is that good news for the reader? | [#153 · One More Reply](guide/153.md) |
 | Every timestamp survives. How many penalties could have come before their own explanation? | [#154 · Every Timestamp](guide/154.md) |
+| Sixteen elevator floors all read zero. How many bits tell them apart? | [#155 · The Last Meter](guide/155.md) |
+| Put the transmitter away. Can the same ruler identify a floor as it moves? | [#156 · The Moving Shadow](guide/156.md) |
+| Why does looking every third tick work when every fourth tick fails? | [#157 · Every Third Tick](guide/157.md) |
 
 ## Open offline
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Search for a name, idea or number like `#17`. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

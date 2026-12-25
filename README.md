@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 154 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 157 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -10,6 +10,7 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[The Pitch and the Weld](peachedex/guide/152.md)** Seven passes, one failure and a round of applause. What did the pitch change?
 - **[One More Reply](peachedex/guide/153.md)** A visit triples in length. Did the reader come out ahead?
 - **[Every Timestamp](peachedex/guide/154.md)** Ten explanations alternate with ten penalties. Can nine penalties come first?
+- **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
 - **[Follow one signed row into a community proof](bridges/community-row/README.md)** Start with three times ten minus twenty-one. Which direction of the argument does each step really need?
 
@@ -18,6 +19,18 @@ For the interactive guide, [download the repository](https://github.com/Grativy6
 **What can you still tell from a record after some information has been lost?**
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
+
+## The elevator trilogy
+
+Ask a friend to pick a floor in secret. All sixteen floors read **0 m**. Your friend could send you the floor number in four bits. Can you get those bits back just by watching the elevator move?
+
+[Open the three experiments offline](examples/elevator/index.html) in the extracted repository. Keep the same whole-meter display. Watch floor 11 rise, then try looking every third tick. Before you switch to every fourth tick, guess which floors will still look alike after a million readings.
+
+[**#155 · The Last Meter**](peachedex/guide/155.md) · [**#156 · The Moving Shadow**](peachedex/guide/156.md) · [**#157 · Every Third Tick**](peachedex/guide/157.md)
+
+**[A recipe for growing a peach](examples/elevator/RECIPE.md)** follows Chris’s question about division by zero all the way to four observers deciding when to start their clocks. Bring your own thought experiment and try the same questions.
+
+[On the board](WORKSHOP.md#the-elevator-trilogy) · [The trilogy and its assumptions](examples/elevator/README.md) · [Lean proofs](examples/elevator/README.md#proof-map) · [Verification](examples/elevator/Verification.txt) · [Source digests](checkpoints/elevator.sources.sha256)
 
 ## Did anyone check 17 twice?
 

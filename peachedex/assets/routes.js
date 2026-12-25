@@ -88,6 +88,17 @@ function route(){
  }
  currentRoute=view;
 }
+// The sandbox blocks sibling file links. Offer them in the local reader instead.
+function elevatorNav(c){
+ const ids=[155,156,157];
+ if(location.protocol!=='file:'||!ids.includes(c.id))return '';
+ const home=c.companions.find(a=>a.path.endsWith('/index.html'));
+ const parts=ids.map((id,k)=>{
+  const part=byID.get(id),label='0'+(k+1)+' · '+part.title;
+  return id===c.id?`<strong aria-current="page">${esc(label)}</strong>`:source(part.experiment,label)
+ });
+ return `<div class="row flow small" role="navigation" aria-label="Elevator trilogy">${source(home,'Elevator trilogy')}${parts.join('')}${source({path:home.path+'#recipe'},'Recipe')}</div>`
+}
 function onAction(b){
  const act=b.dataset.action,i=+b.dataset.id;
  if(act==='random'){let n=+location.hash.split('/')[1],a=list.filter(x=>x.id!==n);location.hash=link(a[Math.floor(Math.random()*a.length)].id)}
@@ -104,7 +115,7 @@ function onAction(b){
  if(act==='lab'){
   let slot=$('#lab'),c=byID.get(i);
   if(!slot.firstChild){
-   slot.innerHTML=`<div class="row"><h3>${esc(c.title)}</h3><div class="flow">${openStudy(c)}<button data-action="lab" data-id="${i}" class="outline">Close ${icon('close')}</button></div></div><iframe src="${c.experiment.path}" sandbox="allow-scripts allow-downloads allow-forms" title="Original study · ${esc(c.title)}"></iframe>`;
+   slot.innerHTML=`<div class="row"><h3>${esc(c.title)}</h3><div class="flow">${openStudy(c)}<button data-action="lab" data-id="${i}" class="outline">Close ${icon('close')}</button></div></div>${elevatorNav(c)}<iframe src="${c.experiment.path}" sandbox="allow-scripts allow-downloads allow-forms" title="Original study · ${esc(c.title)}"></iframe>`;
    slot.scrollIntoView({block:'start'})
   }else{slot.innerHTML='';$('[data-action=lab]').focus()}
  }
