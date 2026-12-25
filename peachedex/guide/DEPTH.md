@@ -34,6 +34,7 @@ Count, arrange or compare a few cases under a stated rule.
 - [#081 · After halfway](081.md) — How soon can a warning cost another bit again?
 - [#090 · Seven questions](090.md) — What if two of your seven questions must be asked together?
 - [#135 · The price of a block](135.md) — How much is knowing the plan worth?
+- [#155 · The Last Meter](155.md) — How many extra bits must a passenger send when the meter gives several floors the same reading?
 
 ## ★★★ Structural
 
@@ -123,6 +124,8 @@ Follow one relation through changes, or distinguish something from the record it
 - [#152 · The Pitch and the Weld](152.md) — Does a yes tell you what the worker can do, or what the pitch changed?
 - [#153 · One More Reply](153.md) — Can a platform keep you longer while making the visit worth less?
 - [#154 · Every Timestamp](154.md) — How many penalties came before their own explanation?
+- [#156 · The Moving Shadow](156.md) — Can you recover four missing bits by watching a moving floor on a whole-meter display?
+- [#157 · Every Third Tick](157.md) — Why does looking every third tick separate all sixteen floors while every fourth tick leaves some tied forever?
 
 ## ★★★★ Advanced
 

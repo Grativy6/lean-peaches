@@ -8,6 +8,10 @@
 
 24 December 2026 · [Every Timestamp](guide/154.md) follows #153. Hold the event order fixed and change which entries belong together.
 
+24 December 2026 · [The Last Meter](guide/155.md), [The Moving Shadow](guide/156.md) and [Every Third Tick](guide/157.md) follow floor 11 from one snapshot to a moving trace to a clock that skips ticks. Chris Pang (Christopher D. Pang) and Hearthline share the [three experiments and proof map](../examples/elevator/README.md) and [a recipe for growing a peach](../examples/elevator/RECIPE.md). Open `index.html#collection?q=elevator` offline for all three.
+
+The five new reading suggestions connect the trilogy with [Divide by zero](guide/055.md), [Before One · Fixed lamps](guide/123.md) and [Every Timestamp](guide/154.md). The mathematical comparison from #155 to #157 identifies exactly which floors tie under both observation rules. The warning lab proof graph keeps its original scope.
+
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
 ## Machine routes
@@ -21,7 +25,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 154 cards and 497 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 157 cards and 503 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 

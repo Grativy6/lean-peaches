@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Third Tick · A Lean PEACHES elevator experiment</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#142235;--line:#2b4155;--ink:#f6efe0;--dim:#b3c4d5;--gold:#ffbf83;--aqua:#7dd8c5;--mono:ui-monospace,'Cascadia Code','SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 72% 0%,#1a3042 0,transparent 780px),var(--bg)}
+main{max-width:1160px;margin:auto;padding:28px 36px 50px}.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow,summary,small,thead{font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h1,h2{margin:0;font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(44px,6.6vw,76px);line-height:1.04;margin:19px 0 10px}i,.gold{color:var(--gold)}h2{font-size:clamp(26px,4vw,36px);line-height:1.17}p{margin:8px 0 14px}.lede{font-size:17px;color:var(--dim);max-width:760px;margin-bottom:22px}.aqua{color:var(--aqua)}.quiet{font-size:14px;color:var(--dim)}.num,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{color:var(--ink);cursor:pointer;border-radius:8px;border:1px solid #43566b;background:#192d41;padding:8px 13px;font-size:14px;touch-action:manipulation}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#24190f;font-weight:700}button:disabled{opacity:.48;cursor:default}input[type=range]{width:100%;accent-color:#ffc38c;height:28px;margin:2px 0 5px;cursor:pointer}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}label{font-size:15px;font-weight:600}.layout,.duo{display:grid;grid-template-columns:1.06fr 1fr;gap:18px}.panel,details{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:24px;min-width:0}.stage{background:linear-gradient(#0f1c2d,#11233a);padding:17px;display:flex;flex-direction:column;justify-content:space-between}.stage svg{max-height:496px;width:100%;display:block}.stage .row{padding:0 5px}#passnote{margin:6px;min-height:45px}.tag{background:#0b1a2a;border:1px solid #31475a;border-radius:50px;padding:5px 11px}.preset{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.preset button{min-width:0;padding:7px 4px;font:500 14px var(--mono)}.big{font:28px var(--mono);color:var(--gold)}.config{display:flex;flex-direction:column;justify-content:space-between;gap:15px}.rule{border-top:1px solid var(--line);padding-top:17px}.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.measures>div{border:1px solid #34485b;background:#0b192b;padding:12px 14px;border-radius:12px;min-width:0}.measures small{display:block;margin:0 0 5px;font-size:10px;letter-spacing:.07em}.measures b{font:clamp(19px,2.6vw,28px)/1.35 var(--mono);letter-spacing:-.04em;white-space:nowrap}.result{font:25px Georgia,serif;letter-spacing:-.025em;margin:7px 0}.bits{display:flex;gap:6px;align-items:center;margin:12px 0}.bits button{padding:6px 10px;flex:1}.recovery,.duo{margin-top:18px}.recovery h2{margin:5px 0}.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:20px}.tile{background:#101e2f;border:1px solid #344758;border-radius:9px;padding:10px 0;color:#92a8bd;font:14px/1.5 var(--mono)}.tile strong{font:20px var(--mono);display:block;margin-bottom:9px}.tile span{display:block;font-size:12px}.tile.same{background:#20394b;color:#e5ebf4}.tile.hit{background:#513729;border-color:#f8b97a;color:#ffe1c0}.tile.chosen{box-shadow:0 0 0 2px var(--aqua);border-color:transparent}.tile.unique{background:#17433f;color:#a1f1de}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--dim)}.legend span:before{display:inline-block;width:9px;height:9px;content:'';border-radius:2px;margin-right:7px;background:var(--clr)}.claim{font:24px/1.32 Georgia,serif;letter-spacing:-.015em}.box{border-left:2px solid var(--gold);padding:0 0 0 13px}.eq{font:17px/1.5 var(--mono);color:var(--aqua);margin:12px 0}.section{margin:35px 0 15px}.tbl{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #32475a}td{font:15px var(--mono)}th{font-size:11px;letter-spacing:.04em}td:first-child,th:first-child{padding-left:1px}tr:last-child td{border-bottom:0}.active td{color:var(--gold)}details{margin-top:14px;padding:16px 22px}summary{font-size:12px;cursor:pointer;color:var(--ink);letter-spacing:.06em}details[open] summary{margin-bottom:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d1e3e4;font:13px/1.54 var(--mono)}a{color:var(--aqua);text-underline-offset:3px}.refs{margin-top:20px;color:var(--dim);font-size:13px}footer{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}.pill{font:13px var(--mono);color:var(--aqua)}.live{min-height:67px}.panel p:last-child{margin-bottom:0}
+@media(max-width:900px){main{padding:20px 22px}.layout,.duo{grid-template-columns:1fr}.stage{padding:14px}.stage svg{max-height:475px}.tiles{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.config{gap:18px}}
+@media(max-width:530px){main{padding:16px 13px 30px}.topline .eyebrow{font-size:9px;letter-spacing:.08em}.panel{padding:16px}.stage{padding:10px 6px 14px}.stage>.row{padding:0 7px}.stage .tag{font-size:10px;padding:4px 7px;letter-spacing:.04em}.measures{gap:7px}.measures>div{padding:10px}.measures b{font-size:19px}.big{font-size:22px}.tiles{gap:6px}.tile strong{font-size:17px}.tile span{font-size:10.5px}.tile{padding:7px 0}.eyebrow{font-size:10px}.row{gap:6px}.lede{font-size:15px}.preset button{font-size:13px}td{font-size:13px}.legend{font-size:12px}details{padding:14px}.eq{font-size:15px}.stage button{font-size:13px}#passnote{font-size:13px}}
+body{background:radial-gradient(ellipse at 92% 0%,#1b3945,transparent 800px),#0a1421}h1{font-size:clamp(39px,6.1vw,70px)}.lede{max-width:900px}.lab{display:grid;grid-template-columns:45fr 55fr;gap:16px;align-items:stretch}.dial{padding:16px;background:linear-gradient(#112237,#0b192a);text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center}.dial svg{width:100%;display:block;max-height:360px}.dial .row{width:100%}.dial .quiet{max-width:390px;margin:6px 0 10px}h3{font:26px/1.12 Georgia,serif;letter-spacing:-.02em;margin:8px 0 13px}button.primary{color:#142233;background:var(--aqua);border-color:var(--aqua)}.choices,.starts{display:flex;gap:7px;flex-wrap:wrap}.choices button{flex:1;padding:7px 6px;font:14px var(--mono)}.numbers{font-variant-numeric:tabular-nums}.vitals{display:grid;grid-template-columns:1fr 1fr;gap:14px}.val{font:20px var(--mono);color:var(--gold)}.readout{padding:15px;border-radius:11px;background:#0b1828;border:1px solid #304559}.readout p{margin:6px 0}.result{font-size:24px}.detail{min-height:46px}.config{gap:12px}.bottom{margin-top:18px}.track{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.post{border:1px solid #355065;border-radius:6px;background:#102033;min-width:27px;flex:1;color:#93adbf;line-height:1.5;text-align:center;font:15px/1.7 var(--mono)}.post.y{background:#4c392f;color:#ffcc95;border-color:#cd9860}.post.f{background:#17433f;color:#adf4e5;border-color:var(--aqua)}.post.true{box-shadow:0 0 0 1.5px var(--gold)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair>div{min-width:0}.data{margin:12px 0 6px}.data th{font-size:12px;letter-spacing:.02em}.data td,.data th{padding:6px 3px;text-align:center;min-width:28px}.data th:first-child{text-align:left;min-width:78px}.data tr:last-child{color:var(--gold)}.data tr:nth-child(2){color:var(--aqua)}.starts button{font:15px var(--mono);padding:9px 11px}.starts button[aria-pressed=true]{background:var(--aqua);color:#0e2531;border-color:var(--aqua)}.tiny{padding:6px 10px;font-size:13px}.work{margin-top:22px;padding:10px 2px 2px}.work li{margin:9px 0;color:var(--dim)}.work li b{color:var(--ink)}.trim{margin-bottom:4px}.explain{font-size:15px}.live{min-height:0}.wide{max-width:850px}#jump{max-width:100%;font-size:14px}.eq{overflow-wrap:anywhere}.work ol{padding-left:22px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.dial svg{max-height:330px}.dial .quiet{margin:3px auto}.config{padding:19px}.dial{padding:15px}.track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}.post{min-width:0}}
+@media(max-width:530px){.pair{grid-template-columns:1fr;gap:3px}#jump{font-size:13px}.vitals{gap:8px}.choices button{min-width:27px;padding:6px 2px}.val{font-size:16px}.quiet{font-size:13px}.data td{font-size:13px}.lede{font-size:15px}.dial svg{max-height:264px}.dial{padding:10px}.dial .quiet{margin:0 4px 5px}.dial .row{padding:4px}.post{font-size:13px}.starts button{padding:8px 10px}.tune label{font-size:13px}.result{font-size:22px}.config{gap:9px;padding:14px}}
+
+.liftlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;align-items:center;margin-top:1.25rem}
+.liftlinks a{font:500 13px/1.6 system-ui,sans-serif;color:#a9d6dc;text-underline-offset:4px}
+.liftlinks a:is([aria-current],:hover,:focus-visible){color:#ffbf83}
+.liftlinks a[aria-current]{text-decoration:none}
+</style></head><body><main><header>
+<div class="row topline">
+<div class="logo"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 12C4 5 0 23 16 29C32 22 28 5 16 12" fill="#e9996a"/><path d="M16 12Q23 18 16 29C32 22 28 5 16 12" fill="#ffc995"/><path d="M16 10Q15 0 5 4Q8 10 16 10M16 11Q19 1 28 4Q25 10 16 11" fill="#80d6bf"/></svg><span class="eyebrow">Hearthline &nbsp; / &nbsp; PEACHES · 03</span></div>
+<span class="eyebrow">24 Dec 2026</span></div>
+<div class="liftlinks" role="navigation" aria-label="Elevator trilogy"><a href="index.html">Elevator trilogy</a><a href="The-Last-Meter.html">01 · The Last Meter</a><a href="The-Moving-Shadow.html">02 · The Moving Shadow</a><a href="Every-Third-Tick.html" aria-current="page">03 · Every Third Tick</a><a href="index.html#recipe">Recipe</a></div>
+<h1>Every <i>third</i> tick</h1>
+<p class="lede">The elevator moves one sixteenth of a meter each tick. You only get to look every third tick. Can the same whole-meter ruler still tell you which floor you picked?</p></header>
+<div class="lab">
+<section class="panel dial">
+<div class="row"><span class="eyebrow aqua">Positions within a meter</span><button class="tiny primary" id="play">▶ &nbsp;Trace the path</button></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="wheel" role="img" viewBox="0 0 360 360" aria-label="Circular plot of the positions sampled within one meter"></svg>
+<p class="quiet" id="dialNote"></p>
+</section>
+<section class="panel config">
+<div>
+<div class="row"><label for="stride">Look every <output for="stride" class="gold" id="strideValue"></output></label><span id="gcd" class="pill"></span></div>
+<input type="range" id="stride" min="1" max="32" value="3">
+<div class="choices" id="presets"></div></div>
+<div class="vitals tune">
+<div><div class="row"><label for="size">Ticks / m</label><output for="size" class="val" id="sizeValue"></output></div><input type="range" id="size" min="2" max="24" value="16"></div>
+<div><div class="row"><label for="floor">Floor</label><output for="floor" class="val" id="floorValue"></output></div><input type="range" id="floor" min="0" max="15" value="11"></div>
+</div>
+<div class="readout" aria-live="polite"><span class="eyebrow" id="resultTop"></span><div class="result" id="result"></div>
+<div class="track" id="floors"></div><p class="quiet detail" id="reason"></p></div>
+<div><p class="quiet">Keep the stride at 3. Change only the number of divisions in a meter. What was special about 16?</p>
+<div class="row"><button id="jump">Try 15 divisions</button><button id="reset" class="tiny">Reset</button></div></div>
+</section></div>
+<section class="panel bottom">
+<span class="eyebrow gold">The actual trace &nbsp; / &nbsp; Start at zero</span>
+<h2 class="trim">Subtract the motion.</h2>
+<p class="quiet">Each column is one observation. The base row is calculated from the clock and the known motion. The last row records whether the chosen marker has reached the next meter before the base.</p>
+<div class="tbl" tabindex="0"><table id="raw" class="data"></table></div>
+<p class="eq" id="decode"></p>
+<p class="quiet" id="last"></p>
+</section>
+<section class="panel bottom" id="observers">
+<div class="row"><span class="eyebrow aqua">Change the story</span><button class="tiny primary" id="example">Set up a stride of 4</button></div>
+<h2 class="trim">Let a second observer start late.</h2>
+<p class="quiet">Each observer looks at the same interval for one full cycle. Choose the starting ticks below. Two people starting in the same residue class visit the same positions, in a different order or on a later pass.</p>
+<div class="row"><div class="starts" id="starts"></div><button id="add" class="tiny">Add missing starts</button></div>
+<p class="quiet" id="startText"></p>
+<div class="track" id="phases"></div>
+<div class="row"><span class="quiet">Highlighted positions were visited. Position 0 is optional.</span><button class="tiny" id="clear">Keep only start 0</button></div>
+<p class="claim box" id="rescue"></p>
+<p id="witness" class="quiet"></p>
+</section>
+<div class="duo">
+<article class="panel"><span class="eyebrow gold">The classification</span>
+<h3>What survives forever?</h3>
+<p>Take N equally spaced markers in a meter. Floor i starts at i/N meters. Each tick adds 1/N meter, and we sample at 0, s, 2s, … with a known positive integer stride s.</p>
+<div class="eq">d = gcd(s, N) &nbsp; · &nbsp; m = N/d</div>
+<p>Write both N and s as multiples of d. After dividing by d, their reduced values are coprime. The first m observations visit all multiples of d within a meter, exactly once each. Only the positions within the meter repeat. Whole-meter readings can keep growing.</p>
+<p>Over that cycle, subtract the base total from the marker total. You get ⌊i/d⌋. Even a scrambled list of marker readings has the right sum.</p>
+<p class="box claim">Two floors agree at every sampled time exactly when they lie in the same aligned block of d floors.</p>
+<p class="quiet">For d = 1 you get the floor itself. Otherwise the missing information is its position inside that block. Knowing the remainder i mod d repairs the loss.</p></article>
+<article class="panel"><span class="eyebrow gold">A recipe for a peach</span>
+<h3>Where did the story stop agreeing?</h3>
+<ol style="padding-left:20px">
+<li><p><b>Keep a rule fixed.</b> Up stays up. The ruler still rounds down.</p></li>
+<li><p><b>Find where the analogy breaks.</b> Multiplying by zero erases the number. A bad ruler leaves the height out in the world.</p></li>
+<li><p><b>Give someone in the story a choice.</b> The observer can choose when to look.</p></li>
+<li><p><b>Make two guesses compete.</b> Maybe any changing reading helps. Maybe the observer has to visit every useful position. Stride 16 settles the first guess.</p></li>
+<li><p><b>Ask what fails and by how much.</b> The greatest common divisor tells you exactly which floors stay tied.</p></li>
+<li><p><b>Take the proof back into the story.</b> Now the second observer knows exactly when to show up.</p></li>
+</ol></article>
+</div>
+<details><summary>What Lean verified</summary>
+<p>In the <code>EveryThirdTick</code> namespace, the core results are <code>StrideStory.full_iff</code>, <code>forever_iff</code>, <code>scrambled</code>, <code>every_third_tick</code> and <code>StrideRescue.schedule_iff</code>. The first four assume an aligned initial observation. The last one covers multiple known starting times.</p>
+<p>For multiple starts you need a representative of every class modulo d containing a nonzero position. If d &lt; N, every class is needed. If d = N, the start at zero supplies no useful split, so only starts 1 through N − 1 are necessary.</p>
+<p>The model assumes uniform motion, exact times and noiseless whole-meter readings. The simulation lets N range from 2 to 24. The main theorem covers every positive N.</p></details>
+<details><summary>Read the verified Lean source</summary><pre>import Std
+
+/-!
+# Every third tick
+A whole-meter ruler, N equally spaced markers and a clock. Marker i begins
+at i/N meters. Each tick adds 1/N meter. At k = 0, 1, ... we sample at s*k.
+For the main result start at EveryThirdTick.StrideStory.full_iff.
+EveryThirdTick.StrideStory.forever_iff covers noncoprime strides. The last section
+allows several observers starting on different ticks.
+All observation laws below are discrete and exact.
+-/
+
+-- The outer namespace keeps the reused sweep lemmas independent when all
+-- three standalone studies are imported together.
+namespace EveryThirdTick
+
+/-!
+# How a moving mark identifies itself
+
+At tick zero mark i lies i/N metres from the ruler origin. Each tick advances
+it by 1/N of a metre. For N = 16, marks 0 through 15 all read zero at first.
+-/
+
+namespace TraceSum
+
+variable {N i t : Nat}
+
+/-- The ruler reports the whole number of metres at tick t. -/
+def reading (N i t : Nat) : Nat := (i + t) / N
+
+/-- Record one complete sweep, from tick 0 through tick N − 1. -/
+def sweep (N i : Nat) : List Nat := (List.range N).map (reading N i)
+
+/-- Compare two windows of length N by including both endpoints. -/
+private theorem slide (f : Nat → Nat) (N : Nat) :
+    f 0 + ((List.range N).map (fun t =&gt; f t.succ)).sum =
+      ((List.range N).map f).sum + f N := by
+  calc
+    _ = ((List.range (N + 1)).map f).sum := by
+      rw [List.range_succ_eq_map, List.map_cons, List.map_map, List.sum_cons]
+      rfl
+    _ = _ := by
+      rw [List.range_succ, List.map_append, List.sum_append, List.map_singleton,
+        List.sum_singleton]
+
+/-- The entering reading exceeds the outgoing one by exactly one metre. -/
+theorem sum_sweep (hN : 0 &lt; N) (i : Nat) : (sweep N i).sum = i := by
+  induction i with
+  | zero =&gt;
+    apply List.sum_eq_zero_iff_forall_eq_nat.mpr
+    intro r hr
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hr
+    simpa only [reading, Nat.zero_add] using Nat.div_eq_of_lt (List.mem_range.mp ht)
+  | succ i ih =&gt;
+    have step := slide (reading N i) N
+    unfold sweep at ih ⊢
+    rw [ih] at step
+    unfold reading at step ⊢
+    rw [Nat.add_div_right _ hN, Nat.add_left_comm i (i / N)] at step
+    simpa only [Nat.succ_add, Nat.add_succ] using Nat.add_left_cancel step
+
+end TraceSum
+
+/-!
+Sampling at times 0, s, 2s, ... on a dial of N ticks visits exactly the
+multiples of d = gcd(s, N). Each occurs once in the first m = N / d samples.
+This includes a stationary dial (s = 0), for which m = 1.
+-/
+namespace StrideOrbit
+
+variable {N s : Nat}
+
+theorem gcd_pos (hN : 0 &lt; N) : 0 &lt; Nat.gcd s N :=
+  Nat.gcd_pos_of_pos_right s hN
+
+theorem period_pos (hN : 0 &lt; N) : 0 &lt; N / Nat.gcd s N :=
+  Nat.div_gcd_pos_of_pos_right s hN
+
+theorem gcd_mul_period (N s : Nat) : Nat.gcd s N * (N / Nat.gcd s N) = N :=
+  Nat.mul_div_cancel&#x27; (Nat.gcd_dvd_right s N)
+
+/-- A return to phase zero occurs exactly at multiples of the period. -/
+theorem period_dvd_iff (hN : 0 &lt; N) (k : Nat) :
+    N / Nat.gcd s N ∣ k ↔ N ∣ s * k := by
+  rw [Nat.div_dvd_iff_dvd_mul (Nat.gcd_dvd_right s N) (gcd_pos hN),
+    Nat.gcd_comm s N, Nat.dvd_gcd_mul_iff_dvd_mul]
+
+theorem periodic (hN : 0 &lt; N) (k : Nat) :
+    (s * (k + N / Nat.gcd s N)) % N = (s * k) % N := by
+  obtain ⟨q, hq⟩ := (period_dvd_iff (s := s) hN _).mp (Nat.dvd_refl _)
+  rw [Nat.mul_add, hq, Nat.add_mul_mod_self_left]
+
+/-- Equal phases force the gap between the sample indices to be a whole
+    number of periods. Truncated subtraction also covers i &lt; j. -/
+theorem period_dvd_sub (hN : 0 &lt; N) {i j : Nat}
+    (h : (s * i) % N = (s * j) % N) : N / Nat.gcd s N ∣ i - j := by
+  rw [period_dvd_iff hN, Nat.mul_sub]
+  have hd := Nat.dvd_sub (Nat.dvd_sub_mod (n := N) (s * i)) (Nat.dvd_sub_mod (s * j))
+  rw [h, Nat.sub_sub_sub_cancel_right (Nat.mod_le _ _)] at hd
+  exact hd
+
+theorem orbit_injective (hN : 0 &lt; N) {i j : Nat}
+    (hi : i &lt; N / Nat.gcd s N) (hj : j &lt; N / Nat.gcd s N)
+    (h : (s * i) % N = (s * j) % N) : i = j := by
+  apply Nat.le_antisymm
+  · exact Nat.sub_eq_zero_iff_le.mp
+      (Nat.eq_zero_of_dvd_of_lt (period_dvd_sub hN h) (Nat.sub_lt_of_lt hi))
+  · exact Nat.sub_eq_zero_iff_le.mp
+      (Nat.eq_zero_of_dvd_of_lt (period_dvd_sub hN h.symm) (Nat.sub_lt_of_lt hj))
+
+theorem orbit_nodup (hN : 0 &lt; N) :
+    ((List.range (N / Nat.gcd s N)).map (fun k =&gt; (s * k) % N)).Nodup := by
+  apply List.nodup_iff_eq_of_getElem_eq.mpr
+  intro i j hi hj h
+  simp only [List.getElem_map, List.getElem_range] at h
+  simp only [List.length_map, List.length_range] at hi hj
+  exact orbit_injective hN hi hj h
+
+/-- An injective list that fits inside another list of the same length
+    already exhausts it. -/
+private theorem perm_of_subset {xs ys : List Nat} (hx : xs.Nodup)
+    (sub : xs ⊆ ys) (len : xs.length = ys.length) : xs.Perm ys := by
+  induction xs generalizing ys with
+  | nil =&gt; exact List.nil_perm.mpr (List.eq_nil_of_length_eq_zero len.symm)
+  | cons x xs ih =&gt;
+    have ⟨hy, hsub⟩ := List.cons_subset.mp sub
+    have ⟨hn, hxs⟩ := List.nodup_cons.mp hx
+    refine List.cons_perm_iff_perm_erase.mpr ⟨hy, ih hxs ?_ ?_⟩
+    · intro a ha
+      exact (List.mem_erase_of_ne (show a ≠ x from fun he =&gt; hn (he ▸ ha))).mpr (hsub ha)
+    · rw [List.length_erase_of_mem hy, ← len, List.length_cons, Nat.add_sub_cancel]
+
+/-- One complete period in time order is a permutation of the evenly
+    spaced phases in increasing order. -/
+theorem orbit_perm (hN : 0 &lt; N) :
+    ((List.range (N / Nat.gcd s N)).map (fun k =&gt; (s * k) % N)).Perm
+      ((List.range (N / Nat.gcd s N)).map (fun j =&gt; Nat.gcd s N * j)) := by
+  refine perm_of_subset (orbit_nodup hN) ?_ (by simp)
+  intro r hr
+  obtain ⟨k, _, rfl⟩ := List.mem_map.mp hr
+  have hd : Nat.gcd s N ∣ (s * k) % N :=
+    (Nat.dvd_mod_iff (Nat.gcd_dvd_right s N)).mpr
+      (Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_left s N) k)
+  refine List.mem_map.mpr ⟨(s * k) % N / Nat.gcd s N, List.mem_range.mpr ?_,
+    Nat.mul_div_cancel&#x27; hd⟩
+  apply Nat.lt_of_mul_lt_mul_left (a := Nat.gcd s N)
+  rw [Nat.mul_div_cancel&#x27; hd, gcd_mul_period]
+  exact Nat.mod_lt _ hN
+
+end StrideOrbit
+
+namespace StrideDecoder
+
+variable {N s i j : Nat}
+
+/-- Whole metres reported after k strides of s grid units. -/
+def reading (N s i k : Nat) : Nat := (i + s * k) / N
+
+/-- Subtract the known whole metres travelled at each tick of one orbit. -/
+def decode (N s i : Nat) : Nat :=
+  ((List.range (N / Nat.gcd s N)).map (fun k =&gt; reading N s i k - s * k / N)).sum
+
+/-- Only the fractional part of the motion contributes to the corrected reading. -/
+private theorem corrected (hN : 0 &lt; N) (i t : Nat) :
+    (i + t) / N - t / N = (i + t % N) / N := by
+  have h : (i + t) / N = (i + t % N) / N + t / N := by
+    rw [← Nat.add_mul_div_left _ _ hN, Nat.add_assoc, Nat.mod_add_div]
+  rw [h, Nat.add_sub_cancel]
+
+/-- Measure in blocks of gcd(s,N) grid units. -/
+private theorem by_block (hN : 0 &lt; N) (s i t : Nat) :
+    (i + Nat.gcd s N * t) / N = (i / Nat.gcd s N + t) / (N / Nat.gcd s N) := by
+  rw [← Nat.add_mul_div_left i t (Nat.gcd_pos_of_pos_right s hN),
+      Nat.div_div_eq_div_mul, Nat.mul_div_cancel&#x27; (Nat.gcd_dvd_right s N)]
+
+/-- One orbit, sorted by phase, is an ordinary sweep on the coarser grid. -/
+theorem decode_eq (hN : 0 &lt; N) (s i : Nat) : decode N s i = i / Nat.gcd s N := by
+  have hp := ((StrideOrbit.orbit_perm (s := s) hN).map (fun r =&gt; (i + r) / N)).sum_nat
+  simp only [List.map_map, Function.comp_def, by_block hN] at hp
+  have hlen := Nat.div_pos (Nat.gcd_le_right s hN) (Nat.gcd_pos_of_pos_right s hN)
+  unfold decode reading
+  simp only [corrected hN]
+  exact hp.trans (TraceSum.sum_sweep hlen (i / Nat.gcd s N))
+
+/-- No future tick can distinguish two marks in the same block. -/
+theorem reading_eq_of_div_eq (hN : 0 &lt; N) (h : i / Nat.gcd s N = j / Nat.gcd s N)
+    (k : Nat) : reading N s i k = reading N s j k := by
+  obtain ⟨t, ht⟩ := Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_left s N) k
+  unfold reading
+  rw [ht, by_block hN, by_block hN, h]
+
+end StrideDecoder
+
+namespace StrideStory
+
+open StrideDecoder
+variable {N s i j : Nat}
+
+/-- One observation at each reachable phase, including time zero. -/
+def tape (N s i : Nat) : List Nat :=
+  (List.range (N / Nat.gcd s N)).map (reading N s i)
+
+/-- A deliberately simple decoder. Discard the sampling order, then subtract
+    the sum predicted for the base from the sum observed for the marker. -/
+def unpack (N s : Nat) (xs : List Nat) := xs.sum - (tape N s 0).sum
+
+private theorem separate (N : Nat) (samples : List Nat) (s i : Nat) :
+    (samples.map (reading N s i)).sum =
+      (samples.map (reading N s 0)).sum +
+      (samples.map (fun k =&gt; reading N s i k - s*k/N)).sum := by
+  induction samples with
+  | nil =&gt; simp
+  | cons k ks ih =&gt;
+    simp only [List.map_cons, List.sum_cons, ih]
+    have bound : s*k/N ≤ reading N s i k :=
+      Nat.div_le_div_right (Nat.le_add_left _ _)
+    have hbase : reading N s 0 k = s*k/N := by simp [reading]
+    omega
+
+theorem raw_sum (hN : 0 &lt; N) (s i : Nat) :
+    (tape N s i).sum = (tape N s 0).sum + i / Nat.gcd s N := by
+  rw [← decode_eq hN s i]
+  exact separate N _ s i
+
+theorem scrambled (hN : 0 &lt; N) (s i : Nat) {xs : List Nat}
+    (perm : xs.Perm (tape N s i)) : unpack N s xs = i / Nat.gcd s N := by
+  unfold unpack
+  rw [perm.sum_nat, raw_sum hN s i, Nat.add_sub_cancel_left]
+
+/-- This exactly classifies the traces, including every future observation. -/
+theorem forever_iff (hN : 0 &lt; N) (s i j : Nat) :
+    reading N s i = reading N s j ↔ i / Nat.gcd s N = j / Nat.gcd s N := by
+  constructor
+  · intro e
+    rw [← decode_eq hN s i, ← decode_eq hN s j]
+    unfold decode
+    rw [e]
+  · intro e
+    exact funext (reading_eq_of_div_eq hN e)
+
+theorem one_orbit_iff (hN : 0 &lt; N) (s i j : Nat) :
+    tape N s i = tape N s j ↔ i / Nat.gcd s N = j / Nat.gcd s N := by
+  constructor
+  · intro eq
+    have h := congrArg List.sum eq
+    rw [raw_sum hN s i, raw_sum hN s j] at h
+    exact Nat.add_left_cancel h
+  · intro eq
+    unfold tape
+    rw [(forever_iff hN s i j).mpr eq]
+
+/-- On the physical set of N markers, a single aligned stride recovers
+    every identity exactly when the stride and number of phases are coprime. -/
+theorem full_iff (hN : 0 &lt; N) (s : Nat) :
+    Function.Injective (fun i : Fin N =&gt; tape N s i.val) ↔ Nat.gcd s N = 1 := by
+  constructor
+  · intro inj
+    have pos := Nat.gcd_pos_of_pos_right s hN
+    have bound := Nat.gcd_le_right s hN
+    by_cases large : 1 &lt; Nat.gcd s N
+    · have hn : 1 &lt; N := by omega
+      let a : Fin N := ⟨0,hN⟩
+      let b : Fin N := ⟨1,hn⟩
+      have h : a = b := inj ((one_orbit_iff hN s 0 1).mpr
+        ((Nat.div_eq_of_lt pos).trans (Nat.div_eq_of_lt large).symm))
+      have e : (0 : Nat) = 1 := congrArg Fin.val h
+      omega
+    · omega
+  · intro coprime a b obs
+    have eq := (one_orbit_iff hN s a.val b.val).mp obs
+    exact Fin.ext (by simpa [coprime] using eq)
+
+/-- Each block loses exactly the position inside that block.
+    Retain that digit and the decoder recovers any natural input. -/
+theorem repair (hN : 0 &lt; N) (s i : Nat) :
+    Nat.gcd s N * unpack N s (tape N s i) + i % Nat.gcd s N = i := by
+  rw [scrambled hN s i (List.Perm.refl _), Nat.div_add_mod]
+
+theorem every_third_tick (i : Nat) : (tape 16 3 i).sum = 15 + i := by
+  have base : (tape 16 3 0).sum = 15 := by decide
+  rw [raw_sum (by decide), base, show Nat.gcd 3 16 = 1 by decide, Nat.div_one]
+
+example : (tape 16 3 11).sum = 26 := by decide
+example : reading 16 4 8 = reading 16 4 11 :=
+  (forever_iff (by decide) 4 8 11).mpr (by decide)
+
+end StrideStory
+
+/-!
+# Which fixed schedules recover every mark?
+
+A gap is named by its right endpoint. To tell marks k − 1 and k apart,
+some observation must cut gap k. A single threshold can cut only one gap.
+-/
+
+namespace TraceLower
+
+variable {N : Nat} {Time Value : Type}
+
+/-- The same list of observation times is used for every mark. -/
+def record (read : Time → Fin N → Value) (times : List Time) (i : Fin N) : List Value :=
+  times.map fun t =&gt; read t i
+
+/-- Time can be continuous. The only hypothesis is that any change between
+adjacent marks occurs at the indicated gap. Constant readings are allowed. -/
+def OneCut (read : Time → Fin N → Value) (cut : Time → Nat) : Prop :=
+  ∀ t (i j : Fin N), i.val + 1 = j.val → cut t ≠ j.val → read t i = read t j
+
+theorem every_gap {read : Time → Fin N → Value} {cut : Time → Nat} {times : List Time}
+    (one : OneCut read cut) (inj : Function.Injective (record read times))
+    (k : Nat) (hk : 0 &lt; k) (hN : k &lt; N) : k ∈ times.map cut := by
+  by_cases hit : k ∈ times.map cut
+  · exact hit
+  · have same : record read times ⟨k - 1, by omega⟩ = record read times ⟨k, hN⟩ := by
+      apply List.map_inj_left.mpr
+      intro t ht
+      exact one t _ _ (by simp; omega) (fun e =&gt; hit (List.mem_map.mpr ⟨t, ht, e⟩))
+    have impossible : k - 1 = k := congrArg Fin.val (inj same)
+    omega
+
+/-- A fixed list of arbitrary one-cut observations needs at least N − 1 entries. -/
+theorem threshold_lower_bound {read : Time → Fin N → Value} {cut : Time → Nat}
+    {times : List Time} (one : OneCut read cut)
+    (inj : Function.Injective (record read times)) : N - 1 ≤ times.length := by
+  have sub : List.range&#x27; 1 (N - 1) ⊆ times.map cut := by
+    intro k hk
+    obtain ⟨lo, hi⟩ := List.mem_range&#x27;_1.mp hk
+    exact every_gap one inj k lo (by omega)
+  simpa using (List.nodup_range&#x27; 1).length_le_of_subset sub
+
+/-- The meter reports the whole part of the position (i + t) / N. -/
+def meter (t : Nat) (i : Fin N) : Nat := (i.val + t) / N
+
+theorem meter_value (t : Nat) (i : Fin N) :
+    meter t i = t / N + if N - t % N ≤ i.val then 1 else 0 := by
+  simp only [meter, Nat.add_div (Nat.zero_lt_of_lt i.isLt), Nat.div_eq_of_lt i.isLt,
+    Nat.zero_add, Nat.mod_eq_of_lt i.isLt, Nat.sub_le_iff_le_add]
+
+theorem meter_one_cut : OneCut (meter (N := N)) (fun t =&gt; N - t % N) := by
+  intro t i j adjacent miss
+  change N - t % N ≠ j.val at miss
+  rw [meter_value, meter_value]
+  split &lt;;&gt; split &lt;;&gt; omega
+
+/-- Whole turns add a common baseline. The useful phases are precisely 1 through N − 1. -/
+theorem schedule_iff (times : List Nat) :
+    Function.Injective (record (meter (N := N)) times) ↔
+      ∀ r, 0 &lt; r → r &lt; N → ∃ t ∈ times, t % N = r := by
+  constructor
+  · intro inj r pos lt
+    have hit := every_gap meter_one_cut inj (N - r) (by omega) (by omega)
+    obtain ⟨t, ht, he⟩ := List.mem_map.mp hit
+    exact ⟨t, ht, by omega⟩
+  · intro phases i j eq
+    have le (a b : Fin N) (same : record meter times a = record meter times b) :
+        a.val ≤ b.val := by
+      apply Nat.le_of_not_gt
+      intro gt
+      obtain ⟨t, ht, phase⟩ := phases (N - a.val) (by omega) (by omega)
+      have h : meter t a = meter t b := List.map_inj_left.mp same t ht
+      rw [meter_value, meter_value, phase] at h
+      split at h &lt;;&gt; split at h &lt;;&gt; omega
+    exact Fin.ext (Nat.le_antisymm (le i j eq) (le j i eq.symm))
+
+end TraceLower
+
+namespace StrideRescue
+
+variable {N s : Nat}
+
+/-- Take one complete period from each starting time. -/
+def times (N s : Nat) (starts : List Nat) : List Nat :=
+  starts.flatMap fun a =&gt; (List.range (N / Nat.gcd s N)).map fun k =&gt; a + s * k
+
+/-- A run from a visits precisely the phases congruent to a modulo gcd(s,N). -/
+theorem hits_iff (starts : List Nat) {r : Nat} (hr : r &lt; N) :
+    (∃ t ∈ times N s starts, t % N = r) ↔
+      ∃ a ∈ starts, a % Nat.gcd s N = r % Nat.gcd s N := by
+  let d := Nat.gcd s N
+  have hd : d ∣ N := Nat.gcd_dvd_right s N
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    obtain ⟨a, ha, hk⟩ := List.mem_flatMap.mp ht
+    obtain ⟨k, _, rfl⟩ := List.mem_map.mp hk
+    refine ⟨a, ha, ?_⟩
+    rw [Nat.mod_mod_of_dvd _ hd, Nat.add_mod,
+      Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_left s N) k),
+      Nat.add_zero, Nat.mod_mod]
+  · rintro ⟨a, ha, he⟩
+    change a % d = r % d at he
+    have hN := Nat.zero_lt_of_lt hr
+    -- Move forward by the difference of the two phases, allowing one wrap.
+    let b := r + N - a % N
+    have shift : a % N + b = r + N :=
+      Nat.add_sub_of_le (Nat.le_trans (Nat.le_of_lt (Nat.mod_lt a hN)) (Nat.le_add_left N r))
+    have hb : d ∣ b := by
+      have eq : (r + N) % d = a % N % d := by
+        rw [Nat.mod_mod_of_dvd _ hd, he, Nat.add_mod, Nat.mod_eq_zero_of_dvd hd,
+          Nat.add_zero, Nat.mod_mod]
+      have diff := Nat.dvd_sub (Nat.dvd_sub_mod (n := d) (r + N)) (Nat.dvd_sub_mod (a % N))
+      rw [eq, Nat.sub_sub_sub_cancel_right (Nat.mod_le _ _)] at diff
+      exact diff
+    have hit := (StrideOrbit.orbit_perm (s := s) hN).mem_iff.mpr
+      (List.mem_map.mpr ⟨b % N / d,
+        List.mem_range.mpr (Nat.div_lt_div_of_lt_of_dvd hd (Nat.mod_lt b hN)),
+        Nat.mul_div_cancel&#x27; ((Nat.dvd_mod_iff hd).mpr hb)⟩)
+    obtain ⟨k, hk, hkr⟩ := List.mem_map.mp hit
+    refine ⟨a + s * k, List.mem_flatMap.mpr ⟨a, ha, List.mem_map.mpr ⟨k, hk, rfl⟩⟩, ?_⟩
+    rw [← Nat.add_mod_mod, hkr, Nat.add_mod_mod, ← Nat.mod_add_mod, shift,
+      Nat.add_mod_right, Nat.mod_eq_of_lt hr]
+
+/-- Exactly the starting classes containing a nonzero phase are required. -/
+theorem schedule_iff (N s : Nat) (starts : List Nat) :
+    Function.Injective (TraceLower.record (TraceLower.meter (N := N)) (times N s starts)) ↔
+      ∀ r, 0 &lt; r → r &lt; N → ∃ a ∈ starts, a % Nat.gcd s N = r % Nat.gcd s N := by
+  rw [TraceLower.schedule_iff]
+  exact ⟨fun h r pos lt =&gt; (hits_iff starts lt).mp (h r pos lt),
+         fun h r pos lt =&gt; (hits_iff starts lt).mpr (h r pos lt)⟩
+
+/-- For a proper divisor d, even class zero is needed since it contains phase d. -/
+theorem all_classes_iff (starts : List Nat) (hd : Nat.gcd s N &lt; N) :
+    Function.Injective (TraceLower.record (TraceLower.meter (N := N)) (times N s starts)) ↔
+      List.range (Nat.gcd s N) ⊆ starts.map (· % Nat.gcd s N) := by
+  have pos := Nat.gcd_pos_of_pos_right s (Nat.zero_lt_of_lt hd)
+  rw [schedule_iff]
+  constructor
+  · intro h r hr
+    have lt := List.mem_range.mp hr
+    apply List.mem_map.mpr
+    by_cases zero : r = 0
+    · simpa [zero] using h _ pos hd
+    · simpa [Nat.mod_eq_of_lt lt] using h r (by omega) (Nat.lt_trans lt hd)
+  · intro h r _ _
+    exact List.mem_map.mp (h (List.mem_range.mpr (Nat.mod_lt r pos)))
+
+example : Function.Injective (TraceLower.record (TraceLower.meter (N := 16))
+    (times 16 4 [0, 1, 2, 3])) := by
+  apply (all_classes_iff _ (by decide)).mpr
+  decide
+
+end StrideRescue
+
+end EveryThirdTick
+</pre></details>
+<footer class="row"><span class="eyebrow">Chris Pang &amp; Hearthline &nbsp; · &nbsp; Christmas Eve</span><span class="quiet">Offline experiment &nbsp; · &nbsp; Lean 4.37.0-rc1</span></footer></main>
+<script>'use strict';
+// The offline Peachédex supplies these links outside its sandboxed reader.
+if (window.self !== window.top && location.protocol === 'file:') document.querySelector('.liftlinks').remove();
+
+const el=id=>document.getElementById(id),txt=(id,v)=>el(id).textContent=v,html=(id,v)=>el(id).innerHTML=v;
+const range=n=>Array.from({length:n},(_,i)=>i),gcd=(a,b)=>b===0?a:gcd(b,a%b),sum=a=>a.reduce((x,y)=>x+y,0);
+const gold='#ffbf83',aqua='#7dd8c5',dark='#0d1b2a',muted='#9fb3ca';
+let N=16,s=location.hash==="#observers"?4:3,i=11,d=1,m=16,starts=new Set([0]),timer=null,step=0;
+function values(N,s,i){
+ const d=gcd(s,N),m=N/d,times=range(m).map(k=>s*k),pos=times.map(x=>x%N),floor=times.map(x=>Math.floor((x+i)/N)),base=times.map(x=>Math.floor(x/N)),diff=floor.map((v,k)=>v-base[k]),rank=sum(floor)-sum(base);
+ return {d,m,times,pos,floor,base,diff,rank,lo:d*rank,hi:d*(rank+1)-1}
+}
+function point(j,r){
+ const a=j*2*Math.PI/N;return [180+r*Math.sin(a),180-r*Math.cos(a)]
+}
+function dot(x,y,r,f,c,w=1){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function label(x,y,t,c,n){return '<text x="'+x+'" y="'+y+'" font-family="ui-monospace,monospace" font-size="'+n+'" fill="'+c+'" text-anchor="middle" dominant-baseline="central">'+t+'</text>'}
+function edge(a,b,c,w=1){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dial(j){
+ const pts=range(m).map(k=>(k*s)%N),nat=range(N),filled=new Set(pts.slice(0,j+1)),closing=j===m,current=pts[j%m];
+ let v=dot(180,180,154,'#0a182a','#385068')+dot(180,180,129,'none','#344b63');
+ for(let p=0;p<N*4;p++)v+=edge(point(p/4,p%4===0?137:143),point(p/4,149),p%4===0?'#83acb6':'#3e5971');
+ for(let k=1;k<=j;k++)v+=edge(point(pts[k-1],129),point(pts[k%m],129),k===j&&!closing?gold:'#6ccabb',k===j&&!closing?2.9:1.6);
+ for(const p of nat){
+  const hot=filled.has(p),focus=p===current,[x,y]=point(p,129),[u,w]=point(p,167);
+  v+=dot(x,y,focus?7.6:5.7,focus?gold:hot?aqua:dark,focus?gold:hot?aqua:'#586b7e',1.7);
+  v+=label(u,w,p,focus?gold:hot?aqua:muted,N>18?12:14)
+ }
+ v+=dot(180,180,56,'#112238','#486177')+label(180,165,filled.size+' / '+N,aqua,19)+label(180,194,'POSITIONS',muted,11);
+ html('wheel',v);el('wheel').setAttribute('aria-label',filled.size+' of '+N+' positions visited. Current position '+current+'.');
+ txt('dialNote',closing?'After '+m+' steps we return to 0. '+(d===1?'Every position was visited.':(N-m)+' positions were skipped.'):'Tick '+(s*j)+' · Position '+current+' of '+N+'. The next step lands at '+pts[(j+1)%m]+'.')
+}
+function halt(){clearInterval(timer);timer=null;txt('play','▶  Trace the path')}
+function run(){
+ if(timer!==null){halt();dial(m);return}
+ step=0;dial(step);txt('play','■  Finish path');
+ timer=setInterval(()=>{dial(++step);if(step===m)halt()},Math.min(750,Math.max(165,4200/m)))
+}
+function coverage(n,h,a){
+ const z=values(n,h,0),times=[...a].flatMap(offset=>z.times.map(t=>t+offset)),all=new Set(times.map(x=>x%n));
+ const missing=range(n).filter(v=>v!==0&&!all.has(v));
+ return {all,missing,times}
+}
+function rescue(){
+ const z=coverage(N,s,starts),miss=z.missing;
+ for(let j=0;j<d;j++)el('start'+j).setAttribute('aria-pressed',String(starts.has(j)));
+ txt('startText','Stride '+s+' · '+m+' sample'+(m===1?'':'s')+' per observer · '+starts.size+' active. The buttons give the possible starting classes modulo '+d+'.');
+ html('phases',range(N).map(j=>'<span class="post '+(z.all.has(j)?'f':'')+'">'+j+'</span>').join(''));
+ txt('rescue',miss.length===0?'All '+N+' floors are distinguishable.':(N-miss.length)+' distinct '+(N-miss.length===1?'trace':'traces')+' for '+N+' floors.');
+ txt('witness',miss.length?'Missing position '+miss[0]+' leaves floors '+(N-miss[0]-1)+' and '+(N-miss[0])+' indistinguishable. Only that position can split this pair.':d===N?'One start per nonzero position is enough here. Start 0 never separates any pair.':d===1?'One observer suffices. Changing the start only rotates the cycle.':'Every class is represented. Remove any starting class and some adjacent floors merge.');
+ el('add').disabled=!miss.length;
+}
+function render(resetStarts=true){
+ halt();
+ const z=values(N,s,i);d=z.d;m=z.m;
+ if(resetStarts)starts=new Set([0]);
+ for(let [id,v] of [['size',N],['stride',s],['floor',i]]){if(id==='floor')el(id).max=N-1;el(id).value=v;txt(id+'Value',v+(id==='stride'?(v===1?' tick':' ticks'):''))}
+ for(let p of [1,2,3,4,5,8,16])el('p'+p).setAttribute('aria-pressed',String(s===p));
+ txt('gcd','gcd('+s+', '+N+') = '+d);txt('resultTop','One observer · '+m+' distinct '+(m===1?'trace':'traces'));
+ txt('result',d===1?'Floor '+i+' recovered.':'Floors '+z.lo+'–'+z.hi+' stay tied.');
+ txt('reason',d===1?'The stride and '+N+' are coprime. Every starting floor has its own trace.':'The same '+d+' adjacent floors will match on every future reading. All '+m+' groups are equally large.');
+ html('floors',range(N).map(j=>'<span class="post '+(j>=z.lo&&j<=z.hi?d===1?'f':'y':'')+(j===i?' true':'')+'">'+j+'</span>').join(''));
+ txt('jump',N===15&&s===3?'Try 16 divisions':'Try 15 divisions');
+ const row=(h,data)=>'<tr><th scope="row">'+h+'</th>'+data.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ html('raw','<tbody>'+row('Tick',z.times)+row('Position',z.pos)+row('Marker',z.floor)+row('Base',z.base)+row('Ahead by',z.diff)+'</tbody>');
+ txt('decode','Marker sum − base sum = '+sum(z.floor)+' − '+sum(z.base)+' = '+z.rank);
+ txt('last',(d===1?'That is the floor itself.':'That is the block number. Block '+z.rank+' begins at '+z.lo+' and ends at '+z.hi+'.')+' The last sample is at tick '+z.times.at(-1)+'. The next position repeats at tick '+s*m+'.');
+ if(resetStarts){
+  el('starts').replaceChildren();
+  for(let j of range(d)){let b=document.createElement('button');b.id='start'+j;b.textContent=j;b.setAttribute('aria-label','Start on tick '+j);b.onclick=()=>{if(starts.has(j))starts.delete(j);else starts.add(j);rescue()};el('starts').append(b)}
+ }
+ rescue();dial(m);
+}
+for(let p of [1,2,3,4,5,8,16]){
+ let b=document.createElement('button');b.textContent=p;b.id='p'+p;b.setAttribute('aria-label','Set stride to '+p);b.onclick=()=>{s=p;render()};el('presets').append(b)
+}
+el('play').onclick=run;
+el('floor').oninput=e=>{i=+e.target.value;render(false)};
+el('size').oninput=e=>{N=+e.target.value;i=Math.min(i,N-1);render()};
+el('stride').oninput=e=>{s=+e.target.value;render()};
+el('jump').onclick=()=>{N=N===15&&s===3?16:15;s=3;i=Math.min(i,N-1);render()};
+el('reset').onclick=()=>{N=16;i=11;s=3;render()};
+el('example').onclick=()=>{N=16;i=11;s=4;render()};
+el('add').onclick=()=>{for(let p of coverage(N,s,starts).missing)starts.add(p%d);rescue()};
+el('clear').onclick=()=>{starts=new Set([0]);rescue()};
+render();
+</script></body></html>

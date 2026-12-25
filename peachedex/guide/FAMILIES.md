@@ -62,7 +62,7 @@ Within each family the lowest central depth comes first.
 
 [Weights on histories](families/29.md) · How much should each possible history count?
 
-[What a meter misses](families/30.md) · Which two different rows can a meter confuse?
+[What a meter misses](families/30.md) · Which two inputs can give the same meter reading?
 
 [What a record reveals](families/31.md) · What extra information did the record give away?
 

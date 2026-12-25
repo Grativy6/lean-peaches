@@ -4,6 +4,28 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## The elevator trilogy
+
+> The meter reads 0, 1, 2, 3, … Each reading is different. How much have you learned about your floor?
+
+**[A recipe for growing a peach](examples/elevator/RECIPE.md)** starts with Chris’s question, “Can you stand on the other side of the floor and keep up as up?” Follow it from a thought experiment through a counterexample, a proof and a new job for the observers. Or [open the three experiments offline](examples/elevator/index.html) and try the puzzle first.
+
+**[#155 · The Last Meter](peachedex/guide/155.md)**
+
+[Choose floor 11](examples/elevator/The-Last-Meter.html) with the Lorentz factor set to 16. In the lab the sixteen marks lie between 0 and 15/16 meter. The display rounds every one down to zero. Send the last three binary digits of your floor number. Floor 3 also ends in 011. A fourth bit settles it. [Lean proof](examples/elevator/TheLastMeter.lean)
+
+**[#156 · The Moving Shadow](peachedex/guide/156.md)**
+
+[Put the passenger’s transmitter away](examples/elevator/The-Moving-Shadow.html). The elevator rises 1/16 meter per tick. Watch once per meter and every floor gives the sequence above. Watch at ticks 0 through 15 and floor 11 gives five zeros and eleven ones. Shuffle them. **The sum is still your floor.** With the start known, choosing each next tick from the answers cuts the worst case to four readings. Select **Four looks** and try floor 15. The last reading has to wait until tick 49. [Lean proof](examples/elevator/TheMovingShadow.lean)
+
+**[#157 · Every Third Tick](peachedex/guide/157.md)**
+
+[Look every three ticks](examples/elevator/Every-Third-Tick.html) from tick zero. On floor 11 the first sixteen readings add to 26. The base accounts for 15, leaving 11. Switch to every four ticks. Floors 8 through 11 now agree forever. Four observers starting at ticks 0, 4, 8 and 12 all visit the same positions. [Keep start 0 and add starts 1, 2 and 3](examples/elevator/Every-Third-Tick.html#observers). Can the crew name every floor now? [Lean proof](examples/elevator/EveryThirdTick.lean)
+
+**Take the last result back to the first experiment.** Set the Lorentz factor to 4 and send zero bits. The same four floors are tied. For $N$ marks spaced $1/N$ meter apart, move one spacing per tick. Look every $s$ ticks from zero and put $d = \gcd(s,N)$. For floor $i$ the entire trace identifies $\lfloor i/d\rfloor$, exactly what one aligned snapshot at $\gamma = d$ tells you. The missing label in both experiments is the position inside that group.
+
+[Study and assumptions](examples/elevator/README.md) · [Proof map](examples/elevator/README.md#proof-map) · [Replay](examples/elevator/README.md#replay) · [Verification](examples/elevator/Verification.txt) · [Source digests](checkpoints/elevator.sources.sha256)
+
 ## Every Timestamp
 
 > One explanation, one penalty. Repeat ten times. How many penalties could have come before their own explanation?
