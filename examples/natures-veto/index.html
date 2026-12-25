@@ -164,7 +164,7 @@ Lean Peaches · Council II
 <button id="sample">Try five seats, two faults, one delay</button>
 <div id="range" aria-label="Guarantee by number of missing votes" role="group"></div>
 <p class="hint" id="readRange"></p>
-<p class="hint">Each tile shows how many votes are missing. <b class="yes">Decided</b> means every feasible board with that many blanks has an answer. <b class="copper">Can tie</b> means at least one board fits both truths. Try a tile to load a board with the closest possible split among replies. Empty classes lie outside the budgets.</p>
+<p class="hint">Each tile shows how many votes are missing. <b class="yes">Decided</b> means every feasible board with that many blanks has an answer. <b class="copper">Can tie</b> means at least one board fits both truths. Try a tile to load a board with the closest feasible split among replies. Empty classes lie outside the budgets.</p>
 </section>
 <section id="referee" class="panel wide">
 <div class="label">Under the hood</div>
@@ -974,7 +974,10 @@ function paint(){
     b.disabled=!feasibleClass;
     b.innerHTML='<strong>'+j+'</strong><small class="'+(!feasibleClass?'':guaranteed?'yes':'copper')+'">'+tag+'</small>';
     b.onclick=()=>{
-      v='Y'.repeat(Math.ceil((n-j)/2))+'N'.repeat(Math.floor((n-j)/2))+'?'.repeat(j);
+      // A genuine absence beyond the delay allowance consumes a fault.
+      // The minority of timely speakers must fit the remaining budget.
+      const minority=Math.min(Math.floor((n-j)/2),k-Math.max(0,j-s));
+      v='Y'.repeat(n-j-minority)+'N'.repeat(minority)+'?'.repeat(j);
       paint(); $('seats').firstElementChild.focus({preventScroll:true});
       $('seats').scrollIntoView({block:'center'});
     };
