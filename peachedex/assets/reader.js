@@ -23,7 +23,15 @@ function select(title,id,opts,value,placeholder=''){return `<label class="select
 const peachColors=[['#ffd89b','#ff9c57','#db5538','#983529'],['#fff0ae','#f9b94c','#dc7732','#93401e'],['#ffddd0','#fc9a7e','#cc4e45','#8c3141'],['#ffe0aa','#fa9952','#ce4840','#8e2d42'],['#fff2ba','#fccb78','#f08051','#a74c31'],['#ffdec2','#fd9d80','#e25b3d','#ab3c31']];
 const shapes={fork:'M0 20V6L-16-9V-19M0 6 16-9V-19M0-8v-14',ring:'M19 0A19 19 0 1 1-19 0 19 19 0 1 1 19 0ZM-13 13 14-13M2-15l13 1-1 12',clock:'M20 0A20 20 0 1 1-20 0 20 20 0 1 1 20 0ZM0-14V0l10 6M0 17v3M-20 0h3M17 0h3',row:'M-20-12H8M-6 0H21M-20 12H3M15-15v6M-14-3v6M12 9v6',lens:'M-18-3a15 15 0 1 0 30 0 15 15 0 1 0-30 0ZM9 9l12 12M-8-3h10M-3-8V2',grid:'M-15-17h30v34h-30ZM-5-16v32M5-16v32M-15-6h30M-15 6h30M-14 6l9-12',mirror:'M0-21V21M-7-13l-13 13 13 13M7-13 20 0 7 13',triangle:'M0-21l22 36h-44ZM-11-3h22L0 15Z'};
 const keySymbol=c=>data.families[c.family].symbol;
+const ornament=c=>({pear:'Our first pear · Lean + Rocq',bell:'Christmas bell · Lean + Rocq'})[c.fruit];
 function mini(c){
+ if(c.fruit==='bell')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
+ <defs><linearGradient id="bell${c.id}" x1="0" x2="1"><stop stop-color="#a35124"/><stop offset=".33" stop-color="#ffef9d"/><stop offset=".62" stop-color="#f8b63d"/><stop offset="1" stop-color="#ac5620"/></linearGradient></defs>
+ <circle cx="50" cy="17" r="11" stroke="#af6b28" stroke-width="5" fill="none"/><circle cx="50" cy="83" r="12" fill="#b9671b"/>
+ <path d="M10 80C36 65 5 24 50 16C95 24 64 65 90 80Q50 91 10 80Z" fill="url(#bell${c.id})" stroke="#995014" stroke-width="1.5"/>
+ <path d="M15 74Q50 83 85 74M50 36L33 65H67Z" fill="none" stroke="#81441b" stroke-width="3"/>
+ <g fill="#63321a"><circle cx="50" cy="36" r="4"/><circle cx="33" cy="65" r="4"/><circle cx="67" cy="65" r="4"/></g>
+ <path d="M49 20C17 -4 16 32 49 20C83 31 80 -3 49 20Z" fill="#ce4033" stroke="#ab2a1b" stroke-width="3"/></svg>`;
  if(c.fruit==='pear')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
  <defs><radialGradient id="pear${c.id}" cx=".33" cy=".34" r=".75"><stop stop-color="#fff8ae"/><stop offset=".54" stop-color="#c9df65"/><stop offset=".86" stop-color="#90b642"/><stop offset="1" stop-color="#48783d"/></radialGradient></defs>
  <path fill="#286547" d="M48 18Q25 23 13 5Q37 0 48 18"/><path stroke="#845d29" stroke-width="3.5" fill="none" d="M49 26Q50 8 62 4"/>
@@ -38,6 +46,7 @@ function mini(c){
  <g transform="translate(46 55) scale(.85)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${shapes[d]}" stroke="#8f3e22" opacity=".55" transform="translate(0 2)"/><path d="${shapes[d]}" stroke="#fff6d9"/></g></svg>`
 }
 function plate(c){let h=peachColors[(c.id*5+c.depth)%6],d=keySymbol(c);
+ if(c.fruit==='bell')return window.BELL.replaceAll('ENTRYID',num(c.id)).replace('ETCHING','');
  if(c.fruit==='pear')return window.PEAR.replaceAll('ENTRYID',num(c.id)).replace('ETCHING',`<g transform="translate(267 310) scale(.86)">
  <g stroke="#42602e" stroke-width="2.6" fill="none"><path d="M-79 0H-40M39 0H80M-48-6l8 6-8 6M72-6l8 6-8 6"/><circle r="34"/><circle r="39" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.5"/></g>
  <g font-family="Georgia,serif" font-size="29" text-anchor="middle" fill="#27472b"><text x="-95" y="9">A</text><text y="16" font-size="49">B</text><text x="95" y="9">C</text></g></g>`);
@@ -49,20 +58,20 @@ function card(c,opts={}){
  const first=opts.first,lead=opts.open?c.limit:c.question;
  return `<a class="card" href="${link(c.id)}" data-entry="${c.id}">
  <div class="row"><span class="num">№ ${num(c.id)}</span>${read.has(c.id)?'<span class="done">'+icon('read')+' Read</span>':''}<span class="minidepth">${stars(c.depth)} ${data.depths[c.depth-1]}</span></div>
- <div class="cardbody">${mini(c)}<div><div class="upper">${c.fruit==='pear'?'Our first pear · Lean + Rocq':esc(c.family)}</div><h3>${esc(c.title)}</h3></div></div>
+ <div class="cardbody">${mini(c)}<div><div class="upper">${ornament(c)||esc(c.family)}</div><h3>${esc(c.title)}</h3></div></div>
  <p>${esc(lead)}</p><div class="cardend"><div>${c.types.slice(0,3).map(t=>`<span class="badge b${types.indexOf(t)%5}">${t}</span>`).join('')}</div>${icon('go')}</div></a>`
 }
 function cards(arr,options){return `<div class="cards">${arr.map(c=>card(c,options)).join('')}</div>`}
 function header(label,title,hint=''){return `<div class="prelude"><div class="shell"><div class="upper">${esc(label)}</div><h1>${esc(title)}</h1>${hint?`<p class="lead">${esc(hint)}</p>`:''}</div></div>`}
-const councilSeries=new Set([159,160,161,162,163,164]);
+const councilSeries=new Set([159,160,161,162,163,164,165]);
 function crumbs(c){return `<div class="crumbs"><a href="#collection">Collection</a>${councilSeries.has(c.id)?' / <a href="#collection?q=Christmas%20Councils">The Christmas Councils</a>':''} / <a href="#family/${slug(c.family)}">${esc(c.family)}</a> / № ${num(c.id)}</div>`}
 function help(){return '<button class="text" data-action="gloss">Field terms '+icon('book')+'</button>'}
 function picker(id,val,label){return select(label,id,allNames,val)}
 
-const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162,163,164],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?','Four names need two labels per reviewer. What happens when you add a fifth name?','Peach saw A → B. Pear saw B → C. Can two honest reviewers still be talking about different draws?'];
+const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?','Four names need two labels per reviewer. What happens when you add a fifth name?','Peach saw A → B. Pear saw B → C. Can two honest reviewers still be talking about different draws?','Peach and Pear agree on B. Give Bell a list of CA pairs. Can the three lists rule out every draw?'];
 function spotlight(){
  let c=byID.get(featured[feature]);
- return `<div class="shell hero"><div class="intro"><span class="upper flourish">${c.fruit==='pear'?'Our first pear · Lean + Rocq':'A field guide to '+list.length+' mathematical studies'}</span>
+ return `<div class="shell hero"><div class="intro"><span class="upper flourish">${ornament(c)||'A field guide to '+list.length+' mathematical studies'}</span>
  <h1>${esc(c.title)}</h1><p class="lead">${featureNotes[feature]}</p>
  <div class="flow"><a class="primary" href="${link(c.id)}">Explore #${num(c.id)} ${icon('go')}</a><a class="text" href="#walks">${icon('book')} Start a walk</a></div></div>
  <div class="visual"><a class="plateLink" href="${link(c.id)}" aria-label="Explore ${esc(c.title)}">${plate(c)}</a>
@@ -73,7 +82,7 @@ const searchIndex=new Map(list.map(c=>[c.id,fold([c.original,c.title,c.aliases.j
 const numberOpts=data.depths.map((s,i)=>[i+1,'★'.repeat(i+1)+' '+s]);
 function collection(mode,args){
  let open=mode==='open',journal=mode==='journal',scope=mode==='family'?args.get('family'):'';
- M.innerHTML=(open?header('Research notebook','Open questions','These studies record a gap, a boundary or a question for later work. Each belongs to its source edition. New questions suggested on a card are kept separate.'):journal?header('On this device','Your reading record','Only the peaches you mark read appear here. A visit never marks one automatically.'):scope?header('Family of questions',scope,data.families[scope].question):'<section id="spotlight" class="spotlight">'+spotlight()+'</section>')+`
+ M.innerHTML=(open?header('Research notebook','Open questions','These studies record a gap, a boundary or a question for later work. Each belongs to its source edition. New questions suggested on a card are kept separate.'):journal?header('On this device','Your reading record','Only the entries you mark read appear here. A visit never marks one automatically.'):scope?header('Family of questions',scope,data.families[scope].question):'<section id="spotlight" class="spotlight">'+spotlight()+'</section>')+`
  <section class="shell block" id="shelf">
  ${scope?`<div class="row"><a class="text" href="#families">${icon('back')} All families</a><a class="text" href="#tree/${list.filter(c=>c.family===scope).sort(order)[0].id}">${icon('branch')} Follow this family</a></div>`:''}
  ${journal?`<div class="record row"><div><h2>${read.size} of ${list.length} read</h2><progress value="${read.size}" max="${list.length}"></progress><p class="small">${storageOK?'Stored in this browser. Moving the folder or opening it in another browser may start a new record.':'Storage unavailable. Save a copy before closing this tab.'}</p></div><div class="flow"><button class="outline" data-action="export">Save a copy</button><button class="outline" data-action="import">Add a saved list</button><input id="upload" hidden type="file" accept=".json"></div></div>`:''}
@@ -90,8 +99,8 @@ function collection(mode,args){
  const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^pears?$/.test(w)?c.fruit==='pear':searchIndex.get(c.id).includes(w))));
  let arr=list.filter(ok),sort=a.get('sort');
  arr.sort((x,y)=>nr&&[x.id,y.id].includes(+nr[1])?Number(y.id===+nr[1])-Number(x.id===+nr[1]):sort==='id'?x.id-y.id:sort==='title'?x.title.localeCompare(y.title):sort==='first'?x.first-y.first||order(x,y):order(x,y));
- const pears=arr.filter(c=>c.fruit==='pear').length, peaches=arr.length-pears;
- $('#total').textContent=[(!pears||peaches)?peaches+(peaches===1?' peach':' peaches'):'',pears?pears+(pears===1?' pear':' pears'):''].filter(Boolean).join(' · ');
+ const pears=arr.filter(c=>c.fruit==='pear').length, bells=arr.filter(c=>c.fruit==='bell').length, peaches=arr.length-pears-bells;
+ $('#total').textContent=[(!arr.length||peaches)?peaches+(peaches===1?' peach':' peaches'):'',pears?pears+(pears===1?' pear':' pears'):'',bells?bells+(bells===1?' bell':' bells'):''].filter(Boolean).join(' · ');
  $('#matches').innerHTML=arr.length?cards(arr,{open}):`<div class="empty"><h3>${journal&&!read.size?'Your first page is waiting.':'No matches here.'}</h3>${journal&&!read.size?'<a href="#walks">Choose a beginner’s walk</a>':'<button class="text" data-action="reset">Show all on this shelf</button>'}</div>`;
  let target='#'+(scope?'family/'+slug(scope):mode)+(par?'?'+par:'');
  if(location.hash!==target){try{history.replaceState(null,'',target)}catch{}}
@@ -166,7 +175,7 @@ function proof(c){
 }
 function page(c,tab){
  let tabs=[['','Try it'],['evolution','Evolution'],['proof','Show the evidence']];
- M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${c.fruit==='pear'?'Our first pear · Lean + Rocq':esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
+ M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${ornament(c)||esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
  <div class="flow badges">${c.types.map(badge).join('')}</div>${!tab?`<p class="lead">${esc(c.question)}</p><div class="flow">${openStudy(c)}<a class="text" href="${link(c.id)}/evolution">Follow the evolution ${icon('branch')}</a></div>`:''}</div>
  ${tab?'':`<figure class="visual">${plate(c)}<figcaption class="upper">Fig. ${num(c.id)} &nbsp; / &nbsp; ${esc(c.family)}</figcaption></figure>`}</div></div></div>
  ${!tab?depth(c):''}
@@ -193,7 +202,7 @@ function group(c,side,arr){
 function network(c,filter){
  let all=links.filter(e=>e.from===c.id||e.to===c.id),current=all.filter(e=>!filter||e.kind===filter),a=current.filter(e=>e.to===c.id&&e.kind!=='analogy'),b=current.filter(e=>e.from===c.id&&e.kind!=='analogy'),comp=current.filter(e=>e.kind==='analogy');
  $('#network').innerHTML=`<div class="row"><h2>Explore the branches</h2><button class="text" data-action="legend">How to read this map ${icon('book')}</button></div>
- <div class="flow choices">${picker('focus',c.id,'Center on a peach')}${select('Connection','relKind',Object.entries(K).map(([k,v])=>[k,v+' ('+all.filter(e=>e.kind===k).length+')']),filter,'All connections ('+all.length+')')}<a href="#trace?from=${c.id}&to=${b.find(e=>e.kind==='proof')?.to||150}">Trace two studies →</a><a href="#gate?from=${c.id}&to=${c.id}">Test an arrow →</a></div>
+ <div class="flow choices">${picker('focus',c.id,'Center on an entry')}${select('Connection','relKind',Object.entries(K).map(([k,v])=>[k,v+' ('+all.filter(e=>e.kind===k).length+')']),filter,'All connections ('+all.length+')')}<a href="#trace?from=${c.id}&to=${b.find(e=>e.kind==='proof')?.to||150}">Trace two studies →</a><a href="#gate?from=${c.id}&to=${c.id}">Test an arrow →</a></div>
  <p class="small">Choose a neighbor to recenter. Choose its arrow to inspect the evidence. Comparisons can run in a loop.</p>
  <div class="network">${group(c,'left',a)}<div class="center"><a class="node central" href="${link(c.id)}">${mini(c)}<span class="upper">№ ${num(c.id)}</span><h3>${esc(c.title)}</h3><span>Open the entry ↗</span></a></div>${group(c,'right',b)}</div>
  ${comp.length?group(c,'similar',comp):''}

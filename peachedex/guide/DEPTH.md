@@ -133,6 +133,7 @@ Follow one relation through changes, or distinguish something from the record it
 - [#157 · Every Third Tick](157.md) — Why does looking every third tick separate all sixteen floors while every fourth tick leaves some tied forever?
 - [#163 · The Blind Review](163.md) — How much must two reviewers reveal to check a secret draw?
 - [#164 · The Same B 🍐](164.md) — Peach saw A → B. Pear saw B → C. Was it the same B?
+- [#165 · Three Reviewers 🔔](165.md) — Can three reviewers agree on every overlap and still rule out every draw?
 
 ## ★★★★ Advanced
 

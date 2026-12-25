@@ -2,7 +2,7 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
-**[The Christmas Councils · Peachédex 159–164](../WORKSHOP.md#the-christmas-councils)** · [Choose a council offline](christmas-councils/index.html)
+**[The Christmas Councils · Peachédex 159–165](../WORKSHOP.md#the-christmas-councils)** · [Choose a council offline](christmas-councils/index.html)
 
 [Who Gets the Veto? · Peachédex 159](who-gets-the-veto/README.md) asks when a confirmed refusal can settle a vote. [Try the council](who-gets-the-veto/index.html) · [Proof map](who-gets-the-veto/README.md#proof-map)
 
@@ -16,6 +16,8 @@
 
 [The Same B · Peachédex 164](christmas-councils/fusion/README.md#the-same-b) 🍐 asks whether two honest reports refer to one draw. [Try the first pear](christmas-councils/fusion/TheSameB.html) · [Replay Lean and Rocq](christmas-councils/fusion/README.md#replay)
 
+[Three Reviewers · Peachédex 165](christmas-councils/three/README.md) 🔔 gives the third reviewer a bell. Can every pair find partners while no draw fits? [Try the three lists](christmas-councils/three/ThreeReviewers.html) · [Replay Lean and Rocq](christmas-councils/three/README.md#replay)
+
 [The Pie Fair · Peachédex 158](pie-fair/README.md) by seed01 asks what the school newspaper can print without giving away the leaderboard. [How it grew](pie-fair/TRIAL.md) · [Play the original](pie-fair/original/PieFair.html) · [Illustrated version](pie-fair/index.html)
 
 [The elevator trilogy · Peachédex 155–157](elevator/README.md) follows one floor from a single reading to a lifetime of observations. [Try the experiments](elevator/index.html) · [A recipe for growing a peach](elevator/RECIPE.md)
@@ -28,7 +30,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 164 entries below include 157 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 165 entries below include 158 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -165,6 +167,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Thirteen swaps](warning-lab/work/claim-window-thirteen/index.html) | Warnings | lean-peaches |
 | [Three clocks](warning-lab/work/claim-window-delay/index.html) | Warnings | lean-peaches |
 | [Three paths to no](warning-lab/work/claim-window-three-turns/index.html) | Warnings | lean-peaches |
+| [Three Reviewers · Peachédex 165](christmas-councils/three/ThreeReviewers.html) 🔔 | Information | lean-peaches |
 | [Twelve swaps](warning-lab/work/claim-window-twelve/index.html) | Warnings | lean-peaches |
 | [Two Beats Early](prime-music/index.html) | Clocks | lean-peaches |
 | [Two full neighbours](warning-lab/work/room-a-stripes/width.html) | Binary roots | lean-peaches |

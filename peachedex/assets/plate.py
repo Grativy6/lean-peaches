@@ -1,6 +1,6 @@
-"""Botanical plates for the peach and pear. Measurements use a fixed viewBox."""
+"""Botanical plates for the peach, pear and Christmas bell. Measurements use a fixed viewBox."""
 import math,random
-def illustration(pear=False):
+def illustration(pear=False, bell=False):
     rng=random.Random(151)
     leaf="M0 0 C28 -43 85 -53 144 -22 Q172 -9 195 -12 C124 44 54 53 0 0Z"
     if pear:
@@ -73,23 +73,28 @@ def illustration(pear=False):
 <use href="#bloom" transform="translate(350 62) rotate(-13) scale(1.25)"/>
 <use href="#bloom" transform="translate(387 46) rotate(38) scale(.71)"/>
 <use href="#bloom" transform="translate(393 75) rotate(26) scale(.64)"/>
-<g clip-path="url(#clipFruit)">
+''')
+    if bell:
+        s.append(bell_art())
+    else:
+        s.append('''<g clip-path="url(#clipFruit)">
 <path d="'''+fruit+'''" fill="url(#flesh)"/>
 <ellipse cx="323" cy="275" rx="111" ry="151" fill="url(#cheek)"/>
 '''+highlights+'''
 <rect x="111" y="120" width="327" height="320" style="mix-blend-mode:multiply" opacity=".56" filter="url(#grain)" fill="#fff7d5"/>''')
-    for i in range(290):
-        ang=rng.random()*6.28;rr=rng.random()**.53
-        x=270+rr*142*math.cos(ang);y=275+rr*143*math.sin(ang)
-        s.append(dot(x,y,rng.random()*.98+.26,rng.choice(['#ffe5a7','#b74227','#a23817','#fff3d0']),.2+rng.random()*.37))
-    for i in range(26):
-        path=f'M {137+i*1.1} {264+4*i} q 11 {79-i} {117-i*1.7} {132-i*2}'
-        s.append(f'<path fill="none" d="{path}" stroke="#862d14" opacity=".25" stroke-width=".68"/>')
-    s.append('''</g><path d="'''+fruit+'''" fill="none" stroke="#944322" stroke-width="1.5"/>
+        for i in range(290):
+            ang=rng.random()*6.28;rr=rng.random()**.53
+            x=270+rr*142*math.cos(ang);y=275+rr*143*math.sin(ang)
+            s.append(dot(x,y,rng.random()*.98+.26,rng.choice(['#ffe5a7','#b74227','#a23817','#fff3d0']),.2+rng.random()*.37))
+        for i in range(26):
+            path=f'M {137+i*1.1} {264+4*i} q 11 {79-i} {117-i*1.7} {132-i*2}'
+            s.append(f'<path fill="none" d="{path}" stroke="#862d14" opacity=".25" stroke-width=".68"/>')
+        s.append('''</g><path d="'''+fruit+'''" fill="none" stroke="#944322" stroke-width="1.5"/>
 '''+('' if pear else '<path d="M234 166Q289 181 309 146 Q287 188 234 166" fill="#b64e26" opacity=".73"/>')+'''
 <path d="M270 168 Q270 124 290 101 L295 107 Q282 142 284 168 Q279 171 270 168" fill="#7a4d27"/>
 <path d="M274 163Q274 137 288 113" fill="none" stroke="#d59951" stroke-width="2"/>
-<use href="#bladeShape" transform="translate(287 110) rotate(25) scale(.87 .8)"/>
+''')
+    s.append('''<use href="#bladeShape" transform="translate(287 110) rotate(25) scale(.87 .8)"/>
 <g fill="none" stroke="#754b30"><path d="M280 113 Q326 121 367 230Q386 269 427 295" stroke-width="3.2"/><path d="M291 124 Q335 138 365 232Q378 276 425 295" stroke="#edc88b" stroke-width="1.6"/></g>
 <g id="etched">ETCHING</g><g id="returnLoop" opacity="0">
 <path d="M426 291 C546 182 548 449 455 332" fill="none" stroke="#fff1ab" stroke-width="14" filter="url(#lumen)"/>
@@ -111,4 +116,39 @@ def illustration(pear=False):
         for old,new in palette.items():
             art=art.replace(old,new)
         art=art.replace('Botanical plate','Our first pear, a botanical plate')
+    if bell:
+        art=art.replace('Botanical plate','A Christmas bell engraved with the three reviewers’ triangle,')
     return art
+
+def bell_art():
+    return """
+<defs>
+<linearGradient id="brass" x1="0" x2="1" y1=".06" y2="0">
+<stop stop-color="#914415"/><stop offset=".12" stop-color="#e19a34"/><stop offset=".27" stop-color="#fff1ab"/>
+<stop offset=".47" stop-color="#ffcb5e"/><stop offset=".65" stop-color="#e69a32"/><stop offset=".88" stop-color="#ad5c21"/><stop offset="1" stop-color="#fac457"/>
+</linearGradient>
+<linearGradient id="ribbon" x2=".12" y2="1"><stop stop-color="#ff9771"/><stop offset=".5" stop-color="#d6342a"/><stop offset="1" stop-color="#8f2227"/></linearGradient>
+<radialGradient id="clapper" cx=".34" cy=".27" r=".66"><stop stop-color="#fff9b7"/><stop offset=".56" stop-color="#e49932"/><stop offset="1" stop-color="#8a3915"/></radialGradient>
+</defs>
+<ellipse cx="269" cy="382" rx="150" ry="23" fill="#6f3115" stroke="#d39934" stroke-width="5"/>
+<circle cx="269" cy="399" r="27" fill="url(#clapper)" stroke="#934b16" stroke-width="2"/>
+<circle cx="269" cy="156" r="27" stroke="#a65b1f" stroke-width="13" fill="none"/>
+<circle cx="269" cy="156" r="27" stroke="url(#brass)" stroke-width="10" fill="none"/>
+<path d="M115 382 Q114 366 138 349 C181 308 142 171 268 169 C394 171 357 308 399 349 Q424 366 423 382 Q278 412 115 382Z" stroke="#8e491c" stroke-width="2.3" fill="url(#brass)"/>
+<path d="M160 312C172 288 155 191 254 179 Q179 202 174 293Z" fill="#fff8c3" opacity=".7"/>
+<path d="M187 274Q195 215 216 208 M185 284L184 291" fill="none" stroke="#fffbd0" stroke-linecap="round" stroke-width="6"/>
+<path d="M331 215C363 243 341 300 377 345Q352 341 348 295Z" fill="#89421c" opacity=".4"/>
+<g stroke="#9a4a1b" fill="none" stroke-width="3.3"><path d="M146 337Q277 362 392 337 M139 348Q277 372 399 348 M117 371Q269 401 420 371"/>
+<path d="M146 341Q277 366 392 341 M138 352Q277 376 400 352 M117 375Q269 405 421 375" stroke="#fff4b0" stroke-width="2.3"/></g>
+<path d="M271 174Q253 220 222 233L221 210L196 215Q225 190 245 162 M269 171Q284 208 330 227L322 204L344 202Q306 177 293 159" fill="url(#ribbon)" stroke="#992729" stroke-width="2"/>
+<path d="M266 163C213 115 171 131 202 175C214 191 251 175 266 163 M274 163C321 111 380 131 337 174C324 186 290 174 274 163" fill="url(#ribbon)" stroke="#98241b" stroke-width="2"/>
+<path d="M244 164Q184 168 197 151Q210 151 244 164M298 164Q355 143 343 163Q333 175 298 164" fill="#811d27"/>
+<rect x="254" y="145" width="33" height="35" rx="12" fill="url(#ribbon)" stroke="#98241b" stroke-width="2"/>
+<g stroke="#804421" stroke-width="3.1" fill="none"><path d="M269 232L208 315H330Z"/><path d="M269 232L330 315" stroke="#d78e32" stroke-width="4" stroke-dasharray="4 5"/></g>
+<g fill="#fff1bd" stroke="#a4581f" stroke-width="2.2">
+<circle cx="269" cy="231" r="21"/><circle cx="209" cy="315" r="21"/><circle cx="329" cy="315" r="21"/></g>
+<g font-family="Georgia,serif" font-size="30" fill="#633318" text-anchor="middle">
+<text x="269" y="241">A</text><text x="209" y="325">B</text><text x="329" y="325">C</text></g>
+<g fill="#69391b" font-family="Georgia,serif" text-anchor="middle" font-size="26" font-weight="bold">
+<text x="215" y="272">=</text><text x="269" y="304">=</text><text x="320" y="272">≠</text></g>
+"""
