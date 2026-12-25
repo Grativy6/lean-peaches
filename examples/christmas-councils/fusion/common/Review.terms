@@ -1,0 +1,71 @@
+@@ Occupied
+fun n r i j =>
+  someN (fun d =>
+    both (leN 1 d)
+    (both (ltN d r)
+    (either (eqN (plusN j d) i) (eqN (plusN j d) (plusN n i)))))
+@@ Review
+fun n r u v =>
+  someCode (fun a => someCode (fun b => someTest (fun check =>
+    both (everyN (fun i => implies (ltN i n) (ltN (a i) u)))
+    (both (everyN (fun j => implies (ltN j n) (ltN (b j) v)))
+    (everyN (fun i => everyN (fun j =>
+      implies (ltN i n) (implies (ltN j n)
+      (implies (denied (Occupied n r i j))
+        (iffP (isYes (check (a i) (b j))) (eqN i j)))))))))))
+@@ Budget
+fun n r u v =>
+  both (leN n (timesN u (quotN n (minusN (plusN n 1) r))))
+       (leN n (timesN v (quotN n (minusN (plusN n 1) r))))
+@@ MinimumLaw
+everyN (fun n => everyN (fun r => everyN (fun u => everyN (fun v =>
+  implies (leN 2 r) (implies (leN r n)
+    (iffP (Review n r u v) (Budget n r u v)))))))
+@@ SameB
+fun e x f y =>
+  both (eqN e f) (eqN x y)
+@@ Accurate
+fun leftCode rightCode =>
+  everyN (fun e => everyN (fun x => everyN (fun f => everyN (fun y =>
+    iffP (eqN (leftCode e x) (rightCode f y)) (SameB e x f y)))))
+@@ Aligned
+fun leftCode rightCode =>
+  both (everyN (fun e => everyN (fun x => eqN (leftCode e x) (rightCode e x))))
+       (everyN (fun e => everyN (fun x => everyN (fun f => everyN (fun y =>
+         implies (eqN (leftCode e x) (leftCode f y)) (SameB e x f y))))))
+@@ NamingLaw
+everyTag (fun leftCode => everyTag (fun rightCode =>
+  iffP (Accurate leftCode rightCode) (Aligned leftCode rightCode)))
+@@ Joined
+fun nextName a e x f y c =>
+  both (eqN (nextName a) x) (both (SameB e x f y) (eqN (nextName y) c))
+@@ Chain
+fun nextName a e x f y c =>
+  someN (fun draw => someN (fun middle =>
+    both (eqN e draw) (both (eqN f draw)
+    (both (eqN x middle) (both (eqN y middle)
+    (both (eqN (nextName a) middle) (eqN (nextName middle) c)))))))
+@@ JoinLaw
+everyCode (fun nextName => everyN (fun a =>
+  everyN (fun e => everyN (fun x => everyN (fun f => everyN (fun y => everyN (fun c =>
+    iffP (Joined nextName a e x f y c) (Chain nextName a e x f y c))))))))
+@@ Pack
+fun e x => plusN (timesN (plusN e x) (plusN e x)) x
+@@ CheckOffer
+fun e x raw d z =>
+  both (SameB e x d z) (eqN (Pack d z) raw)
+@@ OfferLaw
+everyN (fun e => everyN (fun x => everyN (fun f => everyN (fun y =>
+  everyN (fun d => everyN (fun z =>
+    iffP (CheckOffer e x (Pack f y) d z)
+         (both (SameB e x f y) (SameB e x d z))))))))
+@@ Fuse
+fun nextName a e x raw y c d z =>
+  both (eqN (nextName a) x)
+       (both (CheckOffer e x raw d z) (eqN (nextName y) c))
+@@ FusionLaw
+everyCode (fun nextName => everyN (fun a =>
+  everyN (fun e => everyN (fun x => everyN (fun f => everyN (fun y => everyN (fun c =>
+    everyN (fun d => everyN (fun z =>
+      iffP (Fuse nextName a e x (Pack f y) y c d z)
+           (both (Chain nextName a e x f y c) (SameB e x d z)))))))))))

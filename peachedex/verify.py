@@ -36,7 +36,9 @@ def artifact(a,d):
  else:
   raw=read('companions/manifest.json')[k.removeprefix('companions/')]['upstream']
   repo,item=raw.split('/',1)
- rev=next((c['revision']for c in d['cards'] if c.get('revision') and k.startswith(c['experiment']['path'].rsplit('/',1)[0]+'/')),d['register']['pins'][repo])
+ # Nested studies can be published later than their parent directory.
+ roots=((c['experiment']['path'].rsplit('/',1)[0]+'/',c['revision']) for c in d['cards'] if c.get('revision'))
+ _,rev=max(((p,v)for p,v in roots if k.startswith(p)),key=lambda pair:len(pair[0]),default=('',d['register']['pins'][repo]))
  check(a['url']=='https://github.com/Grativy6/'+repo+'/blob/'+rev+'/'+item,k)
  if a.get('line'):
   n=a['line']
@@ -66,7 +68,10 @@ def validate(d,render=True):
   check(0<c['first']<=c['depth']<=5 and c['types'] and c['family']in d['families'],i)
   check(all(c[t]for t in ('title','claim','limit','question','move','plain','why','effort','next','record','guide','project')),i)
   check(isinstance(c['open'],bool) and c['publication'].startswith(('Public','Published')),i)
-  if c['kind']in('Lean','Mixed'):check(c['proof'] and c['proof']['name'],i)
+  if c['kind']in('Lean','Mixed','Lean + Rocq'):check(c['proof'] and c['proof']['name'],i)
+  if c['kind']=='Lean + Rocq':
+   for suffix in ('.v','.terms'):
+    check(any(a['path'].endswith(suffix) and a.get('quote') and a.get('line') for a in c['companions']),i)
   if c.get('practice'):
    a=c['practice'];check(a['reason'] and 0<=a['correct']<len(a['options']),i)
   for a in [c['experiment'],c['proof'],c['record'],c['guide'],c['credit'].get('location'),*c['companions']]:

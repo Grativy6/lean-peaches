@@ -164,3 +164,5 @@
 - [#160 · Nature’s Veto](160.md) · ★★ · What a record reveals
 - [#161 · Under the Thumb](161.md) · ★★ · What a record reveals
 - [#162 · The Open Draw](162.md) · ★★ · What a record reveals
+- [#163 · The Blind Review](163.md) · ★★★ · What a record reveals
+- [#164 · The Same B 🍐](164.md) · ★★★ · What a record reveals

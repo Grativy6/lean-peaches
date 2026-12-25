@@ -1,9 +1,18 @@
-"""Original vector plate for one peach. All measurements in a fixed viewBox."""
+"""Botanical plates for the peach and pear. Measurements use a fixed viewBox."""
 import math,random
-def illustration():
+def illustration(pear=False):
     rng=random.Random(151)
     leaf="M0 0 C28 -43 85 -53 144 -22 Q172 -9 195 -12 C124 44 54 53 0 0Z"
-    peach="M276 155 C220 125 161 163 139 231 C119 300 147 364 205 391 Q247 411 282 420 Q298 422 316 407 C359 385 424 316 410 238 C400 179 344 116 276 155Z"
+    if pear:
+        fruit="M276 155 C223 147 226 200 191 235 C126 297 126 365 192 408 C228 430 260 422 282 422 C353 429 418 382 404 308 C391 246 343 235 326 191 Q315 152 276 155Z"
+        highlights="""<path d="M259 168C223 178 239 210 191 266C229 232 244 181 259 168" fill="#fff9b8" opacity=".85"/>
+<path d="M176 287Q151 316 168 352Q160 319 176 287" fill="#fffad1" opacity=".85"/>
+<path d="M318 196C344 264 407 267 380 367C414 276 348 246 318 196" fill="#567339" opacity=".47"/>"""
+    else:
+        fruit="M276 155 C220 125 161 163 139 231 C119 300 147 364 205 391 Q247 411 282 420 Q298 422 316 407 C359 385 424 316 410 238 C400 179 344 116 276 155Z"
+        highlights="""<path d="M261 154C350 183 351 365 285 420C333 355 343 193 261 154" fill="#b54d2a" opacity=".6"/>
+<path d="M274 159C330 165 345 286 325 344Q345 212 274 159" fill="#ffe3ad" opacity=".9"/>
+<path d="M179 184Q103 298 198 379Q122 292 179 184" fill="#fff3bc" opacity=".72"/>"""
     def dot(x,y,r,c,o):
         return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{c}" opacity="{o:.2f}"/>'
     s=['''<svg class="plate" viewBox="0 0 560 492" role="img" aria-label="Botanical plate with a brass tag numbered ENTRYID." xmlns="http://www.w3.org/2000/svg">
@@ -18,7 +27,7 @@ def illustration():
 <pattern id="gridPaper" patternUnits="userSpaceOnUse" width="23" height="23"><path d="M23 0H0V23" fill="none" stroke="#b99764" stroke-width=".6" opacity=".38"/></pattern>
 <filter id="grain" filterUnits="objectBoundingBox" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch" result="noise"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
 <filter id="lumen" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
-<clipPath id="clipFruit"><path d="'''+peach+'''"/></clipPath>
+<clipPath id="clipFruit"><path d="'''+fruit+'''"/></clipPath>
 <clipPath id="clipLeaf"><path d="'''+leaf+'''"/></clipPath>
 <g id="bladeShape"><path d="'''+leaf+'''" fill="url(#blade)" stroke="#1c4936" stroke-width="1.7"/>
 <g clip-path="url(#clipLeaf)">''']
@@ -65,11 +74,9 @@ def illustration():
 <use href="#bloom" transform="translate(387 46) rotate(38) scale(.71)"/>
 <use href="#bloom" transform="translate(393 75) rotate(26) scale(.64)"/>
 <g clip-path="url(#clipFruit)">
-<path d="'''+peach+'''" fill="url(#flesh)"/>
+<path d="'''+fruit+'''" fill="url(#flesh)"/>
 <ellipse cx="323" cy="275" rx="111" ry="151" fill="url(#cheek)"/>
-<path d="M261 154C350 183 351 365 285 420C333 355 343 193 261 154" fill="#b54d2a" opacity=".6"/>
-<path d="M274 159C330 165 345 286 325 344Q345 212 274 159" fill="#ffe3ad" opacity=".9"/>
-<path d="M179 184Q103 298 198 379Q122 292 179 184" fill="#fff3bc" opacity=".72"/>
+'''+highlights+'''
 <rect x="111" y="120" width="327" height="320" style="mix-blend-mode:multiply" opacity=".56" filter="url(#grain)" fill="#fff7d5"/>''')
     for i in range(290):
         ang=rng.random()*6.28;rr=rng.random()**.53
@@ -78,8 +85,8 @@ def illustration():
     for i in range(26):
         path=f'M {137+i*1.1} {264+4*i} q 11 {79-i} {117-i*1.7} {132-i*2}'
         s.append(f'<path fill="none" d="{path}" stroke="#862d14" opacity=".25" stroke-width=".68"/>')
-    s.append('''</g><path d="'''+peach+'''" fill="none" stroke="#944322" stroke-width="1.5"/>
-<path d="M234 166Q289 181 309 146 Q287 188 234 166" fill="#b64e26" opacity=".73"/>
+    s.append('''</g><path d="'''+fruit+'''" fill="none" stroke="#944322" stroke-width="1.5"/>
+'''+('' if pear else '<path d="M234 166Q289 181 309 146 Q287 188 234 166" fill="#b64e26" opacity=".73"/>')+'''
 <path d="M270 168 Q270 124 290 101 L295 107 Q282 142 284 168 Q279 171 270 168" fill="#7a4d27"/>
 <path d="M274 163Q274 137 288 113" fill="none" stroke="#d59951" stroke-width="2"/>
 <use href="#bladeShape" transform="translate(287 110) rotate(25) scale(.87 .8)"/>
@@ -96,4 +103,12 @@ def illustration():
 <path d="M-10 18H10" stroke="#e6bd7e"/></g>
 <g><use href="#shimmer" transform="translate(112 194) scale(.91)"/><use href="#shimmer" transform="translate(139 168) scale(.45)"/><use href="#shimmer" transform="translate(449 374) scale(.78)"/><use href="#shimmer" transform="translate(75 220) scale(.44)"/></g>
 </svg>''')
-    return ''.join(s)
+    art=''.join(s)
+    if pear:
+        palette={'#ffe4a7':'#fffbc1','#ffbc70':'#e9f299','#ff9057':'#c1dc62','#e66442':'#96bb46','#af412a':'#42783f',
+                 '#db3e22':'#90ad3c','#fc7351':'#d5ca55','#ff9360':'#efdb75','#944322':'#526e29','#862d14':'#486623',
+                 '#b74227':'#906027','#a23817':'#627127','#eda08a':'#eee9bb'}
+        for old,new in palette.items():
+            art=art.replace(old,new)
+        art=art.replace('Botanical plate','Our first pear, a botanical plate')
+    return art

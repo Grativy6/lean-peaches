@@ -24,6 +24,12 @@ const peachColors=[['#ffd89b','#ff9c57','#db5538','#983529'],['#fff0ae','#f9b94c
 const shapes={fork:'M0 20V6L-16-9V-19M0 6 16-9V-19M0-8v-14',ring:'M19 0A19 19 0 1 1-19 0 19 19 0 1 1 19 0ZM-13 13 14-13M2-15l13 1-1 12',clock:'M20 0A20 20 0 1 1-20 0 20 20 0 1 1 20 0ZM0-14V0l10 6M0 17v3M-20 0h3M17 0h3',row:'M-20-12H8M-6 0H21M-20 12H3M15-15v6M-14-3v6M12 9v6',lens:'M-18-3a15 15 0 1 0 30 0 15 15 0 1 0-30 0ZM9 9l12 12M-8-3h10M-3-8V2',grid:'M-15-17h30v34h-30ZM-5-16v32M5-16v32M-15-6h30M-15 6h30M-14 6l9-12',mirror:'M0-21V21M-7-13l-13 13 13 13M7-13 20 0 7 13',triangle:'M0-21l22 36h-44ZM-11-3h22L0 15Z'};
 const keySymbol=c=>data.families[c.family].symbol;
 function mini(c){
+ if(c.fruit==='pear')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
+ <defs><radialGradient id="pear${c.id}" cx=".33" cy=".34" r=".75"><stop stop-color="#fff8ae"/><stop offset=".54" stop-color="#c9df65"/><stop offset=".86" stop-color="#90b642"/><stop offset="1" stop-color="#48783d"/></radialGradient></defs>
+ <path fill="#286547" d="M48 18Q25 23 13 5Q37 0 48 18"/><path stroke="#845d29" stroke-width="3.5" fill="none" d="M49 26Q50 8 62 4"/>
+ <path d="M50 21C32 20 39 37 25 51C-2 83 34 98 51 93C82 99 94 69 74 50C63 39 68 20 50 21Z" fill="url(#pear${c.id})" stroke="#546e27" stroke-width="1.2"/>
+ <path fill="none" stroke="#fffdda" stroke-width="2.5" stroke-linecap="round" d="M40 34Q39 43 31 50M25 59Q20 66 24 74"/>
+ <text x="50" y="75" fill="#315839" font-family="Georgia,serif" font-size="38" text-anchor="middle">B</text></svg>`;
  let k=c.id,h=peachColors[(k*5+c.depth)%6],d=keySymbol(c),r=(k*19%23)-11,n='f'+k;
  return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${n}" cx=".29" cy=".24" r=".79">${h.map((t,i)=>`<stop offset="${[0,.5,.83,1][i]}" stop-color="${t}"/>`).join('')}</radialGradient></defs>
  <g transform="rotate(${r} 50 50)"><path fill="#2b6449" d="M48 26Q49 3 90 6Q80 27 48 26"/><path fill="#92a568" d="M48 25Q34 2 13 7Q23 24 48 25"/><path d="M50 28Q46 22 41 13M50 25L80 10" stroke="#997542" fill="none" stroke-width="2"/>
@@ -32,6 +38,9 @@ function mini(c){
  <g transform="translate(46 55) scale(.85)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${shapes[d]}" stroke="#8f3e22" opacity=".55" transform="translate(0 2)"/><path d="${shapes[d]}" stroke="#fff6d9"/></g></svg>`
 }
 function plate(c){let h=peachColors[(c.id*5+c.depth)%6],d=keySymbol(c);
+ if(c.fruit==='pear')return window.PEAR.replaceAll('ENTRYID',num(c.id)).replace('ETCHING',`<g transform="translate(267 310) scale(.86)">
+ <g stroke="#42602e" stroke-width="2.6" fill="none"><path d="M-79 0H-40M39 0H80M-48-6l8 6-8 6M72-6l8 6-8 6"/><circle r="34"/><circle r="39" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.5"/></g>
+ <g font-family="Georgia,serif" font-size="29" text-anchor="middle" fill="#27472b"><text x="-95" y="9">A</text><text y="16" font-size="49">B</text><text x="95" y="9">C</text></g></g>`);
  let shape=`<g transform="translate(243 277) scale(2.7)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${shapes[d]}" stroke="#913821" opacity=".62" transform="translate(0 .85)"/><path d="${shapes[d]}" stroke="#fff9d7"/>${d==='fork'?'<g fill="#ffefb6" stroke="#b36129" stroke-width=".55"><circle cy="-20" cx="-16" r="2.2"/><circle cy="-20" cx="16" r="2.2"/><circle cy="20" r="2.2"/><circle cy="-10" r="1.6"/></g>':''}</g>`;
  let a=window.BRANCH.replaceAll('ENTRYID',num(c.id)).replace('ETCHING',c.id===151?'':shape);
  if(c.id!==151) ['#ffe4a7','#ffbc70','#e66442','#af412a'].forEach((v,j)=>a=a.replaceAll(v,h[j]));
@@ -40,20 +49,20 @@ function card(c,opts={}){
  const first=opts.first,lead=opts.open?c.limit:c.question;
  return `<a class="card" href="${link(c.id)}" data-entry="${c.id}">
  <div class="row"><span class="num">№ ${num(c.id)}</span>${read.has(c.id)?'<span class="done">'+icon('read')+' Read</span>':''}<span class="minidepth">${stars(c.depth)} ${data.depths[c.depth-1]}</span></div>
- <div class="cardbody">${mini(c)}<div><div class="upper">${esc(c.family)}</div><h3>${esc(c.title)}</h3></div></div>
+ <div class="cardbody">${mini(c)}<div><div class="upper">${c.fruit==='pear'?'Our first pear · Lean + Rocq':esc(c.family)}</div><h3>${esc(c.title)}</h3></div></div>
  <p>${esc(lead)}</p><div class="cardend"><div>${c.types.slice(0,3).map(t=>`<span class="badge b${types.indexOf(t)%5}">${t}</span>`).join('')}</div>${icon('go')}</div></a>`
 }
 function cards(arr,options){return `<div class="cards">${arr.map(c=>card(c,options)).join('')}</div>`}
 function header(label,title,hint=''){return `<div class="prelude"><div class="shell"><div class="upper">${esc(label)}</div><h1>${esc(title)}</h1>${hint?`<p class="lead">${esc(hint)}</p>`:''}</div></div>`}
-const councilSeries=new Set([159,160,161,162]);
+const councilSeries=new Set([159,160,161,162,163,164]);
 function crumbs(c){return `<div class="crumbs"><a href="#collection">Collection</a>${councilSeries.has(c.id)?' / <a href="#collection?q=Christmas%20Councils">The Christmas Councils</a>':''} / <a href="#family/${slug(c.family)}">${esc(c.family)}</a> / № ${num(c.id)}</div>`}
 function help(){return '<button class="text" data-action="gloss">Field terms '+icon('book')+'</button>'}
 function picker(id,val,label){return select(label,id,allNames,val)}
 
-const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?'];
+const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162,163,164],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?','Four names need two labels per reviewer. What happens when you add a fifth name?','Peach saw A → B. Pear saw B → C. Can two honest reviewers still be talking about different draws?'];
 function spotlight(){
  let c=byID.get(featured[feature]);
- return `<div class="shell hero"><div class="intro"><span class="upper flourish">A field guide to ${list.length} mathematical peaches</span>
+ return `<div class="shell hero"><div class="intro"><span class="upper flourish">${c.fruit==='pear'?'Our first pear · Lean + Rocq':'A field guide to '+list.length+' mathematical studies'}</span>
  <h1>${esc(c.title)}</h1><p class="lead">${featureNotes[feature]}</p>
  <div class="flow"><a class="primary" href="${link(c.id)}">Explore #${num(c.id)} ${icon('go')}</a><a class="text" href="#walks">${icon('book')} Start a walk</a></div></div>
  <div class="visual"><a class="plateLink" href="${link(c.id)}" aria-label="Explore ${esc(c.title)}">${plate(c)}</a>
@@ -78,10 +87,11 @@ function collection(mode,args){
  <div id="matches"></div></section>`;
  search=()=>{
  let a=new FormData($('#filters')),q=fold(a.get('q')).replace(/peachedex/g,'').trim(),fields=Array.from(a.entries()).filter(([k,v])=>v),par=new URLSearchParams(fields).toString(),nr=/^(?:#|№|no\.?\s*)?0*(\d+)$/i.exec(q);
- const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>searchIndex.get(c.id).includes(w))));
+ const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^pears?$/.test(w)?c.fruit==='pear':searchIndex.get(c.id).includes(w))));
  let arr=list.filter(ok),sort=a.get('sort');
  arr.sort((x,y)=>nr&&[x.id,y.id].includes(+nr[1])?Number(y.id===+nr[1])-Number(x.id===+nr[1]):sort==='id'?x.id-y.id:sort==='title'?x.title.localeCompare(y.title):sort==='first'?x.first-y.first||order(x,y):order(x,y));
- $('#total').textContent=arr.length+' '+(arr.length===1?'peach':'peaches');
+ const pears=arr.filter(c=>c.fruit==='pear').length, peaches=arr.length-pears;
+ $('#total').textContent=[(!pears||peaches)?peaches+(peaches===1?' peach':' peaches'):'',pears?pears+(pears===1?' pear':' pears'):''].filter(Boolean).join(' · ');
  $('#matches').innerHTML=arr.length?cards(arr,{open}):`<div class="empty"><h3>${journal&&!read.size?'Your first page is waiting.':'No matches here.'}</h3>${journal&&!read.size?'<a href="#walks">Choose a beginner’s walk</a>':'<button class="text" data-action="reset">Show all on this shelf</button>'}</div>`;
  let target='#'+(scope?'family/'+slug(scope):mode)+(par?'?'+par:'');
  if(location.hash!==target){try{history.replaceState(null,'',target)}catch{}}
@@ -156,7 +166,7 @@ function proof(c){
 }
 function page(c,tab){
  let tabs=[['','Try it'],['evolution','Evolution'],['proof','Show the evidence']];
- M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
+ M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${c.fruit==='pear'?'Our first pear · Lean + Rocq':esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
  <div class="flow badges">${c.types.map(badge).join('')}</div>${!tab?`<p class="lead">${esc(c.question)}</p><div class="flow">${openStudy(c)}<a class="text" href="${link(c.id)}/evolution">Follow the evolution ${icon('branch')}</a></div>`:''}</div>
  ${tab?'':`<figure class="visual">${plate(c)}<figcaption class="upper">Fig. ${num(c.id)} &nbsp; / &nbsp; ${esc(c.family)}</figcaption></figure>`}</div></div></div>
  ${!tab?depth(c):''}
