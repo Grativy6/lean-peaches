@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 160 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 162 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -12,6 +12,8 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[Every Timestamp](peachedex/guide/154.md)** Ten explanations alternate with ten penalties. Can nine penalties come first?
 - **[Who Gets the Veto?](#who-gets-the-veto)** When can a refusal tell the council more than a no?
 - **[Nature’s Veto](#natures-veto)** When can a second blank settle a vote that one blank left open?
+- **[Under the Thumb](#under-the-thumb)** Can the power to hide a vote change the answer even if nobody uses it?
+- **[The Open Draw](#the-open-draw)** Can someone who never votes settle a split decision?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
@@ -23,7 +25,13 @@ For the interactive guide, [download the repository](https://github.com/Grativy6
 
 Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, worked examples and browser experiments. [CLEAN PEACHES](https://github.com/Grativy6/clean-peaches) is the companion guide and MCP server. You can check the math here without a model, account or stamp.
 
-## Who Gets the Veto?
+## The Christmas Councils
+
+Four Christmas Eve experiments about who gets a voice in a release decision. Start with a silent chair. Finish with a secret draw.
+
+[Read all four on the bulletin board](WORKSHOP.md#the-christmas-councils) · [Choose a council offline](examples/christmas-councils/index.html) · [Follow the proofs](examples/christmas-councils/README.md)
+
+### Who Gets the Veto?
 
 **[Peachédex 159](peachedex/guide/159.md) · Christopher D. Pang with Hearthline**
 
@@ -31,13 +39,29 @@ Four seats. Two possible faults. Two votes for release and one against. The four
 
 [Compare the three cases on the bulletin board](WORKSHOP.md#who-gets-the-veto) · [Try the council offline](examples/who-gets-the-veto/index.html) · [Read the proof map](examples/who-gets-the-veto/README.md#proof-map)
 
-## Nature’s Veto
+### Nature’s Veto
 
 **[Peachédex 160](peachedex/guide/160.md) · Christopher D. Pang with Hearthline**
 
 Add one seat to the [first council](#who-gets-the-veto) and let one honest reply arrive late. The clock strikes twelve. Four replies can leave you guessing. Three can settle the vote. Can you tell why without knowing who refused?
 
 [Try the thumb test on the bulletin board](WORKSHOP.md#natures-veto) · [Play with the deadline offline](examples/natures-veto/index.html) · [Read the proof map](examples/natures-veto/README.md#proof-map)
+
+### Under the Thumb
+
+**[Peachédex 161](peachedex/guide/161.md) · Christopher D. Pang with Hearthline**
+
+Someone can cover a vote that came in on time. How much do you need to know about the headcount to trust the three votes you can still see?
+
+[Compare five seats with six](WORKSHOP.md#under-the-thumb) · [Cover a vote offline](examples/christmas-councils/UnderTheThumb.html) · [Check the headcount](examples/christmas-councils/README.md#the-headcount)
+
+### The Open Draw
+
+**[Peachédex 162](peachedex/guide/162.md) · Christopher D. Pang with Hearthline**
+
+Three people are drawn from a ring. You know how the draw works. Can you pick a reliable speaker without knowing who led?
+
+[Try the fifth name on the bulletin board](WORKSHOP.md#the-open-draw) · [Change the ring offline](examples/christmas-councils/OpenDraw.html) · [Read the selection rule](examples/christmas-councils/README.md#the-open-draw)
 
 ## The Pie Fair
 

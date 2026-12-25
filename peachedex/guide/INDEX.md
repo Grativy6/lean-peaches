@@ -162,3 +162,5 @@
 - [#158 · The Pie Fair](158.md) · ★★ · What a record reveals
 - [#159 · Who Gets the Veto?](159.md) · ★★ · What a record reveals
 - [#160 · Nature’s Veto](160.md) · ★★ · What a record reveals
+- [#161 · Under the Thumb](161.md) · ★★ · What a record reveals
+- [#162 · The Open Draw](162.md) · ★★ · What a record reveals

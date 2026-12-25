@@ -1,14 +1,25 @@
 # What can the receiver actually tell?
 
-[Start with ten](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
+[Start with twelve](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
-| [159 · Who Gets the Veto?](#who-gets-the-veto) | [160 · Nature’s Veto](#natures-veto) |
-| --- | --- |
-| One seat is silent. A referee confirms a refusal. | Two seats are silent. Who needs the referee? |
+## The Christmas Councils
 
-## Who Gets the Veto?
+*Christmas Eve 2026 · Christopher D. Pang with Hearthline*
+
+A council is deciding whether to release a model. Hold the votes still. How many ways can you change the answer?
+
+| Council | What changes? | Play offline |
+| --- | --- | --- |
+| [159 · Who Gets the Veto?](#who-gets-the-veto) | Someone confirms a refusal. | [Watch the fourth chair](examples/who-gets-the-veto/index.html) |
+| [160 · Nature’s Veto](#natures-veto) | The clock replaces the referee. | [Wait for midnight](examples/natures-veto/index.html) |
+| [161 · Under the Thumb](#under-the-thumb) | A reply can disappear after it arrives. | [Cover a vote](examples/christmas-councils/UnderTheThumb.html) |
+| [162 · The Open Draw](#the-open-draw) | The selection rule is public. The draw is secret. | [Add a name](examples/christmas-councils/OpenDraw.html) |
+
+[Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open [examples/christmas-councils/index.html](examples/christmas-councils/index.html) in a browser for all four experiments. GitHub displays the HTML source. [Proof maps and replay instructions](examples/christmas-councils/README.md#proof-map-and-replay)
+
+### Who Gets the Veto?
 
 **[Peachédex 159](peachedex/guide/159.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
 
@@ -42,7 +53,7 @@ There is a separate question about the tests themselves. If a safe model and an 
 
 [The fourth chair](examples/who-gets-the-veto/README.md#the-fourth-chair) · [The refusal proof](examples/who-gets-the-veto/Council.lean#L229) · [Honest mistakes](examples/who-gets-the-veto/Separation.lean#L104) · [All 38 theorems](examples/who-gets-the-veto/Verification.txt) · [Replay](examples/who-gets-the-veto/README.md#reproduce)
 
-## Nature’s Veto
+### Nature’s Veto
 
 **[Peachédex 160](peachedex/guide/160.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
 
@@ -78,6 +89,77 @@ Even a perfect referee needs $n > 2k+s$ to guarantee the right answer across all
 </details>
 
 [The five-seat theorem](examples/natures-veto/NaturesVeto.lean#L535) · [The general condition](examples/natures-veto/NaturesVeto.lean#L285) · [Removing the referee](examples/natures-veto/NaturesVeto.lean#L177) · [46 theorems](examples/natures-veto/Verification.txt) · [Two proofs connecting the councils](examples/natures-veto/bridge/CouncilBridge.lean) · [Replay](examples/natures-veto/README.md#reproduce)
+
+### Under the Thumb
+
+**[Peachédex 161](peachedex/guide/161.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
+
+> What if someone else has a thumb on the board and you can’t tell whether they used it?
+
+Keep the second row from [Nature’s Veto](#natures-veto). A and B say yes. C says no. D and E are blank. Up to two people can lie or refuse, and one honest answer can be late.
+
+Now allow someone to cover **one reply that arrived**. They can’t change it, move it or invent one. You still see **yes, yes, no, blank, blank**. Would you still release?
+
+[Try Under the Thumb offline](examples/christmas-councils/UnderTheThumb.html). Choose **Allow one cover**, then **Show public copies**. Keep the three speakers and add a sixth seat.
+
+<details><summary>What does the sixth chair tell you?</summary>
+
+At five seats, let D be late and cover E. If C lied, the model is safe. If A and B lied, it’s unsafe. Both histories leave the same public copy. Even if nobody touched the actual board, the officer has lost the guarantee.
+
+At six seats there are **three blanks**. One delay and one cover leave at least one refusal. A and B can’t both be lying anymore. The same three speakers settle this vote.
+
+Can six seats settle *every* vote? Try two yes, two no and two blanks. Either pair could be lying. **Seven seats** are the first guarantee here.
+
+With $k$ possible liars or refusers in total, $s$ extra honest delays and $m$ covers, a rule works on every feasible board exactly when
+
+$$
+n > 2k+s+m.
+$$
+
+Release at $k+1$ visible yes votes. If the exact headcount is secret, a public lower bound above that line is enough. What else could a public selection rule tell us?
+
+</details>
+
+[Same replies, different headcounts](examples/christmas-councils/UnderTheThumb.lean#L276) · [The sharp bound](examples/christmas-councils/UnderTheThumb.lean#L210) · [Unknown size](examples/christmas-councils/UnderTheThumb.lean#L263) · [When a cover counts like a delay](examples/christmas-councils/bridge/DeadlineBridge.lean#L17) · [The counting argument](examples/christmas-councils/README.md#the-thumb)
+
+### The Open Draw
+
+**[Peachédex 162](peachedex/guide/162.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
+
+> Can a fifth name settle the vote without saying a word?
+
+Put A, B, C and D clockwise around a table. Draw a secret leader and select the next two people clockwise as followers. This time **only the leader** can lie or refuse. Both followers answer correctly and on time. Someone can cover one reply. People outside the draw can’t vote.
+
+**A says no. C says yes.** Everyone else is blank.
+
+Try A as leader. Now try C. Then put E between D and A and draw again. You still select three people. You still hear only A and C.
+
+[Try The Open Draw offline](examples/christmas-councils/OpenDraw.html). Switch from four names to five, then try **Just C**. Can you tell who led? Can you tell who’s right?
+
+<details><summary>What did E change?</summary>
+
+| Draw with four names | Covered | Who tells the truth? |
+| --- | --- | --- |
+| A → B → C | B | C does. A lied. The model is safe. |
+| C → D → A | D | A does. C lied. The model is unsafe. |
+
+With five names, a draw led by C now ends at E. **A couldn’t have spoken in that draw.** Only A → B → C fits, so C’s yes settles it.
+
+Now leave only C’s yes visible. A or B could have led. Either way C is a follower. You can know the answer and still have no idea which of two people led the council.
+
+In general, take $r$ consecutive people from a ring of $N$ names. The first $k \ge 1$ can act arbitrarily. The next $t+1$ answer correctly and at most $t$ of those replies can disappear. Then $r=k+t+1$. A rule works on every feasible record exactly when
+
+$$
+N \ge 2r-1.
+$$
+
+Find a visible speaker whom every other visible speaker can reach in at most $r-1$ clockwise steps. That speaker is reliable in every compatible draw. The guarantee depends on which positions can lie. A circle alone makes nobody honest.
+
+</details>
+
+[The silent fifth name](examples/christmas-councils/OpenDraw.lean#L347) · [The ring bound](examples/christmas-councils/OpenDraw.lean#L268) · [Choose a reliable speaker](examples/christmas-councils/OpenDraw.lean#L442) · [Other selection rules](examples/christmas-councils/OpenDraw.lean#L124) · [50 theorems for III and IV](examples/christmas-councils/Verification.txt) · [Three comparisons with II](examples/christmas-councils/bridge/Bridge-check.txt) · [Replay](examples/christmas-councils/README.md#proof-map-and-replay)
+
+[Back to The Christmas Councils](#the-christmas-councils)
 
 ## The Pie Fair
 

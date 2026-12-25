@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 160 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 162 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -19,14 +19,23 @@
 | Put the transmitter away. Can the same ruler identify a floor as it moves? | [#156 · The Moving Shadow](guide/156.md) |
 | Why does looking every third tick work when every fourth tick fails? | [#157 · Every Third Tick](guide/157.md) |
 | The school paper wants one more total. Which pair can leave all three sales records in play? | [#158 · The Pie Fair](guide/158.md) |
+
+## The Christmas Councils
+
+[Read the four studies](../examples/christmas-councils/README.md) · [Choose a council offline](../examples/christmas-councils/index.html)
+
+| What can a release officer know? | Read in order |
+| --- | --- |
 | Two yes votes and a no. Why can a confirmed refusal settle more than another no? | [#159 · Who Gets the Veto?](guide/159.md) |
 | Five seats at the deadline. How can a second missing vote restore certainty? | [#160 · Nature’s Veto](guide/160.md) |
+| Same five seats. What if someone can cover a vote after it arrives? | [#161 · Under the Thumb](guide/161.md) |
+| A says no and C says yes. Can adding a silent fifth name settle the vote? | [#162 · The Open Draw](guide/162.md) |
 
 ## Open offline
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `veto` to compare the two councils. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all four councils. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

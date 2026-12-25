@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Thumb · Council III · Lean PEACHES</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1e24;--paper:#162e34;--edge:#3c565b;--fg:#fff5e2;--muted:#bbd0ce;--ink:#10232a;--copper:#ffbf89;--yes:#8ce6bf;--no:#ffad9e;--blue:#a8d9fa;--lilac:#d6c3ff;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse at top right,#234b45,transparent 690px),var(--bg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(93%,1100px);margin:auto;padding:22px 0 40px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 34px/1.12 var(--serif);letter-spacing:-.025em}
+h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.045em}
+h1 i,.copper,.brand,.eyebrow{color:var(--copper)}
+header,footer,.tag,.eyebrow,.badge,.seat,.fine{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+header,footer,.line,.brand{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header,footer{color:var(--muted)}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px}
+footer{margin-top:24px;border-top:1px solid var(--edge);padding-top:16px}
+p{color:var(--muted)}
+.intro{display:grid;grid-template-columns:1fr 174px;gap:16px;align-items:center;margin:20px 0 24px}
+.intro p{max-width:720px;margin-top:8px;color:#d6e5df;font-size:clamp(16px,1.7vw,19px)}
+button,input{touch-action:manipulation;cursor:pointer}
+button{font:600 15px/1.35 system-ui,sans-serif;min-height:44px;color:var(--fg);background:#1c3940;border:1px solid #537075;border-radius:10px;padding:11px 14px}
+button:hover:not(:disabled){border-color:currentColor}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+button:disabled{cursor:default;opacity:.62}
+#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#presets button{text-align:left}
+#presets small{display:block;font:13px/1.5 var(--mono);margin-top:4px;color:var(--muted)}
+#presets [aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#2e241d}
+#presets [aria-pressed=true] small{color:#533c2a}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}
+.panel{border:1px solid var(--edge);border-radius:16px;background:var(--paper);padding:clamp(18px,2.3vw,28px);min-width:0;margin-top:16px}
+.eyebrow{display:block;margin-bottom:9px}
+#tally{color:var(--muted);margin-bottom:9px}
+#seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:7px;margin:4px 0 11px}
+#seats button{display:grid;justify-items:center;padding:9px 0 12px;background:#10242a}
+#seats .y{background:#193a35;border-color:#3a7967}
+#seats .z{background:#452e2e;border-color:#946056}
+.seat{color:var(--muted);font-size:13px}
+.mark{display:block;font:34px/1.12 var(--serif);margin:2px 0 3px}
+.y{color:var(--yes)}.z{color:var(--no)}.blank,.late{color:var(--blue)}.refuse{color:var(--lilac)}
+.hint{font-size:14px}
+.controls{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--edge);margin-top:16px}
+.controls label{display:grid;grid-template-columns:146px 1fr 2ch;align-items:center;gap:10px;font-size:15px}
+input{accent-color:var(--copper);width:100%;min-width:28px;height:32px;margin:0}
+output{font:600 19px var(--mono);color:var(--copper);text-align:right}
+.verdict{background:linear-gradient(125deg,#203e40,#162c32)}
+#answer{font-size:clamp(31px,3.2vw,42px);margin-bottom:10px}
+#bill{margin:16px 0}
+.charge{padding:11px 0;border-block-start:1px solid var(--edge)}
+.charge .line{gap:5px 12px}.charge p{margin-top:4px}
+#action{color:var(--copper);margin-top:14px}
+#rule{margin-top:12px}
+#behind,#limits{font-size:clamp(26px,3.2vw,34px);margin-bottom:8px}
+#introHist,#limitsText{max-width:800px;margin-top:5px}
+#projection{min-width:166px;color:var(--copper)}
+#histories,.bounds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.history{padding:16px;border:1px solid var(--edge);border-radius:12px;background:#11252b;min-width:0}
+.history h3,.bound h3{font-size:23px}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:6px;margin:16px 0}
+.piece{display:grid;justify-items:center;align-content:center;min-height:88px;padding:8px 0;background:#20393f;border-radius:7px;border:1px solid #3e5659}
+.piece strong{font:600 15px/1.5 var(--serif)}
+.piece small{font-weight:600;font-size:12px}
+.piece.cover{color:var(--copper);background:repeating-linear-gradient(-45deg,#36322d,#36322d 4px,#3c3730 4px,#3c3730 7px);border-color:#c68b60}
+.piece.late{border-color:#507692}
+.piece.refuse{border-color:#8369a3}
+.piece.lie{border-color:#c9857b}
+#takeaway{color:var(--fg);margin-top:12px}
+.bound{border-top:1px solid var(--edge);padding-top:16px}
+.eq{font:600 16px/1.5 var(--mono);margin:10px 0}
+.bound button{margin-top:12px;color:var(--copper)}
+#roster{margin-top:18px;max-width:900px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:0}#presets{grid-template-columns:1fr 1fr}#histories{grid-template-columns:1fr}.intro{grid-template-columns:1fr 130px}.controls label{grid-template-columns:145px 1fr 2ch}}
+@media(max-width:610px){header,footer{flex-direction:column;align-items:flex-start;gap:7px}.intro{display:block}.intro svg{display:none}.bounds{grid-template-columns:1fr}#seats{grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:5px}#seats button{font-size:13px}.controls label{grid-template-columns:122px 1fr 2ch;gap:7px;font-size:14px}.history{padding:12px}.icons{grid-template-columns:repeat(auto-fit,minmax(63px,1fr))}#presets{gap:7px}#presets button{font-size:14px;padding:10px}#presets small{font-size:12px}}
+@media(max-width:365px){main{width:94%}.panel{padding:14px}.intro h1{font-size:38px}#seats{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}#presets button{font-size:13px;padding:9px 7px}.badge{letter-spacing:.04em}}
+
+.shelf{margin-top:16px}
+.shelf p{max-width:830px;margin:10px 0 16px}
+.shelf summary{cursor:pointer;font:600 15px/1.5 system-ui,sans-serif;padding:14px 0;color:var(--copper)}
+.shelf details{border-top:1px solid #456164}
+.shelf pre{font:14px/1.45 var(--mono);padding:12px;max-height:400px;overflow:auto;background:#0c2027;max-width:100%;margin-bottom:10px;border-radius:10px}
+#choose{font-size:15px;line-height:1.5;margin-top:14px;color:var(--copper);border-left:2px solid var(--copper);padding:3px 0 3px 12px}
+#sizeList{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+#sizeList button{flex-grow:1;display:grid;gap:3px;min-width:80px}
+#sizeList small{font:13px var(--mono);color:var(--copper)}
+.series{color:var(--copper);text-underline-offset:4px;text-decoration-thickness:1px}
+.series:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.return{margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path d="M17 12Q6 6 3 18Q2 28 18 34Q33 28 33 17Q31 6 17 12" fill="#f6ad83"/><path d="M18 12Q18 1 31 3Q29 12 18 12" fill="#90d6b4"/><path d="M14 10Q24 17 18 30M18 12Q17 6 13 4" fill="none" stroke="#8f4b38" stroke-width="2"/></svg><a class="series" href="index.html">The Christmas Councils · III</a></div>
+<span>A vote can arrive and disappear</span>
+</header>
+<div class="intro">
+<div><h1>Under the <i>Thumb</i></h1>
+<p>You know all five names. Two say yes, one says no. The other two spaces look blank. Can you tell whether a vote was there before the page reached you?</p></div>
+<svg viewBox="0 -9 178 166" aria-hidden="true">
+<g transform="rotate(9 99 80)" stroke-linejoin="round">
+<path d="M28 8H152V140H28Z" fill="#11282e" stroke="#ce956c" stroke-width="1.8"/>
+<path d="M37 20H143M37 127H143" fill="none" stroke="#80a7a3" stroke-width="1"/>
+<g fill="none" stroke="#79999b" stroke-width="1.3"><rect x="45" y="30" width="15" height="15" rx="2"/><rect x="45" y="52" width="15" height="15" rx="2"/><rect x="45" y="74" width="15" height="15" rx="2"/><rect x="45" y="96" width="15" height="15" rx="2"/><path d="M72 38H135M72 60H135M72 82H135M72 104H135"/></g>
+<path d="M48 36L53 42L65 27M48 58L53 64L65 49" fill="none" stroke="#8ce6bf" stroke-width="3"/><path d="M48 77L57 86M57 77L48 86" fill="none" stroke="#ffad9e" stroke-width="3"/>
+</g>
+<g transform="rotate(-34 117 101)" stroke="#ffc08a" stroke-linecap="round" fill="#19373a" stroke-width="1.65">
+<rect x="74" y="48" width="77" height="100" rx="38"/>
+<path d="M81 103V87C81 44 144 44 144 87V105M88 112V86C88 53 137 53 137 86V102Q137 118 132 126M95 122Q101 110 99 88C98 69 127 68 127 88Q127 114 120 134M104 130Q112 105 109 89Q109 83 114 84Q119 84 118 98Q118 123 112 140M85 118Q93 101 92 85M100 135L104 123M134 91V87C134 62 96 63 93 79M129 135L135 117M118 76Q136 79 130 107M102 79Q92 85 95 101" fill="none"/>
+</g></svg>
+</div>
+<noscript>Enable JavaScript to try the experiment offline.</noscript>
+<nav id="presets" aria-label="Compare four votes"></nav>
+<div class="grid">
+<section class="panel" aria-labelledby="visible">
+<div class="line"><h2 class="eyebrow" id="visible">What you receive</h2><span class="tag" id="tally"></span></div>
+<div id="seats" role="group" aria-label="Visible votes in seat order"></div>
+<p class="hint">Tap a seat to change its visible entry. A blank could mean a refusal, an honest delay or a covered vote.</p>
+<div class="controls">
+<label>Seats · n <input id="n" type="range" min="1" max="9"><output id="nv" for="n"></output></label>
+<label>Fault limit · k <input id="k" type="range" min="0" max="9"><output id="kv" for="k"></output></label>
+<label>Delay limit · s <input id="s" type="range" min="0" max="9"><output id="sv" for="s"></output></label>
+<label>Cover limit · m <input id="m" type="range" min="0" max="9"><output id="mv" for="m"></output></label>
+</div>
+<p class="hint" id="rule">Each lie or refusal costs one fault. Everyone else votes correctly. Up to <i>s</i> honest votes can arrive late. Someone can hide up to <i>m</i> votes that arrived, even lies. They can’t change or invent replies.</p>
+</section>
+<section class="panel verdict" aria-labelledby="answer">
+<div class="eyebrow">What the record proves</div>
+<div aria-live="polite" aria-atomic="true"><h2 id="answer"></h2><p id="reason"></p></div>
+<div id="bill"></div>
+<p id="reading" class="hint"></p>
+<button id="action"></button>
+</section>
+</div>
+<section class="panel" aria-labelledby="behind">
+<div class="line"><div><div class="eyebrow">Reconstruct the missing votes</div><h2 id="behind">What could have happened?</h2></div>
+<button id="projection" aria-pressed="false">Show public copies</button></div>
+<p id="introHist">Try both answers. For each, use honest delays first, then cover accurate votes. Charge the remaining blanks to refusals. This gives the fewest faults each story needs.</p>
+<div id="histories" aria-live="polite"></div>
+<p id="takeaway"></p>
+</section>
+<section class="panel" aria-labelledby="limits">
+<div class="eyebrow">From one vote to every vote</div>
+<h2 id="limits">Is the council large enough?</h2>
+<p id="limitsText">Each blank beyond the delay and cover allowances forces a refusal. With <i>w</i> blanks, their minimum number is <b>f = max(0, w − s − m)</b>.</p>
+<div class="bounds">
+<div class="bound"><h3 id="sliceTitle"></h3><p class="eq" id="fixed"></p><p id="fixedText"></p><button id="fixedExample">Try an ambiguous board</button></div>
+<div class="bound"><h3 id="wholeTitle"></h3><p class="eq" id="whole"></p><p id="wholeText"></p><button id="wholeExample">Try an ambiguous board</button></div>
+</div>
+<p class="hint" id="roster">Knowing the roster identifies missing seats. It cannot tell you which blanks used to hold votes. A guaranteed minimum size above the bound suffices across every allowed roster if the same limits hold for each. The majority of visible replies then works without counting the missing seats.</p>
+</section>
+<section class="panel shelf"><h3>Does the roster size matter?</h3><p>Keep the same visible replies and vary the number originally selected. Each button repacks the replies in order and adjusts the number of blanks. The controls keep each budget at or below the number of seats. Keep the two yes votes and one no from <b>Allow one cover</b> and try five seats, then six.</p>
+<div id="sizeList" aria-label="Possible council sizes and verdicts" role="group"></div>
+<p class="hint">If several sizes are allowed, the smallest size large enough for all the visible replies admits every truth still possible. The rule applies when the same budgets hold at each allowed size and any participants can be faulty.</p><details><summary>Read the Lean proof</summary><pre tabindex="0" id="srcUnderTheThumb">import Std
+
+/-!
+# Under the Thumb · The third council
+Christopher D. Pang with Hearthline
+
+A seat tells the common truth unless faulty. Up to k seats may lie or
+refuse. Up to s other, accurate replies can miss the cutoff. After the
+cutoff up to m *cast* replies can be covered. An erased reply has the
+same public appearance as a genuine absence. Covers cannot forge votes.
+
+Positions in a list are names in their fixed order. Later we give a second
+officer only two counts, without even the exact roster size.
+-/
+
+namespace Thumb
+
+abbrev Board := List (Option Bool)
+def votes (b : Bool) (v : Board) := v.count (some b)
+def blanks (v : Board) := v.count none
+
+theorem tally (v : Board) : votes true v + votes false v + blanks v = v.length := by
+  unfold votes blanks
+  induction v with
+  | nil =&gt; rfl
+  | cons x v ih =&gt; rcases x with _ | (_ | _) &lt;;&gt; simp &lt;;&gt; omega
+
+/-- Before the thumb moves, each blank is a refusal or a delay.
+    A false answer costs a fault. An accurate answer need not cost one. -/
+def Original (b : Bool) (k s : Nat) (u : Board) : Prop :=
+  ∃ r d : Nat, r + d = blanks u ∧ votes (!b) u + r ≤ k ∧ d ≤ s
+
+/-- Exactly t changes, each from a cast reply to a blank. -/
+inductive Covers : Nat → Board → Board → Prop where
+  | nil : Covers 0 [] []
+  | keep {t u v} (x : Option Bool) : Covers t u v → Covers t (x :: u) (x :: v)
+  | hide {t u v} (b : Bool) : Covers t u v → Covers (t+1) (some b :: u) (none :: v)
+
+/-- Only the public board v is available to the rule. -/
+def Fits (b : Bool) (k s m : Nat) (v : Board) : Prop :=
+  ∃ t u, t ≤ m ∧ Original b k s u ∧ Covers t u v
+
+theorem cover_effect {t : Nat} {u v : Board} (c : Covers t u v) (b : Bool) :
+    u.length = v.length ∧ blanks v = blanks u + t ∧ votes b v ≤ votes b u := by
+  unfold blanks votes
+  induction c with
+  | nil =&gt; simp
+  | keep x _ ih =&gt; rcases x with _ | (_ | _) &lt;;&gt; cases b &lt;;&gt; simp at * &lt;;&gt; omega
+  | hide x _ ih =&gt; cases x &lt;;&gt; cases b &lt;;&gt; simp at * &lt;;&gt; omega
+
+/-- Any t public blanks can be explained by t hidden accurate votes.
+    The proof chooses a particular set of t positions. -/
+theorem restore (b : Bool) (v : Board) (t : Nat) (ht : t ≤ blanks v) :
+    ∃ u, Covers t u v ∧ votes (!b) u = votes (!b) v := by
+  induction v generalizing t with
+  | nil =&gt;
+    have e : t = 0 := by simpa [blanks] using ht
+    subst t
+    exact ⟨[], .nil, rfl⟩
+  | cons x v ih =&gt;
+    cases x with
+    | some a =&gt;
+      obtain ⟨u, c, eq⟩ := ih t (by simpa [blanks] using ht)
+      refine ⟨_, .keep _ c, ?_⟩
+      cases a &lt;;&gt; cases b &lt;;&gt; simp [votes] at * &lt;;&gt; omega
+    | none =&gt;
+      cases t with
+      | zero =&gt;
+        obtain ⟨u, c, eq⟩ := ih 0 (Nat.zero_le _)
+        exact ⟨_, .keep _ c, by simpa [votes] using eq⟩
+      | succ t =&gt;
+        obtain ⟨u, c, eq⟩ := ih t (by simpa [blanks] using ht)
+        refine ⟨_, .hide b c, ?_⟩
+        cases b &lt;;&gt; simpa [votes] using eq
+
+/-- Exact feasible counts of covers, with arbitrary hidden vote values.
+    A covered lie is allowed. It is never cheaper than a covered truth. -/
+theorem exact_covers_iff (b : Bool) (k s t : Nat) (v : Board) :
+    (∃ u, Original b k s u ∧ Covers t u v) ↔
+      t ≤ blanks v ∧ votes (!b) v + (blanks v - (s+t)) ≤ k := by
+  constructor
+  · rintro ⟨u, ⟨r, d, e, h, l⟩, c⟩
+    have effect := cover_effect c (!b)
+    omega
+  · rintro ⟨ht, budget⟩
+    obtain ⟨u, c, eq⟩ := restore b v t ht
+    have effect := cover_effect c (!b)
+    exact ⟨u, ⟨blanks u - s, min s (blanks u), by omega, by omega, by omega⟩, c⟩
+
+theorem fits_iff (b : Bool) (k s m : Nat) (v : Board) :
+    Fits b k s m v ↔ votes (!b) v + (blanks v - (s+m)) ≤ k := by
+  constructor
+  · rintro ⟨t, u, tm, ok, c⟩
+    have h := (exact_covers_iff b k s t v).mp ⟨u, ok, c⟩
+    omega
+  · intro h
+    obtain ⟨u, ok, c⟩ := (exact_covers_iff b k s (min m (blanks v)) v).mpr (by omega)
+    exact ⟨_, u, Nat.min_le_left .., ok, c⟩
+
+/-- Observational equivalence holds for each named board and each truth. -/
+theorem delay_equivalence (b : Bool) (k s m : Nat) (v : Board) :
+    Fits b k s m v ↔ Original b k (s+m) v := by
+  rw [fits_iff, Original]
+  constructor
+  · intro h
+    exact ⟨blanks v - (s+m), min (s+m) (blanks v), by omega, by omega, by omega⟩
+  · rintro ⟨r, d, eq, hr, hd⟩
+    omega
+
+def Forced (b : Bool) (k s m : Nat) (v : Board) :=
+  Fits b k s m v ∧ ¬ Fits (!b) k s m v
+
+def Ambiguous (k s m : Nat) (v : Board) :=
+  Fits true k s m v ∧ Fits false k s m v
+
+theorem forced_iff (b : Bool) (k s m : Nat) (v : Board) :
+    Forced b k s m v ↔ votes (!b) v + (blanks v - (s+m)) ≤ k ∧
+      k &lt; votes b v + (blanks v - (s+m)) := by
+  rw [Forced, fits_iff, fits_iff, Bool.not_not]
+  omega
+
+theorem ambiguous_iff (k s m : Nat) (v : Board) :
+    Ambiguous k s m v ↔ max (votes true v) (votes false v) + (blanks v - (s+m)) ≤ k := by
+  simp only [Ambiguous, fits_iff, Bool.not_true, Bool.not_false]
+  omega
+
+/-- Increasing the possible interference cannot create certainty from a tie. -/
+theorem more_cover (k s m m&#x27; : Nat) (v : Board) (le : m ≤ m&#x27;)
+    (tie : Ambiguous k s m v) : Ambiguous k s m&#x27; v := by
+  rw [ambiguous_iff] at *
+  omega
+
+/-! ## One board, one class of boards, or all boards -/
+
+def panel (y z w : Nat) : Board :=
+  List.replicate y (some true) ++ List.replicate z (some false) ++ List.replicate w none
+
+theorem panel_counts (y z w : Nat) :
+    votes true (panel y z w) = y ∧ votes false (panel y z w) = z ∧
+    blanks (panel y z w) = w ∧ (panel y z w).length = y + z + w := by
+  simp [panel, votes, blanks, List.count_replicate, Nat.add_assoc]
+
+def Correct (scope : Board → Prop) (k s m : Nat) (f : Board → Bool) : Prop :=
+  ∀ v, scope v → ∀ b, Fits b k s m v → f v = b
+
+def majority (v : Board) : Bool := decide (votes false v &lt; votes true v)
+
+def size (n : Nat) (v : Board) := v.length = n
+def slice (n w : Nat) (v : Board) := v.length = n ∧ blanks v = w
+
+/-- Even an arbitrary rule that uses all the names must resolve any
+    two worlds that leave the same board. Majority suffices if any rule does. -/
+theorem solvable_iff (scope : Board → Prop) (k s m : Nat) :
+    (∃ f, Correct scope k s m f) ↔ ∀ v, scope v → ¬ Ambiguous k s m v := by
+  constructor
+  · rintro ⟨f, ok⟩ v hv ⟨hy, hn⟩
+    exact Bool.noConfusion ((ok v hv true hy).symm.trans (ok v hv false hn))
+  · intro unique
+    refine ⟨majority, ?_⟩
+    intro v hv b hb
+    have h := unique v hv
+    rw [ambiguous_iff] at h
+    rw [fits_iff] at hb
+    cases b &lt;;&gt; simp only [Bool.not_false, Bool.not_true, majority, decide_eq_true_eq,
+      decide_eq_false_iff_not] at * &lt;;&gt; omega
+
+theorem slice_nonempty_iff (n w k s m : Nat) :
+    (∃ v b, slice n w v ∧ Fits b k s m v) ↔ w ≤ n ∧ w ≤ k+s+m := by
+  constructor
+  · rintro ⟨v, b, ⟨len, count⟩, hb⟩
+    have sum := tally v
+    rw [fits_iff] at hb
+    omega
+  · intro h
+    obtain ⟨_, hz, hw, hn⟩ := panel_counts (n-w) 0 w
+    refine ⟨panel (n-w) 0 w, true, ⟨by omega, hw⟩, ?_⟩
+    rw [fits_iff, Bool.not_true, hz, hw]
+    omega
+
+/-- The lower bound uses an explicit balanced record, in fixed seat order. -/
+theorem fixed_blanks_iff (n w k s m : Nat) (hw : w ≤ n) :
+    (∃ f, Correct (slice n w) k s m f) ↔ 2*k &lt; n-w + 2*(w-(s+m)) := by
+  rw [solvable_iff]
+  constructor
+  · intro ok
+    let y := (n-w)/2
+    let z := n-w-y
+    obtain ⟨hy, hz, he, hn⟩ := panel_counts y z w
+    have nt := ok (panel y z w) ⟨by omega, he⟩
+    rw [ambiguous_iff, hy, hz, he] at nt
+    omega
+  · rintro gap v ⟨len, miss⟩ amb
+    have sum := tally v
+    rw [ambiguous_iff] at amb
+    omega
+
+/-- The recipient only needs a threshold on surviving yes votes. -/
+def release (k : Nat) (v : Board) : Bool := decide (k &lt; votes true v)
+
+theorem threshold_works (n k s m : Nat) (gap : 2*k+s+m &lt; n) :
+    Correct (size n) k s m (release k) := by
+  intro v hv b hb
+  have sum := tally v
+  unfold size at hv
+  rw [fits_iff] at hb
+  cases b &lt;;&gt; simp only [Bool.not_false, Bool.not_true, release,
+    decide_eq_true_eq, decide_eq_false_iff_not] at * &lt;;&gt; omega
+
+/-- Sharp for every n, including n = 0 and oversized budgets. -/
+theorem thumb_iff (n k s m : Nat) :
+    (∃ f, Correct (size n) k s m f) ↔ 2*k+s+m &lt; n := by
+  constructor
+  · rintro ⟨f, ok⟩
+    have h := (fixed_blanks_iff n (min n (s+m)) k s m (Nat.min_le_left ..)).mp
+      ⟨f, fun v hv =&gt; ok v hv.1⟩
+    omega
+  · exact fun gap =&gt; ⟨_, threshold_works n k s m gap⟩
+
+/-! ## Only the two counts arrive. How much roster information is needed? -/
+
+/-- A public selection policy allows some family of sizes. The officer
+    sees neither identities, blanks, nor the actual number of seats. -/
+def CountsFit (allowed : Nat → Prop) (b : Bool) (k s m y z : Nat) : Prop :=
+  ∃ v, allowed v.length ∧ votes true v = y ∧ votes false v = z ∧ Fits b k s m v
+
+def badVotes (b : Bool) (y z : Nat) := if b then z else y
+
+theorem counts_iff (allowed : Nat → Prop) (b : Bool) (k s m y z : Nat) :
+    CountsFit allowed b k s m y z ↔
+      ∃ n, allowed n ∧ y+z ≤ n ∧ badVotes b y z + (n-(y+z+s+m)) ≤ k := by
+  constructor
+  · rintro ⟨v, hv, rfl, rfl, hb⟩
+    have sum := tally v
+    rw [fits_iff] at hb
+    refine ⟨_, hv, by omega, ?_⟩
+    cases b &lt;;&gt; simp only [badVotes, Bool.not_true, Bool.not_false, ite_true,
+      Bool.false_eq_true, ite_false] at * &lt;;&gt; omega
+  · rintro ⟨n, hn, len, bound⟩
+    obtain ⟨hy, hz, hw, hl⟩ := panel_counts y z (n-(y+z))
+    have e : (panel y z (n-(y+z))).length = n := by omega
+    refine ⟨_, e.symm ▸ hn, hy, hz, ?_⟩
+    rw [fits_iff, hw]
+    cases b &lt;;&gt; simp [badVotes, hy, hz] at * &lt;;&gt; omega
+
+/-- Of all sizes that could accommodate the visible replies, the
+    smallest permitted size already realizes every possible truth. -/
+theorem smallest_iff (allowed : Nat → Prop) (b : Bool) (k s m y z n : Nat)
+    (ok : allowed n) (room : y+z ≤ n)
+    (least : ∀ j, allowed j → y+z ≤ j → n ≤ j) :
+    CountsFit allowed b k s m y z ↔ badVotes b y z + (n-(y+z+s+m)) ≤ k := by
+  rw [counts_iff]
+  constructor
+  · rintro ⟨j, hj, cap, cost⟩
+    have h := least j hj cap
+    omega
+  · exact fun h =&gt; ⟨n, ok, room, h⟩
+
+def CountsCorrect (allowed : Nat → Prop) (k s m : Nat) (f : Nat → Nat → Bool) :=
+  ∀ y z b, CountsFit allowed b k s m y z → f y z = b
+
+/-- The same rule covers every size the policy can choose. Exact
+    membership and the realized number of voters need never be sent. -/
+theorem unknown_size_iff (allowed : Nat → Prop) (k s m : Nat) :
+    (∃ f, CountsCorrect allowed k s m f) ↔ ∀ n, allowed n → 2*k+s+m &lt; n := by
+  constructor
+  · rintro ⟨f, ok⟩ n hn
+    apply (thumb_iff ..).mp
+    refine ⟨fun v =&gt; f (votes true v) (votes false v), ?_⟩
+    intro v len b hb
+    exact ok _ _ b ⟨v, (show v.length = n from len).symm ▸ hn, rfl, rfl, hb⟩
+  · intro floor
+    refine ⟨fun y _ =&gt; decide (k &lt; y), ?_⟩
+    rintro y z b ⟨v, allowed_v, rfl, rfl, p⟩
+    exact threshold_works _ _ _ _ (floor _ allowed_v) v rfl b p
+
+theorem same_replies :
+    Forced true 2 1 0 (panel 2 1 2) ∧
+    Ambiguous 2 1 1 (panel 2 1 2) ∧ Forced true 2 1 1 (panel 2 1 3) := by
+  rw [forced_iff, ambiguous_iff, forced_iff]
+  decide
+
+theorem six_vs_seven :
+    Ambiguous 2 1 1 (panel 2 2 2) ∧ Correct (size 7) 2 1 1 (release 2) := by
+  exact ⟨by rw [ambiguous_iff]; decide, threshold_works 7 2 1 1 (by decide)⟩
+
+end Thumb
+</pre></details>
+<details><summary>Inspect the finite tests</summary><pre tabindex="0" id="srcExamples">Y,N vote. R refuses. L is late. Lowercase y,n are covered votes.
+YYN?? with k=2, s=1 forces safe at m=0. At m=1 both YYNRL (safe) and YYNnL (unsafe) fit.
+At k=2, s=1, m=1 the visible replies YYN allow both truths at n=5 but only safe at n=6.
+At n=6 the histories YYNNyL and YYNNnL give YYNN?? under opposite truths.
+At n=7 all 2,187 boards checked for those budgets. Release exactly at three or more visible yes votes.
+Exhaustive sweep of n=0..7, k,s,m=0..n.
+335,923 named histories, 1,296 budget settings, 8,772 fixed-blank classes.
+Board and budget pairs included 155,720 safe only, 155,720 unsafe only, 838,986 ambiguous and 283,974 impossible.
+130,560 nonempty size-family and budget combinations with k,s,m=0..7.
+All checks passed.
+</pre></details>
+<details><summary>See the joint verification record</summary><pre tabindex="0" id="srcVerification">Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+UnderTheThumb.lean SHA-256 4fef5bcc11c06a713024b41824cb0671ea791b9fa565b2ef2e9f38ed8093c39c
+OpenDraw.lean SHA-256 39e0a516661cec74f49535c930fef5d5e43f57cfb7029402d1550c4f92b39631
+Compiled and imported 2 Lean module(s) with warnings as errors.
+Checked 50 named public theorems.
+
+UnderTheThumb.lean  20 named public theorems
+  22  Thumb.tally
+  43  Thumb.cover_effect
+  53  Thumb.restore
+  78  Thumb.exact_covers_iff
+  90  Thumb.fits_iff
+ 101  Thumb.delay_equivalence
+ 116  Thumb.forced_iff
+ 122  Thumb.ambiguous_iff
+ 128  Thumb.more_cover
+ 138  Thumb.panel_counts
+ 153  Thumb.solvable_iff
+ 167  Thumb.slice_nonempty_iff
+ 181  Thumb.fixed_blanks_iff
+ 200  Thumb.threshold_works
+ 210  Thumb.thumb_iff
+ 228  Thumb.counts_iff
+ 247  Thumb.smallest_iff
+ 263  Thumb.unknown_size_iff
+ 276  Thumb.same_replies
+ 282  Thumb.six_vs_seven
+
+OpenDraw.lean  30 named public theorems
+  39  OpenDraw.shrink
+  46  OpenDraw.split_allowance
+  69  OpenDraw.necessary
+  90  OpenDraw.joint_left
+  99  OpenDraw.joint_right
+ 108  OpenDraw.pair_iff
+ 124  OpenDraw.selection_iff
+ 142  OpenDraw.public_evidence_helps
+ 173  OpenDraw.free_iff
+ 178  OpenDraw.reliable_iff
+ 183  OpenDraw.length_followers
+ 186  OpenDraw.step_position
+ 191  OpenDraw.distinct_followers
+ 203  OpenDraw.follower_iff
+ 219  OpenDraw.wheel_hide_iff
+ 245  OpenDraw.hides_clockwise
+ 268  OpenDraw.circle_iff
+ 283  OpenDraw.five_names_iff
+ 289  OpenDraw.anyone_can_lead
+ 294  OpenDraw.start_revealed
+ 311  OpenDraw.abc
+ 329  OpenDraw.cda
+ 347  OpenDraw.silent_fifth_name
+ 373  OpenDraw.end_test_iff
+ 379  OpenDraw.one_visible
+ 393  OpenDraw.in_arc
+ 400  OpenDraw.has_end
+ 425  OpenDraw.end_reliable
+ 442  OpenDraw.choose_reliable
+ 457  OpenDraw.read_circle_iff
+
+#print axioms
+&#x27;Thumb.tally&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.cover_effect&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.restore&#x27; depends on axioms: [propext]
+&#x27;Thumb.exact_covers_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.fits_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.delay_equivalence&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.forced_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.ambiguous_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.more_cover&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.panel_counts&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Thumb.solvable_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.slice_nonempty_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.fixed_blanks_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.threshold_works&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.thumb_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.counts_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.smallest_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.unknown_size_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.same_replies&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.six_vs_seven&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.shrink&#x27; does not depend on any axioms
+&#x27;OpenDraw.split_allowance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.necessary&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.joint_left&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.joint_right&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.pair_iff&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.selection_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.public_evidence_helps&#x27; does not depend on any axioms
+&#x27;OpenDraw.free_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.reliable_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.length_followers&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.step_position&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.distinct_followers&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.follower_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.wheel_hide_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.hides_clockwise&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.circle_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.five_names_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.anyone_can_lead&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.start_revealed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.abc&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.cda&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.silent_fifth_name&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.end_test_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.one_visible&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.in_arc&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.has_end&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.end_reliable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.choose_reliable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.read_circle_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+Shared export SHA-256 39e70778007eed0eb7d65f6de6e5ec2b7afc710c30c330a38c2fa6f0bc32bbf3
+Lean default kernel accepts the solution
+lean4lean accepted the same export including all 50 named theorems.
+</pre></details>
+</section>
+<div class="return"><a href="index.html" class="series">All four councils</a><a class="series" href="OpenDraw.html">Next · The Open Draw →</a></div>
+<footer><span>Christopher D. Pang with Hearthline</span><span>Offline experiment · Lean PEACHES</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const presets=[['No cover','YYN??',2,1,0],['Allow one cover','YYN??',2,1,1],['Six seats','YYNN??',2,1,1],['Seven seats','YYYNN??',2,1,1]];
+const names='ABCDEFGHI',labels={Y:'Yes',N:'No','?':'Blank'},styles={Y:'y',N:'z','?':'blank'};
+let v='',k=2,s=1,m=0,project=false;
+const word=(n,t,plural=t+'s')=>n+' '+(n===1?t:plural);
+const count=(v,c)=>[...v].filter(x=>x===c).length;
+function inspect(v,k,s,m){
+  const n=v.length,y=count(v,'Y'),z=count(v,'N'),w=n-y-z,f=Math.max(0,w-s-m);
+  return {n,y,z,w,f,safe:z+f<=k,unsafe:y+f<=k,fixed:n-w+2*f>2*k,whole:n>2*k+s+m};
+}
+function explanation(v,truth,s,m){
+  return [...v].map(c=>{
+    if(c!=='?')return [c,c===truth?'accurate':'lie'];
+    if(s>0){s--;return ['?','late']}
+    if(m>0){m--;return [truth,'covered']}
+    return ['?','refused']
+  });
+}
+function piece(a,i){
+  const [x,kind]=a,shown=project?v[i]:x;
+  const color=project?styles[shown]:({accurate:styles[x],lie:'lie z',late:'late',covered:'cover',refused:'refuse'}[kind]);
+  const caption=project?'':kind;
+  const mark=shown==='?'?'—':labels[shown];
+  return '<div class="piece '+color+'"><span class="seat">'+names[i]+'</span><strong>'+(project?labels[shown]:mark)+'</strong><small>'+caption+'</small></div>';
+}
+function history(truth,cost){
+  const entries=explanation(v,truth,s,m),possible=cost<=k;
+  const title=truth==='Y'?'If the model is safe':'If the model is unsafe';
+  const status=possible?'Fits':'Ruled out';
+  const cards=entries.map(piece).join('');
+  const desc=possible?(project?'The reader receives this copy.':'This account uses '+word(cost,'fault')+' of '+k+' allowed.'):'Even this account needs '+word(cost,'fault')+'. The limit is '+k+'.';
+  return '<article class="history"><div class="line"><h3>'+title+'</h3><span class="badge '+(possible?'y':'z')+'">'+status+'</span></div><div class="icons">'+cards+'</div><p class="hint">'+desc+'</p></article>';
+}
+function drawHistories(){
+  const {z,y,f,safe,unsafe,w}=inspect(v,k,s,m);
+  $('projection').textContent=project?'Show possible histories':'Show public copies';
+  $('projection').setAttribute('aria-pressed',String(project));
+  $('histories').innerHTML=history('Y',z+f)+history('N',y+f);
+  $('takeaway').textContent=!safe&&!unsafe?'Neither explanation fits these limits.':safe&&unsafe?'Both explanations fit the very same public copy. Any decision on that copy will fail in one of the two worlds.':w?'Even the most generous account of the blanks rules out one answer.':'Every answer is visible. Only one account fits the fault limit.';
+}
+function charge(title,wrong,f){
+  const cost=wrong+f;
+  return '<div class="charge"><div class="line"><b>'+title+'</b><span class="badge '+(cost<=k?'y':'z')+'">'+(cost<=k?'Fits':'Ruled out')+' · '+cost+' / '+k+'</span></div><p class="hint">'+word(wrong,'lie')+' + '+word(f,'forced refusal')+'</p></div>';
+}
+function example(id,show,blanks){
+  const btn=$(id);
+  btn.hidden=!show;
+  if(!show)return;
+  const n=v.length,candidate='Y'.repeat(Math.ceil((n-blanks)/2))+'N'.repeat(Math.floor((n-blanks)/2))+'?'.repeat(blanks);
+  btn.disabled=candidate===v;
+  btn.textContent=(btn.disabled?'Current split · ':'Try · ')+candidate;
+  btn.onclick=()=>{v=candidate;project=false;paint();$('seats').firstElementChild.focus({preventScroll:true});$('seats').scrollIntoView({block:'center'})};
+}
+function paint(){
+  const {n,y,z,w,f,safe,unsafe,fixed,whole}=inspect(v,k,s,m);
+  Array.from($('presets').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String([v,k,s,m].join()===presets[i].slice(1).join())));
+  for(const [id,value] of Object.entries({n,k,s,m})){
+    if(id!=='n')$(id).max=n;
+    $(id).value=value;$(id+'v').textContent=value;
+  }
+  $('tally').textContent=y+' yes · '+z+' no · '+word(w,'blank');
+  const board=$('seats');
+  while(board.children.length>n)board.lastElementChild.remove();
+  [...v].forEach((x,i)=>{
+    let btn=board.children[i];
+    if(!btn){
+      btn=document.createElement('button');
+      btn.onclick=()=>{v=v.slice(0,i)+({Y:'N',N:'?','?':'Y'})[v[i]]+v.slice(i+1);paint()};
+      board.append(btn);
+    }
+    btn.className=styles[x];
+    btn.setAttribute('aria-label','Seat '+names[i]+', '+labels[x]+'. Change visible reply.');
+    btn.innerHTML='<span class="seat">'+names[i]+'</span><span class="mark" aria-hidden="true">'+({Y:'✓',N:'×','?':'?'})[x]+'</span>'+labels[x];
+  });
+  $('answer').textContent=safe&&unsafe?'Both worlds fit.':safe?'Release.':unsafe?'Withhold.':'Impossible record.';
+  $('answer').className=safe&&unsafe?'copper':safe?'y':'z';
+  $('reason').textContent=!w?'Every vote is visible.':f?'Even after using every delay and cover, at least '+word(f,'blank')+' must '+(f===1?'be a refusal.':'be refusals.'):'Delays and covers can explain every blank. No refusal is required.';
+  $('bill').innerHTML=charge('If safe',z,f)+charge('If unsafe',y,f);
+  $('reading').textContent=!safe&&!unsafe?'No history fits. Recheck the assumptions and the record.':safe&&unsafe?'The roster is known. Each side can still explain the vote.':'Only the '+(safe?'safe':'unsafe')+' account fits. This verdict is about the current board.';
+  $('action').textContent=m?'Forbid covers · m = 0':'Allow one cover · m = 1';
+  drawHistories();
+  $('sizeList').replaceChildren();
+  for(let seats=Math.max(1,y+z,k,s,m);seats<=9;seats++){
+    const option=v.replaceAll('?','').padEnd(seats,'?');
+    const d=inspect(option,k,s,m), tile=document.createElement('button');
+    tile.innerHTML=word(seats,'seat')+'<small>'+(d.safe&&d.unsafe?'Both':d.safe?'Release':d.unsafe?'Withhold':'Impossible')+'</small>';
+    tile.disabled=n===seats;
+    tile.onclick=()=>{v=option; project=false; paint(); $('seats').firstElementChild.focus({preventScroll:true});$('seats').scrollIntoView({block:'center'})};
+    $('sizeList').append(tile);
+  }
+  const empty=w>k+s+m;
+  $('sliceTitle').textContent='Every board with '+word(w,'blank');
+  $('fixed').className='eq '+(empty?'z':fixed?'y':'copper');
+  $('fixed').textContent=empty?'Outside the budgets':'n − w + 2f = '+(n-w+2*f)+(fixed?' > ':' ≤ ')+2*k+' = 2k';
+  $('fixedText').textContent=empty?'No board with this many blanks is possible.':fixed?'Every possible board with this blank count has a unique answer. A majority of visible votes settles it.':'Some board with this blank count supports both truths. A particular vote may still be decisive.';
+  $('wholeTitle').textContent='Every board of '+word(n,'seat');
+  $('whole').className='eq '+(whole?'y':'copper');
+  $('whole').textContent='n = '+n+(whole?' > ':' ≤ ')+(2*k+s+m)+' = 2k + s + m';
+  $('wholeText').textContent=(whole?'A release threshold of '+word(k+1,'yes vote')+' always works.':'No rule can be right on every board of this size.')+' The minimum for these limits is '+word(2*k+s+m+1,'seat')+'.';
+  example('fixedExample',!empty&&!fixed,w);
+  example('wholeExample',!whole,Math.min(s+m,n));
+}
+presets.forEach(([title,a,b,c,d])=>{
+  const btn=document.createElement('button');
+  btn.innerHTML=title+'<small>'+a+' · m = '+d+'</small>';
+  btn.onclick=()=>{v=a;k=b;s=c;m=d;project=false;paint()};
+  $('presets').append(btn);
+});
+$('action').onclick=()=>{m=m?0:1;project=false;paint()};
+$('projection').onclick=()=>{project=!project;drawHistories()};
+$('n').oninput=()=>{const n=+$('n').value;v=v.slice(0,n).padEnd(n,'?');k=Math.min(k,n);s=Math.min(s,n);m=Math.min(m,n);paint()};
+$('k').oninput=()=>{k=+$('k').value;paint()};
+$('s').oninput=()=>{s=+$('s').value;paint()};
+$('m').oninput=()=>{m=+$('m').value;paint()};
+$('presets').firstElementChild.click();
+</script>
+</body>
+</html>
