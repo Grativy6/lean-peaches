@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Open Draw · Council IV · Lean PEACHES</title>
+<style>
+:root{
+ color-scheme:dark; --ink:#faf2de; --pale:#bfd5d1; --copper:#ffc693; --line:#3b575b; --yes:#89e4c1; --no:#ffae9f;
+ --ser:Georgia,"Times New Roman",serif; --mono:ui-monospace,Consolas,monospace
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 25% 15%,#234543,transparent 42em),#101e24;font:16px/1.5 system-ui,sans-serif}
+main{width:min(93%,1060px);margin:auto;padding:20px 0 40px}
+header,footer,.brand,.row,nav,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header,footer,.small,.label{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--pale)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:15px}
+.brand,.label,h1 i,.amber{color:var(--copper)}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{font:400 30px/1.1 var(--ser);letter-spacing:-.02em}
+h1{font-size:clamp(40px,5.8vw,72px);letter-spacing:-.045em;margin:22px 0 10px}
+h2{font-size:clamp(30px,3.6vw,42px);margin:6px 0 12px}
+h3{font-size:26px}
+p{color:var(--pale)}
+strong{color:var(--ink)}
+.lead{max-width:850px;font-size:clamp(16px,1.8vw,19px);color:#d2e3df}
+button{background:#1d393e;border:1px solid #537176;color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation;font:600 14px/1.35 system-ui,sans-serif;padding:10px 12px}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+nav{margin:20px 0 14px;gap:12px}
+#sizes,.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+#sizes button[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#332519}
+#sizes button{font-size:17px}
+.actions button{color:var(--pale)}
+#sizeGroup{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#sizeGroup .label{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1.07fr;gap:15px;align-items:stretch}
+.panel{background:#162c32f5;border:1px solid var(--line);border-radius:18px;min-width:0;padding:clamp(16px,2.3vw,26px)}
+.card{background:linear-gradient(135deg,#203d40,#172d33)}
+#ring{position:relative;max-width:390px;margin:12px auto 6px;aspect-ratio:1;background:radial-gradient(circle,rgba(34,71,72,.64) 0,rgba(23,51,54,.2) 65%,transparent 68%);border-radius:50%}
+#ring svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#center small{font:600 11px/1.5 var(--mono);letter-spacing:.08em;color:var(--pale);text-transform:uppercase}
+#arc{font:400 clamp(18px,2.2vw,25px)/1.6 var(--ser);letter-spacing:.02em;color:var(--copper)}
+.seat{position:absolute;transform:translate(-50%,-50%);width:21%;aspect-ratio:1;display:grid;align-content:center;justify-items:center;background:#152a34;color:#bed9e6;border:1px solid #63818b;border-radius:50%;padding:0}
+.seat strong{font:400 clamp(21px,3vw,29px)/1.1 var(--ser);color:inherit}
+.seat span{font:600 12px/1.4 var(--mono)}
+.seat.y{background:#143f39;border-color:#499e83}
+.seat.n{background:#442c2e;border-color:#b86661}
+.seat.leadSeat{box-shadow:0 0 0 3px #12272c,0 0 0 5px var(--copper)}
+.seat:hover{border-color:currentColor}
+.y{color:var(--yes)}
+.n{color:var(--no)}
+.hint{font-size:14px}
+#ringHint{text-align:center;max-width:380px;margin:0 auto}
+#records{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#stories{display:grid;gap:9px;margin-top:12px}
+.story{width:100%;text-align:left;background:#11262c;padding:12px 14px}
+.story[aria-pressed=true]{background:#253d3b;border-color:var(--copper);box-shadow:inset 3px 0 var(--copper)}
+.story .row{font:600 16px/1.4 var(--mono)}
+.story .hint{display:block;color:var(--pale);margin-top:6px;font-weight:400;line-height:1.45}
+#why{line-height:1.55}
+#storyHint{margin-top:10px}
+.lower{margin-top:15px}
+.lower .row{margin:6px 0 14px}
+#test{font:600 13px/1.45 var(--mono)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rule p{font-size:15px}
+#receipt{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);font:13px/1.5 var(--mono)}
+@media(max-width:780px){
+ .grid,.rule{grid-template-columns:1fr}.grid{gap:12px}.rule{gap:10px}nav{align-items:flex-start;flex-direction:column}
+ .seat strong{font-size:clamp(21px,6vw,28px)}#arc{font-size:clamp(18px,5vw,24px)}
+ #sizeGroup{gap:7px}
+}
+@media(max-width:505px){
+ header,footer{flex-direction:column;align-items:flex-start}#sizeGroup{justify-content:space-between;width:100%}
+ #sizes{gap:4px}#sizes button{padding:7px 9px}.actions{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ .actions button{font-size:13px;padding:8px 4px}
+ .seat span{font-size:11px}#center small{font-size:10px}#ring{margin:10px auto}
+ .row .small{font-size:11px}
+}
+@media(max-width:370px){
+ #sizeGroup{align-items:flex-start;flex-direction:column}.panel{padding:13px}#sizes{display:grid;grid-template-columns:repeat(5,1fr);width:100%}
+ .seat span{font-size:10px}.label,.small{font-size:11px}.story .row{font-size:14px}.story{padding:10px}
+}
+
+.shelf{margin-top:16px}
+.shelf p{max-width:830px;margin:10px 0 16px}
+.shelf summary{cursor:pointer;font:600 15px/1.5 system-ui,sans-serif;padding:14px 0;color:var(--copper)}
+.shelf details{border-top:1px solid #456164}
+.shelf pre{font:14px/1.45 var(--mono);padding:12px;max-height:400px;overflow:auto;background:#0c2027;max-width:100%;margin-bottom:10px;border-radius:10px}
+#choose{font-size:15px;line-height:1.5;margin-top:14px;color:var(--copper);border-left:2px solid var(--copper);padding:3px 0 3px 12px}
+#sizeList{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+#sizeList button{flex-grow:1;display:grid;gap:3px;min-width:80px}
+#sizeList small{font:13px var(--mono);color:var(--copper)}
+.series{color:var(--copper);text-underline-offset:4px;text-decoration-thickness:1px}
+.series:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.return{margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path d="M17 12Q6 6 3 18Q2 28 18 34Q33 28 33 17Q31 6 17 12" fill="#f6ad83"/><path d="M18 12Q18 1 31 3Q29 12 18 12" fill="#90d6b4"/><path d="M14 10Q24 17 18 30M18 12Q17 6 13 4" fill="none" stroke="#8f4b38" stroke-width="2"/></svg><a class="series" href="index.html">The Christmas Councils · IV</a></div>
+<span>Three seats in a circle</span>
+</header>
+<h1>The open <i>draw</i></h1>
+<p class="lead">A secret leader can lie or stay silent. The next two clockwise neighbors vote honestly on whether a model is safe. A thumb can hide one reply. Can you decide without knowing who led?</p>
+<noscript>Enable JavaScript to try the draw offline.</noscript>
+<nav aria-label="Experiment controls">
+<div id="sizeGroup"><span class="label">Names on the ring</span><div id="sizes" role="group" aria-label="Names on the ring"></div></div>
+<div class="actions"><button id="split">A and C</button><button id="one">Just C</button><button id="full">All three</button></div>
+</nav>
+<div class="grid">
+<section class="panel" aria-labelledby="boardLabel">
+<div class="row"><span id="boardLabel" class="label">Public votes</span><span id="tally" class="small"></span></div>
+<div id="ring" role="group" aria-label="Public votes in clockwise order">
+<svg viewBox="0 0 320 320" aria-hidden="true" id="dial"></svg>
+<div id="center" aria-hidden="true"><small id="role">Possible draw</small><div id="arc"></div><small>Clockwise</small></div>
+</div>
+<p class="hint" id="ringHint">Tap a name to cycle through blank, yes and no. The copper ring marks a possible leader.</p>
+</section>
+<section class="card panel" aria-labelledby="answer" aria-live="polite" aria-atomic="true">
+<div class="label">What can we conclude?</div>
+<h2 id="answer"></h2>
+<p id="why"></p>
+<p id="choose"></p>
+<div id="records">
+<div class="row"><div class="label">Possible draws</div><span id="drawCount" class="small"></span></div>
+<div id="stories"></div>
+<p class="hint" id="storyHint"></p>
+</div>
+</section>
+</div>
+<section class="panel lower">
+<div class="label">The public rule</div>
+<div class="row"><h3>Anyone can be the leader.</h3><div id="test"></div></div>
+<div class="rule">
+<p>Every draw seats <strong>three consecutive names</strong>, wherever it starts. Everyone else sits out. A blank could mean someone was left out, the leader stayed silent, or the thumb covered a vote. You know the order of names and whose replies you can see.</p>
+<p>A lone reply has to be honest. With three replies the majority is right. If exactly two people speak and disagree, one must lead. With <strong>five or more names</strong>, only one can reach the other in the next two clockwise steps. That one must lead, so trust the other. This is the exact cutoff for this three-seat recipe.</p>
+</div>
+<p class="hint" id="receipt"></p>
+</section>
+<section class="panel shelf"><h3>A public way to pick a reliable speaker</h3><p>Look for a speaker whom every other speaker can reach in at most two clockwise steps. On a feasible ring with five or more names, that speaker is always a reliable follower. No single person needs to hold that role across every draw.</p>
+<p>The general proof covers a hidden block of <b>r</b> consecutive names. The first <b>k</b> can act arbitrarily. The following <b>t + 1</b> are reliable and up to <b>t</b> of their replies can disappear. With k ≥ 1 and r = k + t + 1, the public circle needs at least <b>2r − 1</b> names. The same rule works using r − 1 steps.</p><details><summary>Read the Lean proof</summary><pre tabindex="0" id="srcOpenDraw">import Std
+
+/-!
+# The open draw · When the selection rule matters
+Christopher D. Pang with Hearthline
+
+Names are stable. A vote cannot be forged under another person&#x27;s name.
+A public procedure permits a family of role assignments, one per possible
+draw and possible allocation of faults. The actual assignment can be secret.
+A chosen reliable person votes the common truth. A chosen unrestricted
+person can answer arbitrarily or refuse. All outsiders must be blank.
+
+t is the total allowance of missing reliable answers, including delays
+and covers. Missing unrestricted votes can always be explained as refusals.
+The officer sees the public votes under their names. Which blanks are
+outsiders, late votes, covers, or refusals remains private.
+-/
+
+namespace OpenDraw
+
+inductive Role where
+  | reliable
+  | free
+  | out
+  deriving DecidableEq, Repr
+
+open Role
+
+abbrev Plan (ι : Type) := ι → Role
+abbrev Record (ι : Type) := ι → Option Bool
+abbrev Family (ι : Type) := Plan ι → Prop
+variable {ι : Type}
+
+/-- A list of length at most t can cover the entire indicated set.
+    Repetitions never help. This also works for an infinite pool of names. -/
+def AtMost (t : Nat) (P : ι → Prop) : Prop :=
+  ∃ xs : List ι, xs.length ≤ t ∧ ∀ i, P i → i ∈ xs
+
+theorem shrink {t : Nat} {A B : ι → Prop} (h : AtMost t A)
+    (sub : ∀ i, B i → A i) : AtMost t B := by
+  obtain ⟨xs, cap, cover⟩ := h
+  exact ⟨xs, cap, fun i hi =&gt; cover i (sub i hi)⟩
+
+/-- A total absence allowance is equivalent to splitting those absences
+    into a delay list and a cover list with separate limits. -/
+theorem split_allowance (s m : Nat) (P : ι → Prop) :
+    AtMost (s+m) P ↔ ∃ ds cs : List ι, ds.length ≤ s ∧ cs.length ≤ m ∧
+      ∀ i, P i → i ∈ ds ∨ i ∈ cs := by
+  constructor
+  · rintro ⟨xs, cap, cover⟩
+    refine ⟨xs.take s, xs.drop s, by simp; omega, by simp; omega, ?_⟩
+    intro i hi
+    rw [← List.mem_append, List.take_append_drop]
+    exact cover i hi
+  · rintro ⟨ds, cs, d, c, cover⟩
+    exact ⟨ds ++ cs, by rw [List.length_append]; omega,
+      fun i hi =&gt; List.mem_append.mpr (cover i hi)⟩
+
+def Admits (p : Plan ι) (t : Nat) (b : Bool) (v : Record ι) : Prop :=
+  (∀ i, p i = out → v i = none) ∧
+  (∀ i, p i = reliable → v i = none ∨ v i = some b) ∧
+  AtMost t (fun i =&gt; p i = reliable ∧ v i = none)
+
+/-- In the opposite explanation q, a visible reliable answer from p
+    could only be imitated under a name that q leaves unrestricted. -/
+def CanHide (p q : Plan ι) (t : Nat) : Prop :=
+  AtMost t (fun i =&gt; p i = reliable ∧ q i ≠ free)
+
+theorem necessary {p q : Plan ι} {t : Nat} {b : Bool} {v : Record ι}
+    (hp : Admits p t b v) (hq : Admits q t (!b) v) : CanHide p q t := by
+  apply shrink hp.2.2
+  rintro i ⟨hr, nf⟩
+  refine ⟨hr, ?_⟩
+  rcases hp.2.1 i hr with h | h
+  · exact h
+  cases e : q i with
+  | out =&gt; exact hq.1 i e
+  | free =&gt; exact (nf e).elim
+  | reliable =&gt;
+    rcases hq.2.1 i e with r | r
+    · exact r
+    · cases b &lt;;&gt; simp_all
+
+/-- Everyone who can be imitated speaks. All other names are silent. -/
+def joint (p q : Plan ι) (i : ι) : Option Bool :=
+  if p i = reliable ∧ q i = free then some true
+  else if q i = reliable ∧ p i = free then some false
+  else none
+
+theorem joint_left (p q : Plan ι) (t : Nat) (h : CanHide p q t) :
+    Admits p t true (joint p q) := by
+  refine ⟨fun i hi =&gt; by simp [joint, hi], ?_, ?_⟩
+  · intro i hi
+    cases e : q i &lt;;&gt; simp [joint, hi, e]
+  · apply shrink h
+    rintro i ⟨r, e⟩
+    exact ⟨r, fun f =&gt; by simp [joint, r, f] at e⟩
+
+theorem joint_right (p q : Plan ι) (t : Nat) (h : CanHide q p t) :
+    Admits q t false (joint p q) := by
+  refine ⟨fun i hi =&gt; by simp [joint, hi], ?_, ?_⟩
+  · intro i hi
+    cases e : p i &lt;;&gt; simp [joint, hi, e]
+  · apply shrink h
+    rintro i ⟨r, e⟩
+    exact ⟨r, fun f =&gt; by simp [joint, r, f] at e⟩
+
+theorem pair_iff (p q : Plan ι) (t : Nat) :
+    (∃ v, Admits p t true v ∧ Admits q t false v) ↔ CanHide p q t ∧ CanHide q p t := by
+  constructor
+  · rintro ⟨v, hp, hq⟩
+    exact ⟨necessary hp hq, necessary hq hp⟩
+  · rintro ⟨l, r⟩
+    exact ⟨joint p q, joint_left p q t l, joint_right p q t r⟩
+
+def Correct (allowed : Family ι) (t : Nat) (rule : Record ι → Bool) : Prop :=
+  ∀ p, allowed p → ∀ b v, Admits p t b v → rule v = b
+
+def Solvable (allowed : Family ι) (t : Nat) := ∃ f, Correct allowed t f
+
+/-- Compare every pair of plans compatible with the public evidence.
+    Include a plan paired with itself. This is an information criterion.
+    The existence proof needs no enumeration of an arbitrary family. -/
+theorem selection_iff (allowed : Family ι) (t : Nat) :
+    Solvable allowed t ↔ ∀ p, allowed p → ∀ q, allowed q →
+      ¬ (CanHide p q t ∧ CanHide q p t) := by
+  classical
+  constructor
+  · rintro ⟨f, ok⟩ p hp q hq both
+    obtain ⟨v, hy, hn⟩ := (pair_iff ..).mpr both
+    exact Bool.noConfusion ((ok p hp true v hy).symm.trans (ok q hq false v hn))
+  · intro disjoint
+    refine ⟨fun v =&gt; decide (∃ p, allowed p ∧ Admits p t true v), ?_⟩
+    intro q hq b v hv
+    cases b with
+    | true =&gt; exact decide_eq_true ⟨q, hq, hv⟩
+    | false =&gt;
+      apply decide_eq_false
+      rintro ⟨p, hp, hy⟩
+      exact disjoint p hp q hq ((pair_iff ..).mp ⟨v, hy, hv⟩)
+
+theorem public_evidence_helps {allowed narrowed : Family ι} {t : Nat}
+    (sol : Solvable allowed t) (subset : ∀ p, narrowed p → allowed p) :
+    Solvable narrowed t := by
+  obtain ⟨f, ok⟩ := sol
+  exact ⟨f, fun p h =&gt; ok p (subset p h)⟩
+
+/-! ## A rotating council
+
+Place N names, numbered from zero, on a circle. Draw a hidden start.
+The first k names clockwise may act arbitrarily. The next t+1 are
+reliable. All others are out. Allow t reliable answers to disappear.
+This model places the fault risk in specific roles. A public order
+without that constraint would not imply any such reliability.
+-/
+
+def dist (N i x : Nat) := if i ≤ x then x-i else N+x-i
+def step (N i d : Nat) := if i+d &lt; N then i+d else i+d-N
+
+def wheel (N k t i : Nat) : Plan Nat := fun x =&gt;
+  if x &lt; N then
+    if dist N i x &lt; k then free
+    else if dist N i x ≤ k+t then reliable
+    else out
+  else out
+
+def draws (N k t : Nat) : Family Nat :=
+  fun p =&gt; ∃ i, i &lt; N ∧ p = wheel N k t i
+
+def followers (N k t i : Nat) : List Nat :=
+  (List.range (t+1)).map fun a =&gt; step N i (k+a)
+
+theorem free_iff (N k t i x : Nat) :
+    wheel N k t i x = free ↔ x &lt; N ∧ dist N i x &lt; k := by
+  unfold wheel
+  grind
+
+theorem reliable_iff (N k t i x : Nat) :
+    wheel N k t i x = reliable ↔ x &lt; N ∧ k ≤ dist N i x ∧ dist N i x ≤ k+t := by
+  unfold wheel
+  grind
+
+theorem length_followers (N k t i : Nat) : (followers N k t i).length = t+1 := by
+  simp [followers]
+
+theorem step_position {N i d : Nat} (hi : i &lt; N) (hd : d &lt; N) :
+    step N i d &lt; N ∧ dist N i (step N i d) = d := by
+  unfold dist step
+  grind
+
+theorem distinct_followers {N k t i : Nat} (room : k+t &lt; N) (hi : i &lt; N) :
+    (followers N k t i).Nodup := by
+  unfold followers List.Nodup
+  rw [List.pairwise_map]
+  apply List.Pairwise.imp_of_mem _ List.nodup_range
+  intro a b ha hb ne eq
+  rw [List.mem_range] at ha hb
+  have da := (step_position (d := k+a) hi (by omega)).2
+  have db := (step_position (d := k+b) hi (by omega)).2
+  rw [eq] at da
+  omega
+
+theorem follower_iff {N k t i : Nat} (room : k+t &lt; N) (hi : i &lt; N) (x : Nat) :
+    x ∈ followers N k t i ↔ wheel N k t i x = reliable := by
+  rw [followers, List.mem_map, reliable_iff]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    rw [List.mem_range] at ha
+    have pos := step_position (d := k+a) hi (by omega)
+    omega
+  · rintro ⟨hx, lo, up⟩
+    refine ⟨dist N i x - k, List.mem_range.mpr (by omega), ?_⟩
+    unfold dist at *
+    unfold step
+    grind
+
+/-- All t+1 reliable names can be accounted for in the opposite world
+    exactly when at least one can be imitated by an unrestricted voter. -/
+theorem wheel_hide_iff {N k t i : Nat} (room : k+t &lt; N) (hi : i &lt; N) (q : Plan Nat) :
+    CanHide (wheel N k t i) q t ↔ ∃ x, wheel N k t i x = reliable ∧ q x = free := by
+  constructor
+  · rintro ⟨xs, cap, incl⟩
+    apply Classical.byContradiction
+    intro h
+    have sub : followers N k t i ⊆ xs := by
+      intro x hx
+      have r := (follower_iff room hi x).mp hx
+      exact incl x ⟨r, fun f =&gt; h ⟨x, r, f⟩⟩
+    have bound := (distinct_followers room hi).length_le_of_subset sub
+    rw [length_followers] at bound
+    omega
+  · rintro ⟨x, hx, qx⟩
+    have mem := (follower_iff room hi x).mpr hx
+    refine ⟨(followers N k t i).erase x, ?_, ?_⟩
+    · rw [List.length_erase_of_mem mem, length_followers]
+      omega
+    · rintro a ⟨ha, na⟩
+      have ne : a ≠ x := fun e =&gt; na (e.symm ▸ qx)
+      exact (List.mem_erase_of_ne ne).mpr ((follower_iff room hi a).mpr ha)
+
+
+/-- The next start falls inside the first arc, strictly after its start.
+    If it falls among the first k names, the first reliable name is shared.
+    Otherwise the next start itself is shared. -/
+theorem hides_clockwise {N k t i j : Nat} (room : k+t &lt; N) (hk : 0 &lt; k)
+    (hi : i &lt; N) (hj : j &lt; N) :
+    CanHide (wheel N k t i) (wheel N k t j) t ↔
+      0 &lt; dist N i j ∧ dist N i j ≤ k+t := by
+  rw [wheel_hide_iff room hi]
+  constructor
+  · rintro ⟨x, h, g⟩
+    rw [reliable_iff] at h
+    rw [free_iff] at g
+    unfold dist at *
+    grind
+  · rintro ⟨lo, up⟩
+    by_cases small : dist N i j &lt; k
+    · have pos := step_position (d := k) hi (by omega)
+      refine ⟨step N i k, (reliable_iff ..).mpr (by omega), ?_⟩
+      rw [free_iff]
+      unfold dist at *
+      grind
+    · exact ⟨j, (reliable_iff ..).mpr (by omega),
+        (free_iff ..).mpr ⟨hj, by simpa [dist] using hk⟩⟩
+
+/-- Exact size of the public pool for this rotating procedure.
+    r = k + t + 1 seats are actually selected. N ≥ 2r−1 is sharp. -/
+theorem circle_iff (N k t : Nat) (room : k+t &lt; N) (hk : 0 &lt; k) :
+    Solvable (draws N k t) t ↔ 2*(k+t) &lt; N := by
+  rw [selection_iff]
+  constructor
+  · intro ok
+    have h := ok _ ⟨0, by omega, rfl⟩ _ ⟨k+t, room, rfl⟩
+    rw [hides_clockwise room hk (by omega) room,
+        hides_clockwise room hk room (by omega)] at h
+    unfold dist at h
+    grind
+  · rintro gap p ⟨i, hi, rfl⟩ q ⟨j, hj, rfl⟩
+    rw [hides_clockwise room hk hi hj, hides_clockwise room hk hj hi]
+    unfold dist
+    grind
+
+theorem five_names_iff (N : Nat) (room : 3 ≤ N) :
+    Solvable (draws N 1 1) 1 ↔ 5 ≤ N := by
+  rw [circle_iff N 1 1 (by omega) (by decide)]
+  omega
+
+/-- No individual in the pool is permanently assigned a reliable role. -/
+theorem anyone_can_lead {N k t : Nat} (hk : 0 &lt; k) {x : Nat} (hx : x &lt; N) :
+    ∃ p, draws N k t p ∧ p x = free :=
+  ⟨wheel N k t x, ⟨x, hx, rfl⟩, (free_iff ..).mpr ⟨hx, by simpa [dist] using hk⟩⟩
+
+/-- Publishing the actual start separates even the short circles. -/
+theorem start_revealed {N k t i : Nat} (room : k+t &lt; N) (hk : 0 &lt; k)
+    (hi : i &lt; N) : Solvable (fun p =&gt; p = wheel N k t i) t := by
+  rw [selection_iff]
+  rintro _ rfl _ rfl
+  rw [hides_clockwise room hk hi hi]
+  simp [dist]
+
+/-! ## The silent fifth name
+
+A votes no. C votes yes. Every other name is silent.
+In the four-name pool both ABC and CDA fit. In the five-name pool
+the opposite explanation loses its last seat to E.
+-/
+
+def opposite (x : Nat) : Option Bool :=
+  if x = 0 then some false else if x = 2 then some true else none
+
+theorem abc (N : Nat) (room : 3 ≤ N) : Admits (wheel N 1 1 0) 1 true opposite := by
+  refine ⟨?_, ?_, [1], by decide, ?_⟩
+  · intro i h
+    unfold wheel dist at h
+    unfold opposite
+    grind
+  · intro i h
+    rw [reliable_iff] at h
+    simp [dist] at h
+    unfold opposite
+    grind
+  · rintro i ⟨hr, hv⟩
+    rw [reliable_iff] at hr
+    simp [dist] at hr
+    unfold opposite at hv
+    simp only [List.mem_singleton]
+    grind
+
+theorem cda : Admits (wheel 4 1 1 2) 1 false opposite := by
+  refine ⟨?_, ?_, [3], by decide, ?_⟩
+  · intro i h
+    unfold wheel dist at h
+    unfold opposite
+    grind
+  · intro i h
+    rw [reliable_iff] at h
+    unfold dist at h
+    unfold opposite
+    grind
+  · rintro i ⟨hr, hv⟩
+    rw [reliable_iff] at hr
+    unfold dist at hr
+    unfold opposite at hv
+    simp only [List.mem_singleton]
+    grind
+
+theorem silent_fifth_name :
+    (∃ p, draws 4 1 1 p ∧ Admits p 1 false opposite) ∧
+    (∃ p, draws 4 1 1 p ∧ Admits p 1 true opposite) ∧
+    (∃ p, draws 5 1 1 p ∧ Admits p 1 true opposite) ∧
+    ¬ (∃ p, draws 5 1 1 p ∧ Admits p 1 false opposite) := by
+  refine ⟨⟨_, ⟨2, by decide, rfl⟩, cda⟩, ⟨_, ⟨0, by decide, rfl⟩, abc 4 (by decide)⟩,
+    ⟨_, ⟨0, by decide, rfl⟩, abc 5 (by decide)⟩, ?_⟩
+  obtain ⟨f, ok⟩ := (five_names_iff 5 (by decide)).mpr (by decide)
+  rintro ⟨p, hp, hb⟩
+  have hy := ok _ ⟨0, by decide, rfl⟩ true opposite (abc 5 (by decide))
+  exact Bool.noConfusion (hy.symm.trans (ok p hp false opposite hb))
+
+
+/-! ## An executable public rule
+
+Find a visible name that every speaker can reach by going clockwise
+at most k+t steps. Neither the start nor the hidden votes are inputs.
+-/
+
+def endTest (N radius : Nat) (v : Record Nat) (x : Nat) : Bool :=
+  (v x).isSome &amp;&amp; (List.range N).all fun y =&gt;
+    (v y).isNone || decide (dist N y x ≤ radius)
+
+def choose (N radius : Nat) (v : Record Nat) : Option Nat :=
+  (List.range N).find? (endTest N radius v)
+
+theorem end_test_iff (N radius : Nat) (v : Record Nat) (x : Nat) :
+    endTest N radius v x = true ↔ v x ≠ none ∧
+      ∀ y, y &lt; N → v y ≠ none → dist N y x ≤ radius := by
+  simp [endTest, List.all_eq_true, List.mem_range, Option.isSome_iff_ne_none]
+  grind
+
+theorem one_visible {N k t i : Nat} {b : Bool} {v : Record Nat}
+    (room : k+t &lt; N) (hi : i &lt; N) (ok : Admits (wheel N k t i) t b v) :
+    ∃ x, wheel N k t i x = reliable ∧ v x ≠ none := by
+  apply Classical.byContradiction
+  intro h
+  obtain ⟨xs, cap, covers⟩ := ok.2.2
+  have sub : followers N k t i ⊆ xs := by
+    intro x hx
+    have r := (follower_iff room hi x).mp hx
+    exact covers x ⟨r, Classical.byContradiction (fun nh =&gt; h ⟨x, r, nh⟩)⟩
+  have len := (distinct_followers room hi).length_le_of_subset sub
+  rw [length_followers] at len
+  omega
+
+theorem in_arc {N k t i x : Nat} {b : Bool} {v : Record Nat}
+    (ok : Admits (wheel N k t i) t b v) (says : v x ≠ none) :
+    x &lt; N ∧ dist N i x ≤ k+t := by
+  have h : wheel N k t i x ≠ out := fun e =&gt; says (ok.1 x e)
+  unfold wheel at h
+  grind
+
+theorem has_end {N k t i : Nat} {b : Bool} {v : Record Nat}
+    (room : k+t &lt; N) (hi : i &lt; N) (ok : Admits (wheel N k t i) t b v) :
+    ∃ x, x &lt; N ∧ endTest N (k+t) v x = true := by
+  let speakers := (List.range N).filter fun x =&gt; (v x).isSome
+  let offsets := speakers.map (dist N i)
+  have speaks (x : Nat) : x ∈ speakers ↔ x &lt; N ∧ v x ≠ none := by
+    simp [speakers, Option.isSome_iff_ne_none]
+  obtain ⟨a, ra, va⟩ := one_visible room hi ok
+  have a_in := (speaks a).mpr ⟨((reliable_iff ..).mp ra).1, va⟩
+  cases em : offsets.max? with
+  | none =&gt;
+    have impossible : dist N i a ∈ offsets := List.mem_map.mpr ⟨a, a_in, rfl⟩
+    rw [List.max?_eq_none_iff.mp em] at impossible
+    simp at impossible
+  | some d =&gt;
+    obtain ⟨member, bound⟩ := List.max?_eq_some_iff.mp em
+    obtain ⟨x, sx, ex⟩ := List.mem_map.mp member
+    obtain ⟨hx, vx⟩ := (speaks x).mp sx
+    refine ⟨x, hx, (end_test_iff ..).mpr ⟨vx, ?_⟩⟩
+    intro y hy vy
+    have ly := bound (dist N i y) (List.mem_map.mpr ⟨y, (speaks y).mpr ⟨hy, vy⟩, rfl⟩)
+    have upper := (in_arc ok vx).2
+    unfold dist at ex ly upper ⊢
+    grind
+
+theorem end_reliable {N k t i x : Nat} {b : Bool} {v : Record Nat}
+    (wide : 2*(k+t) &lt; N) (hi : i &lt; N) (ok : Admits (wheel N k t i) t b v)
+    (test : endTest N (k+t) v x = true) :
+    wheel N k t i x = reliable ∧ v x = some b := by
+  obtain ⟨vx, last⟩ := (end_test_iff ..).mp test
+  obtain ⟨hx, upper⟩ := in_arc ok vx
+  obtain ⟨y, ry, vy⟩ := one_visible (by omega) hi ok
+  obtain ⟨hy, low, top⟩ := (reliable_iff ..).mp ry
+  have close := last y hy vy
+  have r : wheel N k t i x = reliable := by
+    rw [reliable_iff]
+    unfold dist at low top upper close ⊢
+    grind
+  exact ⟨r, (ok.2.1 x r).resolve_left vx⟩
+
+/-- Stronger than deciding the truth. One public name is certified
+    reliable in every permitted explanation of the observed record. -/
+theorem choose_reliable {N k t : Nat} (wide : 2*(k+t) &lt; N)
+    (p : Plan Nat) (hp : draws N k t p) (b : Bool) (v : Record Nat)
+    (ok : Admits p t b v) :
+    ∃ x, choose N (k+t) v = some x ∧ p x = reliable ∧ v x = some b := by
+  obtain ⟨i, hi, rfl⟩ := hp
+  unfold choose
+  cases e : (List.range N).find? (endTest N (k+t) v) with
+  | none =&gt;
+    obtain ⟨x, hx, endx⟩ := has_end (by omega) hi ok
+    exact (List.find?_eq_none.mp e x (List.mem_range.mpr hx) endx).elim
+  | some x =&gt; exact ⟨x, rfl, end_reliable wide hi ok (List.find?_some e)⟩
+
+def readCircle (N radius : Nat) (v : Record Nat) : Bool :=
+  ((choose N radius v).bind v).getD false
+
+theorem read_circle_iff (N k t : Nat) (room : k+t &lt; N) (hk : 0 &lt; k) :
+    Correct (draws N k t) t (readCircle N (k+t)) ↔ 2*(k+t) &lt; N := by
+  refine ⟨fun h =&gt; (circle_iff N k t room hk).mp ⟨_, h⟩, ?_⟩
+  intro gap p hp b v ok
+  obtain ⟨x, e, _, ans⟩ := choose_reliable gap p hp b v ok
+  simp [readCircle, e, ans]
+
+#guard choose 5 2 opposite == some 2
+#guard readCircle 5 2 opposite
+
+end OpenDraw
+</pre></details>
+<details><summary>Inspect the finite tests</summary><pre tabindex="0" id="srcDraws">3 names, 3 selected. 26 feasible boards, 6 ambiguous.
+4 names, 3 selected. 48 feasible boards, 4 ambiguous.
+5 names, 3 selected. 70 feasible boards, 0 ambiguous.
+6 names, 3 selected. 84 feasible boards, 0 ambiguous.
+7 names, 3 selected. 98 feasible boards, 0 ambiguous.
+A no, C yes. Four names admit ABC and CDA. Five admit ABC alone.
+78 ring settings, 102,572 feasible boards. Sharp bound and public choice passed.
+</pre></details>
+<details><summary>See the joint verification record</summary><pre tabindex="0" id="srcVerification">Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+UnderTheThumb.lean SHA-256 4fef5bcc11c06a713024b41824cb0671ea791b9fa565b2ef2e9f38ed8093c39c
+OpenDraw.lean SHA-256 39e0a516661cec74f49535c930fef5d5e43f57cfb7029402d1550c4f92b39631
+Compiled and imported 2 Lean module(s) with warnings as errors.
+Checked 50 named public theorems.
+
+UnderTheThumb.lean  20 named public theorems
+  22  Thumb.tally
+  43  Thumb.cover_effect
+  53  Thumb.restore
+  78  Thumb.exact_covers_iff
+  90  Thumb.fits_iff
+ 101  Thumb.delay_equivalence
+ 116  Thumb.forced_iff
+ 122  Thumb.ambiguous_iff
+ 128  Thumb.more_cover
+ 138  Thumb.panel_counts
+ 153  Thumb.solvable_iff
+ 167  Thumb.slice_nonempty_iff
+ 181  Thumb.fixed_blanks_iff
+ 200  Thumb.threshold_works
+ 210  Thumb.thumb_iff
+ 228  Thumb.counts_iff
+ 247  Thumb.smallest_iff
+ 263  Thumb.unknown_size_iff
+ 276  Thumb.same_replies
+ 282  Thumb.six_vs_seven
+
+OpenDraw.lean  30 named public theorems
+  39  OpenDraw.shrink
+  46  OpenDraw.split_allowance
+  69  OpenDraw.necessary
+  90  OpenDraw.joint_left
+  99  OpenDraw.joint_right
+ 108  OpenDraw.pair_iff
+ 124  OpenDraw.selection_iff
+ 142  OpenDraw.public_evidence_helps
+ 173  OpenDraw.free_iff
+ 178  OpenDraw.reliable_iff
+ 183  OpenDraw.length_followers
+ 186  OpenDraw.step_position
+ 191  OpenDraw.distinct_followers
+ 203  OpenDraw.follower_iff
+ 219  OpenDraw.wheel_hide_iff
+ 245  OpenDraw.hides_clockwise
+ 268  OpenDraw.circle_iff
+ 283  OpenDraw.five_names_iff
+ 289  OpenDraw.anyone_can_lead
+ 294  OpenDraw.start_revealed
+ 311  OpenDraw.abc
+ 329  OpenDraw.cda
+ 347  OpenDraw.silent_fifth_name
+ 373  OpenDraw.end_test_iff
+ 379  OpenDraw.one_visible
+ 393  OpenDraw.in_arc
+ 400  OpenDraw.has_end
+ 425  OpenDraw.end_reliable
+ 442  OpenDraw.choose_reliable
+ 457  OpenDraw.read_circle_iff
+
+#print axioms
+&#x27;Thumb.tally&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.cover_effect&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.restore&#x27; depends on axioms: [propext]
+&#x27;Thumb.exact_covers_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.fits_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.delay_equivalence&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.forced_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.ambiguous_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.more_cover&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.panel_counts&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Thumb.solvable_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.slice_nonempty_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.fixed_blanks_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.threshold_works&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.thumb_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.counts_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.smallest_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.unknown_size_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.same_replies&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Thumb.six_vs_seven&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.shrink&#x27; does not depend on any axioms
+&#x27;OpenDraw.split_allowance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.necessary&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.joint_left&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.joint_right&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.pair_iff&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.selection_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.public_evidence_helps&#x27; does not depend on any axioms
+&#x27;OpenDraw.free_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.reliable_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.length_followers&#x27; depends on axioms: [propext]
+&#x27;OpenDraw.step_position&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.distinct_followers&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.follower_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.wheel_hide_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.hides_clockwise&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.circle_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.five_names_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.anyone_can_lead&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.start_revealed&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.abc&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.cda&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.silent_fifth_name&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.end_test_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.one_visible&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.in_arc&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.has_end&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.end_reliable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.choose_reliable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;OpenDraw.read_circle_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+Shared export SHA-256 39e70778007eed0eb7d65f6de6e5ec2b7afc710c30c330a38c2fa6f0bc32bbf3
+Lean default kernel accepts the solution
+lean4lean accepted the same export including all 50 named theorems.
+</pre></details>
+</section>
+<div class="return"><a href="index.html" class="series">All four councils</a><a class="series" href="UnderTheThumb.html">← Previous · Under the Thumb</a></div>
+<footer><span>Christopher D. Pang with Hearthline</span><span>Lean Peaches · Offline experiment</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names='ABCDEFG', word={'?':'Blank',Y:'Yes',N:'No'}, tone={'?':'',Y:'y',N:'n'};
+let board='N?Y?', selected=null, draws=[];
+
+function possibilities(v){
+  const n=v.length, out=[];
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n,h=(i+2)%n;
+    if([...v].some((c,a)=>c!=='?' && a!==i && a!==j && a!==h))continue;
+    for(const b of ['Y','N']){
+      if((v[j]===b || v[j]==='?') && (v[h]===b || v[h]==='?') && (v[j]===b || v[h]===b)){
+        out.push({i,j,h,b});
+      }
+    }
+  }
+  return out;
+}
+function verdict(ds){
+  const safe=ds.some(x=>x.b==='Y'), unsafe=ds.some(x=>x.b==='N');
+  return safe&&unsafe?'both':safe?'safe':unsafe?'unsafe':'none';
+}
+function join(a){return a.map(i=>names[i]).join(' → ')}
+function paintDial(){
+  const n=board.length, active=draws.find(d=>d.i===selected);
+  $('ring').setAttribute('aria-label','Public votes in clockwise order. '+(active?'Highlighted draw starts at '+names[active.i]+' then '+names[active.j]+' and '+names[active.h]+'.':'No compatible draw.'));
+  const at=(i,r)=>[160+r*Math.sin(i*2*Math.PI/n),160-r*Math.cos(i*2*Math.PI/n)];
+  let svg='<circle cx="160" cy="160" r="151" stroke="#426266" stroke-width="1" fill="none" stroke-dasharray="1.5 5"/>';
+  svg+='<circle cx="160" cy="160" r="90" stroke="#36565a" fill="none"/>';
+  for(let i=0;i<n;i++){
+    const hot=active&&(i===active.i||i===active.j), c=hot?'#ffc693':'#729093';
+    const p=at(i,114),q=at(i+1,114);
+    svg+='<path d="M'+p.join(' ')+' A114 114 0 0 1 '+q.join(' ')+'" stroke="'+c+'" stroke-width="'+(hot?3:1.5)+'" fill="none"/>';
+    const angle=(i+.5)*360/n;
+    svg+='<path transform="rotate('+angle+' 160 160) translate(160 46)" d="M-4 -5 L4 0 L-4 5" stroke="'+c+'" stroke-width="2.5" fill="#182f34" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  $('dial').innerHTML=svg;
+  $('role').textContent=active?'Possible draw':'No draw fits';
+  $('arc').textContent=active?join([active.i,active.j,active.h]):'—';
+  document.querySelectorAll('.seat').forEach((b,i)=>{
+    b.className='seat '+tone[board[i]]+(i===selected?' leadSeat':'');
+  });
+  document.querySelectorAll('.story').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.leader)===selected)));
+}
+function seatList(){
+  const n=board.length, old=[...document.querySelectorAll('.seat')];
+  old.slice(n).forEach(el=>el.remove());
+  [...board].forEach((reply,i)=>{
+    const b=old[i]||document.createElement('button');
+    b.style.left=(50+35.625*Math.sin(2*Math.PI*i/n))+'%';
+    b.style.top=(50-35.625*Math.cos(2*Math.PI*i/n))+'%';
+    b.setAttribute('aria-label',names[i]+', '+word[reply]+'. Change vote.');
+    b.innerHTML='<strong>'+names[i]+'</strong><span>'+word[reply]+'</span>';
+    b.onclick=()=>{
+      board=board.slice(0,i)+({'?':'Y',Y:'N',N:'?'})[reply]+board.slice(i+1);
+      refresh();
+    };
+    if(!old[i]){b.className='seat';$('ring').append(b)}
+  });
+}
+function story(d){
+  const lead=board[d.i]==='?'?'has no visible reply':board[d.i]===d.b?'agrees':'lies';
+  const replies=[d.j,d.h].filter(idx=>board[idx]!=='?');
+  const vote=replies.length===2?names[d.j]+' and '+names[d.h]+' vote ':names[replies[0]]+' votes ';
+  const covered=[d.j,d.h].find(idx=>board[idx]==='?');
+  return names[d.i]+' leads and '+lead+'. '+vote+word[d.b].toLowerCase()+' honestly.'+
+    (covered===undefined?'':' The thumb covers '+names[covered]+'.');
+}
+function explain(kind){
+  const replies=[...board].filter(x=>x!=='?');
+  if(kind==='none'){
+    if(!replies.length)return 'At least one of the two honest votes must be visible. Try giving C a voice.';
+    if(replies.length>3)return 'Only three people were selected. More than three people have spoken.';
+    return 'No three consecutive names can produce this board with two honest followers and at most one covered vote.';
+  }
+  if(kind==='both')return 'Either speaker could lead and lie while the other tells the truth. '+(board==='N?Y?'?'Now choose five names. E stays silent. Can the same two votes settle the decision?':'Try the two draws below.');
+  if(replies.length===1)return 'One honest vote always survives. The only voice you hear has to be honest, even if you cannot name the leader.';
+  if(replies.length===3)return 'Both honest neighbors are visible. Their two votes settle the decision.';
+  if(replies[0]===replies[1])return 'Both voices agree, and at least one of them belongs to an honest voter.';
+  const d=draws[0], speaker=board[d.j]===d.b?d.j:d.h;
+  const a=names[d.i],c=names[speaker];
+  if(board==='N?Y??')return 'C still sits two steps from A. But E now sits between D and A. A draw starting at C ends at E and leaves A out. A spoke, so that draw is impossible. C must be honest.';
+  return a+' can reach '+c+' in the next two clockwise steps. '+c+' cannot reach '+a+' that way. They disagree, so '+a+' must be the leader and '+c+' must be honest.';
+}
+function census(n){
+  let possible=0,ties=0;
+  for(let x=0;x<3**n;x++){
+    const v=x.toString(3).padStart(n,'0').replace(/[012]/g,d=>'?YN'[d]);
+    const verdictNow=verdict(possibilities(v));
+    if(verdictNow!=='none')possible++;
+    if(verdictNow==='both')ties++;
+  }
+  return {possible,ties};
+}
+const totals=Array.from({length:5},(_,i)=>census(i+3));
+function refresh(){
+  const n=board.length;
+  draws=possibilities(board);
+  const kind=verdict(draws), color={safe:'y',unsafe:'n',both:'amber',none:''};
+  selected=draws.length?draws[0].i:null;
+  document.querySelectorAll('#sizes button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+3===n)));
+  $('tally').textContent=[...board].filter(x=>x!=='?').length+' visible · '+n+' names';
+  $('answer').textContent={safe:'Release.',unsafe:'Withhold.',both:'Either world fits.',none:'Impossible record.'}[kind];
+  $('answer').className=color[kind];
+  $('why').textContent=explain(kind);
+  const speakers=[...board].flatMap((a,i)=>a==='?'?[]:[i]);
+  const last=speakers.find(x=>speakers.every(y=>(x-y+n)%n<=2));
+  $('choose').hidden=kind==='none'||n<5;
+  $('choose').textContent=$('choose').hidden?'':'The public rule picks '+names[last]+'. In every compatible draw, '+names[last]+' is a reliable follower.';
+  $('drawCount').textContent=draws.length+' of '+n;
+  $('stories').replaceChildren();
+  for(const d of draws){
+    const b=document.createElement('button');
+    b.dataset.leader=String(d.i);
+    b.className='story';
+    b.innerHTML='<span class="row"><span>'+join([d.i,d.j,d.h])+'</span><span class="'+tone[d.b]+'">'+(d.b==='Y'?'Safe':'Unsafe')+'</span></span><span class="hint">'+story(d)+'</span>';
+    b.onclick=()=>{selected=d.i;paintDial()};
+    $('stories').append(b);
+  }
+  $('storyHint').textContent=!draws.length?'Try the A and C example to start again.':draws.length>1?'Choose a draw to trace its path around the circle.':'Only this starting name can explain the visible votes.';
+  const data=totals[n-3];
+  $('test').textContent=n+' names · '+(data.ties?'can fail':'always decidable');
+  $('test').className=data.ties?'amber':'y';
+  $('receipt').textContent='Checked all '+(3**n).toLocaleString('en-US')+' records on this ring. '+data.possible+' can occur. '+(data.ties===0?'Every feasible record has a unique verdict.':data.ties+' admit both verdicts.');
+  seatList();
+  paintDial();
+}
+for(let n=3;n<=7;n++){
+  const b=document.createElement('button');
+  b.textContent=n;
+  b.setAttribute('aria-label',n+' names');
+  b.onclick=()=>{board=board.slice(0,n).padEnd(n,'?');refresh()};
+  $('sizes').append(b);
+}
+$('split').onclick=()=>{board='N?Y'.padEnd(board.length,'?');refresh()};
+$('one').onclick=()=>{board='??Y'.padEnd(board.length,'?');refresh()};
+$('full').onclick=()=>{board='NYY'.padEnd(board.length,'?');refresh()};
+refresh();
+</script>
+</body>
+</html>
