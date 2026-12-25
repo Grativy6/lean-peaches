@@ -16,6 +16,8 @@ The five new reading suggestions connect the trilogy with [Divide by zero](guide
 
 24 December 2026 · [Who Gets the Veto?](guide/159.md) asks what the fourth chair can tell a release officer. In the [offline council](../examples/who-gets-the-veto/index.html), switch between waiting and the cutoff while keeping all three votes fixed. Then try a second no. [The Pie Fair](guide/158.md) suggests tracing which explanations survive a new observation. [One question in 108](guide/063.md) gives the blank and the lie separate allowances. Both links are reading suggestions.
 
+24 December 2026 · [Nature’s Veto](guide/160.md) continues [Who Gets the Veto?](guide/159.md). In the [second council](../examples/natures-veto/index.html), compare one blank with two. The [comparison proof](../examples/natures-veto/bridge/CouncilBridge.lean) and [verification record](../examples/natures-veto/bridge/Bridge-check.txt) establish agreement on admitted records and correct rules. The main theorem stands on its own. The reading route from [Every Timestamp](guide/154.md) asks what survives when several hidden histories fit the same record.
+
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
 ## Machine routes
@@ -29,7 +31,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 159 cards and 507 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 160 cards and 509 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 

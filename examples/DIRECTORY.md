@@ -4,6 +4,8 @@
 
 [Who Gets the Veto? · Peachédex 159](who-gets-the-veto/README.md) asks when a confirmed refusal can settle a vote. [Try the council](who-gets-the-veto/index.html) · [Proof map](who-gets-the-veto/README.md#proof-map)
 
+[Nature’s Veto · Peachédex 160](natures-veto/README.md) returns to the council with five seats and a clock. Can you decide without knowing why anyone stayed silent? [Try the deadline](natures-veto/index.html) · [Proof map](natures-veto/README.md#proof-map)
+
 [The Pie Fair · Peachédex 158](pie-fair/README.md) by seed01 asks what the school newspaper can print without giving away the leaderboard. [How it grew](pie-fair/TRIAL.md) · [Play the original](pie-fair/original/PieFair.html) · [Illustrated version](pie-fair/index.html)
 
 [The elevator trilogy · Peachédex 155–157](elevator/README.md) follows one floor from a single reading to a lifetime of observations. [Try the experiments](elevator/index.html) · [A recipe for growing a peach](elevator/RECIPE.md)
@@ -16,7 +18,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 159 entries below include 152 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 160 entries below include 153 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -69,6 +71,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [How many lose a pair?](warning-lab/work/room-a-stripes/share.html) | Binary roots | lean-peaches |
 | [How small is no?](warning-lab/work/claim-window-prime-band/index.html) | Warnings | lean-peaches |
 | [Move one bit](warning-lab/work/claim-window-growing/index.html) | Warnings | lean-peaches |
+| [Nature’s Veto · Peachédex 160](natures-veto/index.html) | Information | lean-peaches |
 | [Nine surprises](warning-lab/work/room-a-stripes/trails.html) | Binary roots | lean-peaches |
 | [Nineteen in one file](clock-pocket/README.md) | Clocks | lean-peaches |
 | [One beat too late](hidden-rings/index.html) | Geometry | lean-peaches |

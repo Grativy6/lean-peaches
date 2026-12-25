@@ -37,6 +37,7 @@ Count, arrange or compare a few cases under a stated rule.
 - [#155 · The Last Meter](155.md) — How many extra bits must a passenger send when the meter gives several floors the same reading?
 - [#158 · The Pie Fair](158.md) — Which extra total would reveal every baker’s sales?
 - [#159 · Who Gets the Veto?](159.md) — When does a refusal tell you more than a vote?
+- [#160 · Nature’s Veto](160.md) — How can a second missing vote restore certainty?
 
 ## ★★★ Structural
 
