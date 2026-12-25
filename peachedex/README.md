@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 164 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 165 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -22,7 +22,7 @@
 
 ## The Christmas Councils
 
-[Read the six studies](../WORKSHOP.md#the-christmas-councils) · [Choose a council offline](../examples/christmas-councils/index.html)
+[Read the seven studies](../WORKSHOP.md#the-christmas-councils) · [Choose a council offline](../examples/christmas-councils/index.html)
 
 | What can a release officer know? | Read in order |
 | --- | --- |
@@ -32,14 +32,15 @@
 | A says no and C says yes. Can adding a silent fifth name settle the vote? | [#162 · The Open Draw](guide/162.md) |
 | How much of a secret draw must each reviewer reveal to the checker? | [#163 · The Blind Review](guide/163.md) |
 | Peach saw A → B. Pear saw B → C. Was it the same B? | [#164 · The Same B](guide/164.md) · 🍐 **Our first pear** |
+| Can three reviewers agree on every overlap and still rule out every draw? | [#165 · Three Reviewers](guide/165.md) · 🔔 **Christmas bell** |
 
-[Lean and Rocq](../examples/christmas-councils/fusion/README.md) each prove five laws written in the [same terms](../examples/christmas-councils/fusion/common/Review.terms). Try changing only Pear’s draw number while both local checks still pass.
+[Lean and Rocq](../examples/christmas-councils/fusion/README.md) each prove five laws written in the [same terms](../examples/christmas-councils/fusion/common/Review.terms). Try changing only Pear’s draw number while both local checks still pass. Then give [Bell the third pair](../examples/christmas-councils/three/README.md) and see which lists can describe a single draw.
 
 ## Open offline
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all six councils. Search for `first pear` to find the Lean and Rocq experiment. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

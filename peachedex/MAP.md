@@ -18,9 +18,11 @@ The five new reading suggestions connect the trilogy with [Divide by zero](guide
 
 24 December 2026 · [Nature’s Veto](guide/160.md) continues [Who Gets the Veto?](guide/159.md). In the [second council](../examples/natures-veto/index.html), compare one blank with two. The [comparison proof](../examples/natures-veto/bridge/CouncilBridge.lean) and [verification record](../examples/natures-veto/bridge/Bridge-check.txt) establish agreement on admitted records and correct rules. The main theorem stands on its own. The reading route from [Every Timestamp](guide/154.md) asks what survives when several hidden histories fit the same record.
 
-24 December 2026 · [The Christmas Councils](../WORKSHOP.md#the-christmas-councils) follow a confirmed refusal in [#159](guide/159.md) through a deadline in [#160](guide/160.md), a covered vote in [#161 · Under the Thumb](guide/161.md) and a public selection rule in [#162 · The Open Draw](guide/162.md). The two new arrows are reading suggestions. [The Blind Review](guide/163.md) asks how much each observer has to reveal to check that rule. [The Same B](guide/164.md) asks whether two observers saw steps in the same draw. These two further reading links complete a six-stop route. Open `index.html#collection?q=Christmas%20Councils` offline to see all six.
+24 December 2026 · [The Christmas Councils](../WORKSHOP.md#the-christmas-councils) follow a confirmed refusal in [#159](guide/159.md) through a deadline in [#160](guide/160.md), a covered vote in [#161 · Under the Thumb](guide/161.md) and a public selection rule in [#162 · The Open Draw](guide/162.md). The two new arrows are reading suggestions. [The Blind Review](guide/163.md) asks how much each observer has to reveal to check that rule. [The Same B](guide/164.md) asks whether two observers saw steps in the same draw. [Three Reviewers](guide/165.md) closes the triangle with a third pair. Open `index.html#collection?q=Christmas%20Councils` offline to see all seven.
 
 🍐 [Our first pear](../examples/christmas-councils/fusion/README.md) pairs [Lean](../examples/christmas-councils/fusion/lean/SameB.lean) and [Rocq](../examples/christmas-councils/fusion/rocq/SameB.v) on [five shared laws](../examples/christmas-councils/fusion/common/Review.terms). The [verification record](../examples/christmas-councils/fusion/results/Verification.txt) covers both systems. The nested study carries its own source revision.
+
+🔔 [Three Reviewers](../examples/christmas-councils/three/README.md) follows The Same B as a reading suggestion. The three reviewers agree on every overlap. Can any draw fit? Read the [shared statements](../examples/christmas-councils/three/common/Triangle.terms), the proofs in [Lean](../examples/christmas-councils/three/lean/Triangle.lean) and [Rocq](../examples/christmas-councils/three/rocq/Triangle.v), and the [verification record](../examples/christmas-councils/three/results/Verification.txt).
 
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
@@ -35,7 +37,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 164 cards and 513 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 165 cards and 514 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 

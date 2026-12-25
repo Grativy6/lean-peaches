@@ -1,0 +1,79 @@
+@@ MatchAt
+fun D p q =>
+  everyD D (fun b => iffP (someD D (fun a => p a b)) (someD D (fun c => q b c)))
+@@ Local
+fun D p q r =>
+  both (someD D (fun a => someD D (fun b => p a b)))
+    (both (MatchAt D p q) (both (MatchAt D q r) (MatchAt D r p)))
+@@ Fits
+fun D p q r =>
+  someD D (fun a => someD D (fun b => someD D (fun c =>
+    both (p a b) (both (q b c) (r c a)))))
+@@ Path
+fun D p q a c =>
+  someD D (fun b => both (p a b) (q b c))
+@@ ClosureLaw
+everyType (fun D => everyRel D (fun p => everyRel D (fun q => everyRel D (fun r =>
+  iffP (Fits D p q r)
+    (someD D (fun a => someD D (fun c => both (Path D p q a c) (r c a))))))))
+@@ Carries
+fun D p q r =>
+  everyD D (fun a => everyD D (fun b => implies (p a b)
+    (someD D (fun c => both (p a b) (both (q b c) (r c a))))))
+@@ CoveredByPath
+fun D p q r =>
+  everyD D (fun a => everyD D (fun b => implies (p a b) (Path D q r b a)))
+@@ LosslessLaw
+everyType (fun D => everyRel D (fun p => everyRel D (fun q => everyRel D (fun r =>
+  iffP (both (Carries D p q r) (both (Carries D q r p) (Carries D r p q)))
+       (both (CoveredByPath D p q r)
+             (both (CoveredByPath D q r p) (CoveredByPath D r p q)))))))
+@@ Exact
+fun D i j x y => both (eqD D i x) (eqD D j y)
+@@ ExactLaw
+everyType (fun D => everyD D (fun a => everyD D (fun b =>
+  everyD D (fun u => everyD D (fun c => everyD D (fun v => everyD D (fun w =>
+    iffP (Local D (Exact D a b) (Exact D u c) (Exact D v w))
+         (Fits D (Exact D a b) (Exact D u c) (Exact D v w)))))))))
+@@ Graph
+fun D f x y => eqD D (f x) y
+@@ FixedLaw
+everyType (fun D => everyMap D (fun f => everyMap D (fun g => everyMap D (fun h =>
+  iffP (Fits D (Graph D f) (Graph D g) (Graph D h))
+       (someD D (fun a => eqD D (h (g (f a))) a))))))
+@@ Rule
+fun p s => everyD Bit (fun i => everyD Bit (fun j =>
+  iffP (p i j) (eqD Bit (addBit i s) j)))
+@@ Odd
+fun p q r =>
+  someD Bit (fun u => someD Bit (fun v => someD Bit (fun w =>
+    both (Rule p u) (both (Rule q v)
+      (both (Rule r w) (eqD Bit (addBit (addBit u v) w) oneBit))))))
+@@ ObstructionLaw
+everyRel Bit (fun p => everyRel Bit (fun q => everyRel Bit (fun r =>
+  iffP (both (Local Bit p q r) (denied (Fits Bit p q r))) (Odd p q r))))
+@@ WitnessLaw
+both (Local Bit (Graph Bit stay) (Graph Bit stay) (Graph Bit flipBit))
+     (denied (Fits Bit (Graph Bit stay) (Graph Bit stay) (Graph Bit flipBit)))
+@@ DefinedByPairs
+fun D legal =>
+  someRel D (fun p => someRel D (fun q => someRel D (fun r =>
+    everyD D (fun a => everyD D (fun b => everyD D (fun c =>
+      iffP (legal a b c) (both (p a b) (both (q b c) (r c a)))))))))
+@@ Mix
+fun D legal =>
+  everyD D (fun a => everyD D (fun b => everyD D (fun c =>
+    everyD D (fun x => everyD D (fun y => everyD D (fun z =>
+      implies (legal a b z) (implies (legal x b c)
+        (implies (legal a y c) (legal a b c)))))))))
+@@ PolicyLaw
+everyType (fun D => everyPolicy D (fun legal =>
+  iffP (DefinedByPairs D legal) (Mix D legal)))
+@@ EvenPolicy
+fun a b c => eqD Bit (addBit a b) c
+@@ HiddenLaw
+both (EvenPolicy zeroBit zeroBit zeroBit)
+  (both (EvenPolicy oneBit zeroBit oneBit)
+  (both (EvenPolicy zeroBit oneBit oneBit)
+  (both (denied (EvenPolicy zeroBit zeroBit oneBit))
+        (denied (DefinedByPairs Bit EvenPolicy)))))

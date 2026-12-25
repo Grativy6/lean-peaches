@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 164 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 165 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -16,6 +16,7 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[The Open Draw](#the-open-draw)** Can someone who never votes settle a split decision?
 - **[The Blind Review](#the-blind-review)** How much of a secret draw must two reviewers give away to check it?
 - **[The Same B](#the-same-b)** 🍐 Can two honest reviewers agree on B and still be looking at different draws?
+- **[Three Reviewers](#three-reviewers)** 🔔 Can the reviewers agree on every overlap and still rule out every draw?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
@@ -29,9 +30,9 @@ Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, wor
 
 ## The Christmas Councils
 
-Six Christmas Eve experiments about who gets a voice in a release decision. Start with a silent chair. Finish by asking how two reviewers can tell whether they saw the same person in the same draw.
+Seven Christmas Eve experiments about who gets a voice in a release decision. Start with a silent chair. Finish by asking whether three reviewers who agree on every overlap could be describing an impossible draw.
 
-[Read all six on the bulletin board](WORKSHOP.md#the-christmas-councils) · [Choose a council offline](examples/christmas-councils/index.html) · [First four proof maps](examples/christmas-councils/README.md) · [Lean meets Rocq](examples/christmas-councils/fusion/README.md)
+[Read all seven on the bulletin board](WORKSHOP.md#the-christmas-councils) · [Choose a council offline](examples/christmas-councils/index.html) · [First four proof maps](examples/christmas-councils/README.md) · [Lean meets Rocq](examples/christmas-councils/fusion/README.md)
 
 ### Who Gets the Veto?
 
@@ -80,6 +81,14 @@ A reviewer sees the leader. Another sees the followers. On four names each can s
 Peach sees A → B. Pear sees B → C. Both approve. Change only the draw number on Pear’s report. Can a translator convince the checker that the steps still belong together?
 
 [Meet the first pear](WORKSHOP.md#the-same-b) · [Try the translation offline](examples/christmas-councils/fusion/TheSameB.html) · [Compare Lean and Rocq](examples/christmas-councils/fusion/README.md#what-both-systems-proved)
+
+### Three Reviewers
+
+**[Peachédex 165](peachedex/guide/165.md) · 🔔 The bell · Christopher D. Pang with Hearthline**
+
+Peach sees AB. Pear sees BC. Bell sees CA. Everyone means draw 17. This time each reviewer gives a list of possible pairs. Can every pair find a partner on both neighboring lists while no draw fits all three?
+
+[Meet the third reviewer](WORKSHOP.md#three-reviewers) · [Try the four failures offline](examples/christmas-councils/three/ThreeReviewers.html) · [Proof map](examples/christmas-councils/three/README.md#proof-map)
 
 ## The Pie Fair
 

@@ -18,8 +18,9 @@ A council is deciding whether to release a model. Hold the votes still. What can
 | [162 · The Open Draw](#the-open-draw) | The selection rule is public. The draw is secret. | [Add a name](examples/christmas-councils/OpenDraw.html) |
 | [163 · The Blind Review](#the-blind-review) | Two reviewers see different parts of the draw. | [Try a one-bit note](examples/christmas-councils/fusion/BlindReview.html) |
 | [164 · The Same B](#the-same-b) 🍐 | The reviewers share a middle seat. Or do they? | [Compare the two Bs](examples/christmas-councils/fusion/TheSameB.html) |
+| [165 · Three Reviewers](#three-reviewers) 🔔 | A third reviewer closes the loop. | [Give Bell a list](examples/christmas-councils/three/ThreeReviewers.html) |
 
-[Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open [examples/christmas-councils/index.html](examples/christmas-councils/index.html) in a browser for all six experiments. GitHub displays the HTML source. [Replay I](examples/who-gets-the-veto/README.md#reproduce) · [II](examples/natures-veto/README.md#reproduce) · [III and IV](examples/christmas-councils/README.md#proof-map-and-replay) · [V and VI](examples/christmas-councils/fusion/README.md#replay)
+[Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open [examples/christmas-councils/index.html](examples/christmas-councils/index.html) in a browser for all seven experiments. GitHub displays the HTML source. [Replay I](examples/who-gets-the-veto/README.md#reproduce) · [II](examples/natures-veto/README.md#reproduce) · [III and IV](examples/christmas-councils/README.md#proof-map-and-replay) · [V and VI](examples/christmas-councils/fusion/README.md#replay) · [VII](examples/christmas-councils/three/README.md#replay)
 
 ### Who Gets the Veto?
 
@@ -240,6 +241,46 @@ Both provers check the same five laws using their own proofs. They assume the re
 </details>
 
 [The 16 shared expressions](examples/christmas-councils/fusion/common/Review.terms) · [Join the reports in Lean](examples/christmas-councils/fusion/lean/SameB.lean#L237) · [Join the reports in Rocq](examples/christmas-councils/fusion/rocq/SameB.v#L228) · [Verification record](examples/christmas-councils/fusion/results/Verification.txt) · [Replay both proofs](examples/christmas-councils/fusion/README.md#replay)
+
+### Three Reviewers
+
+**[Peachédex 165](peachedex/guide/165.md) · 🔔 The bell · Lean + Rocq · Christopher D. Pang with Hearthline**
+
+> Can three reviewers agree on every overlap and still have no single draw that fits all three?
+
+Keep everyone in draw 17. Each seat holds a 0 or a 1. Instead of one exact record, each reviewer gives a list of pairs. These lists are the only rules.
+
+| Reviewer | Seats in order | Allowed pairs |
+| --- | --- | --- |
+| 🍑 Peach | A, B | 00 or 11 |
+| 🍐 Pear | B, C | 00 or 11 |
+| 🔔 Bell | C, A | 01 or 10 |
+
+Look at any shared seat. Both reviewers allow exactly the same two values there. Circle Peach’s **00**. Which pair can Pear offer? Which can Bell offer? Now compare what they need from C.
+
+[Play Three Reviewers offline](examples/christmas-councils/three/ThreeReviewers.html). Try **Flip the last rule**, then **Add a spare pair**. How many complete draws did the extra pair buy?
+
+<details><summary>Where did the draw go?</summary>
+
+Pear needs **00**, so C must be 0. Bell needs **10**, so C must be 1. Both can back Peach’s choice separately. Together they contradict each other. Peach’s **11** reverses the conflict.
+
+Changing Bell to “same” gives **000** and **111**. Adding **01** to Bell’s list leaves exactly those two draws. Even when the three reports admit a draw, a pair with support on both sides can still be impossible.
+
+</details>
+
+<details><summary>What are all the ways this can fail?</summary>
+
+Allow arbitrary lists. Among the 4,096 triples of binary lists, 405 have three nonempty lists and matching overlaps. Of those, **4** admit no draw, **236** admit a draw but lose some listed pairs, and **165** preserve every pair. That last count happens to be this card’s number. [Lean](examples/christmas-councils/three/lean/Census.lean#L92) and [Rocq](examples/christmas-councils/three/rocq/Census.v#L102) counted independently.
+
+Failure among those 405 occurs **if and only if** every list is exactly “same” or “different” and an odd number say “different”. Start with an allowed pair and keep following matching pairs around the loop. If there is no draw, each return must land on the opposite bit. Six steps force both values at each seat. Any extra pair would close a triangle.
+
+For arbitrary sets of binary fields, compare the entire shared combinations. Overlap agreement guarantees a draw for every triple of nonempty reports exactly when **one reviewer sees every field shared by the other two**. Otherwise each pair has a field hidden from the third, enough to recreate the puzzle. [Lean](examples/christmas-councils/three/lean/Shape.lean#L271) · [Rocq](examples/christmas-councils/three/rocq/Shape.v#L264)
+
+With one exact row each, matching overlaps always give an assignment. A [separate rule for legal draws](examples/christmas-councils/three/README.md#when-the-public-rule-covers-all-three-seats) can still reject it.
+
+</details>
+
+[Odd flips in Lean](examples/christmas-councils/three/lean/Triangle.lean#L235) · [Odd flips in Rocq](examples/christmas-councils/three/rocq/Triangle.v#L273) · [Shared statements](examples/christmas-councils/three/common/Triangle.terms) · [Verification record](examples/christmas-councils/three/results/Verification.txt) · [Replay both proofs](examples/christmas-councils/three/README.md#replay)
 
 [Back to The Christmas Councils](#the-christmas-councils)
 
