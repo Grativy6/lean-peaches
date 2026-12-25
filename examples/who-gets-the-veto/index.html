@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets the veto? · A Lean PEACHES experiment</title>
+<style>
+:root{color-scheme:dark;--night:#101a2b;--card:#162639;--slate:#263d50;--ink:#f6eddd;--muted:#b3c6d1;--gold:#ffc688;--yes:#89dfc5;--no:#ffa998;--line:#375065;--mono:ui-monospace,Consolas,monospace;--ser:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 74% 0%,#1d3747,transparent 980px),var(--night);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(94%,1140px);margin:auto;padding:22px 0 40px}
+.row,nav,.choices,.voters,.key,.pair,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,nav,footer,.key{justify-content:space-between}
+nav{padding:0 0 15px;border-bottom:1px solid var(--line)}
+.tag,.label,small,nav,footer{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.105em;color:var(--muted)}
+.logo{display:flex;gap:10px;align-items:center;color:var(--gold)}
+a{color:var(--yes);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 32px/1.13 var(--ser)}
+h1{font-size:clamp(44px,6.1vw,76px);letter-spacing:-.04em;margin:24px 0 10px}
+h1 i,.gold,.tag{color:var(--gold)}
+.lead{color:#cedce2;font-size:clamp(16px,1.7vw,19px);max-width:825px}
+.choices{margin:23px 0 15px}
+button,summary{cursor:pointer}button{font:600 14px/1.25 system-ui;color:#e2edf0;border:1px solid #486579;background:#1d3144;border-radius:9px;padding:10px 14px;min-height:40px;touch-action:manipulation}
+button:hover{border-color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button[aria-pressed=true]{background:#f5c48e;color:#2c2116;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.panel{background:#152638eb;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,29px);min-width:0}
+.rail{display:grid;gap:15px;margin:19px 0}
+.slider{display:grid;grid-template-columns:minmax(9em,1fr) 1fr 2ch;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+input[type=range]{width:100%;min-width:30px;margin:0;accent-color:var(--gold);height:26px;cursor:pointer}
+output{font:600 19px var(--mono);text-align:right;color:var(--gold)}
+h2{font-size:clamp(25px,2.5vw,32px)}h3{font-size:26px}
+.panel .desc,.muted{color:var(--muted);font-size:14px}
+.modes{display:flex;background:#0e1b2a;border:1px solid #304759;border-radius:10px;padding:3px;gap:4px}
+.modes button{background:transparent;font-size:13px;padding:7px 10px;min-height:32px;border:0;color:var(--muted)}
+.modes button[aria-pressed=true]{color:var(--ink);background:#335064}
+.voters{margin:22px 0 13px;gap:9px;justify-content:center;align-items:stretch}
+.vote{flex:1 0 66px;max-width:122px;min-width:0;border-radius:11px;padding:13px 7px 11px;background:#233847;border-color:#405a70;position:relative}
+.vote span{font:600 12px var(--mono);letter-spacing:.12em}
+.vote strong{font:normal 22px var(--ser);display:block;margin-top:4px}
+.vote svg{display:block;width:42px;margin:6px auto 2px}
+.y{color:var(--yes);border-color:#3d816f;background:#183e3d}
+.n{color:var(--no);border-color:#885952;background:#432f36}
+.b{color:#c3cfdd;border-style:dashed}
+.desc.center{text-align:center}
+.result{margin-top:22px;border-top:1px solid var(--line);padding-top:19px}
+.result h2{font-size:clamp(25px,3.2vw,38px);margin:7px 0}
+#note{color:#cbd8de;font-size:15px;min-height:3.1em}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.world{background:#101e30;border-radius:10px;border:1px solid var(--line);padding:13px}
+.world b{display:block;margin:4px 0;font:normal 21px/1.2 var(--ser)}
+.world p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.good{color:var(--yes)}.bad{color:var(--no)}
+.rule{border-top:1px solid var(--line);padding-top:17px;margin:17px 0 0}
+.rule h3{margin:0 0 10px}
+#track{display:flex;gap:4px;margin:14px 0}
+#track span{flex:1;min-width:0;height:28px;background:#2b4256;text-align:center;color:#c9d6e0;font:600 12px/28px var(--mono);border-radius:5px}
+#track span.ok{background:var(--yes);color:#10352c}
+#ruletext{font-size:15px;color:#cbd8de}
+.pair{justify-content:space-between}
+.section{margin:18px auto 0}
+.section h2{margin:4px 0 10px}.section p{color:#cddce4;max-width:850px;margin:9px 0}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.try{background:#101d2c;border:1px solid var(--line);border-radius:12px;padding:16px}
+#profiles{display:grid;gap:7px}
+.profile{display:grid;grid-template-columns:80px repeat(5,1fr);align-items:center;gap:6px}
+.profile button{padding:1px;min-height:35px;font-family:var(--mono)}
+.profile span{font-size:13px;color:var(--muted)}
+.profile .bit{text-align:center;font:bold 16px var(--mono);color:var(--ink)}
+details{border-top:1px solid var(--line);padding:17px 0;margin:10px 0;overflow-wrap:anywhere}
+summary{color:var(--gold);font-family:var(--mono);font-size:15px}
+article{max-width:820px;margin:20px auto;color:#d8e4ec}article h2,article h3{margin:1em 0 .5em;color:var(--ink)}article p{margin:1em 0}
+pre{background:#0b1624;color:#e0f0f9;max-height:65vh;overflow:auto;padding:16px;border-radius:9px;font:14px/1.6 var(--mono)}
+code{font:14px var(--mono);color:#ffe0b7}pre code{color:inherit}
+table{border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+@media(max-width:890px){.grid,.half{grid-template-columns:1fr}.slider{grid-template-columns:minmax(10em,auto) 1fr 2ch}}
+@media(max-width:520px){main{width:92%}nav{gap:7px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}button{padding:8px 6px;font-size:13px}.panel{padding:15px}.voters{gap:6px;margin-top:14px}.vote{padding:9px 2px;flex-basis:55px}.vote svg{width:34px}.vote strong{font-size:18px}.world{padding:10px}.world small{font-size:10px}.profile{grid-template-columns:59px repeat(5,1fr);gap:4px}.try{padding:12px}.slider{grid-template-columns:9.5em 1fr 2ch;gap:8px}.label{letter-spacing:.04em}#track{gap:2px}#track span{font-size:10px}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav><span class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 12C4 5 0 23 16 29C32 22 28 5 16 12" fill="#e78662"/><path d="M16 12Q23 18 16 29C32 22 28 5 16 12" fill="#ffc995"/><path d="M16 10Q15 0 5 4Q8 10 16 10M16 11Q19 1 28 4Q25 10 16 11" fill="#80d6bf"/></svg>Lean PEACHES · The council</span><a href="#blind">Honest mistakes</a><a href="#proof">38 checked theorems ↓</a></nav>
+<header><h1>Who gets the <i>veto?</i></h1>
+<p class="lead">A release officer sees one vote per named authority. Up to <i>k</i> authorities can lie or refuse to answer. Everyone else votes correctly. What can the officer know for sure?</p></header>
+<div class="choices" id="presets"><button>01 · Split vote</button><button>02 · One refusal</button><button>03 · Still waiting</button><button>04 · One late vote</button></div>
+<div class="grid">
+<section class="panel">
+<div class="row"><span class="tag">The public record</span><div class="modes"><button id="open">Still waiting</button><button id="closed">At cutoff</button></div></div>
+<div class="voters" id="votes" role="group" aria-label="Change a named authority's answer"></div>
+<p class="desc center" id="tally"></p>
+<div class="result" aria-live="polite"><span class="label">This record</span>
+<h2 id="verdict"></h2><p id="note"></p>
+<div class="worlds"><div class="world" id="safe"></div><div class="world" id="unsafe"></div></div>
+</div>
+</section>
+<section class="panel">
+<span class="tag">Every possible record</span>
+<h2 style="margin-top:6px">Can a rule always work?</h2>
+<div class="rail">
+<label class="slider">Authorities · n<input id="n" type="range" min="1" max="13"><output id="nv"></output></label>
+<label class="slider">Fault budget · k<input id="k" type="range" min="0"><output id="kv"></output></label>
+<label class="slider" id="delay">Extra late votes · s<input id="s" type="range" min="0"><output id="sv"></output></label>
+</div>
+<p class="desc" id="budget"></p>
+<div class="rule"><span id="criterion" class="label"></span><h3 id="overall"></h3>
+<div id="track" aria-label="Possible release thresholds"></div><p id="ruletext"></p>
+</div>
+</section></div>
+<section class="section panel">
+<div class="half">
+<div><span class="tag">The cost of a promise</span><h2>First replies or matching replies?</h2>
+<p>Waiting for <b id="agree"></b> matching votes lets the answer determine when to stop. Promising in advance to decide after the first <i>m</i> replies makes two demands. Enough people must answer even if all faulty seats refuse, and those first replies must distinguish the two worlds.</p>
+<p class="muted">This comparison assumes accurate replies eventually arrive. There is no fixed deadline.</p></div>
+<div class="try"><span class="label" id="fixedtitle"></span><h3 id="fixed"></h3><p id="fixedwhy"></p><div class="pair"><button id="five">5 seats · 2 faults</button><button id="seven">7 seats · 2 faults</button></div></div>
+</div></section>
+<section id="blind" class="section panel">
+<div class="half">
+<div><span class="tag">The harder question</span><h2>What if honest tests miss something?</h2><p>Here are two possible sets of honest answers, one per world. Change any answer. A single faulty seat can hide a difference in each world. How many seats must distinguish the models before the officer can always tell them apart?</p><p class="muted">This example has its own five seats and one fault. It assumes these are the only two possible honest profiles. Blanks count as faults.</p></div>
+<div class="try"><div id="profiles"></div><p id="profileinfo"></p><button id="profilesreset">Reset the honest answers</button></div>
+</div></section>
+<div id="proof">
+<details><summary>Read the argument and proof map</summary><article><h2 id="who-gets-the-veto">Who gets the veto?</h2>
+<p><em>Christopher D. Pang with Hearthline · Lean PEACHES · December 24, 2026</em></p>
+<p>A model is ready for a release decision. Each authority has a named seat on a shared board. The officer sees only the board. Can a rule guarantee both that every safe model is released and that every unsafe one is withheld?</p>
+<h3 id="the-fourth-chair">The fourth chair</h3>
+<p>Start with four seats and at most two faults. Three answers have arrived. A and B say yes. C says no. D has said nothing.</p>
+<ul>
+<li><strong>Before the deadline</strong>, either world fits. If the model is safe, C can be lying. If it is unsafe, A and B can be lying. D could still be on the way.</li>
+<li><strong>At the deadline</strong>, suppose all accurate votes have arrived. D has refused, which spends one fault. An unsafe model would now require three faulty seats, A, B and D. Only the safe world fits.</li>
+<li><strong>In a different run</strong>, D answers no. The final board is yes, yes, no, no. Either pair could be lying. The same four names in the same order support opposite truths.</li>
+</ul>
+<p>One final record settles the question even though no rule settles <em>every</em> record for four seats and two faults. Try the first two presets in the offline page. In the second preset, leave the answers alone and switch between “Still waiting” and “At cutoff.”</p>
+<h3 id="what-is-guaranteed">What is guaranteed</h3>
+<p>The first model assumes correct answers from every nonfaulty seat, one fixed record per named authority, and an officer who follows the rule. Any set of up to k authorities may coordinate, lie, refuse or even tell the truth. Lies and refusals share a <strong>single</strong> budget. There are no probabilities. The theorem concerns the release decision. A party able to ignore that decision or publish its own copy is outside this model.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Necessary and sufficient condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Every accurate vote arrives by the cutoff</td>
+<td>n ≥ 2k + 1</td>
+</tr>
+<tr class="even">
+<td>Up to s additional accurate votes can be late at the cutoff</td>
+<td>n ≥ 2k + s + 1</td>
+</tr>
+<tr class="odd">
+<td>Release at q yes votes under that cutoff</td>
+<td>k &lt; q ≤ n − k − s</td>
+</tr>
+<tr class="even">
+<td>Exactly w confirmed refusals, with w ≤ k and w ≤ n</td>
+<td>n + w &gt; 2k</td>
+</tr>
+<tr class="odd">
+<td>Wait for k + 1 matching votes, with eventual accurate delivery</td>
+<td>n ≥ 2k + 1</td>
+</tr>
+<tr class="even">
+<td>Decide after the first m replies regardless of their content, with eventual accurate delivery</td>
+<td>2k &lt; m ≤ n − k</td>
+</tr>
+<tr class="odd">
+<td>Some such fixed reply count exists</td>
+<td>n ≥ 3k + 1</td>
+</tr>
+</tbody>
+</table>
+<p>The row about w applies to the restricted class of final records with that many refusals. There are no extra late votes in that row.</p>
+<h4 id="why-counting-works">Why counting works</h4>
+<p>In the unsafe world at most k yes votes can arrive. In the safe world at least n − k − s yes votes must arrive. The intervals leave room for a threshold exactly when n &gt; 2k + s. Requiring k + 1 yes votes is the smallest working threshold whenever one exists.</p>
+<p>For necessity, fill at most k seats with yes, then at most k more with no. If n ≤ 2k + s, at most s seats remain. Leave those blank. In the safe world the no voters are faulty. In the unsafe world the yes voters are faulty. The blanks can be late in both. The entire named board is identical. A rule cannot give that one board two different answers.</p>
+<p>For an individual record with y yes, z no and w blank, at least max(0, w − s) blanks must be refusals. Add that number to z to obtain the fewest faults needed in the safe world. Add it to y for the unsafe world. Exactly one compatible world determines the verdict. Two mean ambiguity. Zero signal that the assumptions have failed.</p>
+<h4 id="why-matching-beats-a-fixed-count">Why matching beats a fixed count</h4>
+<p>An early reply cannot change, but a missing reply may still arrive. As long as both sides have at most k votes, both worlds can explain the replies. The first side to reach k + 1 has an accurate witness. Every nonfaulty seat eventually replies, so n ≥ 2k + 1 ensures enough matching votes. There is no bound on elapsed time.</p>
+<p>Committing after the first m replies requires enough answers to overcome k potential lies and few enough that k refusals cannot stall the process. For k = 2 the first requirement gives m ≥ 5 and the second gives m ≤ n − 2. Seven seats allow exactly m = 5. With five seats, three matching votes suffice, but any three replies might split two to one.</p>
+<p>This is one officer reading one common record. Multiple decision makers who receive conflicting reports and must agree pose a different problem.</p>
+<h3 id="what-if-everyone-is-honest-and-someone-is-wrong">What if everyone is honest and someone is wrong?</h3>
+<p>The second model starts with two specified sets of possible honest vote patterns, one for safe models and one for unsafe models. A fault may flip or erase a vote. There are no extra late votes here.</p>
+<p><strong>A perfect rule exists exactly when every safe pattern differs from every unsafe pattern in more than 2k named positions.</strong></p>
+<p>One shared record would place the two patterns at most 2k positions apart. Conversely, if the patterns differ in at most 2k places, side with the unsafe pattern on the first k disagreements and the safe pattern on the rest. The resulting record costs at most k faults in either world. A finite list of safe patterns permits an executable rule that accepts when some listed pattern fits within the budget.</p>
+<p>For example, suppose the safe pattern is YYYYY and an unsafe one is NNYYY. A single fault in either world can produce NYYYY. Five seats alone give no guarantee here. If both worlds permit the same honest pattern, the officer cannot separate them even with zero lies. The theorem does not supply the honest patterns or certify an evaluator’s accuracy.</p>
+<h3 id="proof-map">Proof map</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Main statements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Council.lean</td>
+<td>Council.possible_iff, Council.collision_iff, Council.quorum_iff, Council.release_iff, Council.authorities_iff</td>
+</tr>
+<tr class="even">
+<td>Council.lean</td>
+<td>Council.fixed_blanks_iff, Council.known_refusals_iff, Council.refusal_breaks_tie</td>
+</tr>
+<tr class="odd">
+<td>Council.lean</td>
+<td>Council.listen_sound, Council.wait_iff, Council.listen_complete, Council.first_m_iff, Council.fixed_count_iff</td>
+</tr>
+<tr class="even">
+<td>Separation.lean</td>
+<td>Separation.overlap_iff, Separation.decision_iff, Separation.allows_correct, Separation.shared_profile, Separation.accurate_iff, Separation.names_matter</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reproduce">Reproduce</h3>
+<p>The offline HTML includes the original Lean sources and logs. The ZIP contains the files separately. From the extracted directory use the pinned Lean 4.37.0-rc1 toolchain and Python 3.10 or newer.</p>
+<pre class="sh"><code>lean -DwarningAsError=true Council.lean
+lean -DwarningAsError=true Separation.lean
+python3 -B verify.py --dual
+python3 -B check_cases.py
+python3 -B check_listening.py</code></pre>
+<p>The dual replay uses leanexport, leanchecker and lean4lean. Omit the flag to compile together and check the theorem inventory and dependencies with Lean alone. Verification.txt records the two-reader check. Examples.txt and Listening.txt record independent, overlapping finite tests. Correctness for all sizes follows from the Lean statements.</p>
+</article></details>
+<details><summary>Council.lean · 24 named theorems</summary><pre>import Std
+
+/-!
+# Who gets the veto?
+
+One decision maker sees one labeled slot per authority, in a fixed order.
+A true vote recommends release. A false vote recommends withholding.
+There is an external truth bit. An accurate authority reports it.
+
+k is a shared budget for lies and refusals. The original question has s = 0.
+Optionally, s *additional* accurate votes can still be missing at the cutoff.
+No identities can be forged. Counts have no probabilistic interpretation.
+-/
+
+namespace Council
+
+abbrev Reply := Option Bool
+abbrev Board := List Reply
+abbrev Rule := Board → Bool
+
+/-- Construct records one identity at a time. Budgets are upper bounds.
+    Every arbitrary answer, including a refusal, spends one unit of k.
+    An extra delay spends one unit of s and can only produce a blank. -/
+inductive Possible (truth : Bool) : Nat → Nat → Board → Prop where
+  | nil {k s} : Possible truth k s []
+  | honest {k s v} : Possible truth k s v → Possible truth k s (some truth :: v)
+  | fault {k s v} (r : Reply) : Possible truth k s v → Possible truth (k+1) s (r :: v)
+  | late {k s v} : Possible truth k s v → Possible truth k (s+1) (none :: v)
+
+def yes (v : Board) := v.count (some true)
+def no (v : Board) := v.count (some false)
+def blank (v : Board) := v.count none
+
+theorem tally (v : Board) : yes v + no v + blank v = v.length := by
+  unfold yes no blank
+  induction v with
+  | nil =&gt; rfl
+  | cons r v ih =&gt;
+    rcases r with _ | (_ | _) &lt;;&gt; simp &lt;;&gt; omega
+
+/-- The officer can test a proposed truth from the record alone.
+    Disagreeing answers must be faults. Blanks may spend either budget. -/
+theorem possible_iff (b : Bool) (k s : Nat) (v : Board) :
+    Possible b k s v ↔
+    v.count (some (!b)) ≤ k ∧ v.count (some (!b)) + blank v ≤ k + s := by
+  unfold blank
+  induction v generalizing k s with
+  | nil =&gt; exact ⟨fun _ =&gt; by simp, fun _ =&gt; .nil⟩
+  | cons r v ih =&gt;
+    constructor
+    · intro p
+      cases p with
+      | honest p =&gt;
+        have hp := (ih _ _).mp p
+        cases b &lt;;&gt; simp at hp ⊢ &lt;;&gt; omega
+      | fault _ p =&gt;
+        have hp := (ih _ _).mp p
+        rcases r with _ | (_ | _) &lt;;&gt; cases b &lt;;&gt; simp at hp ⊢ &lt;;&gt; omega
+      | late p =&gt;
+        have hp := (ih _ _).mp p
+        simp &lt;;&gt; omega
+    · intro h
+      cases r with
+      | none =&gt;
+        simp at h
+        cases s with
+        | succ s =&gt; exact .late ((ih k s).mpr (by omega))
+        | zero =&gt;
+          cases k with
+          | zero =&gt; omega
+          | succ k =&gt; exact .fault none ((ih k 0).mpr (by omega))
+      | some a =&gt;
+        by_cases e : a = b
+        · subst a
+          apply Possible.honest
+          apply (ih k s).mpr
+          cases b &lt;;&gt; simp at h ⊢ &lt;;&gt; omega
+        · have ha : a = !b := by cases a &lt;;&gt; cases b &lt;;&gt; simp_all
+          subst a
+          simp at h
+          cases k with
+          | zero =&gt; omega
+          | succ k =&gt; exact .fault _ ((ih k s).mpr (by omega))
+
+theorem safe_iff (k s : Nat) (v : Board) :
+    Possible true k s v ↔ no v ≤ k ∧ no v + blank v ≤ k + s :=
+  possible_iff true k s v
+
+theorem unsafe_iff (k s : Nat) (v : Board) :
+    Possible false k s v ↔ yes v ≤ k ∧ yes v + blank v ≤ k + s :=
+  possible_iff false k s v
+
+/-- The exact same named record can occur in both worlds. -/
+def Ambiguous (k s : Nat) (v : Board) :=
+  Possible true k s v ∧ Possible false k s v
+
+theorem ambiguous_iff (k s : Nat) (v : Board) :
+    Ambiguous k s v ↔ max (yes v) (no v) + (blank v - s) ≤ k := by
+  unfold Ambiguous
+  rw [safe_iff, unsafe_iff]
+  omega
+
+/-- A specific record, in a fixed identity order. -/
+def panel (y z w : Nat) : Board :=
+  List.replicate y (some true) ++ List.replicate z (some false) ++ List.replicate w none
+
+@[simp] theorem panel_yes (y z w : Nat) : yes (panel y z w) = y := by
+  simp [panel, yes, List.count_replicate]
+
+@[simp] theorem panel_no (y z w : Nat) : no (panel y z w) = z := by
+  simp [panel, no, List.count_replicate]
+
+@[simp] theorem panel_blank (y z w : Nat) : blank (panel y z w) = w := by
+  simp [panel, blank, List.count_replicate]
+
+@[simp] theorem panel_length (y z w : Nat) : (panel y z w).length = y + z + w := by
+  simp [panel, Nat.add_assoc]
+
+/-- First assign at most k yes votes, then at most k no votes.
+    Any seats left over are blank in both worlds. -/
+def witness (n k : Nat) := panel (min n k) (min (n-k) k) (n-2*k)
+
+theorem witness_length (n k : Nat) : (witness n k).length = n := by
+  rw [witness, panel_length]
+  omega
+
+theorem witness_iff (n k s : Nat) : Ambiguous k s (witness n k) ↔ n ≤ 2*k+s := by
+  rw [ambiguous_iff, witness, panel_yes, panel_no, panel_blank]
+  omega
+
+theorem collision_iff (n k s : Nat) :
+    (∃ v : Board, v.length = n ∧ Ambiguous k s v) ↔ n ≤ 2*k+s := by
+  constructor
+  · rintro ⟨v, h, a⟩
+    have sums := tally v
+    rw [ambiguous_iff] at a
+    omega
+  · exact fun h =&gt; ⟨witness n k, witness_length n k, (witness_iff n k s).mpr h⟩
+
+/-- A rule is allowed to inspect all the names and every blank. -/
+def Correct (n k s : Nat) (rule : Rule) : Prop :=
+  ∀ (v : Board), v.length = n → ∀ b, Possible b k s v → rule v = b
+
+def quorum (q : Nat) (v : Board) : Bool := decide (q ≤ yes v)
+
+/-- Both directions, even for q = 0, k &gt; n or an empty panel. -/
+theorem quorum_iff (n k s q : Nat) :
+    Correct n k s (quorum q) ↔ k &lt; q ∧ q + k + s ≤ n := by
+  constructor
+  · intro works
+    have bad := works (panel (min n k) (n-k) 0) (by rw [panel_length]; omega)
+      false ((unsafe_iff ..).mpr (by rw [panel_yes, panel_blank]; omega))
+    have good := works (panel (n-(k+s)) 0 (min n (k+s))) (by rw [panel_length]; omega)
+      true ((safe_iff ..).mpr (by rw [panel_no, panel_blank]; omega))
+    rw [quorum, decide_eq_false_iff_not, panel_yes] at bad
+    rw [quorum, decide_eq_true_eq, panel_yes] at good
+    omega
+  · rintro ⟨lo, hi⟩ v len b h
+    have sum := tally v
+    cases b with
+    | false =&gt;
+      rw [unsafe_iff] at h
+      rw [quorum, decide_eq_false_iff_not]
+      omega
+    | true =&gt;
+      rw [safe_iff] at h
+      rw [quorum, decide_eq_true_eq]
+      omega
+
+/-- No voting rule, including identity-sensitive rules, can beat the bound. -/
+theorem release_iff (n k s : Nat) :
+    (∃ rule : Rule, Correct n k s rule) ↔ 2*k+s &lt; n := by
+  constructor
+  · rintro ⟨rule, ok⟩
+    apply Nat.lt_of_not_ge
+    intro h
+    obtain ⟨v, len, hs, hu⟩ := (collision_iff n k s).mpr h
+    exact Bool.noConfusion ((ok v len true hs).symm.trans (ok v len false hu))
+  · intro h
+    exact ⟨quorum (k+1), (quorum_iff ..).mpr (by omega)⟩
+
+/-- Main result with a single shared fault budget. -/
+theorem authorities_iff (n k : Nat) :
+    (∃ rule : Rule, Correct n k 0 rule) ↔ 2*k &lt; n := release_iff n k 0
+
+/-- A record with exactly w blanks can fool both worlds iff the
+    available seats can split after accounting for forced refusals. -/
+theorem fixed_blanks_iff (n k s w : Nat) :
+    (∃ v : Board, v.length = n ∧ blank v = w ∧ Ambiguous k s v) ↔
+    w ≤ n ∧ n - w + 2 * (w - s) ≤ 2*k := by
+  constructor
+  · rintro ⟨v, len, count, h⟩
+    have sum := tally v
+    rw [ambiguous_iff] at h
+    omega
+  · intro h
+    refine ⟨panel ((n-w)/2) (n-w-(n-w)/2) w, ?_, panel_blank .., ?_⟩
+    · rw [panel_length]
+      omega
+    · rw [ambiguous_iff, panel_yes, panel_no, panel_blank]
+      omega
+
+/-- On final boards with exactly w known refusals, majority of votes
+    cast works precisely when any decoder can. If w &gt; k the class is
+    empty, so the universal claim holds vacuously. -/
+theorem known_refusals_iff (n k w : Nat) (hw : w ≤ n) :
+    (∃ rule : Rule, ∀ v : Board, v.length = n → blank v = w →
+      ∀ b, Possible b k 0 v → rule v = b) ↔ 2*k &lt; n + w := by
+  constructor
+  · rintro ⟨rule, good⟩
+    apply Nat.lt_of_not_ge
+    intro h
+    obtain ⟨v, len, wv, a, b⟩ := (fixed_blanks_iff n k 0 w).mpr (by omega)
+    exact Bool.noConfusion ((good v len wv true a).symm.trans (good v len wv false b))
+  · intro gap
+    refine ⟨fun v =&gt; decide (no v &lt; yes v), ?_⟩
+    intro v len wv b h
+    have sum := tally v
+    cases b
+    · rw [unsafe_iff] at h
+      rw [decide_eq_false_iff_not]
+      omega
+    · rw [safe_iff] at h
+      rw [decide_eq_true_eq]
+      omega
+
+/-- Two yes, one no, one confirmed refusal. The same three votes with
+    a fourth no are ambiguous. The two records are different scenarios. -/
+theorem refusal_breaks_tie :
+    Possible true 2 0 (panel 2 1 1) ∧ ¬Possible false 2 0 (panel 2 1 1) ∧
+    Ambiguous 2 0 (panel 2 2 0) := by
+  simp [safe_iff, unsafe_iff, ambiguous_iff]
+
+/-! ## Listening without a clock
+
+At a partial observation, every missing vote may still be on its way.
+Votes already received remain fixed. The officer may adapt to their content.
+Assume that every nonfaulty voter eventually replies. We reason about partial
+and final snapshots. No upper bound on network delay is assumed.
+-/
+
+def Pending (b : Bool) (k : Nat) (v : Board) := Possible b k v.length v
+
+theorem pending_iff (b : Bool) (k : Nat) (v : Board) :
+    Pending b k v ↔ v.count (some (!b)) ≤ k := by
+  rw [Pending, possible_iff]
+  have h : blank v ≤ v.length := List.count_le_length
+  omega
+
+/-- None means wait. Inconsistent inputs are outside the specification. -/
+def listen (k : Nat) (v : Board) : Option Bool :=
+  if k &lt; yes v then some true else if k &lt; no v then some false else none
+
+theorem listen_sound (b : Bool) (k : Nat) (v : Board) (p : Pending b k v) :
+    listen k v = none ∨ listen k v = some b := by
+  unfold listen
+  rw [pending_iff] at p
+  cases b
+  · change yes v ≤ k at p
+    split &lt;;&gt; simp &lt;;&gt; omega
+  · change no v ≤ k at p
+    split &lt;;&gt; simp &lt;;&gt; omega
+
+/-- Every time we are still waiting, both truths explain exactly what
+    has arrived. No guaranteed rule can commit earlier on that record. -/
+theorem wait_iff (k : Nat) (v : Board) :
+    listen k v = none ↔ Pending true k v ∧ Pending false k v := by
+  rw [pending_iff, pending_iff]
+  change listen k v = none ↔ no v ≤ k ∧ yes v ≤ k
+  unfold listen
+  split &lt;;&gt; simp_all &lt;;&gt; first | omega | split &lt;;&gt; simp_all &lt;;&gt; omega
+
+/-- When all accurate replies have arrived, the listener has an answer,
+    even if every faulty voter refuses to participate. -/
+theorem listen_complete {k : Nat} {v : Board} (b : Bool)
+    (enough : 2*k &lt; v.length) (p : Possible b k 0 v) :
+    listen k v = some b := by
+  have sum := tally v
+  cases b
+  · rw [unsafe_iff] at p
+    simp [listen, show ¬ k &lt; yes v by omega, show k &lt; no v by omega]
+  · rw [safe_iff] at p
+    simp [listen, show k &lt; yes v by omega]
+
+/-- A stricter job. Preselect m. Every final board must contain at least m
+    replies. Decide correctly on *every* possible first m replies, even if
+    the later votes would resolve a tie. Names of respondents are visible. -/
+def FixedCount (n k m : Nat) (rule : Rule) : Prop :=
+  (∀ v : Board, v.length = n → ∀ b, Possible b k 0 v → m ≤ yes v + no v) ∧
+  (∀ v : Board, v.length = n → yes v + no v = m →
+    ∀ b, Pending b k v → rule v = b)
+
+theorem first_m_iff (n k m : Nat) :
+    (∃ rule : Rule, FixedCount n k m rule) ↔ 2*k &lt; m ∧ m+k ≤ n := by
+  constructor
+  · rintro ⟨rule, available, exactOnTime⟩
+    have cap := available (panel (n-k) 0 (min k n)) (by rw [panel_length]; omega)
+      true ((safe_iff ..).mpr (by rw [panel_no, panel_blank]; omega))
+    rw [panel_yes, panel_no] at cap
+    have gap : 2*k &lt; m := by
+      apply Nat.lt_of_not_ge
+      intro h
+      obtain ⟨v, len, w, ps, pu⟩ := (fixed_blanks_iff n k n (n-m)).mpr (by omega)
+      have sum := tally v
+      have atM : yes v + no v = m := by omega
+      rw [← len] at ps pu
+      exact Bool.noConfusion ((exactOnTime v len atM true ps).symm.trans
+        (exactOnTime v len atM false pu))
+    omega
+  · rintro ⟨lo, hi⟩
+    refine ⟨quorum (k+1), ?_, ?_⟩
+    · intro v len b h
+      have sum := tally v
+      have h&#x27; := (possible_iff b k 0 v).mp h
+      omega
+    · intro v _ count b h
+      rw [pending_iff] at h
+      cases b
+      · change yes v ≤ k at h
+        rw [quorum, decide_eq_false_iff_not]
+        omega
+      · change no v ≤ k at h
+        rw [quorum, decide_eq_true_eq]
+        omega
+
+theorem fixed_count_iff (n k : Nat) :
+    (∃ m rule, FixedCount n k m rule) ↔ 3*k &lt; n := by
+  simp only [first_m_iff]
+  constructor
+  · rintro ⟨m, lo, hi⟩
+    omega
+  · exact fun h =&gt; ⟨2*k+1, by omega, by omega⟩
+
+#guard witness 4 2 == panel 2 2 0
+#guard witness 5 2 == panel 2 2 1
+#guard listen 2 (panel 2 1 2) == none
+#guard listen 2 (panel 3 0 2) == some true
+#guard listen 2 (panel 2 3 0) == some false
+#guard listen 2 (panel 3 2 0) == some true
+
+end Council
+</pre></details>
+<details><summary>Separation.lean · 14 named theorems</summary><pre>import Std
+
+/-!
+# When honest evaluations can be mistaken
+
+A profile records what each named evaluator would say if acting honestly.
+Distinct safe models can have different profiles. The same holds for unsafe
+models. The two families of possible profiles may even overlap.
+
+Each public record has one slot per evaluator. A blank costs one fault just
+as a reversal does. This section concerns one common record at the deadline.
+-/
+namespace Separation
+
+abbrev Profile (n : Nat) := Fin n → Bool
+abbrev Record (n : Nat) := Fin n → Option Bool
+
+variable {n : Nat}
+
+def tail {α : Type} (x : Fin (n+1) → α) : Fin n → α := fun i =&gt; x i.succ
+
+def prepend {α : Type} (v : α) (x : Fin n → α) : Fin (n+1) → α :=
+  fun i =&gt; Fin.cases (motive := fun _ =&gt; α) v x i
+
+/-- How many named evaluators would answer differently? -/
+def distance : {n : Nat} → Profile n → Profile n → Nat
+  | 0, _, _ =&gt; 0
+  | _+1, x, y =&gt; (if x 0 = y 0 then 0 else 1) + distance (tail x) (tail y)
+
+/-- Count replies that differ from the honest profile, including blanks. -/
+def faults : {n : Nat} → Profile n → Record n → Nat
+  | 0, _, _ =&gt; 0
+  | _+1, x, r =&gt; (if r 0 = some (x 0) then 0 else 1) + faults (tail x) (tail r)
+
+theorem common_bound (x y : Profile n) (r : Record n) :
+    distance x y ≤ faults x r + faults y r := by
+  induction n with
+  | zero =&gt; simp [distance]
+  | succ n ih =&gt;
+    have h := ih (tail x) (tail y) (tail r)
+    rw [distance, faults, faults]
+    split &lt;;&gt; split &lt;;&gt; split &lt;;&gt; first | omega | grind
+
+/-- Side with y on the first a disagreements. Side with x everywhere else. -/
+def splice : {n : Nat} → Nat → Profile n → Profile n → Record n
+  | 0, _, _, _ =&gt; fun i =&gt; Fin.elim0 i
+  | _+1, a, x, y =&gt;
+      if x 0 = y 0 then prepend (some (x 0)) (splice a (tail x) (tail y))
+      else if a = 0 then prepend (some (x 0)) (splice a (tail x) (tail y))
+      else prepend (some (y 0)) (splice (a-1) (tail x) (tail y))
+
+theorem faults_prepend (x : Profile (n+1)) (r : Record n) (v : Bool) :
+    faults x (prepend (some v) r) =
+      (if v = x 0 then 0 else 1) + faults (tail x) r := by
+  rw [faults]
+  change (if some v = some (x 0) then 0 else 1) + faults (tail x) r = _
+  simp
+
+theorem splice_fits (x y : Profile n) (a b : Nat) (h : distance x y ≤ a + b) :
+    faults x (splice a x y) ≤ a ∧ faults y (splice a x y) ≤ b := by
+  induction n generalizing a b with
+  | zero =&gt; simp [faults]
+  | succ n ih =&gt;
+    rw [distance] at h
+    rw [splice]
+    by_cases e : x 0 = y 0
+    · rw [ite_eq_left e] at h ⊢
+      have hh := ih (tail x) (tail y) a b (by omega)
+      rw [faults_prepend, faults_prepend]
+      simp [e, hh]
+    · rw [ite_eq_right e] at h ⊢
+      by_cases z : a = 0
+      · rw [ite_eq_left z, faults_prepend, faults_prepend, ite_eq_right e]
+        have hh := ih (tail x) (tail y) a (b-1) (by omega)
+        simp only [↓reduceIte]
+        omega
+      · rw [ite_eq_right z, faults_prepend, faults_prepend, ite_eq_right (Ne.symm e)]
+        have hh := ih (tail x) (tail y) (a-1) b (by omega)
+        simp only [↓reduceIte]
+        omega
+
+/-- Two honest profiles can lead to one displayed record exactly within
+    their combined fault budget. A collision never needs a blank. -/
+theorem overlap_iff (x y : Profile n) (a b : Nat) :
+    (∃ r : Record n, faults x r ≤ a ∧ faults y r ≤ b) ↔ distance x y ≤ a + b := by
+  constructor
+  · rintro ⟨r, hx, hy⟩
+    have h := common_bound x y r
+    omega
+  · intro h
+    exact ⟨splice a x y, splice_fits x y a b h⟩
+
+/-- S and U specify the possible honest profiles in safe and unsafe worlds.
+    The decision rule itself sees only the public record. -/
+def Correct (S U : Profile n → Prop) (k : Nat) (release : Record n → Bool) : Prop :=
+  (∀ x, S x → ∀ r, faults x r ≤ k → release r = true) ∧
+  (∀ y, U y → ∀ r, faults y r ≤ k → release r = false)
+
+def Separated (S U : Profile n → Prop) (k : Nat) : Prop :=
+  ∀ x, S x → ∀ y, U y → 2 * k &lt; distance x y
+
+/-- With arbitrary families the existence claim is classical.
+    An executable policy for a listed family appears below. -/
+theorem decision_iff (S U : Profile n → Prop) (k : Nat) :
+    (∃ release, Correct S U k release) ↔ Separated S U k := by
+  constructor
+  · rintro ⟨release, hs, hu⟩ x hx y hy
+    apply Classical.byContradiction
+    intro h
+    obtain ⟨r, h1, h2⟩ := (overlap_iff x y k k).mpr (by omega)
+    have p := hs x hx r h1
+    have q := hu y hy r h2
+    simp [p] at q
+  · intro h
+    classical
+    refine ⟨fun r =&gt; if ∃ x, S x ∧ faults x r ≤ k then true else false, ?_, ?_⟩
+    · intro x hx r hr
+      exact ite_eq_left ⟨x, hx, hr⟩
+    · intro y hy r hr
+      apply ite_eq_right
+      rintro ⟨x, hx, hf⟩
+      have gap := h x hx y hy
+      have bound := common_bound x y r
+      omega
+
+/-- Release if some listed safe profile explains the record. -/
+def allows (safeList : List (Profile n)) (k : Nat) (r : Record n) : Bool :=
+  safeList.any fun x =&gt; decide (faults x r ≤ k)
+
+theorem allows_correct (safeList : List (Profile n)) (U : Profile n → Prop) (k : Nat)
+    (gap : Separated (fun x =&gt; x ∈ safeList) U k) :
+    Correct (fun x =&gt; x ∈ safeList) U k (allows safeList k) := by
+  constructor
+  · intro x hx r hr
+    exact List.any_eq_true.mpr ⟨x, hx, decide_eq_true hr⟩
+  · intro y hy r hr
+    cases v : allows safeList k r with
+    | false =&gt; rfl
+    | true =&gt;
+      obtain ⟨x, hx, h⟩ := List.any_eq_true.mp v
+      have hf : faults x r ≤ k := of_decide_eq_true h
+      have dist := gap x hx y hy
+      have bound := common_bound x y r
+      omega
+
+theorem distance_self (x : Profile n) : distance x x = 0 := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; simp [distance, ih]
+
+/-- One shared honest assessment rules out a guarantee at every budget. -/
+theorem shared_profile (S U : Profile n → Prop) {x : Profile n}
+    (hs : S x) (hu : U x) (k : Nat) : ¬ ∃ release, Correct S U k release := by
+  intro h
+  have gap := (decision_iff S U k).mp h x hs x hu
+  simp [distance_self] at gap
+
+/-- The honest reviewers all say yes in both worlds. Even with zero
+    dishonest reviewers, their unanimous yes does not identify safety. -/
+theorem unanimous_error (n : Nat) :
+    ¬ ∃ release, Correct (fun x : Profile n =&gt; ∀ i, x i = true)
+      (fun x =&gt; ∀ i, x i = true) 0 release :=
+  shared_profile _ _ (x := fun _ =&gt; true) (fun _ =&gt; rfl) (fun _ =&gt; rfl) 0
+
+/-- In the perfectly accurate case every named coordinate distinguishes
+    a safe model from an unsafe one. -/
+theorem opposite_distance (n : Nat) :
+    distance (n := n) (fun _ =&gt; true) (fun _ =&gt; false) = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    rw [distance]
+    change (if true = false then 0 else 1) + distance (n := n) (fun _ =&gt; true) (fun _ =&gt; false) = n+1
+    simp [ih, Nat.add_comm]
+
+/-- When the two honest profiles are known, compare just this pair. -/
+theorem pair_iff (x y : Profile n) (k : Nat) :
+    (∃ release, Correct (fun p =&gt; p = x) (fun p =&gt; p = y) k release) ↔
+      2 * k &lt; distance x y := by
+  rw [decision_iff]
+  constructor
+  · exact fun h =&gt; h x rfl y rfl
+  · rintro h p rfl q rfl
+    exact h
+
+theorem accurate_iff (n k : Nat) :
+    (∃ release, Correct (fun x : Profile n =&gt; x = fun _ =&gt; true)
+      (fun x =&gt; x = fun _ =&gt; false) k release) ↔ 2 * k &lt; n := by
+  rw [pair_iff, opposite_distance]
+
+/- Five reviewers. The last three always say yes. If only the first
+   two distinguish the two cases, a single lie suffices. The record
+   no, yes, yes, yes, yes can occur under either honest profile. -/
+def allYes : Profile 5 := fun _ =&gt; true
+def twoWarn : Profile 5 := fun i =&gt; decide (2 ≤ i.val)
+
+#guard distance allYes twoWarn == 2
+#guard faults allYes (splice 1 allYes twoWarn) == 1
+#guard faults twoWarn (splice 1 allYes twoWarn) == 1
+
+theorem two_can_be_masked :
+    ¬ ∃ release, Correct (fun p =&gt; p = allYes) (fun p =&gt; p = twoWarn) 1 release := by
+  rw [pair_iff]
+  decide
+
+/- Six reviewers. Both ideal tallies are 3–3, but different reviewers
+   say yes. Keeping the names distinguishes the two even with two faults.
+   This example assumes the two possible honest profiles are known. -/
+def firstThree : Profile 6 := fun i =&gt; decide (i.val &lt; 3)
+def lastThree : Profile 6 := fun i =&gt; decide (3 ≤ i.val)
+
+theorem names_matter :
+    ∃ release, Correct (fun p =&gt; p = firstThree) (fun p =&gt; p = lastThree) 2 release := by
+  rw [pair_iff]
+  decide
+
+#guard distance firstThree lastThree == 6
+#guard allows [firstThree] 2 (splice 2 firstThree lastThree)
+#guard !(allows [firstThree] 2 (splice 2 lastThree firstThree))
+
+end Separation
+</pre></details>
+<details><summary>Verification record · Lean and lean4lean</summary><pre>Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Council.lean SHA-256 75e7e91d24cb8f77354782a6bba07bd134fcda2bf98eb480b7a0d208e0d0c63d
+Separation.lean SHA-256 1c6e0e6efb08d8ebeaac04da1591977a3f2724173c49b9ff277ef1081f91a31c
+Compiled and imported 2 modules together with warnings as errors.
+Checked 38 named public theorems.
+
+Council.lean  24 named public theorems
+  34  Council.tally
+  43  Council.possible_iff
+  85  Council.safe_iff
+  89  Council.unsafe_iff
+  97  Council.ambiguous_iff
+ 107  Council.panel_yes
+ 110  Council.panel_no
+ 113  Council.panel_blank
+ 116  Council.panel_length
+ 123  Council.witness_length
+ 127  Council.witness_iff
+ 131  Council.collision_iff
+ 147  Council.quorum_iff
+ 171  Council.release_iff
+ 183  Council.authorities_iff
+ 188  Council.fixed_blanks_iff
+ 206  Council.known_refusals_iff
+ 229  Council.refusal_breaks_tie
+ 244  Council.pending_iff
+ 254  Council.listen_sound
+ 266  Council.wait_iff
+ 275  Council.listen_complete
+ 293  Council.first_m_iff
+ 326  Council.fixed_count_iff
+
+Separation.lean  14 named public theorems
+  35  Separation.common_bound
+  52  Separation.faults_prepend
+  59  Separation.splice_fits
+  84  Separation.overlap_iff
+ 104  Separation.decision_iff
+ 130  Separation.allows_correct
+ 146  Separation.distance_self
+ 152  Separation.shared_profile
+ 160  Separation.unanimous_error
+ 167  Separation.opposite_distance
+ 177  Separation.pair_iff
+ 186  Separation.accurate_iff
+ 201  Separation.two_can_be_masked
+ 212  Separation.names_matter
+
+#print axioms
+&#x27;Council.tally&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.possible_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.safe_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.unsafe_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.ambiguous_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.panel_yes&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Council.panel_no&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Council.panel_blank&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Council.panel_length&#x27; depends on axioms: [propext]
+&#x27;Council.witness_length&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.witness_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.collision_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.quorum_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.release_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.authorities_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.fixed_blanks_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.known_refusals_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.refusal_breaks_tie&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.pending_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.listen_sound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.wait_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.listen_complete&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.first_m_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Council.fixed_count_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.common_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.faults_prepend&#x27; depends on axioms: [propext]
+&#x27;Separation.splice_fits&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.overlap_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.decision_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.allows_correct&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.distance_self&#x27; depends on axioms: [propext]
+&#x27;Separation.shared_profile&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.unanimous_error&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.opposite_distance&#x27; depends on axioms: [propext]
+&#x27;Separation.pair_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.accurate_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.two_can_be_masked&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Separation.names_matter&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+Shared export SHA-256 586cd89f6a2f35d53ef34fe74e230c1102583b3950a6722a31531b0992f7bd01
+Lean default kernel accepts the solution
+lean4lean accepted the same export including all 38 named theorems.
+</pre></details>
+<details><summary>Independent finite checks</summary><pre>n=0 k=0 s=0   both worlds can produce (empty record)
+n=4 k=2 s=0   both worlds can produce NNYY
+n=5 k=2 s=0   exact release thresholds [3]
+n=5 k=2 s=1   both worlds can produce -NNYY
+Checked n=0..7, k=0..n+1, s=0..n, q=0..n+1.
+195,312 behavior assignments across both worlds.
+211,592 labeled records across 240 budget triples.
+1,740 threshold tests. All checks passed.
+
+n=0 k=0   listener always finishes=False   valid m=[]
+n=5 k=2   listener always finishes=True   valid m=[]
+n=6 k=2   listener always finishes=True   valid m=[]
+n=7 k=2   listener always finishes=True   valid m=[5]
+23,468 feasible named snapshots over 44 (n,k) budgets.
+284 fixed-count tests with n=0..7 and k,m=0..n+1.
+61,288 named profile-pair budget tests for n=0..5.
+YYYYY and NNYYY both allow NYYYY with one fault.
+YYYNNN and NNNYYY have equal tallies and no shared record with two faults.
+All listening and profile checks passed.
+</pre></details>
+</div>
+<footer><span>Christopher D. Pang &amp; Hearthline · December 24, 2026</span><a href="#top">↑ Return to the council</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value;
+const examples=[['YYNN',2,0,false],['YYN-',2,0,false],['YYN--',2,0,true],['YYNN-',2,1,false]];
+const key=i=>String.fromCharCode(65+i),labels={Y:'Yes',N:'No','-':'Silent'};
+let votes=[],n=4,k=2,s=0,waiting=false,preset=1;
+const count=(xs,x)=>xs.filter(z=>z===x).length;
+const names=(xs,v)=>xs.flatMap((r,j)=>r===v?[key(j)]:[]);
+const phrase=(lo,hi)=>lo===hi?String(lo):lo+' through '+hi;
+function costs(xs,k,s){
+ const y=count(xs,'Y'),z=count(xs,'N'),w=xs.length-y-z,refused=Math.max(0,w-s);
+ return {y,z,w,refused,safe:z+refused,unsafe:y+refused}
+}
+function state(truth,need,refused){
+ const opposed=names(votes,truth?'N':'Y');
+ let msg=opposed.length?opposed.join(', ')+' opposed the truth.':'No contrary votes.';
+ if(refused)msg+=' At least '+refused+(refused===1?' refusal.':' refusals.');
+ else if(votes.includes('-'))msg+=' All blanks could be late.';
+ return '<small>If actually '+(truth?'safe':'unsafe')+'</small><b class="'+(need<=k?'good':'bad')+'">'+(need<=k?'Fits':'Ruled out')+'</b><p>Needs '+need+(need===1?' fault':' faults')+' (limit '+k+').</p><p>'+msg+'</p>'
+}
+function paint(){
+ const a=costs(votes,k,waiting?n:s),ok=a.safe<=k,bad=a.unsafe<=k;
+ put('tally',a.y+' yes · '+a.z+' no · '+a.w+(waiting?' pending':' blank')+'   /   Tap a seat to cycle its vote.');
+ const title=ok?(bad?(waiting?'Wait for more votes.':'Both worlds fit.'):'Release.'):(bad?'Withhold.':'Outside the assumptions.');
+ put('verdict',title);$('verdict').className=ok?(bad?'gold':'good'):(bad?'bad':'gold');
+ let why;
+ if(ok&&bad)why=waiting?'The same replies could still come from either world. A missing vote can still arrive.':'The same named record fits either truth. Any decision on this record will fail in one world.';
+ else if(!ok&&!bad)why='Neither world explains these votes within the stated budgets. Check the assumptions before relying on the rule.';
+ else if(a.refused)why=(a.w===1?'The missing vote counts as a refusal. ':a.refused===a.w?'Every blank counts as a refusal. ':'At least '+a.refused+' of the '+a.w+' blanks must be refusals. ')+'The remaining budget rules out the '+(ok?'unsafe':'safe')+' world.';
+ else why='At least one of the '+(ok?a.y+' yes':a.z+' no')+' votes must be accurate. The other answer would require too many faults.';
+ put('note',why);$('safe').innerHTML=state(true,a.safe,a.refused);$('unsafe').innerHTML=state(false,a.unsafe,a.refused);
+ $('open').setAttribute('aria-pressed',waiting);$('closed').setAttribute('aria-pressed',!waiting);
+ $('delay').style.display=waiting?'none':'grid';
+ put('budget',waiting?'Every accurate vote eventually arrives. Until then, any blank might be a delay.':'Lies and refusals share one budget of k. Up to s additional accurate votes can arrive late.');
+ const u=waiting?0:s,can=n>2*k+u;
+ put('criterion',(waiting?'Eventual decision':'At the cutoff')+' · Need n ≥ '+(2*k+u+1));
+ put('overall',can?'A guarantee is possible.':'No guaranteed rule.');
+ $('overall').className=can?'good':'bad';
+ $('track').innerHTML=Array.from({length:n},(_,i)=>'<span class="'+(!waiting&&i+1>k&&i+1<=n-k-u||waiting&&can&&i+1===k+1?'ok':'')+'">'+(i+1)+'</span>').join('');
+ let help;
+ if(!can)help='One named record can fit both worlds. Some individual records can still settle the question.';
+ else if(waiting)help='Wait for '+(k+1)+' matching votes on either side. Once all accurate votes arrive, one side must have enough.';
+ else help='Valid yes thresholds are highlighted. Release with at least '+(k+1)+' yes votes and otherwise withhold. Every threshold from '+(k+1)+' to '+(n-k-u)+' works.';
+ if(!waiting&&can&&k+1===n-k-u)help='Exactly one threshold works. Release with '+(k+1)+' or more yes votes. Otherwise withhold.';
+ put('ruletext',help);
+ put('agree',k+1);
+ put('fixedtitle',n+' seats · '+k+' faults · '+(n>2*k?'Matching works':'No universal guarantee'));
+ const low=2*k+1,high=n-k;
+ put('fixed',low<=high?'Valid m = '+phrase(low,high):'No fixed count works.');
+ put('fixedwhy','You need at least '+low+(low===1?' reply':' replies')+' to rule out a split. At least '+high+(high===1?' reply is':' replies are')+' guaranteed.'+(low>high&&n>2*k?' Waiting for agreement still works.':''));
+ for(const id of ['n','k','s']){$(id).max=id==='n'?13:n;$(id).value=({n,k,s})[id];put(id+'v',$(id).value)}
+ document.querySelectorAll('#presets button').forEach((b,i)=>b.setAttribute('aria-pressed',i===preset));
+}
+function draw(){
+ $('votes').innerHTML=votes.map((r,j)=>{
+ const name=r==='-'&&waiting?'Pending':labels[r];
+ return '<button class="vote '+(r==='Y'?'y':r==='N'?'n':'b')+'" data-id="'+j+'" aria-label="Authority '+key(j)+', '+name+'. Change vote."><span>'+key(j)+'</span><svg viewBox="0 0 48 44" aria-hidden="true"><circle cx="24" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".54"/><path fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" d="'+(r==='Y'?'M14 21l7 7 13-15':r==='N'?'M16 13l16 16M16 29l16-16':'M15 21h18')+'"/></svg><strong style="font-size:'+(name.length>4?'15px':'19px')+'">'+name+'</strong></button>'
+ }).join('');
+ paint()
+}
+function setDemo(j){
+ const [row,f,d,p]=examples[j];votes=Array.from(row);n=row.length;k=f;s=d;waiting=p;preset=j;draw()
+}
+document.querySelectorAll('#presets button').forEach((btn,i)=>btn.onclick=()=>setDemo(i));
+$('votes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.id;votes[i]=({Y:'N',N:'-','-':'Y'})[votes[i]];preset=-1;draw();$('votes').children[i].focus({preventScroll:true})};
+$('open').onclick=()=>{waiting=true;preset=-1;draw()};
+$('closed').onclick=()=>{waiting=false;preset=-1;draw()};
+$('n').oninput=e=>{n=+e.target.value;votes=Array.from({length:n},(_,i)=>votes[i]||'-');k=Math.min(k,n);s=Math.min(s,n);preset=-1;draw()};
+$('k').oninput=e=>{k=+e.target.value;preset=-1;paint()};
+$('s').oninput=e=>{s=+e.target.value;preset=-1;paint()};
+$('five').onclick=()=>setDemo(2);
+$('seven').onclick=()=>{votes=Array.from('YYNYN--');n=7;k=2;s=0;waiting=true;preset=-1;draw()};
+let profiles=[];
+function compare(x,y){
+ const d=x.reduce((p,r,i)=>p+(r===y[i]?0:1),0);
+ let first=true;
+ const same=d>2?null:x.map((v,j)=>{if(first&&v!==y[j]){first=false;return y[j]}return v});
+ return {d,same}
+}
+function drawProfiles(){
+ const {d,same}=compare(...profiles),head='<div class="profile"><span>Seat</span>'+profiles[0].map((_,j)=>'<span class="bit">'+key(j)+'</span>').join('')+'</div>';
+ $('profiles').innerHTML=head+profiles.map((pr,i)=>'<div class="profile"><span>'+(i?'Unsafe':'Safe')+'</span>'+pr.map((v,j)=>'<button data-p="'+i+'" data-j="'+j+'" class="'+v.toLowerCase()+'" aria-label="'+(i?'Unsafe':'Safe')+' case, seat '+key(j)+' votes '+v+'">'+v+'</button>').join('')+'</div>').join('')+
+ (same?'<div class="profile"><span>Shared</span>'+same.map(v=>'<span class="bit">'+v+'</span>').join('')+'</div>':'');
+ put('profileinfo',d+' of 5 seats differ. '+(same?'Either world can produce '+same.join('')+' with at most one faulty seat.':'No record is possible in both worlds with one fault. The gap is greater than two.'))
+}
+$('profiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {p,j}=b.dataset;profiles[p][j]=profiles[p][j]==='Y'?'N':'Y';drawProfiles();$('profiles').querySelectorAll('button')[5*Number(p)+Number(j)].focus({preventScroll:true})};
+$('profilesreset').onclick=()=>{profiles=[Array.from('YYYYY'),Array.from('NNYYY')];drawProfiles()};
+$('profilesreset').click();setDemo(1);
+document.querySelector('a[href="#proof"]').onclick=()=>document.querySelector('#proof details').open=true
+</script>
+</body></html>

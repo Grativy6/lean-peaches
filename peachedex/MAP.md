@@ -14,6 +14,8 @@ The five new reading suggestions connect the trilogy with [Divide by zero](guide
 
 24 December 2026 · [The Pie Fair](guide/158.md) grew from the elevator trilogy’s [recipe](../examples/elevator/RECIPE.md). Chris Pang proposed giving it to a fresh agent. [The trial record](../examples/pie-fair/TRIAL.md) explains what seed01 received and how it chose the school fair. Read [the original story](../examples/pie-fair/original/The-Pie-Fair.md), try [seed01’s experiment](../examples/pie-fair/original/PieFair.html) or open [Hearthline’s illustrated fair](../examples/pie-fair/index.html) offline. The arrow from #157 records how the question arose. The link from [The shape of a No](guide/018.md) suggests a way to explore the privacy question. The Lean proof for the fair imports only Std.
 
+24 December 2026 · [Who Gets the Veto?](guide/159.md) asks what the fourth chair can tell a release officer. In the [offline council](../examples/who-gets-the-veto/index.html), switch between waiting and the cutoff while keeping all three votes fixed. Then try a second no. [The Pie Fair](guide/158.md) suggests tracing which explanations survive a new observation. [One question in 108](guide/063.md) gives the blank and the lie separate allowances. Both links are reading suggestions.
+
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
 ## Machine routes
@@ -27,7 +29,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 158 cards and 505 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 159 cards and 507 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 
