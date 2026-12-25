@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pie Fair · Peachédex 158 · seed01</title>
+<style>
+:root{--paper:#fcf6e8;--ink:#173e37;--leaf:#1b574d;--gold:#ffcd80;--line:#d5cbb3;--jam:#a23926;--small:ui-monospace,"Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:14px}
+math[display=block]{margin:15px auto;overflow:auto} iframe{width:100%;border:1px solid #c8bda4;border-radius:12px;min-height:900px;margin:24px 0}body{margin:0;color:var(--ink);background:#f8f1e2;background-image:radial-gradient(#8a714413 .6px,transparent .6px);background-size:4px 4px;font:16px/1.5 system-ui,sans-serif}
+main,nav{max-width:1150px;margin:auto;width:92%}
+nav,.line,footer,.stepper,.switches,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{border-bottom:1px solid #baad8f;padding:20px 0;gap:12px 22px}
+nav a{font:600 14px system-ui}
+a{color:var(--leaf);text-underline-offset:4px}
+nav strong,small,.eyebrow,.sticker{font:700 12px/1.4 var(--small);letter-spacing:.105em;text-transform:uppercase}
+nav strong{display:flex;align-items:center;gap:10px;margin-right:auto}
+header{margin:25px 0 22px;display:flex;gap:6%;align-items:center;justify-content:space-between}
+h1,h2,h3{font:normal 33px/1.12 var(--serif);margin:0}
+h1{font-size:clamp(61px,6.5vw,84px);letter-spacing:-.055em}
+h1 em{color:var(--jam)}
+header p{max-width:560px;font-size:clamp(16px,1.54vw,19px);margin:0;color:#405a4d}
+.play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);border:1px solid #c8bda4;box-shadow:0 8px 28px #71511f0c;border-radius:19px;overflow:hidden;background:#fffcf4}
+.stage{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#265a4b,#103b34 84%);position:relative}
+#ring{position:relative;width:100%;max-width:580px;aspect-ratio:1}
+#ring svg{display:block;width:100%;height:auto}
+.side{padding:clamp(22px,2.5vw,36px);display:flex;flex-direction:column;justify-content:center;gap:21px}
+.side .eyebrow{color:var(--jam)}
+.tabs{gap:7px;margin-top:9px}
+button,select{font:600 14px/1.3 system-ui;color:var(--ink);background:none;border:1px solid #bfbb9e;border-radius:9px;padding:10px 14px;cursor:pointer;min-height:40px;touch-action:manipulation}
+button:hover,select:hover{color:#0c3b30;background:#ecebda;border-color:var(--leaf)}
+button:disabled{opacity:.38;cursor:default}
+button[aria-pressed=true],.action{color:#fffaf0;border-color:var(--leaf);background:var(--leaf)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d27b30;outline-offset:4px}
+.line{justify-content:space-between;gap:6px}
+.stepper{gap:8px}
+.stepper button{font:600 20px/1 var(--small);width:40px;padding:5px}
+.stepper output{font:700 19px var(--small);min-width:2ch;text-align:center}
+.steps{border-top:1px solid var(--line);padding-top:19px}
+h2{margin:8px 0;font-size:clamp(28px,2.5vw,32px);letter-spacing:-.022em}
+p{margin:9px 0}
+.hint{font-size:14px;color:#566860}
+.switches{gap:7px;margin-top:16px}
+.switches button{flex:auto;min-width:60px}
+button.link{border:none;text-decoration:underline;text-underline-offset:4px;padding:3px 2px;font-weight:500;min-height:25px}
+.sign{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffe5ac;background:#ffcd80;border-radius:30%;box-shadow:0 4px 0 #8c5126,0 5px 7px #10241d88;color:#402d18;width:10%;aspect-ratio:1.13;min-height:0;padding:0;font:bold clamp(17px,2vw,27px) var(--serif)}
+.sign:hover,.sign[aria-pressed=true]{background:#ffe6b8;border-color:#fff3dc;color:#50321e}
+.sign[aria-pressed=true]{outline:2px dashed #ffd490;outline-offset:5px}
+.ticket{padding:17px 18px;background:#f6efdc;border-radius:10px}
+.ticket p{font-size:15px;margin-bottom:0}
+#insight{margin-top:14px;color:#794020;font-size:15px}
+#counts{color:var(--ink);font:600 16px/1.6 var(--small);letter-spacing:.012em}
+.smallnote{font-size:14px;color:#5d6e62}
+footer{border-top:1px solid var(--line);color:#566860;margin:32px 0;padding:18px 0;font-size:13px;justify-content:space-between}
+details{margin:24px auto;border-top:1px solid #c9bea4;padding-top:18px}
+summary{cursor:pointer;font:normal 25px var(--serif)}
+article{max-width:735px;margin:28px auto;font-size:17px;overflow-wrap:anywhere}
+article h2,article h3{margin:1.2em 0 .35em;font-size:27px}
+article p{margin-bottom:1em}
+code,pre{font:14px/1.52 var(--small);overflow-wrap:anywhere}
+pre{overflow:auto;max-height:65vh;background:#102e28;color:#fff2d6;padding:22px;border-radius:12px;tab-size:2}
+blockquote{font:italic 23px/1.4 var(--serif);margin:20px 0;padding-left:17px;border-left:3px solid #c16236}
+table{border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px}
+@media(max-width:860px){header{display:block;margin:20px 0}header p{margin-top:8px}.play{display:block}.stage #ring{max-width:490px}.side{padding:22px;gap:18px}nav strong{width:100%}nav{padding:16px 0}header h1{font-size:56px}.stepper{gap:4px}}
+@media(max-width:430px){.side{padding:17px 14px}.sign{width:11%}button,select{font-size:13px;padding:8px 10px}nav a{font-size:13px}nav{gap:10px 15px}h2{font-size:25px}.hint{font-size:13px}.stepper button{width:34px}.ticket{padding:13px}.stage #ring{margin:0}.stepper output{font-size:17px}}
+</style>
+</head>
+<body>
+<nav id="top"><strong><svg width="28" height="28" aria-hidden="true" viewBox="0 0 32 32"><path d="M16 12C4 5 0 23 16 29C32 22 28 5 16 12" fill="#d36943"/><path d="M16 12Q23 18 16 29C32 22 28 5 16 12" fill="#f6a958"/><path d="M16 10Q15 0 5 4Q8 10 16 10M16 11Q19 1 28 4Q25 10 16 11" fill="#236452"/></svg>Peachédex 158 &nbsp; / &nbsp; Trial 01</strong><a href="#agentfile">Play seed01’s original</a><a href="#first">Story</a><a href="#proof">Lean source</a><a href="#audit">Checks</a></nav>
+<main>
+<header><div><h1>The <em>Pie</em> Fair</h1><small>By seed01 · Illustrated by Hearthline</small></div><p>Mara wants to keep each baker’s sales private. Every gold sign shows how many pies the two neighboring stalls sold together. Can you still tell who sold what?</p></header>
+<div class="play">
+<div class="stage"><div id="ring" role="group" aria-label="Stalls and editable signs, clockwise from A"></div></div>
+<div class="side">
+<div><div class="line"><label class="eyebrow" for="case">Choose a board</label><button class="link" id="reset">Reset</button></div>
+<div class="line"><select id="case" style="width:100%"></select></div></div>
+<div id="game" aria-live="polite"></div>
+<div class="steps"><div class="line"><span class="eyebrow">Change a sign</span><label for="n" class="hint">Stalls &nbsp;<select id="n"></select></label></div>
+<div class="line" style="margin:8px 0"><strong id="edge"></strong><div class="stepper"><button id="down" aria-label="Decrease the sign">−</button><output id="signNum"></output><button id="up" aria-label="Increase the sign">+</button></div></div>
+<div class="hint">Choose a gold sign to edit its total from 0 to 12. Changing the number of stalls resets all signs to 2.</div></div>
+</div>
+</div>
+<p class="smallnote">The fresh agent seed01 grew this story from the elevator recipe. Read the story and try the original page below. Both versions work offline.</p>
+<details id="first"><summary>Read seed01’s story</summary><article><h2 id="the-pie-fair">The pie fair</h2>
+<p><em>Can I tell how many pies you sold if nobody ever prints your number?</em></p>
+<p>Mara runs the school pie fair. Some of the younger bakers are nervous about coming last. She takes down the leaderboard. Instead, she hangs a little chalkboard <strong>between</strong> each pair of neighboring stalls. On it she writes how many pies the two bakers sold together.</p>
+<p>The stalls form a ring. Jo, at the gate, can see the labeled boards in order. She knows sales are whole numbers starting at zero. She knows no starting stock, no individual sales, no upper limit. The fair has closed. Everybody has stopped selling.</p>
+<p>“Look,” says Mara. “If all six signs say two, you can't tell a thing.”</p>
+<p>Jo draws three rows.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>“Those are all the possibilities,” Jo says. “Can I try writing the signs?”</p>
+<h3 id="six-positive-signs">Six positive signs</h3>
+<p>Jo writes these totals clockwise.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">CD</th>
+<th style="text-align: right;">DE</th>
+<th style="text-align: right;">EF</th>
+<th style="text-align: right;">FA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try to write two different ledgers.</strong> There are still six stalls. Every board has a sale on it.</p>
+<p>Call A's sales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. Then B sold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1-t</annotation></semantics></math>, C sold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1+t</annotation></semantics></math>, and D sold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">-t</annotation></semantics></math>. Neither A nor D can sell a negative number of pies. That settles it. A and D sold zero. Everyone else sold one.</p>
+<p>This is the smallest even ring of at least three stalls where all signs can be positive and still expose every sale. What makes six special?</p>
+<h3 id="the-alternating-pencil">The alternating pencil</h3>
+<p>Compare any two ledgers with the same boards. If A gains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> pies, B must lose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> to keep AB fixed. C must gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> to keep BC fixed. The change keeps alternating.</p>
+<p>On an <strong>odd</strong> ring the change comes back to A with its sign reversed. So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>−</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">k=-k</annotation></semantics></math>, forcing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>. Even three boards reading 2, 2, 2 give the game away.</p>
+<p>On an <strong>even</strong> ring, color the stalls alternately plum and gold, starting with plum at A. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> be the smallest sales on plum and gold respectively in any one valid ledger. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> to every plum stall and subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> from every gold one. The exact condition is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>p</mi><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>g</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-p \le k \le g.</annotation></semantics></math></p>
+<p>Every integer there works. Every possible ledger arises this way. So there are <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>g</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p+g+1</annotation></semantics></math> ledgers</strong>, and each stall takes a different value in every one.</p>
+<p>A genuine board reveals every sale exactly when the ring is odd or <strong>each color has a zero</strong>. On a four-stall ring every plum stall touches every gold stall, so those two zeros must share a sign. Six lets them sit opposite. Keeping every sign positive then requires at least four sales, one at each neighbor of the two zeros. Jo's example meets both minima.</p>
+<h3 id="what-jo-can-actually-compute">What Jo can actually compute</h3>
+<p>Those minima used a private ledger. Jo has only the signs. She numbers the stalls from 0, writes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> for sign <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, and pencils a trial zero at A. She allows negative numbers in this scratch row.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">c_0=0,\qquad c_{i+1}=r_i-c_i.</annotation></semantics></math></p>
+<p>With an actual first sale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, stall <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> must have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">c_i+(-1)^i t</annotation></semantics></math>. Jo takes the largest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-c_i</annotation></semantics></math> at even indices below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> as her lower limit, and the smallest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math> at odd indices below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> as her upper limit. Closing the ring requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_n=0</annotation></semantics></math> for even <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>=</mo><msub><mi>c</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">2t=c_n</annotation></semantics></math> for odd <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. She keeps only integers in the interval that pass that test. No survivors means the signs are inconsistent. Each survivor gives one complete ledger.</p>
+<p>For six signs of two, the scratch row is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0,2,0,2,0,2,0</annotation></semantics></math>. The interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2]</annotation></semantics></math>. For Jo's signs the row is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0,1,1,0,1,1,0</annotation></semantics></math>. The interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,0]</annotation></semantics></math>.</p>
+<h3 id="back-at-the-gate">Back at the gate</h3>
+<p>Mara restores the six boards of two. The school paper wants one more combined figure. The reporter offers <strong>A plus C</strong> or <strong>A plus D</strong>.</p>
+<p>Try both on the three rows above. A plus C gives 0, 2, 4. A plus D gives 2, 2, 2.</p>
+<p>“Send them A plus D,” says Jo. “I can already read it from the boards.”</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A+D=(A+B)-(B+C)+(C+D).</annotation></semantics></math></p>
+<p>On any even ring an opposite-color pair cancels the change. A same-color pair changes by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">-2k</annotation></semantics></math> and picks out the entire ledger. Moving the reporter's pencil <strong>one stall</strong> makes the difference.</p>
+<p>If the aim is to leave at least two possible counts for every stall, run the interval check before putting the boards up. Then stick to opposite-color extras. Anyone who already knows one actual stall's sales can work out the rest.</p>
+<h3 id="replay">Replay</h3>
+<p>Open <a href="#agentfile" onclick="document.getElementById('agentfile').open=true">PieFair.html</a> offline. Try A plus C, switch to A plus D, then choose Jo’s challenge. The page tries every possible first sale directly.</p>
+<p>The proof uses only Lean's standard library. Tested with Lean 4.37.0-rc1. Run in this directory with Lean on your path.</p>
+<pre class="sh"><code>lean PieFair.lean
+lean --run PieFair.lean 1 2 1 1 2 1
+lean --run PieFair.lean 2 2 2 2 2 2
+python3 replay.py --lean</code></pre>
+<p>In <code>PieFair.lean</code>, <code>forced</code> proves agreement with the walk through the closing entry. <code>exact_range</code> proves that the decoder gives precisely the feasible first sales. <code>unique_iff</code> connects its endpoints to unique recovery on genuine boards. <code>move_iff</code> and <code>fair_iff</code> prove the alternating change rule and the zero test. <code>stall_iff</code> and <code>pair_iff</code> settle individual stalls and the reporter's choice.</p>
+<p>Run <code>python3 replay.py</code> for the independent check alone. It groups 75,504 ledgers on 3 through 8 stalls with at most 10 total sales by the signs they actually produce. Twice the total is printed across the boards, so no matching ledger can sit outside that sales limit. It checks every stall and every pair in each group. It also tries every board of 3 through 6 signs ranging from 0 through 3, including impossible ones. With <code>--lean</code>, the script compares the Lean decoder against all 70,290 valid boards and 4,734 impossible ones. All 75,024 agree.</p>
+</article></details>
+<details id="agentfile"><summary>Play seed01’s original page</summary><iframe title="The original pie fair" loading="lazy" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;The pie fair · Can you read the sales?&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#fcf7ec;color:#392434;font:17px/1.45 system-ui,sans-serif}
+main{width:min(760px,94%);margin:4vh auto}
+header{border-block:2px solid #753455;display:flex;gap:20px;align-items:center;padding:21px 0}
+svg{flex:none;width:clamp(54px,14vw,105px)}
+h1,h2{font:700 2.9rem/1.12 Georgia,serif;margin:0;color:#632644}
+h2{font-size:1.65rem;margin-top:25px}
+p{margin:8px 0 14px}
+button,input,select{font:inherit;border:1px solid #b69b84;border-radius:6px;padding:7px 11px;color:inherit;background:#fffcf4}
+button{cursor:pointer;font-size:.9rem}
+button:hover,button[aria-pressed=true]{background:#632644;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #317163}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+#board{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 20px}
+#board label{flex:1;min-width:62px;text-align:center;font-weight:650;font-size:.85rem}
+#board input{display:block;background:#204b41;color:white;border:0;font:bold 1.5rem Georgia,serif;text-align:center;margin-top:4px;width:100%;padding:9px 2px}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;border-bottom:1px solid #d6c3a9}
+th:nth-child(odd){background:#743656;color:white}
+th:nth-child(even){background:#f1c36e;color:#382512}
+th:last-child{background:#204b41;color:white;width:19%}
+td:last-child{font-weight:bold;color:#204b41}
+#bonus{border-top:2px solid #753455;margin-top:22px}
+#news{font-weight:bold;color:#204b41}
+#rows{overflow:auto;max-height:290px}
+th{position:sticky;top:0}
+footer{font-size:.85rem;margin:24px 0;color:#624c53}
+@media(max-width:480px){body{font-size:16px}header{gap:12px}h1{font-size:2.1rem}#board label{min-width:43px}#board input{font-size:1.15rem}button{padding:6px 8px}}
+&lt;/style&gt;
+&lt;main&gt;
+&lt;header&gt;
+&lt;svg viewBox=&quot;0 0 100 100&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;47&quot; fill=&quot;#f6be61&quot; stroke=&quot;#743656&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;37&quot; fill=&quot;#913751&quot;/&gt;
+&lt;path d=&quot;M15 39L61 85M20 20L80 80M39 15L85 61M15 61L61 15M20 80L80 20M39 85L85 39&quot; stroke=&quot;#f6be61&quot; stroke-width=&quot;7&quot;/&gt;
+&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;38&quot; fill=&quot;none&quot; stroke=&quot;#f6be61&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;/svg&gt;
+&lt;div&gt;&lt;h1&gt;The pie fair&lt;/h1&gt;Only the neighboring pairs posted their totals. Can you work out what each stall sold?&lt;/div&gt;
+&lt;/header&gt;
+&lt;h2&gt;Read the signs&lt;/h2&gt;
+&lt;p&gt;The stalls form a ring. AB means A and B together. Try a board or change any sign.&lt;/p&gt;
+&lt;nav aria-label=&quot;Example boards&quot;&gt;
+&lt;button data-v=&quot;2 2 2 2 2 2&quot;&gt;Six twos&lt;/button&gt;
+&lt;button data-v=&quot;1 2 1 1 2 1&quot;&gt;Jo’s challenge&lt;/button&gt;
+&lt;button data-v=&quot;2 2 2&quot;&gt;Three twos&lt;/button&gt;
+&lt;button data-v=&quot;1 1 1&quot;&gt;A mistake&lt;/button&gt;
+&lt;/nav&gt;
+&lt;div id=&quot;board&quot;&gt;&lt;/div&gt;
+&lt;section aria-live=&quot;polite&quot;&gt;
+&lt;h2 id=&quot;count&quot;&gt;&lt;/h2&gt;
+&lt;p id=&quot;why&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;div id=&quot;rows&quot;&gt;&lt;/div&gt;
+&lt;section id=&quot;bonus&quot;&gt;
+&lt;h2&gt;One more number for the paper&lt;/h2&gt;
+&lt;p&gt;&lt;label&gt;Publish the total for &lt;b&gt;A&lt;/b&gt; and &lt;select id=&quot;partner&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p id=&quot;news&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;footer&gt;Every whole number from zero up is a possible sale. The controls allow signs from 0 to 99. Everything runs on this page, offline.&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id), letters=&quot;ABCDEF&quot;;
+const buttons=[...document.querySelectorAll(&#x27;nav button&#x27;)];
+function setBoard(button){
+  const s=button.dataset.v.split(&quot; &quot;), n=s.length;
+  $(&quot;board&quot;).innerHTML=s.map((v,i)=&gt;&#x27;&lt;label&gt;&#x27;+letters[i]+letters[(i+1)%n]+&#x27;&lt;input type=&quot;number&quot; min=&quot;0&quot; max=&quot;99&quot; required value=&quot;&#x27;+v+&#x27;&quot;&gt;&lt;/label&gt;&#x27;).join(&quot;&quot;);
+  $(&quot;partner&quot;).innerHTML=Array.from(letters.slice(1,n),(c,i)=&gt;&#x27;&lt;option value=&quot;&#x27;+(i+1)+&#x27;&quot;&gt;&#x27;+c+&#x27;&lt;/option&gt;&#x27;).join(&quot;&quot;);
+  $(&quot;partner&quot;).value=&quot;2&quot;;
+  render();
+}
+function ledgers(s){
+  const rows=[];
+  for(let a=0;a&lt;=s[0];a++){
+    const row=[a];
+    for(let i=0;i&lt;s.length-1;i++) row.push(s[i]-row[i]);
+    if(row.every(x=&gt;x&gt;=0) &amp;&amp; row.at(-1)+a===s.at(-1)) rows.push(row);
+  }
+  return rows;
+}
+function render(){
+  const inputs=[...$(&quot;board&quot;).querySelectorAll(&quot;input&quot;)], s=inputs.map(el=&gt;el.valueAsNumber);
+  const ok=inputs.every(el=&gt;el.validity.valid), rows=ok?ledgers(s):[], n=s.length;
+  buttons.forEach(b=&gt;b.setAttribute(&quot;aria-pressed&quot;,b.dataset.v===s.join(&quot; &quot;)));
+  $(&quot;count&quot;).textContent=!ok?&quot;Check the signs&quot;:!rows.length?&quot;Impossible board&quot;:rows.length===1?&quot;One possible ledger&quot;:rows.length+&quot; possible ledgers&quot;;
+  $(&quot;why&quot;).textContent=!ok?&quot;Enter whole numbers from 0 to 99.&quot;:!rows.length?&quot;No ledger of whole, nonnegative sales gives these signs.&quot;:rows.length&gt;1?&quot;Each row below fits every sign. Compare the last column.&quot;:n%2?&quot;The alternating change returns to A with its sign reversed.&quot;:&quot;Each color has a zero. Neither color can give up a pie at every stall.&quot;;
+  $(&quot;bonus&quot;).hidden=!rows.length;
+  if(!rows.length){$(&quot;rows&quot;).replaceChildren();return;}
+  const j=+$(&quot;partner&quot;).value, pair=&quot;A + &quot;+letters[j];
+  const sums=rows.map(row=&gt;row[0]+row[j]);
+  $(&quot;rows&quot;).innerHTML=&quot;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&quot;+[...letters.slice(0,n),pair].map(x=&gt;&quot;&lt;th&gt;&quot;+x+&quot;&lt;/th&gt;&quot;).join(&quot;&quot;)+&quot;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&quot;+rows.map((r,i)=&gt;&quot;&lt;tr&gt;&quot;+[...r,sums[i]].map(x=&gt;&quot;&lt;td&gt;&quot;+x+&quot;&lt;/td&gt;&quot;).join(&quot;&quot;)+&quot;&lt;/tr&gt;&quot;).join(&quot;&quot;)+&quot;&lt;/tbody&gt;&lt;/table&gt;&quot;;
+  $(&quot;news&quot;).textContent=rows.length===1?&quot;The signs already reveal every sale.&quot;:new Set(sums).size===1?pair+&quot; always gives &quot;+sums[0]+&quot;. Publishing it leaves all &quot;+rows.length+&quot; ledgers possible.&quot;:pair+&quot; gives a different answer in every row. Publishing it reveals everyone’s sales.&quot;;
+}
+buttons.forEach(b=&gt;b.onclick=()=&gt;setBoard(b));
+$(&quot;board&quot;).oninput=render;
+$(&quot;partner&quot;).onchange=render;
+setBoard(buttons[0]);
+&lt;/script&gt;
+&lt;/html&gt;
+"></iframe></details>
+<details id="proof"><summary>Read the original Lean proof</summary><p>The original source by seed01 appears in full below. See <code>fair_iff</code> for the two colors and <code>pair_iff</code> for the newspaper’s question.</p><pre>import Std
+
+/-!
+# The pie fair
+
+There are n &gt; 0 stalls. The sign at i &lt; n reports x i + x (i+1).
+Entry n repeats entry 0. All indices beyond that are immaterial.
+The only public inputs of the decoder are n and the signs r.
+-/
+
+namespace PieFair
+
+abbrev Row := Nat → Int
+
+def Fits (n : Nat) (r x : Row) : Prop :=
+  (∀ i &lt; n, 0 ≤ x i) ∧
+  (∀ i &lt; n, x i + x (i+1) = r i) ∧ x n = x 0
+
+def walk (r : Row) (t : Int) : Row
+  | 0 =&gt; t
+  | i+1 =&gt; r i - walk r t i
+
+theorem forced {n : Nat} {r x : Row} (hx : Fits n r x) :
+    ∀ i ≤ n, x i = walk r (x 0) i := by
+  intro i
+  induction i with
+  | zero =&gt; intro _; rfl
+  | succ i ih =&gt;
+    intro hi
+    have h := hx.2.1 i (by omega)
+    rw [walk, ← ih (by omega)]
+    omega
+
+theorem alternate (r : Row) (t : Int) (i : Nat) :
+    walk r t i = if i % 2 = 0 then walk r 0 i + t else walk r 0 i - t := by
+  induction i with
+  | zero =&gt; simp [walk]
+  | succ i ih =&gt;
+    simp only [walk, ih]
+    split &lt;;&gt; split &lt;;&gt; omega
+
+structure Window where
+  lo : Int
+  hi : Int
+  deriving Repr, DecidableEq
+
+def Inside (b : Window) (t : Int) : Prop := b.lo ≤ t ∧ t ≤ b.hi
+
+/-- Collect the nonnegativity constraints. Sign 0 supplies an initial upper bound. -/
+def bounds (r : Row) : Nat → Window
+  | 0 =&gt; ⟨0, r 0⟩
+  | i+1 =&gt;
+    let b := bounds r i
+    let c := walk r 0 i
+    if i % 2 = 0 then ⟨max b.lo (-c), b.hi⟩
+    else ⟨b.lo, min b.hi c⟩
+
+theorem bounds_iff (r : Row) (n : Nat) (t : Int) :
+    Inside (bounds r n) t ↔
+    (0 ≤ t ∧ t ≤ r 0) ∧ ∀ i &lt; n, 0 ≤ walk r t i := by
+  induction n with
+  | zero =&gt; simp [bounds, Inside]
+  | succ n ih =&gt;
+    have step : Inside (bounds r (n+1)) t ↔
+        Inside (bounds r n) t ∧ 0 ≤ walk r t n := by
+      rw [bounds, alternate r t n]
+      unfold Inside
+      split &lt;;&gt; dsimp only &lt;;&gt; omega
+    rw [step, ih]
+    constructor
+    · rintro ⟨⟨h, hall⟩, hn⟩
+      refine ⟨h, ?_⟩
+      intro i hi
+      by_cases e : i = n
+      · exact e.symm ▸ hn
+      · exact hall i (by omega)
+    · rintro ⟨h, hall⟩
+      exact ⟨⟨h, fun i hi =&gt; hall i (by omega)⟩, hall n (by omega)⟩
+
+/-- Intersect with the closing equation. lo &gt; hi denotes an impossible board. -/
+def decode (n : Nat) (r : Row) : Window :=
+  let b := bounds r n
+  let c := walk r 0 n
+  if n % 2 = 0 then
+    if c = 0 then b else ⟨1, 0⟩
+  else
+    if c % 2 = 0 then ⟨max b.lo (c/2), min b.hi (c/2)⟩ else ⟨1, 0⟩
+
+theorem closing_iff (n : Nat) (r : Row) (t : Int) :
+    Inside (decode n r) t ↔ Inside (bounds r n) t ∧ walk r t n = t := by
+  rw [alternate]
+  unfold Inside decode
+  dsimp only
+  split &lt;;&gt; split &lt;;&gt; (try dsimp only) &lt;;&gt; omega
+
+theorem decode_iff {n : Nat} (hn : 0 &lt; n) (r : Row) (t : Int) :
+    Inside (decode n r) t ↔ Fits n r (walk r t) := by
+  rw [closing_iff, bounds_iff]
+  constructor
+  · rintro ⟨⟨_, h⟩, hc⟩
+    refine ⟨h, ?_, hc⟩
+    intro i _
+    rw [walk]
+    omega
+  · rintro ⟨h, _, hc⟩
+    have h0 := h 0 hn
+    have h1 : 0 ≤ walk r t 1 := by
+      by_cases e : n = 1
+      · subst n; rw [hc]; exact h0
+      · exact h 1 (by omega)
+    change 0 ≤ t at h0
+    change 0 ≤ r 0 - t at h1
+    exact ⟨⟨⟨h0, by omega⟩, h⟩, hc⟩
+
+theorem exact_range {n : Nat} (hn : 0 &lt; n) (r : Row) (t : Int) :
+    Inside (decode n r) t ↔ ∃ x, Fits n r x ∧ x 0 = t := by
+  rw [decode_iff hn]
+  constructor
+  · intro h; exact ⟨walk r t, h, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro i hi
+      rw [← forced hx i (by omega)]
+      exact hx.1 i hi
+    · intro i hi
+      rw [← forced hx i (by omega), ← forced hx (i+1) (by omega)]
+      exact hx.2.1 i hi
+    · rw [← forced hx n (by omega)]
+      exact hx.2.2
+
+/-- Each possible first sale forces one possible value at every other stall. -/
+theorem stall_iff {n : Nat} {r x y : Row} (hx : Fits n r x) (hy : Fits n r y)
+    (i : Nat) (hi : i &lt; n) : x i = y i ↔ x 0 = y 0 := by
+  rw [forced hx i (by omega), forced hy i (by omega),
+    alternate r (x 0) i, alternate r (y 0) i]
+  split &lt;;&gt; omega
+
+/-- An extra pair is either already public or pins down the entire row. -/
+theorem pair_iff {n : Nat} {r x y : Row} (hx : Fits n r x) (hy : Fits n r y)
+    {i j : Nat} (hi : i &lt; n) (hj : j &lt; n) :
+    x i + x j = y i + y j ↔ i % 2 ≠ j % 2 ∨ x 0 = y 0 := by
+  rw [forced hx i (by omega), forced hy i (by omega),
+    forced hx j (by omega), forced hy j (by omega),
+    alternate r (x 0) i, alternate r (y 0) i,
+    alternate r (x 0) j, alternate r (y 0) j]
+  split &lt;;&gt; split &lt;;&gt; omega
+
+def Unique (n : Nat) (r : Row) : Prop :=
+  ∀ x y, Fits n r x → Fits n r y → ∀ i &lt; n, x i = y i
+
+/-- On a genuine board the two ends of the window either agree, or
+    supply two indistinguishable ledgers which differ at every stall. -/
+theorem unique_iff {n : Nat} {r x : Row} (hn : 0 &lt; n) (hx : Fits n r x) :
+    Unique n r ↔ (decode n r).lo = (decode n r).hi := by
+  have h := (exact_range hn r (x 0)).mpr ⟨x, hx, rfl⟩
+  unfold Inside at h
+  constructor
+  · intro hu
+    have hl := (decode_iff hn r (decode n r).lo).mp (by unfold Inside; omega)
+    have hr := (decode_iff hn r (decode n r).hi).mp (by unfold Inside; omega)
+    exact hu _ _ hl hr 0 hn
+  · intro he y z hy hz i hi
+    have a := (exact_range hn r (y 0)).mpr ⟨y, hy, rfl⟩
+    have b := (exact_range hn r (z 0)).mpr ⟨z, hz, rfl⟩
+    unfold Inside at a b
+    exact (stall_iff hy hz i hi).mpr (by omega)
+
+theorem shifted {n : Nat} {r x : Row} (hx : Fits n r x)
+    (k : Int) (i : Nat) (hi : i ≤ n) :
+    walk r (x 0 + k) i = if i % 2 = 0 then x i + k else x i - k := by
+  have h := forced hx i hi
+  rw [alternate r (x 0) i] at h
+  rw [alternate r (x 0 + k) i]
+  split &lt;;&gt; split at h &lt;;&gt; omega
+
+/-- The precise freedom left by an even ring. -/
+theorem move_iff {n : Nat} {r x : Row} (hx : Fits n r x) (he : n % 2 = 0)
+    (k : Int) : Fits n r (walk r (x 0 + k)) ↔
+    ∀ i &lt; n, if i % 2 = 0 then -k ≤ x i else k ≤ x i := by
+  constructor
+  · intro h i hi
+    have a := h.1 i hi
+    rw [shifted hx k i (by omega)] at a
+    split &lt;;&gt; split at a &lt;;&gt; omega
+  · intro h
+    refine ⟨?_, ?_, ?_⟩
+    · intro i hi
+      have a := h i hi
+      rw [shifted hx k i (by omega)]
+      split &lt;;&gt; split at a &lt;;&gt; omega
+    · intro i _
+      rw [walk]
+      omega
+    · rw [shifted hx k n (by omega), ite_eq_left he, hx.2.2]
+      rfl
+
+def HasZero (n : Nat) (x : Row) (p : Nat) : Prop :=
+  ∃ i &lt; n, i % 2 = p ∧ x i = 0
+
+/-- A unique ledger is forced by odd length, or by a zero on each color. -/
+theorem fair_iff {n : Nat} {r x : Row} (hn : 0 &lt; n) (hx : Fits n r x) :
+    Unique n r ↔ n % 2 = 1 ∨ (HasZero n x 0 ∧ HasZero n x 1) := by
+  constructor
+  · intro hu
+    by_cases he : n % 2 = 0
+    · right
+      have fixed : ∀ k : Int, Fits n r (walk r (x 0 + k)) → k = 0 := by
+        intro k h
+        have h0 := hu _ _ hx h 0 hn
+        change x 0 = x 0 + k at h0
+        omega
+      constructor
+      · apply Classical.byContradiction
+        intro h
+        have : (-1 : Int) = 0 := by
+          apply fixed
+          apply (move_iff hx he _).mpr
+          intro i hi
+          have hp := hx.1 i hi
+          split
+          · next e =&gt;
+            have hz : x i ≠ 0 := fun a =&gt; h ⟨i, hi, e, a⟩
+            omega
+          · omega
+        omega
+      · apply Classical.byContradiction
+        intro h
+        have : (1 : Int) = 0 := by
+          apply fixed
+          apply (move_iff hx he _).mpr
+          intro i hi
+          have hp := hx.1 i hi
+          split
+          · omega
+          · next e =&gt;
+            have hz : x i ≠ 0 := fun a =&gt; h ⟨i, hi, by omega, a⟩
+            omega
+        omega
+    · left; omega
+  · intro h
+    have pinned : ∀ y, Fits n r y → y 0 = x 0 := by
+      intro y hy
+      have matchAt : ∀ i ≤ n, y i =
+          if i % 2 = 0 then x i + (y 0 - x 0) else x i - (y 0 - x 0) := by
+        intro i hi
+        have a := shifted hx (y 0 - x 0) i hi
+        rw [show x 0 + (y 0 - x 0) = y 0 by omega, ← forced hy i hi] at a
+        exact a
+      rcases h with ho | ⟨⟨i, hi, ei, zi⟩, ⟨j, hj, ej, zj⟩⟩
+      · have a := matchAt n (by omega)
+        rw [hy.2.2, hx.2.2, ite_eq_right (by omega)] at a
+        omega
+      · have a := matchAt i (by omega)
+        have b := matchAt j (by omega)
+        rw [ite_eq_left ei] at a
+        rw [ite_eq_right (by omega)] at b
+        have p := hy.1 i hi
+        have q := hy.1 j hj
+        omega
+    intro y z hy hz i hi
+    exact (stall_iff hy hz i hi).mpr ((pinned y hy).trans (pinned z hz).symm)
+
+/-- Only signs with indices below the length are read. -/
+def readBoard (signs : List Int) : Row := fun i =&gt; signs[i]?.getD 0
+
+def solve (signs : List Int) : Window := decode signs.length (readBoard signs)
+
+def ledger (signs : List Int) (t : Int) : List Int :=
+  (List.range signs.length).map (walk (readBoard signs) t)
+
+#guard solve [2, 2, 2] == ⟨1, 1⟩
+#guard solve [2, 2, 2, 2, 2, 2] == ⟨0, 2⟩
+#guard solve [1, 2, 1, 1, 2, 1] == ⟨0, 0⟩
+#guard ledger [1, 2, 1, 1, 2, 1] 0 == [0, 1, 1, 0, 1, 1]
+#guard solve [1, 1, 1] == ⟨1, 0⟩
+
+def report (signs : List Int) (brief : Bool) : IO Unit := do
+  if signs.length &lt; 3 then
+    IO.println &quot;Give the sign totals clockwise, one integer per stall (at least three).&quot;
+    return
+  let b := solve signs
+  if b.lo &gt; b.hi then
+    IO.println &quot;impossible&quot;
+  else if brief then
+    IO.println s!&quot;{b.lo} {b.hi}&quot;
+  else
+    IO.println s!&quot;{b.hi - b.lo + 1} possible ledger(s). Stall A can have {b.lo} through {b.hi}.&quot;
+    IO.println s!&quot;First: {ledger signs b.lo}&quot;
+    if b.lo &lt; b.hi then IO.println s!&quot;Last:  {ledger signs b.hi}&quot;
+
+def parse (args : List String) (brief : Bool) : IO Unit := do
+  match args.mapM String.toInt? with
+  | none =&gt; IO.println &quot;Please use integers.&quot;
+  | some signs =&gt; report signs brief
+
+end PieFair
+
+/-- Use --batch for one board per input line. The default prints example ledgers. -/
+def main (args : List String) : IO Unit := do
+  if args == [&quot;--batch&quot;] then
+    let input ← IO.getStdin
+    repeat
+      let line ← input.getLine
+      if line.isEmpty then break
+      PieFair.parse (line.trimAscii.toString.splitOn &quot; &quot;) true
+  else PieFair.parse args false
+</pre></details>
+<details id="audit"><summary>How we ran and checked the experiment</summary><article><h3>One fresh agent, one recipe</h3>
+<p>Christopher D. Pang asked what a fresh agent would grow with only the recipe he and Hearthline wrote. Hearthline supplied <em>A recipe for growing a peach</em>, which uses a moving elevator. The agent, <strong>seed01</strong>, received no conversation history, topic suggestions or follow-up hints. It worked alone with local tools.</p>
+<p>The elevator observer wanted to recover a floor number. The agent gave Mara a reason to keep sales private, and let Jo discover how much a single extra total could reveal. The original story, Lean code, Python replay and playable page are all seed01’s.</p>
+<h3>What we checked afterward</h3>
+<p>Lean’s kernel and lean4lean accepted the same export of 12 theorems. The agent’s replay matched the decoder on 75,024 boards. A separate check matched all reconstructed ledgers on 97,655 sign lists, including deliberately impossible ones. The tests overlap.</p>
+<p>The model assumes a reader who sees the labeled signs and knows that sales are nonnegative whole numbers. A baker who knows their own sales can already reconstruct the ring. The short argument for why six stalls are special appears in the story.</p>
+<p>Hearthline made this illustrated version separately. The original experiment above runs unchanged. The trial notes and verification records accompany this page in the repository.</p></article></details>
+<footer><span>Christmas Eve 2026 &nbsp; · &nbsp; Based on the recipe by Christopher D. Pang with Hearthline</span><a href="#top">Back to the fair ↑</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const boards=[
+ ['Opening day · Six stalls',[2,2,2,2,2,2]],
+ ['Jo’s challenge · Six stalls',[1,2,1,1,2,1]],
+ ['The small fair · Three stalls',[2,2,2]],
+ ['The smudged chalk · Three stalls',[1,1,1]],
+ ['The big ring · Eight stalls',[4,5,6,4,4,5,6,6]]
+];
+let signs=[],answers=[],shown=false,index=0,selected=0,partner=2,guess=-1;
+const letter=i=>'ABCDEFGH'[i];
+function solve(s){
+ const n=s.length,out=[];
+ for(let a=0;a<=Math.min(s[0],s[n-1]);a++){
+  let x=[a];
+  for(let k=1;k<n;k++)x.push(s[k-1]-x[k-1]);
+  if(x.every(y=>y>=0)&&x[n-1]+a===s[n-1])out.push(x);
+ }
+ return out
+}
+const xy=(j,r=216)=>[300+Math.sin(2*Math.PI*j/signs.length)*r,300-Math.cos(2*Math.PI*j/signs.length)*r];
+function stall(j,value){
+ let [x,y]=xy(j),color=j%2?'#b66c21':'#73304d',roof=j%2?'#e9a641':'#ae577a',c='';
+ if(signs.length%2){color='#b45b38';roof='#e58d54'}
+ for(let k=0;k<7;k++){
+  let z=-56+k*16,a=-43.75+k*12.5;
+  c+='<path d="M'+a+' -49h12.5L'+(z+16)+' -23H'+z+'Z" fill="'+(k%2?'#ffedc0':roof)+'"/><path d="M'+z+' -23h16v5a8 8 0 0 1 -16 0Z" fill="'+(k%2?'#eddbb3':color)+'"/>'
+ }
+ return '<g transform="translate('+x+' '+y+')" text-anchor="middle">'+
+ '<ellipse cy="49" rx="61" ry="11" fill="#001c1b" opacity=".32"/><rect x="-45" y="-29" width="90" height="76" rx="3" fill="#9d5630"/><rect x="-39" y="-26" width="78" height="64" rx="3" fill="#ffefd1"/><path d="M-51 39H51v11H-51Z" fill="#e3a25e"/><path d="M-51 46H51v5H-51Z" fill="#b56a42"/>'+c+
+ '<rect x="-18" y="-63" rx="6" width="36" height="30" fill="#153b33" stroke="#f3cb84" stroke-width="2"/><text y="-40" font-size="23" font-family="Georgia,serif" fill="#fff1cd">'+letter(j)+'</text>'+
+ '<text y="26" fill="'+(value===0?'#a23926':'#193d37')+'" font-size="39" font-weight="bold" font-family="Georgia,serif">'+value+'</text></g>'
+}
+function pie(){
+ let rim='',crust='',seeds='';
+ for(let j=0;j<22;j++){
+  let a=j*2*Math.PI/22;
+  rim+='<circle cx="'+Math.cos(a)*47+'" cy="'+Math.sin(a)*47+'" r="8" fill="#eeba69"/>';
+  seeds+='<path transform="rotate('+j*360/22+')" d="M0 -52v6" stroke="#bc7134" stroke-width="2.4" stroke-linecap="round"/>'
+ }
+ for(let j=-2;j<=2;j++)crust+='<path d="M'+(16*j)+' -46v92M-46 '+(16*j)+'h92" stroke="#f5c877" stroke-width="7"/>'
+ return '<g transform="translate(300 300)"><circle cy="4" r="65" fill="#102d29"/><circle r="63" fill="#87b5a4"/><circle r="60" fill="#fff1ce"/>'+rim+seeds+'<circle r="45" fill="#dd9243"/><circle r="40" fill="#a04131"/><clipPath id="round"><circle r="40"/></clipPath><g clip-path="url(#round)" transform="rotate(30)">'+crust+'</g></g>'
+}
+function draw(){
+ let n=signs.length,val=shown?answers[index]:undefined;
+ let svg='<svg aria-hidden="true" viewBox="0 0 600 600"><circle cx="300" cy="300" r="273" fill="none" stroke="#f5e1ab" stroke-width="1.6" opacity=".33" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="300" cy="300" r="248" fill="none" stroke="#5b8c7e" stroke-width="1"/>';
+ let links='',shops='',buttons='';
+ signs.forEach((s,j)=>{
+  let [a,b]=xy(j),[c,d]=xy(j+1);
+  links+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="#9dc1a4" stroke-width="3" fill="none" stroke-dasharray="4 5"/>';
+  shops+=stall(j,val?val[j]:'?');
+  let [x,y]=xy(j+.5,n>=7?156:Math.max(137,216*Math.cos(Math.PI/n)));
+  buttons+='<button class="sign" data-j="'+j+'" aria-label="Sign '+letter(j)+' plus '+letter((j+1)%n)+' equals '+s+'" aria-pressed="'+(selected===j)+'" style="left:'+x/6+'%;top:'+y/6+'%">'+s+'</button>';
+ });
+ if(val && answers.length>1){
+  const [x,y]=xy(0),[u,v]=xy(partner);
+  links+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#ffd998" stroke-width="4" stroke-dasharray="9 6" />'
+ }
+ $('ring').innerHTML=svg+links+pie()+shops+'</svg>'+buttons
+}
+function signPanel(){
+ let n=signs.length;
+ $('edge').textContent='Stalls '+letter(selected)+' + '+letter((selected+1)%n);
+ $('signNum').textContent=signs[selected];$('down').disabled=signs[selected]<=0;$('up').disabled=signs[selected]>=12;
+ $('n').value=n;
+}
+function pair(){
+ const sums=answers.map(x=>x[0]+x[partner]),v=sums[index];
+ $('pairTotal').textContent=v;
+ $('verdict').textContent=new Set(sums).size===1?'Always '+v+'. That extra sign leaves all '+answers.length+' arrangements possible. Try another partner for A.':'The totals are '+sums.join(', ')+'. Seeing '+v+' identifies this arrangement. Every other stall is now known.';
+}
+function game(){
+ const total=answers.length,n=signs.length;
+ if(!shown){
+  $('game').innerHTML='<span class="eyebrow">Make a prediction</span><h2>How many arrangements fit?</h2><p class="hint">Read clockwise from A. Each baker sold a whole number of pies, possibly zero.</p><div class="switches"><button data-guess="0">None</button><button data-guess="1">Just one</button><button data-guess="2">Several</button></div>';
+  return
+ }
+ const x=answers[index];
+ const correct=guess===Math.min(total,2);
+ let repeat='<button class="link" id="again">Hide counts</button>';
+ let s='<div class="line"><span class="eyebrow">'+(correct?'You called it':'The reveal')+'</span>'+repeat+'</div>';
+ if(total===0){
+  const sum=signs.reduce((a,b)=>a+b,0),alt=signs.reduce((a,b,i)=>a+(i%2?-b:b),0);
+  s+='<h2>No arrangement fits.</h2><p>'+(sum%2?'The signs add to '+sum+'. Each sale appears twice, so that total must be even.':n%2===0&&alt!==0?'On an even ring both sets of alternate signs must sum to the same number. These sums differ by '+Math.abs(alt)+'.':'Try every possible count for A. Each attempt forces a negative count or disagrees with the last sign.')+'</p>'
+ }else{
+  s+='<h2>'+(total===1?'A single arrangement.':total+' arrangements fit.')+'</h2>';
+  if(total>1){
+   s+='<div class="line"><strong>Layout '+(index+1)+' of '+total+'</strong><div class="stepper"><button id="prev" aria-label="Previous layout">←</button><button id="next" aria-label="Next layout">→</button></div></div>'
+  }
+  s+='<p id="counts">'+x.map((v,j)=>letter(j)+' '+v).join(' · ')+'</p>';
+  if(total>1){
+   s+='<div class="ticket"><div class="line"><span class="eyebrow">Newspaper total</span><div class="stepper"><label for="partner">A + </label><select id="partner" aria-label="Other stall for the extra sign">'+x.slice(1).map((_,j)=>'<option value="'+(j+1)+'"'+(partner===j+1?' selected':'')+'>'+letter(j+1)+'</option>').join('')+'</select><strong> = </strong><output id="pairTotal"></output></div></div><p id="verdict"></p></div>'
+  }else{
+   s+='<p>'+(n%2?'Add one pie at A, then remove one at B, add one at C, and keep going. With an odd number of stalls the last change has the same sign as the first, so the closing total changes.':'Stall '+letter(x.findIndex((v,j)=>j%2===0&&v===0))+' and stall '+letter(x.findIndex((v,j)=>j%2===1&&v===0))+' sold zero, one on each color. Shifting sales either way would force a negative count at one of them.')+'</p>';
+  }
+ }
+ $('game').innerHTML=s;
+ if(total>1)pair()
+}
+function recalculate(){selected=Math.min(selected,signs.length-1);partner=Math.min(partner,signs.length-1);index=0;shown=false;answers=solve(signs);draw();signPanel();game()}
+function reset(){const k=Math.max(0,Number($('case').value));$('case').value=k;signs=boards[k][1].slice();selected=0;partner=signs.length>=6?3:2;recalculate()}
+function edit(delta){signs[selected]+=delta;$('case').value=-1;recalculate()}
+$('case').innerHTML=boards.map(([name],k)=>'<option value="'+k+'">'+name+'</option>').join('')+'<option value="-1" disabled>Custom board</option>';
+$('n').innerHTML=[3,4,5,6,7,8].map(i=>'<option>'+i+'</option>').join('');
+$('case').onchange=reset;$('reset').onclick=reset;
+$('n').onchange=()=>{signs=Array(+$('n').value).fill(2);$('case').value=-1;selected=0;partner=signs.length>=6?3:2;recalculate()};
+$('down').onclick=()=>edit(-1);$('up').onclick=()=>edit(1);
+$('ring').onclick=e=>{let b=e.target.closest('button');if(!b)return;selected=+b.dataset.j;signPanel();document.querySelectorAll('.sign').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.j===selected))};
+$('game').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.guess!=null){shown=true;guess=+b.dataset.guess;index=Math.floor(answers.length/2)}
+ else if(b.id==='again')shown=false;
+ else if(b.id==='next'||b.id==='prev')index=(index+answers.length+(b.id==='next'?1:-1))%answers.length;
+ draw();game();const next=$(b.id)||$('again');if(next)next.focus({preventScroll:true})
+};
+$('game').onchange=e=>{if(e.target.id==='partner'){partner=+e.target.value;draw();pair()}};
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelector(a.hash).open=true});
+reset();
+</script>
+</body></html>
