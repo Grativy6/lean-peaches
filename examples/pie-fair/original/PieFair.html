@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pie fair · Can you read the sales?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcf7ec;color:#392434;font:17px/1.45 system-ui,sans-serif}
+main{width:min(760px,94%);margin:4vh auto}
+header{border-block:2px solid #753455;display:flex;gap:20px;align-items:center;padding:21px 0}
+svg{flex:none;width:clamp(54px,14vw,105px)}
+h1,h2{font:700 2.9rem/1.12 Georgia,serif;margin:0;color:#632644}
+h2{font-size:1.65rem;margin-top:25px}
+p{margin:8px 0 14px}
+button,input,select{font:inherit;border:1px solid #b69b84;border-radius:6px;padding:7px 11px;color:inherit;background:#fffcf4}
+button{cursor:pointer;font-size:.9rem}
+button:hover,button[aria-pressed=true]{background:#632644;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #317163}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+#board{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 20px}
+#board label{flex:1;min-width:62px;text-align:center;font-weight:650;font-size:.85rem}
+#board input{display:block;background:#204b41;color:white;border:0;font:bold 1.5rem Georgia,serif;text-align:center;margin-top:4px;width:100%;padding:9px 2px}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;border-bottom:1px solid #d6c3a9}
+th:nth-child(odd){background:#743656;color:white}
+th:nth-child(even){background:#f1c36e;color:#382512}
+th:last-child{background:#204b41;color:white;width:19%}
+td:last-child{font-weight:bold;color:#204b41}
+#bonus{border-top:2px solid #753455;margin-top:22px}
+#news{font-weight:bold;color:#204b41}
+#rows{overflow:auto;max-height:290px}
+th{position:sticky;top:0}
+footer{font-size:.85rem;margin:24px 0;color:#624c53}
+@media(max-width:480px){body{font-size:16px}header{gap:12px}h1{font-size:2.1rem}#board label{min-width:43px}#board input{font-size:1.15rem}button{padding:6px 8px}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<circle cx="50" cy="50" r="47" fill="#f6be61" stroke="#743656" stroke-width="3"/>
+<circle cx="50" cy="50" r="37" fill="#913751"/>
+<path d="M15 39L61 85M20 20L80 80M39 15L85 61M15 61L61 15M20 80L80 20M39 85L85 39" stroke="#f6be61" stroke-width="7"/>
+<circle cx="50" cy="50" r="38" fill="none" stroke="#f6be61" stroke-width="6"/>
+</svg>
+<div><h1>The pie fair</h1>Only the neighboring pairs posted their totals. Can you work out what each stall sold?</div>
+</header>
+<h2>Read the signs</h2>
+<p>The stalls form a ring. AB means A and B together. Try a board or change any sign.</p>
+<nav aria-label="Example boards">
+<button data-v="2 2 2 2 2 2">Six twos</button>
+<button data-v="1 2 1 1 2 1">Jo’s challenge</button>
+<button data-v="2 2 2">Three twos</button>
+<button data-v="1 1 1">A mistake</button>
+</nav>
+<div id="board"></div>
+<section aria-live="polite">
+<h2 id="count"></h2>
+<p id="why"></p>
+</section>
+<div id="rows"></div>
+<section id="bonus">
+<h2>One more number for the paper</h2>
+<p><label>Publish the total for <b>A</b> and <select id="partner"></select></label></p>
+<p id="news" aria-live="polite"></p>
+</section>
+<footer>Every whole number from zero up is a possible sale. The controls allow signs from 0 to 99. Everything runs on this page, offline.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), letters="ABCDEF";
+const buttons=[...document.querySelectorAll('nav button')];
+function setBoard(button){
+  const s=button.dataset.v.split(" "), n=s.length;
+  $("board").innerHTML=s.map((v,i)=>'<label>'+letters[i]+letters[(i+1)%n]+'<input type="number" min="0" max="99" required value="'+v+'"></label>').join("");
+  $("partner").innerHTML=Array.from(letters.slice(1,n),(c,i)=>'<option value="'+(i+1)+'">'+c+'</option>').join("");
+  $("partner").value="2";
+  render();
+}
+function ledgers(s){
+  const rows=[];
+  for(let a=0;a<=s[0];a++){
+    const row=[a];
+    for(let i=0;i<s.length-1;i++) row.push(s[i]-row[i]);
+    if(row.every(x=>x>=0) && row.at(-1)+a===s.at(-1)) rows.push(row);
+  }
+  return rows;
+}
+function render(){
+  const inputs=[...$("board").querySelectorAll("input")], s=inputs.map(el=>el.valueAsNumber);
+  const ok=inputs.every(el=>el.validity.valid), rows=ok?ledgers(s):[], n=s.length;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===s.join(" ")));
+  $("count").textContent=!ok?"Check the signs":!rows.length?"Impossible board":rows.length===1?"One possible ledger":rows.length+" possible ledgers";
+  $("why").textContent=!ok?"Enter whole numbers from 0 to 99.":!rows.length?"No ledger of whole, nonnegative sales gives these signs.":rows.length>1?"Each row below fits every sign. Compare the last column.":n%2?"The alternating change returns to A with its sign reversed.":"Each color has a zero. Neither color can give up a pie at every stall.";
+  $("bonus").hidden=!rows.length;
+  if(!rows.length){$("rows").replaceChildren();return;}
+  const j=+$("partner").value, pair="A + "+letters[j];
+  const sums=rows.map(row=>row[0]+row[j]);
+  $("rows").innerHTML="<table><thead><tr>"+[...letters.slice(0,n),pair].map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map((r,i)=>"<tr>"+[...r,sums[i]].map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  $("news").textContent=rows.length===1?"The signs already reveal every sale.":new Set(sums).size===1?pair+" always gives "+sums[0]+". Publishing it leaves all "+rows.length+" ledgers possible.":pair+" gives a different answer in every row. Publishing it reveals everyone’s sales.";
+}
+buttons.forEach(b=>b.onclick=()=>setBoard(b));
+$("board").oninput=render;
+$("partner").onchange=render;
+setBoard(buttons[0]);
+</script>
+</html>

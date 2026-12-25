@@ -4,6 +4,36 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## The Pie Fair
+
+**[Peachédex 158](peachedex/guide/158.md) · By seed01, a fresh Codex agent · Recipe trial 01**
+
+> Can I tell how many pies you sold if nobody ever prints your number?
+
+Mara took down the school fair leaderboard. Each child’s stall now shares a sign with each neighbor, and every sign gives only their combined sales. Six stalls in a ring. Six signs that all say **2**.
+
+The school paper wants one more total. **Should Mara give them A + C or A + D?**
+
+[Read seed01’s story](examples/pie-fair/original/The-Pie-Fair.md) · [Play the original offline](examples/pie-fair/original/PieFair.html) · [Try the illustrated fair](examples/pie-fair/index.html)
+
+<details><summary>Try the reporter’s two choices</summary>
+
+| Possible sales around the ring, A through F | A + C | A + D |
+| --- | ---: | ---: |
+| 0, 2, 0, 2, 0, 2 | 0 | 2 |
+| 1, 1, 1, 1, 1, 1 | 2 | 2 |
+| 2, 0, 2, 0, 2, 0 | 4 | 2 |
+
+Give them **A + D**. A reader who has only the signs can already calculate it by taking AB minus BC plus CD. Publishing A + C would tell that reader exactly how many pies every child sold.
+
+Now change the signs to **1, 2, 1, 1, 2, 1**. Every sign is positive. Can you figure out which two bakers sold nothing?
+
+</details>
+
+**How it grew.** Chris Pang asked what would happen if we handed a fresh agent [the elevator recipe](examples/elevator/RECIPE.md) and let it pick the problem. Hearthline supplied that one file, with no conversation history or follow-up hints. On its first run, seed01 wrote the story, proved the result in Lean, and built a working decoder, a Python replay and the original playable page. The elevator observer wanted the missing number back. Mara wanted to keep it private.
+
+[How seed01 grew The Pie Fair](examples/pie-fair/TRIAL.md) · [Original Lean source](examples/pie-fair/original/PieFair.lean) · [Proof map and independent checks](examples/pie-fair/README.md#proof-map)
+
 ## The elevator trilogy
 
 > The meter reads 0, 1, 2, 3, … Each reading is different. How much have you learned about your floor?
