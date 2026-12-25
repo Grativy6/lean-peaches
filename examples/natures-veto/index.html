@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nature’s Veto · A deadline without a referee</title>
+<style>
+:root{color-scheme:dark;--night:#101e24;--slate:#182e35;--line:#3a5358;--pale:#bacfce;--ink:#f8f1e1;--copper:#ffc693;--green:#88e3c1;--red:#ffab9e;--blue:#abd8f3;--ser:Georgia,"Times New Roman",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#234544 0,transparent 680px),var(--night);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(92%,1100px);margin:auto;padding:20px 0 48px}
+header,footer,.flex,.brand,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 31px/1.1 var(--ser);letter-spacing:-.025em}
+h1{font-size:clamp(42px,6vw,74px);letter-spacing:-.045em}
+h1 i,.copper{color:var(--copper)}
+header,footer,.small,.brand,.label,.letter,.count{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--pale)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand,.label{color:var(--copper)}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;margin:20px 0}
+.lead{font-size:clamp(16px,1.7vw,19px);line-height:1.45;color:#cee0dc;margin-top:10px;max-width:730px}
+#clock{width:clamp(120px,13vw,165px)}
+button,input{cursor:pointer;touch-action:manipulation}
+button{font:600 15px/1.35 system-ui,sans-serif;color:inherit;background:#1e393f;border:1px solid #506d73;border-radius:9px;padding:11px 13px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:auto}
+button:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 16px}
+#presets button{text-align:left}
+#presets button small{display:block;font:13px/1.4 var(--mono);margin-top:3px;letter-spacing:.02em;color:var(--pale)}
+#presets button[aria-pressed=true]{color:#282419;background:var(--copper);border-color:var(--copper)}
+#presets button[aria-pressed=true] small{color:#543a25}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:16px}
+.panel{border-radius:16px;border:1px solid var(--line);background:#162c32f5;min-width:0;padding:clamp(18px,2.2vw,28px)}
+p{color:var(--pale)}
+.label{display:block;margin-bottom:10px}
+#seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin:10px 0}
+#seats button{padding:10px 0 13px;background:#11242a;display:grid;justify-items:center;gap:2px;border-color:#51676c}
+#seats button:hover{border-color:currentColor}
+#seats .y{background:#173b37;border-color:#387464}
+#seats .n{background:#482d2d;border-color:#965d56}
+.letter{font-size:13px}
+.symbol{font:34px/1 var(--ser);margin:4px 0}
+.y,.yes{color:var(--green)}
+.n,.no{color:var(--red)}
+.m{color:var(--blue)}
+.hint,.mini{font-size:14px;line-height:1.5}
+.controls{display:grid;gap:7px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+.controls label{display:grid;grid-template-columns:minmax(152px,1fr) 1fr 2ch;align-items:center;gap:10px;font-size:15px}
+input{width:100%;margin:0;min-width:32px;height:32px;accent-color:var(--copper)}
+output{font:600 19px var(--mono);color:var(--copper);text-align:right}
+.verdict{background:linear-gradient(120deg,#203c40,#172c32)}
+#answer{font-size:clamp(30px,3.1vw,39px);margin:4px 0 12px}
+#costs{margin:16px 0;display:grid;gap:8px}
+.cost{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;border-top:1px solid #425d5d;padding-top:8px}
+.cost b{font-size:15px}
+.cost span{font:600 13px/1.5 var(--mono)}
+.cost p{grid-column:1/-1;margin-top:-4px}
+.wide{margin-top:16px}
+.wide h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+#possibilities{max-width:790px;color:#d5e3dd}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.assignment{border:1px solid #425c60;background:#10252b;border-radius:10px;padding:13px}
+.assignment p{font-size:14px}
+.pattern{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.pattern span{display:grid;justify-items:center;min-width:36px;border:1px solid #435d62;background:#1d373c;font:600 16px/1.4 var(--mono);border-radius:5px;padding:3px 6px}
+.pattern .ref{color:var(--copper)}
+.pattern .late{color:var(--blue)}
+.pattern small{font:12px/1.5 var(--mono);color:var(--pale)}
+#key{margin-top:14px;display:flex;gap:12px 22px;flex-wrap:wrap}
+#key strong{font-family:var(--mono)}
+.pager{justify-content:flex-start}
+[hidden]{display:none!important}
+#page{font:14px/1.3 var(--mono)}
+#bounds{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.bound{border-top:1px solid var(--line);padding-top:16px}
+.bound button{margin-top:13px;font:600 14px/1.3 var(--mono);color:var(--copper)}
+.bound h3{font-size:24px;margin-bottom:10px}
+.formula{margin-bottom:6px;font:600 16px/1.5 var(--mono)}
+#facts{color:var(--ink);max-width:900px}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:16px}
+@media(max-width:910px){.grid{grid-template-columns:1fr}#cards{grid-template-columns:repeat(2,1fr)}#presets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:610px){.intro{display:block}#clock{display:none}#bounds{grid-template-columns:1fr}header,footer{align-items:flex-start;flex-direction:column;gap:6px}.controls label{font-size:14px;grid-template-columns:138px 1fr 2ch;gap:7px}#seats{grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:5px}#seats button{font-size:13px}.symbol{font-size:27px}#cards{grid-template-columns:1fr}#presets button{font-size:14px;padding:10px 9px}#presets button small{font-size:12px}.verdict{background:#1e383c}#page{font-size:13px}.pager{gap:9px}.pager button{padding:9px;font-size:14px}}
+@media(max-width:355px){main{width:94%}.panel{padding:14px}.controls label{grid-template-columns:130px 1fr 2ch}#seats{grid-template-columns:repeat(auto-fit,minmax(43px,1fr))}#presets{gap:6px}#presets button{font-size:13px;padding:9px 7px}.cost{grid-template-columns:1fr;gap:5px}}
+
+#range{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:7px;margin:16px 0}
+#range button{background:#12252b;padding:12px 5px 10px;display:grid;justify-items:center;gap:6px}
+#range button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--copper)}
+#range strong{font:25px/1 var(--ser)}
+#range small{font:12px/1.4 var(--mono)}
+#range button:disabled{opacity:.75;color:var(--pale)}
+#turn p, #referee p{max-width:850px;margin:9px 0 13px}
+#turn #sample{color:var(--copper);padding:8px 13px;font-size:14px}
+#referee summary{padding:14px 0;font-weight:600;cursor:pointer;color:var(--copper)}
+#referee details{border-top:1px solid var(--line)}
+#referee pre{margin:0 0 16px;padding:14px;overflow:auto;background:#0d2024;max-height:430px;font:14px/1.55 var(--mono);border-radius:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path d="M17 12Q6 6 3 18Q2 28 18 34Q33 28 33 17Q31 6 17 12" fill="#f6ad83"/><path d="M18 12Q18 1 31 3Q29 12 18 12" fill="#90d6b4"/><path d="M14 10Q24 17 18 30M18 12Q17 6 13 4" fill="none" stroke="#8f4b38" stroke-width="2"/></svg>
+Lean Peaches · Council II
+</div>
+<span>A deadline without a referee</span>
+</header>
+<div class="intro">
+<div><h1>Nature’s <i>Veto</i></h1>
+<p class="lead">The clock strikes twelve. Two votes are in. Three seats are silent. Can you settle the release decision without knowing why a single one of them went quiet?</p></div>
+<svg id="clock" viewBox="0 0 170 170" aria-hidden="true">
+<g fill="none" stroke="#eeb987" transform="translate(85 85)">
+<circle r="75" stroke-opacity=".55"/><circle r="70" stroke-width="2"/><circle r="63" stroke-width="4" stroke-dasharray="1.6 4.997"/>
+<g id="ticks"></g>
+<path d="M-3 -46L0 -54 3 -46 0 9Z" fill="#edb383"/><path d="M0 -59V13" stroke="#fff3cc" stroke-width="1.7"/>
+<circle r="4" fill="#ffdda3"/>
+<path d="M-27 22 Q0 46 27 22" stroke-opacity=".6"/>
+<path d="M22 -30L24 -25 29 -23 24 -21 22 -16 20 -21 15 -23 20 -25Z" fill="#ffcf96"/>
+<circle cx="33" cy="1" r="1"/><circle cx="-31" cy="-8" r="1"/>
+</g></svg>
+</div>
+<noscript>Enable JavaScript to try the council offline.</noscript>
+<nav id="presets" aria-label="Try a council"></nav>
+<div class="grid">
+<section class="panel" aria-labelledby="boardTitle">
+<div class="flex"><h2 class="label" id="boardTitle">At the deadline</h2><span class="count" id="tally"></span></div>
+<div id="seats" role="group" aria-label="Votes in seat order"></div>
+<p class="hint">Tap a seat to cycle through yes, no and missing.</p>
+<div class="controls">
+<label>Seats · n <input type="range" id="n" min="1" max="9"><output for="n" id="nv"></output></label>
+<label>Fault limit · k <input type="range" id="k" min="0" max="9"><output for="k" id="kv"></output></label>
+<label>Delay limit · s <input type="range" id="s" min="0" max="9"><output for="s" id="sv"></output></label>
+</div>
+<p class="hint">Each lie or refusal costs one fault. An honest late vote uses a separate allowance. Everyone else votes correctly and on time. The officer sees a reliable record at the cutoff.</p>
+</section>
+<section class="panel verdict" aria-labelledby="verdictTitle" aria-live="polite" aria-atomic="true">
+<div class="label" id="verdictTitle">This record</div>
+<h2 id="answer"></h2>
+<p id="reason"></p>
+<div id="costs"></div>
+<p class="hint" id="reading"></p>
+</section>
+</div>
+<section class="panel wide" aria-labelledby="hiddenTitle">
+<div class="label">Behind the blanks</div>
+<h2 id="hiddenTitle">Which seats refused?</h2>
+<p id="possibilities"></p>
+<div class="mini" id="key"><span><strong class="copper">R</strong> &nbsp;Refused</span><span><strong class="m">L</strong> &nbsp;Late</span><span>Each card shows one possible assignment to the missing seats.</span></div>
+<div id="cards"></div>
+<div class="pager" id="pager"><button id="prev">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button></div>
+</section>
+<section class="panel wide" aria-labelledby="guaranteeTitle">
+<div class="label">The two guarantees</div>
+<h2 id="guaranteeTitle">How much can a rule promise?</h2>
+<p id="facts"></p>
+<div id="bounds"></div>
+<p class="hint">The formulas assume a common record and a known upper bound on delays. A fixed clock alone puts no limit on how many honest replies can still be in transit. To allow every honest seat to be late, set <i>s</i> equal to <i>n</i>.</p>
+</section>
+
+<section id="turn" class="panel wide">
+<div class="label">A change of direction</div>
+<h2>When does another blank help?</h2>
+<p>Compare all records with a given number of blanks. Until the delay allowance runs out, a missing reply costs a vote. After that, each new blank also removes one potential liar. That second effect wins.</p>
+<button id="sample">Try five seats, two faults, one delay</button>
+<div id="range" aria-label="Guarantee by number of missing votes" role="group"></div>
+<p class="hint" id="readRange"></p>
+<p class="hint">Each tile shows how many votes are missing. <b class="yes">Decided</b> means every feasible board with that many blanks has an answer. <b class="copper">Can tie</b> means at least one board fits both truths. Try a tile to load a board with the closest possible split among replies. Empty classes lie outside the budgets.</p>
+</section>
+<section id="referee" class="panel wide">
+<div class="label">Under the hood</div>
+<h2>What if a referee knew everything about the blanks?</h2>
+<p>Try <b>The fourth chair</b>. A verified refusal settles that vote. A late answer leaves both outcomes possible. The true labels can help on an individual record.</p>
+<p>For a guarantee across all records, give the missing seats every possible benefit of the doubt. Assign as many delays as the rules allow. Every truth that fits the public board still fits that one assignment. Even a referee who sees it in full has to contend with both worlds whenever the public board is ambiguous.</p>
+<p class="hint">The proofs below use Lean 4.37.0-rc1 with Std. The two checkers accepted the same export of all 46 named theorems. The experiment and finite tests illustrate the proof.</p>
+<details><summary>Read the Lean proof</summary><pre tabindex="0" id="fileNaturesVeto">import Std
+
+/-!
+# Nature&#x27;s Veto · A deadline without a referee
+Christopher D. Pang with Hearthline
+
+An officer has a faithful snapshot of one named seat per authority.
+A timely accurate answer states the common truth bit. At most k seats can
+lie or refuse, together. Up to s additional accurate votes can be late.
+Below, &quot;refused&quot; denotes a missing seat charged to the fault budget.
+An authority&#x27;s motive is never observed or required.
+
+The officer sees only yes, no, or missing. A better informed observer
+can also distinguish every refusal from every late answer. We compare
+these observers on actual records and on worst-case guarantees.
+
+Standalone Lean 4 with Std. The lists preserve the order of identities.
+-/
+
+namespace Deadline
+
+inductive Mark where
+  | vote (value : Bool)
+  | refused
+  | late
+  deriving Repr, DecidableEq
+
+open Mark
+
+abbrev History := List Mark
+abbrev Board := List (Option Bool)
+
+def erase : History → Board
+  | [] =&gt; []
+  | vote b :: t =&gt; some b :: erase t
+  | refused :: t =&gt; none :: erase t
+  | late :: t =&gt; none :: erase t
+
+def votes (b : Bool) (v : Board) := v.count (some b)
+def missing (v : Board) := v.count none
+
+/-- To explain b, only the observed votes against it and the actual refusals
+    must be charged to k. A faulty voter who happens to agree costs nothing
+    in this minimum explanation. -/
+def Valid (b : Bool) (k s : Nat) (h : History) : Prop :=
+  h.count (vote (!b)) + h.count refused ≤ k ∧ h.count late ≤ s
+
+def Fits (b : Bool) (k s : Nat) (v : Board) : Prop :=
+  ∃ h, erase h = v ∧ Valid b k s h
+
+def Feasible (k s : Nat) (v : Board) : Prop := ∃ b, Fits b k s v
+
+def Ambiguous (k s : Nat) (v : Board) : Prop := Fits true k s v ∧ Fits false k s v
+
+/-- A definite verdict requires a possible history. Contradictory evidence
+    does not certify either answer. -/
+def Forced (b : Bool) (k s : Nat) (v : Board) : Prop :=
+  Fits b k s v ∧ ¬ Fits (!b) k s v
+
+theorem tally (v : Board) : votes true v + votes false v + missing v = v.length := by
+  unfold votes missing
+  induction v with
+  | nil =&gt; rfl
+  | cons x v ih =&gt; rcases x with _ | (_ | _) &lt;;&gt; simp &lt;;&gt; omega
+
+theorem erase_votes (h : History) (b : Bool) :
+    votes b (erase h) = h.count (vote b) := by
+  unfold votes
+  induction h with
+  | nil =&gt; rfl
+  | cons x t ih =&gt; rcases x with (_ | _) | _ | _ &lt;;&gt; cases b &lt;;&gt; simp [erase, ih]
+
+theorem erase_missing (h : History) :
+    missing (erase h) = h.count refused + h.count late := by
+  unfold missing
+  induction h with
+  | nil =&gt; rfl
+  | cons x t ih =&gt; cases x &lt;;&gt; simp [erase] &lt;;&gt; omega
+
+/-- A hypothetical completion, in seat order. Mark the first r missing
+    names as refusals. No claim is made about what they actually did. -/
+def fill : Nat → Board → History
+  | _, [] =&gt; []
+  | r, some b :: t =&gt; vote b :: fill r t
+  | 0, none :: t =&gt; late :: fill 0 t
+  | r+1, none :: t =&gt; refused :: fill r t
+
+@[simp] theorem erase_fill (r : Nat) (v : Board) : erase (fill r v) = v := by
+  induction v generalizing r with
+  | nil =&gt; rfl
+  | cons x v ih =&gt; cases x &lt;;&gt; cases r &lt;;&gt; simp [fill, erase, ih]
+
+theorem fill_refusals (r : Nat) (v : Board) (hr : r ≤ missing v) :
+    (fill r v).count refused = r := by
+  induction v generalizing r with
+  | nil =&gt; simp [missing] at hr; simp [fill, hr]
+  | cons x v ih =&gt;
+    cases x with
+    | some b =&gt; simp [fill, ih r (by simpa [missing] using hr)]
+    | none =&gt;
+      cases r with
+      | zero =&gt; simp [fill, ih 0 (Nat.zero_le _)]
+      | succ r =&gt; simp [fill, ih r (by simpa [missing] using hr)]
+
+theorem valid_counts (b : Bool) (k s : Nat) (h : History) :
+    Valid b k s h ↔ votes (!b) (erase h) + h.count refused ≤ k ∧
+      missing (erase h) ≤ s + h.count refused := by
+  rw [Valid, erase_votes, erase_missing]
+  omega
+
+/-- The entire interval of possible refusal counts, including endpoints. -/
+theorem count_iff (b : Bool) (k s r : Nat) (v : Board) :
+    (∃ h, erase h = v ∧ Valid b k s h ∧ h.count refused = r) ↔
+      missing v - s ≤ r ∧ r ≤ missing v ∧ votes (!b) v + r ≤ k := by
+  constructor
+  · rintro ⟨h, rfl, ok, rfl⟩
+    rw [valid_counts] at ok
+    have eq := erase_missing h
+    omega
+  · rintro ⟨lo, hi, bound⟩
+    refine ⟨fill r v, erase_fill .., ?_, fill_refusals r v hi⟩
+    rw [valid_counts, erase_fill, fill_refusals r v hi]
+    omega
+
+/-- Natural subtraction truncates at zero. This charges only those
+    absences which could not all have been honest delays. -/
+theorem fits_iff (b : Bool) (k s : Nat) (v : Board) :
+    Fits b k s v ↔ votes (!b) v + (missing v - s) ≤ k := by
+  constructor
+  · rintro ⟨h, rfl, ok⟩
+    rw [valid_counts] at ok
+    omega
+  · intro q
+    obtain ⟨h, eq, ok, _⟩ := (count_iff b k s (missing v - s) v).mpr (by omega)
+    exact ⟨h, eq, ok⟩
+
+theorem forced_iff (b : Bool) (k s : Nat) (v : Board) :
+    Forced b k s v ↔ votes (!b) v + (missing v - s) ≤ k ∧
+      k &lt; votes b v + (missing v - s) := by
+  rw [Forced, fits_iff, fits_iff, Bool.not_not]
+  omega
+
+theorem ambiguous_iff (k s : Nat) (v : Board) :
+    Ambiguous k s v ↔ max (votes true v) (votes false v) + (missing v - s) ≤ k := by
+  simp only [Ambiguous, fits_iff, Bool.not_true, Bool.not_false]
+  omega
+
+/-! ## A single completion that works in both worlds -/
+
+/-- Label as many absences late as permitted. The resulting history is
+    computed from public information alone, before a truth is proposed. -/
+def generous (s : Nat) (v : Board) := fill (missing v - s) v
+
+theorem generous_iff (b : Bool) (k s : Nat) (v : Board) :
+    Valid b k s (generous s v) ↔ Fits b k s v := by
+  rw [valid_counts, generous, erase_fill, fill_refusals _ _ (Nat.sub_le ..), fits_iff]
+  omega
+
+theorem shared_history_iff (k s : Nat) (v : Board) :
+    Ambiguous k s v ↔ ∃ h, erase h = v ∧ Valid true k s h ∧ Valid false k s h := by
+  constructor
+  · rintro ⟨hy, hn⟩
+    exact ⟨generous s v, erase_fill .., (generous_iff ..).mpr hy, (generous_iff ..).mpr hn⟩
+  · rintro ⟨h, eq, hy, hn⟩
+    exact ⟨⟨h, eq, hy⟩, ⟨h, eq, hn⟩⟩
+
+/-- A scope is any restriction stated in terms of visible records.
+    The full observer sees the actual refusal and delay labels. -/
+def Informed (scope : Board → Prop) (k s : Nat) (f : History → Bool) : Prop :=
+  ∀ h, scope (erase h) → ∀ b, Valid b k s h → f h = b
+
+def Correct (scope : Board → Prop) (k s : Nat) (f : Board → Bool) : Prop :=
+  ∀ v, scope v → ∀ b, Fits b k s v → f v = b
+
+/-- Any full-information rule guaranteed on a visible scope can be run
+    on the generous hypothetical history to obtain a label-free rule. -/
+theorem remove_referee {scope : Board → Prop} {k s : Nat} {f : History → Bool}
+    (ok : Informed scope k s f) : Correct scope k s (fun v =&gt; f (generous s v)) := by
+  intro v hv b hb
+  exact ok (generous s v) (by simpa only [generous, erase_fill] using hv)
+    b ((generous_iff ..).mpr hb)
+
+theorem labels_cost_zero (scope : Board → Prop) (k s : Nat) :
+    (∃ f, Informed scope k s f) ↔ ∃ g, Correct scope k s g := by
+  constructor
+  · rintro ⟨_, ok⟩
+    exact ⟨_, remove_referee ok⟩
+  · rintro ⟨g, ok⟩
+    exact ⟨fun h =&gt; g (erase h), fun h hh b hb =&gt; ok _ hh b ⟨h, rfl, hb⟩⟩
+
+/-- Release only if safe is possible and unsafe is excluded. On an
+    impossible board the Boolean output is false by convention. -/
+def cautious (k s : Nat) (v : Board) : Bool :=
+  decide (votes false v + (missing v - s) ≤ k ∧ k &lt; votes true v + (missing v - s))
+
+theorem cautious_iff (k s : Nat) (v : Board) :
+    cautious k s v = true ↔ Forced true k s v := by
+  rw [cautious, decide_eq_true_eq, forced_iff]
+  rfl
+
+/-- Any rule that never releases an unsafe model releases only where
+    this rule also releases, on records that can actually occur. -/
+theorem cautious_maximal (k s : Nat) (f : Board → Bool)
+    (sound : ∀ v, Fits false k s v → f v = false) (v : Board)
+    (hv : Feasible k s v) (yes : f v = true) : cautious k s v = true := by
+  have hu : ¬ Fits false k s v := fun h =&gt; Bool.noConfusion (yes.symm.trans (sound v h))
+  apply (cautious_iff ..).mpr
+  obtain ⟨b, hb⟩ := hv
+  cases b
+  · exact (hu hb).elim
+  · exact ⟨hb, hu⟩
+
+theorem possible_rule_iff (scope : Board → Prop) (k s : Nat) :
+    (∃ g, Correct scope k s g) ↔ ∀ v, scope v → ¬ Ambiguous k s v := by
+  constructor
+  · rintro ⟨g, ok⟩ v hv ⟨hy, hn⟩
+    exact Bool.noConfusion ((ok v hv true hy).symm.trans (ok v hv false hn))
+  · intro noTie
+    refine ⟨cautious k s, ?_⟩
+    intro v hv b hb
+    cases b
+    · apply Bool.eq_false_iff.mpr
+      intro h
+      exact ((cautious_iff ..).mp h).2 hb
+    · exact (cautious_iff ..).mpr ⟨hb, fun hn =&gt; noTie v hv ⟨hb, hn⟩⟩
+
+/-- The same strict majority rule works on every solvable scope and
+    needs no budget parameters. Only timely votes enter this count. -/
+def majority (v : Board) : Bool := decide (votes false v &lt; votes true v)
+
+theorem majority_iff (scope : Board → Prop) (k s : Nat) :
+    Correct scope k s majority ↔ ∃ g, Correct scope k s g := by
+  refine ⟨fun h =&gt; ⟨_, h⟩, ?_⟩
+  intro works v hv b hb
+  have nt := (possible_rule_iff ..).mp works v hv
+  rw [ambiguous_iff] at nt
+  rw [fits_iff] at hb
+  cases b &lt;;&gt; simp only [Bool.not_true, Bool.not_false, majority,
+    decide_eq_true_eq, decide_eq_false_iff_not] at * &lt;;&gt; omega
+
+/-! ## Exactly w absences, then every possible number -/
+
+def seats (n : Nat) (v : Board) := v.length = n
+def slice (n w : Nat) (v : Board) := v.length = n ∧ missing v = w
+
+def panel (y z w : Nat) : Board :=
+  List.replicate y (some true) ++ List.replicate z (some false) ++ List.replicate w none
+
+theorem panel_tallies (y z w : Nat) :
+    votes true (panel y z w) = y ∧ votes false (panel y z w) = z ∧
+    missing (panel y z w) = w ∧ (panel y z w).length = y + z + w := by
+  simp [panel, votes, missing, List.count_replicate, Nat.add_assoc]
+
+/-- An empty class is never evidence that a policy succeeded. -/
+theorem slice_nonempty_iff (n k s w : Nat) :
+    (∃ v, slice n w v ∧ Feasible k s v) ↔ w ≤ n ∧ w ≤ k + s := by
+  constructor
+  · rintro ⟨v, ⟨len, count⟩, b, hv⟩
+    have t := tally v
+    rw [fits_iff] at hv
+    omega
+  · intro h
+    obtain ⟨_, z, hw, hn⟩ := panel_tallies (n-w) 0 w
+    refine ⟨panel (n-w) 0 w, ⟨by omega, hw⟩, true, ?_⟩
+    rw [fits_iff, Bool.not_true]
+    omega
+
+/-- At the boundary, split the timely replies as evenly as possible. -/
+theorem slice_collision_iff (n k s w : Nat) :
+    (∃ v, slice n w v ∧ Ambiguous k s v) ↔
+      w ≤ n ∧ n - w + 2 * (w - s) ≤ 2*k := by
+  constructor
+  · rintro ⟨v, ⟨len, count⟩, hv⟩
+    have t := tally v
+    rw [ambiguous_iff] at hv
+    omega
+  · intro h
+    let y := (n-w)/2
+    let z := n-w-y
+    obtain ⟨hy, hz, hw, hn⟩ := panel_tallies y z w
+    refine ⟨panel y z w, ⟨by omega, hw⟩, ?_⟩
+    rw [ambiguous_iff, hy, hz, hw]
+    omega
+
+theorem fixed_missing_iff (n k s w : Nat) (hw : w ≤ n) :
+    (∃ g, Correct (slice n w) k s g) ↔ 2*k &lt; n - w + 2 * (w - s) := by
+  rw [possible_rule_iff]
+  constructor
+  · intro good
+    apply Nat.lt_of_not_ge
+    intro bad
+    obtain ⟨v, hv, amb⟩ := (slice_collision_iff ..).mpr ⟨hw, bad⟩
+    exact good v hv amb
+  · intro gap v hv amb
+    have eq := (slice_collision_iff ..).mp ⟨v, hv, amb⟩
+    omega
+
+/-- For fixed n,k,s the guarantee is weakest at w = s when s ≤ n.
+    Each step away from s in either direction improves the margin by one. -/
+theorem distance_iff (n k s w : Nat) (hw : w ≤ n) :
+    (∃ g, Correct (slice n w) k s g) ↔ 2*k+s &lt; n + ((w-s) + (s-w)) := by
+  rw [fixed_missing_iff n k s w hw]
+  omega
+
+/-- Every possible number of absences. The lower bound only needs the
+    one class with min(n,s) absences. -/
+theorem deadline_iff (n k s : Nat) :
+    (∃ g, Correct (seats n) k s g) ↔ 2*k + s &lt; n := by
+  constructor
+  · rintro ⟨g, ok⟩
+    have bound := (fixed_missing_iff n k s (min n s) (Nat.min_le_left ..)).mp
+      ⟨g, fun v hv =&gt; ok v hv.1⟩
+    omega
+  · intro gap
+    rw [possible_rule_iff]
+    intro v hv amb
+    have eq := (slice_collision_iff n k s (missing v)).mp ⟨v, ⟨hv, rfl⟩, amb⟩
+    omega
+
+/-- At the universal bound a simple yes threshold attains the guarantee. -/
+def enoughYes (k : Nat) (v : Board) := decide (k &lt; votes true v)
+
+theorem enough_yes_iff (n k s : Nat) :
+    Correct (seats n) k s (enoughYes k) ↔ 2*k + s &lt; n := by
+  refine ⟨fun ok =&gt; (deadline_iff ..).mp ⟨_, ok⟩, ?_⟩
+  intro gap v len b hb
+  have sum := tally v
+  unfold seats at len
+  rw [fits_iff] at hb
+  cases b &lt;;&gt; simp only [Bool.not_false, Bool.not_true, enoughYes,
+    decide_eq_true_eq, decide_eq_false_iff_not] at * &lt;;&gt; omega
+
+/-- Even an infallible referee cannot lower the worst-case threshold. -/
+theorem referee_iff (n k s : Nat) :
+    (∃ f, Informed (seats n) k s f) ↔ 2*k + s &lt; n := by
+  rw [labels_cost_zero, deadline_iff]
+
+/-- A single board shows why a clock without a delivery bound is insufficient. -/
+theorem all_late (n k s : Nat) (hs : n ≤ s) :
+    ∀ b, Valid b k s (List.replicate n late) := by
+  intro b
+  simp [Valid, List.count_replicate, hs]
+
+theorem no_delay_bound (n k : Nat) :
+    ¬ ∃ g, ∀ s, Correct (seats n) k s g := by
+  rintro ⟨g, ok⟩
+  have bad := (deadline_iff n k n).mp ⟨g, ok n⟩
+  omega
+
+/-! ## When do the actual labels help on one record? -/
+
+/-- Could some truthful report of the missing labels resolve a tie?
+    To matter, the extra refusals must rule out the minority&#x27;s world
+    while leaving the majority&#x27;s world possible. -/
+def CanResolve (k s : Nat) (v : Board) : Prop :=
+  ∃ h b, erase h = v ∧ Valid b k s h ∧ ¬ Valid (!b) k s h
+
+theorem resolve_iff (k s : Nat) (v : Board) (amb : Ambiguous k s v) :
+    CanResolve k s v ↔ votes true v ≠ votes false v ∧
+      k &lt; max (votes true v) (votes false v) + missing v := by
+  rw [ambiguous_iff] at amb
+  constructor
+  · rintro ⟨h, b, rfl, one, other⟩
+    rw [valid_counts] at one other
+    have hw := erase_missing h
+    cases b &lt;;&gt; simp only [Bool.not_true, Bool.not_false] at * &lt;;&gt; omega
+  · intro q
+    let r := k - max (votes true v) (votes false v) + 1
+    by_cases p : votes false v &lt; votes true v
+    · obtain ⟨h, eq, ok, hr⟩ := (count_iff true k s r v).mpr (by rw [Bool.not_true]; omega)
+      refine ⟨h, true, eq, ok, ?_⟩
+      rw [valid_counts, eq, hr, Bool.not_not]
+      omega
+    · obtain ⟨h, eq, ok, hr⟩ := (count_iff false k s r v).mpr (by rw [Bool.not_false]; omega)
+      refine ⟨h, false, eq, ok, ?_⟩
+      rw [valid_counts, eq, hr, Bool.not_not]
+      omega
+
+/-- On feasible histories one trusted bit about the refusal count suffices
+    to recover everything the full labels tell us about the truth. -/
+def decisive (k : Nat) (h : History) : Bool :=
+  decide (k &lt; max (votes true (erase h)) (votes false (erase h)) + h.count refused)
+
+theorem one_bit_iff (k s : Nat) (h : History) (ok : ∃ b, Valid b k s h) (b : Bool) :
+    Valid b k s h ↔ decisive k h = false ∨ majority (erase h) = b := by
+  obtain ⟨c, hc⟩ := ok
+  rw [valid_counts] at hc ⊢
+  cases b &lt;;&gt; cases c &lt;;&gt;
+    simp only [decisive, majority, Bool.not_true, Bool.not_false, decide_eq_true_eq,
+      decide_eq_false_iff_not] at * &lt;;&gt; omega
+
+/-! ## Can an individual blank be identified?
+
+Write the record as left ++ [none] ++ right. The marked location is a
+particular named seat. The rest of the record is kept fixed throughout.
+-/
+
+def CanBe (b : Bool) (k s : Nat) (left right : Board) (m : Mark) : Prop :=
+  ∃ l r : History, erase l = left ∧ erase r = right ∧ Valid b k s (l ++ m :: r)
+
+theorem split_history (h : History) (left right : Board)
+    (e : erase h = left ++ right) :
+    ∃ l r : History, erase l = left ∧ erase r = right ∧ h = l ++ r := by
+  induction left generalizing h with
+  | nil =&gt; exact ⟨[], h, rfl, e, rfl⟩
+  | cons a left ih =&gt;
+    cases h with
+    | nil =&gt; simp [erase] at e
+    | cons m t =&gt;
+      have tail : erase t = left ++ right := by
+        cases m &lt;;&gt; simp [erase] at e &lt;;&gt; exact e.2
+      obtain ⟨l, r, el, er, eq⟩ := ih t tail
+      refine ⟨m :: l, r, ?_, er, by rw [eq]; rfl⟩
+      cases m &lt;;&gt; simp [erase, el] at e ⊢ &lt;;&gt; exact e.1
+
+theorem erase_append (l r : History) : erase (l ++ r) = erase l ++ erase r := by
+  induction l with
+  | nil =&gt; rfl
+  | cons m l ih =&gt; cases m &lt;;&gt; simp [erase, ih]
+
+theorem seat_late_iff (b : Bool) (k s : Nat) (left right : Board) :
+    CanBe b k s left right late ↔ 0 &lt; s ∧ Fits b k (s-1) (left ++ right) := by
+  constructor
+  · rintro ⟨l, r, rfl, rfl, hv⟩
+    simp [Valid] at hv
+    exact ⟨by omega, l ++ r, erase_append .., by simp [Valid]; omega⟩
+  · rintro ⟨hs, h, e, hv⟩
+    obtain ⟨l, r, el, er, rfl⟩ := split_history h left right e
+    refine ⟨l, r, el, er, ?_⟩
+    simp [Valid] at hv ⊢
+    omega
+
+theorem seat_refused_iff (b : Bool) (k s : Nat) (left right : Board) :
+    CanBe b k s left right refused ↔ 0 &lt; k ∧ Fits b (k-1) s (left ++ right) := by
+  constructor
+  · rintro ⟨l, r, rfl, rfl, hv⟩
+    simp [Valid] at hv
+    exact ⟨by omega, l ++ r, erase_append .., by simp [Valid]; omega⟩
+  · rintro ⟨hk, h, e, hv⟩
+    obtain ⟨l, r, el, er, rfl⟩ := split_history h left right e
+    refine ⟨l, r, el, er, ?_⟩
+    simp [Valid] at hv ⊢
+    omega
+
+/-- On a feasible hypothesis the criterion is independent of which
+    particular missing seat we point at. Each could have either cause. -/
+theorem unresolved_seat_iff (b : Bool) (k s : Nat) (left right : Board)
+    (ok : Fits b k s (left ++ none :: right)) :
+    CanBe b k s left right late ∧ CanBe b k s left right refused ↔
+      0 &lt; s ∧ votes (!b) (left ++ none :: right) &lt; k := by
+  rw [seat_late_iff, seat_refused_iff, fits_iff, fits_iff]
+  rw [fits_iff] at ok
+  simp [votes, missing] at ok ⊢
+  omega
+
+
+def CountVaries (b : Bool) (k s : Nat) (v : Board) : Prop :=
+  ∃ h₁ h₂, erase h₁ = v ∧ erase h₂ = v ∧ Valid b k s h₁ ∧ Valid b k s h₂ ∧
+    h₁.count refused &lt; h₂.count refused
+
+theorem count_varies_iff (b : Bool) (k s : Nat) (v : Board) :
+    CountVaries b k s v ↔ 0 &lt; missing v ∧ 0 &lt; s ∧
+      votes (!b) v + (missing v - s) &lt; k := by
+  constructor
+  · rintro ⟨h₁, h₂, e₁, e₂, ok₁, ok₂, lt⟩
+    have low := (count_iff b k s (h₁.count refused) v).mp ⟨h₁, e₁, ok₁, rfl⟩
+    have high := (count_iff b k s (h₂.count refused) v).mp ⟨h₂, e₂, ok₂, rfl⟩
+    omega
+  · intro gap
+    let f := missing v - s
+    obtain ⟨h₁, e₁, ok₁, c₁⟩ := (count_iff b k s f v).mpr (by omega)
+    obtain ⟨h₂, e₂, ok₂, c₂⟩ := (count_iff b k s (f+1) v).mpr (by omega)
+    exact ⟨h₁, h₂, e₁, e₂, ok₁, ok₂, by omega⟩
+
+def EveryBlankOpen (b : Bool) (k s : Nat) (v : Board) : Prop :=
+  ∀ left right : Board, v = left ++ none :: right →
+    CanBe b k s left right late ∧ CanBe b k s left right refused
+
+theorem varying_leaves_each_open (b : Bool) (k s : Nat) (v : Board)
+    (u : CountVaries b k s v) : EveryBlankOpen b k s v := by
+  rw [count_varies_iff] at u
+  rintro left right rfl
+  apply (unresolved_seat_iff b k s left right ((fits_iff ..).mpr (by omega))).mpr
+  omega
+
+/-- Sharp criterion for knowing the answer while even the total number
+    of refusals is unknown. Every individual blank is unresolved as well. -/
+theorem verdict_without_count_iff (b : Bool) (k s : Nat) (v : Board) :
+    Forced b k s v ∧ CountVaries b k s v ∧ EveryBlankOpen b k s v ↔
+      0 &lt; missing v ∧ 0 &lt; s ∧
+      votes (!b) v + (missing v - s) &lt; k ∧ k &lt; votes b v + (missing v - s) := by
+  have any := varying_leaves_each_open b k s v
+  rw [forced_iff, count_varies_iff] at *
+  exact ⟨fun h =&gt; by omega, fun h =&gt; ⟨by omega, by omega, any (by omega)⟩⟩
+
+/-! ## Five seats at midnight -/
+
+/-- YY??? under two faults and two delays. A decision with neither
+    the count nor the identity of the refusers available. -/
+theorem three_silent_seats :
+    Forced true 2 2 (panel 2 0 3) ∧ CountVaries true 2 2 (panel 2 0 3) ∧
+      EveryBlankOpen true 2 2 (panel 2 0 3) := by
+  rw [verdict_without_count_iff]
+  decide
+
+theorem exactly_one_or_two (r : Nat) :
+    (∃ h, erase h = panel 2 0 3 ∧ Valid true 2 2 h ∧ h.count refused = r) ↔
+    r = 1 ∨ r = 2 := by
+  rw [count_iff, Bool.not_true]
+  obtain ⟨_, z, w, _⟩ := panel_tallies 2 0 3
+  omega
+
+/-- A different run with a timely no loses the decision. Decrease the
+    allowed delays by one, and it comes back with neither name known. -/
+theorem one_more_no :
+    Ambiguous 2 2 (panel 2 1 2) ∧ Forced true 2 1 (panel 2 1 2) ∧
+    EveryBlankOpen true 2 1 (panel 2 1 2) ∧ ¬ CountVaries true 2 1 (panel 2 1 2) := by
+  have ok : Forced true 2 1 (panel 2 1 2) := by rw [forced_iff]; decide
+  refine ⟨by rw [ambiguous_iff]; decide, ok, ?_, by rw [count_varies_iff]; decide⟩
+  intro left right eq
+  have p := ok.1
+  rw [eq] at p
+  rw [unresolved_seat_iff _ _ _ _ _ p, ← eq]
+  decide
+
+/-- YYN? under k=2, s=1. Actual labels can change what we know here,
+    despite the equality of the worst-case guarantees. -/
+theorem fourth_chair :
+    Ambiguous 2 1 (panel 2 1 1) ∧ CanResolve 2 1 (panel 2 1 1) := by
+  have amb : Ambiguous 2 1 (panel 2 1 1) := by rw [ambiguous_iff]; decide
+  exact ⟨amb, (resolve_iff _ _ _ amb).mpr (by decide)⟩
+
+/-- Five seats and one possible delay. Across feasible classes with
+    zero, one, two or three absences, only one absence defeats a guarantee. -/
+theorem one_blank_is_hardest (w : Nat) (hw : w ≤ 3) :
+    (∃ g, Correct (slice 5 w) 2 1 g) ↔ w ≠ 1 := by
+  rw [fixed_missing_iff 5 2 1 w (by omega)]
+  omega
+
+/-! ## An executable enumeration for the opening experiment -/
+
+def completions : Board → List History
+  | [] =&gt; [[]]
+  | some b :: t =&gt; (completions t).map (List.cons (vote b))
+  | none :: t =&gt;
+    let cs := completions t
+    cs.map (List.cons refused) ++ cs.map (List.cons late)
+
+theorem completions_iff (h : History) (v : Board) :
+    h ∈ completions v ↔ erase h = v := by
+  induction v generalizing h with
+  | nil =&gt;
+    cases h with
+    | nil =&gt; simp [completions, erase]
+    | cons m t =&gt; cases m &lt;;&gt; simp [completions, erase]
+  | cons x v ih =&gt;
+    cases h with
+    | nil =&gt; cases x &lt;;&gt; simp [completions, erase]
+    | cons m t =&gt; cases x &lt;;&gt; cases m &lt;;&gt; simp [completions, erase, ih, and_comm] &lt;;&gt; grind
+
+def histories (b : Bool) (k s : Nat) (v : Board) : List History :=
+  (completions v).filter fun h =&gt; decide
+    (h.count (vote (!b)) + h.count refused ≤ k ∧ h.count late ≤ s)
+
+theorem histories_iff (h : History) (b : Bool) (k s : Nat) (v : Board) :
+    h ∈ histories b k s v ↔ erase h = v ∧ Valid b k s h := by
+  simp [histories, completions_iff, Valid]
+
+theorem six_explanations :
+    (histories true 2 2 (panel 2 0 3)).length = 6 ∧
+    (histories true 2 2 (panel 2 0 3)).Nodup ∧
+    histories false 2 2 (panel 2 0 3) = [] := by
+  decide
+
+end Deadline
+</pre></details>
+<details><summary>Inspect the verification record</summary><pre tabindex="0" id="fileVerification">Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+NaturesVeto.lean SHA-256 c5e236a77a252342b7af3c37d0ab8fca094fa3fb526643a633e5f78052c463ca
+Compiled and imported 1 Lean module(s) with warnings as errors.
+Checked 46 named public theorems.
+
+NaturesVeto.lean  46 named public theorems
+  60  Deadline.tally
+  66  Deadline.erase_votes
+  73  Deadline.erase_missing
+  88  Deadline.erase_fill
+  93  Deadline.fill_refusals
+ 105  Deadline.valid_counts
+ 112  Deadline.count_iff
+ 127  Deadline.fits_iff
+ 137  Deadline.forced_iff
+ 143  Deadline.ambiguous_iff
+ 154  Deadline.generous_iff
+ 159  Deadline.shared_history_iff
+ 177  Deadline.remove_referee
+ 183  Deadline.labels_cost_zero
+ 196  Deadline.cautious_iff
+ 203  Deadline.cautious_maximal
+ 213  Deadline.possible_rule_iff
+ 231  Deadline.majority_iff
+ 249  Deadline.panel_tallies
+ 255  Deadline.slice_nonempty_iff
+ 269  Deadline.slice_collision_iff
+ 285  Deadline.fixed_missing_iff
+ 300  Deadline.distance_iff
+ 307  Deadline.deadline_iff
+ 323  Deadline.enough_yes_iff
+ 334  Deadline.referee_iff
+ 339  Deadline.all_late
+ 344  Deadline.no_delay_bound
+ 358  Deadline.resolve_iff
+ 384  Deadline.one_bit_iff
+ 401  Deadline.split_history
+ 416  Deadline.erase_append
+ 421  Deadline.seat_late_iff
+ 433  Deadline.seat_refused_iff
+ 447  Deadline.unresolved_seat_iff
+ 461  Deadline.count_varies_iff
+ 479  Deadline.varying_leaves_each_open
+ 488  Deadline.verdict_without_count_iff
+ 500  Deadline.three_silent_seats
+ 506  Deadline.exactly_one_or_two
+ 515  Deadline.one_more_no
+ 528  Deadline.fourth_chair
+ 535  Deadline.one_blank_is_hardest
+ 549  Deadline.completions_iff
+ 565  Deadline.histories_iff
+ 569  Deadline.six_explanations
+
+#print axioms
+&#x27;Deadline.tally&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.erase_votes&#x27; depends on axioms: [propext]
+&#x27;Deadline.erase_missing&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.erase_fill&#x27; depends on axioms: [propext]
+&#x27;Deadline.fill_refusals&#x27; depends on axioms: [propext]
+&#x27;Deadline.valid_counts&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.count_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.fits_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.forced_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.ambiguous_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.generous_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.shared_history_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.remove_referee&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.labels_cost_zero&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.cautious_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.cautious_maximal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.possible_rule_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.majority_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.panel_tallies&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Deadline.slice_nonempty_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.slice_collision_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.fixed_missing_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.distance_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.deadline_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.enough_yes_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.referee_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.all_late&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Deadline.no_delay_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.resolve_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.one_bit_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.split_history&#x27; depends on axioms: [propext]
+&#x27;Deadline.erase_append&#x27; depends on axioms: [propext]
+&#x27;Deadline.seat_late_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.seat_refused_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.unresolved_seat_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.count_varies_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.varying_leaves_each_open&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.verdict_without_count_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.three_silent_seats&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.exactly_one_or_two&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.one_more_no&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.fourth_chair&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.one_blank_is_hardest&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.completions_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.histories_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Deadline.six_explanations&#x27; does not depend on any axioms
+Shared export SHA-256 5c150366b548f0139ac56bf87b0686ed19776fa7277707b582a94c05cb6f5273
+Lean default kernel accepts the solution
+lean4lean accepted the same export including all 46 named theorems.
+</pre></details>
+<details><summary>See the exhaustive checks through seven seats</summary><pre tabindex="0" id="fileExamples">Y = safe, N = unsafe, YN = both truths possible. R = refusal, L = late.
+YY???  k=2 s=2  6 possible labelings, refusals [1, 2], truth Y, every blank admits either cause
+YYN??  k=2 s=1  2 possible labelings, refusals [1], truth Y, every blank admits either cause
+YYN?  k=2 s=1  2 possible labelings, refusals [0, 1], truth YN, every blank admits either cause
+YYNR forces Y. YYNL allows YN. Both display YYN? at k=2, s=1.
+Exhausted n=0..7 and k,s=0..n in seat order.
+21,845 distinct labeled histories, 204 budget triples, 1,296 fixed-blank classes.
+Erased boards across budgets: 20,368 safe only, 20,368 unsafe only, 98,732 ambiguous, 47,520 impossible.
+Erasing the labels lost a definite answer in 96,350 labeled cases across budgets.
+The guarantee for every board in a class agreed with and without labels. All checks passed.
+</pre></details>
+</section>
+<footer><span>Christopher D. Pang with Hearthline</span><span>Lean PEACHES · Offline experiment</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+$('ticks').innerHTML = Array.from({length:12},(_,i)=>'<path d="M0 -65V-56" stroke-width="2" transform="rotate('+i*30+')"/>').join('');
+const presets = [
+  ['Three silent seats','YY???',2,2],['One more no','YYN??',2,2],
+  ['Allow one delay','YYN??',2,1],['The fourth chair','YYN?',2,1]
+];
+const names='ABCDEFGHI', labels={Y:'Yes',N:'No','?':'Missing'}, classes={Y:'y',N:'n','?':'m'};
+const word = (n,one,many=one+'s') => n+' '+(n===1?one:many);
+const count = (v,c) => [...v].filter(x=>x===c).length;
+let v='',k=0,s=0,page=0,rows=[],missing=[];
+const pageSize=6;
+function describe(v,k,s){
+  const y=count(v,'Y'), z=count(v,'N'), w=count(v,'?'), f=Math.max(0,w-s);
+  const safe=z+f<=k, unsafe=y+f<=k, n=v.length;
+  const entries=[];
+  for(let mask=0;mask<2**w;mask++){
+    const map=Array.from({length:w},(_,i)=>mask&(1<<i)?'R':'L');
+    const r=count(map,'R');
+    if(w-r<=s && Math.min(y,z)+r<=k) entries.push({map,r,good:z+r<=k,bad:y+r<=k});
+  }
+  entries.sort((a,b)=>a.r-b.r);
+  return {n,y,z,w,f,safe,unsafe,entries,fixed:n-w+2*f>2*k,all:n>2*k+s};
+}
+function showPage(){
+  const pages=Math.ceil(rows.length/pageSize);
+  $('cards').innerHTML=rows.slice(page*pageSize,(page+1)*pageSize).map(({map,r,good,bad})=>{
+    const who=good&&bad?'Both worlds':good?'Safe only':'Unsafe only';
+    return '<div class="assignment"><strong class="'+(good&&bad?'copper':good?'yes':'no')+'">'+who+'</strong><div class="pattern">'+map.map((val,i)=>'<span class="'+(val==='R'?'ref':'late')+'" aria-label="Seat '+missing[i]+' '+(val==='R'?'refused':'late')+'"><small>'+missing[i]+'</small>'+val+'</span>').join('')+'</div><p>'+word(r,'refusal')+' · '+word(map.length-r,'delay')+'</p></div>';
+  }).join('');
+  $('cards').hidden=!missing.length || !rows.length;
+  $('key').hidden=$('cards').hidden;
+  $('pager').hidden=pages<=1;
+  $('prev').disabled=page===0; $('next').disabled=page+1>=pages;
+  $('page').textContent=(page+1)+' of '+pages;
+}
+$('prev').onclick=()=>{page--;showPage()};
+$('next').onclick=()=>{page++;showPage()};
+function cost(title,lies,f){
+  const ok=lies+f<=k;
+  return '<div class="cost"><b>'+title+'</b><span class="'+(ok?'yes':'no')+'">'+(ok?'Fits':'Too many')+' · '+(lies+f)+' / '+k+'</span><p class="mini">'+word(lies,'lie')+' + '+word(f,'unavoidable refusal')+' at minimum.</p></div>';
+}
+function bound(title,formula,explanation,color){
+  return '<div class="bound"><h3>'+title+'</h3><div class="formula '+color+'">'+formula+'</div><p>'+explanation+'</p></div>';
+}
+function paint(){
+  const {n,y,z,w,f,safe,unsafe,entries,fixed,all}=describe(v,k,s);
+  const feasible=safe||unsafe, unique=safe!==unsafe;
+  page=0;rows=entries;missing=[...v].flatMap((t,i)=>t==='?'?[names[i]]:[]);
+  Array.from($('presets').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String([v,k,s].join()===presets[i].slice(1).join())));
+  for(const [id,val] of Object.entries({n,k,s})){
+    if(id!=='n') $(id).max=n;
+    $(id).value=val; $(id+'v').textContent=val;
+  }
+  const board=$('seats');
+  while(board.children.length>n)board.lastElementChild.remove();
+  [...v].forEach((value,i)=>{
+    let b=board.children[i];
+    if(!b){
+      b=document.createElement('button');
+      b.onclick=()=>{v=v.slice(0,i)+({Y:'N',N:'?','?':'Y'})[v[i]]+v.slice(i+1);paint()};
+      board.append(b);
+    }
+    b.className=classes[value];
+    b.setAttribute('aria-label','Seat '+names[i]+', '+labels[value]+'. Change vote.');
+    b.innerHTML='<span class="letter">'+names[i]+'</span><span class="symbol" aria-hidden="true">'+({Y:'✓',N:'×','?':'?'})[value]+'</span>'+(value==='?'?'Blank':labels[value]);
+  });
+  $('tally').textContent=y+' yes · '+z+' no · '+w+' missing';
+  $('answer').textContent=unique?(safe?'Release.':'Withhold.'):feasible?'Both worlds fit.':'Impossible record.';
+  $('answer').className=unique?(safe?'yes':'no'):feasible?'copper':'no';
+  if(!w)$('reason').textContent='All votes arrived. Only the votes opposing the truth cost faults.';
+  else if(w===1&&f)$('reason').textContent='No honest vote can be late. The missing seat must have refused.';
+  else if(f)$('reason').textContent='At most '+s+' of '+w+' missing votes can be late. That leaves at least '+word(f,'refusal')+'.';
+  else if(w===1)$('reason').textContent='The missing vote could be late. No refusal is forced by the clock.';
+  else $('reason').textContent='All '+w+' missing votes could be late. No refusal is forced by the clock.';
+  $('costs').innerHTML=cost('If safe',z,f)+cost('If unsafe',y,f);
+  $('reading').textContent=unique?'Only the '+(safe?'safe':'unsafe')+' explanation fits the fault budget.':feasible?'A policy can still choose to withhold. The record cannot guarantee that choice is correct.':'Neither truth fits the stated limits. Recheck the evidence or the assumptions.';
+  const hi=Math.min(k-Math.min(y,z),w);
+  let msg='';
+  if(!feasible)msg='No assignment satisfies both budgets.';
+  else if(!w) msg='There are no blanks to explain.';
+  else {
+    msg=word(rows.length,'assignment')+(rows.length===1?' fits. ':' fit. ');
+    msg+=(f===hi?'The refusal count is fixed at '+f+'. ':'The refusal count can range from '+f+' to '+hi+'. ');
+    if(hi===0)msg+='Every missing vote is late.';
+    else if(f===w)msg+='Every missing seat refused.';
+    else msg+='Each missing seat could individually be late or refusing.'+(unique?' The decision stays the same in every case.':'');
+  }
+  $('possibilities').textContent=msg;
+  showPage();
+  $('facts').textContent='Write w for the number of blanks and f = max(0, w − s) for the fewest refusals they require. Here w = '+w+' and f = '+f+'.';
+  const left=n-w+2*f;
+  $('bounds').innerHTML=bound('Every board with '+w+' missing', w>k+s?'Outside the budgets':'n − w + 2f = '+left+(fixed?' > ':' ≤ ')+2*k+' = 2k',
+    w>k+s?'Too many blanks for any feasible board.':fixed?'The majority of replies is right on every feasible board with this many blanks.':'There is a board with this many blanks that fits both truths. A particular board may still settle the decision.',w>k+s?'no':fixed?'yes':'copper')+
+    bound('Every board of '+word(n,'seat'),'n = '+n+(all?' > ':' ≤ ')+(2*k+s)+' = 2k + s',
+    (all?'Releasing at '+word(k+1,'yes vote')+' is always correct.':'No rule works on every possible board of this size.')+' To cover all outcomes with these budgets, the minimum is '+word(2*k+s+1,'seat')+'.',all?'yes':'copper');
+
+  $('range').replaceChildren();
+  for(let j=0;j<=n;j++){
+    const feasibleClass=j<=k+s, guaranteed=n+Math.abs(j-s)>2*k+s;
+    const b=document.createElement('button');
+    b.setAttribute('aria-pressed',String(w===j));
+    const tag=!feasibleClass?'Empty':guaranteed?'Decided':'Can tie';
+    b.setAttribute('aria-label',j+' missing. '+tag);
+    b.disabled=!feasibleClass;
+    b.innerHTML='<strong>'+j+'</strong><small class="'+(!feasibleClass?'':guaranteed?'yes':'copper')+'">'+tag+'</small>';
+    b.onclick=()=>{
+      v='Y'.repeat(Math.ceil((n-j)/2))+'N'.repeat(Math.floor((n-j)/2))+'?'.repeat(j);
+      paint(); $('seats').firstElementChild.focus({preventScroll:true});
+      $('seats').scrollIntoView({block:'center'});
+    };
+    $('range').append(b);
+  }
+  $('readRange').textContent='The guarantee is weakest at '+word(s,'blank')+'. The exact test is n + |w − s| > 2k + s. At '+word(w,'blank')+', that gives '+(n+Math.abs(w-s))+(fixed?' > ':' ≤ ')+(2*k+s)+'.'+(w>k+s?' No board with this many blanks is feasible.':'');
+  function witness(which,yes,no){
+    const candidate='Y'.repeat(yes)+'N'.repeat(no)+'?'.repeat(n-yes-no);
+    const btn=document.createElement('button');
+    btn.textContent=(v===candidate?'Current board · ':'Try · ')+candidate;
+    btn.disabled=v===candidate;
+    btn.onclick=()=>{
+      v=candidate; paint();
+      const first=$('seats').firstElementChild;
+      first.focus({preventScroll:true});first.scrollIntoView({block:'center'});
+    };
+    $('bounds').children[which].append(btn);
+  }
+  if(!fixed&&w<=k+s)witness(0,Math.ceil((n-w)/2),Math.floor((n-w)/2));
+  if(!all)witness(1,Math.min(n,k),Math.min(Math.max(0,n-k),k));
+}
+presets.forEach(([label,str,a,b],i)=>{
+  const btn=document.createElement('button');
+  btn.innerHTML=label+'<small>'+str+' · k'+a+' s'+b+'</small>';
+  btn.onclick=()=>{v=str;k=a;s=b;paint()};
+  $('presets').append(btn);
+});
+$('n').oninput=()=>{const n=+$('n').value; v=v.slice(0,n).padEnd(n,'?');k=Math.min(k,n);s=Math.min(s,n);paint()};
+$('k').oninput=()=>{k=+$('k').value;paint()};
+$('s').oninput=()=>{s=+$('s').value;paint()};
+$('sample').onclick=()=>{v='YYNN?';k=2;s=1;paint();$('turn').scrollIntoView({block:'center'});};
+$('presets').firstElementChild.click();
+</script>
+</body>
+</html>
