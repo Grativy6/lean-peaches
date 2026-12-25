@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Meter · A Lean PEACHES elevator experiment</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#142235;--line:#2b4155;--ink:#f6efe0;--dim:#b3c4d5;--gold:#ffbf83;--aqua:#7dd8c5;--mono:ui-monospace,'Cascadia Code','SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 72% 0%,#1a3042 0,transparent 780px),var(--bg)}
+main{max-width:1160px;margin:auto;padding:28px 36px 50px}.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow,summary,small,thead{font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h1,h2{margin:0;font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(44px,6.6vw,76px);line-height:1.04;margin:19px 0 10px}i,.gold{color:var(--gold)}h2{font-size:clamp(26px,4vw,36px);line-height:1.17}p{margin:8px 0 14px}.lede{font-size:17px;color:var(--dim);max-width:760px;margin-bottom:22px}.aqua{color:var(--aqua)}.quiet{font-size:14px;color:var(--dim)}.num,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{color:var(--ink);cursor:pointer;border-radius:8px;border:1px solid #43566b;background:#192d41;padding:8px 13px;font-size:14px;touch-action:manipulation}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#24190f;font-weight:700}button:disabled{opacity:.48;cursor:default}input[type=range]{width:100%;accent-color:#ffc38c;height:28px;margin:2px 0 5px;cursor:pointer}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}label{font-size:15px;font-weight:600}.layout,.duo{display:grid;grid-template-columns:1.06fr 1fr;gap:18px}.panel,details{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:24px;min-width:0}.stage{background:linear-gradient(#0f1c2d,#11233a);padding:17px;display:flex;flex-direction:column;justify-content:space-between}.stage svg{max-height:496px;width:100%;display:block}.stage .row{padding:0 5px}#passnote{margin:6px;min-height:45px}.tag{background:#0b1a2a;border:1px solid #31475a;border-radius:50px;padding:5px 11px}.preset{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.preset button{min-width:0;padding:7px 4px;font:500 14px var(--mono)}.big{font:28px var(--mono);color:var(--gold)}.config{display:flex;flex-direction:column;justify-content:space-between;gap:15px}.rule{border-top:1px solid var(--line);padding-top:17px}.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.measures>div{border:1px solid #34485b;background:#0b192b;padding:12px 14px;border-radius:12px;min-width:0}.measures small{display:block;margin:0 0 5px;font-size:10px;letter-spacing:.07em}.measures b{font:clamp(19px,2.6vw,28px)/1.35 var(--mono);letter-spacing:-.04em;white-space:nowrap}.result{font:25px Georgia,serif;letter-spacing:-.025em;margin:7px 0}.bits{display:flex;gap:6px;align-items:center;margin:12px 0}.bits button{padding:6px 10px;flex:1}.recovery,.duo{margin-top:18px}.recovery h2{margin:5px 0}.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:20px}.tile{background:#101e2f;border:1px solid #344758;border-radius:9px;padding:10px 0;color:#92a8bd;font:14px/1.5 var(--mono)}.tile strong{font:20px var(--mono);display:block;margin-bottom:9px}.tile span{display:block;font-size:12px}.tile.same{background:#20394b;color:#e5ebf4}.tile.hit{background:#513729;border-color:#f8b97a;color:#ffe1c0}.tile.chosen{box-shadow:0 0 0 2px var(--aqua);border-color:transparent}.tile.unique{background:#17433f;color:#a1f1de}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--dim)}.legend span:before{display:inline-block;width:9px;height:9px;content:'';border-radius:2px;margin-right:7px;background:var(--clr)}.claim{font:24px/1.32 Georgia,serif;letter-spacing:-.015em}.box{border-left:2px solid var(--gold);padding:0 0 0 13px}.eq{font:17px/1.5 var(--mono);color:var(--aqua);margin:12px 0}.section{margin:35px 0 15px}.tbl{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #32475a}td{font:15px var(--mono)}th{font-size:11px;letter-spacing:.04em}td:first-child,th:first-child{padding-left:1px}tr:last-child td{border-bottom:0}.active td{color:var(--gold)}details{margin-top:14px;padding:16px 22px}summary{font-size:12px;cursor:pointer;color:var(--ink);letter-spacing:.06em}details[open] summary{margin-bottom:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d1e3e4;font:13px/1.54 var(--mono)}a{color:var(--aqua);text-underline-offset:3px}.refs{margin-top:20px;color:var(--dim);font-size:13px}footer{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}.pill{font:13px var(--mono);color:var(--aqua)}.live{min-height:67px}.panel p:last-child{margin-bottom:0}
+@media(max-width:900px){main{padding:20px 22px}.layout,.duo{grid-template-columns:1fr}.stage{padding:14px}.stage svg{max-height:475px}.tiles{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.config{gap:18px}}
+@media(max-width:530px){main{padding:16px 13px 30px}.topline .eyebrow{font-size:9px;letter-spacing:.08em}.panel{padding:16px}.stage{padding:10px 6px 14px}.stage>.row{padding:0 7px}.stage .tag{font-size:10px;padding:4px 7px;letter-spacing:.04em}.measures{gap:7px}.measures>div{padding:10px}.measures b{font-size:19px}.big{font-size:22px}.tiles{gap:6px}.tile strong{font-size:17px}.tile span{font-size:10.5px}.tile{padding:7px 0}.eyebrow{font-size:10px}.row{gap:6px}.lede{font-size:15px}.preset button{font-size:13px}td{font-size:13px}.legend{font-size:12px}details{padding:14px}.eq{font-size:15px}.stage button{font-size:13px}#passnote{font-size:13px}}
+
+.liftlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;align-items:center;margin-top:1.25rem}
+.liftlinks a{font:500 13px/1.6 system-ui,sans-serif;color:#a9d6dc;text-underline-offset:4px}
+.liftlinks a:is([aria-current],:hover,:focus-visible){color:#ffbf83}
+.liftlinks a[aria-current]{text-decoration:none}
+</style></head>
+<body><main><header>
+<div class="row topline">
+<div class="logo"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 12C4 5 0 23 16 29C32 22 28 5 16 12" fill="#e9996a"/><path d="M16 12Q23 18 16 29C32 22 28 5 16 12" fill="#ffc995"/><path d="M16 10Q15 0 5 4Q8 10 16 10M16 11Q19 1 28 4Q25 10 16 11" fill="#80d6bf"/></svg><span class="eyebrow">Hearthline &nbsp; / &nbsp; Lean PEACHES</span></div>
+<span class="eyebrow">24 Dec 2026</span></div>
+<div class="liftlinks" role="navigation" aria-label="Elevator trilogy"><a href="index.html">Elevator trilogy</a><a href="The-Last-Meter.html" aria-current="page">01 · The Last Meter</a><a href="The-Moving-Shadow.html">02 · The Moving Shadow</a><a href="Every-Third-Tick.html">03 · Every Third Tick</a><a href="index.html#recipe">Recipe</a></div>
+<h1>The last <i>meter</i></h1>
+<p class="lede">Can we make all sixteen floors read zero without ever reaching light speed? Give the lab a whole-meter display and let the passenger send a few extra bits.</p>
+</header>
+<div class="layout">
+<section class="panel stage">
+<div class="row"><span id="mode" class="eyebrow tag aqua">Aligned snapshot</span><button id="pass">▶ &nbsp;Replay flyby</button></div>
+<svg id="scene" role="img" aria-labelledby="scenetitle scenedesc" viewBox="0 0 488 472" xmlns="http://www.w3.org/2000/svg">
+<title id="scenetitle">A sixteen-level moving elevator in two reference frames</title><desc id="scenedesc">At the measurement event the base meets zero. The cabin has one meter between marks on board. The laboratory measures shorter spacings at speed.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0f1c2d"/><stop offset=".8" stop-color="#142c43"/><stop offset="1" stop-color="#244359"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#436278"/><stop offset=".07" stop-color="#182c41"/><stop offset=".85" stop-color="#132639"/><stop offset="1" stop-color="#3f5c70"/></linearGradient>
+ <pattern id="rails" width="11" height="24" patternUnits="userSpaceOnUse"><rect width="11" height="24" fill="#152a3f"/><path d="M0 0L11 12L0 24M0 0H11V24H0Z" stroke="#415a70" stroke-width=".8" fill="none"/></pattern>
+ <clipPath id="view"><rect x="0" y="46" width="488" height="392" rx="8"/></clipPath>
+ <pattern id="windows" width="10" height="15" patternUnits="userSpaceOnUse"><rect width="10" height="15" fill="#112338"/><rect x="2" y="2" width="3" height="6" fill="#fec081" opacity=".4"/></pattern>
+</defs>
+<g font-family="ui-monospace,monospace" font-size="13.5" text-anchor="middle" letter-spacing="1"><text x="122" y="23" fill="#7dd8c5">ON BOARD</text><text x="366" y="23" fill="#ffbf83">LABORATORY</text></g>
+<g clip-path="url(#view)">
+<rect x="0" y="46" width="488" height="392" fill="url(#sky)"/>
+<g id="horizon"></g>
+<path d="M244 46V438" stroke="#607991" opacity=".5" stroke-dasharray="3 6"/>
+<g id="grid"></g><g id="gauge"></g><g id="rider"></g><g id="cabin"></g><g id="measure"></g>
+</g>
+<g font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="122" y="461" fill="#bddbd7">1 m per level</text><text x="366" y="461" fill="#ffdbb3" id="pitchtext"></text></g>
+</svg>
+<p class="quiet" id="passnote"></p>
+</section>
+<section class="panel config" aria-label="Experiment controls">
+<div><div class="row"><label for="gamma">Lorentz factor γ</label><output for="gamma" id="g" class="big"></output></div>
+<input type="range" id="gamma" min="1" max="16" value="16" step="1">
+<div class="preset" id="speeds"></div>
+<div class="row" style="margin-top:12px"><span class="quiet">Cruising speed</span><b id="speed" class="num gold"></b></div></div>
+<div class="rule">
+<div class="row"><label for="floor">Track a floor marker</label><output for="floor" id="f" class="num aqua"></output></div>
+<input type="range" min="0" max="15" step="1" value="15" id="floor">
+<div class="measures">
+<div><small>Exact lab height</small><b id="exact"></b></div>
+<div><small>Whole-meter reading</small><b id="reading" class="gold"></b></div>
+</div>
+<p class="quiet" id="ambiguity"></p></div>
+<div class="rule">
+<div class="row"><span id="bitlabel">Extra bits to send</span><span class="pill" id="minBits"></span></div>
+<div class="bits" id="bits" role="group" aria-labelledby="bitlabel"></div>
+<div class="live" aria-live="polite"><p id="outcome" class="result"></p><p id="candidates" class="quiet"></p></div>
+</div></section>
+</div>
+<section class="panel recovery">
+<span class="eyebrow aqua">The elevator display</span>
+<div class="row"><h2>Which floor did you mean?</h2><button id="enough" class="primary">Send just enough bits</button></div>
+<p class="quiet">Select a floor below. Each button shows its number, the whole-meter reading and the binary label. A dash means no label was sent.</p>
+<div id="tiles" class="tiles"></div>
+<div class="legend"><span style="--clr:#7dd8c5">Outlined target</span><span style="--clr:#3b6280">Same meter</span><span style="--clr:#e99d62">Still possible</span><span style="--clr:#378879">Uniquely recovered</span></div>
+<p class="box" id="decode"></p>
+<div style="padding:14px 16px;background:#0b192b;border-radius:10px">
+<div class="eyebrow gold" id="place"></div>
+<div class="eq" id="binary"></div>
+<p class="quiet" id="explain"></p></div>
+</section>
+<div class="duo">
+<section class="panel">
+<span class="eyebrow gold">The pole and barn</span>
+<h2>Whose “now”?</h2>
+<p>Give a one-meter barn two open doors, one above the other. As the bottom mark crosses the lower door, the lab records every mark at the same lab time. The upper door is at 1 m.</p>
+<p class="claim aqua" id="barn"></p>
+<p>The passenger always measures 15 m from the bottom mark to the top mark. The barn is moving in that frame. The two measurements the lab made at one instant occur at different passenger times whenever the elevator is moving.</p>
+<p class="box" id="seconds"></p>
+<p class="quiet">Each speed setting is a separate constant-speed pass. Both drawings use simultaneous coordinates in their own frame, ignoring optical travel delays. The lab flyby plays in slow motion.</p>
+</section>
+<section class="panel">
+<span class="eyebrow gold">Fixed-length messages</span>
+<h2>One more bit per doubling</h2>
+<p>Every time γ doubles from 1 to 16, twice as many markers share the first meter. Each doubling adds exactly one bit to the minimum message needed to identify any floor.</p>
+<div class="tbl"><table><thead><tr><th>γ</th><th>Spacing</th><th>Max tied</th><th>Min bits</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="quiet" id="tabnote"></p>
+<p class="quiet">The lab keeps the whole-meter bin containing the mark, rounding down. Floor 0 sits on a bin boundary. A different resolution or offset can change the count.</p>
+</section></div>
+<section class="section">
+<span class="eyebrow aqua">The general result &nbsp; / &nbsp; Lean 4</span>
+<h2>How much has to go around the operation?</h2>
+<div class="duo">
+<article>
+<p>Give the decoder the operation’s output and a fixed-length label. For any one output, list the inputs that could have produced it. That set is called its <b>fiber</b>.</p>
+<p class="claim box">The largest group of indistinguishable inputs determines how many labels you need.</p>
+<p>Members of one group need distinct labels, or the decoder would have to give two answers to the same question. Different groups can reuse the labels because their outputs already distinguish them.</p>
+</article>
+<article>
+<p><b>Necessity and sufficiency.</b> With b extra bits, you can undo a known function exactly on every input if and only if each group has at most 2ᵇ members. A decoder can return “none” for unused combinations.</p>
+<p>Multiplication by zero on sixteen possible inputs is one group of sixteen. You must carry four bits around it. On all integers no finite fixed number of bits is enough.</p>
+<p class="quiet">For exact lab heights at known finite γ each group contains just one floor. The display merges them. At every speed below light, the true spacing stays positive.</p>
+</article>
+</div>
+</section>
+<details><summary>Check the geometry and the code</summary>
+<p>Let marker i have rest height i meters. The lab and rider share an origin at the instant marker 0 crosses the lower door. Set β = v/c and take positive height upward.</p>
+<div class="eq">γ = 1 / √(1 − β²) &nbsp; · &nbsp; zᵢ(t) = vt + i / γ</div>
+<p>At lab time t = 0 the exact height is i / γ, in meters. The clock at marker i, synchronized in the passenger frame, reads −βi / c seconds at that event. We use c = 299,792,458 m/s. The lab barn extends from z = 0 to z = 1. Zero is included in the first bin, while 1 is in the next bin.</p>
+<p>For integer γ the lab reading q and position r within its group satisfy</p>
+<div class="eq">q = ⌊i / γ⌋ &nbsp; · &nbsp; r = i mod γ &nbsp; · &nbsp; i = γq + r</div>
+<p>With b bits we display r mod 2ᵇ. With enough bits r is fully available. The largest group contains min(N, γ) elements for N ≥ 1 marks. The smallest sufficient fixed width is ⌈log₂ min(N, γ)⌉. This is a worst-case guarantee. A shorter last group can make an individual answer easier.</p>
+<p>The continuous measurement law is a physics input. Lean checks the discrete statements about recovery. The elevator decoder computes the answer directly. For arbitrary functions the proof uses classical choice to show that a decoder exists.</p>
+</details>
+<details><summary>Read the checked Lean source · Map labels and the aligned elevator</summary><pre>import Std
+
+/-!
+The decoder sees the output of a known map and one extra label.
+Labels may be reused across outputs. Recovery must be exact for every input.
+-/
+
+namespace MapLabels
+
+universe u v w
+
+variable {X : Type u} {Y : Type v}
+
+abbrev Fiber (f : X → Y) (y : Y) := {x : X // f x = y}
+
+def FitsIn (A : Type u) (B : Type v) : Prop :=
+  ∃ e : A → B, Function.Injective e
+
+/-- Unused pairs can decode to none, even when X is empty. -/
+def Recoverable (f : X → Y) (Label : Type w) : Prop :=
+  ∃ encode : X → Label, ∃ decode : Y → Label → Option X,
+    ∀ x, decode (f x) (encode x) = some x
+
+/-- Only inputs with the same output need distinct labels. -/
+theorem recoverable_iff (f : X → Y) (Label : Type w) :
+    Recoverable f Label ↔ ∀ y, FitsIn (Fiber f y) Label := by
+  constructor
+  · rintro ⟨encode, decode, recover⟩ y
+    refine ⟨fun a =&gt; encode a.val, ?_⟩
+    intro a b h
+    change encode a.val = encode b.val at h
+    apply Subtype.ext
+    apply Option.some.inj
+    rw [← recover a.val, ← recover b.val, a.property, b.property, h]
+  · classical
+    intro fits
+    unfold FitsIn at fits
+    obtain ⟨code, injective⟩ := Classical.axiomOfChoice fits
+    let decode (y : Y) (l : Label) : Option X :=
+      if h : ∃ a : Fiber f y, code y a = l then some (Classical.choose h).val
+      else none
+    refine ⟨fun x =&gt; code (f x) ⟨x, rfl⟩, decode, ?_⟩
+    intro x
+    have hit : ∃ a : Fiber f (f x), code (f x) a = code (f x) ⟨x, rfl⟩ :=
+      ⟨⟨x, rfl⟩, rfl⟩
+    unfold decode
+    rw [dite_eq_left hit, injective (f x) (Classical.choose_spec hit)]
+
+/-- An injective map requires zero extra bits, even on an infinite domain. -/
+theorem zero_bits_iff (f : X → Y) :
+    Recoverable f (BitVec 0) ↔ Function.Injective f := by
+  constructor
+  · rintro ⟨encode, decode, recover⟩ a b h
+    have same : encode a = encode b := BitVec.eq_of_zero_length rfl
+    apply Option.some.inj
+    rw [← recover a, ← recover b, h, same]
+  · intro inj
+    apply (recoverable_iff f _).mpr
+    intro y
+    exact ⟨fun _ =&gt; 0, fun a b _ =&gt; Subtype.ext (inj (a.property.trans b.property.symm))⟩
+
+/-- A constant output leaves the entire input to be recorded. -/
+theorem constant_iff (X : Type u) (y : Y) (Label : Type w) :
+    Recoverable (fun _ : X =&gt; y) Label ↔ FitsIn X Label := by
+  rw [recoverable_iff]
+  constructor
+  · intro fits
+    obtain ⟨code, inj⟩ := fits y
+    exact ⟨fun x =&gt; code ⟨x, rfl⟩, fun _ _ h =&gt; Subtype.mk.inj (inj h)⟩
+  · rintro ⟨code, inj⟩ _
+    exact ⟨fun a =&gt; code a.val, fun _ _ h =&gt; Subtype.ext (inj h)⟩
+
+/-- A numbering and its inverse witness the exact size, including zero. -/
+def HasSize (A : Type u) (n : Nat) : Prop :=
+  ∃ rank : A → Fin n, ∃ unrank : Fin n → A,
+    Function.LeftInverse unrank rank ∧ Function.LeftInverse rank unrank
+
+private theorem fin_bound {m n : Nat} {e : Fin m → Fin n}
+    (inj : Function.Injective e) : m ≤ n := by
+  have distinct : ((List.finRange m).map e).Nodup :=
+    List.pairwise_map.mpr ((List.nodup_finRange m).imp inj.ne)
+  have sub : (List.finRange m).map e ⊆ List.finRange n :=
+    fun a _ =&gt; List.mem_finRange a
+  simpa using distinct.length_le_of_subset sub
+
+theorem fitsIn_iff_le {A : Type u} {B : Type v} {m n : Nat}
+    (ha : HasSize A m) (hb : HasSize B n) : FitsIn A B ↔ m ≤ n := by
+  obtain ⟨rankA, unrankA, leftA, rightA⟩ := ha
+  obtain ⟨rankB, unrankB, leftB, rightB⟩ := hb
+  constructor
+  · rintro ⟨_, inj⟩
+    exact fin_bound (leftB.injective.comp (inj.comp rightA.injective))
+  · intro h
+    have castInj : Function.Injective (Fin.castLE h) :=
+      fun _ _ eq =&gt; Fin.ext (congrArg (fun i : Fin n =&gt; i.val) eq)
+    exact ⟨_, rightB.injective.comp (castInj.comp leftA.injective)⟩
+
+/-- Fixed width, worst case. The output type need not be finite. -/
+theorem fixed_bits_iff (f : X → Y) (size : Y → Nat)
+    (count : ∀ y, HasSize (Fiber f y) (size y)) (b : Nat) :
+    Recoverable f (BitVec b) ↔ ∀ y, size y ≤ 2 ^ b := by
+  have bits : HasSize (BitVec b) (2 ^ b) :=
+    ⟨BitVec.toFin, BitVec.ofFin, BitVec.ofFin_toFin, BitVec.toFin_ofFin⟩
+  rw [recoverable_iff]
+  exact forall_congr&#x27; fun y =&gt; fitsIn_iff_le (count y) bits
+
+/-- Multiplying by zero requires an extra channel that carries the full integer. -/
+theorem multiply_zero_iff (Label : Type w) :
+    Recoverable (fun i : Int =&gt; i * 0) Label ↔ FitsIn Int Label := by
+  simpa only [Int.mul_zero] using constant_iff Int (0 : Int) Label
+
+/-- Every fixed number of bits fails for the unbounded integer domain. -/
+theorem multiply_zero_no_fixed_bits (b : Nat) :
+    ¬ Recoverable (fun i : Int =&gt; i * 0) (BitVec b) := by
+  intro h
+  obtain ⟨e, inj⟩ := (multiply_zero_iff _).mp h
+  let enc : Fin (2 ^ b + 1) → Fin (2 ^ b) := fun i =&gt; (e (Int.ofNat i.val)).toFin
+  have unique : Function.Injective enc := by
+    intro i j eq
+    have same : e (Int.ofNat i.val) = e (Int.ofNat j.val) := by
+      simpa [enc] using congrArg BitVec.ofFin eq
+    apply Fin.ext
+    exact Int.ofNat.inj (inj same)
+  exact Nat.not_succ_le_self _ (fin_bound unique)
+
+end MapLabels
+
+
+/-!
+# Extra labels for the aligned elevator grid
+
+There are N floor marks numbered from 0 to N − 1, one metre apart at rest.
+For a positive integer Lorentz factor g, take their simultaneous lab positions
+to be i / g metres. The lab reports the index of a half-open one-metre bin,
+with its origin at mark 0. This file proves the coding result for that model.
+-/
+
+namespace ElevatorBits
+
+variable {N g K b : Nat}
+
+/-- Natural division implements the lab&#x27;s bin reading. -/
+def reading (g : Nat) (i : Fin N) : Nat := i.val / g
+
+/-- A single decoder recovers every mark from its reading and one of K labels. -/
+def CanDecode (N g K : Nat) : Prop :=
+  ∃ (label : Fin N → Fin K) (decode : Nat → Fin K → Nat),
+    ∀ i, decode (reading g i) (label i) = i.val
+
+private theorem count_labels {m : Nat} (f : Fin m → Fin K) (hf : Function.Injective f) :
+    m ≤ K := by
+  have unique : (List.ofFn f).Nodup := by
+    apply List.nodup_iff_eq_of_getElem_eq.mpr
+    intro i j hi hj e
+    rw [List.getElem_ofFn, List.getElem_ofFn] at e
+    exact congrArg Fin.val (hf e)
+  have subset : List.ofFn f ⊆ List.finRange K := fun x _ =&gt; List.mem_finRange x
+  simpa using unique.length_le_of_subset subset
+
+/-- The first min N g marks all read zero, so their labels must be distinct. -/
+theorem necessary (h : CanDecode N g K) : min N g ≤ K := by
+  obtain ⟨label, decode, recover⟩ := h
+  let mark : Fin (min N g) → Fin N := Fin.castLE (Nat.min_le_left N g)
+  have zero (i : Fin (min N g)) : reading g (mark i) = 0 :=
+    Nat.div_eq_of_lt (Nat.lt_min.mp i.isLt).2
+  apply count_labels (fun i =&gt; label (mark i))
+  intro i j e
+  apply Fin.ext
+  change (mark i).val = (mark j).val
+  rw [← recover, ← recover, zero, zero]
+  exact congrArg (decode 0) e
+
+/-- The remainder fits in K labels even when the whole elevator fits in one bin. -/
+def remainderLabel (hg : 0 &lt; g) (hK : min N g ≤ K) (i : Fin N) : Fin K :=
+  ⟨i.val % g, Nat.lt_of_lt_of_le (Nat.lt_min.mpr
+    ⟨Nat.lt_of_le_of_lt (Nat.mod_le _ _) i.isLt, Nat.mod_lt _ hg⟩) hK⟩
+
+def reconstruct (g q : Nat) (r : Fin K) : Nat := g * q + r.val
+
+theorem round_trip (hg : 0 &lt; g) (hK : min N g ≤ K) (i : Fin N) :
+    reconstruct g (reading g i) (remainderLabel hg hK i) = i.val :=
+  Nat.div_add_mod i.val g
+
+/-- The minimum alphabet size is exactly min N g. -/
+theorem labels_iff (hg : 0 &lt; g) : CanDecode N g K ↔ min N g ≤ K :=
+  ⟨necessary, fun hK =&gt; ⟨remainderLabel hg hK, reconstruct g, round_trip hg hK⟩⟩
+
+/-- A fixed-width b-bit field has 2^b possible values. -/
+theorem bits_iff (hg : 0 &lt; g) : CanDecode N g (2 ^ b) ↔ min N g ≤ 2 ^ b :=
+  labels_iff hg
+
+/-- Ceiling of log base two, extended to give zero bits for an empty elevator. -/
+def minBits (N g : Nat) : Nat :=
+  if min N g ≤ 1 then 0 else (min N g - 1).log2 + 1
+
+theorem minBits_iff (hg : 0 &lt; g) : CanDecode N g (2 ^ b) ↔ minBits N g ≤ b := by
+  rw [bits_iff hg]
+  unfold minBits
+  split
+  · have : 0 &lt; 2 ^ b := Nat.pow_pos (by decide)
+    omega
+  · rw [Nat.succ_le_iff, Nat.log2_lt (by omega)]
+    omega
+
+/-- A power-of-two factor costs exactly its exponent in bits, up to saturation. -/
+theorem powers_of_two (n k : Nat) : minBits (2 ^ n) (2 ^ k) = min n k := by
+  have pos : 0 &lt; 2 ^ k := Nat.pow_pos (by decide)
+  have le_iff (b : Nat) : minBits (2 ^ n) (2 ^ k) ≤ b ↔ min n k ≤ b := by
+    rw [← minBits_iff pos, bits_iff pos]
+    have split_min (i j l : Nat) : min i j ≤ l ↔ i ≤ l ∨ j ≤ l := by omega
+    simp only [split_min, Nat.pow_le_pow_iff_right (by decide : 1 &lt; 2)]
+  exact Nat.le_antisymm ((le_iff _).mpr (Nat.le_refl _)) ((le_iff _).mp (Nat.le_refl _))
+
+example : CanDecode 16 8 (2 ^ 3) := (bits_iff (by decide)).mpr (by decide)
+example : ¬ CanDecode 16 8 (2 ^ 2) := by
+  rw [bits_iff (by decide)]
+  decide
+example : minBits 16 16 = 4 := by decide
+example : minBits 16 32 = 4 := by decide
+example : minBits 16 1 = 0 := by decide
+
+end ElevatorBits
+</pre></details>
+<p class="refs">Physics references &nbsp; · &nbsp; <a href="https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/resources/lecture-4-2/">MIT 8.20, Length Contraction</a> &nbsp; · &nbsp; <a href="https://math.ucr.edu/home/baez/physics/Relativity/SR/barn_pole.html">The Barn and the Pole</a></p>
+<footer class="row"><span class="eyebrow">Chris Pang &amp; Hearthline &nbsp; · &nbsp; Christmas Eve</span><span class="quiet">Offline experiment &nbsp; · &nbsp; Lean 4.37.0-rc1</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), txt=(id,v)=>el(id).textContent=v, html=(id,v)=>el(id).innerHTML=v;
+const marks=Array.from({length:16},(_,i)=>i), powers=[1,2,4,8,16], aqua='#7dd8c5', gold='#ffbf83', base=421,scale=22.5;
+let bits=0,fly=0;
+const y=m=>base-m*scale, fixed=x=>Number(x.toFixed(5)), bitCount=g=>Math.ceil(Math.log2(g)), beta=g=>Math.sqrt(1-1/g**2),width=b=>b+' bit'+(b===1?'':'s');
+function gcd(a,b){return b?gcd(b,a%b):a}
+function exact(i,g){let d=gcd(i,g);return 10000*i%g===0?String(i/g):i/d+'⁄'+g/d}
+function rect(x,y,w,h,f,stroke='none',sw=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function line(x1,y1,x2,y2,s,sw=1){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+s+'" stroke-width="'+sw+'"/>'}
+function label(x,y,t,c,size=12,anchor='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="ui-monospace,monospace" text-anchor="'+anchor+'" font-size="'+size+'">'+t+'</text>'}
+function background(){
+ let stars='',bars='';
+ for(let i=0;i<109;i++)stars+='<circle cx="'+(i*73%489)+'" cy="'+(47+(i*89%318))+'" r="'+(.48+(i%5)/6)+'" fill="#f6e7c5" opacity="'+(i%3*.18+.24)+'"/>';
+ for(let i=0;i<23;i++){let h=22+i*37%82;stars+=rect(i*22,438-h,19,h,'url(#windows)')}
+ html('horizon',stars);
+ for(let x of [122,366]){
+  for(let j=0;j<=16;j++){
+   bars+=line(x-79,y(j),x+79,y(j),'#304b61',1);
+   if(j%2===0)bars+=rect(x-122,y(j)-7,39,15,'#112338')+label(x-85,y(j)+4,j+' m','#a7becf',12,'end');
+  }
+  for(let z of [-64,53])bars+=rect(x+z,46,11,392,'url(#rails)');
+  bars+=rect(x-49,46,98,392,'#0b192a')+line(x,46,x,438,'#36516b',3)+line(x-42,46,x-42,438,'#3b5568')+line(x+42,46,x+42,438,'#3b5568')
+ }
+ html('grid',bars)
+}
+function elevator(x,g,i,color){
+ const step=scale/g,top=y(15/g);
+ let s=rect(x-43,top,86,15*step,'url(#metal)',color,1.15);
+ for(let k of marks){
+  let Y=y(k/g),highlight=k===i;
+  if(step>4&&k<15){
+   for(let j=-2;j<=2;j++)s+=rect(x-5+j*14,Y-step*.75,10,step*.43,k===i?'#ffcf93':(k*3+j)%4===0?'#7f9cab':'#36546b');
+  }
+  s+=line(x-42,Y,x+42,Y,highlight?'#fff8e0':(k===0||k===15?color:'#8bb1c9'),highlight?1.9:Math.min(1,step*.53))
+ }
+ s+=line(x-46,y(i/g),x+46,y(i/g),color,1.8);
+ return s;
+}
+function marker(x,g,i,c){
+ let Y=y(i/g);
+ return '<path d="M'+(x+45)+' '+Y+'l8 -5v10Z" fill="'+c+'"/>'+line(x+53,Y,x+73,Y,c,1.8)+rect(x+71,Y-10,43,20,c)+label(x+92,Y+4,'F'+i,'#102035',13)
+}
+function snapshot(g,i,q){
+ html('rider',elevator(122,1,i,aqua)+marker(122,1,i,aqua));
+ html('cabin',elevator(366,g,i,gold));html('measure',marker(366,g,i,gold));
+ let band=rect(290,y(q+1),152,scale,'#76553a')+line(290,y(q),442,y(q),gold)+line(290,y(q+1),442,y(q+1),gold);
+ html('gauge',band);
+ txt('pitchtext',exact(1,g)+' m per level');txt('passnote',g===1?'Both frames agree. Choose a higher γ to send the elevator up.':'Gold marks the selected one-meter interval. The passenger and lab each record all positions at one instant in their own frame.');
+ el('pass').disabled=g===1;
+}
+function stop(){
+ cancelAnimationFrame(fly);fly=0;el('cabin').removeAttribute('transform');el('measure').style.opacity='1';el('gauge').style.opacity='1';txt('mode','Aligned snapshot');txt('pass','▶  Replay flyby')
+}
+function play(){
+ if(fly){stop();update();return}
+ let g=+el('gamma').value;if(g===1)return;
+ const start=performance.now();
+ txt('pass','■  Stop');txt('mode','Lab flyby');el('measure').style.opacity='0';el('gauge').style.opacity='.25';
+ function tick(t){
+  const z=beta(g)*Math.max(0,t-start)/182;
+  if(z>=17){stop();update();return}
+  el('cabin').setAttribute('transform','translate(0,'+(-scale*z)+')');
+  txt('passnote','Lab time +'+(z/(beta(g)*.299792458)).toFixed(1)+' ns. The readings stay frozen at the moment the base crossed zero.');fly=requestAnimationFrame(tick);
+ }
+ fly=requestAnimationFrame(tick)
+}
+function update(){
+ stop();
+ const g=+el('gamma').value,i=+el('floor').value,need=bitCount(g),q=Math.floor(i/g),r=i%g,mod=2**bits;
+ const code=j=>j%g%mod,tag=j=>bits?code(j).toString(2).padStart(bits,'0'):'—';
+ const group=marks.filter(j=>Math.floor(j/g)===q),possible=group.filter(j=>code(j)===code(i)),n=possible.length;
+ txt('g','γ = '+g);txt('f','Floor '+i);txt('speed',g===1?'At rest':(100*beta(g)).toFixed(4)+'% of light speed');
+ txt('exact',exact(i,g)+' m');txt('reading',q+' m');txt('minBits','Minimum for all · '+width(need));
+ txt('ambiguity',group.length===1?'Only this marker has that reading.':group.length+' markers share this reading, from floor '+group[0]+' through '+group.at(-1)+'.');
+ txt('outcome',n===1?'Floor '+i+' recovered.':n+' floors still fit.');
+ txt('candidates',n===1?(bits<need?'This one is unique. Some other floors still collide.':'Every floor can now be identified.'):n===16?'Any of the sixteen could have produced that reading.':'Possible floors · '+possible.join(', '));
+ txt('decode',bits>=need?'Reconstruct the floor by multiplying the whole-meter reading by γ and adding the label value. Here, '+g+' × '+q+' + '+r+' = '+i+'.':n===1?'The selected floor is unambiguous, but the largest group still needs '+width(need)+' in total.':bits===0?'The decoder receives only the reading. There are '+g+' floors in the first meter, so '+width(need)+' can distinguish them all.':'The label repeats every '+mod+' floors inside this meter. Floors '+possible[0]+' and '+possible[1]+' both transmit '+tag(i)+'.');
+ if(powers.includes(g)&&g>1){
+  const tail=r.toString(2).padStart(need,'0');
+  txt('place','The digits that disappeared');
+  txt('binary',exact(i,g)+' m = '+q.toString(2)+'.'+tail+'₂ m');
+  txt('explain','Rounding down drops the binary digits '+tail+'. '+(g===16?'Those are all four bits of floor '+i+'.':'Those '+need+' fractional '+(need===1?'bit tells':'bits tell')+' you which marker inside the meter you had.')+' A finer instrument can record them directly.')
+ } else if(g===1){
+  txt('place','A meter is enough');txt('binary',i+' m = '+i.toString(2)+'₂ m');txt('explain','Every height is already a whole number of meters. There is nothing to recover.')
+ } else {
+  txt('place','The missing fraction');txt('binary',exact(i,g)+' m = ('+q+' + '+r+'/'+g+') m');
+  txt('explain','Save the numerator '+r+' to recover the exact height. With this γ, some of the fractional heights have repeating binary expansions.')
+ }
+ txt('barn',g===16?'All sixteen marks fit below the upper door. The highest one is 93.75 cm above the lowest.':g===15?'The top mark touches the upper door. It reads 1 m, while the other fifteen read 0 m.':'The highest mark is '+exact(15,g)+' m above the base in the lab. It extends past the upper door.');
+ txt('seconds',g===1?'At rest, both frames agree about simultaneity.':'In the passenger frame the lab sampled the top mark '+(15*beta(g)/.299792458).toFixed(2)+' ns before the bottom mark.');
+ html('tab',[...new Set([...powers,g])].sort((a,b)=>a-b).map(v=>'<tr class="'+(v===g?'active':'')+'"><td>'+v+'</td><td>'+exact(1,v)+' m</td><td>'+v+'</td><td>'+bitCount(v)+'</td></tr>').join(''));
+ txt('tabnote',g===16?'The minimum stays at four bits for every higher integer γ. You have run out of floors to merge.':'At γ = '+g+' there are '+Math.ceil(16/g)+' different whole-meter readings.');
+ for(let j of marks){
+  let t=el('tile'+j),hit=possible.includes(j);
+  t.className='tile'+(hit?(n===1?' unique':' hit'):group.includes(j)?' same':'')+(i===j?' chosen':'');
+  t.setAttribute('aria-label','Select floor '+j+', meter '+Math.floor(j/g)+(bits?', label '+tag(j):', no label'));
+  t.setAttribute('aria-current',j===i?'true':'false');
+  t.innerHTML='<strong>'+j+'</strong><span>'+Math.floor(j/g)+'m</span><span>'+tag(j)+'</span>';
+ }
+ for(let v of powers)el('g'+v).setAttribute('aria-pressed',v===g);
+ for(let v=0;v<=4;v++)el('b'+v).setAttribute('aria-pressed',bits===v);
+ snapshot(g,i,q);
+}
+function button(parent,id,name,action){let t=document.createElement('button');t.id=id;t.textContent=name;t.onclick=action;el(parent).appendChild(t)}
+for(let g of powers)button('speeds','g'+g,'γ '+g,()=>{el('gamma').value=g;update()});
+for(let b=0;b<=4;b++)button('bits','b'+b,b,()=>{bits=b;update()});
+for(let j of marks)button('tiles','tile'+j,j,()=>{el('floor').value=j;update()});
+el('gamma').oninput=el('floor').oninput=update;
+el('pass').onclick=play;
+el('enough').onclick=()=>{bits=bitCount(+el('gamma').value);update()};
+background();update();
+</script>
+</body></html>

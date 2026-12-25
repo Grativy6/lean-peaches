@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moving Shadow · A Lean PEACHES elevator experiment</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#142235;--line:#2b4155;--ink:#f6efe0;--dim:#b3c4d5;--gold:#ffbf83;--aqua:#7dd8c5;--mono:ui-monospace,'Cascadia Code','SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 72% 0%,#1a3042 0,transparent 780px),var(--bg)}
+main{max-width:1160px;margin:auto;padding:28px 36px 50px}.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow,summary,small,thead{font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h1,h2{margin:0;font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(44px,6.6vw,76px);line-height:1.04;margin:19px 0 10px}i,.gold{color:var(--gold)}h2{font-size:clamp(26px,4vw,36px);line-height:1.17}p{margin:8px 0 14px}.lede{font-size:17px;color:var(--dim);max-width:760px;margin-bottom:22px}.aqua{color:var(--aqua)}.quiet{font-size:14px;color:var(--dim)}.num,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{color:var(--ink);cursor:pointer;border-radius:8px;border:1px solid #43566b;background:#192d41;padding:8px 13px;font-size:14px;touch-action:manipulation}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#24190f;font-weight:700}button:disabled{opacity:.48;cursor:default}input[type=range]{width:100%;accent-color:#ffc38c;height:28px;margin:2px 0 5px;cursor:pointer}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}label{font-size:15px;font-weight:600}.layout,.duo{display:grid;grid-template-columns:1.06fr 1fr;gap:18px}.panel,details{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:24px;min-width:0}.stage{background:linear-gradient(#0f1c2d,#11233a);padding:17px;display:flex;flex-direction:column;justify-content:space-between}.stage svg{max-height:496px;width:100%;display:block}.stage .row{padding:0 5px}#passnote{margin:6px;min-height:45px}.tag{background:#0b1a2a;border:1px solid #31475a;border-radius:50px;padding:5px 11px}.preset{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.preset button{min-width:0;padding:7px 4px;font:500 14px var(--mono)}.big{font:28px var(--mono);color:var(--gold)}.config{display:flex;flex-direction:column;justify-content:space-between;gap:15px}.rule{border-top:1px solid var(--line);padding-top:17px}.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.measures>div{border:1px solid #34485b;background:#0b192b;padding:12px 14px;border-radius:12px;min-width:0}.measures small{display:block;margin:0 0 5px;font-size:10px;letter-spacing:.07em}.measures b{font:clamp(19px,2.6vw,28px)/1.35 var(--mono);letter-spacing:-.04em;white-space:nowrap}.result{font:25px Georgia,serif;letter-spacing:-.025em;margin:7px 0}.bits{display:flex;gap:6px;align-items:center;margin:12px 0}.bits button{padding:6px 10px;flex:1}.recovery,.duo{margin-top:18px}.recovery h2{margin:5px 0}.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:20px}.tile{background:#101e2f;border:1px solid #344758;border-radius:9px;padding:10px 0;color:#92a8bd;font:14px/1.5 var(--mono)}.tile strong{font:20px var(--mono);display:block;margin-bottom:9px}.tile span{display:block;font-size:12px}.tile.same{background:#20394b;color:#e5ebf4}.tile.hit{background:#513729;border-color:#f8b97a;color:#ffe1c0}.tile.chosen{box-shadow:0 0 0 2px var(--aqua);border-color:transparent}.tile.unique{background:#17433f;color:#a1f1de}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--dim)}.legend span:before{display:inline-block;width:9px;height:9px;content:'';border-radius:2px;margin-right:7px;background:var(--clr)}.claim{font:24px/1.32 Georgia,serif;letter-spacing:-.015em}.box{border-left:2px solid var(--gold);padding:0 0 0 13px}.eq{font:17px/1.5 var(--mono);color:var(--aqua);margin:12px 0}.section{margin:35px 0 15px}.tbl{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #32475a}td{font:15px var(--mono)}th{font-size:11px;letter-spacing:.04em}td:first-child,th:first-child{padding-left:1px}tr:last-child td{border-bottom:0}.active td{color:var(--gold)}details{margin-top:14px;padding:16px 22px}summary{font-size:12px;cursor:pointer;color:var(--ink);letter-spacing:.06em}details[open] summary{margin-bottom:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d1e3e4;font:13px/1.54 var(--mono)}a{color:var(--aqua);text-underline-offset:3px}.refs{margin-top:20px;color:var(--dim);font-size:13px}footer{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}.pill{font:13px var(--mono);color:var(--aqua)}.live{min-height:67px}.panel p:last-child{margin-bottom:0}
+@media(max-width:900px){main{padding:20px 22px}.layout,.duo{grid-template-columns:1fr}.stage{padding:14px}.stage svg{max-height:475px}.tiles{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.config{gap:18px}}
+@media(max-width:530px){main{padding:16px 13px 30px}.topline .eyebrow{font-size:9px;letter-spacing:.08em}.panel{padding:16px}.stage{padding:10px 6px 14px}.stage>.row{padding:0 7px}.stage .tag{font-size:10px;padding:4px 7px;letter-spacing:.04em}.measures{gap:7px}.measures>div{padding:10px}.measures b{font-size:19px}.big{font-size:22px}.tiles{gap:6px}.tile strong{font-size:17px}.tile span{font-size:10.5px}.tile{padding:7px 0}.eyebrow{font-size:10px}.row{gap:6px}.lede{font-size:15px}.preset button{font-size:13px}td{font-size:13px}.legend{font-size:12px}details{padding:14px}.eq{font-size:15px}.stage button{font-size:13px}#passnote{font-size:13px}}
+body{background:radial-gradient(ellipse at 96% 0%,#1b3945,transparent 800px),#0a1421}
+h1{font-size:clamp(38px,6.1vw,70px)}.lede{max-width:880px}nav{display:flex;gap:9px;margin:22px 0 16px;flex-wrap:wrap}nav button{font-size:15px;padding:10px 15px}nav button[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:#0e2531}
+.lab{display:grid;grid-template-columns:29fr 71fr;gap:16px;align-items:stretch}.viz{padding:16px 14px;background:linear-gradient(180deg,#112237,#0c1b2f)}.tape{display:flex;flex-direction:column;gap:15px;justify-content:space-between}.viz svg{display:block;max-height:380px;width:100%;margin:3px auto}.viz p{margin:0 8px}#head{font:28px Georgia,serif;letter-spacing:-.025em;line-height:1.1}.vstatus{color:var(--dim);font:13px var(--mono);margin:12px 0}.lcd{font:24px/1.2 var(--mono);color:var(--aqua);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.rail{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}.cell{display:flex;align-items:center;justify-content:center;padding:0;border-radius:6px;min-width:0;font:600 clamp(14px,1.6vw,21px)/2.15 var(--mono)}.cell.off{background:#0b1828;color:#aebfcd;border:1px solid #375067}.cell.on{background:#f6ba85;color:#271b17;border:1px solid #fabd86}.rail.cool .cell.on{background:#79d8c3;color:#071f27;border-color:#79d8c3}.cell.wait{background:#132034;color:#5a7086;border:1px dashed #3b536a}.tick{font:12px/1.7 var(--mono);color:#a6b8c9;text-align:center}.cell.last{outline:2px solid white;outline-offset:0}.rowname{font:600 11px var(--mono);color:var(--dim);letter-spacing:.09em;text-transform:uppercase;margin:7px 0}
+.readout{padding:14px;background:#0b192a;border-radius:12px;border:1px solid #2a465d}.readout .row{gap:8px}.readout p{margin:5px 0 0}.prominent{font:23px/1.3 Georgia,serif}.btns{display:flex;gap:7px;flex-wrap:wrap}.btns button{flex:1;white-space:nowrap;font-size:14px}.mini{padding:5px 9px;font-size:12px}.dim{color:var(--dim)}.numbers{font-variant-numeric:tabular-nums}.range{padding:0 8px}#truth{font:18px var(--mono);color:var(--gold)}.bar{height:6px;background:#1e3347;margin:12px 0;border-radius:5px;overflow:hidden}.bar span{display:block;height:100%;background:var(--aqua);transition:width .13s}#resultBox{min-height:90px}.shadows{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+.mark{font:15px var(--mono);border-radius:6px;border:1px solid #30455a;min-width:0;text-align:center;color:#758a9e;padding:8px 0;background:#0c1929}.mark.good{color:#a8f6e5;background:#14383c;border-color:#356464}.mark.win{background:var(--aqua);border-color:var(--aqua);color:#0d2529;font-weight:750}
+h3{font:25px/1.12 Georgia,serif;letter-spacing:-.02em;margin:8px 0 12px}#demoNote{min-height:39px}.modes{margin:14px 0}.duo article{padding:22px}.explain{margin:25px 0}.quiet b{color:var(--ink)}.claim{font-size:22px}#casebox{margin-top:16px}.eq{overflow-wrap:anywhere}.rule{margin-top:10px}#basechoice{cursor:pointer;accent-color:var(--aqua);width:18px;height:18px;vertical-align:middle}#play{min-width:108px}.sp{padding-top:9px}#clock{font:12px var(--mono)}.data{font:15px/1.35 var(--mono);color:var(--gold)}.static{font-size:15px}.static td{line-height:1.6}button.active{color:var(--aqua);border-color:var(--aqua)}
+[hidden]{display:none!important}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.viz{display:grid;grid-template-columns:minmax(138px,9fr) 11fr;align-items:center;gap:0 6px}.viz svg{grid-row:1/5;grid-column:1;max-height:260px}.viz .range{grid-row:1/4;grid-column:2}.viz .vstatus{grid-column:2}.viz{padding:10px}.tape{padding:20px}nav{flex-wrap:nowrap}nav button{flex:1;font-size:14px;padding:9px}.rail{gap:4px}}
+@media(max-width:530px){.viz{grid-template-columns:43fr 57fr}.viz .range{padding:0 4px}.viz .range label{font-size:13px}.viz .range p,.viz .vstatus{font-size:12px}.viz .vstatus{margin:4px 0}.viz svg{max-height:205px}.rail{gap:2px}.cell{border-radius:4px;font-size:13px}.tick{font-size:10px}.shadows{grid-template-columns:repeat(8,1fr);gap:4px}.mark{font-size:13px;padding:5px 0}nav{gap:5px;margin:12px 0}nav button{font-size:12px;padding:7px 3px}.tape{padding:14px;gap:11px}.btns button{font-size:13px;padding:8px 5px}.btns{gap:5px}.lcd{font-size:20px}#head{font-size:24px}.duo article{padding:16px}.static td{font-size:12px}.readout{padding:10px}.lab{gap:10px}#clock{font-size:11px}.data{font-size:13px}.rowname{font-size:10px}.mini{font-size:12px}h1{font-size:39px}.rule{padding-top:11px}.viz .range .row{gap:4px}.range #truth{font-size:16px}.quiet{font-size:13px}}
+#edgeText{margin-top:10px;color:var(--dim);max-width:920px}#tape .cell,.cell{font-weight:500}#clock{white-space:normal;text-align:center}
+@media(max-width:530px){#times .tick{font-size:8.4px}.cell{font-size:12px;line-height:2.65}}
+
+#tape,#base{margin-top:6px}
+
+.liftlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;align-items:center;margin-top:1.25rem}
+.liftlinks a{font:500 13px/1.6 system-ui,sans-serif;color:#a9d6dc;text-underline-offset:4px}
+.liftlinks a:is([aria-current],:hover,:focus-visible){color:#ffbf83}
+.liftlinks a[aria-current]{text-decoration:none}
+</style></head><body><main><header>
+<div class="row topline">
+<div class="logo"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 12C4 5 0 23 16 29C32 22 28 5 16 12" fill="#e9996a"/><path d="M16 12Q23 18 16 29C32 22 28 5 16 12" fill="#ffc995"/><path d="M16 10Q15 0 5 4Q8 10 16 10M16 11Q19 1 28 4Q25 10 16 11" fill="#80d6bf"/></svg><span class="eyebrow">Hearthline &nbsp; / &nbsp; PEACHES · 02</span></div>
+<span class="eyebrow">24 Dec 2026</span></div>
+<div class="liftlinks" role="navigation" aria-label="Elevator trilogy"><a href="index.html">Elevator trilogy</a><a href="The-Last-Meter.html">01 · The Last Meter</a><a href="The-Moving-Shadow.html" aria-current="page">02 · The Moving Shadow</a><a href="Every-Third-Tick.html">03 · Every Third Tick</a><a href="index.html#recipe">Recipe</a></div>
+<h1>The moving <i>shadow</i></h1>
+<p class="lede">At the starting line, all 16 markers read zero. Keep the same whole-meter ruler. Let the elevator travel one sixteenth of a meter per tick. What can the trace tell us?</p>
+</header>
+<nav aria-label="Select a measurement protocol"><button data-mode="fixed" aria-pressed="true">01 &nbsp; Count the ones</button><button data-mode="phase" aria-pressed="false">02 &nbsp; Miss the start</button><button data-mode="adaptive" aria-pressed="false">03 &nbsp; Four looks</button></nav>
+<div class="lab">
+<aside class="panel viz">
+<div class="range">
+<div class="row"><label for="mark">Choose a floor</label><output id="truth" for="mark"></output></div>
+<input type="range" min="0" max="15" step="1" value="11" id="mark">
+<div class="row" style="margin-bottom:10px"><button id="random" class="mini">Mystery floor</button><button id="reveal" class="mini" hidden>Reveal</button></div>
+<div id="phaseControls" hidden>
+<div class="row"><label for="phase">Start offset</label><output id="shift" for="phase"></output></div>
+<input id="phase" type="range" min="0" max="15" step="1" value="7">
+<label><input type="checkbox" id="basechoice" checked> Observe base</label></div>
+<p id="short" class="quiet"></p>
+</div>
+<svg viewBox="0 0 245 275" id="drawing" role="img" aria-label="The highlighted floor crossing a meter line in the lab"><defs><linearGradient id="brass"><stop stop-color="#344f62"/><stop offset=".3" stop-color="#253c50"/><stop offset=".7" stop-color="#182f46"/><stop offset="1" stop-color="#304b61"/></linearGradient></defs><g id="scene"></g></svg>
+<div class="vstatus" id="clock"></div>
+</aside>
+<section class="panel tape">
+<div><div class="row"><span class="eyebrow gold" id="kicker"></span><span class="pill" id="counter"></span></div>
+<div id="head" style="margin-top:10px"></div>
+<p class="quiet" id="demoNote"></p></div>
+<div id="strip">
+<div class="row"><span class="rowname" id="samplename">Marker reading · meters</span><button class="mini" id="mix">Shuffle readings</button></div>
+<div id="tape" class="rail"></div>
+<div id="times" class="rail"></div>
+<div id="ref"><div class="rowname aqua">Base reading · meters</div><div id="base" class="rail cool"></div></div>
+</div>
+<div id="adaptive" class="tbl" hidden><table><thead><tr><th>Tick</th><th>Question</th><th>Meter</th><th>Bit</th><th>Floors left</th></tr></thead><tbody id="cuts"></tbody></table></div>
+<div class="readout" id="resultBox" aria-live="polite"><div class="row"><span id="result" class="prominent"></span><span class="lcd" id="word"></span></div><p id="why" class="quiet"></p></div>
+<div>
+<div class="row" style="margin-bottom:9px"><span class="eyebrow">Consistent floors</span><span class="pill" id="count"></span></div>
+<div id="possible" class="shadows"></div>
+<div class="bar"><span id="progress"></span></div>
+<div class="btns"><button id="play" class="primary">Replay</button><button id="first">Reset</button><button id="step">Step</button><button id="end">Finish</button></div></div>
+</section>
+</div>
+<section class="panel" id="casebox"><div class="row"><span class="eyebrow aqua">Test the assumption</span><button id="edge" class="mini"></button></div>
+<div id="edgeText"></div></section>
+<div class="duo">
+<article class="panel"><span class="eyebrow gold">Why summing works</span>
+<h3>One more floor, one more one</h3>
+<p>At the lab’s starting instant, marker <i>i</i> is <i>i</i>/16 meters above the base. At tick <i>t</i>, the ruler reads</p>
+<div class="eq">qᵢ(t) = ⌊(i + t) / 16⌋.</div>
+<p>The first 1 arrives at tick 16 − <i>i</i>. The window ends at tick 15. That leaves exactly <i>i</i> ones, including zero ones for floor 0. The starting zero was free, so 15 later readings suffice.</p>
+<p class="box claim">Keep the count and you can throw away the order.</p>
+<p>The same identity works for every positive integer N and every nonnegative integer i, even across many meters.</p>
+<div class="eq">Σ ⌊(i + t) / N⌋ = i &nbsp; for t = 0,…,N−1</div>
+<p class="quiet">Shifting the window one tick drops a value and adds that value plus one. Start with the all-zero window and the result follows by induction.</p>
+</article>
+<article class="panel"><span class="eyebrow gold">What is actually measured?</span>
+<h3>Time supplies a second scale</h3>
+<p>The ruler stays coarse. The clock is precise enough to tell when the elevator moves another sixteenth of a meter. With the original γ = 16, that takes about 0.209 nanoseconds per tick in the lab.</p>
+<p>Even the absolute speed can drop out. Watch the base cross two consecutive meter lines. During that interval the chosen marker is one bin ahead for exactly <i>i</i>/16 of the time, assuming constant speed. This continuous version requires measuring durations.</p>
+<p class="box claim">A single reading merges the floors. Motion lets different floors meet the next boundary at different times.</p>
+<p class="quiet">If an operation truly replaces every input by zero and only that identical output evolves afterward, the traces coincide forever. Here the distinct sub-meter heights survive between observations.</p>
+</article>
+</div>
+<section class="panel section"><span class="eyebrow aqua">Three experiments &nbsp; · &nbsp; Three exact costs</span>
+<h2 style="margin:6px 0 14px">How many readings does it take?</h2>
+<div class="tbl"><table class="static"><thead><tr><th>Setup</th><th>Minimum</th><th>Why</th></tr></thead><tbody>
+<tr><td>Known start, fixed times</td><td>15 readings</td><td>Each time cuts at most one of the 15 gaps.</td></tr>
+<tr><td>Unknown start, fixed times</td><td>16 paired times</td><td>Sample every phase, reading the base and marker together.</td></tr>
+<tr><td>Known start, adaptive times</td><td>4 readings</td><td>Each answer halves the candidate set.</td></tr></tbody></table></div>
+<p class="quiet">These are worst-case costs for exact recovery of one floor. A continuous crossing detector reports a time and carries more information than one scheduled reading. Taking fewer readings can require waiting longer.</p></section>
+<details><summary>Miss the start · Reference proof and limits</summary>
+<p>Let p be the unknown base offset in sixteenths. Over 16 consecutive ticks the marker readings sum to p + i and the base readings sum to p. Subtraction cancels p. The two lists can even be shuffled separately. A common additional fraction of a tick leaves every whole-meter reading unchanged, provided the spacing between samples is exactly one tick.</p>
+<p>Why 16? With one sampling phase missing, choose the initial offset so that the missing phase was the only time floors 0 and 1 would have read differently. Even observing the base at every remaining sample cannot distinguish them.</p>
+<p>The simulation lets p range from 0 to 15. The decoder receives only the requested readings. With the base hidden, different floor and offset pairs can give identical records forever. Some extreme records still identify one floor under the simulator’s bounded offset assumption.</p>
+</details>
+<details><summary>Four looks · How to read one bit at a time</summary>
+<p>Begin with floors 0 through 15. To ask whether i ≥ c, wait for a tick t = 16r − c, where r is an integer meter boundary. The answer is yes exactly when the ruler reads at least r. Choose c halfway through the remaining floors. Use the earliest matching tick strictly after the previous one. A high answer contributes a 1 and a low answer contributes a 0.</p>
+<p>At any known tick there are at most two possible readings. Three such answers cannot distinguish sixteen floors. Four suffice. This schedule ends by tick 49. That worst case is optimal. Any exact four-reading strategy has just enough leaves for the 16 possible floors, so all four splits must be even. The floor-15 path therefore needs ticks congruent to 8, 4, 2 and 1 modulo 16, in that order. The earliest chronological choices are 8, 20, 34 and 49. We assume ideal, immediate feedback and a clock that can schedule the next read precisely.</p>
+</details>
+<details><summary>Assumptions, test controls and proof scope</summary>
+<p>Sixteen identifiable markers are equally spaced along the direction of motion, one meter apart in their rest frame and 1/16 m apart in the lab. Choose a single one and follow it without using its identity to decode the record. The diagram shows the underlying motion for teaching. Decoding uses whole-meter measurements only, with exact clocks, uniform motion, no missed readings and no noise. The mystery button hides the floor and exact marker geometry. Animation time is stretched for readability.</p>
+<p>In the aligned experiment, an integer-meter sampling stride is the negative control. It repeats phase 0 forever. In the unknown-start experiment, the two-source ambiguity control compares two indistinguishable histories. In the adaptive experiment, try the latest finish. The verified Lean source treats the exact discrete observation law as an assumption. The continuous duration argument above is separate.</p>
+</details>
+<details><summary>Read the verified Lean 4 source</summary><pre>import Std
+
+/-!
+# The Moving Shadow
+
+One whole-meter ruler, N marks and known uniform motion of 1/N meter per tick.
+The physics enters only through this discrete observation law.
+The fixed, phase-unknown and adaptive experiments have different sampling rules.
+-/
+
+/-!
+# How a moving mark identifies itself
+
+At tick zero mark i lies i/N metres from the ruler origin. Each tick advances
+it by 1/N of a metre. For N = 16, marks 0 through 15 all read zero at first.
+-/
+
+namespace TraceSum
+
+variable {N i t : Nat}
+
+/-- The ruler reports the whole number of metres at tick t. -/
+def reading (N i t : Nat) : Nat := (i + t) / N
+
+/-- Record one complete sweep, from tick 0 through tick N − 1. -/
+def sweep (N i : Nat) : List Nat := (List.range N).map (reading N i)
+
+/-- Compare two windows of length N by including both endpoints. -/
+private theorem slide (f : Nat → Nat) (N : Nat) :
+    f 0 + ((List.range N).map (fun t =&gt; f t.succ)).sum =
+      ((List.range N).map f).sum + f N := by
+  calc
+    _ = ((List.range (N + 1)).map f).sum := by
+      rw [List.range_succ_eq_map, List.map_cons, List.map_map, List.sum_cons]
+      rfl
+    _ = _ := by
+      rw [List.range_succ, List.map_append, List.sum_append, List.map_singleton,
+        List.sum_singleton]
+
+/-- The entering reading exceeds the outgoing one by exactly one metre. -/
+theorem sum_sweep (hN : 0 &lt; N) (i : Nat) : (sweep N i).sum = i := by
+  induction i with
+  | zero =&gt;
+    apply List.sum_eq_zero_iff_forall_eq_nat.mpr
+    intro r hr
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hr
+    simpa only [reading, Nat.zero_add] using Nat.div_eq_of_lt (List.mem_range.mp ht)
+  | succ i ih =&gt;
+    have step := slide (reading N i) N
+    unfold sweep at ih ⊢
+    rw [ih] at step
+    unfold reading at step ⊢
+    rw [Nat.add_div_right _ hN, Nat.add_left_comm i (i / N)] at step
+    simpa only [Nat.succ_add, Nat.add_succ] using Nat.add_left_cancel step
+
+/-- Skip tick zero. Take the N − 1 readings at ticks 1 through N − 1. -/
+def later (N i : Nat) : List Nat :=
+  (List.range (N - 1)).map (fun t =&gt; reading N i t.succ)
+
+theorem sum_later (hi : i &lt; N) : (later N i).sum = i := by
+  cases N with
+  | zero =&gt; omega
+  | succ n =&gt;
+    have full := sum_sweep (Nat.succ_pos n) i
+    unfold sweep at full
+    rw [List.range_succ_eq_map, List.map_cons, List.sum_cons, List.map_map] at full
+    have first : reading (n + 1) i 0 = 0 := Nat.div_eq_of_lt hi
+    rw [first, Nat.zero_add] at full
+    exact full
+
+theorem fifteen_readings (i : Fin 16) :
+    (later 16 i.val).length = 15 ∧ (later 16 i.val).sum = i.val :=
+  ⟨by simp [later], sum_later i.isLt⟩
+
+/-- Adding the readings recovers the original four-bit word exactly. -/
+theorem four_bits (x : BitVec 4) :
+    BitVec.ofNat 4 (later 16 x.toNat).sum = x := by
+  rw [sum_later (show x.toNat &lt; 16 from x.isLt), BitVec.ofNat_toNat, BitVec.setWidth_eq]
+
+/-- During the sweep, the reading switches from zero to one at tick N − i. -/
+theorem threshold (hi : i &lt; N) (ht : t &lt; N) :
+    reading N i t = if t &lt; N - i then 0 else 1 := by
+  unfold reading
+  split
+  · exact Nat.div_eq_of_lt (by omega)
+  · apply Nat.div_eq_of_lt_le
+    · simpa only [Nat.one_mul] using (show N ≤ i + t by omega)
+    · rw [Nat.succ_mul, Nat.one_mul]
+      omega
+
+/-- The list starts at tick one. If it has no ones, use the next tick. -/
+def crossing (xs : List Nat) : Nat := xs.findIdx (· == 1) + 1
+
+theorem crossing_later (hi : i &lt; N) : crossing (later N i) = N - i := by
+  unfold crossing later
+  rw [List.findIdx_map]
+  by_cases h : i = 0
+  · have last : ((List.range (N - 1)).findIdx
+        ((· == 1) ∘ fun t =&gt; reading N i t.succ)) = (List.range (N - 1)).length := by
+      apply List.findIdx_eq_length.mpr
+      intro t ht
+      have hlt := List.mem_range.mp ht
+      simp [threshold hi (show t.succ &lt; N by omega), show t.succ &lt; N - i by omega]
+    rw [last, List.length_range]
+    omega
+  · rw [show N - i = (N - i - 1) + 1 by omega]
+    apply congrArg Nat.succ
+    apply (List.findIdx_eq (by rw [List.length_range]; omega)).mpr
+    constructor
+    · rw [List.getElem_range]
+      simp [threshold hi (show (N - i - 1).succ &lt; N by omega),
+        show ¬ (N - i - 1).succ &lt; N - i by omega]
+    · intro j hj
+      rw [List.getElem_range]
+      simp [threshold hi (show j.succ &lt; N by omega), show j.succ &lt; N - i by omega]
+
+theorem decode_crossing (hi : i &lt; N) : N - crossing (later N i) = i := by
+  rw [crossing_later hi]
+  omega
+
+/-- With an unknown starting offset, marks zero and one can agree forever. -/
+theorem unknown_offset (hN : 1 &lt; N) :
+    ¬ ∃ decode : (Nat → Nat) → Nat, ∀ i offset : Fin N,
+      decode (reading N (i.val + offset.val)) = i.val := by
+  rintro ⟨decode, recover⟩
+  let a : Fin N := ⟨0, by omega⟩
+  let b : Fin N := ⟨1, hN⟩
+  have ha : decode (reading N 1) = 0 := recover a b
+  have hb : decode (reading N 1) = 1 := recover b a
+  omega
+
+end TraceSum
+
+/-!
+# Which fixed schedules recover every mark?
+
+A gap is named by its right endpoint. To tell marks k − 1 and k apart,
+some observation must cut gap k. A single threshold can cut only one gap.
+-/
+
+namespace TraceLower
+
+variable {N : Nat} {Time Value : Type}
+
+/-- The same list of observation times is used for every mark. -/
+def record (read : Time → Fin N → Value) (times : List Time) (i : Fin N) : List Value :=
+  times.map fun t =&gt; read t i
+
+/-- Time can be continuous. The only hypothesis is that any change between
+adjacent marks occurs at the indicated gap. Constant readings are allowed. -/
+def OneCut (read : Time → Fin N → Value) (cut : Time → Nat) : Prop :=
+  ∀ t (i j : Fin N), i.val + 1 = j.val → cut t ≠ j.val → read t i = read t j
+
+theorem every_gap {read : Time → Fin N → Value} {cut : Time → Nat} {times : List Time}
+    (one : OneCut read cut) (inj : Function.Injective (record read times))
+    (k : Nat) (hk : 0 &lt; k) (hN : k &lt; N) : k ∈ times.map cut := by
+  by_cases hit : k ∈ times.map cut
+  · exact hit
+  · have same : record read times ⟨k - 1, by omega⟩ = record read times ⟨k, hN⟩ := by
+      apply List.map_inj_left.mpr
+      intro t ht
+      exact one t _ _ (by simp; omega) (fun e =&gt; hit (List.mem_map.mpr ⟨t, ht, e⟩))
+    have impossible : k - 1 = k := congrArg Fin.val (inj same)
+    omega
+
+/-- A fixed list of arbitrary one-cut observations needs at least N − 1 entries. -/
+theorem threshold_lower_bound {read : Time → Fin N → Value} {cut : Time → Nat}
+    {times : List Time} (one : OneCut read cut)
+    (inj : Function.Injective (record read times)) : N - 1 ≤ times.length := by
+  have sub : List.range&#x27; 1 (N - 1) ⊆ times.map cut := by
+    intro k hk
+    obtain ⟨lo, hi⟩ := List.mem_range&#x27;_1.mp hk
+    exact every_gap one inj k lo (by omega)
+  simpa using (List.nodup_range&#x27; 1).length_le_of_subset sub
+
+/-- The meter reports the whole part of the position (i + t) / N. -/
+def meter (t : Nat) (i : Fin N) : Nat := (i.val + t) / N
+
+theorem meter_value (t : Nat) (i : Fin N) :
+    meter t i = t / N + if N - t % N ≤ i.val then 1 else 0 := by
+  simp only [meter, Nat.add_div (Nat.zero_lt_of_lt i.isLt), Nat.div_eq_of_lt i.isLt,
+    Nat.zero_add, Nat.mod_eq_of_lt i.isLt, Nat.sub_le_iff_le_add]
+
+theorem meter_one_cut : OneCut (meter (N := N)) (fun t =&gt; N - t % N) := by
+  intro t i j adjacent miss
+  change N - t % N ≠ j.val at miss
+  rw [meter_value, meter_value]
+  split &lt;;&gt; split &lt;;&gt; omega
+
+/-- Whole turns add a common baseline. The useful phases are precisely 1 through N − 1. -/
+theorem schedule_iff (times : List Nat) :
+    Function.Injective (record (meter (N := N)) times) ↔
+      ∀ r, 0 &lt; r → r &lt; N → ∃ t ∈ times, t % N = r := by
+  constructor
+  · intro inj r pos lt
+    have hit := every_gap meter_one_cut inj (N - r) (by omega) (by omega)
+    obtain ⟨t, ht, he⟩ := List.mem_map.mp hit
+    exact ⟨t, ht, by omega⟩
+  · intro phases i j eq
+    have le (a b : Fin N) (same : record meter times a = record meter times b) :
+        a.val ≤ b.val := by
+      apply Nat.le_of_not_gt
+      intro gt
+      obtain ⟨t, ht, phase⟩ := phases (N - a.val) (by omega) (by omega)
+      have h : meter t a = meter t b := List.map_inj_left.mp same t ht
+      rw [meter_value, meter_value, phase] at h
+      split at h &lt;;&gt; split at h &lt;;&gt; omega
+    exact Fin.ext (Nat.le_antisymm (le i j eq) (le j i eq.symm))
+
+theorem meter_lower_bound {times : List Nat}
+    (inj : Function.Injective (record (meter (N := N)) times)) : N - 1 ≤ times.length :=
+  threshold_lower_bound meter_one_cut inj
+
+/-- Sampling once at each nonzero residue attains the bound, including N = 1. -/
+theorem sharp (N : Nat) :
+    ∃ times : List Nat, times.length = N - 1 ∧
+      Function.Injective (record (meter (N := N)) times) := by
+  refine ⟨List.range&#x27; 1 (N - 1), List.length_range&#x27;, (schedule_iff _).mpr ?_⟩
+  intro r pos lt
+  exact ⟨r, List.mem_range&#x27;_1.mpr ⟨pos, by omega⟩, Nat.mod_eq_of_lt lt⟩
+
+end TraceLower
+
+/-!
+The reference trace removes the unknown starting position. N is the number
+of marks per meter and t counts ticks. Each tick moves the elevator by 1/N m.
+The starting position is p ticks above zero. Any further common fraction of
+one tick leaves the two whole-meter readings unchanged at every integer tick.
+-/
+namespace TracePhase
+
+def readAt (N p i t : Nat) : Nat := (p + i + t) / N
+
+def viewAt (N p i t : Nat) : Nat × Nat :=
+  (readAt N p 0 t, readAt N p i t)
+
+/-- Without a base reference, shifting the start can mimic a different marker.
+    The two entire trajectories agree on the tracked marker for every tick. -/
+theorem unreferenced (N : Nat) :
+    readAt N 1 0 = readAt N 0 1 := by
+  rfl
+
+/-- A schedule identifies i even if two competing runs have different starts. -/
+def Separates (N : Nat) (times : List Nat) : Prop :=
+  ∀ p q i j : Nat, i &lt; N → j &lt; N →
+    times.map (viewAt N p i) = times.map (viewAt N q j) → i = j
+
+/-- If t misses phase k, placing the base at N−1−k hides the first gap. -/
+theorem missed {N k t : Nat} (hk : k &lt; N) (hN : 1 &lt; N) (ht : t % N ≠ k) :
+    viewAt N (N-1-k) 0 t = viewAt N (N-1-k) 1 t := by
+  let p := N - 1 - k
+  have hp : p &lt; N := by unfold p; omega
+  have hp1 : p + 1 ≤ N := by omega
+  have rem : t % N &lt; N := Nat.mod_lt _ (by omega)
+  suffices h : (p + t) / N = (p + t + 1) / N by
+    unfold viewAt readAt
+    change (_, (p + 0 + t) / N) = (_, (p + 1 + t) / N)
+    rw [Nat.add_zero p, Nat.add_right_comm p 1 t, h]
+  have notTop : (p + t) % N ≠ N - 1 := by
+    rw [Nat.add_mod, Nat.mod_eq_of_lt hp]
+    by_cases h : p + t % N &lt; N
+    · rw [Nat.mod_eq_of_lt h]
+      unfold p at *
+      omega
+    · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
+      unfold p at *
+      omega
+  have bound := Nat.mod_lt (p+t) (show 0 &lt; N by omega)
+  rw [Nat.add_div (b := 1) (by omega), Nat.div_eq_of_lt hN, Nat.mod_eq_of_lt hN, ite_eq_right (by omega)]
+  simp
+
+/-- With unknown phase, a fixed schedule must sample every residue, even zero. -/
+theorem every_phase {N : Nat} {times : List Nat} (hN : 1 &lt; N) (h : Separates N times) :
+    List.range N ⊆ times.map (· % N) := by
+  intro k hk
+  have klt := List.mem_range.mp hk
+  apply Classical.byContradiction
+  intro miss
+  have same : times.map (viewAt N (N-1-k) 0) = times.map (viewAt N (N-1-k) 1) := by
+    apply List.map_congr_left
+    intro t ht
+    exact missed klt hN (fun e =&gt; miss (List.mem_map.mpr ⟨t, ht, e⟩))
+  have bad := h _ _ 0 1 (by omega) hN same
+  omega
+
+theorem necessary {N : Nat} {times : List Nat} (hN : 1 &lt; N) (h : Separates N times) :
+    N ≤ times.length := by
+  simpa using List.nodup_range.length_le_of_subset (every_phase hN h)
+
+end TracePhase
+
+namespace TracePhase
+
+variable {N : Nat}
+
+/-- Even a scrambled sweep retains its sum. -/
+theorem scrambled_sum {xs ys : List Nat} (h : xs.Perm ys) : xs.sum = ys.sum := by
+  induction h with
+  | nil =&gt; rfl
+  | cons x _ ih =&gt; simp only [List.sum_cons, ih]
+  | swap x y xs =&gt; simp only [List.sum_cons]; omega
+  | trans _ _ ab bc =&gt; exact ab.trans bc
+
+theorem scrambled_recovery (hN : 0 &lt; N) (i : Nat) (ys : List Nat)
+    (h : ys.Perm (TraceSum.sweep N i)) : ys.sum = i :=
+  (scrambled_sum h).trans (TraceSum.sum_sweep hN i)
+
+/-- Subtract the sum for the base from the sum for the mark. -/
+def decode (pairs : List (Nat × Nat)) : Nat :=
+  (pairs.map Prod.snd).sum - (pairs.map Prod.fst).sum
+
+theorem paired_recovery (hN : 0 &lt; N) (p i : Nat) :
+    decode ((List.range N).map (viewAt N p i)) = i := by
+  unfold decode
+  rw [List.map_map, List.map_map]
+  change (TraceSum.sweep N (p+i)).sum - (TraceSum.sweep N (p+0)).sum = i
+  rw [TraceSum.sum_sweep hN, TraceSum.sum_sweep hN]
+  omega
+
+theorem sufficient (hN : 0 &lt; N) : Separates N (List.range N) := by
+  intro p q i j _ _ same
+  rw [← paired_recovery hN p i, ← paired_recovery hN q j, same]
+
+/-- All N phases suffice. Extra readings and whole-meter offsets may be ignored. -/
+theorem schedule_iff {times : List Nat} (hN : 1 &lt; N) :
+    Separates N times ↔ List.range N ⊆ times.map (· % N) := by
+  refine ⟨every_phase hN, ?_⟩
+  intro all p q i j hi hj same
+  apply sufficient (show 0 &lt; N by omega) p q i j hi hj
+  apply List.map_congr_left
+  intro t ht
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp (all ht)
+  have split (a k : Nat) :
+      readAt N a k s = readAt N a k (s % N) + s / N := by
+    unfold readAt
+    conv =&gt; lhs; rw [← Nat.mod_add_div s N, ← Nat.add_assoc]
+    rw [Nat.add_mul_div_left _ _ (by omega)]
+  have at_s := List.map_inj_left.mp same s hs
+  simp only [viewAt, Prod.mk.injEq, split, Nat.add_right_cancel_iff] at at_s
+  exact Prod.ext at_s.1 at_s.2
+
+theorem sharp (hN : 1 &lt; N) :
+    Separates N (List.range N) ∧ ∀ times, Separates N times → N ≤ times.length :=
+  ⟨sufficient (by omega), fun _ =&gt; necessary hN⟩
+
+end TracePhase
+
+/-!
+Four adaptive readings identify a fixed mark on a moving grid.
+A tick measures an offset of one sixteenth of a lab metre.
+-/
+
+namespace TraceAdaptive
+
+def reading (t : Nat) (i : Fin 16) : Nat := (t + i.val) / 16
+
+/-- Even at a very late tick, the whole bin count has only two possibilities. -/
+theorem binary (t : Nat) (i : Fin 16) :
+    reading t i = t / 16 ∨ reading t i = t / 16 + 1 := by
+  unfold reading
+  omega
+
+/-- At the tick for a cut, a high reading means the mark is at or above it. -/
+theorem threshold (r c : Nat) (hr : 0 &lt; r) (hc : c ≤ 16) (i : Fin 16) :
+    r ≤ reading (16 * r - c) i ↔ c ≤ i.val := by
+  unfold reading
+  omega
+
+/-- Even an arbitrary encoding into three bits must have a collision. -/
+theorem three_bits (f : Fin 16 → Fin 8) : ¬ Function.Injective f := by
+  intro inj
+  have distinct : ((List.finRange 16).map f).Nodup :=
+    List.pairwise_map.mpr ((List.nodup_finRange 16).imp inj.ne)
+  have sub : (List.finRange 16).map f ⊆ List.finRange 8 :=
+    fun a _ =&gt; List.mem_finRange a
+  have bound : 16 ≤ 8 := by simpa using distinct.length_le_of_subset sub
+  exact (by decide : ¬ 16 ≤ 8) bound
+
+/-- The state can include all past readings. A protocol chooses its own next tick
+and updates its state using only the previous state and the observed bin. -/
+structure Protocol (S : Type) where
+  initial : S
+  tick : S → Nat
+  update : S → Nat → S
+
+namespace Protocol
+
+variable {S : Type} (p : Protocol S)
+
+def run (i : Fin 16) : Nat → S
+  | 0 =&gt; p.initial
+  | n + 1 =&gt;
+    let s := run i n
+    p.update s (reading (p.tick s) i)
+
+/-- Store just the high or low answer to each query. -/
+def code (i : Fin 16) : Nat → Nat
+  | 0 =&gt; 0
+  | n + 1 =&gt;
+    let t := p.tick (p.run i n)
+    2 * code i n + (reading t i - t / 16)
+
+theorem code_lt (i : Fin 16) (n : Nat) : p.code i n &lt; 2 ^ n := by
+  induction n with
+  | zero =&gt; simp [code]
+  | succ n ih =&gt;
+    have := binary (p.tick (p.run i n)) i
+    rw [code, Nat.pow_succ]
+    dsimp only
+    omega
+
+/-- Equal answer strings force identical states, including all chosen ticks
+if the observer saves them. -/
+theorem same_state (i j : Fin 16) (n : Nat) :
+    p.code i n = p.code j n → p.run i n = p.run j n := by
+  induction n with
+  | zero =&gt;
+    intro _
+    rfl
+  | succ n ih =&gt;
+    intro h
+    rw [code, code] at h
+    dsimp only at h
+    have hi := binary (p.tick (p.run i n)) i
+    have hj := binary (p.tick (p.run j n)) j
+    have prev : p.code i n = p.code j n := by omega
+    have same := ih prev
+    rw [same] at h hi
+    have eq : reading (p.tick (p.run j n)) i = reading (p.tick (p.run j n)) j := by
+      omega
+    rw [run, run]
+    dsimp only
+    rw [same, eq]
+
+/-- At the first differing answer, the larger mark takes the high branch. -/
+theorem code_mono (i j : Fin 16) (h : i.val ≤ j.val) (n : Nat) :
+    p.code i n ≤ p.code j n := by
+  induction n with
+  | zero =&gt; exact Nat.le_refl _
+  | succ n ih =&gt;
+    rw [code, code]
+    dsimp only
+    by_cases same : p.code i n = p.code j n
+    · rw [same, p.same_state i j n same]
+      unfold reading
+      omega
+    · have hi := binary (p.tick (p.run i n)) i
+      have hj := binary (p.tick (p.run j n)) j
+      omega
+
+variable {n : Nat} (decode : S → Nat) (correct : ∀ i, decode (p.run i n) = i.val)
+
+include correct in
+/-- Exact recovery forces distinct increasing codes, one per mark. -/
+private theorem gap (a d : Nat) (h : a + d &lt; 16) :
+    p.code ⟨a, by omega⟩ n + d ≤ p.code ⟨a+d, h⟩ n := by
+  induction d with
+  | zero =&gt; exact Nat.le_refl _
+  | succ d ih =&gt;
+    let i : Fin 16 := ⟨a+d, by omega⟩
+    let j : Fin 16 := ⟨a+d+1, h⟩
+    have lt : i.val &lt; j.val := Nat.lt_succ_self _
+    have neq : p.code i n ≠ p.code j n := by
+      intro eq
+      exact Nat.ne_of_lt lt (by rw [← correct i, ← correct j, p.same_state i j n eq])
+    have strict := Nat.lt_of_le_of_ne (p.code_mono i j (Nat.le_of_lt lt) n) neq
+    exact Nat.lt_of_le_of_lt (ih (by omega)) strict
+
+include correct in
+/-- A bound for every deterministic adaptive protocol, even with unrestricted
+tick order and arbitrarily much memory. A stopped protocol can keep its state. -/
+theorem at_least_four : 4 ≤ n := by
+  have span := p.gap decode correct 0 15 (by decide)
+  have top := p.code_lt 15 n
+  change p.code 0 n + 15 ≤ p.code 15 n at span
+  have bound : 2 ^ 4 ≤ 2 ^ n := by omega
+  exact (Nat.pow_le_pow_iff_right (by decide : 1 &lt; 2)).mp bound
+
+variable (exact4 : ∀ i, decode (p.run i 4) = i.val)
+
+include exact4 in
+/-- Sixteen distinct four-bit answer strings in increasing order leave no gaps. -/
+theorem code_eq (i : Fin 16) : p.code i 4 = i.val := by
+  have lo := p.gap decode exact4 0 i.val (by omega)
+  have hi := p.gap decode exact4 i.val (15 - i.val) (by omega)
+  simp only [Nat.zero_add] at lo
+  have end_eq : i.val + (15 - i.val) = 15 := by omega
+  simp only [end_eq] at hi
+  have top := p.code_lt 15 4
+  change p.code 0 4 + i.val ≤ p.code i 4 at lo
+  change p.code i 4 + (15 - i.val) ≤ p.code 15 4 at hi
+  omega
+
+private theorem drop_bit (i : Fin 16) (k : Nat) :
+    p.code i k = p.code i (k+1) / 2 := by
+  have := binary (p.tick (p.run i k)) i
+  rw [code]
+  dsimp only
+  omega
+
+include exact4 in
+theorem prefix_eq (i : Fin 16) (k : Nat) (hk : k ≤ 4) :
+    p.code i k = i.val / 2 ^ (4 - k) := by
+  have a := p.drop_bit i 0
+  have b := p.drop_bit i 1
+  have c := p.drop_bit i 2
+  have d := p.drop_bit i 3
+  have e := p.code_eq decode exact4 i
+  simp only [Nat.reduceAdd] at a b c d
+  have cases : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl &lt;;&gt;
+    simp only [Nat.reduceSub, Nat.reducePow, Nat.div_one] &lt;;&gt; omega
+
+/-- Adjacent candidates can separate only at the bin boundary between them. -/
+private theorem forced_tick (i j : Fin 16) (k : Nat)
+    (adj : i.val + 1 = j.val) (left : p.code i k = p.code 15 k)
+    (right : p.code j k = p.code 15 k)
+    (split : p.code i (k+1) ≠ p.code j (k+1)) :
+    p.tick (p.run 15 k) % 16 = 15 - i.val := by
+  have diff : reading (p.tick (p.run 15 k)) i ≠ reading (p.tick (p.run 15 k)) j := by
+    intro h
+    apply split
+    rw [code, code]
+    dsimp only
+    rw [left, right, p.same_state i 15 k left, p.same_state j 15 k right, h]
+  unfold reading at diff
+  omega
+
+include exact4 in
+/-- With four readings, the path of mark 15 must test cuts 8, 12, 14 and 15.
+The earliest possible ticks on that path are 8, 20, 34 and 49. -/
+theorem time_lower_bound
+    (ordered : ∀ k, k &lt; 3 → p.tick (p.run 15 k) ≤ p.tick (p.run 15 (k+1))) :
+    49 ≤ p.tick (p.run 15 3) := by
+  have splits (i j : Fin 16) (k : Nat)
+      (h : k &lt; 4 ∧ i.val + 1 = j.val ∧
+        i.val / 2 ^ (4 - k) = 15 / 2 ^ (4 - k) ∧
+        j.val / 2 ^ (4 - k) = 15 / 2 ^ (4 - k) ∧
+        i.val / 2 ^ (4 - (k + 1)) ≠ j.val / 2 ^ (4 - (k + 1))) :
+      p.tick (p.run 15 k) % 16 = 15 - i.val := by
+    obtain ⟨hk, adj, left, right, split⟩ := h
+    apply p.forced_tick i j k adj
+    · rw [p.prefix_eq decode exact4 i k (by omega), p.prefix_eq decode exact4 15 k (by omega)]
+      exact left
+    · rw [p.prefix_eq decode exact4 j k (by omega), p.prefix_eq decode exact4 15 k (by omega)]
+      exact right
+    · rw [p.prefix_eq decode exact4 i _ hk, p.prefix_eq decode exact4 j _ hk]
+      exact split
+  have a : p.tick (p.run 15 0) % 16 = 8 := splits 7 8 0 (by decide)
+  have b : p.tick (p.run 15 1) % 16 = 4 := splits 11 12 1 (by decide)
+  have c : p.tick (p.run 15 2) % 16 = 2 := splits 13 14 2 (by decide)
+  have d : p.tick (p.run 15 3) % 16 = 1 := splits 14 15 3 (by decide)
+  have ab := ordered 0 (by decide)
+  have bc := ordered 1 (by decide)
+  have cd := ordered 2 (by decide)
+  simp only [Nat.reduceAdd] at ab bc cd
+  omega
+
+end Protocol
+
+/-- The next cut is the midpoint of the remaining interval. -/
+structure Search where
+  round : Nat
+  lastCut : Nat
+  lo : Nat
+  half : Nat
+
+def Search.cut (s : Search) : Nat := s.lo + s.half
+
+inductive Schedule where
+  | onePerRound
+  | earliest
+
+/-- The earliest schedule stays in the current round if the next cut is smaller. -/
+def nextRound (mode : Schedule) (s : Search) : Nat :=
+  match mode with
+  | .onePerRound =&gt; s.round + 1
+  | .earliest =&gt; if s.cut &lt; s.lastCut then s.round else s.round + 1
+
+def search (mode : Schedule) : Protocol Search where
+  initial := ⟨0, 0, 0, 8⟩
+  tick s := 16 * nextRound mode s - s.cut
+  update s bin :=
+    let r := nextRound mode s
+    ⟨r, s.cut, if r ≤ bin then s.cut else s.lo, s.half / 2⟩
+
+/-- The first tick is positive and the fourth tick is at most the stated limit. -/
+def ordered (mode : Schedule) (i : Fin 16) (limit : Nat) : Prop :=
+  let p := search mode
+  let t := fun n =&gt; p.tick (p.run i n)
+  0 &lt; t 0 ∧ t 0 &lt; t 1 ∧ t 1 &lt; t 2 ∧ t 2 &lt; t 3 ∧ t 3 ≤ limit
+
+instance (mode : Schedule) (i : Fin 16) (limit : Nat) : Decidable (ordered mode i limit) := by
+  unfold ordered
+  infer_instance
+
+theorem simple_correct : ∀ i : Fin 16,
+    ((search .onePerRound).run i 4).lo = i.val ∧ ordered .onePerRound i 63 := by
+  decide
+
+theorem earliest_correct : ∀ i : Fin 16,
+    ((search .earliest).run i 4).lo = i.val ∧ ordered .earliest i 49 := by
+  decide
+
+theorem worst_case :
+    (search .earliest).tick ((search .earliest).run 15 3) = 49 := by decide
+
+end TraceAdaptive
+</pre></details>
+<footer class="row"><span class="eyebrow">Chris Pang &amp; Hearthline &nbsp; · &nbsp; Christmas Eve</span><span class="quiet">Offline experiment &nbsp; · &nbsp; Lean 4.37.0-rc1</span></footer></main>
+<script>'use strict';
+const el=id=>document.getElementById(id),txt=(id,v)=>el(id).textContent=v,html=(id,v)=>el(id).innerHTML=v;
+const I=Array.from({length:16},(_,i)=>i),meter=(i,t,p=0)=>Math.floor((i+t+p)/16),sum=r=>r.reduce((a,b)=>a+b,0),word=i=>i.toString(2).padStart(4,'0');
+let mode='fixed',i=11,phase=7,baseSeen=true,count=16,alias=false,secret=false,mixed=false,ids=I,refs=I,anim=0,playing=false;
+const stop=()=>{cancelAnimationFrame(anim);playing=false;anim=0};
+const startPhase=()=>mode==='phase'?phase:0;
+function search(mark){
+ let lo=0,hi=15,last=0,round=0,rows=[];
+ for(let k=0;k<4;k++){
+  const cut=Math.ceil((hi+lo)/2);
+  if(cut>=last)round++;
+  const t=16*round-cut,v=meter(mark,t),yes=+(v>=round);
+  if(yes)lo=cut;else hi=cut-1;
+  rows.push({cut,t,v,yes,lo,hi,round});last=cut
+ }
+ return rows;
+}
+function samples(){
+ if(mode==='adaptive')return search(i);
+ return I.map(j=>{let t=alias?j*16:j;return {t,v:meter(i,t,startPhase()),b:meter(0,t,startPhase())}})
+}
+function candidates(rows){
+ // If the order is erased, the decoder receives only the two sums (or one sum).
+ if(mixed&&rows.length===16){
+  const v=sum(ids.map(j=>rows[j].v));
+  if(mode==='fixed')return [v];
+  if(baseSeen)return [v-sum(refs.map(j=>rows[j].b))];
+  return I.filter(m=>m<=v&&v-m<16);
+ }
+ if(mode==='adaptive'||mode==='fixed')return I.filter(m=>rows.every(r=>meter(m,r.t)===r.v));
+ return I.filter(m=>I.some(p=>rows.every(r=>meter(m,r.t,p)===r.v&&(!baseSeen||meter(0,r.t,p)===r.b))));
+}
+function shuffle(a){let r=[...a];for(let j=r.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[r[j],r[k]]=[r[k],r[j]]}return r}
+const aqua='#7dd8c5',gold='#ffbf83',gray='#a4bfd3';
+function line(x,y,u,v,c,w=1){return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,f,c='none',z=1,r=0){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+z+'"/>'}
+function label(x,y,t,c=gray,n=12,anchor='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="ui-monospace,monospace" font-size="'+n+'" text-anchor="'+anchor+'">'+t+'</text>'}
+function draw(t,rows){
+ const p=startPhase(),max=alias?16:mode==='phase'?3:mode==='adaptive'?4.25:2;
+ let H=231/max,Y=z=>252-z*H,bot=(t+p)/16,top=bot+15/16,mark=bot+i/16;
+ const last=rows.at(-1),showBase=mode==='phase'&&baseSeen;
+ let s=rect(50,11,131,250,'#0a1626','#253e56',1,7);
+ for(let x of [63,167]){
+  s+=line(x,14,x,259,'#364d61',2);
+  for(let a=24;a<260;a+=13)s+=line(x-4,a,x+4,a,'#354e65',1.8)
+ }
+ for(let j=0;j<=max;j++){
+  const h=Y(j);
+  s+=line(40,h,190,h,'#507088',1.15)+label(35,h+4,j+'m',gray,13,'end');
+ }
+ if(secret){
+  if(mixed){s+=label(115,137,'Order erased',gray,12)}else if(last!==undefined){
+   s+=rect(68,Y(last.v+1),95,H,'#6b4736',gold,1.3,2);
+   if(showBase)s+=rect(52,Y(last.b+1),10,H,aqua);
+   s+=label(115,Y(last.v+.5)+4,last.v+' m','#ffe9ce',alias?10:18)
+  }else s+=label(115,139,'?',gray,38)
+ }else{
+  if(mode!=='phase'||baseSeen){
+   s+=line(115,12,115,Y(top),'#57718a',2);
+   s+=rect(72,Y(top),87,H*15/16,'url(#brass)','#7796a7',1,1);
+   for(let j of I){let h=Y(bot+j/16);
+    if(!alias&&j<15){for(let x=82;x<151;x+=16)s+=rect(x,h-H/22,8,H/37,j%5===2?'#b18f70':'#6c8a9c')}
+    s+=line(73,h,158,h,'#8bb0c8',alias?.45:.8)
+   }
+   s+=line(68,Y(bot),162,Y(bot),aqua,2);
+  }
+  const pos=Y(mark);
+  s+=line(68,pos,180,pos,gold,2.7)+rect(180,pos-10,59,20,gold,'none',0,4)+label(209,pos+4,'F'+i,'#102133',13);
+ }
+ html('scene',s);
+ txt('clock','Lab tick '+(Math.abs(t-Math.round(t))<.001?Math.round(t):t.toFixed(1))+' · '+(t/(16*Math.sqrt(255/256)*.299792458)).toFixed(2)+' ns')
+}
+function writeTape(rows){
+ function tape(mask,key){return mask.map(j=>{const v=rows[j]?.[key];return '<div class="cell '+(v===undefined?'wait':v?'on':'off')+(!mixed&&j===count-1?' last':'')+'">'+(v??'·')+'</div>'}).join('')}
+ html('tape',tape(mixed?ids:I,'v'));html('base',tape(mixed?refs:I,'b'));
+ el('ref').hidden=mode!=='phase'||!baseSeen;el('times').hidden=mixed;
+ html('times',I.map(j=>'<span class="tick">'+(alias?j*16:j)+'</span>').join(''));
+ el('samplename').style.marginBottom='10px';txt('samplename',mixed?'Marker · order erased':'Marker · readings above ticks');
+ el('mix').disabled=count!==16||alias;txt('mix',mixed?'Restore order':'Shuffle readings');
+}
+function render(tNow){
+ const all=samples(),rows=all.slice(0,count),n=all.length,done=count===n,adaptive=mode==='adaptive',ph=mode==='phase',s=sum(rows.map(r=>r.v)),b=sum(rows.map(r=>r.b??0));
+ const t=tNow??rows.at(-1)?.t??0,valid=candidates(rows);
+ el('phaseControls').hidden=!ph;el('basechoice').checked=baseSeen;
+ el('mark').value=i;el('mark').hidden=secret;el('reveal').hidden=!secret;txt('truth',secret?'?':'F'+i);
+ el('phase').value=phase;txt('shift',phase+'/16 m');
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
+ txt('short',secret&&mixed?'The decoder receives just the totals.':secret?'Only the most recent meter bin is visible.':ph&&!baseSeen?'The base is hidden. The decoder does not know the offset.':'Gold tracks the chosen marker. Teal follows the base.');
+ txt('counter',count+' / '+n+(adaptive?' looks':ph&&baseSeen?' pairs':' samples'));
+ el('strip').hidden=adaptive;el('adaptive').hidden=!adaptive;
+ if(!adaptive)writeTape(rows);
+ let title,why,kicker,note,edge,edgeText;
+ if(mode==='fixed'){
+  kicker=alias?'Control · 16 ticks apart':'Aligned · one tick apart';
+  title=alias?'Every floor gives this same trace.':'How many times did it read one?';
+  note=alias?'The elevator moves a full meter between readings. The display changes every time, while all sixteen candidates stay together.':'Start with the base at zero. Take 16 readings, including the initial zero. Each tick moves the elevator 1/16 m.';
+  why=alias?'A one-meter stride repeats the same position within each bin. No number of these samples can identify the floor.':done?'The trace contains '+s+' one'+(s===1?'':'s')+'. That count gives the floor number, even shuffled.':s?'The first 1 arrived on tick '+rows.find(r=>r.v===1).t+'. Subtract that tick from 16.':'A zero rules out every marker that would have crossed by now.';
+  edge=alias?'Return to 1/16 m steps':'Try one full meter per step';
+  edgeText=alias?'The numbers keep changing, but the trace is identical for every starting floor. Change the floor and watch the record stay put.':'Suppose you watch the elevator forever, but take a reading only after each whole meter of travel. Will any two floors ever look different?'
+ } else if(ph){
+  kicker='Unknown start · '+(baseSeen?'two readings per tick':'one reading per tick');
+  title=baseSeen?'Subtract the two totals.':'Which part was the starting offset?';
+  note='Begin partway through a meter. The decoder knows the tick spacing and that the offset is between 0 and 15 sixteenths. It never sees the chosen offset.';
+  why=baseSeen?(done?'Marker sum '+s+' − base sum '+b+' = '+(s-b)+'. The unknown start cancels, even with the lists scrambled separately.':'Each pair compares the chosen marker with the moving base.'):(done?'The sum '+s+' gives floor plus offset. '+(valid.length===1?'Only one pair fits the chosen bounds.':'Other pairs can produce exactly this record forever.'):'The marker alone carries the floor and the initial offset together.');
+  edge='Swap histories';
+  edgeText='Floor 11 starting 2 ticks late and floor 6 starting 7 ticks late both give a marker sum of 13. Switch between them with the base hidden, then turn the base back on.'
+ } else{
+  kicker='Adaptive · same clock and ruler';
+  title='Ask the ruler for one bit at a time.';
+  note='Choose the middle of the possible floors. Wait until that floor reaches a meter boundary. Read the meter once. Then choose the next question.';
+  html('cuts',[0,1,2,3].map(j=>{let r=rows[j];return '<tr>'+ (r?[r.t,'i ≥ '+r.cut+'?',r.v+' m',r.yes,r.lo===r.hi?r.lo:r.lo+'–'+r.hi]:['—','—','—','—','—']).map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join(''));
+  why=done?'Four answers give '+rows.map(r=>r.yes).join('')+'₂. The final reading was at tick '+rows[3].t+'.':count?'Next, test floor '+all[count].cut+' at tick '+all[count].t+'. A reading of '+all[count].round+' m or above gives 1.':'At tick 8, a reading of 1 m will mean floor 8 or higher.';
+  edge='Run floor 15';
+  edgeText='Every correct four-look protocol must split the floors evenly. Floor 15 forces tests at 8, 12, 14 and 15. The earliest available ticks are 8, 20, 34 and 49. Four readings save samples, though a fixed sweep finishes sooner.'
+ }
+ txt('head',title);txt('demoNote',note);txt('kicker',kicker);txt('edge',edge);txt('edgeText',edgeText);txt('why',why);
+ txt('result',valid.length===1?'Floor '+valid[0]+' recovered':valid.length+' possible floors');
+ txt('word',adaptive?rows.map(r=>r.yes).join('').padEnd(4,'·')+'₂':valid.length===1?word(valid[0])+'₂':(!alias&&mode==='fixed'?'Σ = '+s:'????₂'));
+ html('possible',I.map(j=>'<div class="mark '+(valid.includes(j)?valid.length===1?'win':'good':'')+'">'+j+'</div>').join(''));
+ txt('count',valid.length+' / 16');el('progress').style.width=(100*count/n)+'%';
+ txt('play',playing?'Pause':done?'Replay':count?'Continue':'Play');el('step').disabled=el('end').disabled=done;
+ draw(t,rows);
+}
+function setCount(k){stop();mixed=false;count=k;render()}
+function done(){setCount(samples().length)}
+function play(){
+ if(playing){stop();render();return}
+ mixed=false;const rows=samples();if(count===rows.length)count=0;
+ playing=true;
+ const end=rows.at(-1).t, origin=rows[count-1]?.t??0,start=performance.now(),ms=alias?20:mode==='adaptive'?135:285;
+ let old=-1;
+ function frame(now){
+  let t=Math.min(end,origin+Math.max(0,now-start)/ms);
+  while(count<rows.length&&rows[count].t<=t)count++;
+  if(t>=end){playing=false;render();return}
+  if(count!==old){render(t);old=count}else draw(t,rows.slice(0,count));
+  anim=requestAnimationFrame(frame)
+ }
+ anim=requestAnimationFrame(frame);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;alias=false;baseSeen=true;done()});
+el('random').onclick=()=>{i=crypto.getRandomValues(new Uint8Array(1))[0]%16;secret=true;setCount(0)};
+el('reveal').onclick=()=>{secret=false;setCount(count)};
+el('mark').oninput=e=>{i=+e.target.value;secret=false;setCount(count)};
+el('phase').oninput=e=>{phase=+e.target.value;setCount(count)};
+el('basechoice').onchange=e=>{baseSeen=e.target.checked;setCount(count)};
+el('mix').onclick=()=>{mixed=!mixed;ids=shuffle(I);refs=shuffle(I);render()};
+el('play').onclick=play;el('first').onclick=()=>setCount(0);el('step').onclick=()=>setCount(Math.min(samples().length,count+1));el('end').onclick=done;
+el('edge').onclick=()=>{
+ stop();
+ if(mode==='fixed'){alias=!alias;done();return}
+ secret=false;
+ if(mode==='phase'){
+  baseSeen=false;
+  if(i===11&&phase===2){i=6;phase=7}else{i=11;phase=2}
+  done();return
+ }
+ i=15;setCount(0);play()
+};
+render();
+</script></body></html>
