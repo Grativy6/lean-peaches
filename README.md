@@ -1,6 +1,6 @@
 # Lean PEACHES
 
-[![Peachédex · 162 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 164 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
 **[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
@@ -14,6 +14,8 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[Nature’s Veto](#natures-veto)** When can a second blank settle a vote that one blank left open?
 - **[Under the Thumb](#under-the-thumb)** Can the power to hide a vote change the answer even if nobody uses it?
 - **[The Open Draw](#the-open-draw)** Can someone who never votes settle a split decision?
+- **[The Blind Review](#the-blind-review)** How much of a secret draw must two reviewers give away to check it?
+- **[The Same B](#the-same-b)** 🍐 Can two honest reviewers agree on B and still be looking at different draws?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.
@@ -27,9 +29,9 @@ Lean PEACHES is the mathematical artifact. It brings together Lean 4 proofs, wor
 
 ## The Christmas Councils
 
-Four Christmas Eve experiments about who gets a voice in a release decision. Start with a silent chair. Finish with a secret draw.
+Six Christmas Eve experiments about who gets a voice in a release decision. Start with a silent chair. Finish by asking how two reviewers can tell whether they saw the same person in the same draw.
 
-[Read all four on the bulletin board](WORKSHOP.md#the-christmas-councils) · [Choose a council offline](examples/christmas-councils/index.html) · [Follow the proofs](examples/christmas-councils/README.md)
+[Read all six on the bulletin board](WORKSHOP.md#the-christmas-councils) · [Choose a council offline](examples/christmas-councils/index.html) · [First four proof maps](examples/christmas-councils/README.md) · [Lean meets Rocq](examples/christmas-councils/fusion/README.md)
 
 ### Who Gets the Veto?
 
@@ -62,6 +64,22 @@ Someone can cover a vote that came in on time. How much do you need to know abou
 Three people are drawn from a ring. You know how the draw works. Can you pick a reliable speaker without knowing who led?
 
 [Try the fifth name on the bulletin board](WORKSHOP.md#the-open-draw) · [Change the ring offline](examples/christmas-councils/OpenDraw.html) · [Read the selection rule](examples/christmas-councils/README.md#the-open-draw)
+
+### The Blind Review
+
+**[Peachédex 163](peachedex/guide/163.md) · Christopher D. Pang with Hearthline**
+
+A reviewer sees the leader. Another sees the followers. On four names each can send just one bit. What does adding a fifth name force them to reveal?
+
+[Try the secret draw](WORKSHOP.md#the-blind-review) · [Compare the notes offline](examples/christmas-councils/fusion/BlindReview.html) · [Read the proof](examples/christmas-councils/fusion/README.md#the-blind-review)
+
+### The Same B
+
+**[Peachédex 164](peachedex/guide/164.md) · 🍐 First pear · Christopher D. Pang with Hearthline**
+
+Peach sees A → B. Pear sees B → C. Both approve. Change only the draw number on Pear’s report. Can a translator convince the checker that the steps still belong together?
+
+[Meet the first pear](WORKSHOP.md#the-same-b) · [Try the translation offline](examples/christmas-councils/fusion/TheSameB.html) · [Compare Lean and Rocq](examples/christmas-councils/fusion/README.md#what-both-systems-proved)
 
 ## The Pie Fair
 

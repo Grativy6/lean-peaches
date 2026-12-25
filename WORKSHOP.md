@@ -1,6 +1,6 @@
 # What can the receiver actually tell?
 
-[Start with twelve](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
+[Start with fourteen](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
@@ -8,7 +8,7 @@ Suppose you know what an instrument displayed and have the little extra record t
 
 *Christmas Eve 2026 · Christopher D. Pang with Hearthline*
 
-A council is deciding whether to release a model. Hold the votes still. How many ways can you change the answer?
+A council is deciding whether to release a model. Hold the votes still. What can a silent chair change? Follow that question from the deadline to the secret draw, then ask how anyone could check the draw.
 
 | Council | What changes? | Play offline |
 | --- | --- | --- |
@@ -16,8 +16,10 @@ A council is deciding whether to release a model. Hold the votes still. How many
 | [160 · Nature’s Veto](#natures-veto) | The clock replaces the referee. | [Wait for midnight](examples/natures-veto/index.html) |
 | [161 · Under the Thumb](#under-the-thumb) | A reply can disappear after it arrives. | [Cover a vote](examples/christmas-councils/UnderTheThumb.html) |
 | [162 · The Open Draw](#the-open-draw) | The selection rule is public. The draw is secret. | [Add a name](examples/christmas-councils/OpenDraw.html) |
+| [163 · The Blind Review](#the-blind-review) | Two reviewers see different parts of the draw. | [Try a one-bit note](examples/christmas-councils/fusion/BlindReview.html) |
+| [164 · The Same B](#the-same-b) 🍐 | The reviewers share a middle seat. Or do they? | [Compare the two Bs](examples/christmas-councils/fusion/TheSameB.html) |
 
-[Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open [examples/christmas-councils/index.html](examples/christmas-councils/index.html) in a browser for all four experiments. GitHub displays the HTML source. [Proof maps and replay instructions](examples/christmas-councils/README.md#proof-map-and-replay)
+[Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open [examples/christmas-councils/index.html](examples/christmas-councils/index.html) in a browser for all six experiments. GitHub displays the HTML source. [Replay I](examples/who-gets-the-veto/README.md#reproduce) · [II](examples/natures-veto/README.md#reproduce) · [III and IV](examples/christmas-councils/README.md#proof-map-and-replay) · [V and VI](examples/christmas-councils/fusion/README.md#replay)
 
 ### Who Gets the Veto?
 
@@ -158,6 +160,86 @@ Find a visible speaker whom every other visible speaker can reach in at most $r-
 </details>
 
 [The silent fifth name](examples/christmas-councils/OpenDraw.lean#L347) · [The ring bound](examples/christmas-councils/OpenDraw.lean#L268) · [Choose a reliable speaker](examples/christmas-councils/OpenDraw.lean#L442) · [Other selection rules](examples/christmas-councils/OpenDraw.lean#L124) · [50 theorems for III and IV](examples/christmas-councils/Verification.txt) · [Three comparisons with II](examples/christmas-councils/bridge/Bridge-check.txt) · [Replay](examples/christmas-councils/README.md#proof-map-and-replay)
+
+### The Blind Review
+
+**[Peachédex 163](peachedex/guide/163.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
+
+> The rule is public. The draw is secret. How can anyone tell that the council followed the rule?
+
+Return to [The Open Draw](#the-open-draw). A panel should consist of a leader followed by the next two names clockwise. Three different people turn up. The two followers are consecutive. Did the right person lead them?
+
+One reviewer sees only the leader. The other sees only the two followers and can work out who should have led. Each sends a single note to a checker. Both report honestly, use fixed public rules and cannot consult each other. The checker gets nothing else.
+
+On the ring A, B, C, D, let each reviewer send **0 for A or C** and **1 for B or D**. Accept when the notes match.
+
+| Leader | Followers | Who should lead? | Notes |
+| --- | --- | --- | --- |
+| A | B → C | A | 0, 0 |
+| C | D → A | C | 0, 0 |
+
+The checker can approve both draws without learning which one took place. Now put E between D and A. **A leads D and E.** What will the checker say?
+
+[Try The Blind Review offline](examples/christmas-councils/fusion/BlindReview.html). Choose **Add E · ADE**, then **Repair ADE**. Watch what the repair costs each reviewer.
+
+<details><summary>Why does one more name cost so much?</summary>
+
+On four names, crossing the first leader with the second pair would seat A twice. With E present, A → D → E is possible. It breaks the rule but sends the same two notes as C → D → E.
+
+Could a cleverer checker fix that? With five names, for any two different leaders at least one could sit in front of the other’s followers without repeating a person. If either reviewer gives those two possibilities the same label, a legal and an illegal draw can produce identical notes.
+
+**Each reviewer needs five distinct labels.** One bit each worked on four names. A fixed-width note now takes three bits each. A trusted checker can still publish a single verdict.
+
+For $N$ names and $2 \le r \le N$ seats, the exact number of labels each reviewer needs is
+
+$$
+q=\left\lfloor\frac{N}{N+1-r}\right\rfloor,\qquad
+M=\left\lceil\frac{N}{q}\right\rceil.
+$$
+
+At $N \ge 2r-1$ every correct note identifies its sender’s whole observation. That is the very threshold where the [previous council](#the-open-draw) can identify a reliable speaker under its voting assumptions. These are two different questions about the same ring.
+
+</details>
+
+[Minimum in Lean](examples/christmas-councils/fusion/lean/BlindReview.lean#L276) · [Minimum in Rocq](examples/christmas-councils/fusion/rocq/BlindReview.v#L80) · [Threshold in Lean](examples/christmas-councils/fusion/lean/BlindReview.lean#L287) · [Threshold in Rocq](examples/christmas-councils/fusion/rocq/BlindReview.v#L123) · [Assumptions and replay](examples/christmas-councils/fusion/README.md#the-blind-review)
+
+### The Same B
+
+**[Peachédex 164](peachedex/guide/164.md) · 🍐 First pear · Lean + Rocq · Christopher D. Pang with Hearthline**
+
+> Can we get back to one bit each by letting the reviewers see overlapping pairs?
+
+Give Peach the first two seats. Give Pear the last two. Each checks that the second person in their pair immediately follows the first around A, B, C, D, E. Each sends **yes**.
+
+| Peach sees | Pear sees | What did they establish together? |
+| --- | --- | --- |
+| A → B in draw 17 | B → C in draw 17 | One valid chain. |
+| A → B in draw 17 | D → E in draw 17 | The middle names disagree. |
+| A → B in draw 17 | B → C in draw 18 | The names match. The draws disagree. |
+
+Two bits suffice **if the middle seat in the same draw is already guaranteed**. Otherwise those bits certify two local steps. What could the checker ask for to tell these cases apart?
+
+[Play The Same B offline](examples/christmas-councils/fusion/TheSameB.html). Try **Another draw**. Compare the letters, then the draw and person IDs. Next try **Swapped labels**. Both dictionaries still give every record a unique name.
+
+<details><summary>When do matching labels prove it’s the same B?</summary>
+
+Let $x$ and $y$ record the draw and the person in seat two. For label comparison to be exact on **every pair of candidate records**, we want
+
+$$
+L(x)=R(y)\quad\Longleftrightarrow\quad x=y.
+$$
+
+Try $y=x$. Both reviewers must agree on the label for every record. Now give different records the same label. The checker will accept a false match. Together, agreement and injectivity are necessary and sufficient.
+
+There is another way to compare records. Peach writes the pair $(17,1)$. Pear numbers a record $(f,y)$ by $(f+y)^2+y$. B has ID 1, so Pear writes **325** for B in draw 17 and **362** for B in draw 18.
+
+Let a translator offer any pair. Check it against Peach’s fields and recalculate Pear’s number. No proposal passes both checks for the mismatched draws. In fact the checker can just recalculate the number directly from Peach’s pair. Try **Can an untrusted translator fool both reviewers?** inside the experiment.
+
+Both provers check the same five laws using their own proofs. They assume the records faithfully identify the draw and the people. Neither proof can establish that the original draw was fair.
+
+</details>
+
+[The 16 shared expressions](examples/christmas-councils/fusion/common/Review.terms) · [Join the reports in Lean](examples/christmas-councils/fusion/lean/SameB.lean#L237) · [Join the reports in Rocq](examples/christmas-councils/fusion/rocq/SameB.v#L228) · [Verification record](examples/christmas-councils/fusion/results/Verification.txt) · [Replay both proofs](examples/christmas-councils/fusion/README.md#replay)
 
 [Back to The Christmas Councils](#the-christmas-councils)
 

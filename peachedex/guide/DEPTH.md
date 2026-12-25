@@ -131,6 +131,8 @@ Follow one relation through changes, or distinguish something from the record it
 - [#154 · Every Timestamp](154.md) — How many penalties came before their own explanation?
 - [#156 · The Moving Shadow](156.md) — Can you recover four missing bits by watching a moving floor on a whole-meter display?
 - [#157 · Every Third Tick](157.md) — Why does looking every third tick separate all sixteen floors while every fourth tick leaves some tied forever?
+- [#163 · The Blind Review](163.md) — How much must two reviewers reveal to check a secret draw?
+- [#164 · The Same B 🍐](164.md) — Peach saw A → B. Pear saw B → C. Was it the same B?
 
 ## ★★★★ Advanced
 

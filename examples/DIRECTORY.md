@@ -2,7 +2,7 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
-**[The Christmas Councils · Peachédex 159–162](christmas-councils/README.md)** · [Bulletin board](../WORKSHOP.md#the-christmas-councils) · [Choose a council offline](christmas-councils/index.html)
+**[The Christmas Councils · Peachédex 159–164](../WORKSHOP.md#the-christmas-councils)** · [Choose a council offline](christmas-councils/index.html)
 
 [Who Gets the Veto? · Peachédex 159](who-gets-the-veto/README.md) asks when a confirmed refusal can settle a vote. [Try the council](who-gets-the-veto/index.html) · [Proof map](who-gets-the-veto/README.md#proof-map)
 
@@ -11,6 +11,10 @@
 [Under the Thumb · Peachédex 161](christmas-councils/README.md#the-thumb) lets someone hide a reply that arrived. [Cover a vote](christmas-councils/UnderTheThumb.html) · [Count the seats](christmas-councils/README.md#the-headcount)
 
 [The Open Draw · Peachédex 162](christmas-councils/README.md#the-open-draw) makes the selection rule public and keeps the draw secret. [Change the ring](christmas-councils/OpenDraw.html) · [Proof map](christmas-councils/README.md#proof-map-and-replay)
+
+[The Blind Review · Peachédex 163](christmas-councils/fusion/README.md#the-blind-review) gives two reviewers different views of one draw. [Test the one-bit shortcut](christmas-councils/fusion/BlindReview.html)
+
+[The Same B · Peachédex 164](christmas-councils/fusion/README.md#the-same-b) 🍐 asks whether two honest reports refer to one draw. [Try the first pear](christmas-councils/fusion/TheSameB.html) · [Replay Lean and Rocq](christmas-councils/fusion/README.md#replay)
 
 [The Pie Fair · Peachédex 158](pie-fair/README.md) by seed01 asks what the school newspaper can print without giving away the leaderboard. [How it grew](pie-fair/TRIAL.md) · [Play the original](pie-fair/original/PieFair.html) · [Illustrated version](pie-fair/index.html)
 
@@ -24,7 +28,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 162 entries below include 155 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 164 entries below include 157 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -110,6 +114,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Sixty-four ones](warning-lab/work/claim-window-tilt/index.html) | Warnings | lean-peaches |
 | [Spend the unused deletion](detours/index.html) | Information | lean-peaches |
 | [Ten swaps](warning-lab/work/claim-window-ten/index.html) | Warnings | lean-peaches |
+| [The Blind Review · Peachédex 163](christmas-councils/fusion/BlindReview.html) | Information | lean-peaches |
 | [The cost of a follow-up](pulse-observers/index.html) | Clocks | lean-peaches |
 | [The Cost of Remembering](cost-of-remembering/index.html) | Consent | lean-peaches |
 | [The first prime that has to go](prime-frontier/README.md) | Primes | lean-peaches |
@@ -139,6 +144,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [The quiet vote](quiet-vote/index.html) | Clocks | lean-peaches |
 | [The Returning Witness](returning-witness/index.html) | Evidence | lean-peaches |
 | [The ring inside the collision](collision-ring/index.html) | Geometry | lean-peaches |
+| [The Same B · Peachédex 164](christmas-councils/fusion/TheSameB.html) 🍐 | Information | lean-peaches |
 | [The Same Draw](same-draw/index.html) | Evidence | lean-peaches |
 | [The same four bits](warning-lab/work/claim-window-signs/index.html) | Warnings | lean-peaches |
 | [The second question](warning-lab/work/claim-window-cofactor/index.html) | Warnings | lean-peaches |
