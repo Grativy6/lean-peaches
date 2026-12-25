@@ -167,3 +167,5 @@
 - [#163 · The Blind Review](163.md) · ★★★ · What a record reveals
 - [#164 · The Same B 🍐](164.md) · ★★★ · What a record reveals
 - [#165 · Three Reviewers 🔔](165.md) · ★★★ · What a record reveals
+- [#166 · The Bell at the Pie Fair](166.md) · ★★★ · What a record reveals
+- [#167 · Under the Cloth](167.md) · ★★★ · What a record reveals

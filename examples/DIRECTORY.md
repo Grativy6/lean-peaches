@@ -2,6 +2,8 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+[The Bell at the Pie Fair · Peachédex 166](bell-at-the-fair/index.html) and [Under the Cloth · Peachédex 167](bell-at-the-fair/covers.html) ask which repairs leave individual sales open. [Proof map](bell-at-the-fair/MAP.md)
+
 **[The Christmas Councils · Peachédex 159–165](../WORKSHOP.md#the-christmas-councils)** · [Choose a council offline](christmas-councils/index.html)
 
 [Who Gets the Veto? · Peachédex 159](who-gets-the-veto/README.md) asks when a confirmed refusal can settle a vote. [Try the council](who-gets-the-veto/index.html) · [Proof map](who-gets-the-veto/README.md#proof-map)
@@ -30,7 +32,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 165 entries below include 158 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 167 entries below include 160 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -116,6 +118,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Sixty-four ones](warning-lab/work/claim-window-tilt/index.html) | Warnings | lean-peaches |
 | [Spend the unused deletion](detours/index.html) | Information | lean-peaches |
 | [Ten swaps](warning-lab/work/claim-window-ten/index.html) | Warnings | lean-peaches |
+| [The Bell at the Pie Fair · Peachédex 166](bell-at-the-fair/index.html) | Information | lean-peaches |
 | [The Blind Review · Peachédex 163](christmas-councils/fusion/BlindReview.html) | Information | lean-peaches |
 | [The cost of a follow-up](pulse-observers/index.html) | Clocks | lean-peaches |
 | [The Cost of Remembering](cost-of-remembering/index.html) | Consent | lean-peaches |
@@ -177,6 +180,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Two readings of 968](warning-lab/work/claim-window-afterimage/index.html) | Warnings | lean-peaches |
 | [Two stripes counted exactly](warning-lab/work/room-a-stripes/census.html) | Binary roots | lean-peaches |
 | [Two transfers, one start](warning-lab/work/room-a-stripes/duo.html) | Binary roots | lean-peaches |
+| [Under the Cloth · Peachédex 167](bell-at-the-fair/covers.html) | Information | lean-peaches |
 | [Under the Thumb · Peachédex 161](christmas-councils/UnderTheThumb.html) | Information | lean-peaches |
 | [What did the last question mean?](handoff/index.html) | Geometry | lean-peaches |
 | [What did we count twice?](overlap/index.html) | Evidence | lean-peaches |

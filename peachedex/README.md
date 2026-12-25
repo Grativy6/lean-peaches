@@ -1,6 +1,6 @@
 # Peachédex
 
-[![Peachédex • 165 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 167 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
 
 [By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
 
@@ -33,6 +33,8 @@
 | How much of a secret draw must each reviewer reveal to the checker? | [#163 · The Blind Review](guide/163.md) |
 | Peach saw A → B. Pear saw B → C. Was it the same B? | [#164 · The Same B](guide/164.md) · 🍐 **Our first pear** |
 | Can three reviewers agree on every overlap and still rule out every draw? | [#165 · Three Reviewers](guide/165.md) · 🔔 **Christmas bell** |
+| Can a line of seventeen bakers keep a secret that a ring cannot? | [#166 · The Bell at the Pie Fair](guide/166.md) |
+| How many signs must Mara cover while she repairs one? | [#167 · Under the Cloth](guide/167.md) |
 
 [Lean and Rocq](../examples/christmas-councils/fusion/README.md) each prove five laws written in the [same terms](../examples/christmas-councils/fusion/common/Review.terms). Try changing only Pear’s draw number while both local checks still pass. Then give [Bell the third pair](../examples/christmas-councils/three/README.md) and see which lists can describe a single draw.
 
