@@ -1,8 +1,12 @@
 # What can the receiver actually tell?
 
-[Start with nine](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
+[Start with ten](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
+
+| [159 · Who Gets the Veto?](#who-gets-the-veto) | [160 · Nature’s Veto](#natures-veto) |
+| --- | --- |
+| One seat is silent. A referee confirms a refusal. | Two seats are silent. Who needs the referee? |
 
 ## Who Gets the Veto?
 
@@ -37,6 +41,43 @@ There is a separate question about the tests themselves. If a safe model and an 
 </details>
 
 [The fourth chair](examples/who-gets-the-veto/README.md#the-fourth-chair) · [The refusal proof](examples/who-gets-the-veto/Council.lean#L229) · [Honest mistakes](examples/who-gets-the-veto/Separation.lean#L104) · [All 38 theorems](examples/who-gets-the-veto/Verification.txt) · [Replay](examples/who-gets-the-veto/README.md#reproduce)
+
+## Nature’s Veto
+
+**[Peachédex 160](peachedex/guide/160.md) · Christopher D. Pang with Hearthline · Christmas Eve 2026**
+
+> How can hearing from fewer people make us more certain?
+
+Give the [first council](#who-gets-the-veto) a fifth chair. Take away the referee. Up to **two** people can lie or refuse. Everyone else answers correctly, but **one** of those answers can arrive late. We can trust the clock and the record of what arrived.
+
+Compare two runs at the same deadline.
+
+| A | B | C | D | E | Could both yes votes be lies? |
+| --- | --- | --- | --- | --- | --- |
+| Yes | Yes | No | No | Blank | Yes. E could be late. |
+| Yes | Yes | No | Blank | Blank | **No. At least one of D and E refused.** |
+
+Put your thumb over D’s **No** in the first row. You see the same three votes as in the second row. Could both yes votes still be lies?
+
+**Yes. Your thumb didn’t stop D from voting.** In the second run the clock tells you something your thumb cannot. Two answers missed the deadline and only one can be an honest delay. That leaves room for just one liar among the three speakers. We can release without accusing either silent person by name.
+
+[Open the experiment offline](examples/natures-veto/index.html) and choose **Try five seats, two faults, one delay**. Try zero blanks, then one, then two. The guarantee disappears and comes back.
+
+<details><summary>Exactly when does the guarantee come back?</summary>
+
+For $w$ blanks and at most $s$ honest delays, at least $f = \max(0,w-s)$ people refused. Of the $n-w$ people who answered, at most $k-f$ could be lying. A rule works on every feasible board with that many blanks exactly when
+
+$$
+n-w > 2(k-f).
+$$
+
+For five seats, two possible faults and one allowed delay, the only feasible count that can defeat every rule is **one blank**. With more blanks, each additional absence takes away a possible liar. Each step beyond the delay allowance improves the margin by one.
+
+Even a perfect referee needs $n > 2k+s$ to guarantee the right answer across all possible boards. Give as many silent seats as possible the benefit of the doubt. That single assignment of delays preserves every possible truth on the public board.
+
+</details>
+
+[The five-seat theorem](examples/natures-veto/NaturesVeto.lean#L535) · [The general condition](examples/natures-veto/NaturesVeto.lean#L285) · [Removing the referee](examples/natures-veto/NaturesVeto.lean#L177) · [46 theorems](examples/natures-veto/Verification.txt) · [Two proofs connecting the councils](examples/natures-veto/bridge/CouncilBridge.lean) · [Replay](examples/natures-veto/README.md#reproduce)
 
 ## The Pie Fair
 

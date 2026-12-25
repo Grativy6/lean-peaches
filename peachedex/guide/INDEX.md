@@ -161,3 +161,4 @@
 - [#157 · Every Third Tick](157.md) · ★★★ · What a meter misses
 - [#158 · The Pie Fair](158.md) · ★★ · What a record reveals
 - [#159 · Who Gets the Veto?](159.md) · ★★ · What a record reveals
+- [#160 · Nature’s Veto](160.md) · ★★ · What a record reveals
