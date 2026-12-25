@@ -2,9 +2,15 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+**[The Christmas Councils · Peachédex 159–162](christmas-councils/README.md)** · [Bulletin board](../WORKSHOP.md#the-christmas-councils) · [Choose a council offline](christmas-councils/index.html)
+
 [Who Gets the Veto? · Peachédex 159](who-gets-the-veto/README.md) asks when a confirmed refusal can settle a vote. [Try the council](who-gets-the-veto/index.html) · [Proof map](who-gets-the-veto/README.md#proof-map)
 
 [Nature’s Veto · Peachédex 160](natures-veto/README.md) returns to the council with five seats and a clock. Can you decide without knowing why anyone stayed silent? [Try the deadline](natures-veto/index.html) · [Proof map](natures-veto/README.md#proof-map)
+
+[Under the Thumb · Peachédex 161](christmas-councils/README.md#the-thumb) lets someone hide a reply that arrived. [Cover a vote](christmas-councils/UnderTheThumb.html) · [Count the seats](christmas-councils/README.md#the-headcount)
+
+[The Open Draw · Peachédex 162](christmas-councils/README.md#the-open-draw) makes the selection rule public and keeps the draw secret. [Change the ring](christmas-councils/OpenDraw.html) · [Proof map](christmas-councils/README.md#proof-map-and-replay)
 
 [The Pie Fair · Peachédex 158](pie-fair/README.md) by seed01 asks what the school newspaper can print without giving away the leaderboard. [How it grew](pie-fair/TRIAL.md) · [Play the original](pie-fair/original/PieFair.html) · [Illustrated version](pie-fair/index.html)
 
@@ -18,7 +24,7 @@
 
 [Free to Open · Peachédex 151](free-to-open/README.md) asks when a missing prerequisite can be recovered.
 
-Find a study by name. The 160 entries below include 153 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
+Find a study by name. The 162 entries below include 155 destinations in this repository and seven in the companion projects. One entry can contain multiple experiments. The table records destinations, so its size is different from the number of theorems, workshops or individual pages.
 
 For interactive HTML, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open the linked file from the `examples` directory. GitHub displays the file source. Companion entries take you to their own repositories.
 
@@ -123,6 +129,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [The narrow search](warning-lab/work/claim-window-narrow/index.html) | Warnings | lean-peaches |
 | [The nineteenth gap](ring-handoff/index.html) | Geometry | lean-peaches |
 | [The old eighteen](warning-lab/work/claim-window-exponents/index.html) | Warnings | lean-peaches |
+| [The Open Draw · Peachédex 162](christmas-councils/OpenDraw.html) | Information | lean-peaches |
 | [The Other Bit](other-bit/index.html) | Information | lean-peaches |
 | [The other count](warning-lab/work/claim-window-amp/index.html) | Warnings | lean-peaches |
 | [The Pie Fair · Peachédex 158](pie-fair/original/PieFair.html) | Information | lean-peaches |
@@ -161,6 +168,7 @@ For interactive HTML, [download the repository](https://github.com/Grativy6/lean
 | [Two readings of 968](warning-lab/work/claim-window-afterimage/index.html) | Warnings | lean-peaches |
 | [Two stripes counted exactly](warning-lab/work/room-a-stripes/census.html) | Binary roots | lean-peaches |
 | [Two transfers, one start](warning-lab/work/room-a-stripes/duo.html) | Binary roots | lean-peaches |
+| [Under the Thumb · Peachédex 161](christmas-councils/UnderTheThumb.html) | Information | lean-peaches |
 | [What did the last question mean?](handoff/index.html) | Geometry | lean-peaches |
 | [What did we count twice?](overlap/index.html) | Evidence | lean-peaches |
 | [What does the order cost?](address-privacy/index.html) | Information | lean-peaches |

@@ -38,6 +38,8 @@ Count, arrange or compare a few cases under a stated rule.
 - [#158 · The Pie Fair](158.md) — Which extra total would reveal every baker’s sales?
 - [#159 · Who Gets the Veto?](159.md) — When does a refusal tell you more than a vote?
 - [#160 · Nature’s Veto](160.md) — How can a second missing vote restore certainty?
+- [#161 · Under the Thumb](161.md) — Can covering a vote change the verdict before anyone even uses that power?
+- [#162 · The Open Draw](162.md) — Can a fifth name settle a vote without saying a word?
 
 ## ★★★ Structural
 
