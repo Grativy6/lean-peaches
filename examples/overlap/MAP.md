@@ -1,6 +1,6 @@
 # Experiment 18 · Proof map
 
-[Start with five rows](README.md#a-pencil-test) · [Open offline](index.html) · [Source hashes](../../checkpoints/overlap-bits.sources.sha256)
+[Start with five rows](README.md#a-pencil-test) · [Open offline](index.html) · [Original source hashes](../../checkpoints/overlap-bits.sources.sha256)
 
 17 December 2026. Christopher D. Pang asked what the one-row overlap costs when each report can remove more than one row. Hearthline adapted the workshop proofs for Lean PEACHES.
 
@@ -16,7 +16,7 @@ The reusable modules are available through `import CleanPeaches.Translation`. Th
 
 ## Replay
 
-Run from the repository root with the [pinned environment](../../RECONSTRUCTION.md). The first command needs the Mathlib dependencies. The full run also needs the listed project modules built.
+Run from the repository root with the [pinned environment](../../docs/rh/RECONSTRUCTION.md). The first command needs the Mathlib dependencies. The full run also needs the listed project modules built.
 
 ```sh
 lake env python3 examples/overlap/replay.py --finite

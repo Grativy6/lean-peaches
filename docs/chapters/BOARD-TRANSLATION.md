@@ -8,11 +8,11 @@ The ordinary `--translate-receipt FROM TO PACKET VOCABULARY` operation still app
 
 ## Two reports and a ledger
 
-[Two readings](examples/two-readings/README.md#the-row-that-breaks-the-translation) gives the reader two “yes” reports about 17. The first two cases suggest an agreement proves a second matching check. A copy breaks the prediction without changing either codebook. A missing source requires a third answer. [Try the repaired vocabulary](examples/two-readings/route-to-second.json).
+[Two readings](../../examples/two-readings/README.md#the-row-that-breaks-the-translation) gives the reader two “yes” reports about 17. The first two cases suggest an agreement proves a second matching check. A copy breaks the prediction without changing either codebook. A missing source requires a third answer. [Try the repaired vocabulary](../../examples/two-readings/route-to-second.json).
 
 ## A three-row example
 
-Start with 236,201 under ordinary Collatz steps. Let a smaller start take as many steps as it needs. Only the deadline on the original clock is fixed. [Board](examples/receipts/three-clocks.json) · [Executable example](reader/tests/receipt_exchange.rs)
+Start with 236,201 under ordinary Collatz steps. Let a smaller start take as many steps as it needs. Only the deadline on the original clock is fixed. [Board](../../examples/receipts/three-clocks.json) · [Executable example](../../reader/tests/receipt_exchange.rs)
 
 | Smaller starts allowed | First possible meeting | By step 0 | By step 3 | By step 42 |
 | --- | ---: | --- | --- | --- |
@@ -35,7 +35,7 @@ To try the repaired map, run this from the repository root.
 cargo run --locked --quiet --manifest-path reader/Cargo.toml -- --translate-on-board examples/receipts/three-clocks.json examples/receipts/unit-first.json examples/receipts/first-to-three.json
 ```
 
-The [input](examples/receipts/unit-first.json) encodes step 3. The [map](examples/receipts/first-to-three.json) gives `destination_answer` equal to `yes`, and `return_at_this_reading` equal to `ambiguous`. Both 0 and 3 arrive in time. Knowing only that someone arrived by step 3 loses that distinction.
+The [input](../../examples/receipts/unit-first.json) encodes step 3. The [map](../../examples/receipts/first-to-three.json) gives `destination_answer` equal to `yes`, and `return_at_this_reading` equal to `ambiguous`. Both 0 and 3 arrive in time. Knowing only that someone arrived by step 3 loses that distinction.
 
 The test constructs both boards, checks the two codebook hashes, demonstrates the stale prediction, requires the rejection and checks the repair on each row. The Collatz Marks source of these values is [`CollatzMarks.RunPair.three_clocks`](https://github.com/Grativy6/lean-collatz/blob/e1ff1096243fedd957bd35b9bce845cf892d1ac6/CollatzMarks/ThreeClocks.lean#L124). Rust checks the relation in the supplied table. Mathematical replay, completeness outside this table and permission to act have separate evidence.
 
@@ -65,7 +65,7 @@ The command accepts a board path or `-` for standard input, followed by the earl
 
 Append `--record` for a portable lookup under the key `board.retention`. The comparison includes the exact board digest, labels, match counts and the requirements per reading. The input rows stay on the sender's machine, but the grouped readings and labels are included in the output. Append `--chapter` instead to export the generated index. Saving that UTF-8 output as `retention.json` and using `--index retention.json --record board.retention` reproduces the direct record when the bytes match, including the final newline.
 
-The [general Lean theorem](CleanPeaches/Translation/Replacement.lean) says exactly when some readable replacement exists. The [three-row application](checks/Replacement.lean) checks the contrast between the two deadlines. The [Rust implementation](reader/src/receipts/retention.rs) performs a finite check and makes no claim about unlisted states.
+The [general Lean theorem](../../CleanPeaches/Translation/Replacement.lean) says exactly when some readable replacement exists. The [three-row application](../../checks/Replacement.lean) checks the contrast between the two deadlines. The [Rust implementation](../../reader/src/receipts/retention.rs) performs a finite check and makes no claim about unlisted states.
 
 ```sh
 lake build CleanPeaches.Translation

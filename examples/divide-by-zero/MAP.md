@@ -1,6 +1,6 @@
 # Divide by zero · Replay map
 
-[Read the chapter](README.md) · [Open the experiments](index.html) · [Source digests](../../checkpoints/divide-by-zero.sources.sha256) · [Project map](../../MAP.md)
+[Read the chapter](README.md) · [Open the experiments](index.html) · [Source digests](sources.sha256) · [Project map](../../MAP.md)
 
 19 December 2026. Christopher Pang asked for this chapter. Hearthline_Codex-Math assembled the proofs and offline experiments. Chris and Prompter raised the questions about 17, ordered proof pairs, triple counts and the seam. Hearthline_Work contributed the scenic proof, the appeal, the first-set-bit exercise and the information needed to continue through zero, including [the crossing diagram](Crossing.svg).
 
@@ -38,12 +38,14 @@ python3 -B examples/divide-by-zero/triples.py
 
 ## Full replay
 
-[check_lean.py](check_lean.py) builds 17 modules in temporary storage with warnings as errors. Use the project's compiled Mathlib environment with matching `leanexport`, `leanchecker` and `lean4lean` on PATH. See the [build guide](../../RECONSTRUCTION.md).
+[check_lean.py](check_lean.py) builds 17 modules in temporary storage with warnings as errors. Use the project's compiled Mathlib environment with matching `leanexport`, `leanchecker` and `lean4lean` on PATH. See the [build guide](../../docs/rh/RECONSTRUCTION.md).
 
 ```sh
 lake env python3 -B examples/divide-by-zero/check_lean.py
-sha256sum -c checkpoints/divide-by-zero.sources.sha256
+sha256sum -c examples/divide-by-zero/sources.sha256
 ```
+
+The [original manifest](../../checkpoints/divide-by-zero.sources.sha256) covers the [earlier map](https://github.com/Grativy6/lean-peaches/blob/96b29b11c300e2d243193ef14fb356c0cb8daf6e/examples/divide-by-zero/MAP.md). The current manifest updates only the digest of this map.
 
 The release replay on Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` checked **726 named declarations**. There are 150 named results in the source files and 576 generated comparisons. These counts include repeated statements. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The default Lean kernel and lean4lean checked the same proof export. These checks are scoped to this chapter, separate from the default library build.
 

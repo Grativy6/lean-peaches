@@ -745,7 +745,7 @@ The [14 fluid questions](reader/keystones/point-and-ring.json) use the `point-an
 
 ## When evidence arrives
 
-[The caption problem](GAPS.md) uses a different question from the withdrawal example. A desk can list the facts that could change an answer in the future. If two desks share a definition of sufficient evidence, their lists can be combined without reconstructing either original history.
+[The caption problem](docs/chapters/GAPS.md) uses a different question from the withdrawal example. A desk can list the facts that could change an answer in the future. If two desks share a definition of sufficient evidence, their lists can be combined without reconstructing either original history.
 
 ## One missing record
 
@@ -772,7 +772,7 @@ The output is an array of the same `clean-peaches.lookup/1` records as individua
 
 To adopt the newer source manifest for a specific question, use `--record-at shelf ring.turn`. Its checkpoint differs from the original `point-and-ring` record even though the index is unchanged.
 
-A copy with fewer questions has a different file hash. To compare one transferred answer, reopen the same key with `--record` from an independent checkout and compare the complete JSON object, including the index digest. [More on selecting a source revision](TRANSLATION.md#bring-a-chapter).
+A copy with fewer questions has a different file hash. To compare one transferred answer, reopen the same key with `--record` from an independent checkout and compare the complete JSON object, including the index digest. [More on selecting a source revision](docs/chapters/TRANSLATION.md#bring-a-chapter).
 
 ## Read one result from each experiment
 
@@ -858,7 +858,7 @@ lake build CleanPeaches.Translation CleanPeaches.Layer.Strict
 lake env lean -DwarningAsError=true checks/LayerAudit.lean
 ```
 
-The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](RECONSTRUCTION.md) for the full community-based build.
+The [height-53 package](certificates/height-53/README.md) has its own Lake root and lockfile. Enter that directory before following its instructions. Use the [reconstruction guide](docs/rh/RECONSTRUCTION.md) for the full community-based build.
 
 For the [thirteen studies](examples/ORCHARD.md) and [the new arrow results](examples/arrows/MAP.md), run `sha256sum -c checkpoints/orchard-studies.sources.sha256` and `sha256sum -c checkpoints/common-edge-bounds.sources.sha256` from the repository root. Each source list covers its own edition.
 

@@ -10,15 +10,15 @@ Use pairs of rational numbers. Multiply component by component. A star swaps the
 (x,y)=((b-1)/3+2a,\;-3a).
 \]
 
-Pick *any* target. You can reach it by taking \(a=-y/3\) and \(b=1+3x+2y\). Try \((4,-3)\). The dials are \(a=1,\ b=7\). Dial them back in and you recover \((4,-3)\). At \(a=b=0\), the point is \((-1/3,0)\). Its usual label \(k(b,-b)\) reads \((0,0)\). Its actual form value is \((0,-1)\). You can check that last reading directly. For \(s=(-1/3,0)\), add \(\bar s t=(0,-1)\), \(\bar t s=(-1,0)\), and \(q=(1,0)\). [Pencil controls in Lean](checks/SignedShiftWeights.lean)
+Pick *any* target. You can reach it by taking \(a=-y/3\) and \(b=1+3x+2y\). Try \((4,-3)\). The dials are \(a=1,\ b=7\). Dial them back in and you recover \((4,-3)\). At \(a=b=0\), the point is \((-1/3,0)\). Its usual label \(k(b,-b)\) reads \((0,0)\). Its actual form value is \((0,-1)\). You can check that last reading directly. For \(s=(-1/3,0)\), add \(\bar s t=(0,-1)\), \(\bar t s=(-1,0)\), and \(q=(1,0)\). [Pencil controls in Lean](../../checks/SignedShiftWeights.lean)
 
-The general correction to the usual label is \(\bar\tau(q-\bar q)\). It vanishes exactly when \(\bar q=q\). To see the difficult direction, call \(q-\bar q=d\). If \(\bar\tau d=0\), conjugation gives \(\tau d=0\) since \(\bar d=-d\). Adding gives \((\tau+\bar\tau)d=d=0\). This works even if \(\bar\tau\) cannot be cancelled. A Hermitian matrix supplies a self-adjoint value at every vector. A receiver interested in one vector can test its single \(q\). [Exact label test](CleanPeaches/ChartLabel.lean)
+The general correction to the usual label is \(\bar\tau(q-\bar q)\). It vanishes exactly when \(\bar q=q\). To see the difficult direction, call \(q-\bar q=d\). If \(\bar\tau d=0\), conjugation gives \(\tau d=0\) since \(\bar d=-d\). Adding gives \((\tau+\bar\tau)d=d=0\). This works even if \(\bar\tau\) cannot be cancelled. A Hermitian matrix supplies a self-adjoint value at every vector. A receiver interested in one vector can test its single \(q\). [Exact label test](../../CleanPeaches/ChartLabel.lean)
 
 Change \(t\) to the nonunit \((1,0)\). Its conjugate has ring inverse zero under the chart convention. Every output now has second component zero. The target \((0,1)\) is unreachable. The choice of a unit earned something you can see on the board. The rational model tests the algebra. The measure statements below take their measures and normalizations as explicit inputs.
 
 ## What the box asks
 
-The box asks whether *each* coordinate multiplied by \(u\) lies in the chosen integer ring \(O\). Write \(\kappa\) for the measure on a skew dial and \(\lambda\) for the ambient measure. The measured split identifies two independent skew readings with one ambient reading. At unit \(t\) one coordinate change scales by \(1/m(t)\), and the last scales by \(m(t)\). They cancel. Here \(m\) is the modulus specifying how multiplication transports the ambient measure. [Measure-preserving coordinate change](CleanPeaches/RegularChart.lean)
+The box asks whether *each* coordinate multiplied by \(u\) lies in the chosen integer ring \(O\). Write \(\kappa\) for the measure on a skew dial and \(\lambda\) for the ambient measure. The measured split identifies two independent skew readings with one ambient reading. At unit \(t\) one coordinate change scales by \(1/m(t)\), and the last scales by \(m(t)\). They cancel. Here \(m\) is the modulus specifying how multiplication transports the ambient measure. [Measure-preserving coordinate change](../../CleanPeaches/RegularChart.lean)
 
 | What you ask for | What the inputs earn |
 | --- | --- |
@@ -27,13 +27,13 @@ The box asks whether *each* coordinate multiplied by \(u\) lies in the chosen in
 | The box mass over **all** parameters \(\beta\), at fixed outer \(w\), fixed \(t,w'\) | If any fixed coordinate fails the scaled box test, the mass is zero. Otherwise only \(us\in O\) remains to test. At unit \(u\) with \(\lambda(O)=1\), its mass is \(1/m(u)\). |
 | The box mass on **one** parameter \(b\), integrated over \(w\) | The signed row permits a family of shifts, so averaging gives an upper bound. The return coefficients price the tail’s content index at \(1/m(c)\). Enlarging the allowed family to all shifts is the inequality in the argument. |
 
-The last line is where the original #11880 row does work. To reproduce the proof you need its integral coefficients, the returned column, a unit coordinate in the paired tail, both lattice normalizations, and the translation laws for the measures whose integrals you move. The formal statement also names its measurability and finiteness hypotheses. [Single-parameter bound and all-parameter mass](CleanPeaches/FixedQuadric.lean) · [Earlier volume calculation](SHIFT-VOLUME.md)
+The last line is where the original #11880 row does work. To reproduce the proof you need its integral coefficients, the returned column, a unit coordinate in the paired tail, both lattice normalizations, and the translation laws for the measures whose integrals you move. The formal statement also names its measurability and finiteness hypotheses. [Single-parameter bound and all-parameter mass](../../CleanPeaches/FixedQuadric.lean) · [Earlier volume calculation](SHIFT-VOLUME.md)
 
 ## What two participants can carry
 
 Ask the reader for `chart.point`, `chart.label`, `chart.both`, `chart.marginal` or `quadric.bound`. The `--record` form supplies the original entry, its enclosing chapter and revision, the exact index digest, and the source-manifest digest covering that index. A program can trace the declaration to the Lean source. A person can change the worked example before accepting its interpretation.
 
-Two participants can each name that manifest, declaration and task in an independently issued Book of PEACHES declaration. They can agree to replay the point calculation and disagree about the use of their notes. The optional checker compares an exchanged record with the actual indexed bytes and shows those individual terms. The checkout and reader work with an empty stamp list. [Book interchange and example](interop/README.md)
+Two participants can each name that manifest, declaration and task in an independently issued Book of PEACHES declaration. They can agree to replay the point calculation and disagree about the use of their notes. The optional checker compares an exchanged record with the actual indexed bytes and shows those individual terms. The checkout and reader work with an empty stamp list. [Book interchange and example](../../interop/README.md)
 
 ## Origin and open question
 
@@ -46,6 +46,6 @@ To replay the optional comparisons, build this portable checkout, then use a sep
     lake env sh -c 'export LEAN_PATH="$LEAN_PATH:$PEACHES/.lake/build/lib/lean"; exec lean -DwarningAsError=true "$1"' sh src/Lib/General/Measure/QuadricDisintegration.lean
     lake env sh -c 'export LEAN_PATH="$LEAN_PATH:$PEACHES/.lake/build/lib/lean"; exec lean -DwarningAsError=true "$1"' sh src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean
 
-The [form-label comparison](comparisons/m279/labelled-caller.patch) retains the original labelled integral. The [box comparison](comparisons/m279/fixed-caller.patch) checks the stronger matrix statement and the original public statement side by side.
+The [form-label comparison](../../comparisons/m279/labelled-caller.patch) retains the original labelled integral. The [box comparison](../../comparisons/m279/fixed-caller.patch) checks the stronger matrix statement and the original public statement side by side.
 
 The next portable step must integrate over the remaining coordinates. Where can a nonunit be discarded as a set of measure zero, and what arithmetic bounds the accumulated content cost? Those are separate obligations on the route to Mathlib’s `RiemannHypothesis`.

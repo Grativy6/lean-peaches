@@ -14,7 +14,7 @@ These five experiments connect seven December studies and an extension to all fi
 
 ## Reproduce the mathematics
 
-Use Python 3.11 or later with the [pinned Lean version](../lean-toolchain) on PATH. From the repository root, each command builds its own temporary proof modules and audits all selected theorem names. The first five runs use the Lean standard library. The last two use the project's existing Mathlib environment. See the [build guide](../RECONSTRUCTION.md).
+Use Python 3.11 or later with the [pinned Lean version](../lean-toolchain) on PATH. From the repository root, each command builds its own temporary proof modules and audits all selected theorem names. The first five runs use the Lean standard library. The last two use the project's existing Mathlib environment. See the [build guide](../docs/rh/RECONSTRUCTION.md).
 
 ```sh
 python3 -B examples/replay_studies.py prime-music

@@ -1,6 +1,6 @@
 # Which missing facts can still matter?
 
-[Workshop](WORKSHOP.md) · [Definitions](CleanPeaches/Translation/Gaps.lean) · [Future additions and merging](CleanPeaches/Translation/GapMerge.lean) · [When a verdict suffices](CleanPeaches/Translation/GapAnswers.lean) · [Worked checks](checks/Gaps.lean)
+[Workshop](../../WORKSHOP.md) · [Definitions](../../CleanPeaches/Translation/Gaps.lean) · [Future additions and merging](../../CleanPeaches/Translation/GapMerge.lean) · [When a verdict suffices](../../CleanPeaches/Translation/GapAnswers.lean) · [Worked checks](../../checks/Gaps.lean)
 
 Two desks are preparing a museum caption. One has minutes that name the hall. The other has the date of those minutes. Each reports “open.” Together they can support the caption. Replace the second desk’s evidence with an undated photo of the hall. Both desks still report “open,” but the combined evidence no longer suffices.
 

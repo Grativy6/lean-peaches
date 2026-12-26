@@ -2,7 +2,7 @@
 
 [Compare both rules](../point-and-ring/total/index.html) · A [stronger estimate](../point-and-ring/total/README.md) covers all 69 splits. This page preserves the exact verdict of the first rule.
 
-[Lean source](Seventeen.lean) · [Workshop](../../WORKSHOP.md) · [Reader](../../TRANSLATION.md)
+[Lean source](Seventeen.lean) · [Workshop](../../WORKSHOP.md) · [Reader](../../docs/chapters/TRANSLATION.md)
 
 Two senders agree on the number 137. One computed $19 + 2·59$, the other $17 + 2·60$. Both reports pass the same check at a cap of 317. Now the receiver changes the cap to 318.
 

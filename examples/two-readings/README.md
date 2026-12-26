@@ -21,7 +21,7 @@ A checks the prime divisors up to the square root of 17. B gives a report. Assum
 
 Stop after row two. Copying “agree” into “second check” works. Add row three. The two lists of labels still match exactly, yet the translation now fails. The [Rust test](../../reader/tests/receipt_exchange.rs) requires a refusal on row three. Add the fourth row and even an extra yes/no flag alongside agreement is too small. Among the three agreements a receiver needs three different answers, or two bits in a fixed-width binary message.
 
-Keep agreement and the source relation together as `route`. The [translation](route-to-second.json) works on all four rows. A return trip loses something. “No second matching check” could mean disagreement or copying. The [board reader](../../BOARD-TRANSLATION.md) reports that ambiguity.
+Keep agreement and the source relation together as `route`. The [translation](route-to-second.json) works on all four rows. A return trip loses something. “No second matching check” could mean disagreement or copying. The [board reader](../../docs/chapters/BOARD-TRANSLATION.md) reports that ambiguity.
 
 This connects to [When a copy counts](../remainders/ORIGINALS.md). A duplicate record may survive a lost page. It cannot provide a separate calculation simply by being filed twice.
 

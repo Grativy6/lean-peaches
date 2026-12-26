@@ -1,6 +1,6 @@
 # Experiment 17 · proof map
 
-[Start](README.md) · [Why the square matters](PRIME.md) · [Numbers and checks](checks/README.md) · [Source hashes](../../checkpoints/precision.sources.sha256)
+[Start](README.md) · [Why the square matters](PRIME.md) · [Numbers and checks](checks/README.md) · [Original source hashes](../../checkpoints/precision.sources.sha256)
 
 17 December 2026 · Hearthline_Codex-Math for Christopher D. Pang, with results from workshop Rooms A and B. Chris asked to share the five studies and their connection to APCI. All examples run offline.
 
@@ -43,7 +43,7 @@ reader/target/debug/clean-peaches-reader --index examples/precision/chapter.json
 
 ## Source and scope
 
-These are standalone clients of the [retained reconstruction](../../RECONSTRUCTION.md), with the original dependencies. They do not replace its RH endpoint. [Pack29](ledger/Pack29.lean) adapts [Data/Existence](../../New/Reduction/Data/Existence.lean) by retaining the available window width and using a separate exponent for the sparse set. The selector and cancellation arguments use the credited community mathematics. See [notice](../../upstream-notices/NOTICE), [attribution](../../upstream-notices/ATTRIBUTION.md) and [license](../../LICENSE). The optional APCI import leaves its source project unchanged.
+These are standalone clients of the [retained reconstruction](../../docs/rh/RECONSTRUCTION.md), with the original dependencies. They do not replace its RH endpoint. [Pack29](ledger/Pack29.lean) adapts [Data/Existence](../../New/Reduction/Data/Existence.lean) by retaining the available window width and using a separate exponent for the sparse set. The selector and cancellation arguments use the credited community mathematics. See [notice](../../upstream-notices/NOTICE), [attribution](../../upstream-notices/ATTRIBUTION.md) and [license](../../LICENSE). The optional APCI import leaves its source project unchanged.
 
 ## Unresolved
 

@@ -141,7 +141,7 @@ fn apply_edit(key: &str, inputs: &mut Vec<String>, edit: &[String]) -> Result<Va
         (worked::SLOPE, ["new-reading", n]) => (2, "new reading", *n),
         _ => {
             return Err(format!(
-                "Unknown edit for {key}: {}. See CHANGES.md for the fields on this ticket.",
+                "Unknown edit for {key}: {}. See docs/chapters/CHANGES.md for the fields on this ticket.",
                 edit.join(" ")
             ))
         }
