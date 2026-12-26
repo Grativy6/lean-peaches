@@ -1,0 +1,35 @@
+[Lean]
+import Retired
+
+/-! The ledger fixes some values of A. Repeated claims are allowed.
+    The root is implicit and always pays zero. -/
+namespace CompleteTable
+open RunNames Retired
+
+abbrev Ledger := List (Seen × Nat)
+def allLedger (p : Ledger → Prop) := ∀ l,p l
+def noRows : Ledger := []
+def post (x : Seen) (u : Nat) (l : Ledger) : Ledger := (x,u)::l
+def has (l : Ledger) (x : Seen) (v : Nat) := (x,v) ∈ l
+def gap (n : Nat) (x y : Seen) := count n (fun i => x i && !y i)
+def lower (n : Nat) : Ledger → Rule
+  | [],_ => 0
+  | (x,u)::ls,y => max (u-gap n x y) (lower n ls y)
+def upper (n : Nat) : Ledger → Rule
+  | [],y => count n y
+  | (x,u)::ls,y => min (u+gap n y x) (upper n ls y)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia List.
+Require Import RunNames Retired.
+Import ListNotations.
+
+Definition Ledger := list (Seen * nat)%type.
+Definition allLedger (p : Ledger -> Prop) := forall l, p l.
+Definition noRows : Ledger := [].
+Definition post (x : Seen) (u : nat) (l : Ledger) := (x,u)::l.
+Definition has (l : Ledger) (x : Seen) (v : nat) := In (x,v) l.
+Definition gap (n : nat) (x y : Seen) := count n (fun i => x i && negb (y i)).
+Fixpoint lower (n : nat) (l : Ledger) (y : Seen) : nat :=
+  match l with [] => 0 | (x,u)::ls => Nat.max (u-gap n x y) (lower n ls y) end.
+Fixpoint upper (n : nat) (l : Ledger) (y : Seen) : nat :=
+  match l with [] => count n y | (x,u)::ls => Nat.min (u+gap n y x) (upper n ls y) end.

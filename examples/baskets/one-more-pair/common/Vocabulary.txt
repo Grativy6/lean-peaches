@@ -1,0 +1,28 @@
+[Lean]
+import Overlap
+
+/-! Keep at least one genuinely different pair behind each clear transcript.
+    The protocol must depend only on the declared n terms. -/
+namespace ChoicePair
+open RunNames Printer Overlap Overlap.Plan
+
+def xorB (x y : Bool) := x ^^ y
+def select (w : Bool) (x y : Bool) := if w then x else y
+def ifPlan (b : Bool) (x y : Plan) := if b then x else y
+def relay (proj : Profile → Profile) : Nat → (Profile → Plan) → Plan
+  | 0, finish => finish empty
+  | k+1, finish => askA (fun x => proj x k)
+     (fun v => relay proj k (fun z => finish (replaceAt z k v)))
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Printer Overlap.
+
+Definition xorB (x y : bool) := xorb x y.
+Definition select (w x y : bool) := if w then x else y.
+Definition ifPlan (b : bool) (x y : Plan) := if b then x else y.
+Fixpoint relay (proj : Profile -> Profile) (n : nat) (finish : Profile -> Plan) : Plan :=
+  match n with
+  | 0 => finish empty
+  | S k => askA (fun x => proj x k)
+     (fun v => relay proj k (fun z => finish (replaceAt z k v)))
+  end.

@@ -1,0 +1,63 @@
+[Lean]
+import Overlap
+
+/-! A choice is a distinct n-term input compatible with the specified public
+    transcript. An alternative may use any consistent input on the other side. -/
+namespace Balance
+open Printer RunNames Overlap Overlap.Plan
+
+abbrev Rows := Nat → Profile
+def allRows (p : Rows → Prop) := ∀ f, p f
+def someRows (p : Rows → Prop) := ∃ f, p f
+def spanOf (f : Rows) : Nat → Profile
+  | 0 => empty
+  | m+1 => fun i => spanOf f m i || f m i
+def weight (d : Profile) : Nat → Nat
+  | 0 => 0
+  | n+1 => weight d n + asN (d n)
+def compress (d f : Profile) : Nat → Nat
+  | 0 => 0
+  | n+1 => if d n then 2 * compress d f n + asN (f n) else compress d f n
+def shift (k : Nat) (a : Profile) : Profile := fun i => a (i+k)
+def block (side : Bool) (offst : Nat) : Nat → (Profile → Plan) → Plan
+  | 0, finish => finish empty
+  | n+1, finish =>
+    (if side then askA else askB) (fun x => x (n+offst))
+      (fun v => block side offst n (fun z => finish (replaceAt z n v)))
+def subN (x y : Nat) := x-y
+def crop (n : Nat) (a : Profile) : Profile := fun i => if i<n then a i else false
+def upper (k : Nat) (a : Profile) : Profile := fun i => if i<k then false else a (i-k)
+def ifPlan (b : Bool) (x y : Plan) := if b then x else y
+def timesN (a b : Nat) := a*b
+def eight := 8
+def nine := 9
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Printer Overlap.
+
+Definition Rows := nat -> Profile.
+Definition allRows (p : Rows -> Prop) := forall f, p f.
+Definition someRows (p : Rows -> Prop) := exists f, p f.
+Fixpoint spanOf (f : Rows) (m : nat) : Profile :=
+  match m with 0 => empty | S k => fun i => spanOf f k i || f k i end.
+Fixpoint weight (d : Profile) (n : nat) : nat :=
+  match n with 0 => 0 | S k => weight d k + asN (d k) end.
+Fixpoint compress (d f : Profile) (n : nat) : nat :=
+  match n with
+  | 0 => 0
+  | S k => if d k then 2*compress d f k + asN (f k) else compress d f k
+  end.
+Definition shift (k : nat) (a : Profile) : Profile := fun i => a (i+k).
+Fixpoint block (side : bool) (offst n : nat) (finish : Profile -> Plan) : Plan :=
+  match n with
+  | 0 => finish empty
+  | S i => (if side then askA else askB) (fun x => x (i+offst))
+      (fun v => block side offst i (fun z => finish (replaceAt z i v)))
+  end.
+Definition subN (x y : nat) := x-y.
+Definition crop (n : nat) (a : Profile) : Profile := fun i => if Nat.ltb i n then a i else false.
+Definition upper (k : nat) (a : Profile) : Profile := fun i => if Nat.ltb i k then false else a (i-k).
+Definition ifPlan (b : bool) (x y : Plan) := if b then x else y.
+Definition timesN (a b : nat) := a*b.
+Definition eight := 8.
+Definition nine := 9.

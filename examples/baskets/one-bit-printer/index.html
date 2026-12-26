@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The one-bit printer · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+
+small{color:var(--pine)}.machine{background:#142c37;border:1px solid #0a2029;border-radius:20px;color:#fbf9ee;padding:23px;box-shadow:0 10px 25px #173c3f14}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(283px,1fr);gap:25px}
+.column{display:flex;flex-direction:column;justify-content:center;gap:17px;min-width:0}
+#keys{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.key{text-align:center;border-radius:9px;min-height:80px;padding:8px 4px;display:grid;place-items:center;gap:1px;box-shadow:0 4px 0 #b2a992;color:var(--ink);border:none;background:#faf5e8}
+.key .sym{font:normal 24px/1 Georgia,serif}
+.key strong{font:700 14px/1.4 var(--ui);padding:3px 9px;border:1px solid #d5d6c5;color:var(--pine);border-radius:4px}
+.key .code{font:600 11px/1 var(--ui);color:#4a6955}
+.key.wait{background:#fae4a7;box-shadow:0 4px 0 #c5a366}
+.key.used{background:#2e4952;box-shadow:0 4px 0 #091d25;cursor:default}.used .sym,.used strong,.used .code{color:#c2d7d9}.used strong{border-color:transparent}
+.key.danger:not(.used){outline:2px solid #e6845d;outline-offset:3px}
+.key:active:not(.used){transform:translateY(3px);box-shadow:none}
+#clear{background:#32505a;color:#fffcf4;border:1px solid #719399;border-radius:9px;min-height:70px}
+.head p{max-width:815px}.machine small{color:#efdaac}
+#inputTitle{color:white;font-weight:600}.machine p{color:#c1d1d5;font-size:14px}.switch{display:flex;background:#08212b;border:1px solid #345460;border-radius:9px;padding:4px;gap:4px}
+.switch button{background:transparent;color:#d2e0df;border:none;padding:9px 8px;flex:1;font-size:14px}
+.switch button[aria-pressed=true]{background:#e6f3e8;color:#134539}
+.machine .switch button:hover{background:#dde7e6;color:var(--ink)}
+.switch button:focus-visible,.key:focus-visible{outline-color:#f7b350;outline-offset:1px}
+.preset{display:flex;gap:9px;flex-wrap:wrap}.preset button{flex:1;font-size:14px;min-width:100px;height:auto;padding:7px;color:#f3f7ee;border-color:#60808a;background:#203c48}.preset button:hover{background:#335864}.preset button.active{background:#ebc770;color:#142e35}
+#action{background:var(--gold);font-weight:700;color:#162833;border:1px solid #f0ce87}
+.paperHolder{border-radius:12px;background:#0b2029;padding:14px 21px 21px;display:flex;flex-direction:column;align-items:stretch}
+.paperHolder::before{content:'';height:10px;background:#03141e;border:1px solid #49616b;border-radius:9px;display:block}
+.paper{flex:1;position:relative;background:linear-gradient(#abafa0,#fffdf1 4%,#fffdf3 95%,#efe7ce);color:var(--ink);padding:20px 19px 26px;margin:-5px 11px 14px;box-shadow:0 8px 16px #0002}
+.paper:after{position:absolute;bottom:-8px;left:0;width:100%;height:8px;content:'';background:linear-gradient(-45deg,transparent 6px,#efe7ce 0) 0 0/16px 8px repeat-x,linear-gradient(45deg, transparent 6px,#efe7ce 0) 0 0/16px 8px repeat-x}
+.paper small{color:var(--pine)}.paper .shop{font:normal 23px/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 10px}
+.strip{background:repeating-linear-gradient(90deg,#bfae84,#bfae84 3px,transparent 3px,transparent 7px);height:1px;margin:10px 0}
+#tape{max-height:194px;overflow:auto;min-height:135px;font-family:Consolas,monospace;font-size:14px}
+.r{display:grid;grid-template-columns:33px 1fr 46px;text-align:left;gap:4px;padding:6px 0}
+.r b{text-align:center}.r.bad{background:#fbe1d8;color:#983512;font-weight:700}.r.ok{background:#ebf1df;color:#144d38}
+#tape .empty{color:var(--muted);margin:18px auto;font:normal 15px var(--ui)}
+#finding{font:normal 23px/1.1 var(--serif);color:#285947;margin:10px 0}
+#finding.warn{color:var(--rust)}.paper p{font-size:14px;color:var(--ink);min-height:63px}
+#display{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:0 3px;color:#afc9c2;flex-wrap:wrap}
+#led{color:#f5d697;letter-spacing:.04em;font:17px/1.3 Consolas,monospace}
+.room,details{background:#fffef9;border:1px solid var(--line);margin:18px 0;border-radius:12px}
+.room{padding:23px}.room p{margin:7px 0 15px;max-width:84ch;color:var(--muted)}
+#target{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin:17px 0}
+#target button{padding:8px 2px;min-width:0}.tlabel{font-size:11px;display:block;opacity:.84}
+#meter{margin-top:15px;padding:13px 15px;border-radius:6px;background:#f5eddb;color:#4f4225}
+#slider{width:100%;accent-color:var(--pine)}
+.money{display:flex;gap:25px;align-items:center;flex-wrap:wrap;padding:8px 0 14px}
+.money strong{font:normal 28px/1.25 var(--serif);display:block;color:#193c3b}
+.money span{font-size:13px;color:var(--muted)}
+summary{padding:17px 20px;font-size:16px}summary:hover{background:#f6f0e2}
+.inside{padding:0 21px 20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.inside p{margin:8px 0;color:#344f5b}
+footer{margin:24px auto 36px;font-size:14px;color:var(--muted)}
+@media(max-width:980px){.machine{padding:16px}.grid{gap:15px}.key .code{font-size:10px}.paperHolder{padding:12px 9px}.paper{padding:18px 12px}#keys{gap:7px}.head button{display:none}.switch button{font-size:13px}}
+@media(max-width:790px){.grid,.inside{grid-template-columns:1fr}.hero{display:block}
+#keys{grid-template-columns:repeat(6,1fr)}.column{gap:13px}.head{padding:17px 0}.head p{font-size:15px}
+#target{grid-template-columns:repeat(9,1fr)}.machine{padding:12px}.mast{gap:3px}.mast small{font-size:10px}.paper{margin:0 9px}.paperHolder{padding:10px 11px 19px}
+.room{padding:17px}h2{font-size:27px}h1{font-size:clamp(36px,7vw,50px)}}
+@media(max-width:505px){.key{min-height:62px;padding:5px 2px}.key .sym{font-size:19px}.key strong{font-size:13px;padding:2px 6px}.key .code{font-size:9px}
+#keys{gap:6px 4px}.preset button{min-width:78px;font-size:12px}#clear{font-size:11px;padding:0;min-height:57px}
+#inputTitle{font-size:14px}.switch button{padding:5px}.paper p{min-height:30px}.machine .switch{gap:0}.tools{gap:5px}
+#target{gap:3px}.money{gap:9px}.money strong{font-size:22px}.money span{font-size:12px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main><div class="head"><div><small>Quote desk · 17 standard wordings</small><h1>The <i>one-bit</i> printer</h1>
+<p>Each wording can return once. Its two receipts must have different marks. Can a printer keep that promise while remembering less than one bit per wording?</p></div><button id="restart">Start over ↻</button></div>
+<section class="grid machine"><div class="column"><div class="row"><span id="inputTitle">Issue a quote</span><small>Letter = wording</small></div>
+<div class="switch" role="group" aria-label="Printer"><button data-model="fold">16 cells</button><button data-model="toggle">17 cells</button><button data-model="shift">Shifting start</button></div>
+<div id="keys"></div>
+<p id="note"></p>
+<div class="preset"><button id="quick">Try A A</button><button id="sandwich">Try A Q A</button><button id="exhaust">Test all 272</button></div>
+<p>The counter enforces the two-issue limit separately. Its display and receipt roll are outside the printer.</p>
+</div>
+<div class="paperHolder"><article class="paper"><h2 class="shop">Branchline · Quotes</h2><small id="ticket">Trial receipt</small>
+<div class="strip"></div><div class="r"><small>No.</small><small>Terms</small><small>Bit</small></div><div id="tape"></div>
+<div class="strip"></div><div aria-live="polite"><h3 id="finding"></h3><p id="reason"></p></div></article>
+<div id="display"><span>Next outputs</span><span id="led"></span></div></div></section>
+<section class="room">
+<small>Try the lower bound</small><h2>Choose the printer’s next answers</h2>
+<p>Pick any target pattern. On a fresh machine the customer can force every bit into place, one wording at a time. The shifting printer changes what unseen words would print after every first visit.</p>
+<div id="target"></div>
+<div class="tools"><button id="toggleGoal">Alternate pattern</button><button id="runShift">Steer the shifting printer</button><button id="runPlain">Steer 17 cells</button></div>
+<div id="meter" aria-live="polite"></div>
+</section>
+<section class="room">
+<small>Change the catalog</small><h2>What the printer must remember</h2>
+<div class="money"><div><strong id="n"></strong><span>Possible wordings</span></div><div><strong id="states"></strong><span>Minimum distinct states</span></div><div><strong id="memory"></strong><span>Minimum private memory</span></div></div>
+<input type="range" id="slider" min="1" max="30" value="17" aria-label="Number of possible wordings">
+<p>The receipt carries one extra bit next to the wording. The machine has to remember enough to supply the next bit for any requested wording. The bound counts all persistent state used by that decision, including any clock or lookup table.</p>
+</section>
+<details><summary>Why any deterministic strategy needs this much</summary><div class="inside">
+<article><h3>Force one more answer</h3><p>Pick a word whose next bit differs from your target. Issue it. On a second visit its bit must be the opposite, exactly the bit you wanted. Other first visits cannot disturb this answer because that wording can still return.</p></article>
+<article><h3>Keep the promises</h3><p>Every wrong answer now belongs to an unseen word. Each step spends a new word. After at most n steps the complete pattern matches. Each of the 2<sup>n</sup> targets needs a different state. One toggle per word achieves that minimum.</p></article>
+<article><h3>The tiny counterexample</h3><p>With only two wordings there are 46,656 labeled three-state printers starting in state zero. Of these, 5,184 handle both immediate repeats. Zero handle all 18 nonempty allowed histories. The proof works for arbitrary n.</p></article>
+<article><h3>The price of the promise</h3><p>This assumes at most two issues per wording. A toggle will happily print 0 a third time. Detecting a forbidden third use is a separate requirement. The browser counts visits for you so that you stay in the stated model.</p></article>
+</div></details>
+<footer><div>Fictional exercise · 25 December 2026</div><div class="row"><a href="README.md">Argument</a><a href="MAP.md">Proof map</a><a href="results/Verification.txt">Lean + Rocq</a><a href="results/Execution.txt">Rust</a></div></footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,x)=>{$(id).textContent=x};
+const N=17,all=()=>Array.from({length:N},(_,i)=>i),letter=i=>String.fromCharCode(65+i);
+let model='fold',tape=[0,16,0],goal=all().map(i=>i%2),walk=null;
+function trial(m,words){
+  let seen=all().map(()=>[]),marks=[],cells=all().map(()=>0),firsts=0;
+  function peek(i){return m==='shift'?(seen[i].length?1-seen[i][0]:firsts%2):cells[m==='fold'?i%16:i]}
+  for(const i of words){
+    let print=peek(i),second=seen[i].length>0;
+    const c=m==='fold'?i%16:i;
+    if(!second)firsts++;if(m!=='shift')cells[c]^=1;
+    marks.push({key:i,second,print,wrong:second&&print===seen[i][0]});seen[i].push(print);
+  }
+  return {seen,marks,profile:all().map(peek),broken:marks.some(x=>x.wrong)};
+}
+function rebuild(){
+ const {seen,marks,profile,broken}=trial(model,tape);
+ const focused=document.activeElement?.dataset?.key;
+ for(let b of document.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',String(model===b.dataset.model));
+ $('keys').innerHTML=all().map(i=>{
+   let k=seen[i].length,fold=model==='fold'&&(i===0||i===16),state=k===2?'used':k===1?'wait':'';
+   return '<button class="key '+state+(fold?' danger':'')+'" data-key="'+i+'" '+(k===2?'disabled':'')+' aria-label="Issue '+letter(i)+', used '+k+' times"><span class="sym">'+letter(i)+'</span><strong>'+(k===2?'–':profile[i])+'</strong><span class="code">'+(k===2?(fold?'Cell 1':'Done'):model==='shift'?(k?'Pending':'Fresh'):'Cell '+(1+(fold?0:i)))+'</span></button>'
+ }).join('')+'<button id="clear">Clear</button>';
+ if(focused!==undefined)$('keys').querySelector('[data-key="'+focused+'"]')?.focus({preventScroll:true});
+ put('led',profile.join(''));
+ put('ticket',model==='fold'?'16 cells · Shared cell 1':model==='toggle'?'17 cells · Separate':'Shifting starts');
+ put('note',model==='fold'?'A and Q share one memory cell. Each available key shows its next bit. Compare A A with A Q A.':model==='toggle'?'Each letter flips its own cell. A waiting customer gets the opposite bit on return.':'An unseen letter starts with the parity of all distinct letters seen so far. Waiting letters keep their promised next bit.');
+ $('tape').innerHTML=marks.map((x,i)=>'<div class="r '+(x.wrong?'bad':x.second?'ok':'')+'"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+letter(x.key)+(x.second?' · return':' · first')+'</span><b>'+x.print+'</b></div>').join('')||'<p class="empty">Issue any wording twice.</p>';
+ $('tape').scrollTop=$('tape').scrollHeight;
+ const failed=marks.find(x=>x.wrong);
+ $('finding').className=broken?'warn':'';
+ put('finding',broken?'The same bit came back.':marks.some(x=>x.second)?'Repeats separated.':'Waiting for a return.');
+ put('reason',broken?letter(failed.key)+' printed '+failed.print+' on both visits. An order between them changed what its memory meant.':marks.some(x=>x.second)?'Every second issue on this tape has a distinct bit. The rest of the catalog still needs testing.':'There is no pair to compare yet. A yellow key has been used once.');
+ if(!walk)put('meter','Click the bits above, then choose which printer to steer. The experiment uses no wording more than once.');
+}
+function request(seq){walk=null;tape=seq;rebuild()}
+function targets(){
+ $('target').innerHTML=goal.map((v,i)=>'<button data-target="'+i+'" aria-pressed="'+Boolean(v)+'" aria-label="Toggle target for '+letter(i)+'"><span class="tlabel">'+letter(i)+'</span>'+v+'</button>').join('');
+}
+function steer(m){
+ model=m;let seq=[];
+ for(let k=0;k<=N;k++){
+   const {profile}=trial(m,seq);let wrong=profile.findIndex((a,i)=>a!==goal[i]);
+   if(wrong<0){tape=seq;walk=seq.slice();rebuild();put('meter','Target reached in '+seq.length+' issues. '+(seq.length?'Order · '+seq.map(letter).join(' ')+'. ':'')+'Next bits · '+profile.join('')+'.');return}
+   if(seq.includes(wrong))throw Error('already visited');
+   seq.push(wrong);
+ }
+ throw Error('did not converge')
+}
+function scan(){
+ let misses=[],total=0;walk=null;
+ for(let i of all())for(let j of all())if(i!==j){
+    total++;let seq=[i,j,i];
+    if(trial(model,seq).broken)misses.push(seq);
+ }
+ tape=misses[0]||[0,16,0];rebuild();
+ put('finding',misses.length+' of '+total+' failed.');
+ put('reason',misses.length?'The failing orders are '+misses.map(seq=>seq.map(letter).join(' ')).join(' and ')+'. The first appears on the tape.':'Every two-word interleaving of this form passed. Only the general proof covers arbitrary allowed histories.');
+ return misses.length
+}
+function size(){
+ let n=+$('slider').value;
+ put('n',n);put('states',(2**n).toLocaleString('en-US'));put('memory',n+(n===1?' bit':' bits'));
+}
+$('keys').onclick=e=>{if(e.target.closest('#clear')){request([]);return}let b=e.target.closest('[data-key]');if(!b||b.disabled)return;let i=+b.dataset.key;request([...tape,i])};
+for(let b of document.querySelectorAll('[data-model]'))b.onclick=()=>{model=b.dataset.model;request(tape)};
+$('quick').onclick=()=>request([0,0]);$('sandwich').onclick=()=>request([0,16,0]);$('exhaust').onclick=scan;
+$('target').onclick=e=>{let b=e.target.closest('[data-target]');if(!b)return;let i=+b.dataset.target;goal[i]^=1;walk=null;targets();rebuild();$('target').querySelector('[data-target="'+i+'"]').focus({preventScroll:true})};
+$('toggleGoal').onclick=()=>{goal=goal.map(x=>1-x);walk=null;targets();rebuild()};
+$('runShift').onclick=()=>steer('shift');$('runPlain').onclick=()=>steer('toggle');
+$('restart').onclick=()=>{model='fold';goal=all().map(i=>i%2);$('slider').value=17;targets();size();request([0,16,0])};
+$('slider').oninput=size;
+rebuild();targets();size();
+</script></body></html>

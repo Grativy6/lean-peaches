@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every quote is essential · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+.grid{grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+.board h2{margin:5px 0;font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#input{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+.grid{grid-template-columns:minmax(0,1.39fr) minmax(335px,1fr)}.panel,.board{justify-content:center;gap:13px}
+#presets{margin-bottom:15px}#presets button{flex:none;padding:8px 15px;min-height:37px}#presets .group{flex-wrap:wrap}
+#scroll{overflow:auto;max-height:432px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;line-height:1.28;border-bottom:1px solid #e0dacc}
+thead th{font-size:13px;color:#47636e;position:sticky;top:0;background:#faf8f1;z-index:2}
+thead th:first-child{z-index:4}
+th:first-child{text-align:left;min-width:65px;max-width:160px;overflow-wrap:anywhere;position:sticky;left:0;background:#fffdf7}
+thead th:nth-child(n+2){min-width:78px;max-width:145px;overflow-wrap:anywhere}
+td.miss{color:#9f3614;background:#ffeddf;text-decoration:underline dotted #b45b2c;text-underline-offset:4px}
+td.money{white-space:nowrap}tr.bill>td,tr.bill>th{background:#e1efe6;color:#14513e;font-weight:700}
+table input{accent-color:#215a47;width:19px;height:19px;cursor:pointer}
+#sheet select{width:63px;font-size:14px;padding:7px;min-height:34px}
+#actions{gap:6px;justify-content:start}#actions button{font-size:13px;padding:9px;min-height:35px}
+
+.board small{color:#e8ca8c}#tag{font-size:13px;color:#b8dbcf}
+.board h2{font-size:31px}
+#reason,#comment{color:#d5e6e7;overflow-wrap:anywhere}
+#example{background:#224a4a;padding:13px;border:1px solid #497878;border-radius:8px;font-size:15px;overflow-wrap:anywhere}
+#example.failed{background:#4b3830;border-color:#88573d}
+#example b{display:block;color:#ffdaa0;margin-bottom:4px}#example p+p{margin-top:6px}
+#story{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fffdf7;padding:21px 25px;gap:24px;border-radius:13px;margin-top:17px}
+#story>div{min-width:0}#story p{margin-top:8px;overflow-wrap:anywhere}
+#cost{font-size:29px;margin:6px 0}
+#links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;max-height:220px;overflow:auto}
+#links span.missing{background:#fce8d8;color:#7e3019}#links span{font-size:14px;padding:6px 9px;background:#e4f0e8;border-radius:5px;overflow-wrap:anywhere;color:#164332}
+@media(max-width:1040px){.panel,.board{padding:16px}.grid{grid-template-columns:minmax(0,1.45fr) minmax(308px,1fr)}td,th{padding:8px 4px}}
+@media(max-width:875px){.grid,#story{grid-template-columns:minmax(0,1fr)}.head{padding:18px 0}.board,.panel{gap:10px}}
+@media(max-width:540px){#story{padding:15px;gap:15px}.head h1{font-size:37px}.head p{font-size:15px}#presets{gap:7px}#presets button{font-size:12px;padding:7px 10px}table{font-size:13px}#sheet select{width:49px;padding:4px}th:first-child{min-width:58px}thead th{font-size:12px}thead th:nth-child(n+4){min-width:54px}#actions button{font-size:12px;padding:6px}#source input{max-width:100%}.panel,.board{padding:13px}}
+@media(max-width:370px){table{font-size:12px}td,th{padding-inline:2px}#presets button{padding-inline:6px}#actions button{font-size:11px}#links{grid-template-columns:1fr}}
+
+#presets label{font-size:14px;font-weight:600;color:#275346}
+#presets select{min-height:34px;padding:8px 16px}
+#sheet button{min-height:31px;padding:6px 11px;font-size:13px;background:#e6f0e7;color:#194633;border-color:#83a897}
+#sheet button:hover{background:#cae4d3}
+#sheet th,#sheet td{padding:7px 8px}
+#sheet th:last-child,#sheet td:last-child{text-align:center}
+#sheet th{min-width:64px}
+#sheet tr.out>th,#sheet tr.out>td{background:#f7f3ea;color:#726e67;text-decoration:none}
+#sheet tr.out>th{text-decoration:line-through}
+#sheet .locked{color:#145739;font-weight:700}
+#actions button:first-child,#best{color:white;background:var(--pine);border-color:var(--pine)}
+#best{margin-top:12px;font-size:13px;min-height:36px}
+#example,#sequence,#keep{overflow-wrap:anywhere}
+#chart{display:grid;gap:10px}
+#chart .row{font-size:14px;gap:5px}
+#chart .track{background:#324f57;height:9px;margin-top:4px;border-radius:5px;overflow:hidden}
+#chart .bar{height:100%;background:#84d5b7}#chart .bar.high{background:#f2bd69}
+#links{grid-template-columns:1fr}
+#links span.pending{color:#625a4d;background:#f2eee5}
+#garden{background:#e5efe7;border:1px solid #b4ccb9;border-radius:12px;margin-top:16px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:25px}
+#garden label{display:block;font-weight:600;color:#214e42;font-size:14px}#garden output{float:right}
+#garden input{accent-color:var(--pine);width:100%;cursor:pointer;margin:8px 0 14px}
+@media(max-width:700px){#garden{grid-template-columns:1fr;gap:15px}}
+@media(max-width:560px){#sheet td,#sheet th{padding:6px 4px}#sheet th{min-width:0}#sheet th:nth-child(n+2){min-width:0}#sheet button{padding:6px 7px}#sheet{font-size:12px}#sheet thead th{font-size:11px}#presets label{font-size:13px}#garden{padding-bottom:5px}}
+@media(max-width:365px){#sheet td,#sheet th{padding:6px 3px}#sheet th:first-child{min-width:44px}}
+
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Invoice review &nbsp; / &nbsp; 35</small>
+<h1>Every quote <i>is essential.</i></h1>
+<p>Try removing one quote at a time. Keep it if any allowed review would lose its last match. How small a list can you leave?</p></div><button id="open" aria-controls="source" aria-expanded="false">Review visible rows</button></section>
+<section id="source" hidden>
+<h2>Choose a sheet for this review</h2>
+<p>Omit every private line before pasting or opening a TSV. Do not include private names, amounts or totals that depend on them. Put <b>Line</b> and <b>Invoice</b> first, followed by one header per quote. Align each item across the row. Use a single currency and unit, no currency symbols, and at most two decimals.</p>
+<p class="minor">0–5 item rows · 1–10 quotes · 256 KiB limit · No uploads or automatic saves. <a href="visible.tsv" download>Download the sample</a></p>
+<textarea id="input" rows="5" spellcheck="false" autocomplete="off" aria-label="Tab-separated prices"></textarea>
+<div class="row"><button id="apply">Use visible data</button><button id="cancel">Cancel</button><input type="file" id="file" accept=".tsv,.txt,text/tab-separated-values,text/plain" aria-label="Read local TSV"></div>
+<p id="problem" role="alert"></p></section>
+
+
+<section id="presets" class="row">
+<div class="group" role="group" aria-label="Select example"><button id="four">Four quotes</button><button id="seven">Six versus one</button></div>
+<label for="cap">Review up to &nbsp; <select id="cap"></select></label>
+</section>
+<section class="grid">
+<div class="panel">
+<div class="row"><small>Choose the next quote to test</small><span id="progress" class="minor"></span></div>
+<div id="scroll"><table id="sheet" aria-label="Invoice and quote amounts"></table></div>
+<p class="minor">Orange prices differ from the invoice. A yes requires at least one quote that matches <b>all</b> the items under review.</p>
+<div id="actions" class="row">
+<button id="finish">Finish in table order</button><button id="undo">Undo</button><button id="reset">Start again</button>
+</div>
+<p id="sequence" class="minor"></p></div>
+<div class="board">
+<div class="row"><small>Where this order leads</small><span id="tag"></span></div>
+<h2 id="verdict" aria-live="polite"></h2>
+<p id="reason"></p>
+<div id="chart" aria-label="Outcomes from here"></div>
+<p class="minor" id="chartNote"></p>
+<div id="example"></div>
+</div>
+</section>
+<section id="story">
+<div><small>Smallest working copy</small><h2 id="cost"></h2><p id="keep"></p>
+<p class="minor">Found by checking every subset under the selected cap. Changing the cap restarts the exercise. Originals stay intact.</p>
+<button id="best">Restart on a shortest route</button></div>
+<div><small>What makes a quote essential now?</small><div id="links"></div>
+<p class="minor">Each named test has one remaining match. A quote without a test can still go.</p></div>
+</section>
+<section class="room" id="garden">
+<div><small>How far apart can the two endings be?</small><h2 id="factor">136 versus 1</h2>
+<p id="factorBody"></p></div>
+<div><label for="t">Items on the sheet <output id="tVal"></output></label><input id="t" type="range" min="1" max="24" value="17">
+<label for="k">Items per review <output id="kVal"></output></label><input id="k" type="range" min="0" max="17" value="2"></div>
+</section>
+<details><summary>Why is this the largest possible factor?</summary>
+<div class="inside">
+<div><h3>One reason per quote</h3><p>Every essential quote has a review that only it passes in this list. Any other list preserving all answers has to provide some match for that same review.</p></div>
+<div><h3>Fill the review</h3><p>Extend those items to a full review. Keep just the lines that the competing match actually passes. The original reason still fits inside this smaller set. Only the essential quote can answer this test in the first list.</p></div>
+<div><h3>No double counting</h3><p>Two essential quotes cannot take credit for the same competing quote and the same full review. Multiply the number of competing quotes by the number of full reviews to get the bound.</p></div>
+<div><h3>Put it to work</h3><p>Try Six versus one. Test the all-matching quote first, then finish. Start again and test any specialist first. Each specialist covers exactly one pair. When a pair loses its specialist, the broad quote must stay.</p></div>
+</div></details>
+<details><summary>Get an independently replayable list</summary>
+<div class="file"><p id="handoff"></p><code id="request"></code>
+<p>The local command runs two Rust builds and both provers. Each proof checks the final list and its unique matches. Ordinary code checks the order and counts possible endings. Add <code>--save review</code> for a new folder. Another reviewer can run the same request with <code>--compare review</code>. Protect the flags if they are sensitive.</p>
+<p>The flag command omits exact amounts. To bind a TSV, follow the <a href="README.md">replay instructions</a>. <a href="examples/demo/review.json">Sample receipt</a> · <a href="common/EveryQuote.terms">Shared laws</a> · <a href="results/Agreement.txt">Proof results</a></p></div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const money=x=>Number.isInteger(x/100)?String(x/100):(x/100).toFixed(2);
+const indices=n=>Array.from({length:n},(_,k)=>k);
+function cents(x){
+ need(/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?$/.test(x),'Enter a nonnegative amount with up to nine whole digits and two decimal places.');
+ let [a,b='']=x.split('.');
+ return 100*Number(a)+Number(b.padEnd(2,'0'));
+}
+function read(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'This table exceeds 256 KiB.');
+ const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+ const [header,...data]=rows;
+ need(data.length<=5,'Use at most 5 visible item rows.');
+ need(header.length>=3&&header.length<=12&&header[0]==='Line'&&header[1]==='Invoice','The first row needs Line, Invoice and 1 to 10 named quote columns separated by tabs.');
+ need(data.every(row=>row.length===header.length),'A row has an extra or missing cell.');
+ const labels=data.map(row=>row[0]);
+ for(let set of [header,labels])need(set.every(x=>x.trim()===x&&x.length&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f]/.test(x))&&set.length===new Set(set).size,'Choose distinct, nonempty names of at most 80 characters without leading or trailing spaces.');
+ const values=data.map((row,i)=>row.slice(1).map((v,j)=>{
+  try{return cents(v)}catch(e){throw Error('Line '+(i+1)+', column '+(j+2)+'. '+e.message)}
+ }));
+ const t=labels.length,m=header.length-2;
+ const rowsByQuote=indices(m).map(j=>values.reduce((mask,row,k)=>mask|(Number(row[0]!==row[j+1])<<k),0));
+ return {raw,t,m,labels,header,values,rowsByQuote};
+}
+function count(x){let n=0;while(x){x&=x-1;n++}return n}
+
+
+const demo="Line\tInvoice\tQuote A\tQuote B\tQuote C\tQuote D\nPlate\t450\t450\t450\t450\t460\nCut\t120\t120\t130\t135\t120\nFinish\t270\t265\t270\t275\t270\nDelivery\t320\t310\t325\t320\t300",wide="Line\tInvoice\tAll\tAB\tAC\tAD\tBC\tBD\tCD\nA\t10\t10\t10\t10\t10\t11\t11\t11\nB\t20\t20\t20\t21\t21\t20\t20\t21\nC\t30\t30\t31\t30\t31\t30\t31\t30\nD\t40\t40\t41\t41\t40\t41\t40\t40";
+let v,epoch=0,mode,historyList=[],cap,full,live,pending,tests,ok,best,memo,nodes;
+const fmt=n=>n.toLocaleString('en-US'),id=i=>1<<i,nameOf=i=>v.header[i+2],members=z=>indices(v.m).filter(i=>z&id(i)),names=z=>members(z).map(nameOf).join(', ');
+const words=n=>n+' quote'+(n===1?'':'s');
+function witness(q,i){return tests.find(x=>(x.owners&q)===id(i))}
+function testName(item){return item.mask?item.labels.join(' + '):'Empty review'}
+function results(todo,remain){
+ let key=todo*1024+remain;
+ if(memo.has(key))return memo.get(key);
+ let bins=Array(v.m+1).fill(0);
+ if(!todo)bins[count(remain)]=1;
+ for(const i of members(todo)){
+    let reduced=remain^id(i);
+    const next=results(todo^id(i),ok[reduced]?reduced:remain);
+    for(let j=0;j<bins.length;j++)bins[j]+=next[j];
+ }
+ memo.set(key,bins);return bins
+}
+function setup(){
+ cap=+$('cap').value;
+ full=id(v.m)-1;tests=[];memo=new Map();
+ for(let mask=0;mask<id(v.t);mask++){
+   if(count(mask)>cap)continue;
+   const owners=v.rowsByQuote.reduce((z,w,i)=>w&mask?z:z|id(i),0);
+   if(owners)tests.push({mask,owners,labels:v.labels.filter((_,x)=>mask&id(x))});
+ }
+ tests.sort((a,b)=>count(a.mask)-count(b.mask)||a.mask-b.mask);
+ best=full;ok=indices(full+1).map(n=>tests.every(x=>x.owners&n));
+ for(let p=0;p<full;p++)if(ok[p]&&count(p)<count(best))best=p;
+ historyList=[];draw()
+}
+function draw(){
+ live=full;pending=full;
+ for(let i of historyList){
+  pending^=id(i);
+  let cut=live^id(i);
+  if(ok[cut])live=cut
+ }
+ const unfinished=!!pending,done=historyList.length,now=members(live);
+ const lengths=results(pending,live),first=lengths.findIndex(Boolean),last=lengths.findLastIndex(Boolean),total=lengths.reduce((a,b)=>a+b,0);
+ write('progress',done+' of '+v.m+' tested');
+ for(const [i,n] of nodes.entries()){
+   n.row.className=live&id(i)?'':'out';
+   n.action.replaceChildren();
+   if(pending&id(i)){
+     const btn=add(n.action,'button','Try');btn.id='try'+i;
+     btn.setAttribute('aria-label','Try removing '+nameOf(i));
+     btn.onclick=()=>{historyList.push(i);draw();
+       const next=members(pending).find(j=>j>i)??members(pending)[0];
+       $(next===undefined?'undo':'try'+next).focus({preventScroll:true})
+     };
+   }else add(n.action,'span',live&id(i)?'Kept':'Out',live&id(i)?'locked':'');
+ }
+ $('undo').disabled=!done;$('reset').disabled=!done;$('finish').disabled=!unfinished;
+ write('sequence',done?'Tried · '+historyList.map(nameOf).join(' → '):'Order is open. Choose any row to begin.');
+ write('tag',unfinished?fmt(total)+' possible order'+(total===1?'':'s'):'Review finished');
+ const options=indices(lengths.length).filter(i=>lengths[i]);
+ const optionsText=options.length<=2?options.join(' or '):options.slice(0,-1).join(', ')+' or '+last;
+ write('verdict',unfinished?(first===last?'Only '+words(first)+' can remain':optionsText+' quotes can remain'):words(now.length)+' left');
+ const extra=first-count(best);
+ write('reason',!unfinished?(extra?'Each quote is needed here. A different list works with '+extra+' fewer.':'This is a smallest working copy.'):
+       first!==last?'The first choices can change how many quotes stay. Every ending preserves all allowed answers.':
+       extra?'A smaller ending exists, but this order has already ruled it out.':'Every remaining path leads to a smallest list.');
+ const graph=$('chart');graph.replaceChildren();
+ for(let j=0;j<lengths.length;j++)if(lengths[j]){
+   const cell=add(graph,'div',''),row=add(cell,'div','','row');
+   add(row,'b',words(j));add(row,'span',fmt(lengths[j])+' of '+fmt(total)+' order'+(total===1?'':'s'));
+   add(add(cell,'div','','track'),'div','',j>count(best)?'bar high':'bar').style.width=(100*lengths[j]/total)+'%';
+ }
+ write('chartNote',unfinished?'Counting every ordering of the remaining attempts. Each ordering counts once.':'This particular ordering has finished. Undo a step to see the remaining choices.');
+ const box=$('example');box.replaceChildren();
+ if(done){
+   const i=historyList[done-1],sole=witness(live,i);
+   if(live&id(i)){
+     add(box,'b','Keep '+nameOf(i));
+     add(box,'p',testName(sole)+' has no other match left.');
+   }else{
+     add(box,'b','Omit '+nameOf(i));
+     add(box,'p','Each review that it passed still has another match.');
+   }
+ }else{
+   add(box,'b',mode==='four'&&cap===1?'Try Quote D first.':mode==='seven'&&cap===2?'Try All first.':'Choose a row to test.');
+   add(box,'p','Then finish in table order. Start again with a different first choice.');
+ }
+ write('cost',words(count(best)));
+ write('keep',names(best));
+ const links=$('links');links.replaceChildren();
+ for(let i of now){
+   const w=witness(live,i);
+   add(links,'span',nameOf(i)+' · '+(w?testName(w):'removable'),w?'':'pending')
+ }
+ const order=[...historyList,...members(pending)].map(i=>i+1).join(',');
+ const entries=v.rowsByQuote.map(x=>indices(v.t).map(i=>x>>i&1).join('')||'-');
+ write('request','python3 -B certify.py --case "run '+[v.t,cap,order,...entries].join(' ')+'"');
+ write('handoff',unfinished?'This proposal finishes the untested rows in table order.':'The command uses the order you just tried.');
+}
+function load(raw,kind){
+ v=read(raw);mode=kind;
+ document.querySelector('header small').textContent=kind?'LEAN  /  ROCQ  /  RUST   ·   FICTIONAL EXERCISE':'LOCAL REVIEW   ·   VISIBLE INPUTS ONLY';
+ for(let preset of ['four','seven'])$(preset).setAttribute('aria-pressed',mode===preset);
+ $('cap').replaceChildren();
+ for(let k=0;k<=v.t;k++)$('cap').append(new Option(k,k));
+ $('cap').value=Math.min(kind==='seven'?2:1,v.t);
+ const table=$('sheet');table.replaceChildren();
+ const head=table.createTHead().insertRow();
+ for(let label of ['Quote',...v.labels,'Test'])add(head,'th',label).scope='col';
+ const body=table.createTBody(),bill=body.insertRow();bill.className='bill';
+ add(bill,'th','Invoice').scope='row';
+ for(let x of v.values)add(bill,'td',money(x[0]));
+ add(bill,'td','');
+ nodes=indices(v.m).map(i=>{
+    const row=body.insertRow();add(row,'th',nameOf(i)).scope='row';
+    for(let x of v.values)add(row,'td',money(x[i+1]),'money'+(x[i+1]!==x[0]?' miss':''));
+    return {row,action:add(row,'td','')}
+ });
+ $('scroll').scrollTo(0,0);setup()
+}
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);
+ for(let x of document.querySelectorAll('main>.grid,#presets,#story,#garden,main>details'))x.hidden=open;
+ $('file').value='';write('problem','');$('input').value=open?v.raw:'';
+ $('open').textContent=open?'Return to review':'Review visible rows';
+ $('apply').disabled=false;
+ if(open)$('input').focus();
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{load($('input').value,null);editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+
+
+$('four').onclick=()=>load(demo,'four');
+$('seven').onclick=()=>load(wide,'seven');
+$('reset').onclick=()=>{historyList=[];draw()};
+$('undo').onclick=()=>{historyList.pop();draw()};
+$('finish').onclick=()=>{historyList.push(...members(pending));draw()};
+$('best').onclick=()=>{historyList=[...members(full^best),...members(best)];draw()};
+$('cap').onchange=setup;
+function factor(){
+ const t=+$('t').value;$('k').max=t;
+ const k=+$('k').value;
+ let c=1;
+ for(let j=1;j<=k;j++)c=c*(t+1-j)/j;
+ write('tVal',t);write('kVal',k);
+ write('factor',fmt(c)+' versus 1');
+ write('factorBody',c===1?'At this limit every locally essential list is as small as possible.':
+  'Start with '+fmt(c+1)+' quotes. One matches the whole sheet. Each of the other '+fmt(c)+' covers a different set of '+k+' item'+(k===1?'':'s')+'. Testing the broad quote first leaves all '+fmt(c)+' specialists. Testing any specialist first leaves just the broad quote. This is the largest possible factor.')
+}
+$('t').oninput=factor;$('k').oninput=factor;factor();$('four').click();
+</script></body></html>

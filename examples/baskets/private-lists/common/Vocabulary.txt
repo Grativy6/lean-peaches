@@ -1,0 +1,92 @@
+[Lean]
+import Printer
+
+/-! Two private checklists, deterministic public conversation. A question
+    inspects just the indicated party's input. Each edge transmits one bit.
+    Terminal verdicts are public. The tree and all labels are fixed first. -/
+namespace Overlap
+open RunNames Printer
+
+inductive Plan where
+  | leaf (answer : Bool)
+  | askA (bit : Profile → Bool) (next : Bool → Plan)
+  | askB (bit : Profile → Bool) (next : Bool → Plan)
+open Plan
+def allPlan (p : Plan → Prop) := ∀ t, p t
+def somePlan (p : Plan → Prop) := ∃ t, p t
+def someProfile (p : Profile → Prop) := ∃ x, p x
+def empty : Profile := fun _ => false
+def full : Profile := fun _ => true
+def invert (a : Profile) : Profile := fun i => !a i
+def replaceAt (a : Profile) (i : Nat) (v : Bool) : Profile :=
+  fun j => if j = i then v else a j
+def depth : Plan → Nat
+  | leaf _ => 0
+  | askA _ k | askB _ k => 1 + max (depth (k false)) (depth (k true))
+def outcome : Plan → Profile → Profile → Bool
+  | leaf y, _, _ => y
+  | askA f k, a, b => outcome (k (f a)) a b
+  | askB f k, a, b => outcome (k (f b)) a b
+def path : Plan → Profile → Profile → Nat
+  | leaf _, _, _ => 0
+  | askA f k, a, b => 2 * path (k (f a)) a b + asN (f a)
+  | askB f k, a, b => 2 * path (k (f b)) a b + asN (f b)
+def clear : Nat → Profile → Profile → Bool
+  | 0, _, _ => true
+  | k+1, a, b => clear k a b && !(a k && b k)
+def tell : Nat → (Profile → Plan) → Plan
+  | 0, finish => finish empty
+  | k+1, finish => askA (fun a => a k)
+      (fun v => tell k (fun z => finish (replaceAt z k v)))
+def copied : Nat → Profile → Profile
+  | 0, _ => empty
+  | k+1, a => replaceAt (copied k a) k (a k)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Printer.
+
+Inductive Plan :=
+  | leaf (answer : bool)
+  | askA (bit : Profile -> bool) (next : bool -> Plan)
+  | askB (bit : Profile -> bool) (next : bool -> Plan).
+Definition allPlan (p : Plan -> Prop) := forall t, p t.
+Definition somePlan (p : Plan -> Prop) := exists t, p t.
+Definition someProfile (p : Profile -> Prop) := exists x, p x.
+Definition empty : Profile := fun _ => false.
+Definition full : Profile := fun _ => true.
+Definition invert (a : Profile) : Profile := fun i => negb (a i).
+Definition replaceAt (a : Profile) (i : nat) (v : bool) : Profile :=
+  fun j => if Nat.eq_dec j i then v else a j.
+Fixpoint depth (p : Plan) : nat :=
+  match p with
+  | leaf _ => 0
+  | askA _ k | askB _ k => 1+max (depth (k false)) (depth (k true))
+  end.
+Fixpoint outcome (p : Plan) (a b : Profile) : bool :=
+  match p with
+  | leaf y => y
+  | askA f k => outcome (k (f a)) a b
+  | askB f k => outcome (k (f b)) a b
+  end.
+Fixpoint path (p : Plan) (a b : Profile) : nat :=
+  match p with
+  | leaf _ => 0
+  | askA f k => 2*path (k (f a)) a b+asN (f a)
+  | askB f k => 2*path (k (f b)) a b+asN (f b)
+  end.
+Fixpoint clear (n : nat) (a b : Profile) : bool :=
+  match n with
+  | 0 => true
+  | S k => clear k a b && negb (a k && b k)
+  end.
+Fixpoint tell (n : nat) (finish : Profile -> Plan) : Plan :=
+  match n with
+  | 0 => finish empty
+  | S k => askA (fun a => a k)
+      (fun v => tell k (fun z => finish (replaceAt z k v)))
+  end.
+Fixpoint copied (n : nat) (a : Profile) : Profile :=
+  match n with
+  | 0 => empty
+  | S k => replaceAt (copied k a) k (a k)
+  end.

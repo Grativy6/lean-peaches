@@ -1,0 +1,50 @@
+@@ Safe
+fun r x y => both (sameSize x y) (allRow (fun z => implies (mix x y z) (leN (total z) r)))
+@@ Stage
+fun r x y w => both (Safe r x w) (Safe r w y)
+@@ PaidStage
+fun r x y u w => both (below u w) (Stage r x y w)
+@@ Shift
+fun x y => subN (total (high x y)) (total x)
+@@ EdgeLaw
+allRow (fun x => allRow (fun y => implies (sameSize x y)
+  (both (mix x y (high x y)) (allRow (fun z => implies (mix x y z) (below z (high x y)))))))
+@@ SafeLaw
+allN (fun r => allRow (fun x => allRow (fun y =>
+  iffP (Safe r x y) (both (sameSize x y) (leN (total (high x y)) r)))))
+@@ DirectLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y =>
+  implies (Full k r x) (implies (Full k r y) (iffP (Safe r x y) (eqR x y)))))))
+@@ StageLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y =>
+  implies (Full k r x) (implies (Full k r y)
+    (allRow (fun w => iffP (Stage r x y w) (below w (low x y)))))))))
+@@ SpendLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y => allRow (fun u =>
+  implies (Full k r x) (implies (Full k r y) (implies (below u x)
+    (iffP (someRow (fun w => PaidStage r x y u w)) (below u y)))))))))
+@@ RealizeLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y =>
+  implies (Full k r x) (implies (Full k r y) (Stage r x y (low x y)))))))
+@@ PriceLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y =>
+  implies (Full k r x) (implies (Full k r y)
+    (both (eqN (twice (Shift x y)) (gap x y))
+     (both (eqN (addN (total (low x y)) (Shift x y)) r)
+       (eqN (total (high x y)) (addN r (Shift x y))))))))))
+@@ OptimalLaw
+allN (fun k => allN (fun r => allRow (fun x => allRow (fun y =>
+  implies (Full k r x) (implies (Full k r y) (allRow (fun w =>
+    implies (Stage r x y w)
+      (both (leN (addN (total w) (Shift x y)) r)
+        (iffP (eqN (addN (total w) (Shift x y)) r) (eqR w (low x y)))))))))))
+@@ Old
+row4 zero one seven one
+@@ New
+row4 one one six one
+@@ DeskLaw
+both (both (Full three nine Old) (Full three nine New))
+  (both (eqN (Shift Old New) one)
+    (both (eqN (total (high Old New)) (addN nine one))
+      (both (eqN (total (low Old New)) eight)
+        (deny (someRow (fun w => PaidStage nine Old New Old w))))))

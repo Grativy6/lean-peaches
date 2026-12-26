@@ -1,0 +1,43 @@
+@@ Many
+fun n k p => someMap (fun f => both (both (Fits k n f) (Separate k f))
+  (allN (fun i => implies (ltN i k) (p (f i)))))
+@@ Legal
+fun n f => allN (fun x => implies (ltN x n) (both (ltN (f x) n) (neN (f x) x)))
+@@ Visible
+fun n k f => both (Legal n f) (allN (fun x => implies (ltN x n)
+  (Many n k (fun y => eqN (f y) (f x)))))
+@@ Fixed
+fun n k => someMap (fun f => Visible n k f)
+@@ Hidden
+fun n k f => both (allB (fun b => Legal n (f b)))
+  (allB (fun b => allN (fun x => implies (ltN x n)
+    (Many n k (fun y => someBit (fun c => eqN (f c y) (f b x)))))))
+@@ Unseen
+fun n k => someRule (fun f => Hidden n k f)
+@@ Partition
+fun k x => choose (less x k) k zero
+@@ Picker
+fun b x => choose b (choose (sameN x one) zero one)
+                      (choose (sameN x zero) one zero)
+@@ SplitLaw
+allN (fun n => allN (fun k => implies (ltN zero n)
+  (iffP (Fixed n (successor k)) (leN (addN (successor k) (successor k)) n))))
+@@ SkipLaw
+allN (fun n => allN (fun x => implies (ltN x (successor n))
+  (Many (successor n) n (fun y => neN y x))))
+@@ PickerLaw
+allN (fun n => Hidden (successor (successor n)) (successor n) Picker)
+@@ HiddenLaw
+allN (fun n => allN (fun k => implies (ltN zero n)
+  (iffP (Unseen n (successor k)) (ltN (successor k) n))))
+@@ VisibleLaw
+allN (fun n => allB (fun b => allN (fun x =>
+  implies (eqN (Picker b x) (Picker b (choose b one zero)))
+    (implies (ltN x (successor (successor n))) (eqN x (choose b one zero))))))
+@@ FirstLaw
+both (Fixed three one) (both (deny (Fixed three two)) (Unseen three two))
+@@ DeskLaw
+both (Fixed seventeen eight)
+  (both (deny (Fixed seventeen (successor eight))) (Unseen seventeen sixteen))
+@@ EmptyLaw
+allN (fun k => both (Fixed zero k) (Unseen zero k))

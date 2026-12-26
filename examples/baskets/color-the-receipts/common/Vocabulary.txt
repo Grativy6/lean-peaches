@@ -1,0 +1,31 @@
+[Lean]
+import Retired
+
+/-! Discrete colors are residues 0,1,2. A view is a subset of the first n
+    receipts. Rules and colors are compared pointwise. -/
+namespace Paint
+open RunNames Retired
+
+def plus3 (a b : Nat) := (a+b)%3
+def paintAt (i : Nat) (v : Bool) (x : Seen) : Seen := fun j => if j=i then v else x j
+def face (k : Nat) (v : Bool) (c : Rule) : Rule := fun x => c (paintAt k v x)
+def hop (a b : Nat) : Nat := if b = (a+1)%3 then 0 else 1
+def walk : Nat → Rule → Rule
+  | 0, _, _ => 0
+  | k+1, c, x => walk k (face k false c) x +
+    (if x k then hop (face k false c x) (face k true c x) else 0)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Retired.
+
+Definition plus3 (a b : nat) := (a+b) mod 3.
+Definition paintAt (i : nat) (v : bool) (x : Seen) : Seen :=
+  fun j => if Nat.eq_dec j i then v else x j.
+Definition face (k : nat) (v : bool) (c : Rule) : Rule := fun x => c (paintAt k v x).
+Definition hop (a b : nat) := if Nat.eqb b ((a+1) mod 3) then 0 else 1.
+Fixpoint walk (n : nat) (c : Rule) (x : Seen) : nat :=
+  match n with
+  | 0 => 0
+  | S k => walk k (face k false c) x +
+      (if x k then hop (face k false c x) (face k true c x) else 0)
+  end.

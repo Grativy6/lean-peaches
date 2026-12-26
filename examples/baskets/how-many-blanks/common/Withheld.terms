@@ -1,0 +1,82 @@
+@@ Cost
+fun t m d r => someMap (fun w => Minimum t m r d w)
+@@ Public
+fun h d i x => andB (notB (sameN x h)) (d i x)
+@@ Same
+fun t m h d e => allN (fun i => allN (fun x =>
+  implies (ltN i m) (implies (ltN x t)
+    (implies (neN x h) (eqB (d i x) (e i x))))))
+@@ Extends
+fun t m d e => allN (fun i => allN (fun x =>
+  implies (ltN i m) (implies (ltN x t)
+    (implies (Miss d i x) (Miss e i x)))))
+@@ OpenAt
+fun t h d i => clean t (Public h d i)
+@@ Peak
+fun t h d i x => selectBit (sameN x h) (OpenAt t h d i) (d i x)
+@@ Raise
+fun h d b i x => orB (d i x) (andB (before i b) (sameN x h))
+@@ Possible
+fun t m h d r => someMenu (fun e => both (Same t m h d e) (Cost t m e r))
+@@ MayMatch
+fun t m h d => someMenu (fun e => both (Same t m h d e) (Whole t m e))
+@@ Outcome
+fun t m h r s => someMenu (fun d =>
+  both (Cost t m d r) (Cost t m (Public h d) s))
+@@ Fan
+fun s i x => sameN x (successor (least i (minusOne s)))
+@@ FindLaw
+allN (fun t => allN (fun m => allMenu (fun d =>
+  iffP (deny (Whole t m d)) (someN (Cost t m d)))))
+@@ BoundLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun r =>
+  implies (Cost t m d r) (both (leN r t) (both (leN r m) (iffP (eqN r zero) (eqN m zero))))))))
+@@ CompareLaw
+allN (fun t => allN (fun m => allMenu (fun d => allMenu (fun e => allN (fun r => allN (fun s =>
+  implies (Extends t m d e) (implies (Cost t m d r) (implies (Cost t m e s) (leN s r)))))))))
+@@ OpenLaw
+allN (fun t => allN (fun h => allMenu (fun d => allN (fun i =>
+  iffP (eqB (OpenAt t h d i) lit)
+    (allN (fun x => implies (ltN x t) (implies (neN x h) (eqB (d i x) off))))))))
+@@ MatchLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d =>
+  iffP (MayMatch t m h d) (Whole t m (Public h d))))))
+@@ LossLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d =>
+  implies (ltN h t) (implies (deny (Whole t m d))
+    (iffP (Whole t m (Public h d)) (someN (fun i => both (ltN i m) (OnlyHere t d i h)))))))))
+@@ PeakLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d =>
+  implies (ltN h t)
+    (both (Same t m h d (Peak t h d))
+      (both (deny (Whole t m (Peak t h d)))
+        (allMenu (fun e => implies (Same t m h d e) (implies (deny (Whole t m e))
+          (Extends t m (Peak t h d) e))))))))))
+@@ StepLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d => allN (fun b =>
+  allN (fun r => allN (fun s => implies (ltN b m)
+    (implies (Cost t m (Raise h d b) r) (implies (Cost t m (Raise h d (successor b)) s)
+      (both (leN s r) (leN r (successor s))))))))))))
+@@ FillLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d => allN (fun s => allN (fun r =>
+  implies (ltN h t) (implies (Cost t m d s) (implies (ltN zero r) (implies (leN r s)
+    (someN (fun b => both (leN b m) (Cost t m (Raise h d b) r))))))))))))
+@@ IntervalLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d =>
+  implies (ltN h t) (implies (ltN zero m)
+    (someN (fun u => both (Cost t m (Peak t h d) u)
+      (allN (fun r => iffP (Possible t m h d r) (both (ltN zero r) (leN r u)))))))))))
+@@ StableLaw
+allN (fun t => allN (fun m => allN (fun h => allMenu (fun d => allN (fun s =>
+  implies (ltN h t) (implies (Cost t m (Public h d) s)
+    (both (ltN s t) (Cost t m (Peak t h d) s))))))))
+@@ FanLaw
+allN (fun t => allN (fun m => allN (fun s => implies (ltN zero s)
+  (implies (leN s m) (implies (ltN s t) (Cost t m (Public zero (Fan s)) s))))))
+@@ TravelLaw
+allN (fun t => allN (fun m => allN (fun r => allN (fun s =>
+  implies (ltN zero m)
+    (iffP (Outcome t m zero r s)
+      (both (ltN zero r) (both (leN r s) (both (leN s m) (ltN s t)))))))))
+@@ EmptyLaw
+allN (fun t => allMenu (fun d => Cost t zero d zero))

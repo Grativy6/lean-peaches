@@ -1,0 +1,50 @@
+@@ Different
+fun n r f => allN (fun i => allN (fun j => implies (ltN i r) (implies (ltN j r)
+  (implies (Target n (f i) (f j)) (eqN i j)))))
+@@ SpaceFor
+fun n t q r s => someRows (fun f => someRows (fun g =>
+  both (both (Different n r f) (Different n s g))
+    (both (allN (fun i => implies (ltN i r)
+        (someProfile (fun b => eqN (path t (f i) b) q))))
+      (allN (fun j => implies (ltN j s)
+        (someProfile (fun a => eqN (path t a (g j)) q)))))))
+@@ Split
+fun n r s => someN (fun k => both (leN k n)
+  (both (leN r (power k)) (leN s (power (subN n k)))))
+@@ CanKeep
+fun n r s => somePlan (fun t => both (Correct n t)
+  (both (leN (depth t) (successor n)) (SpaceFor n t (path t empty empty) r s)))
+@@ SpanLaw
+allN (fun n => allN (fun r => allRows (fun f => implies (Different n r f)
+  (leN r (power (weight (spanOf f r) n))))))
+@@ BoundLaw
+allN (fun n => allPlan (fun t => allProfile (fun a => allProfile (fun b =>
+  allN (fun r => allN (fun s => implies (Correct n t)
+    (implies (eqB (outcome t a b) lit)
+      (implies (SpaceFor n t (path t a b) r s) (Split n r s)))))))))
+@@ Finish
+fun hi lo x => ifPlan (clear hi x full)
+  (block off zero lo (fun z => askA (fun a => clear lo a z) (fun y => leaf y)))
+  (block lit zero lo (fun z => askB
+    (fun b => andB (clear hi x (shift lo b)) (clear lo z b)) (fun y => leaf y)))
+@@ Exchange
+fun hi lo => block lit lo hi (Finish hi lo)
+@@ PlanLaw
+allN (fun hi => allN (fun lo => both
+  (eqN (depth (Exchange hi lo)) (successor (addN hi lo)))
+  (Correct (addN hi lo) (Exchange hi lo))))
+@@ EmptyPathLaw
+allN (fun hi => allN (fun lo => allProfile (fun a => allProfile (fun b =>
+  implies (Target hi (shift lo a) empty) (implies (Target lo b empty)
+    (eqN (path (Exchange hi lo) a b) (power (addN hi lo))))))))
+@@ AchieveLaw
+allN (fun hi => allN (fun lo => SpaceFor (addN hi lo) (Exchange hi lo)
+  (path (Exchange hi lo) empty empty) (power lo) (power hi)))
+@@ ExactLaw
+allN (fun n => allN (fun r => allN (fun s => iffP (CanKeep n r s) (Split n r s))))
+@@ ProductTrapLaw
+both (leN (timesN three five) (power four))
+  (both (deny (CanKeep four three five)) (CanKeep five three five))
+@@ DeskLaw
+both (CanKeep seventeen (power eight) (power nine))
+  (deny (CanKeep seventeen (successor (power eight)) (successor (power eight))))

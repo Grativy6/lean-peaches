@@ -1,0 +1,88 @@
+@@ Delta
+fun t d g f i j x => selectBit (before x t)
+  (andB (notB (d i x)) (d (f j) x)) (notB (sameN (g i) (g (f j))))
+@@ Collapse
+fun t w a => least (w a) t
+@@ Lift
+fun t d i w a => Probe t d i (w a)
+@@ Lost
+fun t h m d g r f k i => someMenu (fun e => someMap (fun w =>
+  both (InScope t h m d g e)
+    (both (FitsView (addN t h) k e w i)
+      (deny (Has (addN t h) r k (Pull f e) w)))))
+@@ Fails
+fun t h m d g r f k => someN (fun i => both (ltN i m) (Lost t h m d g r f k i))
+@@ Within
+fun t h m d g r f k => allMenu (fun e => implies (InScope t h m d g e)
+  (allN (fun q => implies (leN q k) (allMap (fun w =>
+    iffP (Has (addN t h) m q e w) (Has (addN t h) r q (Pull f e) w))))))
+@@ Earliest
+fun t h m d g r f k => both (Fails t h m d g r f k)
+  (allN (fun q => implies (Fails t h m d g r f q) (leN k q)))
+@@ AtLeast
+fun t d g r f k i => either (Whole (successor t) r (Delta t d g f i))
+  (someN (fun q => both (Cost (successor t) r (Delta t d g f i) q) (leN k q)))
+@@ Chart
+fun t m d g r f k =>
+  both (someN (fun i => both (ltN i m) (Cost (successor t) r (Delta t d g f i) k)))
+    (allN (fun i => implies (ltN i m) (AtLeast t d g r f k i)))
+@@ Prefix
+fun j => j
+@@ Demo
+fun q i x => andB (before i q) (sameN x i)
+@@ Tags
+fun q r i => choose (orB (before i q) (sameN i r)) zero one
+@@ CompressLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => allN (fun i => allMenu (fun e => allMap (fun w =>
+    implies (Fits r m f) (implies (ltN i m) (implies (InScope t h m d g e)
+      (implies (FitsView (addN t h) k e w i)
+        (implies (Exposes (addN t h) r k (Pull f e) w)
+          (Exposes (successor t) r k (Delta t d g f i) (Collapse t w)))))))))))))))))
+@@ RealizeLaw
+allN (fun t => allN (fun h => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => allN (fun i => allMap (fun w =>
+    implies (ltN zero h)
+      (both (FitsView (addN t h) k (Screen t d g i) (Lift t d i w) i)
+        (implies (Exposes (successor t) r k (Delta t d g f i) w)
+          (Exposes (addN t h) r k (Pull f (Screen t d g i)) (Lift t d i w)))))))))))))
+@@ TranslateLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => allN (fun i => implies (ltN zero h) (implies (Fits r m f) (implies (ltN i m)
+    (iffP (Lost t h m d g r f k i)
+      (someMap (fun w => Exposes (successor t) r k (Delta t d g f i) w))))))))))))))
+@@ WindowLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => implies (ltN zero h) (implies (Fits r m f)
+    (iffP (Within t h m d g r f k)
+      (allN (fun i => implies (ltN i m) (Passes (successor t) r k (Delta t d g f i))))))))))))))
+@@ TargetLaw
+allN (fun t => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun i => iffP (Whole (successor t) r (Delta t d g f i))
+    (someN (fun j => both (ltN j r) (Serves t d g i (f j))))))))))
+@@ PriceLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => implies (ltN zero h) (implies (Fits r m f)
+    (iffP (Earliest t h m d g r f k) (Chart t m d g r f k)))))))))))
+@@ CeilingLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => implies (ltN zero h) (implies (Fits r m f)
+    (implies (Earliest t h m d g r f k) (leN k (least r (successor t)))))))))))))
+@@ SufficesLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => implies (ltN zero h) (implies (Fits r m f)
+    (implies (leN (least r (successor t)) k)
+      (iffP (Within t h m d g r f k) (Sound t h m d g r f))))))))))))
+@@ StableLaw
+allN (fun t => allN (fun h => allN (fun j => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  allN (fun k => implies (ltN zero h) (implies (ltN zero j) (implies (Fits r m f)
+    (iffP (Earliest t h m d g r f k) (Earliest t j m d g r f k)))))))))))))
+@@ BuildLaw
+allN (fun t => allN (fun h => allN (fun r => allN (fun q =>
+  implies (ltN zero h) (implies (leN q t) (implies (ltN q r)
+    (both (Within t h (successor r) (Demo q) (Tags q r) r Prefix q)
+      (Earliest t h (successor r) (Demo q) (Tags q r) r Prefix (successor q)))))))))
+@@ BlankLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun r => allMap (fun f =>
+  implies (Fits r m f) (iffP (Fails t h m d g r f zero)
+    (both (ltN zero m) (eqN r zero))))))))))

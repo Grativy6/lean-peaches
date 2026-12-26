@@ -1,0 +1,48 @@
+@@ Scoped
+fun n t => allProfile (fun a => allProfile (fun b => allProfile (fun c => allProfile (fun d =>
+  implies (Target n a c) (implies (Target n b d)
+    (eqN (path t a b) (path t c d)))))))
+@@ Another
+fun n t a b => someProfile (fun c => someProfile (fun d =>
+  both (eqN (path t a b) (path t c d)) (deny (both (Target n a c) (Target n b d)))))
+@@ Always
+fun n t => allProfile (fun a => allProfile (fun b =>
+  implies (eqB (clear n a b) lit) (Another n t a b)))
+@@ Protect
+fun n t => both (Correct n t) (both (Scoped n t) (Always n t))
+@@ CanProtect
+fun n bits => somePlan (fun t => both (leN (depth t) bits) (Protect n t))
+@@ Mask
+fun k a i => xorB (a i) (a k)
+@@ Rebuild
+fun k z v i => select (sameN i k) v (xorB (z i) v)
+@@ LastTwo
+fun k z => ifPlan (clear k z full)
+  (askB (fun b => clear (successor k) full b) (fun noTerms =>
+    ifPlan noTerms (leaf lit) (askA (fun a => notB (a k)) (fun bit => leaf bit))))
+  (askA (fun a => a k) (fun v =>
+    askB (clear (successor k) (Rebuild k z v)) (fun bit => leaf bit)))
+@@ Covers
+fun k => relay (Mask k) k (LastTwo k)
+@@ RebuildLaw
+allN (fun k => allProfile (fun a => allProfile (fun z => implies (Target k z (Mask k a))
+  (Target (successor k) (Rebuild k z (a k)) a))))
+@@ ValidLaw
+allN (fun k => both (Correct (successor k) (Covers k)) (Scoped (successor k) (Covers k)))
+@@ ShortLaw
+allN (fun k => leN (depth (Covers k)) (successor (successor k)))
+@@ PrivacyLaw
+allN (fun k => Always (successor (successor k)) (Covers (successor k)))
+@@ LimitLaw
+allN (fun n => allPlan (fun t => implies (Correct n t)
+  (both (allProfile (fun a => allProfile (fun b =>
+      implies (eqN (path t full empty) (path t a b)) (Target n b empty))))
+    (allProfile (fun a => allProfile (fun b =>
+      implies (eqN (path t empty full) (path t a b)) (Target n a empty)))))))
+@@ SmallLaw
+allPlan (fun t => both (deny (Protect zero t)) (deny (Protect one t)))
+@@ ExactLaw
+allN (fun n => allN (fun b =>
+  iffP (CanProtect n b) (both (leN two n) (ltN n b))))
+@@ DeskLaw
+both (CanProtect seventeen (successor seventeen)) (deny (CanProtect seventeen seventeen))

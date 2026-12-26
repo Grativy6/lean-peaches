@@ -1,0 +1,113 @@
+[Lean]
+import RunNames
+
+/-! A quota plan for k+1 disconnected offices. Rank all grants totaling r
+    by putting zero first and decrementing a positive first grant. -/
+namespace Grants
+open RunNames
+
+abbrev Row := List Nat
+abbrev Book := Nat → Row
+abbrev Selector := Row → Nat
+def allRow (p : Row → Prop) := ∀ xs, p xs
+def someRow (p : Row → Prop) := ∃ xs, p xs
+def allBook (p : Book → Prop) := ∀ f, p f
+def someBook (p : Book → Prop) := ∃ f, p f
+def someSelector (p : Selector → Prop) := ∃ f, p f
+def size (xs : Row) := xs.length
+def total (xs : Row) := xs.sum
+def eqR (xs ys : Row) := xs = ys
+def below : Row → Row → Prop
+  | [],[] => True
+  | x::xs,y::ys => x ≤ y ∧ below xs ys
+  | _,_ => False
+def bump : Row → Row
+  | [] => []
+  | a::xs => (a+1)::xs
+def fill (r : Nat) : Row → Row
+  | [] => []
+  | a::xs => (a + (r - total (a::xs)))::xs
+def ways : Nat → Nat → Nat
+  | 0, _ => 1
+  | _+1, 0 => 1
+  | k+1, r+1 => ways k (r+1) + ways (k+1) r
+def grant : Nat → Nat → Book
+  | 0,r,_ => [r]
+  | k+1,0,_ => List.replicate (k+2) 0
+  | k+1,r+1,i =>
+    if i < ways k (r+1) then 0::grant k (r+1) i
+    else bump (grant (k+1) r (i - ways k (r+1)))
+def rankOf : Nat → Nat → Selector
+  | 0,_,_ => 0
+  | _+1,0,_ => 0
+  | _+1,_+1,[] => 0
+  | k+1,r+1,0::xs => rankOf k (r+1) xs
+  | k+1,r+1,(x+1)::xs => ways k (r+1) + rankOf (k+1) r (x::xs)
+def oneSide (p q : Prop) := p ∨ q
+def seven := 7
+def eight := 8
+def nine := 9
+def price := 220
+[Rocq]
+From Stdlib Require Import Arith List Lia.
+Require Import RunNames.
+Import ListNotations.
+
+Definition Row := list nat.
+Definition Book := nat -> Row.
+Definition Selector := Row -> nat.
+Definition allRow (p : Row -> Prop) := forall xs, p xs.
+Definition someRow (p : Row -> Prop) := exists xs, p xs.
+Definition allBook (p : Book -> Prop) := forall f, p f.
+Definition someBook (p : Book -> Prop) := exists f, p f.
+Definition someSelector (p : Selector -> Prop) := exists f, p f.
+Definition size (xs : Row) := length xs.
+Fixpoint total (xs : Row) : nat := match xs with []=>0 | a::ys=>a+total ys end.
+Definition eqR (xs ys : Row) := xs=ys.
+Fixpoint below (xs ys : Row) : Prop :=
+  match xs,ys with
+  | [],[] => True
+  | x::xx,y::yy => x<=y /\ below xx yy
+  | _,_ => False
+  end.
+Definition bump (xs : Row) :=
+  match xs with [] => [] | a::ys => S a::ys end.
+Definition fill (r : nat) (xs : Row) :=
+  match xs with [] => [] | a::ys => (a+(r-total xs))::ys end.
+Fixpoint ways (k r : nat) {struct k} : nat :=
+  match k with
+  | 0 => 1
+  | S h =>
+    let fix go (u : nat) : nat :=
+      match u with 0 => 1 | S t => ways h (S t)+go t end
+    in go r
+  end.
+Fixpoint grant (k r i : nat) {struct k} : Row :=
+  match k with
+  | 0 => [r]
+  | S h =>
+    let fix go (u j : nat) : Row :=
+      match u with
+      | 0 => repeat 0 (S k)
+      | S t => if Nat.ltb j (ways h (S t)) then 0::grant h (S t) j
+               else bump (go t (j-ways h (S t)))
+      end
+    in go r i
+  end.
+Fixpoint rankOf (k r : nat) (xs : Row) {struct k} : nat :=
+  match k with
+  | 0 => 0
+  | S h =>
+    let fix go (u : nat) (ys : Row) : nat :=
+      match u,ys with
+      | 0,_ | _,[] => 0
+      | S t,0::zs => rankOf h (S t) zs
+      | S t,(S x)::zs => ways h (S t)+go t (x::zs)
+      end
+    in go r xs
+  end.
+Definition oneSide (p q : Prop) := p \/ q.
+Definition seven := 7.
+Definition eight := 8.
+Definition nine := 9.
+Definition price := 220.

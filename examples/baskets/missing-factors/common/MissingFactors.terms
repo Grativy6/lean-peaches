@@ -1,0 +1,126 @@
+@@ Above
+fun n h q => size n (fun i => ltBit q (h i))
+@@ Choices
+fun b n h q => addN (minus b q) (Above n h q)
+@@ At
+fun b n h x => choose (ltBit x n)
+  (Width b h x) (Choices b n h (minus x n))
+@@ Factorial
+fun m => productTo successor m
+@@ Free
+fun t k m d s i => andB (s i) (notB (Lock t k m d s i))
+@@ Mobile
+fun t k m d q => size m (Free t k m d (Remaining q))
+@@ Certified
+fun t k b n d h => both (Covers t k (addN b n) d (Remaining b))
+  (both (Release t k b n d h) (Sorted b n h))
+@@ Interchange
+fun p i => choose (sameN i p) (successor p)
+  (choose (sameN i (successor p)) p i)
+@@ Adjacent
+fun b n p d e f => both (ltN (successor p) b)
+  (both (Order (addN b n) f)
+    (both (allN (fun i => implies (ltN i b) (eqN (f i) (Interchange p i))))
+      (allN (fun i => implies (ltN i (addN b n))
+        (allN (fun x => eqB (e i x) (d (f i) x)))))))
+@@ Rest
+fun m u p => productTo (fun i => choose (sameN i p) one (u i)) m
+@@ RenameExample
+fun i => choose (sameN i zero) one (choose (sameN i one) zero
+  (choose (sameN i two) four (choose (sameN i four) two i)))
+@@ Outside
+fun i _ => notB (sameN i two)
+@@ Moved
+fun i x => Outside (RenameExample i) x
+@@ Example
+fun a i x => bitIf (sameN i a) off
+  (orB (ltBit i two) (notB (sameN i (addN x two))))
+@@ BoundLaw
+allN (fun b => allN (fun n => allMap (fun h => allN (fun q =>
+  implies (leN q b) (both (leN (minus b q) (Choices b n h q))
+    (leN (Choices b n h q) (addN (minus b q) n)))))))
+@@ CrossLaw
+allN (fun b => allN (fun n => allMap (fun h => allN (fun i => allN (fun q =>
+  implies (Sorted b n h) (implies (ltN i n) (implies (ltN q b)
+    (both (iffP (ltN (Width b h i) (Choices b n h q)) (ltN q (h i)))
+      (iffP (ltN (Choices b n h q) (Width b h i)) (leN (h i) q))))))))))
+@@ PartitionLaw
+allN (fun b => allN (fun n => allMap (fun h =>
+  implies (Sorted b n h)
+    (Order (addN n b) (fun i => minus (At b n h i) one)))))
+@@ CompleteLaw
+allN (fun b => allN (fun n => allMap (fun h => allN (fun z =>
+  implies (Sorted b n h) (implies (ltN zero z)
+    (implies (leN z (addN n b)) (someN (fun i =>
+       both (ltN i (addN n b)) (eqN (At b n h i) z)))))))))
+@@ ProductLaw
+allN (fun b => allN (fun n => allMap (fun h =>
+  implies (Sorted b n h)
+    (eqN (times (Count b n h) (productTo (Choices b n h) b)) (Factorial (addN b n))))))
+@@ AvailableLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allMap (fun h => allN (fun q =>
+  implies (Certified t k b n d h) (implies (leN q b)
+    (eqN (Mobile t k (addN b n) d q) (Choices b n h q))))))))))
+@@ BalanceLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allMap (fun h =>
+  implies (Certified t k b n d h)
+    (eqN (times (Count b n h) (productTo (Mobile t k (addN b n) d) b)) (Factorial (addN b n)))))))))
+@@ RenameLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMenu (fun e =>
+  allMap (fun f => eachMark (fun s => eachMark (fun a =>
+  implies (Order m f)
+    (implies (allN (fun i => implies (ltN i m)
+        (both (eqB (a i) (s (f i))) (allN (fun x => eqB (e i x) (d (f i) x))))))
+      (eqN (size m (Free t k m e a)) (size m (Free t k m d s))))))))))))
+@@ LocalLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allN (fun p =>
+  allMenu (fun d => allMenu (fun e => allMap (fun f => allN (fun q =>
+  implies (Adjacent b n p d e f) (implies (leN q b) (implies (neN q (successor p))
+    (eqN (Mobile t k (addN b n) d q) (Mobile t k (addN b n) e q)))))))))))))
+@@ SwapLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allN (fun p =>
+  allMenu (fun d => allMenu (fun e => allMap (fun f => allMap (fun h => allMap (fun g =>
+  implies (Adjacent b n p d e f)
+    (implies (Certified t k b n d h) (implies (Certified t k b n e g)
+      (eqN (times (Count b n h) (Mobile t k (addN b n) d (successor p)))
+        (times (Count b n g) (Mobile t k (addN b n) e (successor p))))))))))))))))
+@@ EqualLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allN (fun p =>
+  allMenu (fun d => allMenu (fun e => allMap (fun f => allMap (fun h => allMap (fun g =>
+  implies (Adjacent b n p d e f)
+    (implies (Certified t k b n d h) (implies (Certified t k b n e g)
+      (iffP (eqN (Count b n h) (Count b n g))
+        (eqN (Mobile t k (addN b n) d (successor p)) (Mobile t k (addN b n) e (successor p))))))))))))))))
+@@ MoreLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allN (fun p =>
+  allMenu (fun d => allMenu (fun e => allMap (fun f => allMap (fun h => allMap (fun g =>
+  implies (Adjacent b n p d e f)
+    (implies (Certified t k b n d h) (implies (Certified t k b n e g)
+      (iffP (ltN (Count b n g) (Count b n h))
+        (ltN (Mobile t k (addN b n) d (successor p)) (Mobile t k (addN b n) e (successor p))))))))))))))))
+@@ RatioLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allN (fun p =>
+  allMenu (fun d => allMenu (fun e => allMap (fun f => allMap (fun h => allMap (fun g =>
+  implies (Adjacent b n p d e f)
+    (implies (Certified t k b n d h) (implies (Certified t k b n e g)
+      (leN (Count b n h) (times (successor n) (Count b n g)))))))))))))))
+@@ ThirtyLaw
+both (eqN (times (Count two three ThreeWaits) (Choices two three ThreeWaits one))
+    (times (Count two three BothWait) (Choices two three BothWait one)))
+  (eqN (times (Count two three ThreeWaits) (Choices two three ThreeWaits one))
+    (times five six))
+@@ OutsideLaw
+both (Adjacent two three zero Outside Moved RenameExample)
+  (both (eqN (Mobile one one five Outside three) two)
+    (eqN (Mobile one one five Moved three) one))
+@@ WitnessLaw
+allN (fun n => allN (fun p =>
+  implies (ltN zero n) (implies (ltN p two)
+    (Certified n one two n (Example p) (fun _ => successor p)))))
+@@ SharpLaw
+allN (fun n =>
+  implies (ltN zero n)
+    (both (Adjacent two n zero (Example zero) (Example one) (Interchange zero))
+      (eqN (Count two n (fun _ => one)) (times (successor n) (Count two n (fun _ => two))))))

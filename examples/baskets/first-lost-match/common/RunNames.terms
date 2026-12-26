@@ -1,0 +1,131 @@
+@@ SideReads
+fun code =>
+  someRead (fun read => allB (fun reused => eqB (read (code reused)) reused))
+@@ PairLaw
+allSide (fun code =>
+  iffP (SideReads code) (neN (code off) (code lit)))
+@@ PairCostLaw
+allN (fun count =>
+  iffP (someSide (fun code => both (allB (fun b => ltN (code b) count))
+    (SideReads code))) (leN two count))
+@@ CopyLaw
+allSide (fun code => allMap (fun post =>
+  implies (eqN (code off) (code lit))
+    (deny (SideReads (fun reused => post (code reused))))))
+@@ Separate
+fun n tag =>
+  allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n)
+      (implies (eqN (tag i) (tag j)) (eqN i j)))))
+@@ Fits
+fun n slots tag => allN (fun i => implies (ltN i n) (ltN (tag i) slots))
+@@ Exact
+fun n tag =>
+  someCompare (fun compare => allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n)
+      (eqB (compare (tag i) (tag j)) (sameN i j))))))
+@@ CanLabel
+fun n slots => someMap (fun tag => both (Fits n slots tag) (Exact n tag))
+@@ LabelLaw
+allN (fun n => allMap (fun tag => iffP (Exact n tag) (Separate n tag)))
+@@ CapacityLaw
+allN (fun n => allN (fun slots =>
+  iffP (CanLabel n slots) (leN n slots)))
+@@ BitsLaw
+allN (fun n => allN (fun b =>
+  iffP (CanLabel n (power b)) (leN n (power b))))
+@@ SeventeenLaw
+both (CanLabel seventeen (power five)) (deny (CanLabel seventeen (power four)))
+@@ StatusLaw
+both (CanLabel three (power two)) (deny (CanLabel three (power one)))
+@@ Original
+fun agree trails => choose agree trails one
+@@ Decide
+fun agree trails reused apart =>
+  choose (orB (notB agree) (sameN trails one)) one
+    (choose reused (choose apart zero one)
+      (choose (andB apart (sameN trails two)) two zero))
+@@ CountLaw
+allB (fun agree => allN (fun trails => allB (fun reused => allB (fun apart =>
+  iffP (eqN (Decide agree trails reused apart) two)
+    (both (eqN (Original agree trails) two)
+          (both (eqB reused off) (eqB apart lit)))))))
+@@ ReuseLaw
+allB (fun agree => allN (fun trails =>
+  eqN (Decide agree trails lit off) one))
+@@ OpenLaw
+both (eqN (Decide lit two off off) zero)
+  (eqN (Decide lit two lit lit) zero)
+@@ BoundLaw
+allB (fun actual => allB (fun reused => allB (fun apart =>
+  implies (implies (eqB reused lit) (eqB actual lit))
+    (implies (implies (eqB apart lit) (eqB actual off))
+      (both (implies (eqN (Decide lit two reused apart) one) (eqB actual lit))
+            (implies (eqN (Decide lit two reused apart) two) (eqB actual off)))))))
+@@ FalseSplitLaw
+both (eqN (Original lit two) two)
+  (both (eqN (Decide lit two lit off) one) (eqN (Decide lit two off lit) two))
+@@ NoSplit
+fun run tag =>
+  allN (fun i => allN (fun j => implies (eqN (run i) (run j)) (eqN (tag i) (tag j))))
+@@ Faithful
+fun run tag =>
+  allN (fun i => allN (fun j => iffP (eqN (run i) (run j)) (eqN (tag i) (tag j))))
+@@ EvidenceLaw
+allMap (fun run => allMap (fun tag =>
+  iffP (Faithful run tag) (both (NoSplit run tag) (NoSplit tag run))))
+@@ CatchLaw
+allMap (fun run => allMap (fun tag =>
+  iffP (NoSplit run tag)
+    (allN (fun i => allN (fun j =>
+      implies (eqN (run i) (run j)) (eqB (sameN (tag i) (tag j)) lit))))))
+@@ AlwaysLaw
+both (NoSplit (fun i => i) (fun _i => zero))
+  (deny (Faithful (fun i => i) (fun _i => zero)))
+@@ AliasLaw
+both (Faithful (fun _i => zero) (fun _i => zero))
+  (both (eqB (sameN zero one) off)
+    (deny (NoSplit (fun _i => zero) (fun i => i))))
+@@ SideExampleLaw
+both (SideReads (fun reused => choose reused one zero))
+  (deny (SideReads (fun _b => zero)))
+@@ NoMerge
+fun n run tag =>
+  allN (fun i => allN (fun j => implies (ltN i n) (implies (ltN j n)
+    (implies (eqN (tag i) (tag j)) (eqN (run i) (run j))))))
+@@ Recover
+fun n run tag =>
+  someMap (fun f => allN (fun i => implies (ltN i n) (eqN (f (tag i)) (run i))))
+@@ Recognize
+fun n run tag =>
+  someCompare (fun read => allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n)
+      (eqB (read (tag i) (tag j)) (sameN (run i) (run j)))))))
+@@ RecoverLaw
+allN (fun n => allMap (fun run => allMap (fun tag =>
+  iffP (Recover n run tag) (NoMerge n run tag))))
+@@ RecognizeLaw
+allN (fun n => allMap (fun run => allMap (fun tag =>
+  iffP (Recognize n run tag) (NoMerge n run tag))))
+@@ Refines
+fun n truth seen extra =>
+  allN (fun i => allN (fun j => implies (ltN i n) (implies (ltN j n)
+    (implies (eqN (seen i) (seen j))
+      (implies (eqN (extra i) (extra j)) (eqN (truth i) (truth j)))))))
+@@ Solves
+fun n truth seen extra =>
+  someJoin (fun read => allN (fun i => implies (ltN i n)
+    (eqN (read (seen i) (extra i)) (truth i))))
+@@ RefinementLaw
+allN (fun n => allMap (fun truth => allMap (fun seen => allMap (fun extra =>
+  iffP (Solves n truth seen extra) (Refines n truth seen extra)))))
+@@ BinaryLaw
+allN (fun n => allMap (fun truth => allMap (fun seen =>
+  implies (Fits n two truth)
+    (both (iffP (Solves n truth seen (fun _i => zero)) (NoMerge n truth seen))
+          (someMap (fun e => both (Fits n two e) (Solves n truth seen e)))))))
+@@ RadixLaw
+both (eqN (power zero) one)
+  (allN (fun b => eqN (power (successor b)) (addN (power b) (power b))))
+@@ SixLaw
+eqN (power six) sixtyFour

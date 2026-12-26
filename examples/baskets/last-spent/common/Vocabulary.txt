@@ -1,0 +1,77 @@
+[Lean]
+import Palette
+
+/-! A compact side mark, now read wire by wire. A step is specified by
+    prefix, suffix and its endpoint outside the once stage. -/
+namespace LastSpent
+open RunNames Lamp Lamp.Stage Palette
+
+def someTape (p : Tape → Prop) := ∃ xs, p xs
+def eqStep (p s q t : Tape) := p = q ∧ s = t
+def mulN (a b : Nat) := a*b
+def cube (n : Nat) := 3 ^ n
+def litNum (x : Bool) : Nat := if x then 1 else 0
+def splice : Nat → Nat → Nat → Nat → Prop
+  | 0, _, _, z => z = 0
+  | n+1, a, b, z => (z%2 = a%2 ∨ z%2 = b%2) ∧ splice n (a/2) (b/2) (z/2)
+def fill : Tape → Nat → Tape
+  | [], _ => []
+  | once::xs, m => once::fill xs m
+  | _::xs, m => (if m%2 = 0 then fresh else spent)::fill xs (m/2)
+def widthOf : Tape → Nat
+  | [] => 0
+  | once::xs => widthOf xs
+  | _::xs => widthOf xs + 1
+def spentSomewhere : Tape → Bool
+  | [] => false
+  | spent::_ => true
+  | _::xs => spentSomewhere xs
+def front (x : Stage) (xs : Tape) := x::xs
+def ledgers : Nat → List Tape
+  | 0 => [[]]
+  | k+1 => (ledgers k).map (front fresh) ++ (ledgers k).map (front once) ++
+           (ledgers k).map (front spent)
+def cards (n : Nat) := (ledgers n).filter spentSomewhere
+def present (n : Nat) (x : Tape) := x ∈ cards n
+def noRepeat (n : Nat) := (cards n).Nodup
+def cardCount (n : Nat) := (cards n).length
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import RunNames Lamp Palette.
+Import ListNotations.
+
+Definition someTape (p : Tape -> Prop) := exists xs, p xs.
+Definition eqStep (p s q t : Tape) := p = q /\ s = t.
+Definition mulN (a b : nat) := a*b.
+Definition cube (n : nat) := 3^n.
+Definition litNum (x : bool) := if x then 1 else 0.
+Fixpoint splice (n a b z : nat) : Prop :=
+  match n with
+  | 0 => z = 0
+  | S k => (z mod 2 = a mod 2 \/ z mod 2 = b mod 2) /\ splice k (a/2) (b/2) (z/2)
+  end.
+Fixpoint fill (xs : Tape) (m : nat) : Tape :=
+  match xs with
+  | [] => []
+  | once::ys => once::fill ys m
+  | _::ys => (if Nat.eqb (m mod 2) 0 then fresh else spent)::fill ys (m/2)
+  end.
+Fixpoint widthOf (xs : Tape) : nat :=
+  match xs with
+  | [] => 0
+  | once::ys => widthOf ys
+  | _::ys => S (widthOf ys)
+  end.
+Fixpoint spentSomewhere (xs : Tape) : bool :=
+  match xs with [] => false | spent::_ => true | _::ys => spentSomewhere ys end.
+Definition front (x : Stage) (xs : Tape) := x::xs.
+Fixpoint ledgers (n : nat) : list Tape :=
+  match n with
+  | 0 => [[]]
+  | S k => (map (front fresh) (ledgers k) ++ map (front once) (ledgers k)) ++
+           map (front spent) (ledgers k)
+  end.
+Definition cards (n : nat) := filter spentSomewhere (ledgers n).
+Definition present (n : nat) (x : Tape) := In x (cards n).
+Definition noRepeat (n : nat) := NoDup (cards n).
+Definition cardCount (n : nat) := length (cards n).

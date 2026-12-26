@@ -1,0 +1,93 @@
+@@ Grouped
+fun t h m g e => allN (fun i => allN (fun j => allN (fun x =>
+  implies (ltN i m) (implies (ltN j m) (implies (eqN (g i) (g j))
+    (implies (leN t x) (implies (ltN x (addN t h)) (eqB (e i x) (e j x)))))))))
+@@ InScope
+fun t h m d g e => both (Agrees t m d e) (Grouped t h m g e)
+@@ Serves
+fun t d g i j => both (eqN (g i) (g j))
+  (allN (fun x => implies (ltN x t) (implies (eqB (d i x) off) (eqB (d j x) off))))
+@@ Has
+fun u m k d w => someN (fun i => both (ltN i m) (FitsView u k d w i))
+@@ Sound
+fun t h m d g r f => both (Fits r m f) (allMenu (fun e => implies (InScope t h m d g e)
+  (allN (fun k => allMap (fun w => iffP (Has (addN t h) m k e w)
+    (Has (addN t h) r k (Pull f e) w))))))
+@@ Covers
+fun t m d g r f => allN (fun i => implies (ltN i m)
+  (someN (fun j => both (ltN j r) (Serves t d g i (f j)))))
+@@ Tight
+fun t d g r f => allN (fun a => allN (fun b =>
+  implies (ltN a r) (implies (ltN b r)
+    (implies (Serves t d g (f a) (f b)) (eqN a b)))))
+@@ Smallest
+fun t h m d g r f => both (Sound t h m d g r f)
+  (allN (fun s => allMap (fun p => implies (Sound t h m d g s p) (leN r s))))
+@@ Screen
+fun t d g i j x => selectBit (before x t) (d j x) (notB (sameN (g i) (g j)))
+@@ Probe
+fun t d i x => choose (andB (before x t) (notB (d i x))) x t
+@@ Discard
+fun k f a b => f (Omit k a b)
+@@ ChainLaw
+allN (fun t => allMenu (fun d => allMap (fun g => allN (fun i => allN (fun j => allN (fun l =>
+  implies (Serves t d g i j) (implies (Serves t d g j l) (Serves t d g i l))))))))
+@@ TransferLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allMenu (fun e => allN (fun i => allN (fun j => allN (fun k => allMap (fun w =>
+    implies (InScope t h m d g e) (implies (ltN i m) (implies (ltN j m)
+      (implies (Serves t d g i j) (implies (FitsView (addN t h) k e w i)
+        (FitsView (addN t h) k e w j)))))))))))))))
+@@ ScreenLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun i =>
+  InScope t h m d g (Screen t d g i)))))))
+@@ ProbeLaw
+allN (fun t => allN (fun h => allMenu (fun d => allMap (fun g => allN (fun i => allN (fun j =>
+  implies (ltN zero h)
+    (iffP (FitsView (addN t h) (successor t) (Screen t d g i) (Probe t d i) j)
+      (Serves t d g i j))))))))
+@@ GapLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => allN (fun i =>
+    implies (ltN zero h) (implies (ltN i m)
+      (implies (allN (fun j => implies (ltN j r) (deny (Serves t d g i (f j)))))
+        (both (Has (addN t h) m (successor t) (Screen t d g i) (Probe t d i))
+          (deny (Has (addN t h) r (successor t) (Pull f (Screen t d g i)) (Probe t d i))))))))))))))
+@@ ExactLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => implies (ltN zero h)
+    (iffP (Sound t h m d g r f)
+      (both (Fits r m f) (Covers t m d g r f))))))))))
+@@ CostsLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => allMenu (fun e => allN (fun k =>
+    implies (Sound t h m d g r f) (implies (InScope t h m d g e)
+      (iffP (Cost (addN t h) m e k) (Cost (addN t h) r (Pull f e) k))))))))))))
+@@ ExchangeLaw
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => allN (fun s => allMap (fun p =>
+    implies (Fits r m f) (implies (Fits s m p) (implies (Covers t m d g r f)
+      (implies (Tight t d g r f) (implies (Covers t m d g s p)
+        (allN (fun a => implies (ltN a r) (someN (fun b => both (ltN b s)
+          (both (Serves t d g (f a) (p b)) (Serves t d g (p b) (f a)))))))))))))))))))
+@@ BudgetLaw
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => allN (fun s => allMap (fun p =>
+    implies (Fits r m f) (implies (Covers t m d g r f) (implies (Tight t d g r f)
+      (implies (Fits s m p) (implies (Covers t m d g s p) (leN r s)))))))))))))
+@@ DiscardLaw
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun k =>
+  allMap (fun f => allN (fun a => allN (fun b =>
+    implies (Fits (successor k) m f) (implies (Covers t m d g (successor k) f)
+      (implies (ltN a (successor k)) (implies (ltN b (successor k)) (implies (neN a b)
+        (implies (Serves t d g (f a) (f b))
+          (both (Fits k m (Discard k f a)) (Covers t m d g k (Discard k f a))))))))))))))))
+@@ PriceLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  allN (fun r => allMap (fun f => implies (ltN zero h)
+    (iffP (Smallest t h m d g r f)
+      (both (Fits r m f) (both (Covers t m d g r f) (Tight t d g r f)))))))))))
+@@ StillLaw
+allN (fun t => allN (fun h => allN (fun h2 => allN (fun m => allMenu (fun d =>
+  allMap (fun g => allN (fun r => allMap (fun f => implies (ltN zero h) (implies (ltN zero h2)
+    (iffP (Smallest t h m d g r f) (Smallest t h2 m d g r f)))))))))))

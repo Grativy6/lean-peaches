@@ -1,0 +1,64 @@
+@@ Runner
+fun n f => both (Allowed n f)
+  (both (AtLeast n f n) (deny (AtLeast n f (successor n))))
+@@ Ways
+fun n f x i j => both (both (ltN i n) (ltN j n))
+  (both (Higher n f x i) (Lower n f x j))
+@@ Fan
+fun n f x i j k => pickView (sameN k i) x
+  (pickView (rise n f x k) (face x k j) (face x i k))
+@@ Slope
+fun n f i b => both (ltN i n) (allN (fun j => implies (ltN j n)
+  (eqB (rise n f empty j) (pickBit (sameN i j) b (notB b)))))
+@@ Alternating
+fun n b x => half (addN (count n x) (mark (notB b)))
+@@ Policy
+fun n i b => edited n (Alternating n b) (atIndex i) (mark b)
+@@ Matches
+fun a b => allSeen (fun x => eqN (a x) (b x))
+@@ Footprint
+fun n f g => allSeen (fun x => iffP (Spare n f x) (Spare n g x))
+@@ FanLaw
+allN (fun n => allRule (fun f => allSeen (fun x => allN (fun i => allN (fun j =>
+  implies (Allowed n f) (implies (Ways n f x i j)
+    (both (Distinct n n (Fan n f x i j))
+      (allN (fun k => implies (ltN k n) (Bend n f (Fan n f x i j k)))))))))))
+@@ RootLaw
+allN (fun n => allRule (fun f => implies (leN two n)
+  (implies (Runner n f) (Bend n f empty))))
+@@ SlopeLaw
+allN (fun n => allRule (fun f => implies (leN two n) (implies (Runner n f)
+  (someN (fun i => someBit (fun b => Slope n f i b))))))
+@@ FormLaw
+allN (fun n => allRule (fun f => allN (fun i => allB (fun b =>
+  implies (leN two n) (implies (Runner n f) (implies (Slope n f i b) (Matches f (Policy n i b))))))))
+@@ BuildLaw
+allN (fun n => allN (fun i => allB (fun b => implies (leN two n) (implies (ltN i n)
+  (both (Runner n (Policy n i b)) (Slope n (Policy n i b) i b))))))
+@@ TemplateLaw
+allN (fun n => allB (fun b => both (Allowed n (Alternating n b))
+  (allSeen (fun x => implies (different n x empty) (CanChange n (Alternating n b) x)))))
+@@ StarLaw
+allN (fun n => allN (fun i => allB (fun b => implies (leN two n) (implies (ltN i n)
+  (allSeen (fun x => iffP (Spare n (Policy n i b) x) (eqN (Dist n x (atIndex i)) one)))))))
+@@ IndexLaw
+allN (fun n => allN (fun i => allN (fun j => allB (fun b => allB (fun c =>
+  implies (leN three n) (implies (ltN i n) (implies (ltN j n)
+    (iffP (Footprint n (Policy n i b) (Policy n j c)) (eqN i j)))))))))
+@@ ReadLaw
+allN (fun n => allN (fun i => allB (fun b => allB (fun c => allN (fun j =>
+  implies (ltN i n) (implies (ltN j n)
+    (iffP (eqN (Policy n i b (atIndex j)) (Policy n i c (atIndex j))) (eqB b c))))))))
+@@ TwoLaw
+both (Matches (Policy two zero lit) (Policy two one off))
+     (Matches (Policy two zero off) (Policy two one lit))
+@@ ExactLaw
+allN (fun n => allRule (fun f => implies (leN two n)
+  (iffP (Runner n f) (someN (fun i => someBit (fun b =>
+    both (ltN i n) (Matches f (Policy n i b))))))))
+@@ RevealLaw
+allN (fun n => allRule (fun f => allRule (fun g => allN (fun j =>
+  implies (leN three n) (implies (ltN j n)
+    (implies (Runner n f) (implies (Runner n g)
+      (implies (Footprint n f g)
+        (implies (eqN (f (atIndex j)) (g (atIndex j))) (Matches f g))))))))))

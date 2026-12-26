@@ -1,0 +1,70 @@
+@@ Ready
+fun n cap start move permit =>
+  allTape (fun xs => implies (Within n cap xs)
+    (allN (fun i => implies (ltN i n)
+      (iffP (eqB (permit (printOn start move xs) i) lit)
+        (ltN (countN xs i) cap)))))
+@@ Cells
+fun n cap m start move =>
+  allTape (fun xs => implies (Within n cap xs) (ltN (printOn start move xs) m))
+@@ Supports
+fun n cap m =>
+  someN (fun start => someStep (fun move => someShow (fun permit =>
+    both (Ready n cap start move permit) (Cells n cap m start move))))
+@@ Allow
+fun cap state i => under (atCell cap state i) cap
+@@ Advance
+fun n cap state i =>
+  choose (Allow cap state i)
+    (compact cap n (fun j =>
+      choose (sameN j i) (successor (atCell cap state j)) (atCell cap state j)))
+    state
+@@ UsedBit
+fun state i => sameN (atCell two state i) one
+@@ OldBits
+fun n xs => pack n (fun i => sameN (countN xs i) one)
+@@ AddOn
+fun n m =>
+  someNote (fun note => someReader (fun check =>
+    allTape (fun xs => implies (Within n two xs)
+      (both (ltN (note xs) m)
+        (allN (fun i => implies (ltN i n)
+          (iffP (eqB (check (OldBits n xs) (note xs) i) lit)
+            (ltN (countN xs i) two))))))))
+@@ RadixLaw
+allN (fun n => allN (fun cap => allN (fun state =>
+  implies (ltN state (capacity cap n))
+    (eqN (compact cap n (atCell cap state)) state))))
+@@ ProbeLaw
+allN (fun n => allN (fun cap => allN (fun start => allStep (fun move =>
+  allShow (fun permit => implies (Ready n cap start move permit)
+    (allTape (fun xs => implies (Within n cap xs)
+      (allN (fun i => implies (ltN i n)
+        (eqN (addN (countN xs i) (probe cap move permit (printOn start move xs) i))
+          cap))))))))))
+@@ PriceLaw
+allN (fun n => allN (fun cap => allN (fun m =>
+  implies (Supports n cap m) (leN (capacity cap n) m))))
+@@ BuildLaw
+allN (fun n => allN (fun cap =>
+  both (Ready n cap zero (Advance n cap) (Allow cap))
+       (Cells n cap (capacity cap n) zero (Advance n cap))))
+@@ CorrectLaw
+allN (fun n => allN (fun cap => allTape (fun xs =>
+  implies (Within n cap xs) (allN (fun i => implies (ltN i n)
+    (eqN (atCell cap (printOn zero (Advance n cap) xs) i) (countN xs i)))))))
+@@ HoldLaw
+allN (fun n => allN (fun cap => allN (fun state => allN (fun i =>
+  implies (eqB (Allow cap state i) off) (eqN (Advance n cap state i) state)))))
+@@ ExactLaw
+allN (fun n => allN (fun cap => allN (fun m =>
+  iffP (Supports n cap m) (leN (capacity cap n) m))))
+@@ TicketLaw
+allN (fun n => RightPrint n zero (Advance n two) UsedBit)
+@@ RetrofitLaw
+allN (fun n => allN (fun m => iffP (AddOn n m) (leN (power n) m)))
+@@ DeskLaw
+both (Supports seventeen two (power twentySeven))
+  (both (deny (Supports seventeen two (power twentySix)))
+    (both (AddOn seventeen (power seventeen))
+          (deny (AddOn seventeen (power sixteen)))))

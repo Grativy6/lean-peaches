@@ -1,0 +1,50 @@
+@@ Amount
+fun n => addN (power n) (extra n)
+@@ Space
+fun n slots code => allTape (fun xs => implies (eqN (size xs) n) (ltN (code xs) slots))
+@@ Faithful
+fun n code => allTape (fun x => allTape (fun y => implies (eqN (size x) n)
+  (implies (eqN (size y) n) (implies (sameOld x y)
+    (implies (eqN (code x) (code y)) (eqT x y))))))
+@@ LooksLike
+fun code a b z => both (either (sameOld z a) (sameOld z b))
+  (either (eqN (code z) (code a)) (eqN (code z) (code b)))
+@@ Clean
+fun n code => allTape (fun p => allTape (fun s => implies (InDesk n p s)
+  (allStage (fun x => allTape (fun z => implies (eqN (size z) n)
+    (implies (LooksLike code (atCell p once s) (atCell p x s) z)
+      (either (eqT z (atCell p once s)) (eqT z (atCell p x s)))))))))
+@@ Disjoint
+fun n code => allTape (fun p => allTape (fun s => implies (InDesk n p s)
+  (allTape (fun z => implies (eqN (size z) n)
+    (implies (sameOld z (atCell p fresh s)) (neN (code z) (code (atCell p once s))))))))
+@@ Good
+fun n code => both (Faithful n code) (Clean n code)
+@@ Possible
+fun n slots => someTag (fun code => both (Space n slots code) (Good n code))
+@@ Assign
+fun n xs => addN (choose (Visits xs) (power n) zero) (field xs)
+@@ SplitLaw
+allN (fun n => allTag (fun code => iffP (Good n code)
+  (both (Faithful n code) (Disjoint n code))))
+@@ PayloadLaw
+allN (fun n => both (Faithful n field) (Space n (power n) field))
+@@ QuietLaw
+allN (fun n => allN (fun i => implies (ltN i (power n))
+  (both (eqN (size (quiet n i)) n)
+    (both (sameOld (quiet n i) (zeros n)) (eqN (field (quiet n i)) i)))))
+@@ LowerLaw
+allN (fun n => allN (fun slots => allTag (fun code =>
+  implies (Space n slots code) (implies (Good n code) (leN (Amount n) slots)))))
+@@ UpperLaw
+allN (fun n => both (Space n (Amount n) (Assign n)) (Good n (Assign n)))
+@@ RangeLaw
+allN (fun n => allN (fun slots => iffP (Possible n slots) (leN (Amount n) slots)))
+@@ WidthLaw
+allN (fun k => allN (fun b =>
+  iffP (Possible (successor k) (power b)) (ltN (successor k) b)))
+@@ EmptyLaw
+allN (fun b => Possible zero (power b))
+@@ DeskLaw
+both (Possible seventeen (power (successor seventeen)))
+     (deny (Possible seventeen (power seventeen)))

@@ -1,0 +1,35 @@
+[Lean]
+import RunNames
+
+/-!
+Which issuance of a quote was approved? Indices start at zero.
+The reader sees the current revision, and the text and mark on the
+incoming record. The age bound is supplied by the transport.
+-/
+namespace LaterOffer
+open RunNames
+
+def sixteen : Nat := 16
+def smaller (a b : Nat) := min a b
+def pick := choose
+def wrap (i k : Nat) := i % k
+def someReader (p : (Nat → Nat → Nat → Bool) → Prop) := ∃ f, p f
+
+def past (text : Nat → Nat) (x : Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => past text x i + if text i = x then 1 else 0
+[Rocq]
+From Stdlib Require Import Arith Lia Bool.
+Require Import RunNames.
+
+Definition sixteen := 16.
+Definition smaller (a b : nat) := Nat.min a b.
+Definition pick := choose.
+Definition wrap (i k : nat) := i mod k.
+Definition someReader (p : (nat -> nat -> nat -> bool) -> Prop) := exists f, p f.
+
+Fixpoint past (text : nat -> nat) (x i : nat) : nat :=
+  match i with
+  | 0 => 0
+  | S j => past text x j + if Nat.eqb (text j) x then 1 else 0
+  end.

@@ -1,0 +1,26 @@
+[Lean]
+import Keep
+
+/-! The number of declared views whose grant is forced by the other rows.
+    The origin is included in this count and compared on the first n indices. -/
+namespace Roof
+open RunNames Retired CompleteTable Keep
+
+abbrev Points := Nat → Seen
+def somePoints (p : Points → Prop) := ∃ f, p f
+def allPoints (p : Points → Prop) := ∀ f,p f
+def flip (x : Seen) (i : Nat) : Seen := fun j => if j=i then !x j else x j
+def half (x : Nat) := x/2
+def special : Seen := Retired.singleton 0
+def twoOn : Seen := firstTwo
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Retired CompleteTable Keep.
+
+Definition Points := nat -> Seen.
+Definition somePoints (p : Points -> Prop) := exists f, p f.
+Definition allPoints (p : Points -> Prop) := forall f, p f.
+Definition flip (x : Seen) (i : nat) : Seen := fun j => if Nat.eq_dec j i then negb (x j) else x j.
+Definition half (x : nat) := x/2.
+Definition special : Seen := Retired.singleton 0.
+Definition twoOn : Seen := firstTwo.

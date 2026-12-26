@@ -1,0 +1,30 @@
+[Lean]
+import BeforeGroups
+
+/-! A repeated specialist can multiply the number of indispensable rules.
+    Rank the full list or only the rules a particular order misses. -/
+namespace RuleBook
+open RunNames LineItems EveryQuote DecisionTime AllPairs BeforeGroups
+
+def scan (a : Nat) (f : Nat → Nat → Nat) : Nat → Nat
+  | 0 => a
+  | n+1 => f n (scan a f n)
+
+abbrev Family := Mark → Prop
+abbrev Labeling := Nat → Mark → Prop
+def eachFamily (p : Family → Prop) := ∀ f,p f
+def eachLabeling (p : Labeling → Prop) := ∀ h,p h
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems EveryQuote DecisionTime AllPairs BeforeGroups.
+
+Fixpoint scan (a:nat) (f:nat -> nat -> nat) (n:nat) : nat :=
+  match n with
+  | O => a
+  | S j => f j (scan a f j)
+  end.
+
+Definition Family := Mark -> Prop.
+Definition Labeling := nat -> Mark -> Prop.
+Definition eachFamily (p:Family -> Prop) := forall f,p f.
+Definition eachLabeling (p:Labeling -> Prop) := forall h,p h.

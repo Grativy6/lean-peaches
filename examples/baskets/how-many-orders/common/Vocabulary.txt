@@ -1,0 +1,36 @@
+[Lean]
+import DecisionTime
+
+/-! Count removal orders with a fixed sequence of omitted rows. -/
+namespace OmissionClock
+open RunNames LineItems EveryQuote DecisionTime
+
+def ltBit (a b : Nat) := decide (a < b)
+def quotient (a b : Nat) := a / b
+def residue (a b : Nat) := a % b
+def productTo (w : View) : Nat → Nat
+  | 0 => 1
+  | u+1 => productTo w u * w u
+
+def insertions (step : Nat → (Nat → View) → Nat → View) : Nat → Nat → View
+  | 0 => fun _ i => i
+  | u+1 => step u (insertions step u)
+
+def firstTrue : Nat → Mark → Nat
+  | 0, _ => 0
+  | n+1, p => let x := firstTrue n p; if p x then x else n+1
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems EveryQuote DecisionTime.
+
+Definition ltBit (a b:nat) := a <? b.
+Definition quotient (a b:nat) := a / b.
+Definition residue (a b:nat) := a mod b.
+Fixpoint productTo (w:View) (n:nat) : nat :=
+  match n with 0 => 1 | S u => productTo w u * w u end.
+
+Fixpoint insertions (step:nat -> (nat -> View) -> nat -> View) (n:nat) : nat -> View :=
+  match n with 0 => fun _ i => i | S u => step u (insertions step u) end.
+
+Fixpoint firstTrue (n:nat) (p:Mark) : nat :=
+  match n with 0 => 0 | S u => let x:=firstTrue u p in if p x then x else S u end.

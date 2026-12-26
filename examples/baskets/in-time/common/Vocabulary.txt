@@ -1,0 +1,29 @@
+[Lean]
+import EveryQuote
+
+/-! Decision time. A witness must work when its quote is considered. -/
+namespace DecisionTime
+open RunNames LineItems EveryQuote
+
+def anyIndex : Nat → Mark → Bool
+  | 0, _ => false
+  | n+1, p => anyIndex n p || p n
+
+def ticks (step : Nat → Mark → Mark) : Nat → Mark
+  | 0 => fun _ => true
+  | n+1 => step n (ticks step n)
+
+def minus (a b : Nat) := a-b
+def bitIf (b yes no : Bool) := if b then yes else no
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems EveryQuote.
+
+Fixpoint anyIndex (n:nat) (p:Mark) : bool :=
+  match n with 0 => false | S u => anyIndex u p || p u end.
+
+Fixpoint ticks (step:nat -> Mark -> Mark) (n:nat) : Mark :=
+  match n with 0 => fun _ => true | S u => step u (ticks step u) end.
+
+Definition minus (a b:nat) := a-b.
+Definition bitIf (b yes no:bool) := if b then yes else no.

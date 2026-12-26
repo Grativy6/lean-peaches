@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing factors · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+.grid{grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+.board h2{margin:5px 0;font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#input{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+.grid{grid-template-columns:minmax(0,1.39fr) minmax(335px,1fr)}.panel,.board{justify-content:center;gap:13px}
+#presets{margin-bottom:15px}#presets button{flex:none;padding:8px 15px;min-height:37px}#presets .group{flex-wrap:wrap}
+#scroll{overflow:auto;max-height:432px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;line-height:1.28;border-bottom:1px solid #e0dacc}
+thead th{font-size:13px;color:#47636e;position:sticky;top:0;background:#faf8f1;z-index:2}
+thead th:first-child{z-index:4}
+th:first-child{text-align:left;min-width:65px;max-width:160px;overflow-wrap:anywhere;position:sticky;left:0;background:#fffdf7}
+thead th:nth-child(n+2){min-width:78px;max-width:145px;overflow-wrap:anywhere}
+td.miss{color:#9f3614;background:#ffeddf;text-decoration:underline dotted #b45b2c;text-underline-offset:4px}
+td.money{white-space:nowrap}tr.bill>td,tr.bill>th{background:#e1efe6;color:#14513e;font-weight:700}
+table input{accent-color:#215a47;width:19px;height:19px;cursor:pointer}
+
+#actions{gap:6px;justify-content:start}
+
+.board small{color:#e8ca8c}#tag{font-size:13px;color:#b8dbcf}
+.board h2{font-size:31px}
+#reason,#comment{color:#d5e6e7;overflow-wrap:anywhere}
+
+
+
+#story{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fffdf7;padding:21px 25px;gap:24px;border-radius:13px;margin-top:17px}
+#story>div{min-width:0}#story p{margin-top:8px;overflow-wrap:anywhere}
+
+
+
+@media(max-width:1040px){.panel,.board{padding:16px}.grid{grid-template-columns:minmax(0,1.45fr) minmax(308px,1fr)}td,th{padding:8px 4px}}
+@media(max-width:875px){.grid,#story{grid-template-columns:minmax(0,1fr)}.head{padding:18px 0}.board,.panel{gap:10px}}
+@media(max-width:540px){#story{padding:15px;gap:15px}.head h1{font-size:37px}.head p{font-size:15px}#presets{gap:7px}#presets button{font-size:12px;padding:7px 10px}table{font-size:13px}th:first-child{min-width:58px}thead th{font-size:12px}thead th:nth-child(n+4){min-width:54px}#source input{max-width:100%}.panel,.board{padding:13px}}
+@media(max-width:370px){table{font-size:12px}td,th{padding-inline:2px}#presets button{padding-inline:6px}}
+
+#presets label{font-size:14px;font-weight:600;color:#275346}
+#presets select{min-height:34px;padding:8px 16px}
+#sheet button{min-height:31px;padding:6px 11px;font-size:13px;background:#e6f0e7;color:#194633;border-color:#83a897}
+#sheet button:hover{background:#cae4d3}
+#sheet th,#sheet td{padding:7px 8px}
+#sheet th:last-child,#sheet td:last-child{text-align:center}
+#sheet th{min-width:64px}
+
+#sheet th:first-child{min-width:70px}
+#sheet tr{font-variant-numeric:tabular-nums}#sheet button[aria-pressed=true]{background:#fbe3ce;color:#7c3117;border-color:#cd9577}
+#omitted{font:23px/1.26 var(--serif);overflow-wrap:anywhere}
+#undo,#swap{padding:8px 12px;min-height:35px}
+#swap{background:var(--pine);color:white}
+#swapTools{justify-content:start;font-size:14px;gap:9px}
+#swapTools select{width:auto;max-width:100%;min-height:34px;padding:6px}
+.board{gap:12px}.branch+.branch{border-top:1px solid #527073;padding-top:12px;margin-top:14px}
+.branch strong{font:37px/1 var(--serif);color:#ffe0a1}
+.branch b,.branch p,#joint,#names,#note,#why,#equation,#probe{overflow-wrap:anywhere}
+.branch .row{gap:8px}.branch p{font-size:14px;color:#c6dce1}
+.tiles{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tiles span{width:37px;height:37px;display:grid;place-items:center;background:#b3deca;color:#143e36;font-weight:750;border-radius:7px}
+.tiles span.copper{color:#562d1e;background:#f5bb91}
+.tiles span.here{outline:2px solid white;outline-offset:1px}
+#equation{margin:5px 0 0;color:#fff1c7;line-height:1.25;font-size:clamp(24px,2.3vw,32px)}
+#joint{font-size:27px;margin:8px 0}
+#names p,#why p{font-size:15px;line-height:1.45}
+#names p{background:#f8e9dc;border-radius:5px;padding:7px 10px}
+#probe{max-width:100%;width:100%}
+#story label{margin:10px 0 2px}
+#garden{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;background:#e5eee2;border:1px solid #c5d6c5;border-radius:14px;margin:16px 0}
+#garden output{float:right;font-weight:bold}#garden input{width:100%;margin:10px 0;accent-color:var(--pine)}
+#garden .row{margin:6px 0;font-size:15px}
+@media(max-width:720px){#garden{grid-template-columns:1fr}}
+@media(max-width:540px){#story{padding:14px;gap:16px}#sheet td,#sheet th{padding:6px 3px}#sheet th{min-width:0!important}#sheet td{font-size:12px}#sheet th{font-size:11px}#sheet button{min-height:30px;padding:6px;font-size:12px}#sheet th:first-child{min-width:53px!important}#presets{gap:8px}#presets button{padding:6px 8px}#swapTools{gap:6px}#swapTools select{font-size:13px}#swapTools label{font-size:13px}.tiles span{width:32px;height:32px}}
+@media(max-width:365px){#sheet td,#sheet th{padding:5px 2px}#sheet th:first-child{min-width:46px!important}#sheet button{padding:4px}}
+
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 38</small>
+<h1>The missing <i>factors</i></h1>
+<p>Two logs leave the same quotes. Why can one fit more histories? Swap two neighboring omissions and inspect the only point where the available choices change.</p></div><button id="open" aria-controls="source" aria-expanded="false">Review visible rows</button></section>
+<section id="source" hidden>
+<h2>Choose a sheet for this review</h2>
+<p>Omit every private line before pasting or opening a TSV. Do not include private names, amounts or totals that depend on them. Put <b>Line</b> and <b>Invoice</b> first, followed by one header per quote. Align each item across the row. Use a single currency and unit, no currency symbols, and at most two decimals.</p>
+<p class="minor">0–5 item rows · 1–6 quotes · 256 KiB limit · No uploads or automatic saves. <a href="visible.tsv" download>Download the sample</a></p>
+<textarea id="input" rows="5" spellcheck="false" autocomplete="off" aria-label="Tab-separated prices"></textarea>
+<div class="row"><button id="apply">Use visible data</button><button id="cancel">Cancel</button><input type="file" id="file" accept=".tsv,.txt,text/tab-separated-values,text/plain" aria-label="Read local TSV"></div>
+<p id="problem" role="alert"></p></section>
+
+
+<section id="presets" class="row">
+<div class="group" role="group" aria-label="Review examples"><button id="de">Five quotes</button><button id="tie">Same count</button><button id="pairs">Inspect a pair</button><button id="chain">Three omissions</button></div>
+<label for="cap">Inspect up to &nbsp;<select id="cap" aria-label="Maximum items checked together"></select></label>
+</section>
+<section class="grid">
+<div class="panel">
+<div class="row"><small>Original quotes</small><span id="n" class="minor"></span></div>
+<div id="scroll"><table id="sheet" aria-label="Select omitted quotes in the order recorded"></table></div>
+<p class="minor">Orange prices differ from the bill. Select a quote to add it to the omission log. Select it again to take it off the log.</p>
+<div class="row"><small>Omission order</small><button id="undo">Undo last</button></div>
+<div id="omitted"></div>
+<div class="row" id="swapTools"><label for="pos">Compare at</label><select id="pos"></select><button id="swap">Swap the pair</button></div>
+</div>
+<div class="board"><small>Compatible schedules</small>
+<div id="branches"></div>
+<h2 id="equation"></h2>
+<p id="reason" aria-live="polite"></p>
+</div>
+</section>
+<section id="story">
+<div><small>Who can still go?</small><h2 id="joint"></h2><div id="names"></div>
+<p id="note" class="minor"></p></div>
+<div><small>Check a quote</small>
+<label class="caption" for="probe">Why is this quote needed or removable?</label><select id="probe"></select>
+<div id="why"></div></div>
+</section>
+<section class="room" id="garden">
+<div><small>How large can a single swap get?</small><h2 id="factor"></h2>
+<p>One quote matches everything. One matches nothing. Each surviving specialist alone matches its own item among the survivors. Inspect one item at a time.</p></div>
+<div><label for="scale">Specialists <output id="val"></output></label>
+<input type="range" min="1" max="17" value="17" id="scale">
+<div class="row"><span>Broad quote goes first</span><b id="broad"></b></div>
+<div class="row"><span>Blank quote goes first</span><b id="blank"></b></div>
+<p class="minor" id="proofScale"></p></div></section>
+<details><summary>What do the colored numbers mean?</summary>
+<div class="inside">
+<div><h3>Count a choice</h3><p>A review asks whether one quote matches all items selected together. Try each quote once. Keep it if removing it would lose the last match for any allowed review. At each omission, count every remaining quote that could go, even if it eventually stays.</p></div>
+<div><h3>Read the copper factors</h3><p>Those removable counts strictly decrease. The buyer’s unrestricted schedule count is the factorial of the number of quotes. Divide that by the product of the copper numbers to count schedules compatible with this particular log.</p></div>
+<div><h3>Read the green factors</h3><p>Each survivor has an earliest point at which it alone answers some test. Insert survivors in decreasing order of that wait. The green numbers count where each survivor can be inserted. These are precisely the numbers missing from the copper list.</p></div>
+<div><h3>Compare just one step</h3><p>Swapping neighboring omissions changes the remaining set only between them. Each schedule count times the number of removable quotes there is the same. An equal count can conceal a change in which quotes those were.</p></div>
+</div></details>
+<details><summary>Replay with the two proof systems</summary>
+<div class="file"><p>Use the command from the extracted kit. It specifies the cap, ordered omitted IDs and, when available, a one-based swap position. The first number counts items. A 1 in a quote word means mismatch.</p><code id="request"></code>
+<p>The browser calculates locally. Only the separate command invokes the proof systems. Use <code>--save review</code> for a new folder or <code>--compare review</code> with independently chosen inputs. For an exact file comparison use the <a href="README.md">TSV example</a>. Counts concern compatible histories. They establish no particular person’s actions.</p>
+<p><a href="examples/demo/review.json">Sample comparison</a> · <a href="examples/demo/Invoice.lean">Lean</a> · <a href="examples/demo/Invoice.v">Rocq</a> · <a href="results/Agreement.txt">Checked examples</a></p></div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const money=x=>Number.isInteger(x/100)?String(x/100):(x/100).toFixed(2);
+const indices=n=>Array.from({length:n},(_,k)=>k);
+function cents(x){
+ need(/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?$/.test(x),'Enter a nonnegative amount with up to nine whole digits and two decimal places.');
+ let [a,b='']=x.split('.');
+ return 100*Number(a)+Number(b.padEnd(2,'0'));
+}
+function read(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'This table exceeds 256 KiB.');
+ const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+ const [header,...data]=rows;
+ need(data.length<=5,'Use at most 5 visible item rows.');
+ need(header.length>=3&&header.length<=8&&header[0]==='Line'&&header[1]==='Invoice','The first row needs Line, Invoice and 1 to 6 named quote columns separated by tabs.');
+ need(data.every(row=>row.length===header.length),'A row has an extra or missing cell.');
+ const labels=data.map(row=>row[0]);
+ for(let set of [header,labels])need(set.every(x=>x.trim()===x&&x.length&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f]/.test(x))&&set.length===new Set(set).size,'Choose distinct, nonempty names of at most 80 characters without leading or trailing spaces.');
+ const values=data.map((row,i)=>row.slice(1).map((v,j)=>{
+  try{return cents(v)}catch(e){throw Error('Line '+(i+1)+', column '+(j+2)+'. '+e.message)}
+ }));
+ const t=labels.length,m=header.length-2;
+ const rowsByQuote=indices(m).map(j=>values.reduce((mask,row,k)=>mask|(Number(row[0]!==row[j+1])<<k),0));
+ return {raw,t,m,labels,header,values,rowsByQuote};
+}
+function count(x){let n=0;while(x){x&=x-1;n++}return n}
+
+
+const demo="Line\tInvoice\tQuote A\tQuote B\tQuote C\tQuote D\tQuote E\nPlate\t450\t450\t460\t465\t450\t450\nCut\t120\t130\t120\t135\t120\t140\nFinish\t270\t275\t280\t270\t290\t300\nDelivery\t320\t310\t300\t320\t305\t320";
+const tie="Line\tInvoice\tQuote A\tQuote B\tQuote C\tQuote D\nPlate\t450\t450\t450\t450\t460\nCut\t120\t120\t130\t135\t120\nFinish\t270\t265\t270\t275\t270\nDelivery\t320\t310\t325\t320\t300";
+let v,epoch=0,drops,mode,cap,full,tests,pos,stats;
+const id=i=>1<<i,nameOf=i=>v.header[2+i],ids=z=>z.map(i=>i+1).join(',')||'-';
+const list=mask=>indices(v.m).filter(i=>mask&id(i));
+const lines=x=>v.labels.filter((_,j)=>x&id(j)).join(' + ')||'Empty test';
+const omitKey=w=>w.reduce((n,i)=>n|id(i),0);
+function setup(){
+ full=id(v.m)-1;cap=+$('cap').value;
+ tests=[];
+ for(let mask=0;mask<id(v.t);mask++){
+    if(count(mask)>cap)continue;
+    const match=v.rowsByQuote.reduce((x,value,i)=>value&mask?x:x|id(i),0);
+    if(match)tests.push({mask,match})
+ }
+ tests.sort((a,b)=>count(a.mask)-count(b.mask)||a.mask-b.mask);
+}
+
+const product=a=>a.reduce((s,n)=>s*n,1);
+const whole=n=>product(indices(n).map(i=>i+1));
+const textMask=z=>list(z).map(nameOf).join(', ')||'None';
+function removable(live){
+ let free=live;
+ for(let x of tests){let z=x.match&live;if(count(z)===1)free&=~z}
+ return free
+}
+function examine(log){
+ const kept=full^omitKey(log);
+ const lost=tests.find(x=>!(kept&x.match));
+ if(lost)return {log,total:0,problem:'No retained quote matches '+lines(lost.mask)+'.'};
+ const extra=removable(kept);
+ if(extra)return {log,total:0,problem:nameOf(list(extra)[0])+' has no test of its own in this ending.'};
+ let state=full,free=[],masks=[],prefix=[];
+ for(let j of log){
+   prefix.push(state);
+   const open=removable(state);
+   masks.push(open);free.push(count(open));state^=id(j)
+ }
+ const slots=indices(v.m).map(i=>i+1).filter(i=>!free.includes(i));
+ return {log,slots,free,masks,prefix,total:whole(v.m)/product(free)}
+}
+function exchanged(d,p){
+ const other=d.slice();[other[p],other[p+1]]=[other[p+1],other[p]];return other
+}
+function preview(){
+ const i=+$('probe').value,body=$('why');body.replaceChildren();
+ for(let [j,r] of stats.entries()){
+    const step=r.total?(stats.length===2?pos+1:0):drops.length;
+    const live=r.prefix?.[step]??(full^omitKey(r.log));
+    const label=r.total===0?'At the end':step>0?'After '+nameOf(r.log[step-1]):'Initially';
+    const para=add(body,'p','');add(para,'b',label+' · ');
+    if(!(live&id(i)))add(para,'span','Already omitted.');
+    else {
+      const proof=tests.find(x=>(x.match&live)===id(i));
+      add(para,'span',proof?'Needed. Only this quote matches '+lines(proof.mask)+'.':'Removable. Every item test it passes has another match in this list.');
+    }
+    if(!r.total)break;
+ }
+}
+function draw(){
+ const pair=drops.length>=2;
+ pos=Math.max(0,Math.min(pos,drops.length-2));
+ const select=$('pos');select.replaceChildren();
+ for(let i=0;i<drops.length-1;i++)select.append(new Option((i+1)+' and '+(i+2),i));
+ select.value=pos;
+ $('swapTools').hidden=!pair;$('undo').disabled=!drops.length;
+ $('omitted').textContent=drops.map(nameOf).join(' → ')||'None selected';
+ write('n',v.t+' items · '+v.m+' quotes');
+ for(let i=0;i<v.m;i++){
+   const n=drops.indexOf(i),btn=$('x'+i);
+   btn.textContent=n===-1?'Keep':(n+1)+' · Out';
+   btn.setAttribute('aria-pressed',String(n!==-1));
+   btn.setAttribute('aria-label',nameOf(i)+(n===-1?' is kept. Omit':' is omitted. Keep'))
+ }
+ let example=mode===null?null:v.raw===tie?ids(drops)==='1,2'&&cap===1?'tie':null:
+   ids(drops)==='4,5'&&cap===1?'de':ids(drops)==='4,5'&&cap===2?'pairs':ids(drops)==='1,2,5'&&cap===1?'chain':null;
+ for(let key of ['de','tie','pairs','chain'])$(key).setAttribute('aria-pressed',String(example===key));
+ stats=[examine(drops)];
+ if(pair)stats.push(examine(exchanged(drops,pos)));
+ const parent=$('branches'),rows=$('names');parent.replaceChildren();rows.replaceChildren();
+ for(let [j,r] of stats.entries()){
+   const node=add(parent,'div','','branch'),top=add(node,'div','','row');
+   add(top,'b',r.log.map(nameOf).join(' → ')||'No omissions');
+   const c=add(top,'strong',String(r.total));c.id='total'+j;
+   if(!r.total){add(node,'p',r.problem);continue}
+   const tiles=add(node,'div','','tiles');
+   for(let i=1;i<=v.m;i++){
+     const at=r.free.indexOf(i);
+     const badge=add(tiles,'span',String(i),(at>=0?'copper':'')+(pair&&at===pos+1?' here':''));
+     badge.title=at<0?'Slot count '+i:'Removable before '+nameOf(r.log[at]);
+     badge.setAttribute('aria-label',badge.title);
+   }
+   add(node,'p','Removable · '+(r.free.join(' × ')||'none')+'     /     Slots · '+(r.slots.join(' × ')||'none'));
+   if(pair){
+     const q=add(rows,'p','');add(q,'b','After '+nameOf(r.log[pos])+' · ');add(q,'span',textMask(r.masks[pos+1]))
+   }
+ }
+ const a=stats[0],b=stats[1],m=pos+1;
+ if(!a.total){
+   write('equation','No possible order.');write('reason','A changed log cannot make this ending work. Try changing the review cap or the proposed list.');
+   write('joint','Inspect the ending.');write('note',a.problem);
+ }else if(pair){
+   write('equation',a.total+' × '+a.free[m]+' = '+b.total+' × '+b.free[m]+' = '+(a.total*a.free[m]));
+   write('reason','Multiply each count by the outlined removable factor. Every other removal step has the same choices.');
+   write('joint',a.free[m]===b.free[m]?'Equal counts, different quotes.':a.free[m]+' versus '+b.free[m]+' choices.');
+   write('note','These quotes can go individually. Removing several together may lose a match.');
+ }else{
+   write('equation',a.total+' × '+product(a.free)+' = '+whole(v.m));
+   write('reason','All factors together give '+v.m+' factorial. Choose at least two omissions to compare neighboring steps.');
+   write('joint','Initial choices');write('note',textMask(removable(full)));
+ }
+ const flags=v.rowsByQuote.map(r=>indices(v.t).map(j=>r>>j&1).join('')||'-');
+ const values=[pair?'swap':'count',v.t,cap,ids(drops),...(pair?[pos+1]:[]),...flags];
+ write('request','python3 -B certify.py --case "'+values.join(' ')+'"');
+ preview()
+}
+function load(raw,kind){
+ v=read(raw);mode=kind;
+ document.querySelector('header small').textContent=kind?'LEAN  /  ROCQ  /  RUST   ·   FICTIONAL EXERCISE':'LOCAL REVIEW   ·   VISIBLE INPUTS ONLY';
+ $('cap').replaceChildren();
+ for(let k=0;k<=v.t;k++)$('cap').append(new Option(k+' item'+(k===1?'':'s'),k));
+ $('cap').value=Math.min(v.t,kind==='pairs'?2:1);
+ drops=kind==='tie'?[0,1]:kind==='chain'?[0,1,4]:kind?[3,4]:[];pos=0;
+ const table=$('sheet');table.replaceChildren();const head=table.createTHead().insertRow();
+ for(let label of ['Quote',...v.labels,'Log'])add(head,'th',label).scope='col';
+ const body=table.createTBody(),bill=body.insertRow();bill.className='bill';
+ add(bill,'th','Bill').scope='row';for(let x of v.values)add(bill,'td',money(x[0]));add(bill,'td','');
+ for(const i of indices(v.m)){
+   const row=body.insertRow();add(row,'th',(i+1)+' · '+nameOf(i)).scope='row';
+   for(let x of v.values)add(row,'td',money(x[i+1]),'money'+(x[i+1]!==x[0]?' miss':''));
+   const btn=add(add(row,'td',''),'button','');btn.id='x'+i;
+   btn.onclick=()=>{drops=drops.includes(i)?drops.filter(j=>j!==i):[...drops,i];draw()}
+ }
+ $('probe').replaceChildren();
+ for(let i=0;i<v.m;i++)$('probe').append(new Option(nameOf(i),i));
+ $('probe').value=kind==='de'?1:0;
+ setup();draw();$('scroll').scrollTo(0,0)
+}
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);
+ for(let x of document.querySelectorAll('main>.grid,#presets,#story,#garden,main>details'))x.hidden=open;
+ $('file').value='';write('problem','');$('input').value=open?v.raw:'';
+ $('open').textContent=open?'Return to review':'Review visible rows';
+ $('apply').disabled=false;
+ if(open)$('input').focus();
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{load($('input').value,null);editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+
+
+
+for(let key of ['de','tie','pairs','chain'])$(key).onclick=()=>load(key==='tie'?tie:demo,key);
+$('cap').onchange=()=>{setup();draw()};
+$('probe').onchange=preview;
+$('pos').onchange=()=>{pos=+$('pos').value;draw()};
+$('swap').onclick=()=>{drops=exchanged(drops,pos);draw()};
+$('undo').onclick=()=>{drops.pop();draw()};
+function scale(){
+ const n=+$('scale').value;let a=1n;
+ for(let i=1n;i<=BigInt(n);i++)a*=i;
+ write('val',String(n));write('broad',(a*BigInt(n+1)).toLocaleString('en-US'));write('blank',a.toLocaleString('en-US'));
+ write('factor','Up to '+(n+1)+' times as many');
+ write('proofScale','Both schedules of omissions leave all '+n+' specialist'+(n===1?'':'s')+'. No neighboring swap with that many survivors can do better.');
+}
+$('scale').oninput=scale;scale();$('de').click();
+</script></body></html>

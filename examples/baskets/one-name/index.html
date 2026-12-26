@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One name, three promises · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.board{position:relative;gap:11px}.board svg{display:block;width:100%;max-height:370px}
+.stats,.names{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats>div{background:#0e212c;border-radius:8px;padding:12px}.stats b{display:block;color:#f5d597;font:30px/1.05 var(--serif)}
+.stats span{display:block;color:#d4e4df;font-size:13px;margin-top:6px}
+#ownerGraph text{font:600 14px var(--ui);fill:#edf3e9;text-anchor:middle}
+#ownerGraph .node{cursor:pointer;outline:0}
+#ownerGraph .node:focus-visible rect,#ownerGraph .node:hover rect{stroke:white;stroke-width:3px}
+#ownerGraph .color{stroke-width:2px}
+#ownerGraph .number{font:700 17px var(--ui);fill:#0f2635}
+#ownerGraph .fail{stroke:#e5895f;stroke-width:4;stroke-dasharray:7 5}
+#ownerGraph .edge{stroke:#87b7a6;stroke-width:3}
+#ownerGraph .active{stroke:#f3d382;stroke-width:4}
+#ownerGraph .tag{font-size:12px;fill:#ebce8d;letter-spacing:.09em}
+#owners{display:grid;gap:6px}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:9px;background:#f2efe7;border-radius:7px;padding:9px 13px;font-size:14px}
+.offer strong{font-size:14px;font-weight:650}
+.offer.active{background:#dcece2;box-shadow:inset 0 0 0 1px #609674}
+.pill{border-radius:4px;border:1px solid #bfb59e;background:#fffefa;padding:2px 6px;display:inline-flex;align-items:center;gap:6px}
+.pill i{height:9px;width:9px;background:var(--swatch);border-radius:50%}
+.panel{gap:13px}.panel #result{min-height:138px}.panel .row{flex-wrap:nowrap}
+#short{flex:1;min-width:0}.panel select#stamp{width:83px}
+.room{background:#fffefa;border-radius:14px;border:1px solid var(--line);margin:19px auto}
+.room h2{margin-bottom:9px}.tools button{padding:8px 10px;font-size:14px}
+button.bad{background:#f6e1d4;color:#95381d;border-color:#c46b41}
+#description{font-size:14px}
+.test{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;align-items:center}
+#conflicts{font:23px Georgia,serif;color:var(--pine)}
+.tick{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:15px}.tick input{width:18px;height:18px;accent-color:var(--pine);flex:none}
+.line{border-top:1px solid var(--line);padding-top:11px}
+#question{display:grid;gap:9px}
+@media(max-width:530px){.stats>div{padding:8px}.stats b{font-size:26px}.stats span{font-size:11px}.offer{flex-wrap:wrap}.offer strong,.offer span{font-size:13px}.panel #result{min-height:0}.board{padding:14px 10px}.tools button{font-size:13px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="head"><div><small>Register review &nbsp; / &nbsp; Seven real proof modules</small><h1>One name, <i>three promises.</i></h1><p>“DeskLaw passed.” Which check did we just buy? Three modules use that name. Give each module a mark and see whether a reader can tell them apart.</p></div><button id="reset">Reset marks</button></div>
+<section class="grid">
+<div class="board"><div class="row"><small>Shared names</small><span class="minor">Select a module to change its mark</span></div>
+<svg id="ownerGraph" viewBox="0 0 508 300" role="group" aria-label="Shared-name diagram"></svg>
+<p class="minor">Lines connect modules sharing a name. A dashed orange line means they also share a mark. Gold follows the selected name.</p>
+<div class="stats"><div><b id="copies"></b><span>Bundled entries</span></div><div><b id="qualified"></b><span>Qualified laws</span></div><div><b id="bare"></b><span>Short names</span></div></div>
+<p class="minor" id="description">Counting the first seven baskets only. A library included by three baskets can appear three times while defining its law once.</p></div>
+<div class="panel">
+<div class="group"><button data-preset="0">No distinction</button><button data-preset="1">Two marks</button><button data-preset="2">Three marks</button></div>
+<div id="question"><div class="row"><label for="short" class="caption">On the report</label><label for="stamp" class="caption">Mark</label></div>
+<div class="row"><select id="short"></select><select id="stamp"><option>0</option><option>1</option><option>2</option></select></div></div>
+<div id="owners"></div>
+<div id="result" role="status"><small id="state"></small><h2 id="verdict"></h2><p id="reason"></p></div>
+<div class="line"><label class="tick"><input type="checkbox" id="late"> Try a later register in which Lamp also defines DeskLaw.</label><p class="minor" id="drift"></p></div>
+</div></section>
+<section class="room"><div class="test"><div><small>Whole register</small><h2>What else shares a name?</h2></div><div id="conflicts"></div></div>
+<p>Pick a name to see who owns it. Each button gives the number of owners. A highlighted warning means that at least two owners have the same mark. The same mark can work for different names.</p>
+<div class="tools" id="shared"></div>
+<p id="lesson"></p></section>
+<details><summary>For a purchasing desk</summary><div class="inside">
+<div><h3>What travels with the mark?</h3><p>Imagine a short part number reused by several suppliers. You need the part number, a supplier mark and the agreed register version. The same characters can describe different work after a supplier changes its catalog.</p></div>
+<div><h3>The trap in “only two”</h3><p>Imagine that every pair of suppliers shares a different part number. A mark assigned for just that number needs one bit. Give each supplier one fixed stamp instead and every supplier needs its own, however many there are.</p></div>
+</div></details>
+<details><summary>How to read the numbers</summary><div class="inside">
+<div><h3>What is counted?</h3><p>Each paired statement with a name ending in Law is counted under its module and short name. A copied dependency counts again in the first column only. No count here measures independent testing, mathematical novelty or equivalence of differently worded theorems.</p></div>
+<div><h3>What is established?</h3><p>The matching procedure has proofs in Lean and Rocq. For this register two marks fail and three suffice. The Rust and Python search found 144 assignments out of 2,187 with three available marks. The checkbox adds a fictional row beyond the proved census.</p></div>
+</div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const data=[["RunNames",[1,2,5,7,8,10,11,13,16,19,21,25,32,34,35,43,46,47,48,50,54,55,57,59],7],["LaterOffer",[0,4,29,31,39,42,45,62,67],1],["Printer",[6,9,17,20,30,33,38,60],2],["Quota",[9,15,17,20,24,38,40,43,49,61],1],["Lamp",[3,12,14,22,23,26,36,56,65],3],["Palette",[17,18,27,37,41,44,58,64,66],2],["LastSpent",[4,16,28,51,52,53,63,68],1]],names=["AgeLaw","AliasLaw","AlwaysLaw","AnywhereLaw","BackLaw","BinaryLaw","BitLaw","BitsLaw","BoundLaw","BuildLaw","CapacityLaw","CatchLaw","ClassLaw","CopyLaw","CornerLaw","CorrectLaw","CountLaw","DeskLaw","EmptyLaw","EvidenceLaw","ExactLaw","FalseSplitLaw","FlatLaw","ForwardLaw","HoldLaw","LabelLaw","LocalLaw","LowerLaw","MarkLaw","NecessaryLaw","NumberLaw","OnlineLaw","OpenLaw","PackLaw","PairCostLaw","PairLaw","ParityLaw","PayloadLaw","PriceLaw","PrinterLaw","ProbeLaw","QuietLaw","QuoteLaw","RadixLaw","RangeLaw","ReaderLaw","RecognizeLaw","RecoverLaw","RefinementLaw","RetrofitLaw","ReuseLaw","RightLaw","SecondLaw","SendLaw","SeventeenLaw","SideExampleLaw","SimultaneousLaw","SixLaw","SplitLaw","StatusLaw","SteerLaw","TicketLaw","TwiceLaw","UniqueLaw","UpperLaw","VisitsLaw","WidthLaw","WindowLaw","WireLaw"];
+const $=s=>document.querySelector(s),say=(q,t)=>$(q).textContent=t;
+const xy=[[181,148],[60,44],[352,44],[318,148],[188,259],[446,252],[60,148]];
+const colors=['#eac779','#71cdbb','#e59e80'];
+const settings=['0000000','1110000','1110020'];
+const gloss={Printer:'Private memory needed by the one-bit printer.',Palette:'Extra bits needed for a whole-field recovery mark.',Quota:'Rebuild and upgrade costs for enforcing two uses.'};
+let assignment,mode;
+names.forEach((n,i)=>$('#short').add(new Option(n,i)));
+function include(m,k){return data[m][1].includes(k)||($('#late').checked&&m===4&&names[k]==='DeskLaw')}
+function list(k){return data.map((_,i)=>i).filter(i=>include(i,k))}
+function diagram(k,focus){
+ let lines='',nodes='',extra=$('#late').checked;
+ for(let a=0;a<7;a++){
+  const [x,y]=xy[a],m=data[a][0],v=assignment[a],highlight=focus.includes(a);
+  for(let b=0;b<a;b++)if(names.some((_,i)=>include(a,i)&&include(b,i))){
+   const style=v===assignment[b]?'fail':highlight&&focus.includes(b)?'active':'edge';
+   lines+='<path class="'+style+'" d="M'+x+' '+y+'L'+xy[b].join(' ')+'"/>';
+  }
+  nodes+='<g class="node" role="button" tabindex="0" data-node="'+a+'" aria-label="Cycle '+m+' mark '+v+'" transform="translate('+x+' '+y+')"><rect x="-55" y="-27" width="110" height="54" rx="10" fill="'+(highlight?'#36525a':'#183b49')+'" stroke="'+(highlight?'#efd185':'#517584')+'" stroke-width="'+(highlight?'2':'1')+'"/><text y="10">'+m+'</text><circle class="color" cy="-23" r="13" stroke="#122c39" fill="'+colors[v]+'"/><text y="-17" class="number">'+v+'</text></g>';
+ }
+ $('#ownerGraph').innerHTML=lines+nodes;
+ say('#copies',256+Number(extra));say('#qualified',77+Number(extra));say('#bare',names.length);
+}
+function draw(){
+ let k=Number($('#short').value),selected=Number($('#stamp').value),o=list(k),found=o.filter(i=>assignment[i]===selected),later=$('#late').checked;
+ diagram(k,o);
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.preset)===mode)));
+ $('#owners').innerHTML=o.map(i=>'<div class="offer '+(found.includes(i)?'active':'')+'"><strong>'+data[i][0]+'.'+names[k]+'</strong><span class="pill" style="--swatch:'+colors[assignment[i]]+'"><i></i>'+assignment[i]+'</span></div>').join('');
+ say('#state',found.length===1?'One matching owner':found.length>1?'Several matching owners':'No matching owner');
+ say('#verdict',found.length===1?data[found[0]][0]:found.length?'Ambiguous':'Unknown');
+ let dir=names[k]==='DeskLaw'&&found.length===1&&gloss[data[found[0]][0]];
+ say('#reason',found.length===1?(dir||'The mark and short name identify a single module here.')+' Check that the sender used this register.':found.length?'The name and mark still fit '+found.length+' modules. A reader who picks the first match can name the wrong promise.':'No entry has this name and mark together. Check the sender and the register version.');
+ $('#result').className=found.length===1?'':found.length?'warn':'unknown';
+ say('#drift',later?'One simulated row added. Four owners need at least four different marks.':'Original register. Try three marks, DeskLaw and mark 0 before adding a row.');
+ say('#description',later?'Temporary change only. The demonstration has added one named entry to one module.':'Counted from seven baskets. A library can be bundled three times while defining its law once.');
+ let clashes=0,b='';
+ names.forEach((name,i)=>{
+   const rows=list(i);if(rows.length<2)return;
+   const bad=new Set(rows.map(j=>assignment[j])).size<rows.length;
+   if(bad)clashes++;
+   b+='<button class="'+(bad?'bad':'')+'" data-key="'+i+'">'+(bad?'! ':'')+name+' · '+rows.length+'</button>';
+ });
+ $('#shared').innerHTML=b;say('#conflicts',clashes+' ambiguous '+(clashes===1?'name':'names'));
+ say('#lesson',later?'Three marks cannot cover four owners of the same name. Removing the new row restores the earlier question.':clashes?'Try three marks. Can you make every short name readable at once?':'Every name and mark combination actually issued here selects exactly one owner. This checks identity, leaving the merit of each law to inspection.');
+}
+function choose(k){$('#short').value=k;$('#stamp').value=assignment[list(Number(k))[0]];draw()}
+function preset(i){mode=i;assignment=[...settings[i]].map(Number);$('#short').value=names.indexOf('DeskLaw');$('#stamp').value=0;draw()}
+function cycle(e){let hit=e.target.closest('[data-node]');if(!hit)return;let i=+hit.dataset.node;
+ assignment[i]=(assignment[i]+1)%3;mode=-1;draw();$('[data-node="'+i+'"]').focus({preventScroll:true})}
+$('#ownerGraph').onclick=cycle;$('#ownerGraph').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cycle(e)}};
+$('#shared').onclick=e=>{const b=e.target.closest('[data-key]');if(b){choose(b.dataset.key);$('#short').focus()}};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(+b.dataset.preset));
+$('#short').onchange=()=>choose($('#short').value);$('#stamp').onchange=draw;$('#late').onchange=draw;
+$('#reset').onclick=()=>{$('#late').checked=false;preset(0)};preset(0);
+</script></body></html>

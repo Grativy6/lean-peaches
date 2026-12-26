@@ -1,0 +1,36 @@
+[Lean]
+import BeforeGroups
+import OmissionClock
+
+/-! Compare the same review orders across two sheets.
+    Use the complete set of rivals already examined, then restore the weight of each set. -/
+namespace SameScore
+open RunNames LineItems EveryQuote DecisionTime AllPairs OmissionClock
+
+abbrev Pay := Mark → Nat
+def eachPay (p : Pay → Prop) := ∀f,p f
+def sumN : Nat → View → Nat
+  | 0, _ => 0
+  | n+1, f => sumN n f + f n
+def splitPay : Nat → Pay → Nat
+  | 0, f => f (fun _ => false)
+  | n+1, f => splitPay n (fun s =>
+      f (fun i => if i=n then false else s i) + f (fun i => if i=n then true else s i))
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems EveryQuote DecisionTime AllPairs BeforeGroups OmissionClock.
+
+Definition Pay := Mark -> nat.
+Definition eachPay (p:Pay -> Prop) := forall f,p f.
+Fixpoint sumN (n:nat) (f:View) : nat :=
+  match n with
+  | O => 0
+  | S k => sumN k f + f k
+  end.
+Fixpoint splitPay (n:nat) (f:Pay) : nat :=
+  match n with
+  | O => f (fun _ => false)
+  | S k => splitPay k (fun s =>
+      f (fun i => if Nat.eq_dec i k then false else s i) +
+      f (fun i => if Nat.eq_dec i k then true else s i))
+  end.

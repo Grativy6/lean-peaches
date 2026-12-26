@@ -1,0 +1,150 @@
+@@ Fresh
+fun _ => lit
+@@ Take
+fun s i j => andB (s j) (notB (sameN i j))
+@@ Tail
+fun w i => w (successor i)
+@@ Branch
+fun g cost s i => choose (g s i) (cost (Take s i)) zero
+@@ Tree
+fun m g => countFold (fun _ cost s => sumTo m (Branch g cost s))
+@@ Path
+fun m g => pathFold (fun rest s w =>
+  both (ltN (w zero) m) (both (eqB (g s (w zero)) lit)
+    (rest (Take s (w zero)) (Tail w))))
+@@ Number
+fun m g => rankFold (fun q lab s w =>
+  addN (sumTo (w zero) (Branch g (Tree m g q) s))
+    (lab (Take s (w zero)) (Tail w)))
+@@ Live
+fun f s i => orB (f i) (s i)
+@@ Required
+fun t k m d f s i => andB (s i) (andB (f i) (Lock t k m d (Live f s) i))
+@@ Drops
+fun f s i => andB (s i) (notB (f i))
+@@ AllowedNext
+fun t k m d f s i => orB (Drops f s i) (Required t k m d f s i)
+@@ Full
+fun t k m d f => Tree m (AllowedNext t k m d f)
+@@ Contains
+fun m f s => EveryQuote.Sub m f s
+@@ Denom
+fun t k m d s => size m (Free t k m d s)
+@@ Jump
+fun t k m d f => countFold (fun q cost s =>
+  choose (sameN (Denom t k m d s) zero)
+    (Factorial (successor q))
+    (quotient (times (successor q) (sumTo m (Branch (Drops f) cost s)))
+      (Denom t k m d s)))
+@@ Clock
+fun m w r => both (Order m r) (allN (fun i => implies (ltN i m)
+  (both (ltN (w i) m) (eqN (r (w i)) i))))
+@@ Explains
+fun t k m d f w => someMap (fun r =>
+  both (Clock m w r) (Ends t k m d r f))
+@@ Start
+fun t k m d f => Number m (AllowedNext t k m d f) m Fresh
+@@ Total
+fun t k m d f => Jump t k m d f m Fresh
+@@ Checked
+fun t k m d f => notB (anyIndex m (fun i =>
+  andB (notB (f i)) (Lock t k m d f i)))
+@@ Answer
+fun t k m d f => choose (Checked t k m d f) (Total t k m d f) zero
+@@ RangeLaw
+allN (fun m => allRule (fun g => allN (fun q => eachMark (fun s => allMap (fun w =>
+  implies (Path m g q s w) (ltN (Number m g q s w) (Tree m g q s)))))))
+@@ DisjointLaw
+allN (fun m => allRule (fun g => allN (fun q => eachMark (fun s => allMap (fun w =>
+  allMap (fun v =>
+  implies (Path m g q s w) (implies (Path m g q s v)
+    (implies (eqN (Number m g q s w) (Number m g q s v)) (Agree q w v)))))))))
+@@ LabelLaw
+allN (fun m => allRule (fun g => allN (fun q => eachMark (fun s => allN (fun z =>
+  implies (ltN z (Tree m g q s)) (someMap (fun w =>
+    both (Path m g q s w) (eqN (Number m g q s w) z))))))))
+@@ ClockLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allMap (fun w =>
+  implies (Path m (AllowedNext t k m d f) m Fresh w)
+    (someMap (fun r => Clock m w r))))))))
+@@ WalkLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allMap (fun w =>
+  implies (Covers t k m d f)
+    (iffP (Path m (AllowedNext t k m d f) m Fresh w) (Explains t k m d f w))))))))
+@@ ForcedLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun q => eachMark (fun s => allN (fun i =>
+  implies (eqN (size m s) (successor q)) (implies (ltN i m)
+    (implies (eqB (Required t k m d f s i) lit)
+      (eqN (Full t k m d f (successor q) s)
+        (times (successor q) (Full t k m d f q (Take s i))))))))))))))
+@@ SplitLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  eachMark (fun s =>
+  implies (Covers t k m d f) (implies (Contains m f s)
+    (eqN (size m s) (addN (Denom t k m d s) (size m (Required t k m d f s)))))))))))
+@@ RecurrenceLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun q => eachMark (fun s =>
+  implies (Covers t k m d f) (implies (Contains m f s)
+    (implies (eqN (size m s) (successor q))
+      (eqN (times (Denom t k m d s) (Full t k m d f (successor q) s))
+        (times (successor q) (sumTo m (Branch (Drops f) (Full t k m d f q) s)))))))))))))
+@@ StopLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  eachMark (fun s =>
+  implies (Covers t k m d f) (implies (Contains m f s)
+    (implies (eqN (Denom t k m d s) zero)
+      (eqN (Full t k m d f (size m s) s) (Factorial (size m s)))))))))))
+@@ JumpLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun q => eachMark (fun s =>
+  implies (Covers t k m d f) (implies (Contains m f s)
+    (implies (eqN (size m s) q)
+      (eqN (Jump t k m d f q s) (Full t k m d f q s)))))))))))
+@@ TotalLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (Covers t k m d f) (eqN (Total t k m d f)
+    (Tree m (AllowedNext t k m d f) m Fresh)))))))
+@@ IndexLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (Covers t k m d f)
+    (both (allMap (fun w => implies (Explains t k m d f w)
+      (ltN (Start t k m d f w) (Total t k m d f))))
+      (allN (fun z => implies (ltN z (Total t k m d f))
+        (someMap (fun w => both (Explains t k m d f w)
+          (both (eqN (Start t k m d f w) z)
+            (allMap (fun v => implies (Explains t k m d f v)
+              (implies (eqN (Start t k m d f v) z) (Agree m w v)))))))))))))))
+@@ PositiveLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (Covers t k m d f)
+    (iffP (ltN zero (Total t k m d f)) (FinalOnly t k m d f)))))))
+@@ UncoveredLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (deny (Covers t k m d f))
+    (allMap (fun w => deny (Explains t k m d f w))))))))
+@@ GuardLaw
+both (deny (Covers zero zero one Generalist (fun _ => off)))
+    (eqN (Total zero zero one Generalist (fun _ => off)) one)
+@@ SameLabelLaw
+allN (fun m => allRule (fun g => allN (fun q => eachMark (fun s => allMap (fun w =>
+  allMap (fun v =>
+  implies (Agree q w v) (eqN (Number m g q s w) (Number m g q s v))))))))
+@@ CheckLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  iffP (eqB (Checked t k m d f) lit) (Covers t k m d f))))))
+@@ AnswerLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  both (allMap (fun w => implies (Explains t k m d f w)
+    (ltN (Start t k m d f w) (Answer t k m d f))))
+    (allN (fun z => implies (ltN z (Answer t k m d f))
+      (someMap (fun w => both (Explains t k m d f w)
+        (both (eqN (Start t k m d f w) z)
+          (allMap (fun v => implies (Explains t k m d f v)
+            (implies (eqN (Start t k m d f v) z) (Agree m w v))))))))))))))
+@@ ExistsLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  iffP (ltN zero (Answer t k m d f)) (FinalOnly t k m d f))))))

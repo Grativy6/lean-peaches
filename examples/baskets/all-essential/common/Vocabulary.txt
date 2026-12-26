@@ -1,0 +1,56 @@
+[Lean]
+import LineItems
+
+/-! A cap can make a locally indispensable list larger than a smallest list. -/
+namespace EveryQuote
+open RunNames LineItems
+
+abbrev Mark := Nat → Bool
+def eachMark (p : Mark → Prop) := ∀ v, p v
+def times (a b : Nat) := a * b
+def size : Nat → Mark → Nat
+  | 0, _ => 0
+  | t+1, v => size t v + (if v t then 1 else 0)
+
+def Ways : Nat → Nat → Nat
+  | 0, _ => 1
+  | _+1, 0 => 1
+  | t+1, k+1 => if t≤k then 1 else Ways t (k+1) + Ways t k
+
+def card : Nat → Nat → Nat → Mark
+  | 0, _, _, _ => false
+  | _+1, 0, _, _ => false
+  | t+1, k+1, i, x =>
+    if t≤k then true else
+    if i < Ways t (k+1) then
+      if x=t then false else card t (k+1) i x
+    else if x=t then true else card t k (i-Ways t (k+1)) x
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems.
+
+Definition Mark := nat -> bool.
+Definition eachMark (p : Mark -> Prop) := forall v,p v.
+Definition times (a b : nat) := a * b.
+Fixpoint size (t:nat) (v:Mark) : nat :=
+  match t with
+  | O => 0
+  | S u => size u v + (if v u then 1 else 0)
+  end.
+
+Fixpoint Ways (t k:nat) {struct t} : nat :=
+  match t,k with
+  | O,_ => 1
+  | S _,O => 1
+  | S u,S b => if u <=? b then 1 else Ways u (S b) + Ways u b
+  end.
+
+Fixpoint card (t k i x:nat) {struct t} : bool :=
+  match t,k with
+  | O,_ | S _,O => false
+  | S u,S b =>
+    if u <=? b then true else
+    if i <? Ways u (S b) then
+      if x =? u then false else card u (S b) i x
+    else if x =? u then true else card u b (i-Ways u (S b)) x
+  end.

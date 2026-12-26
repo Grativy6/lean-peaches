@@ -1,0 +1,81 @@
+@@ Skip
+fun a k => notB (sameN k a)
+@@ Hole
+fun t w => someN (fun a => both (ltN a t) (eqB (w a) off))
+@@ Rival
+fun n t w d i s j r => both (ltN j n) (both (neN i j)
+  (both (d j r) (Compatible n t w i s j r)))
+@@ Trap
+fun n t d i s => both (allN (fun a => implies (ltN a t) (Alternative n t (Skip a) d i s)))
+  (deny (Alternative n t allOn d i s))
+@@ Defect
+fun t a b r => both (eqB (r a) b) (Constant t (Skip a) r (notB b))
+@@ Shape
+fun n t d i s => both (Constant t allOn s (s zero))
+  (both (deny (Opposite n t allOn d i (s zero)))
+    (allN (fun a => implies (ltN a t) (someSeen (fun r =>
+      both (d (Turn n (s zero) i) r) (Defect t a (s zero) r))))))
+@@ TableOf
+fun n t m d i s ids rs => allN (fun a => implies (ltN a t)
+  (someN (fun k => both (ltN k m) (Rival n t (Skip a) d i s (ids k) (rs k)))))
+@@ CanFool
+fun n t m => someN (fun i => someSeen (fun s =>
+  someMap (fun ids => somePoints (fun rs =>
+    someScope (fun d => both (ltN i n) (both (d i s)
+      (both (TableOf n t m d i s ids rs) (deny (Alternative n t allOn d i s)))))))))
+@@ Spike
+fun a k => sameN a k
+@@ Shop
+fun t j r => either
+  (both (eqN j one) (someN (fun a => both (ltN a t)
+    (allN (fun k => eqB (r k) (Spike a k))))))
+  (both (neN j one) (allN (fun k => eqB (r k) lit)))
+@@ EveryPair
+fun n t d i s => allN (fun a => allN (fun b => implies (ltN a t)
+  (implies (ltN b t) (Alternative n t (Dates a b) d i s))))
+@@ TestLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  iffP (Trap n t d i s)
+    (allSeen (fun w => iffP (Alternative n t w d i s) (Hole t w))))))))
+@@ UnionLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  allN (fun a => allN (fun b => allN (fun j => allSeen (fun r =>
+    implies (neN a b) (implies (Rival n t (Skip a) d i s j r)
+      (implies (Rival n t (Skip b) d i s j r) (Rival n t allOn d i s j r))))))))))))
+@@ PanelLaw
+allN (fun n => allN (fun t => allN (fun m => allScope (fun d => allN (fun i => allSeen (fun s =>
+  allMap (fun ids => allPoints (fun rs =>
+    implies (TableOf n t m d i s ids rs)
+      (implies (deny (Alternative n t allOn d i s)) (leN t m))))))))))
+@@ PairLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  implies (leN three t) (implies (Trap n t d i s) (EveryPair n t d i s)))))))
+@@ ConstantLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  implies (leN three n) (implies (ltN i n) (implies (EveryPair n t d i s) (Level t s))))))))
+@@ RivalLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  allN (fun a => allN (fun j => allSeen (fun r =>
+    implies (leN three n) (implies (leN three t) (implies (ltN i n)
+      (implies (Trap n t d i s) (implies (ltN a t) (implies (Rival n t (Skip a) d i s j r)
+        (both (eqN j (Turn n (s zero) i)) (Defect t a (s zero) r)))))))))))))))
+@@ ShapeLaw
+allN (fun n => allN (fun t => allScope (fun d => allN (fun i => allSeen (fun s =>
+  implies (leN three n) (implies (leN three t) (implies (ltN i n)
+    (iffP (Trap n t d i s) (Shape n t d i s)))))))))
+@@ AdmitLaw
+allN (fun t => allN (fun j => implies (ltN zero t) (someSeen (Shop t j))))
+@@ ConstructionLaw
+allN (fun n => allN (fun t => implies (leN three n) (implies (leN two t)
+  (both (Shop t zero allOn)
+    (both (Trap n t (Shop t) zero allOn)
+      (TableOf n t t (Shop t) zero allOn (fun _ => one) Spike))))))
+@@ ExactLaw
+allN (fun n => allN (fun t => allN (fun m => implies (leN three n)
+  (implies (leN two t) (iffP (CanFool n t m) (leN t m))))))
+@@ TwoLaw
+both (Trap three two Free zero (Spike zero))
+  (deny (Shape three two Free zero (Spike zero)))
+@@ DifferentLaw
+allN (fun n => allN (fun t => implies (leN three n) (implies (leN two t)
+  (deny (Protected n t (Dates zero one) (Shop t))))))

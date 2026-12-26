@@ -1,0 +1,26 @@
+[Lean]
+import RunNames
+
+/-! A line may be inspected with other lines. A quote has to agree on
+    the whole view to pass. Repeated choices and blank slots are allowed. -/
+namespace LineItems
+open RunNames
+
+abbrev Menu := Nat → Nat → Bool
+abbrev View := Nat → Nat
+def allMenu (p : Menu → Prop) := ∀ d,p d
+def someMenu (p : Menu → Prop) := ∃ d,p d
+def someN (p : Nat → Prop) := ∃ i,p i
+def either (p q : Prop) := p ∨ q
+def least (a b : Nat) := min a b
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames.
+
+Definition Menu := nat -> nat -> bool.
+Definition View := nat -> nat.
+Definition allMenu (p : Menu -> Prop) := forall d,p d.
+Definition someMenu (p : Menu -> Prop) := exists d,p d.
+Definition someN (p : nat -> Prop) := exists i,p i.
+Definition either (p q : Prop) := p \/ q.
+Definition least (a b : nat) := Nat.min a b.

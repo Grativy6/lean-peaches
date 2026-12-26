@@ -1,0 +1,29 @@
+[Lean]
+import CompleteTable
+
+/-! Determine a whole policy by recording only selected grants.
+    All comparisons of input sets use the n declared positions. -/
+namespace Keep
+open CompleteTable Retired RunNames
+
+def sameView (n : Nat) (x y : Seen) := decide (gap n x y + gap n y x = 0)
+def different (n : Nat) (x y : Seen) := sameView n x y = false
+def edited (n : Nat) (a : Rule) (x : Seen) (v : Nat) : Rule :=
+  fun y => if sameView n x y then v else a y
+def touched (n : Nat) (l : Ledger) (x : Seen) := l.any (fun row => sameView n x row.1)
+def double (x : Nat) := x + x
+def either (p q : Prop) := p ∨ q
+def someN (p : Nat → Prop) := ∃ n, p n
+[Rocq]
+From Stdlib Require Import Arith List Bool Lia.
+Require Import RunNames Retired CompleteTable.
+
+Definition sameView (n : nat) (x y : Seen) := Nat.eqb (gap n x y + gap n y x) 0.
+Definition different (n : nat) (x y : Seen) := sameView n x y=false.
+Definition edited (n : nat) (a : Rule) (x : Seen) (v : nat) : Rule :=
+  fun y => if sameView n x y then v else a y.
+Definition touched (n : nat) (l : Ledger) (x : Seen) :=
+  existsb (fun row => sameView n x (fst row)) l.
+Definition double (x : nat) := x+x.
+Definition either (p q : Prop) := p \/ q.
+Definition someN (p : nat -> Prop) := exists n, p n.

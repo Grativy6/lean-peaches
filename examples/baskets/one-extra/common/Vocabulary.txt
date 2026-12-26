@@ -1,0 +1,28 @@
+[Lean]
+import Isolated
+
+/-! One issue above the total cap. Count a distinct vector of desk totals
+    once. The score is evaluated only on correct minimum-width alphabets. -/
+namespace FirstExtra
+open Isolated RunNames
+
+def someN (p : Nat → Prop) := ∃ i,p i
+def quotient (a b : Nat) := a/b
+def residue (a b : Nat) := a%b
+def reach : Nat → (Nat → Bool) → Bool
+  | 0,_ => false
+  | n+1,f => reach n f || f n
+def tally : Nat → (Nat → Bool) → Nat
+  | 0,_ => 0
+  | n+1,f => tally n f + (if f n then 1 else 0)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool.
+Require Import RunNames Isolated.
+
+Definition someN (p : nat -> Prop) := exists i,p i.
+Definition quotient (a b : nat) := a/b.
+Definition residue (a b : nat) := a mod b.
+Fixpoint reach (n : nat) (f : nat -> bool) : bool :=
+  match n with 0 => false | S k => reach k f || f k end.
+Fixpoint tally (n : nat) (f : nat -> bool) : nat :=
+  match n with 0 => 0 | S k => tally k f + (if f k then 1 else 0) end.

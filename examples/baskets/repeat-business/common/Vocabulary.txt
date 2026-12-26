@@ -1,0 +1,37 @@
+[Lean]
+import Partner
+
+/-! A fixed exceptional receipt and a private clockwise or counterclockwise
+    choice per shipment. Only the linked labels at watched times survive. -/
+namespace Dispatch
+open RunNames Retired Keep Roof Fingerprint Partner
+
+abbrev Scope := Nat → Seen → Prop
+def allScope (p : Scope → Prop) := ∀ d,p d
+def allOn : Seen := fun _ => true
+def patch (s : Seen) (k : Nat) (b : Bool) : Seen := fun i => if i=k then b else s i
+def follows : Nat → Seen → Seen → Bool → Bool
+  | 0,_,_,_ => true
+  | k+1,w,s,b => follows k w s b && (!w k || decide (s k = b))
+def ways : Nat → (Seen → Bool) → Nat
+  | 0,f => mark (f empty)
+  | k+1,f => ways k (fun s => f (patch s k true)) + ways k (fun s => f (patch s k false))
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Retired CompleteTable Keep Roof Fingerprint Partner.
+
+Definition Scope := nat -> Seen -> Prop.
+Definition allScope (p : Scope -> Prop) := forall d,p d.
+Definition allOn : Seen := fun _ => true.
+Definition patch (s : Seen) (k : nat) (b : bool) : Seen :=
+  fun i => if Nat.eq_dec i k then b else s i.
+Fixpoint follows (n : nat) (w s : Seen) (b : bool) : bool :=
+  match n with
+  | 0 => true
+  | S k => andb (follows k w s b) (if w k then Bool.eqb (s k) b else true)
+  end.
+Fixpoint ways (n : nat) (f : Seen -> bool) : nat :=
+  match n with
+  | 0 => mark (f empty)
+  | S k => ways k (fun s => f (patch s k true)) + ways k (fun s => f (patch s k false))
+  end.

@@ -1,0 +1,27 @@
+[Lean]
+import Fingerprint
+
+/-! A sender knows the exceptional index. The courier observes exactly
+    the labels of the rows in the packet and the public selector. -/
+namespace Partner
+open RunNames Retired CompleteTable Keep Roof Fingerprint
+
+abbrev Plan := Nat → Nat → Bool
+def allPlan (p : Plan → Prop) := ∀ m,p m
+def somePlan (p : Plan → Prop) := ∃ m,p m
+def testLT (i j : Nat) := decide (i < j)
+def parity (i : Nat) := i % 2
+def total : Nat → (Nat → Nat) → Nat
+  | 0,_ => 0
+  | n+1,f => total n f + f n
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Retired CompleteTable Keep Roof Fingerprint.
+
+Definition Plan := nat -> nat -> bool.
+Definition allPlan (p : Plan -> Prop) := forall m,p m.
+Definition somePlan (p : Plan -> Prop) := exists m,p m.
+Definition testLT (i j : nat) := i <? j.
+Definition parity (i : nat) := i mod 2.
+Fixpoint total (n : nat) (f : nat -> nat) : nat :=
+  match n with 0 => 0 | S k => total k f + f k end.

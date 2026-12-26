@@ -1,0 +1,35 @@
+@@ Within
+fun k r xs => both (eqN (size xs) (successor k)) (leN (total xs) r)
+@@ Full
+fun k r xs => both (eqN (size xs) (successor k)) (eqN (total xs) r)
+@@ Works
+fun k r m table pick => both (allN (fun i => implies (ltN i m) (Within k r (table i))))
+  (allRow (fun xs => implies (Within k r xs)
+    (both (ltN (pick xs) m) (below xs (table (pick xs))))))
+@@ Possible
+fun k r m => someBook (fun table => someSelector (fun pick => Works k r m table pick))
+@@ ExtendLaw
+allN (fun k => allN (fun r => allRow (fun xs => implies (Within k r xs)
+  (both (Full k r (fill r xs)) (below xs (fill r xs))))))
+@@ TightLaw
+allN (fun k => allN (fun r => allRow (fun xs => allRow (fun ys =>
+  implies (Full k r xs) (implies (Within k r ys) (implies (below xs ys) (eqR xs ys)))))))
+@@ DecodeLaw
+allN (fun k => allN (fun r => allN (fun i => implies (ltN i (ways k r))
+  (both (Full k r (grant k r i)) (eqN (rankOf k r (grant k r i)) i)))))
+@@ EncodeLaw
+allN (fun k => allN (fun r => allRow (fun xs => implies (Full k r xs)
+  (both (ltN (rankOf k r xs) (ways k r)) (eqR (grant k r (rankOf k r xs)) xs)))))
+@@ BuildLaw
+allN (fun k => allN (fun r => Works k r (ways k r) (grant k r)
+  (fun xs => rankOf k r (fill r xs))))
+@@ PriceLaw
+allN (fun k => allN (fun r => allN (fun m => implies (Possible k r m) (leN (ways k r) m))))
+@@ ExactLaw
+allN (fun k => allN (fun r => allN (fun m => iffP (Possible k r m) (leN (ways k r) m))))
+@@ FixedLaw
+allN (fun k => allN (fun r => iffP (Possible k r one)
+  (oneSide (eqN k zero) (eqN r zero))))
+@@ DeskLaw
+both (eqN (ways three nine) price)
+  (both (Possible three nine (power eight)) (deny (Possible three nine (power seven))))

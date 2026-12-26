@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you leave out just one? · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.board{padding:22px 24px 18px;gap:12px}.panel{gap:13px}.board small{font-size:11px}
+#graph{width:100%;height:auto;max-height:360px;display:block}
+#graph .side{stroke:#73989e;stroke-width:2.4;fill:none}
+#graph .side.hot{stroke:#ecc269}
+#graph text{text-anchor:middle;font-family:var(--ui);fill:white;font-size:13px}
+#graph .id{fill:#f4db9d;font:600 14px Consolas,monospace}
+#graph .digit{font:27px Georgia;fill:#102d39}
+#graph .sub{font-size:12px;fill:#cde1e1}
+#graph .node{stroke:#99bab3;fill:#224754;stroke-width:1.5px}
+#graph .hl{fill:#f6d891;stroke:#f9e4b4}
+#graph .cl{fill:#9ad9c3;stroke:#cbece1}
+#graph .e{fill:#1b3d48;stroke:#769ca0}
+#graph .v{font:22px Georgia;fill:white}
+#graph .sign{font:italic 22px Georgia;fill:#ffe0aa}
+#graph .how{font-size:13px;fill:#b4cfd1}
+#certificate{display:flex;flex-wrap:wrap;gap:6px;min-height:42px}.board button{border-color:#58767c;min-width:42px;min-height:42px;background:#244856;color:#f7f8ef;border-radius:7px;padding:9px;font-size:14px}.board button[aria-pressed=true]{color:#122c39;background:#f5d28b;border-color:#fcdfb1}.board button:hover{border-color:#fff}
+#edges{font-size:14px;color:#d7e6e4;min-height:43px}
+#howmany{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#howmany div{background:#f4efe4;border-radius:9px;padding:13px;text-align:center}
+#howmany strong{font:34px var(--serif);display:block;color:#184e3e}
+#howmany span{font-size:13px;color:#39525b}
+#howmany div:first-child{background:#daece2}
+#ceiling{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+#ceiling span{flex:1;min-width:40px;color:#4f625f;text-align:center;background:#edf2ee;padding:8px 5px;border:1px solid #d3ddda;border-radius:7px;font-size:14px}
+#ceiling span.out{color:var(--rust);background:repeating-linear-gradient(135deg,#feede0,#feede0 5px,#fbe2cf 5px,#fbe2cf 7px);border-color:#f3ccb0;text-decoration:line-through}#ceiling span.on{background:#235e4c;color:white}
+#ceiling small{display:block;font-size:9px;text-transform:none;color:inherit;letter-spacing:0}
+#peakText{font-size:14px;color:var(--muted)}
+label.range{display:flex;gap:14px;align-items:center;font-size:15px;font-weight:600}
+input[type=range]{min-width:0;flex:1;accent-color:var(--pine)}
+output{font:26px var(--serif);color:var(--pine)}
+.room{background:#fffef9;border:1px solid var(--line);border-radius:14px;margin-top:22px}
+#cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px;margin:16px 0}
+#cells button{font-size:13px;min-height:48px;padding:6px}
+#cells button b{font:20px/1.1 Georgia;display:block}
+#cells button span{font-size:11px;font-weight:400}
+#cells .muted{background:#dfebe6;color:#23473c;border-color:#97b5a4}
+#cells .pivot{box-shadow:inset 0 0 0 2px #ba8a37}
+#cells .source{background:#145645;color:white}
+#cells .root{color:#4d6070;background:#e5e8e8}
+#selection{border-radius:7px;background:#f1ecde;padding:14px 16px;max-width:none}
+.panel .group button{padding:9px 5px}
+@media(max-width:980px){.board{padding:17px}#howmany div{padding:10px 5px}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:500px){.board{padding:13px 9px}.board .row{gap:4px}.board .minor{font-size:12px}.board small{font-size:10px}#howmany span{font-size:11px}#howmany strong{font-size:28px}.panel .group button{font-size:12px}#edges{font-size:13px}#ceiling span{min-width:29px;font-size:12px;padding:6px 1px}#cells{gap:6px;grid-template-columns:repeat(5,minmax(43px,1fr))}#result h2{font-size:26px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="head"><div><small>Policy handoff &nbsp; / &nbsp; The retention gap</small>
+<h1>Can you leave out <i>just one?</i></h1>
+<p>Five receipts give 31 nonempty views. A reader may need all 31 rows to reconstruct a rule. But if even one can be inferred, at most 27 are needed. Follow the square that forces the gap.</p></div><button id="reset">Reset example</button></div>
+<section class="grid">
+<div class="board">
+<div class="row"><small id="label">One square</small><span class="minor">Height = A’s grant − B’s grant</span></div>
+<svg id="graph" role="img" aria-label="Neighborhood of a receipt view" viewBox="0 0 460 314"></svg>
+<p id="edges"></p>
+<small id="pickTitle">See the other forced corners</small>
+<div id="certificate"></div>
+</div>
+<div class="panel">
+<label class="range">Receipts<input type="range" id="n" min="2" max="7" value="5"><output id="value" for="n"></output></label>
+<div class="group"><button data-mode="all">All essential</button><button data-mode="one">One change</button><button data-mode="other">Named owners</button></div>
+<div id="howmany"><div><strong id="need"></strong><span>Must send</span></div><div><strong id="omit"></strong><span>Can infer</span></div><div><strong id="total"></strong><span>Nonempty rows</span></div></div>
+<div id="result" role="status"><small id="status"></small><h2 id="title"></h2><p id="reason"></p></div>
+<small>Top of the range</small>
+<div id="ceiling"></div><p id="peakText"></p>
+</div></section>
+<section class="room">
+<small>Choose a view</small><h2>Which rows explain the gap?</h2>
+<p>Each number is a receipt mask. Choose a row to see what neighboring grants allow. Green rows can be reconstructed. The empty view always pays zero and is excluded from the handoff cost.</p>
+<div id="cells"></div><p id="selection"></p>
+</section>
+<details><summary>What makes a row essential?</summary><div class="inside">
+<div><h3>Try a one-unit edit</h3><p>As receipts arrive one at a time, height changes by exactly one. If all neighbors are lower, move this corner down by two in height. That transfers one unit from A to B. If all are higher, reverse it. Every other row can remain unchanged. A reader needs this entry to decide which version was intended.</p></div>
+<div><h3>Try two different directions</h3><p>A higher and a lower neighbor leave only one possible height. The opposite corner of their square touches them both and is forced to the same height. Each distinct choice of an up and a down edge produces another such corner. At most one is the empty view.</p></div>
+<div><h3>Why all the others suffice</h3><p>The earlier reconstruction theorem rules out coordinated rewrites too. Any alternative valid table must differ at a row that could have changed on its own. This counts numerical observations under one known rule system. Keep the original evidence of authorization.</p></div>
+<div><h3>What “one change” means</h3><p>Start with A receiving half the number of receipts, rounded down. Raise A’s grant by one only for the view consisting of receipt 1 alone. Exactly its neighbors become inferable. In the named-owner example, receipt 1 belongs to A and all others to B.</p></div>
+</div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),say=(q,t)=>$(q).textContent=t;
+let n=5,mode='one',x=3,pos=0;
+const bits=v=>v.toString(2).padStart(n,'0');
+const size=v=>[...bits(v)].filter(u=>u==='1').length;
+const a=v=>mode==='other'?v&1:Math.floor(size(v)/2)+Number(mode==='one'&&v===1);
+const h=v=>2*a(v)-size(v);
+const dirs=v=>Array.from({length:n},(_,j)=>j).reduce((d,i)=>{
+  d[h(v^(1<<i))>h(v)?0:1].push(i);return d
+},[[],[]]);
+const spare=v=>v===0||dirs(v).every(g=>g.length>0);
+const receipt=v=>v?(size(v)===1?'receipt ':'receipts ')+Array.from({length:n},(_,i)=>i+1).filter(j=>v&1<<(j-1)).join(', '):'the empty view';
+function box(px,py,v,cls,label){
+ const sign=h(v)>0?'+'+h(v):h(v),tone=cls==='e'?'v':'digit';
+ return '<g transform="translate('+px+' '+py+')"><text class="id" y="-33">'+label+'</text><rect class="node '+cls+'" x="-55" y="-24" width="110" height="53" rx="11"/><text class="'+tone+'" y="11">'+sign+'</text><text class="sub" y="48">'+bits(v)+' · #'+v+'</text></g>';
+}
+function render(){
+ const rows=Array.from({length:2**n},(_,k)=>k),inferred=rows.filter(spare),needed=rows.length-inferred.length,maximum=rows.length-1,runner=rows.length-n;
+ const [ups,downs]=dirs(x),corners=ups.flatMap(u=>downs.map(d=>[u,d,x^(1<<u)^(1<<d)]));
+ let graph=$('#graph'),choices=[],partner=-1;
+ if(corners.length){
+   const [i,j,y]=corners[pos%corners.length],up=x^(1<<i),down=x^(1<<j);partner=y;
+   graph.innerHTML='<path class="side hot" d="M77 158 230 49 383 158 230 260Z"/>'+
+     box(230,49,up,'hl','Higher')+box(230,260,down,'cl','Lower')+
+     box(77,158,x,'e','View')+box(383,158,y,'e','Opposite');
+   graph.setAttribute('aria-label','Views '+x+' and '+y+' both have height '+h(x)+' forced by neighbors '+up+' and '+down+'.');
+   say('#label','A forced square · '+(pos+1)+' of '+corners.length);
+   say('#edges','Adding or removing receipt '+(i+1)+' goes up. Receipt '+(j+1)+' goes down. Views '+x+' and '+y+' must both have height '+h(x)+'.');
+   say('#pickTitle','Pick the opposite corner');
+   choices=corners.map(([u,d,v],i)=>'<button data-at="'+i+'" aria-label="Show opposite view '+v+'" aria-pressed="'+(v===y)+'">#'+v+'</button>');
+ }else{
+   const around=rows.filter(v=>size(v^x)===1);
+   graph.innerHTML=around.map((v,i)=>'<path class="side" d="M230 64L'+((i+0.5)*460/n)+' 213"/>').join('')+box(230,64,x,'hl','View')+
+    around.map((v,i)=>'<g transform="translate('+((i+0.5)*460/n)+' 213)"><circle r="26" class="node cl"/><text class="digit" y="9">'+h(v)+'</text><text class="id" y="51">#'+v+'</text></g>').join('');
+   graph.setAttribute('aria-label','All neighbors of '+x+' have height '+h(around[0])+'.');
+   say('#label',x?'All neighbors agree':'The pinned origin');
+   say('#edges',x?'Every neighbor has height '+h(around[0])+'. A one-unit change in A’s grant would give this row height '+(2*h(around[0])-h(x))+' without changing any neighbor.':'The empty view is fixed by the model. There is nothing to divide between the offices yet.');
+   say('#pickTitle','Move to a neighbor');
+   choices=around.map(v=>'<button data-go="'+v+'">#'+v+'</button>');
+ }
+ $('#certificate').innerHTML=choices.join('');
+ say('#value',n);$('#n').value=n;
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+ say('#need',needed);say('#omit',maximum-needed);say('#total',maximum);
+ const ceiling=mode==='all';
+ say('#status',ceiling?'Ceiling attained':mode==='one'?'Second highest attained':'A fixed owner per unit');
+ say('#title',ceiling?'All '+maximum+' rows are essential':needed+' rows suffice');
+ say('#reason',ceiling?'The two alternating heights leave every nonempty view independently editable. Withhold any one and a different policy fits.':
+    mode==='one'?'Only the grant at receipt 1 alone differs from the ceiling example. Its '+n+' neighbors are forced. One of those is the empty row.':
+    'Only the two extreme views are essential here. Every receipt except 1 belongs to B. Once the two extremal grants are known, all intermediate grants follow.');
+ $('#ceiling').innerHTML=Array.from({length:n},(_,k)=>'<span class="'+(k>0&&k<n-1?'out':runner+k===needed?'on':'')+'">'+(runner+k)+'<small>'+(k===0?'2nd':k===n-1?'max':'gap')+'</small></span>').join('');
+ say('#peakText',n===2?'At two receipts the top counts are consecutive.':maximum+' or at most '+runner+'. No valid policy has any crossed-out minimum.');
+ $('#cells').innerHTML=rows.map(i=>'<button class="'+(i===x?'source':i===0?'root':spare(i)?'muted':'')+(i===partner?' pivot':'')+'" data-id="'+i+'" aria-pressed="'+(i===x)+'" aria-label="View '+i+', '+receipt(i)+'"><b>'+i+'</b><span>'+(i===0?'Root':spare(i)?'Infer':'Keep')+'</span></button>').join('');
+ say('#selection','View '+x+' · '+receipt(x)+' · A gets '+a(x)+', B gets '+(size(x)-a(x))+'. '+ups.length+' uphill and '+downs.length+' downhill edges. '+(corners.length?'The selected view and '+corners.length+' different opposite corners are forced.':x?'A grant change here is possible in isolation.':'The root is fixed.'));
+}
+function select(v){x=v;pos=0;render()}
+$('#certificate').onclick=e=>{let c=e.target.dataset;if(c.at!==undefined){pos=+c.at;render();$('[data-at="'+pos+'"]').focus({preventScroll:true})}else if(c.go!==undefined)select(+c.go)};
+$('#cells').onclick=e=>{let b=e.target.closest('[data-id]');if(b){select(+b.dataset.id);$('[data-id="'+x+'"]').focus({preventScroll:true})}};
+function base(){select(mode==='other'?1<<(n-1):3)}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;base()});
+$('#n').oninput=e=>{n=+e.target.value;base()};$('#reset').onclick=()=>{mode='one';n=5;base()};render()
+</script></body></html>

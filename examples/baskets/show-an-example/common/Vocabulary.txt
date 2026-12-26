@@ -1,0 +1,26 @@
+[Lean]
+import RunNames
+
+/-! A public witness is guaranteed to be another admissible case.
+    Count possibilities only. No assumptions on probabilities. -/
+namespace ShowAnother
+open RunNames
+
+abbrev Rule := Bool → Nat → Nat
+def someRule (p : Rule → Prop) := ∃ f, p f
+def someBit (p : Bool → Prop) := ∃ b, p b
+def less (i j : Nat) := decide (i<j)
+def eight := 8
+def sixteen := 16
+def skip (k i : Nat) := if i<k then i else i+1
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames.
+
+Definition Rule := bool -> nat -> nat.
+Definition someRule (p : Rule -> Prop) := exists f, p f.
+Definition someBit (p : bool -> Prop) := exists b, p b.
+Definition less (i j : nat) := Nat.ltb i j.
+Definition eight := 8.
+Definition sixteen := 16.
+Definition skip (k i : nat) := if Nat.ltb i k then i else S i.

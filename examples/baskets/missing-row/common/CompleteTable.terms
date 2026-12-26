@@ -1,0 +1,48 @@
+@@ Directed
+fun n a => allSeen (fun x => allSeen (fun y => leN (a x) (addN (a y) (gap n x y))))
+@@ Below
+fun n l x u => allSeen (fun y => allN (fun v =>
+  implies (has l y v) (leN v (addN u (gap n y x)))))
+@@ Above
+fun n l x u => both (leN u (count n x)) (allSeen (fun y => allN (fun v =>
+  implies (has l y v) (leN u (addN v (gap n x y))))))
+@@ Consistent
+fun n l => allSeen (fun x => allN (fun u => implies (has l x u) (Above n l x u)))
+@@ FitsTable
+fun l a => allSeen (fun x => allN (fun u => implies (has l x u) (eqN (a x) u)))
+@@ Completion
+fun n l a => both (FitsTable l a) (someRule (fun b => Ready n a b))
+@@ Extends
+fun n l => someRule (fun a => Completion n l a)
+@@ TriangleLaw
+allN (fun n => allSeen (fun x => allSeen (fun y => allSeen (fun z =>
+  leN (gap n x z) (addN (gap n x y) (gap n y z))))))
+@@ RuleLaw
+allN (fun n => allRule (fun a => iffP (someRule (fun b => Ready n a b))
+  (both (eqN (a empty) zero) (Directed n a))))
+@@ FenceLaw
+allN (fun n => allLedger (fun l => allSeen (fun x => allN (fun u =>
+  both (iffP (leN (lower n l x) u) (Below n l x u))
+       (iffP (leN u (upper n l x)) (Above n l x u))))))
+@@ EnvelopeLaw
+allN (fun n => allLedger (fun l => implies (Consistent n l)
+  (both (Completion n l (lower n l)) (Completion n l (upper n l)))))
+@@ ExactLaw
+allN (fun n => allLedger (fun l => iffP (Extends n l) (Consistent n l)))
+@@ RowLaw
+allN (fun n => allLedger (fun l => allSeen (fun x => allN (fun u =>
+  iffP (Extends n (post x u l)) (both (Extends n l)
+    (both (leN (lower n l x) u) (leN u (upper n l x))))))))
+@@ ForcedLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun x => iffP (eqN (lower n l x) (upper n l x))
+    (allRule (fun a => allRule (fun b =>
+      implies (Completion n l a) (implies (Completion n l b) (eqN (a x) (b x))))))))))
+@@ LeftView
+firstTwo
+@@ RightView
+Join (singleton one) (singleton two)
+@@ PairLaw
+both (Extends three (post LeftView two noRows))
+  (both (Extends three (post RightView zero noRows))
+    (deny (Extends three (post LeftView two (post RightView zero noRows)))))

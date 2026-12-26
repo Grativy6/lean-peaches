@@ -1,0 +1,57 @@
+[Lean]
+import RunNames
+
+/-! Snapshots of a two-use register. Each stored bit may be old or new.
+    Only the three valid cell codes are inputs to the lamp test. -/
+namespace Lamp
+open RunNames
+
+inductive Stage where
+  | fresh | once | spent
+open Stage
+abbrev Tape := List Stage
+abbrev Rule := Tape → Bool
+def allTape (p : Tape → Prop) := ∀ xs, p xs
+def allStage (p : Stage → Prop) := ∀ x, p x
+def allRule (p : Rule → Prop) := ∀ code, p code
+def either (p q : Prop) := p ∨ q
+def eqS (x y : Stage) := x = y
+def size (xs : Tape) := xs.length
+def zeros (n : Nat) := List.replicate n fresh
+def atCell (p : Tape) (x : Stage) (s : Tape) : Tape := p ++ x :: s
+def pairOf (x : Stage) : Tape := [x,x]
+def flipB (x y : Bool) := x ^^ y
+def oldBit : Stage → Bool
+  | once => true
+  | _ => false
+def spentBit : Stage → Bool
+  | spent => true
+  | _ => false
+def foldBits (f : Stage → Bool) : Rule
+  | [] => false
+  | x::xs => flipB (f x) (foldBits f xs)
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import RunNames.
+Import ListNotations.
+
+Inductive Stage := fresh | once | spent.
+Definition Tape := list Stage.
+Definition Rule := Tape -> bool.
+Definition allTape (p : Tape -> Prop) := forall xs, p xs.
+Definition allStage (p : Stage -> Prop) := forall x, p x.
+Definition allRule (p : Rule -> Prop) := forall code, p code.
+Definition either (p q : Prop) := p \/ q.
+Definition eqS (x y : Stage) := x = y.
+Definition size (xs : Tape) := length xs.
+Definition zeros (n : nat) := repeat fresh n.
+Definition atCell (p : Tape) (x : Stage) (s : Tape) := p ++ x :: s.
+Definition pairOf (x : Stage) : Tape := [x;x].
+Definition flipB (x y : bool) := xorb x y.
+Definition oldBit (x : Stage) := match x with once => true | _ => false end.
+Definition spentBit (x : Stage) := match x with spent => true | _ => false end.
+Fixpoint foldBits (f : Stage -> bool) (xs : Tape) : bool :=
+  match xs with
+  | [] => false
+  | x::ys => flipB (f x) (foldBits f ys)
+  end.

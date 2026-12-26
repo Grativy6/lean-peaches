@@ -1,0 +1,39 @@
+@@ Readable
+fun t code => allShop (fun x => allN (fun k => implies (eqB (lookup k (t x)) lit)
+  (matchOnly t code k (code x) x)))
+@@ Separates
+fun t code => allShop (fun x => allShop (fun y =>
+  implies (eqB (intersects (t x) (t y)) lit)
+    (implies (eqN (code x) (code y)) (eqShop x y))))
+@@ Budget
+fun slots code => allShop (fun x => ltN (code x) slots)
+@@ FitsBook
+fun slots => someMark (fun code => both (Budget slots code) (Readable catalog code))
+@@ ReadLaw
+allBook (fun t => allMark (fun code => iffP (Readable t code) (Separates t code)))
+@@ ColorLaw
+both (Budget three palette) (Readable catalog palette)
+@@ PriceLaw
+allN (fun slots => iffP (FitsBook slots) (leN three slots))
+@@ BitsLaw
+both (FitsBook (power two)) (deny (FitsBook (power one)))
+@@ Owner
+fun n i j x => both (ltN i j) (both (ltN j n) (either (eqN x i) (eqN x j)))
+@@ Consistent
+fun n tag => allN (fun i => allN (fun j => allN (fun x => allN (fun y =>
+  implies (Owner n i j x) (implies (Owner n i j y)
+    (implies (eqN (tag x) (tag y)) (eqN x y)))))))
+@@ EdgeLaw
+allN (fun n => allMap (fun code => iffP (Consistent n code) (Separate n code)))
+@@ LocalCode
+fun i x => sameN x i
+@@ LocalLaw
+allN (fun n => allN (fun i => allN (fun j => allN (fun x => allN (fun y =>
+  implies (Owner n i j x) (implies (Owner n i j y)
+    (implies (eqB (LocalCode i x) (LocalCode i y)) (eqN x y))))))))
+@@ NecessityLaw
+allN (fun n => allN (fun i => allN (fun j => implies (ltN i j) (implies (ltN j n)
+  (both (both (Owner n i j i) (Owner n i j j)) (neN i j))))))
+@@ GlobalLaw
+allN (fun n => allN (fun slots =>
+  iffP (someMap (fun code => both (Fits n slots code) (Consistent n code))) (leN n slots)))

@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of changing hands · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.board{gap:16px}
+.sheet{display:grid;grid-template-columns:minmax(83px,1.8fr) repeat(4,minmax(28px,1fr)) minmax(44px,1.2fr);gap:6px;align-items:stretch}
+.sheet .title{display:grid;place-items:center;font-size:13px;color:#c4d9d9}
+.sheet .title:first-child{justify-content:left}
+.sheet b,.sheet span{display:grid;place-items:center;min-height:52px;background:#214551;border-radius:6px;font:24px var(--serif)}
+.sheet b{color:#f5d899;background:#0b212e}.sheet .name{font:600 14px var(--ui);justify-content:left;background:none;color:#f4f5ef}
+.sheet .good{background:#275848}.sheet .floor{background:#dbc28a;color:#263746}
+.sheet .bad{background:#983e29;color:white}
+.sheet .paid{color:#dee8e8;background:#172e39;border:1px dashed #608284}
+.lit{color:#efce89}
+.delta{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:8px;border-top:1px solid #365667;border-bottom:1px solid #365667;padding:17px 0}
+.delta div{background:#0f2330;padding:12px;text-align:center;border-radius:8px}
+.delta span{text-align:center;font:30px Georgia}
+.delta b{font:37px Georgia;display:block;color:#f3d48c}.delta p{font-size:13px}
+.panel{gap:14px}.panel label{display:grid;grid-template-columns:87px 1fr 36px;align-items:center;gap:12px;font:600 15px var(--ui)}
+.panel output{font:24px Georgia;color:var(--pine);text-align:right}
+input{accent-color:var(--pine);min-width:0;width:100%}
+#receivers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#receivers button{padding:10px 6px;font-size:13px}
+#receivers b{font:24px Georgia;display:block;padding:3px 0}#receivers span{font-size:12px}
+.panel .group button{font-size:13px;padding:9px 7px}
+.room{margin-top:20px;border-radius:16px;background:#fffefa;border:1px solid var(--line)}
+.spending{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px auto}
+.spending label{display:grid;gap:8px;background:#f0ede3;border:1px solid #e2dac9;border-radius:8px;padding:13px;font-size:14px;font-weight:600}
+.spending label.stop{background:#f6dac7;color:#8b3928}.spending span{display:flex;justify-content:space-between}
+#spent{padding:13px 16px;background:#dcece3;color:#1e503f;border-radius:7px;max-width:none}
+#spent.fail{background:#f6dac7;color:#81341d}
+#phase{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#phase div{padding:14px;border-radius:8px;background:#214551}#phase p{font-size:14px;color:#d6e4de;margin-top:5px}
+@media(max-width:980px){.board{padding:17px}.sheet{gap:4px}.sheet .name{font-size:13px}}
+@media(max-width:865px){.grid{grid-template-columns:1fr}.spending{grid-template-columns:1fr 1fr}}
+@media(max-width:510px){.sheet{grid-template-columns:68px repeat(4,minmax(22px,1fr)) 38px}.sheet b,.sheet span{font-size:19px;min-height:38px}.sheet .name{font-size:11px}.board{padding:15px 12px}.delta{gap:4px;grid-template-columns:1fr 16px 1fr}.delta div{padding:8px}.delta span,.delta b{font-size:24px}
+#phase div{padding:10px}.delta p,#phase p{font-size:12px}.panel label{font-size:13px;grid-template-columns:70px 1fr 33px}.panel .group button{font-size:12px;padding:7px 3px}.spending label{padding:9px}}
+
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="head"><div><small>Four offices &nbsp; / &nbsp; A change of plan</small><h1>The cost of <i>changing hands.</i></h1>
+<p>Nine service checks. Two plans that each respect the limit. When A gets the new plan before C retires the old one, the same check can be promised twice.</p></div><button id="reset">Plan 17 → 70</button></div>
+<section class="grid">
+<div class="board">
+<div class="row"><small>Allowance by office</small><span class="minor">Absolute limits · nine total</span></div>
+<div class="sheet" id="table"></div>
+<div class="delta"><div><b id="over"></b><p>Worst direct excess</p></div><span>=</span><div><b id="cost"></b><p>Smallest safe hold</p></div></div>
+<div id="phase"><div><small>1 &nbsp; Reduce</small><p id="retire"></p></div><div><small>2 &nbsp; Increase</small><p id="release"></p></div></div>
+<p class="minor">The interim row uses the smaller allowance at each desk. Confirm the necessary reductions before any increase. This assumes prior spending fits that row.</p></div>
+<div class="panel">
+<label>Old plan<input type="range" id="old" min="0" max="219" value="17"><output id="oi" for="old"></output></label>
+<label>New plan<input type="range" id="target" min="0" max="219" value="70"><output id="ti" for="target"></output></label>
+<div class="group"><button data-demo="0">One moves</button><button data-demo="1">All nine move</button><button data-demo="2">No change</button></div>
+<small>Direct rollout · switch one desk at a time</small>
+<div id="receivers"></div>
+<div class="group"><button id="first">All old</button><button id="peak">Show worst mix</button><button id="last">All new</button></div>
+<div id="result" role="status"><small id="state"></small><h2 id="answer"></h2><p id="why"></p></div>
+</div></section>
+<section class="room">
+<small>Now include the history</small><h2>What if a check was already used?</h2>
+<p>These counters record use before the change. A plan number never resets them. Move one above its new allowance to test the limit. Selecting another plan resets this fictional example.</p>
+<div id="paid" class="spending"></div>
+<p id="spent" role="status"></p>
+<div class="tools"><button id="all">Spend all old rights</button><button id="max">Largest amount that still fits</button><button id="none">No prior use</button></div>
+</section>
+<details><summary>Why the two amounts match</summary><div class="inside">
+<div><h3>The greatest mixed row</h3><p>Take the larger old or new grant at every office. This is a possible snapshot if each switch is independent. The increase above nine equals the total moved to receiving desks.</p></div>
+<div><h3>The best interim row</h3><p>A bridge that increases any grant above the old plan can exceed nine before the reductions arrive. Reverse the same argument from the new plan. The interim allowances must each be at most both endpoints. Taking exactly the smaller amounts leaves the most usable capacity.</p></div>
+</div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),say=(q,t)=>$(q).textContent=t;
+const desks=[...'ABCD'],plans=[];
+for(let a=0;a<=9;a++)for(let b=0;b<=9-a;b++)for(let c=0;c<=9-a-b;c++)plans.push([a,b,c,9-a-b-c]);
+let from=17,to=70,bits=1,used=[0,0,0,0];
+const total=r=>r.reduce((a,b)=>a+b,0),mix=(x,y,m)=>x.map((a,j)=>(m>>j)&1?y[j]:a);
+const peak=(x,y)=>x.reduce((m,a,i)=>m+(a<y[i]?1<<i:0),0);
+$('#paid').innerHTML=desks.map((l,i)=>'<label><span>'+l+' <output id="u'+i+'" for="p'+i+'"></output></span><input id="p'+i+'" type="range" min="0" value="0"></label>').join('');
+function draw(){
+ const x=plans[from],y=plans[to],z=mix(x,y,bits),top=mix(x,y,peak(x,y)),low=mix(y,x,peak(x,y)),change=total(top)-9;
+ const count=total(z),bad=count>9;
+ say('#oi',from);say('#ti',to);$('#old').value=from;$('#target').value=to;
+ const table=[['Old',x],['New',y],['Direct mix',z],['Interim',low],['Spent',used]];
+ $('#table').innerHTML=['Plan',...desks,'Total'].map(t=>'<div class="title">'+t+'</div>').join('')+table.map(([name,xs],r)=>{
+   let style=['','','good','floor','paid'][r];
+   return '<span class="name">'+name+'</span>'+xs.map((v,i)=>'<span class="'+(r===4&&v>low[i]?'bad':style)+'">'+v+'</span>').join('')+'<b class="'+(r===2&&bad?'bad':'')+'">'+total(xs)+'</b>'
+ }).join('');
+ say('#over',change);say('#cost',9-total(low));
+ const sides=(x,y)=>desks.flatMap((d,i)=>x[i]>y[i]?[d+' by '+(x[i]-y[i])]:[]).join(', ');
+ say('#retire',change?'Lower '+sides(x,y)+'. Wait for confirmation.':'Nothing to lower.');
+ say('#release',change?'Then raise '+sides(y,x)+'.':'Nothing to raise.');
+ $('#receivers').innerHTML=desks.map((d,i)=>'<button data-i="'+i+'" aria-label="Switch office '+d+'" aria-pressed="'+!!(bits&1<<i)+'">'+d+'<b>'+z[i]+'</b><span>'+(bits&1<<i?'New':'Old')+'</span></button>').join('');
+ let unsafe=0;for(let j=0;j<16;j++)unsafe+=Number(total(mix(x,y,j))>9);
+ say('#state',unsafe+' of 16 version selections can exceed nine');
+ say('#answer',bad?count+' possible · '+(count-9)+' over':count+' in this mix');
+ say('#why',bad?'Both approved plans add to nine. The offices have applied different versions. A check can be promised twice.':change?'These nominal quotas fit. A different order could exceed nine. Check prior spending below.':'All offices keep the same allowances under every combination.');
+ $('#result').className=bad?'warn':'';
+ used.forEach((v,i)=>{
+   const w=$('#p'+i);w.max=x[i];w.value=v;w.disabled=x[i]===0;w.parentNode.classList.toggle('stop',v>y[i]);
+   say('#u'+i,v+' of '+x[i])
+ });
+ const blocked=desks.filter((d,i)=>used[i]>y[i]),least=total(y.map((v,i)=>Math.max(v,used[i])));
+ $('#spent').className=blocked.length?'fail':'';
+ say('#spent',blocked.length?'No compatible interim plan. Spending at '+blocked.join(', ')+' already exceeds the new allowance. Honoring the remaining new promises would require '+least+' units.':'Spent counts fit both plans. The largest interim allocation has '+(total(low)-total(used))+' unspent rights. Recheck actual spending when the reductions take effect.');
+}
+function change(i,j){from=i;to=j;bits=peak(plans[i],plans[j]);used=[0,0,0,0];draw()}
+$('#old').oninput=e=>change(+e.target.value,to);$('#target').oninput=e=>change(from,+e.target.value);
+$('#reset').onclick=()=>change(17,70);
+for(let button of document.querySelectorAll('[data-demo]'))button.onclick=()=>change(...[[17,70],[0,219],[17,17]][Number(button.dataset.demo)]);
+$('#receivers').onclick=e=>{let u=e.target.closest('[data-i]');if(u){bits^=1<<Number(u.dataset.i);draw();$('[data-i="'+u.dataset.i+'"]').focus({preventScroll:true})}};
+$('#peak').onclick=()=>{bits=peak(plans[from],plans[to]);draw()};$('#first').onclick=()=>{bits=0;draw()};$('#last').onclick=()=>{bits=15;draw()};
+for(let j=0;j<4;j++)$('#p'+j).oninput=e=>{used[j]=Number(e.target.value);draw()};
+$('#all').onclick=()=>{used=plans[from].slice();draw()};
+$('#max').onclick=()=>{used=plans[from].map((x,i)=>Math.min(x,plans[to][i]));draw()};
+$('#none').onclick=()=>{used=used.map(()=>0);draw()};draw();
+</script></body></html>
