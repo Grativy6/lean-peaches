@@ -1,0 +1,84 @@
+[Lean]
+import Overlap
+
+/-! Count distinct input pairs on a single clean transcript. The witness
+    functions return canonical n-bit supplier and buyer selections. -/
+namespace ThirdChoice
+open Printer RunNames Overlap Overlap.Plan
+
+abbrev Sheet := Nat → Nat → Nat
+def allSheet (p : Sheet → Prop) := ∀ r, p r
+def someSheet (p : Sheet → Prop) := ∃ r, p r
+def timesN (i j : Nat) := i*j
+def trits (n : Nat) := 3^n
+def encode : Nat → Profile → Profile → Nat
+  | 0, _, _ => 0
+  | n+1, a, b => 3 * encode n a b + asN (a n) + 2 * asN (b n)
+def nodeA (mask : Nat) (l r : Plan) :=
+  askA (fun x => !(digit mask (pack 3 x))) (fun b => if b then r else l)
+def nodeB (mask : Nat) (l r : Plan) :=
+  askB (fun x => !(digit mask (pack 3 x))) (fun b => if b then r else l)
+def pick (i a b c : Nat) := if i=0 then a else if i=1 then b else c
+def leftSheet (q i : Nat) :=
+  match q with
+  | 0 => pick i 4 4 4
+  | 3 => pick i 1 1 1
+  | 5 => pick i 0 1 5
+  | 11 => pick i 0 0 3
+  | 15 => pick i 5 6 7
+  | 17 => pick i 0 2 6
+  | 19 => pick i 2 2 2
+  | 27 => pick i 0 0 0
+  | _ => 0
+def rightSheet (q i : Nat) :=
+  match q with
+  | 0 => pick i 0 1 2
+  | 3 => pick i 0 4 6
+  | 5 => pick i 2 2 2
+  | 11 => pick i 0 4 0
+  | 15 => pick i 0 0 0
+  | 17 => pick i 1 1 1
+  | 19 => pick i 0 4 5
+  | 27 => pick i 3 5 6
+  | _ => 0
+[Rocq]
+From Stdlib Require Import Arith List Bool Lia.
+Require Import RunNames Printer Overlap.
+
+Definition Sheet := nat -> nat -> nat.
+Definition allSheet (p : Sheet -> Prop) := forall r, p r.
+Definition someSheet (p : Sheet -> Prop) := exists r, p r.
+Definition timesN (i j : nat) := i*j.
+Definition trits (n : nat) := 3^n.
+Fixpoint encode (n : nat) (a b : Profile) : nat :=
+  match n with
+  | 0 => 0
+  | S k => 3*encode k a b + asN (a k) + 2*asN (b k)
+  end.
+Definition nodeA (mask : nat) (l r : Plan) :=
+  askA (fun x => negb (digit mask (pack 3 x))) (fun b => if b then r else l).
+Definition nodeB (mask : nat) (l r : Plan) :=
+  askB (fun x => negb (digit mask (pack 3 x))) (fun b => if b then r else l).
+Definition pick (i a b c : nat) := if Nat.eqb i 0 then a else if Nat.eqb i 1 then b else c.
+Definition leftSheet (q i : nat) :=
+  match q with
+  | 0 => pick i 4 4 4
+  | 3 => pick i 1 1 1
+  | 5 => pick i 0 1 5
+  | 11 => pick i 0 0 3
+  | 15 => pick i 5 6 7
+  | 17 => pick i 0 2 6
+  | 19 => pick i 2 2 2
+  | 27 => pick i 0 0 0
+  | _ => 0 end.
+Definition rightSheet (q i : nat) :=
+  match q with
+  | 0 => pick i 0 1 2
+  | 3 => pick i 0 4 6
+  | 5 => pick i 2 2 2
+  | 11 => pick i 0 4 0
+  | 15 => pick i 0 0 0
+  | 17 => pick i 1 1 1
+  | 19 => pick i 0 4 5
+  | 27 => pick i 3 5 6
+  | _ => 0 end.

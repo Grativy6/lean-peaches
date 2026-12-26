@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same score, different orders · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+.grid{grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+.board h2{margin:5px 0;font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#source textarea{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+.grid{grid-template-columns:minmax(0,1.39fr) minmax(335px,1fr)}.panel,.board{justify-content:center;gap:13px}
+#bar{margin-bottom:15px}#bar button{flex:none;padding:8px 15px;min-height:37px}#bar .group{flex-wrap:wrap}
+.scroll{overflow:auto;max-height:432px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;line-height:1.28;border-bottom:1px solid #e0dacc}
+thead th{font-size:13px;color:#47636e;position:sticky;top:0;background:#faf8f1;z-index:2}
+thead th:first-child{z-index:4}
+th:first-child{text-align:left;min-width:65px;max-width:160px;overflow-wrap:anywhere;position:sticky;left:0;background:#fffdf7}
+thead th:nth-child(n+2){min-width:78px;max-width:145px;overflow-wrap:anywhere}
+td.miss{color:#9f3614;background:#ffeddf;text-decoration:underline dotted #b45b2c;text-underline-offset:4px}
+td.money{white-space:nowrap}tr.bill>td,tr.bill>th{background:#e1efe6;color:#14513e;font-weight:700}
+
+
+:root{--bl:#155677;--go:#835412}
+#app div,#source div,.grid button{min-width:0;overflow-wrap:anywhere}
+#bar .group button{flex:none}
+#source textarea{margin:9px 0;font-size:13px;padding:10px;tab-size:9}
+#source input{max-width:100%;font-size:14px}#source input[type=text]{width:61px;border-radius:5px;padding:6px;border:1px solid #b7b296}
+.grid{grid-template-columns:1fr 1.22fr}
+.panel,.board{padding:24px 26px;gap:11px}
+.panel h2{font-size:34px;margin-top:4px}
+#scores{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;margin:5px 0 0;text-align:center}
+#scores div{border-top:3px solid var(--bl);background:#e7f1f7;color:var(--bl);border-radius:6px;padding:9px}
+#scores div:last-child{border-color:#b07b25;color:var(--go);background:#f7ebcb}
+#scores b{font-size:14px}#scores strong{display:block;font:54px/1.02 var(--serif);letter-spacing:-.03em}
+#scores span{font-size:26px;font-weight:600;color:#637571}
+#insight{font-size:15px;color:#3d545e}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+#cases button{display:flex;align-items:center;justify-content:space-between;border-color:#c3cbc4;color:#274a44;padding:9px 14px;gap:8px;background:#eef4ef}
+#cases button strong{font:23px/1 var(--serif)}#cases #outcome0{background:#f6f2eb;color:#5a5653;border-color:#d2cfc5}
+#cases #outcome1{background:#eaf2f6;color:var(--bl);border-color:#9fbaca}
+#cases #outcome2{background:#fbf0d9;color:#784809;border-color:#d2b879}
+#cases button[aria-pressed=true],#cases button:enabled:hover{box-shadow:inset 0 0 0 2px currentColor}
+.board{background:linear-gradient(128deg,#163849,#0f2638);justify-content:flex-start;gap:14px}
+.board h2{color:#ffebba;font-size:37px}#ordinal{font-size:14px;color:#b2d8d4}
+#order{display:flex;gap:6px}#order button{color:#eeffff;background:#244958;border:1px solid #567882;flex:1;padding:7px 2px 11px;font-size:18px}
+#order button span{display:block;font-size:12px;font-weight:500;margin-bottom:6px}#order button.broad{color:#392e15;background:#ffdc91;border-color:#f2cf91}
+#order button.gone{color:#d6e9e9;background:transparent;border-style:dashed}
+#order button[aria-pressed=true],#order button:hover{outline:2px solid #eab35f;outline-offset:1px}
+#explain{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#explain div{border-top:2px solid #84c4ee;background:#25475a;padding:13px;border-radius:6px}
+#explain .go{border-color:#e7c578;background:#424234}
+#explain .bl strong{color:#b6e5ff}#explain .go strong{color:#ffda90}
+#explain p{font-size:15px;color:#f9f7f2;margin-top:6px}
+#nav{margin-top:auto;gap:7px;justify-content:flex-start}
+#nav button{background:#173846;color:white;border-color:#669194;min-height:36px}
+#nav button:last-child{margin-left:auto}#nav button:enabled:hover{background:#30544e}
+.room{background:#fffdf8;border-radius:14px;margin-top:17px;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:15px 0}
+.pair h3{color:var(--bl);font-size:25px}.pair>div+div h3{color:var(--go)}
+#matches>div>div>div{display:flex;justify-content:space-between;padding:8px 9px;gap:8px;font-size:15px;border-bottom:1px solid #dedace}
+#matches>div>div{margin-top:8px}#matches .clean{background:#e0efe5;color:#13583c}
+#matches span{text-align:right;overflow-wrap:anywhere}#matches div b{overflow-wrap:anywhere;max-width:55%}
+#path p{margin-top:8px;overflow-wrap:anywhere}#path button{margin-top:10px}
+#rows{margin:14px 0}
+#rows button,.top{display:grid;grid-template-columns:.85fr repeat(4,1fr);gap:5px;align-items:center;text-align:right;width:100%;padding:9px 14px;font-variant-numeric:tabular-nums}
+#rows button{border-radius:0;border-width:0 0 1px;background:none;border-color:var(--line);font-size:15px;min-height:34px}
+#rows button:hover{background:#f6efdc}#rows button[aria-pressed=true]{background:#dceddf;color:#124430}
+#rows button span:nth-child(4){color:#9a371b}
+#rows span:first-child{text-align:left}.top{font-size:14px;color:#385462;font-weight:700;background:#faf4e7}
+.rulebox button{margin:8px 6px 0 0;max-width:100%;overflow-wrap:anywhere}
+.scroll{margin:14px 0 17px}
+#same,#scope{color:var(--muted);font-size:14px;margin:18px 0;overflow-wrap:anywhere}
+#ruleFeedback{font-size:15px;color:var(--pine)}
+@media(max-width:990px){.panel,.board{padding:19px}.grid{grid-template-columns:1fr 1.1fr}.board{gap:12px}#explain p{font-size:14px}}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.pair{gap:16px}.panel,.board{padding:18px}.head p{font-size:15px}}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.panel,.board,.room,#source{padding:14px}.head h1{font-size:37px}#bar button,#nav button{padding:7px 9px;font-size:12px}
+#order{gap:4px}#order button{font-size:15px}.board h2,.panel h2{font-size:29px}#scores strong{font-size:41px}#cases button{font-size:13px;padding:9px}
+#cases button strong{font-size:19px}#explain div{padding:9px}#explain{gap:6px}#explain strong,.top{font-size:13px}#rows button,.top{padding:8px 3px}#rows button{font-size:13px}#source textarea{font-size:13px}
+#explain p{font-size:13px}}
+@media(max-width:375px){#explain{grid-template-columns:1fr}#cases button{font-size:12px;padding:7px}#order{flex-wrap:wrap}#rows .top{font-size:11px}}
+
+.printOnly{display:none}
+@page{size:letter;margin:13mm}
+@media print{
+ .printOnly{display:block}header,footer,.head button,#bar .group,#nav,#print,#tip,#detail,#path button,#path>.minor,details,#app #positions .row span{display:none!important}
+ body{font-size:10pt;background:white;color:#142e33}main{width:100%}
+ .head{padding:0 0 6px}.head h1{font-size:28px;margin:0 0 4px}.head p,#bar span,#scope,.minor{font-size:12px}
+ #bar{margin-bottom:6px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:4px;box-shadow:none}
+ .panel,.board,.room,.ticket{padding:8px;gap:4px;background:white!important;border-radius:5px;color:#142e33}
+ .board{border-left:1px solid var(--line)}.board h2,.panel h2,#study h2{font-size:20px;color:#142e33;margin:0 0 4px}
+ #scores{margin:0;grid-template-columns:1fr 20px 1fr}#scores div{padding:2px}#scores strong{font-size:25px}
+ .board small,.board #ordinal{color:#284350;font-size:10px}
+ #insight,#matches>div>div>div,#explain p,#explain strong,#path p,.room p,#rows .top,#rows button{font-size:11px!important}
+ #order button,#cases button,#rows button{min-height:0;pointer-events:none;padding:4px;color:#142e33;background:white;border:1px solid var(--line);opacity:1;font-size:12px}#order button{padding:2px}
+ #order button span{font-size:9px;margin:0}#cases button strong{font-size:15px}#cases button{box-shadow:none!important}
+ #order button.broad{background:#ffe8a6!important;print-color-adjust:exact}
+ #explain{grid-template-columns:1fr;gap:2px}#explain div{padding:3px;background:white!important}
+ #explain p,#explain strong{margin:0!important;color:#142e33!important}
+ .room{margin:7px 0;break-inside:avoid}#study h2{margin-top:2px}.pair{grid-template-columns:1fr 1fr;gap:12px;margin:5px 0}
+ #matches>div>div>div{padding:3px 5px}#matches>div>div,#path p{margin-top:3px}.pair h3{font-size:18px}
+ #rows{margin:5px 0}#rows .top,#rows button{padding:3px 7px}#rows button{border-width:0 0 1px}#scope{margin:6px 0}
+}
+
+@media print{
+ .head small,#slotClaim{display:none!important}
+ #order button.gone,#order button[disabled]{color:#142e33!important;border-color:#556e76!important;opacity:1}
+ .panel h2{margin:0}
+ .panel,.board,.room{padding:6px;gap:3px}
+ #path h3{font-size:16px}
+ #path p{margin:0}
+ #binding{max-width:none}
+ .room{margin:5px 0}
+ #scope{font-size:11px;color:#294653}
+}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="printOnly"><b>BRANCHLINE SYSTEMS &nbsp; / &nbsp; Decision review &nbsp; · &nbsp; 43</b> &nbsp; <span id="sheetType"></span></div><section class="head"><div><small>Decision review &nbsp; / &nbsp; 43</small>
+<h1>Same score, <i>different orders</i></h1>
+<p id="intro"></p></div><button id="open" aria-expanded="false" aria-controls="source">Compare my sheets</button></section>
+<section id="source" hidden>
+<h2>Bring two versions</h2>
+<p>Use visible items only. Remove private details before pasting or opening a file. Start both headers with <b>Line</b>, <b>Invoice</b>, then the broad quote and up to five rivals in identical column order. The broad quote must agree with all its items. Each version can use a different item list or cap.</p>
+<p class="minor">UTF-8 TSV · 256 KiB per file · 0–5 items · Item caps 0–17 · Aligned prices with up to two decimals. No uploads or autosaves. <a href="blue.tsv" download>Blue example</a> · <a href="gold.tsv" download>Gold example</a></p>
+<div class="pair"><div>
+<div class="row"><h3>Blue</h3><label>Item cap <input type="text" inputmode="numeric" id="k0" maxlength="2"></label></div>
+<textarea id="input0" rows="6" autocomplete="off" spellcheck="false" aria-label="Blue sheet"></textarea>
+<input type="file" id="file0" accept=".tsv,.txt,text/plain,text/tab-separated-values" aria-label="Blue TSV">
+</div><div>
+<div class="row"><h3>Gold</h3><label>Item cap <input type="text" inputmode="numeric" id="k1" maxlength="2"></label></div>
+<textarea id="input1" rows="6" autocomplete="off" spellcheck="false" aria-label="Gold sheet"></textarea>
+<input type="file" id="file1" accept=".tsv,.txt,text/plain,text/tab-separated-values" aria-label="Gold TSV">
+</div></div>
+<div class="row"><button id="apply">Review both</button><button id="cancel">Cancel</button></div>
+<p id="problem" role="alert"></p></section>
+<div id="app">
+<section class="row" id="bar">
+<div class="group" role="group" aria-label="Fictional comparisons"><button id="tie">Equal totals</button><button id="safe">Equivalent edit</button><button id="widen">Higher cap</button></div>
+<span class="minor" id="meta"></span></section>
+<section class="grid">
+<div class="panel">
+<small>What do the totals hide?</small>
+<div id="scores"><div><b>Blue</b><strong id="blue"></strong></div><span id="equals">=</span><div><b>Gold</b><strong id="gold"></strong></div></div>
+<h2 id="headline"></h2><p id="insight"></p>
+<div id="cases" role="group" aria-label="Open orders by outcome"></div>
+<p id="detail" class="minor">Choose any count to explore the orders behind it.</p>
+</div>
+<div class="board">
+<div class="row"><small>Replay a review</small><span id="ordinal"></span></div>
+<h2 id="label" aria-live="polite"></h2>
+<div id="order" role="group" aria-label="Test order"></div><p class="printOnly" id="printOrder"></p><p class="minor" id="tip"></p>
+<div id="explain">
+<div class="bl"><strong id="out0"></strong><p id="why0"></p></div>
+<div class="go"><strong id="out1"></strong><p id="why1"></p></div>
+</div>
+<div id="nav" class="row"><button id="prev">← Previous</button><button id="next">Next →</button>
+<button id="reset">Reset order</button></div>
+</div></section>
+<section id="study" class="room">
+<div class="row"><div><small>At the broad quote’s turn</small><h2>Who can still match?</h2></div><button id="print">Print comparison</button></div>
+<p id="matchHelp"></p>
+<div class="pair" id="matches"><div><h3>Blue</h3><div id="g0"></div></div>
+<div><h3>Gold</h3><div id="g1"></div></div></div>
+<p id="binding" class="minor"></p>
+</section>
+<section class="room" id="path">
+<small>Can every favorable decision carry over?</small>
+<div class="pair"><div id="path0"></div><div id="path1"></div></div>
+<p class="minor">A successful transfer supplies a matching selection for each source selection. If that is impossible, a single example order can settle that direction.</p>
+</section>
+<section class="room" id="positions">
+<div class="row"><small>Hold the broad quote’s position fixed</small><span class="minor">Number of orders per slot</span></div>
+<div id="rows"></div><p id="slotClaim"></p>
+</section>
+<details><summary>Which rules earned their place?</summary><div class="file"><p>For each listed group, at least one of its members must go before the broad quote. Every listed rule is necessary. Together they suffice. Select a rule to violate only that one in its version.</p>
+<div class="pair rulebox"><div><h3>Blue</h3><div id="rules0"></div></div><div><h3>Gold</h3><div id="rules1"></div></div></div>
+<p id="ruleFeedback" role="status"></p></div></details>
+<details><summary>Inspect the positions, prices and match counts</summary>
+<div class="file"><p class="minor">The first quote covers everything. Shaded prices differ from the invoice. Item and pair counts here count rival quotes only.</p>
+<h3>Blue</h3><div class="scroll"><table id="sheet0"></table></div>
+<h3>Gold</h3><div class="scroll"><table id="sheet1"></table></div><p id="same"></p></div></details>
+<details><summary>How is an order scored?</summary><div class="inside">
+<div><h3>A single question</h3><p>Can the broad quote finish alone? Visit each quote once. Try to remove it. Keep it if some allowed item selection would lose its final match. One remaining quote must match the whole selection. The empty test counts.</p></div>
+<div><h3>The decisive moment</h3><p>Before the broad quote’s turn, every rival tested can go. If some full-size item selection now has no rival, the broad quote stays and all remaining rivals can go. Otherwise it goes. This compares one ending. Other survivors may still differ.</p></div>
+<div><h3>Why the transfer works</h3><p>If a Blue selection’s rival list contains all of a Gold selection’s rivals, clearing the first also clears the second. Check every Blue selection. A missing match gives an order that starts with those Blue rivals and then tries the broad quote.</p></div>
+<div><h3>How to count fairly</h3><p>With m rivals, a given set of d rivals ahead of the broad quote describes d! × (m − d)! full orders. Each side can be permuted. The counts cover all labeled orders. They say nothing about how frequently they occur in practice.</p></div>
+</div></details>
+<details class="evidence"><summary>Check this order in Lean and Rocq</summary>
+<div class="file"><p>Run the direct request with the included tools. It discloses comparison flags and the order. The browser itself uses local calculation. The separate command runs both proof systems.</p>
+<code id="request"></code><p>To bind exact sheet bytes, use <code>--sheets</code> with your files. See <a href="README.md">the sample command</a> and the <a href="MAP.md">proof map</a>.</p>
+<p><a href="examples/demo/review.json">Sample receipt</a> · <a href="examples/demo/Invoice.lean">Lean</a> · <a href="examples/demo/Invoice.v">Rocq</a> · <a href="results/Execution.txt">Rust checks</a></p></div></details>
+<p id="scope">This asks whether the broad quote finishes alone given the supplied prices, caps and labels. Actual review history and the purchasing decision need their own evidence.</p>
+</div>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const money=x=>Number.isInteger(x/100)?String(x/100):(x/100).toFixed(2);
+const indices=n=>Array.from({length:n},(_,k)=>k);
+function cents(x){
+ need(/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?$/.test(x),'Enter a nonnegative amount with up to nine whole digits and two decimal places.');
+ let [a,b='']=x.split('.');
+ return 100*Number(a)+Number(b.padEnd(2,'0'));
+}
+function read(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'This table exceeds 256 KiB.');
+ const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+ const [header,...data]=rows;
+ need(data.length<=5,'Use at most 5 visible item rows.');
+ need(header.length>=3&&header.length<=8&&header[0]==='Line'&&header[1]==='Invoice','The first row needs Line, Invoice and 1 to 6 named quote columns separated by tabs.');
+ need(data.every(row=>row.length===header.length),'A row has an extra or missing cell.');
+ const labels=data.map(row=>row[0]);
+ for(let set of [header,labels])need(set.every(x=>x.trim()===x&&x.length&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f]/.test(x))&&set.length===new Set(set).size,'Choose distinct, nonempty names of at most 80 characters without leading or trailing spaces.');
+ const values=data.map((row,i)=>row.slice(1).map((v,j)=>{
+  try{return cents(v)}catch(e){throw Error('Line '+(i+1)+', column '+(j+2)+'. '+e.message)}
+ }));
+ const t=labels.length,m=header.length-2;
+ const rowsByQuote=indices(m).map(j=>values.reduce((mask,row,k)=>mask|(Number(row[0]!==row[j+1])<<k),0));
+ return {raw,t,m,labels,header,values,rowsByQuote};
+}
+function count(x){let n=0;while(x){x&=x-1;n++}return n}
+
+
+
+const demo=["Line\tInvoice\tAll lines\tA\tB\tC\tD\tE\nPlate\t450\t450\t450\t450\t465\t480\t450\nCut\t120\t120\t135\t125\t120\t120\t140\nFinish\t270\t270\t280\t270\t270\t300\t270\nDelivery\t320\t320\t325\t345\t330\t320\t320","Line\tInvoice\tAll lines\tA\tB\tC\tD\tE\nPlate\t450\t450\t460\t450\t450\t450\t475\nCut\t120\t120\t120\t125\t135\t130\t120\nFinish\t270\t270\t280\t270\t270\t300\t270\nDelivery\t320\t320\t325\t345\t330\t320\t320"];
+const other="Line\tInvoice\tAll lines\tA\tB\nPlate\t450\t450\t450\t465\nCut\t120\t120\t135\t120";
+const swap="Line\tInvoice\tAll lines\tA\tB\nCut work\t120\t120\t135\t120\nPlate stock\t450\t450\t450\t465";
+const ids=w=>w.map(j=>j+1).join(','),id=i=>1<<i;
+const tab=['Neither','Blue only','Gold only','Both'];
+const press=(k,on)=>$(k).setAttribute('aria-pressed',String(on));
+const inside=(set,early)=>(set&early)===set;
+let sheets=[],m=0,orders=[],classes=[],rows=[],chosen,here=0,marker=-1,mode,epoch=0;
+function parse(raw,cap){
+ const a=read(raw);need(a.rowsByQuote[0]===0,'The first quote must match the full invoice.');
+ need(/^(0|[1-9]|1[0-7])$/.test(cap),'Choose an item cap from 0 to 17.');
+ let k=+cap,r=a.rowsByQuote.slice(1);
+ let keys=indices(id(a.t)).filter(x=>count(x)===Math.min(a.t,k));
+ const blocks=keys.map(x=>r.reduce((z,w,i)=>w&x?z:z|id(i),0));
+ const words=r.map(x=>indices(a.t).map(j=>x>>j&1).join('')||'-');
+ const names=keys.map(x=>a.labels.filter((_,i)=>x&id(i)).join(' + ')||'Empty selection');
+ const required=[];
+ for(let q=1;q<id(r.length);q++){
+   if(blocks.every(g=>q&g)&&!required.some(h=>inside(h,q)))required.push(q)
+ }
+ return {...a,k,blocks,keys,words,names,required}
+}
+function use(raw,caps,kind){
+ const both=raw.map((s,i)=>parse(s,caps[i]));
+ need(JSON.stringify(both[0].header)===JSON.stringify(both[1].header),'The quote names and their column order must match.');
+ sheets=both;mode=kind;m=both[0].m-1;
+ write('sheetType',mode==='custom'?'Local comparison of supplied sheets':'Fictional workshop exercise');
+ orders=[];classes=[[],[],[],[]];rows=indices(m+1).map(()=>[0,0,0,0]);
+ function visit(before,rest){
+   if(rest.length){for(let i of rest)visit([...before,i],rest.filter(j=>j!==i));return}
+   let slot=before.indexOf(0),mask=before.slice(0,slot).reduce((z,x)=>z|id(x-1),0);
+   let winners=both.map(a=>a.blocks.findIndex(g=>inside(g,mask)));
+   const code=Number(winners[0]>=0)+2*Number(winners[1]>=0);
+   const rec={order:before,slot,mask,winners,code,index:classes[code].length};
+   classes[code].push(rec);orders.push(rec);rows[slot][code]++
+ }
+ visit([],indices(m+1));
+ const [no,blue,gold,yes]=classes.map(x=>x.length),hist=blue+gold;
+ for(let key of ['tie','safe','widen'])press(key,key===kind);
+ document.querySelector('header small').textContent=mode==='custom'?'LOCAL REVIEW   ·   VISIBLE INPUTS ONLY':'LEAN  /  ROCQ  /  RUST   ·   FICTIONAL EXERCISE';
+ write('intro',mode==='tie'?'Drop each quote unless an item would lose its last match. The quote covering everything finishes alone in 348 of 720 orders on each sheet. Are they the same 348?':
+     'Test each quote once. Keep it if dropping it would lose the last match for an allowed selection. Can the broad quote finish alone on the same orders?');
+ write('meta',orders.length+' order'+(orders.length===1?'':'s')+' · '+(m+1)+' quote'+(m?'s':'')+' · Blue cap '+both[0].k+' · Gold cap '+both[1].k);
+ write('blue',yes+blue);write('gold',yes+gold);write('equals',blue===gold?'=':'≠');
+ write('headline',hist?hist+' decision'+(hist===1?' changes.':'s change.'):'Every decision agrees.');
+ write('insight',hist?blue+' orders work only on Blue. '+gold+' work only on Gold. The remaining '+(yes+no)+' give the same answer.':
+    'Both reviews allow exactly the same orders for the broad quote to finish alone.');
+ $('cases').replaceChildren();
+ for(let i of [3,1,2,0]){
+    const b=add($('cases'),'button','');b.id='outcome'+i;
+    add(b,'span',tab[i]);add(b,'strong',classes[i].length);
+    b.disabled=!classes[i].length;b.onclick=()=>jump(i,0)
+ }
+ $('rows').replaceChildren();
+ const head=add($('rows'),'div','','top');for(let label of ['Slot','Blue','Gold','Changed','Total'])add(head,'span',label);
+ rows.forEach(([a,b,c,d],i)=>{
+    const row=add($('rows'),'button','');
+    row.id='slot'+i;
+    for(let x of [i+1,b+d,c+d,b+c,a+b+c+d])add(row,'span',x);
+    row.onclick=()=>{
+      const rec=orders.find(r=>r.slot===i&&(r.code===1||r.code===2))||orders.find(r=>r.slot===i);
+      select(rec)
+    }
+ });
+ write('slotClaim',rows.every(([a,b,c])=>b===c)?'The pass totals also agree at every position of the broad quote. Select a position to inspect an order there.':
+     'Select any position to see a changed decision there if one exists.');
+ for(let i=0;i<2;i++){sheet(i);path(i);rules(i)}
+ stats();reset()
+}
+const nameOf=i=>sheets[0].header[i+2],nameSet=s=>indices(m).filter(i=>s&id(i)).map(j=>nameOf(j+1)).join(', ')||'None';
+const probe=s=>[...indices(m).filter(i=>s&id(i)).map(x=>x+1),0,...indices(m).filter(i=>!(s&id(i))).map(x=>x+1)];
+function sheet(i){
+ let a=sheets[i],el=$('sheet'+i);el.replaceChildren();
+ const h=el.createTHead().insertRow();
+ for(let label of a.header)add(h,'th',label).scope='col';
+ let body=el.createTBody();
+ a.values.forEach((vs,j)=>{
+    let r=body.insertRow();add(r,'th',a.labels[j]).scope='row';
+    vs.forEach((x,j)=>add(r,'td',money(x),j&&x!==vs[0]?'miss':''))
+ })
+}
+function path(i){
+ const a=sheets[i],b=sheets[1-i],holder=$('path'+i);holder.replaceChildren();
+ const route=a.blocks.map(mask=>b.blocks.findIndex(g=>inside(g,mask)));
+ const lost=route.indexOf(-1);
+ add(holder,'h3',(i?'Gold → Blue':'Blue → Gold')+' · '+(lost<0?'Yes':'No'));
+ if(lost<0){
+   add(holder,'p',route.map((j,k)=>a.names[k]+' → '+b.names[j]).join('  /  '))
+ }else{
+   add(holder,'p',a.names[lost]+' · Before the broad quote, test '+(a.blocks[lost]?nameSet(a.blocks[lost]):'no rivals')+'. Then only '+(i?'Gold':'Blue')+' keeps it.');
+   const btn=add(holder,'button','Try this order ↗');btn.id='witness'+i;
+   btn.onclick=()=>{move(probe(a.blocks[lost]));$('order').scrollIntoView({block:'center'})}
+ }
+}
+function rules(i){
+ const el=$('rules'+i),s=sheets[i];el.replaceChildren();
+ if(!s.required.length)add(el,'p','No timing rules needed.');
+ for(let [j,v] of s.required.entries()){
+   let b=add(el,'button',nameSet(v));b.id='rule'+i+'_'+j;
+   b.onclick=()=>{
+     move(probe((id(m)-1)^v));
+     write('ruleFeedback','Only '+nameSet(v)+' fails on '+(i?'Gold':'Blue')+'. The test order above has changed.');
+     $('order').scrollIntoView({block:'center'})
+   }
+ }
+}
+function stats(){
+ const key=a=>{
+   const items=indices(a.t).map(j=>a.rowsByQuote.slice(1).reduce((z,x,i)=>x&id(j)?z:z|id(i),0));
+   const pairs=items.flatMap((g,i)=>items.slice(i+1).map(h=>count(g&h)));
+   return [items.map(count),pairs,a.rowsByQuote.slice(1).map(q=>a.t-count(q))]
+ };
+ const a=key(sheets[0]),b=key(sheets[1]),same=a.map((g,i)=>JSON.stringify(g)===JSON.stringify(b[i]));
+ write('binding',same.every(Boolean)?'All item counts, all pair overlaps and every rival’s match count agree by position. The two checklists need '+sheets.map(x=>x.required.length).join(' and ')+' rules.':
+    'The two checklists need '+sheets.map(x=>x.required.length).join(' and ')+' rules. Check the original quote positions below.');
+ write('same',['Matches per item','Pair overlaps','Items per rival'].map((label,i)=>
+    label+' · Blue ['+a[i].join(', ')+'] / Gold ['+b[i].join(', ')+']').join(' · '));
+}
+function move(w){
+ const rec=orders.find(r=>r.order.every((z,i)=>w[i]===z));need(rec,'Missing order');select(rec)
+}
+function jump(code,n){select(classes[code][n])}
+function reset(){
+ if(mode==='tie')move([3,4,0,1,2,5]);
+ else select(classes[1][0]||classes[2][0]||classes[3][0]||classes[0][0])
+}
+function select(rec){
+ chosen=rec;marker=-1;here=rec.index;
+ const {mask,winners,code,order,slot}=rec;
+ for(let i=0;i<4;i++)press('outcome'+i,code===i);
+ rows.forEach((_,i)=>press('slot'+i,i===slot));
+ write('ordinal',tab[code]+' · '+(here+1)+' of '+classes[code].length);
+ write('label',['Neither keeps it.','Only Blue keeps it.','Only Gold keeps it.','Both keep it.'][code]);
+ write('printOrder','Original positions in review order · '+ids(order));
+ write('tip',m?'Select two positions to trade places. The broad quote is marked with a star.':'There is only one quote.');
+ $('order').replaceChildren();write('ruleFeedback','');
+ order.forEach((j,pos)=>{
+    const button=add($('order'),'button','',j===0?'broad':pos<slot?'gone':'');
+    button.id='pos'+pos;button.disabled=!m;press(button.id,false);
+    add(button,'span',String(pos+1));add(button,'b',j===0?'★':nameOf(j));
+    button.title=nameOf(j)+' · '+(j===0?'Broad quote':pos<slot?'Before':'After');
+    button.setAttribute('aria-label','Position '+(pos+1)+', '+button.title);
+    button.onclick=()=>{
+       if(marker<0){marker=pos;press(button.id,true);write('tip','Choose a second position to swap with '+nameOf(j)+'.');return}
+       const z=order.slice();[z[pos],z[marker]]=[z[marker],z[pos]];move(z)
+    }
+ });
+ $('prev').disabled=here===0;$('next').disabled=here+1===classes[code].length;
+ for(let i=0;i<2;i++){
+   const s=sheets[i],win=winners[i],holder=$('g'+i);holder.replaceChildren();
+   write('out'+i,(i?'Gold':'Blue')+(win<0?' · Removed':' · Kept'));
+   write('why'+i,win<0?'Every selection still has a rival.':s.names[win]+' has no rival left.');
+   for(let [b,v] of s.blocks.entries()){
+     const row=add(holder,'div','',inside(v,mask)?'clean':'');add(row,'b',s.names[b]);
+     add(row,'span',inside(v,mask)?'No rival left':nameSet(v&~mask));
+   }
+ }
+ write('matchHelp','Before ★ '+nameOf(0)+' · '+nameSet(mask)+'. Each selection below lists only its waiting rivals.');
+ const [a,b]=sheets;
+ const cmd=['compare',a.t,a.k,b.t,b.k,m,...a.words,...b.words].join(' ');
+ write('request','python3 -B certify.py --case "'+cmd+'" --order '+ids(order))
+}
+$('prev').onclick=()=>jump(chosen.code,here-1);
+$('next').onclick=()=>jump(chosen.code,here+1);
+$('reset').onclick=reset;
+$('print').onclick=()=>window.print();
+$('tie').onclick=()=>use(demo,['1','1'],'tie');
+$('safe').onclick=()=>use([other,swap],['1','1'],'safe');
+$('widen').onclick=()=>use([other,other],['1','2'],'widen');
+let pending=[false,false],editing=[0,0];
+const ready=()=>$('apply').disabled=pending.some(Boolean);
+function editor(open){
+ epoch++;pending=[false,false];ready();
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);
+ $('app').hidden=open;
+ $('open').textContent=open?'Return to review':'Compare my sheets';
+ write('problem','');
+ for(let i of [0,1]){
+    $('file'+i).value='';
+    $('input'+i).value=open?sheets[i].raw:'';
+    $('k'+i).value=open?sheets[i].k:''
+ }
+ if(open)$('input0').focus()
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{
+ try{use([$('input0').value,$('input1').value],[$('k0').value,$('k1').value],'custom');editor(false)}
+ catch(e){write('problem',e.message)}
+};
+for(let i of [0,1]){
+ $('file'+i).onchange=async()=>{
+   const f=$('file'+i).files[0];if(!f)return;
+   const k=epoch,c=++editing[i];
+   $('input'+i).value='';pending[i]=true;ready();
+   try{
+     need(f.size<=262144,'This file exceeds 256 KiB.');
+     const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+     if(k===epoch&&c===editing[i])$('input'+i).value=raw;
+   }catch(e){if(k===epoch&&c===editing[i])write('problem',e.message)}
+   finally{if(k===epoch&&c===editing[i]){pending[i]=false;ready()}}
+ };
+ $('input'+i).oninput=()=>{editing[i]++;pending[i]=false;ready()}
+}
+$('tie').click();
+</script></body></html>

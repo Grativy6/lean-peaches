@@ -1,0 +1,81 @@
+[Lean]
+import RunNames
+
+/-! Finite-state issuers. The most recent item is at the head of the tape.
+    The whole persistent configuration, including any clock, is one state. -/
+namespace Printer
+open RunNames
+
+abbrev Tape := List Nat
+abbrev Step := Nat → Nat → Nat
+abbrev ShowBit := Nat → Nat → Bool
+abbrev Profile := Nat → Bool
+def allTape (p : Tape → Prop) := ∀ xs, p xs
+def someTape (p : Tape → Prop) := ∃ xs, p xs
+def allStep (p : Step → Prop) := ∀ f, p f
+def someStep (p : Step → Prop) := ∃ f, p f
+def allShow (p : ShowBit → Prop) := ∀ g, p g
+def someShow (p : ShowBit → Prop) := ∃ g, p g
+def allProfile (p : Profile → Prop) := ∀ t, p t
+def someN (p : Nat → Prop) := ∃ n, p n
+def countN (xs : Tape) (i : Nat) := xs.count i
+def diffB (a b : Bool) := a ≠ b
+def emptyTape : Tape := []
+def addItem (i : Nat) (xs : Tape) := i::xs
+def printOn (seed : Nat) (step : Step) : Tape → Nat
+  | [] => seed
+  | i::xs => step (printOn seed step xs) i
+def older (i : Nat) : Tape → Tape
+  | [] => []
+  | j::xs => if i = j then xs else older i xs
+def asN (x : Bool) : Nat := if x then 1 else 0
+def pack : Nat → Profile → Nat
+  | 0, _ => 0
+  | n+1, f => 2 * pack n (fun i => f (i+1)) + asN (f 0)
+def digit (x i : Nat) : Bool :=
+  match i with
+  | 0 => decide (x%2 = 1)
+  | j+1 => digit (x/2) j
+def toggle (p : Profile) (i j : Nat) := if i = j then !p j else p j
+[Rocq]
+From Stdlib Require Import Arith List Lia Bool.
+Require Import RunNames.
+
+Definition Tape := list nat.
+Definition Step := nat -> nat -> nat.
+Definition ShowBit := nat -> nat -> bool.
+Definition Profile := nat -> bool.
+Definition allTape (p : Tape -> Prop) := forall xs, p xs.
+Definition someTape (p : Tape -> Prop) := exists xs, p xs.
+Definition allStep (p : Step -> Prop) := forall f, p f.
+Definition someStep (p : Step -> Prop) := exists f, p f.
+Definition allShow (p : ShowBit -> Prop) := forall g, p g.
+Definition someShow (p : ShowBit -> Prop) := exists g, p g.
+Definition allProfile (p : Profile -> Prop) := forall t, p t.
+Definition someN (p : nat -> Prop) := exists n, p n.
+Definition countN (xs : Tape) (i : nat) := count_occ Nat.eq_dec xs i.
+Definition diffB (a b : bool) := a <> b.
+Definition emptyTape : Tape := nil.
+Definition addItem (i : nat) (xs : Tape) := i::xs.
+Fixpoint printOn (seed : nat) (step : Step) (xs : Tape) : nat :=
+  match xs with
+  | nil => seed
+  | i::ys => step (printOn seed step ys) i
+  end.
+Fixpoint older (i : nat) (xs : Tape) : Tape :=
+  match xs with
+  | nil => nil
+  | j::ys => if Nat.eq_dec i j then ys else older i ys
+  end.
+Definition asN (x : bool) : nat := if x then 1 else 0.
+Fixpoint pack (n : nat) (f : Profile) : nat :=
+  match n with
+  | 0 => 0
+  | S k => 2 * pack k (fun i => f (S i)) + asN (f 0)
+  end.
+Fixpoint digit (x i : nat) {struct i} : bool :=
+  match i with
+  | 0 => Nat.eqb (x mod 2) 1
+  | S j => digit (x/2) j
+  end.
+Definition toggle (p : Profile) (i j : nat) := if Nat.eq_dec i j then negb (p j) else p j.

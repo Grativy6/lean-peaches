@@ -1,0 +1,43 @@
+@@ Award
+fun n f => both (eqN (f empty) zero) (UnitBound n f)
+@@ Shade
+fun n f x => plus3 (count n x) (f x)
+@@ Proper
+fun n c => both (allSeen (fun x => ltN (c x) three))
+  (allSeen (fun x => allSeen (fun y => implies (Part n x y)
+     (both (implies (eqN (count n x) (count n y)) (eqN (c x) (c y)))
+           (implies (eqN (successor (count n x)) (count n y)) (neN (c x) (c y)))))))
+@@ Pinned
+fun n c => both (eqN (c empty) zero) (Proper n c)
+@@ Steps
+fun n c f => allSeen (fun x => allSeen (fun y => implies (Part n x y)
+  (both (implies (eqN (count n x) (count n y)) (eqN (f x) (f y)))
+    (implies (eqN (successor (count n x)) (count n y))
+      (eqN (f y) (addN (f x) (hop (c x) (c y))))))))
+@@ Neighbor
+fun a b => both (both (ltN a three) (ltN b three)) (neN a b)
+@@ SquareLaw
+allN (fun a => allN (fun b => allN (fun c => allN (fun d =>
+  implies (Neighbor a b) (implies (Neighbor a c) (implies (Neighbor b d)
+    (implies (Neighbor c d)
+      (eqN (addN (hop a b) (hop b d)) (addN (hop a c) (hop c d))))))))))
+@@ PaintLaw
+allN (fun n => allRule (fun f => implies (Award n f)
+  (both (Pinned n (Shade n f)) (Steps n (Shade n f) f))))
+@@ WalkLaw
+allN (fun n => allRule (fun c => implies (Proper n c)
+  (both (Award n (walk n c)) (Steps n c (walk n c)))))
+@@ RecoverLaw
+allN (fun n => allRule (fun f => implies (Award n f)
+  (allSeen (fun x => eqN (walk n (Shade n f) x) (f x)))))
+@@ RestoreLaw
+allN (fun n => allRule (fun c => implies (Pinned n c)
+  (allSeen (fun x => eqN (Shade n (walk n c) x) (c x)))))
+@@ GrantLaw
+allN (fun n => allRule (fun c => implies (Pinned n c)
+  (Ready n (walk n c) (Other n (walk n c)))))
+@@ PolicyLaw
+allN (fun n => allRule (fun a => allRule (fun b => implies (Ready n a b)
+  (both (Pinned n (Shade n a))
+    (allSeen (fun x => both (eqN (walk n (Shade n a) x) (a x))
+      (eqN (Other n (walk n (Shade n a)) x) (b x))))))))

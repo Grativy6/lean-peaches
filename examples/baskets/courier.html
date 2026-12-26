@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The courier · Branchline Systems</title>
+<style>
+:root{--ink:#122c36;--pine:#1c604d;--gold:#ecc27e;--line:#d8d2c4;--cream:#f8f5ed;--faint:#e6ebe2;--muted:#405c64;--rust:#89442c;--paper:#fffdf8;--head:Georgia,'Times New Roman',serif;--ui:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);margin:0;font:16px/1.5 var(--ui)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.08 var(--head);letter-spacing:-.035em}
+a{color:var(--pine);text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #b97a25;outline-offset:4px}
+.wrap{width:min(1180px,92%);margin:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}
+header{background:#102631;color:#fffaf2}.mast{min-height:68px;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px;letter-spacing:.075em}
+.brand svg{width:24px;height:31px}
+.cap{color:var(--pine);font-size:11.5px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;line-height:1.5}
+header .cap,.witness .cap{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4.7%;padding:43px 0 40px}
+h1{font-size:clamp(51px,5.3vw,76px);line-height:1.01;letter-spacing:-.052em;margin:12px 0 16px}
+h1 i{color:var(--pine)}.intro{color:#34535c;font-size:17px;max-width:48ch;line-height:1.55}
+.link{padding:12px 18px;border-radius:6px;display:inline-flex;align-items:center;gap:15px;color:white;background:var(--pine);font:650 14px var(--ui);text-decoration:none;border:1px solid var(--pine)}
+.link:hover{background:#174537}.link span{font-size:20px;line-height:1}
+.go{display:flex;gap:15px 22px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.go a:not(.link){font-size:14px;font-weight:600}
+.witness{background:#142f3c;padding:22px 25px 19px;border-radius:16px;color:white;box-shadow:0 6px 20px #18323512;position:relative;overflow:hidden}
+.witness .tiny{font-size:13px;color:#ccdfd9}
+.switch{margin:12px 0 10px}
+#record{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:4px;align-items:center;text-align:center}
+#record span{font-size:12px;color:#bedaeb}#record span:nth-child(4n+1){text-align:left}
+#record b{font-size:14px;padding:4px 3px;background:#244b5e;color:#def1f7;border-radius:4px}
+#record b.actual{color:#ffe4a8;background:#3c4d46}#record b.passing{color:#123c2d;background:#95d9c1}#record b.diff{color:#ffd3ba;background:#713c37}#record b.off{color:#93a7ae;background:#0e2532}
+.change{display:flex;align-items:center;gap:8px;color:#ffe5ac;cursor:pointer;font-size:14px;font-weight:600;margin-top:13px}
+.change input{width:18px;height:18px;margin:0;accent-color:#2d715f}
+.outcome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;font-size:14px;margin:12px 0 8px;border-top:1px solid #527384;padding-top:10px}
+#answer{color:#b8e8c6;font-size:16px}#answer.bad{color:#ffd2ad}
+#receipts{margin:24px 0 0;padding:18px 20px;background:#eef2ea;border:1px solid #d0dace;border-radius:12px}
+#receipts h2{font-size:28px;margin:0 0 7px}
+#receipts p{font-size:15px;margin:0 0 12px;color:var(--muted)}
+#receipts .entry{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:12px;border-top:1px solid #c8d5c7;padding:11px 0;font-size:15px}
+.entry nav{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end;font-size:14px}
+@media(max-width:560px){#receipts .entry{grid-template-columns:1fr}.entry nav{justify-content:start}.witness .switch button{font-size:12px;padding:7px 2px}}
+.switch{display:flex;gap:5px;padding:4px;background:#0b202b;border-radius:8px}
+.switch button,.pick button{flex:1;border:none;padding:10px 12px;min-height:40px;border-radius:5px;font:650 14px/1.3 var(--ui)}
+.switch button{background:transparent;color:#d6e4e2}
+.switch button[aria-pressed=true]{background:#edcf91;color:#1c2f35}
+.witness p{font-size:14px;color:#d5e3df;margin:14px 0 0;min-height:43px}
+.witness strong{color:#ffe4a2}
+.navigation{padding:24px 0 19px;border-top:1px solid #b6b8aa}
+.pick{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pick button{background:transparent;color:#39555d;flex:none}
+.pick button[aria-pressed=true]{background:#dce9df;color:#155a46}
+.pick button:hover{background:#efe5d2}
+.search{background:#fffdf8;border:1px solid #b7b6aa;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:7px}
+.search input{min-width:0;width:177px;background:transparent;border:0;padding:10px 0;font-size:14px}
+.search svg{width:18px;color:#44635d}.search:focus-within{outline:2px solid #b97a25}.search input:focus{outline:0}
+#count{font:14px var(--ui);color:var(--muted)}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #24332705;overflow:hidden}
+.brief{padding:20px 23px;display:flex;gap:18px}
+.num{width:62px;height:70px;flex:none;background:#e8eee5;color:var(--pine);display:grid;place-items:center;border-radius:8px}
+.num svg{width:48px;height:48px}
+.card:nth-child(3n+1) .num{background:#f7e9d9;color:#8b4b2d}
+.card:nth-child(3n+2) .num{background:#e4eef0;color:#325967}
+.card h3{font-size:clamp(24px,2.2vw,31px);margin:4px 0 9px}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.brief p{font-size:15px;line-height:1.5;color:#38545e;min-height:45px}
+.card details{border-top:1px solid #e8e3d6}
+summary{list-style:none;color:#2a5a4e;font-size:14px;font-weight:600;padding:14px 22px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f4efe3}
+summary::after{content:"+";float:right;font-size:21px;font-weight:400;line-height:1}
+details[open]>summary::after{content:"−"}
+.facts{padding:3px 22px 19px;font-size:15px}.facts p{max-width:76ch;margin:4px 0 14px}
+.facts .question{border-left:3px solid #d5a653;background:#fbf2df;padding:11px 13px;margin:8px 0 15px}
+.facts nav{display:flex;gap:9px 16px;flex-wrap:wrap;font-size:14px}
+.facts .cap{display:block}.facts .line{font-size:13px;color:var(--muted)}
+.role{font:600 13px/1.3 var(--ui);border-radius:5px;color:#205543;background:#e0ecdf;padding:6px 10px;margin:10px 0 0;overflow-wrap:anywhere}.role.mention{color:#7b421d;background:#f7e5cd}.noluck{padding:16px 0;color:var(--muted)}
+#guide{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#eeece1}
+#guide .facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted)}
+#guide summary{font-size:16px}
+footer{font-size:13px;color:var(--muted);padding:25px 0 38px}
+@media(max-width:1030px){.hero{gap:3%}.witness{padding:18px}.brief{padding:18px;gap:12px}.num{width:49px;height:60px}.num svg{width:42px}.card h3{min-height:50px}.intro{font-size:16px}}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding:28px 0;gap:23px}.hero h1 br{display:none}.intro{max-width:65ch}.witness p{min-height:0}.navigation .row{gap:10px}.navigation>div:last-child{width:100%}#cards{grid-template-columns:1fr}.card h3,.brief p{min-height:0}.card h3{font-size:27px}}
+@media(max-width:560px){.mast{gap:2px}.brand{font-size:13px}.brand svg{width:20px;height:25px}.mast .cap,.witness .cap{font-size:10px}.hero{padding:20px 0}h1{font-size:46px}.hero h1 br{display:block}.go{gap:13px;margin-top:15px}.link{padding:11px 13px}.witness{padding:16px 13px}.witness .row{gap:6px}.witness .tiny{font-size:11px}.switch button{font-size:13px;padding:7px 4px}.witness p{font-size:13px}.cap{font-size:10px}.num{width:40px;height:46px}.num svg{width:34px}.brief{gap:10px;padding:15px}.card h3{font-size:24px}.brief p{font-size:14px}.pick{gap:1px}.pick button{font-size:13px;padding:9px 7px}.search,.search input{width:100%}.navigation{padding:15px 0}.card summary{padding:12px 15px}.facts{padding:0 15px 16px;font-size:14px}#guide .facts{grid-template-columns:1fr;gap:4px}}
+</style>
+</head><body><header><div class="wrap mast row">
+<div class="brand"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><span class="cap">Clean Peaches &nbsp; / &nbsp; Offline field guide &nbsp; 05</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="cap">The courier &nbsp; / &nbsp; A three-date review</div>
+<h1>Same name.<br> <i>Same story?</i></h1>
+<p class="intro">For the original record, every pair of dates leaves receipts 1 and 2 in play. One reviewer asks for a single explanation that works across all three dates. Try it, then put a rival history through the same review.</p>
+<div class="go"><a class="link" href="courier-review.html">Run the review <span>→</span></a><a href="#receipts">Inspect all three proofs</a></div></div>
+<div class="witness"><div class="row"><span class="cap">Which dates are visible?</span><span class="tiny">Fictional record</span></div>
+<div class="switch" role="group" aria-label="Visible dates"><button data-pick="0">1 + 2</button><button data-pick="1">1 + 3</button><button data-pick="2">2 + 3</button><button data-pick="3">All three</button></div>
+<div id="record"></div>
+<div class="outcome"><span>Matching rival</span><strong id="answer"></strong></div>
+<p id="finding" aria-live="polite"></p>
+<label class="change"><input type="checkbox" id="other">Test rival R1 as the reference</label>
+</div>
+</section>
+<div class="navigation row"><div class="row"><h2>Field guide</h2><span id="count" role="status"></span></div>
+<div class="row"><div class="pick" role="group" aria-label="Topic"><button aria-pressed="true">All</button><button>Disclosure</button><button>Review</button></div>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input id="query" type="search" aria-label="Search by subject or law" placeholder="Search by topic or law"></label></div></div>
+<div id="cards"></div>
+<p class="noluck" hidden>No matches. Try a different topic or search for “ExactLaw”.</p>
+<section id="receipts"><h2>Three checks on the same case</h2>
+<p>The first checks the reach of the calendar. The others use the same four records, changing only which one is under review. All identifiers and histories are fictional.</p>
+<div class="entry"><span>All dates are linked. A pass across all admitted runs would suffice.</span><nav><a href="courier-receipts/dates/Schedule.lean">Lean</a><a href="courier-receipts/dates/Schedule.v">Rocq</a><a href="courier-receipts/dates/schedule.json">Request &amp; result</a></nav></div>
+<div class="entry"><span>The original passes every pair, then fails on all three.</span><nav><a href="courier-receipts/reference/Panel.lean">Lean</a><a href="courier-receipts/reference/Panel.v">Rocq</a><a href="courier-receipts/reference/panel.json">Request &amp; result</a></nav></div>
+<div class="entry"><span>Rival R1 already fails on dates 1 and 2.</span><nav><a href="courier-receipts/other/Panel.lean">Lean</a><a href="courier-receipts/other/Panel.v">Rocq</a><a href="courier-receipts/other/panel.json">Request &amp; result</a></nav></div></section>
+<details id="guide"><summary>What do two proofs buy me?</summary><div class="facts"><div><strong>Compare the promises.</strong><p>A peach starts with a question. A PEAR gives the same intended statement a proof in Lean and another in Rocq. Each study includes its assumptions, a test that could have gone wrong and a way to replay the work.</p></div><div><strong>Decide what the evidence earns.</strong><p>The proof systems can share the same mistaken specification. Here a rival must use a different receipt, match the observed labels and be admitted as a complete history. The review cannot say that a sender supplied every possible history or that the reviewer saw nothing else.</p></div></div></details>
+</main>
+<footer class="wrap row"><span>Christopher D. Pang with Hearthline &nbsp; · &nbsp; 26 December 2026</span><a href="courier.json">Machine-readable index</a></footer>
+<script id="catalog" type="application/json">{
+  "title": "The courier",
+  "version": "05",
+  "date": "26 December 2026",
+  "baskets": [
+    {
+      "folder": "the-odd-receipt",
+      "module": "Partner",
+      "family": "Disclosure",
+      "name": "The odd receipt",
+      "title": "What can the courier infer?",
+      "try": "Select the fifth receipt. Compare two fixed rules, then try choosing either neighbor privately.",
+      "result": "A public selector for one packet needs pairs plus a full-packet group with no lone member. The best fixed saving is n for even n and n−3 for odd n.",
+      "question": "Can someone see which other receipt the sender chose, or even how they chose it?",
+      "law": "SpectrumLaw",
+      "test": "Execution",
+      "rust": "partner",
+      "laws": [
+        "SpareLaw",
+        "CollisionLaw",
+        "PriceLaw",
+        "CharacterLaw",
+        "EvenLaw",
+        "LimitLaw",
+        "BuildLaw",
+        "SpectrumLaw",
+        "BestLaw",
+        "OddLaw",
+        "RingLaw",
+        "HiddenLaw",
+        "VisibleLaw"
+      ],
+      "source_package": "The-Odd-Receipt.zip",
+      "source_sha256": "84d1db14b0cb486b5941cc49f3c008f6a5eafe3048bc08bbda438d677dcd7644"
+    },
+    {
+      "folder": "repeat-business",
+      "module": "Dispatch",
+      "family": "Disclosure",
+      "name": "Repeat business",
+      "title": "Did a second delivery help?",
+      "try": "Keep the same labels. Alternate between visible and hidden dates, then change the promise.",
+      "result": "The other endpoint must have one admitted history reversing every visible turn. If both directions are freely available each time, two of 131,072 turn strings retain ambiguity after 17 visible steps.",
+      "question": "Are both records about the same exception? Which dates and directions were visible?",
+      "law": "ScopeLaw",
+      "test": "Execution",
+      "rust": "dispatch",
+      "laws": [
+        "EdgeLaw",
+        "TraceLaw",
+        "ScopeLaw",
+        "BlankLaw",
+        "HeldLaw",
+        "VoteLaw",
+        "ReaderLaw",
+        "BreakLaw",
+        "AllLaw",
+        "SideLaw",
+        "SplitLaw",
+        "CountLaw",
+        "FullLaw",
+        "OneLaw",
+        "MirrorLaw",
+        "PhaseLaw"
+      ],
+      "source_package": "Repeat-Business.zip",
+      "source_sha256": "d6b2449d46c45f302e0d480a8947601932ca087bf6d00c3eb2872aeaf38d379f"
+    },
+    {
+      "folder": "two-dates-at-a-time",
+      "module": "Calendar",
+      "family": "Review",
+      "name": "Two dates at a time",
+      "title": "Which dates need a check?",
+      "try": "Compare two teams covering 64 pairs with one hub covering 16. Make a receipt for your own calendar.",
+      "result": "When the same pair checks pass on every admitted history, the universal guarantee is equivalent to connecting the dates. A period of t dates needs at least t−1 pairs.",
+      "question": "Who established that every permitted case passed those comparisons?",
+      "law": "NetworkLaw",
+      "test": "Execution",
+      "rust": "calendar",
+      "laws": [
+        "RestrictLaw",
+        "LocalLaw",
+        "PhaseTestLaw",
+        "EscalateLaw",
+        "WitnessLaw",
+        "NetworkLaw",
+        "GlueLaw",
+        "ShortLaw",
+        "BudgetLaw",
+        "StarLaw",
+        "PriceLaw"
+      ],
+      "source_package": "Two-Dates-At-A-Time.zip",
+      "source_sha256": "3b5b1e1b935c32cbd8cf2c4e675695cf6c2cc15200f5190294b237921db2a255"
+    },
+    {
+      "folder": "the-date-you-skipped",
+      "module": "Exceptions",
+      "family": "Review",
+      "name": "The date you skipped",
+      "title": "Did one history fit every date?",
+      "try": "Skip one date, then another. Watch a different history for the same receipt appear each time.",
+      "result": "One selected reference can pass every incomplete view and fail on the full record. Exactly t rival histories suffice and are necessary to do that over t dates.",
+      "question": "Which complete rival explains every visible label? Would the review still work on the rivals themselves?",
+      "law": "ShapeLaw",
+      "test": "Execution",
+      "rust": "ledger",
+      "laws": [
+        "TestLaw",
+        "UnionLaw",
+        "PanelLaw",
+        "PairLaw",
+        "ConstantLaw",
+        "RivalLaw",
+        "ShapeLaw",
+        "AdmitLaw",
+        "ConstructionLaw",
+        "ExactLaw",
+        "TwoLaw",
+        "DifferentLaw"
+      ],
+      "source_package": "The-Date-You-Skipped.zip",
+      "source_sha256": "0b937179c923c41fff851a5ad995515690579478f712a0a1da829bd800524bb7"
+    }
+  ]
+}</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),cat=JSON.parse($('#catalog').textContent);
+const icons=[
+'<rect x="7" y="6" width="17" height="22" rx="2"/><rect x="32" y="6" width="17" height="22" rx="2"/><path d="M11 13h9m-9 6h6m19-6h9m-9 6h6M16 28v6q0 5 5 5h14q5 0 5-5v-6M28 39v6"/><circle cx="28" cy="48" r="3"/>',
+'<circle cx="10" cy="37" r="6"/><circle cx="28" cy="15" r="6"/><circle cx="46" cy="37" r="6"/><path d="m14 32 10-12m8 0 10 12M10 47h36m-3-3 3 3-3 3"/>',
+'<rect x="8" y="18" width="40" height="21" rx="4"/><path d="M16 18V7h24v11M16 33v16h24V33M13 33h30m-21 6h12m-12 5h8m7-19h4"/>',
+'<path d="M7 14h42v29H7zM21 14v29m14-29v29M11 23l3 3 4-6m7 3 3 3 4-6m7 1 6 6m0-6-6 6M11 35h6m8 0h6m8 0h6"/>',
+'<path d="M21 37h14c0-7 8-9 8-17a15 15 0 0 0-30 0c0 8 8 10 8 17zm1 5h12m-10 5h8m-4-10V25l-5-4m5 4 5-4M7 15l-4-2m46 2 4-2"/>',
+'<rect x="5" y="10" width="46" height="15" rx="2"/><rect x="5" y="31" width="46" height="15" rx="2"/><path d="M20 10v15m15-15v15M28 31v15"/><circle cx="13" cy="18" r="2"/><circle cx="40" cy="38" r="2"/>',
+'<path d="M9 14h35m-6-6 6 6-6 6M47 43H12m6-6-6 6 6 6"/><circle cx="12" cy="28" r="5"/><circle cx="28" cy="28" r="5"/><circle cx="44" cy="28" r="5"/><path d="m41 25 6 6m-6 0 6-6"/>',
+'<path d="M24 14 12 37m20-23 12 23M16 43h24"/><circle cx="28" cy="10" r="7"/><circle cx="9" cy="43" r="7"/><circle cx="47" cy="43" r="7"/>'];
+let picked=0;
+function scene(k){
+ picked=k;
+ const at=$('#other').checked?1:0,visible=[[0,1],[0,2],[1,2],[0,1,2]][k],names=['Original','R1','R2','R3'];
+ const labels=[['1+2','1+2','1+2'],['2+3','1+2','1+2'],['1+2','2+3','1+2'],['1+2','1+2','2+3']];
+ const matches=labels.map((row,i)=>({id:i,ok:(i===0)!==(at===0)&&visible.every(j=>row[j]===labels[at][j])})).filter(r=>r.ok).map(r=>r.id);
+ let html='<span>History</span>'+[1,2,3].map(i=>'<span>Date '+i+'</span>').join('');
+ for(let i=0;i<4;i++){
+   html+='<span>'+(i===0?'#1 · ':'#2 · ')+names[i]+(i===at?' •':'')+'</span>';
+   for(let j=0;j<3;j++){
+     const mask=!visible.includes(j);
+     let cls=mask?'off':i===at?'actual':matches.includes(i)?'passing':labels[i][j]===labels[at][j]?'':'diff';
+     html+='<b class="'+cls+'">'+(mask?'—':labels[i][j])+'</b>';
+   }
+ }
+ $('#record').innerHTML=html;
+ $('#answer').textContent=matches.length?matches.map(i=>names[i]).join(', '):'None';
+ $('#answer').classList.toggle('bad',!matches.length);
+ $('#finding').textContent=at===0?(matches.length?
+ 'Receipt 2 can explain the visible pairs using '+names[matches[0]]+'. Change the dates. The rival’s name stays the same.':
+ 'Each story for receipt 2 fails on a different date. None works throughout.'):
+ (matches.length?'The original is a rival for R1 while date 1 is hidden. R2 and R3 share R1’s receipt number.':
+ 'R1 uses receipt 2. Only the original uses another receipt, and it disagrees on date 1. The rule fails this test.');
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pick)===k));
+}
+$('#other').onchange=()=>scene(picked);document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>scene(+b.dataset.pick));scene(0);
+function esc(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+cat.baskets.forEach((r,i)=>{
+ const f=r.folder+'/',entry=document.createElement('article');
+ entry.className='card';entry.id=r.folder;
+ const links=[['Argument','README.md'],['Proof map','MAP.md'],['Lean','lean/'+r.module+'.lean'],['Rocq','rocq/'+r.module+'.v'],['Terms','common/'+r.module+'.terms'],['Replay log','results/Verification.txt'],['Test results','results/'+r.test+'.txt']];
+ if(r.rust)links.push(['Rust','rust/'+r.rust+'.rs']);
+ entry.innerHTML='<div class="brief"><div class="num"><svg width="54" height="54" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[[1,6,7,3][i]]+'</svg></div><div><div class="cap">0'+(i+1)+' &nbsp; / &nbsp; '+esc(r.family)+'</div><h3><a href="'+f+'index.html">'+esc(r.title)+'&nbsp;↗</a></h3><p>'+esc(r.try)+'</p><div class="role" hidden></div></div></div><details><summary>Result &amp; proof files</summary><div class="facts"><span class="cap">'+esc(r.name)+'</span><p>'+esc(r.result)+'</p><div class="question">'+esc(r.question)+'</div><p class="line">Start with <b>'+r.module+'.'+r.law+'</b></p><nav>'+links.map(([a,b])=>'<a href="'+f+b+'">'+a+'</a>').join('')+'</nav></div></details>';
+ $('#cards').append(entry);
+});
+let topic='All';
+function filter(){
+ let k=0,value=$('#query').value.toLowerCase().trim();
+ const ownerOf=r=>r.laws.find(law=>law.toLowerCase()===value||(r.module+'.'+law).toLowerCase()===value);
+ const exact=cat.baskets.some(ownerOf);let owners=0;
+ cat.baskets.forEach(r=>{
+   const match=Object.entries(r).filter(([key])=>!key.startsWith('source_')).flatMap(([,v])=>v).concat(r.laws.map(l=>r.module+'.'+l)).join(' ').toLowerCase().includes(value);
+   const show=(topic==='All'||topic===r.family)&&match;
+   $('#'+r.folder).hidden=!show;
+   const role=$('#'+r.folder+' .role'),law=ownerOf(r);
+   role.hidden=!exact;
+   role.classList.toggle('mention',!law);
+   role.textContent=exact?(law?'Defines '+r.module+'.'+law:'Mentions the name only'):'';
+   if(show){k++;if(law)owners++}
+ });
+ $('#count').textContent=k+' of '+cat.baskets.length+(exact?' · '+owners+' definition'+(owners===1?'':'s'):'');$('.noluck').hidden=k>0
+}
+const buttons=[...document.querySelectorAll('.pick button')];buttons.forEach(b=>b.onclick=()=>{topic=b.textContent;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
+$('#query').oninput=filter;filter();
+</script></body></html>

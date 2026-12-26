@@ -1,0 +1,58 @@
+@@ Part
+fun n x y => allN (fun i => implies (ltN i n) (implies (eqB (x i) lit) (eqB (y i) lit)))
+@@ Join
+fun x y i => orB (x i) (y i)
+@@ Meet
+fun x y i => andB (x i) (y i)
+@@ Exact
+fun n a b => allSeen (fun s => eqN (addN (a s) (b s)) (count n s))
+@@ Safe
+fun n a b => allSeen (fun s => allSeen (fun x => allSeen (fun y =>
+  implies (Part n x s) (implies (Part n y s) (leN (addN (a x) (b y)) (count n s))))))
+@@ Up
+fun n a => allSeen (fun x => allSeen (fun s => implies (Part n x s) (leN (a x) (a s))))
+@@ Ready
+fun n a b => both (Exact n a b) (Safe n a b)
+@@ UnitBound
+fun n a => allSeen (fun x => allSeen (fun s => implies (Part n x s)
+  (both (leN (a x) (a s)) (leN (addN (a s) (count n x)) (addN (a x) (count n s))))))
+@@ Other
+fun n a x => subN (count n x) (a x)
+@@ Named
+fun n owners x => count n (Meet owners x)
+@@ Reserve
+fun n limit x => least limit (count n x)
+@@ Bad
+fun n x => choose (sameN (count n x) one) one zero
+@@ ValidLaw
+allN (fun n => allRule (fun a => allRule (fun b => implies (Exact n a b)
+  (iffP (Safe n a b) (both (Up n a) (Up n b))))))
+@@ ExtensionLaw
+allN (fun n => allRule (fun a =>
+  iffP (someRule (fun b => Ready n a b))
+    (both (eqN (a empty) zero) (UnitBound n a))))
+@@ OtherLaw
+allN (fun n => allRule (fun a => allRule (fun b =>
+  implies (Ready n a b) (allSeen (fun x => eqN (b x) (Other n a x))))))
+@@ BoundsLaw
+allN (fun n => allRule (fun a => allRule (fun b => implies (Ready n a b)
+  (allSeen (fun x => allSeen (fun y => both
+    (leN (count n (Meet x y)) (addN (a x) (b y)))
+    (leN (addN (a x) (b y)) (count n (Join x y)))))))))
+@@ NamedLaw
+allN (fun n => allSeen (fun owners =>
+  Ready n (Named n owners) (Other n (Named n owners))))
+@@ ExtremesLaw
+allN (fun n => allSeen (fun x => allSeen (fun y =>
+  both (eqN (addN (Named n (fun i => notB (x i)) x) (Other n (Named n (fun i => notB (x i))) y))
+             (count n (Meet x y)))
+       (eqN (addN (Named n x x) (Other n (Named n x) y)) (count n (Join x y))))))
+@@ ReserveLaw
+allN (fun n => allN (fun limit =>
+  Ready n (Reserve n limit) (Other n (Reserve n limit))))
+@@ FlexibleLaw
+deny (someSeen (fun owners =>
+  allSeen (fun x => eqN (Reserve two one x) (Named two owners x))))
+@@ CounterLaw
+both (Exact two (Bad two) (Other two (Bad two)))
+     (deny (Safe two (Bad two) (Other two (Bad two))))

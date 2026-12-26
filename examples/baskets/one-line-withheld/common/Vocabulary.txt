@@ -1,0 +1,21 @@
+[Lean]
+import Shortest
+
+/-! All listed quotes stay in the review. One item's comparison cells
+    are unavailable. Missing comparisons may vary independently. -/
+namespace Withheld
+open RunNames LineItems Shortest
+
+def before (i k : Nat) := decide (i < k)
+def selectBit (b x y : Bool) := if b then x else y
+def clean : Nat → (Nat → Bool) → Bool
+  | 0,_ => true
+  | t+1,row => clean t row && !(row t)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems Shortest.
+
+Definition before (i k : nat) := i <? k.
+Definition selectBit (b x y : bool) := if b then x else y.
+Fixpoint clean (t : nat) (row : nat -> bool) : bool :=
+  match t with 0 => true | S k => andb (clean k row) (negb (row k)) end.

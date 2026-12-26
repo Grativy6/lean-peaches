@@ -1,0 +1,121 @@
+"""Count and index schedules that could give one proposed list in one omitted order."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from check import indexed
+from crosscheck import trials,sources,prepare,replay,parse,programs
+from verify import ROOT,common,digest,require
+
+def cents(x):
+    require(re.fullmatch(r'(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?',x),
+            'Expected a nonnegative amount with at most 9 whole digits and 2 decimals')
+    a,_,b=x.partition('.')
+    return int(a)*100+int(b.ljust(2,'0'))
+
+def grid(raw):
+    require(len(raw)<=262144,'Table too large')
+    text=raw.decode('utf-8-sig').replace('\r\n','\n').removesuffix('\n')
+    rows=[r.split('\t') for r in text.split('\n')]
+    headers=rows[0]
+    require(1<=len(rows)<=6,'Use at most 5 complete visible item rows')
+    require(3<=len(headers)<=8 and headers[:2]==['Line','Invoice'],
+            'Expected Line, Invoice and 1 to 6 named quote columns separated by tabs')
+    require(all(len(row)==len(headers) for row in rows),'Missing or extra cell')
+    for labels in [headers,[r[0] for r in rows[1:]]]:
+        require(all(x==x.strip() and 0<len(x)<=80 and not re.search(r'[\x00-\x1f\x7f]',x)
+                    for x in labels) and len(labels)==len(set(labels)),
+                'Labels must be distinct and nonempty, without edge whitespace or controls')
+    values=[[cents(x) for x in r[1:]] for r in rows[1:]]
+    masks=[''.join('0' if row[0]==row[j] else '1' for row in values) or '-'
+           for j in range(1,len(headers)-1)]
+    return ' '.join([str(len(values))]+masks)
+
+
+def request(raw,cap,drops):
+    t,*words=grid(raw).split()
+    require(drops and cap and not re.search(r'\s',drops+cap),'Provide a cap and a comma-separated sequence or dash')
+    q=' '.join(['count',t,cap,drops]+words)
+    parse(q)
+    return q
+
+def generate(line,raw,exes,pick=None):
+    line=' '.join(line.split())
+    t,k,words,drops=parse(line)
+    _,answer,waits,examples=trials(exes,[line])[0]
+    kind,n,*_=answer.split()
+    total=int(n) if kind=='ok' else 0
+    if pick is not None:
+        require(type(pick)==int and 0<=pick<total,'Choose a zero-based label below the count, or omit --pick')
+        examples=[(pick,indexed(drops,waits,pick))]
+    rows=[(line,answer,waits,examples)]
+    files=sources(rows)
+    base=['verify.py','check.py','crosscheck.py','certify.py']
+    for name in ('proof','common','lean','rocq','rust'):
+        base.extend(p.relative_to(ROOT).as_posix() for p in (ROOT/name).rglob('*') if p.is_file())
+    meta={'format':'omission-clock/1','request':line,'result':answer,'status':kind,
+          'visible_source_sha256':None if raw is None else sha256(raw).hexdigest(),
+          'omission_order':[i+1 for i in drops],
+          'survivors':[i+1 for i in range(len(words)) if i not in drops],
+          'cap':k,'count':total,'requested_label':pick,
+          'checked_schedules':[{'label':z,'order':[i+1 for i in w]} for z,w in examples],
+          'proved':('All valid schedules for this omitted order and these survivors are indexed once each. The sample orders have the listed labels.'
+                    if total else 'No order with this omission sequence can leave the proposed survivors.'),
+          'computed':{'causes':{'lost':'Original yes is uncovered','extra':'A survivor has no sole-match reason','ok':'All required tests passed'}[kind],
+                  'threshold_witnesses':[{'quote':i+1,'wait_for':h,'factor':len(drops)-h+j+1,
+                                           'item_positions':[x+1 for x in range(t) if mask>>x&1]}
+                                          for j,(i,h,mask) in enumerate(waits)]},
+          'boundary':'The proof checks the relabeling, thresholds and index when possible. It concerns the given table and process. No order is inferred as the historical one.',
+          'proof_sha256':{name:sha256(b).hexdigest() for name,b in files.items()},
+          'kit_sha256':{name:digest(ROOT/name) for name in sorted(base)}}
+    files['review.json']=(json.dumps(meta,indent=2,sort_keys=True)+'\n').encode()
+    return files,rows
+
+def compare(folder,files):
+    for name,b in files.items():
+        require((folder/name).read_bytes()==b,'Different request, proof or kit at '+name)
+
+def export(folder,files):
+    folder.mkdir(exist_ok=False)
+    for name,b in files.items():
+        with (folder/name).open('xb') as out:out.write(b)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    src=parser.add_mutually_exclusive_group(required=True)
+    src.add_argument('--tsv',type=Path,help='Aligned items for review. Use only approved values.')
+    src.add_argument('--case',help='Direct flags, e.g. "count 4 1 4,5 0111 1011 1100 0011 0110"')
+    parser.add_argument('--cap',help='With TSV, the largest number of items in a review')
+    parser.add_argument('--omit',help='With TSV, the complete ordered subsequence of omitted IDs, or - for none')
+    parser.add_argument('--pick',type=int,help='Verify this zero-based schedule label instead of first, middle and last')
+    dest=parser.add_mutually_exclusive_group()
+    dest.add_argument('--save',type=Path,help='Save sources and receipt in a new folder')
+    dest.add_argument('--compare',type=Path,help='Compare against a saved review using your independently selected input')
+    args=parser.parse_args()
+    if args.save:require(not args.save.exists(),'Choose a new output directory.')
+    raw=None
+    if args.tsv is not None:
+        with args.tsv.open('rb') as f:raw=f.read(262145)
+        line=request(raw,args.cap,args.omit)
+    else:
+        require(args.cap is None and args.omit is None,'Supply the cap and schedule in the direct request.')
+        line=args.case
+        parse(line)
+    common()
+    with TemporaryDirectory() as td:
+        d=Path(td)
+        files,rows=generate(line,raw,programs(d),args.pick)
+        if args.compare:compare(args.compare,files)
+        prepare(d)
+        replay(d,files,rows)
+        if args.tsv:require(digest(args.tsv)==sha256(raw).hexdigest(),'Source changed during review')
+        if args.save:export(args.save,files)
+        if args.compare:print('PASS manifest and both proof sources match the separate input.')
+    receipt=json.loads(files['review.json'])
+    print('COUNT',receipt['count'],receipt['proved'])
+    for case in receipt['checked_schedules']:print('Schedule',case)
+    print(receipt['boundary'])
+
+if __name__=='__main__':main()

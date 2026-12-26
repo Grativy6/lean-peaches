@@ -1,0 +1,85 @@
+@@ Miss
+fun d i x => eqB (d i x) lit
+@@ Whole
+fun t m d => someN (fun i => both (ltN i m)
+  (allN (fun x => implies (ltN x t) (eqB (d i x) off))))
+@@ Dirty
+fun t m d => allN (fun i => implies (ltN i m)
+  (someN (fun x => both (ltN x t) (Miss d i x))))
+@@ FitsView
+fun t k d w i => allN (fun a => implies (ltN a k)
+  (implies (ltN (w a) t) (eqB (d i (w a)) off)))
+@@ Hit
+fun t k d w i => someN (fun a => both (ltN a k)
+  (both (ltN (w a) t) (Miss d i (w a))))
+@@ Exposes
+fun t m k d w => allN (fun i => implies (ltN i m) (Hit t k d w i))
+@@ Passes
+fun t m k d => allMap (fun w => someN (fun i => both (ltN i m)
+  (FitsView t k d w i)))
+@@ Gap
+fun t m k d => both (Passes t m k d) (deny (Whole t m d))
+@@ Apart
+fun t m d => allN (fun i => allN (fun j => allN (fun x =>
+  implies (ltN i m) (implies (ltN j m) (implies (ltN x t)
+    (implies (Miss d i x) (implies (Miss d j x) (eqN i j))))))))
+@@ OnlyHere
+fun t d i x => both (Miss d i x) (allN (fun y => implies (ltN y t)
+  (implies (Miss d i y) (eqN y x))))
+@@ Dedicated
+fun t m d => allN (fun x => implies (ltN x t)
+  (someN (fun i => both (ltN i m) (OnlyHere t d i x))))
+@@ Permutation
+fun t d => both (both (Dirty t t d) (Apart t t d))
+  (both (allN (fun x => implies (ltN x t) (someN (fun i => both (ltN i t) (Miss d i x)))))
+    (allN (fun i => allN (fun x => allN (fun y =>
+      implies (ltN i t) (implies (ltN x t) (implies (ltN y t)
+        (implies (Miss d i x) (implies (Miss d i y) (eqN x y))))))))))
+@@ Omit
+fun k j a => choose (sameN a j) k a
+@@ Demo
+fun k i x => sameN (least i k) x
+@@ Sufficient
+fun t m k => allMenu (fun d => iffP (Passes t m k d) (Whole t m d))
+@@ WholeLaw
+allN (fun t => allN (fun m => allMenu (fun d =>
+  iffP (deny (Whole t m d)) (Dirty t m d))))
+@@ ViewLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allMap (fun w =>
+  iffP (deny (someN (fun i => both (ltN i m) (FitsView t k d w i))))
+    (Exposes t m k d w))))))
+@@ ItemLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d =>
+  implies (Gap t m k d) (ltN k t)))))
+@@ QuoteLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d =>
+  implies (Gap t m k d) (ltN k m)))))
+@@ SharingLaw
+allN (fun t => allN (fun k => allMenu (fun d =>
+  implies (Gap t (successor k) k d) (Apart t (successor k) d))))
+@@ DisjointLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d =>
+  implies (ltN k m) (implies (Apart t m d) (Passes t m k d))))))
+@@ MinimalLaw
+allN (fun t => allN (fun k => allMenu (fun d =>
+  iffP (Gap t (successor k) k d)
+    (both (Dirty t (successor k) d) (Apart t (successor k) d)))))
+@@ ItemsLaw
+allN (fun m => allN (fun k => allMenu (fun d =>
+  iffP (Gap (successor k) m k d)
+    (both (Dirty (successor k) m d) (Dedicated (successor k) m d)))))
+@@ SquareLaw
+allN (fun k => allMenu (fun d =>
+  iffP (Gap (successor k) (successor k) k d) (Permutation (successor k) d)))
+@@ BuildLaw
+allN (fun t => allN (fun m => allN (fun k =>
+  implies (ltN k t) (implies (ltN k m) (Gap t m k (Demo k))))))
+@@ PriceLaw
+allN (fun t => allN (fun m => allN (fun k =>
+  iffP (someMenu (fun d => Gap t m k d)) (both (ltN k t) (ltN k m)))))
+@@ ThresholdLaw
+allN (fun t => allN (fun m => allN (fun k =>
+  iffP (Sufficient t m k) (leN (least t m) k))))
+@@ ZeroLaw
+allN (fun t => allN (fun m => allMenu (fun d =>
+  iffP (Passes t m zero d) (ltN zero m))))

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which quote? · Branchline Systems</title>
+<style>
+:root{--ink:#122c36;--pine:#1c604d;--gold:#ecc27e;--line:#d8d2c4;--cream:#f8f5ed;--faint:#e6ebe2;--muted:#405c64;--rust:#89442c;--paper:#fffdf8;--head:Georgia,'Times New Roman',serif;--ui:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);margin:0;font:16px/1.5 var(--ui)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.08 var(--head);letter-spacing:-.035em}
+a{color:var(--pine);text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #b97a25;outline-offset:4px}
+.wrap{width:min(1180px,92%);margin:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}
+header{background:#102631;color:#fffaf2}.mast{min-height:68px;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px;letter-spacing:.075em}
+.brand svg{width:24px;height:31px}
+.cap{color:var(--pine);font-size:11.5px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;line-height:1.5}
+header .cap,.witness .cap{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4.7%;padding:43px 0 40px}
+h1{font-size:clamp(51px,5.3vw,76px);line-height:1.01;letter-spacing:-.052em;margin:12px 0 16px}
+h1 i{color:var(--pine)}.intro{color:#34535c;font-size:17px;max-width:48ch;line-height:1.55}
+.link{padding:12px 18px;border-radius:6px;display:inline-flex;align-items:center;gap:15px;color:white;background:var(--pine);font:650 14px var(--ui);text-decoration:none;border:1px solid var(--pine)}
+.link:hover{background:#174537}.link span{font-size:20px;line-height:1}
+.go{display:flex;gap:15px 22px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.go a:not(.link){font-size:14px;font-weight:600}
+.witness{background:#142f3c;padding:22px 25px 19px;border-radius:16px;color:white;box-shadow:0 6px 20px #18323512;position:relative;overflow:hidden}
+.witness .tiny{font-size:13px;color:#ccdfd9}
+.switch{margin:12px 0 10px}
+#record{border-spacing:4px;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+#record th,#record td{text-align:center;padding:6px 5px;line-height:1.25}
+#record th:first-child{text-align:left;padding-left:0}
+#record th{font-weight:500;color:#c8dfe1;font-size:14px}
+#record td{background:#244b5c;color:#ecf7f7;border-radius:5px;font-weight:600;min-width:51px}
+#record td.invoice{color:#ffe8ac;background:#483f31}
+#record td.fit{color:#103a2c;background:#9bdfc6}
+#record td.diff{color:#ffddd3;background:#863b2b}
+#record td.blank{color:#98b4bd;background:#0f2733}
+#view{display:inline-block;margin-top:14px;color:#ffe2a1;font-size:14px;font-weight:600}
+#receipts .entry.current{border-left:4px solid var(--pine);padding-left:11px;background:#e0eddf}
+#receipts .entry{padding-inline:9px;scroll-margin-top:16px}
+#receipts nav a{white-space:nowrap}
+@media(max-width:520px){#record th,#record td{font-size:13px;padding:6px 2px}#record{border-spacing:3px}#record td{min-width:35px}.witness .switch button{font-size:12px;padding:5px 3px}#record th:first-child{width:30%}}
+@media(max-width:355px){#record td{min-width:31px}#record th,#record td{font-size:12px}}
+.outcome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;font-size:14px;margin:12px 0 8px;border-top:1px solid #527384;padding-top:10px}
+#answer{color:#b8e8c6;font-size:16px}#answer.bad{color:#ffd2ad}
+#receipts{margin:24px 0 0;padding:18px 20px;background:#eef2ea;border:1px solid #d0dace;border-radius:12px}
+#receipts h2{font-size:28px;margin:0 0 7px}
+#receipts p{font-size:15px;margin:0 0 12px;color:var(--muted)}
+#receipts .entry{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:12px;border-top:1px solid #c8d5c7;padding:11px 0;font-size:15px}
+.entry nav{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end;font-size:14px}
+@media(max-width:560px){#receipts .entry{grid-template-columns:1fr}.entry nav{justify-content:start}.witness .switch button{font-size:12px;padding:7px 2px}}
+.switch{display:flex;gap:5px;padding:4px;background:#0b202b;border-radius:8px}
+.switch button,.pick button{flex:1;border:none;padding:10px 12px;min-height:40px;border-radius:5px;font:650 14px/1.3 var(--ui)}
+.switch button{background:transparent;color:#d6e4e2}
+.switch button[aria-pressed=true]{background:#edcf91;color:#1c2f35}
+.witness p{font-size:14px;color:#d5e3df;margin:14px 0 0;min-height:43px}
+.witness strong{color:#ffe4a2}
+.navigation{padding:24px 0 19px;border-top:1px solid #b6b8aa}
+.pick{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pick button{background:transparent;color:#39555d;flex:none}
+.pick button[aria-pressed=true]{background:#dce9df;color:#155a46}
+.pick button:hover{background:#efe5d2}
+.search{background:#fffdf8;border:1px solid #b7b6aa;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:7px}
+.search input{min-width:0;width:177px;background:transparent;border:0;padding:10px 0;font-size:14px}
+.search svg{width:18px;color:#44635d}.search:focus-within{outline:2px solid #b97a25}.search input:focus{outline:0}
+#count{font:14px var(--ui);color:var(--muted)}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #24332705;overflow:hidden}
+.brief{padding:20px 23px;display:flex;gap:18px}
+.num{width:62px;height:70px;flex:none;background:#e8eee5;color:var(--pine);display:grid;place-items:center;border-radius:8px}
+.num svg{width:48px;height:48px}
+.card:nth-child(3n+1) .num{background:#f7e9d9;color:#8b4b2d}
+.card:nth-child(3n+2) .num{background:#e4eef0;color:#325967}
+.card h3{font-size:clamp(24px,2.2vw,31px);margin:4px 0 9px}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.brief p{font-size:15px;line-height:1.5;color:#38545e;min-height:45px}
+.card details{border-top:1px solid #e8e3d6}
+summary{list-style:none;color:#2a5a4e;font-size:14px;font-weight:600;padding:14px 22px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f4efe3}
+summary::after{content:"+";float:right;font-size:21px;font-weight:400;line-height:1}
+details[open]>summary::after{content:"−"}
+.facts{padding:3px 22px 19px;font-size:15px}.facts p{max-width:76ch;margin:4px 0 14px}
+.facts .question{border-left:3px solid #d5a653;background:#fbf2df;padding:11px 13px;margin:8px 0 15px}
+.facts nav{display:flex;gap:9px 16px;flex-wrap:wrap;font-size:14px}
+.facts .cap{display:block}.facts .line{font-size:13px;color:var(--muted)}
+.role{font:600 13px/1.3 var(--ui);border-radius:5px;color:#205543;background:#e0ecdf;padding:6px 10px;margin:10px 0 0;overflow-wrap:anywhere}.role.mention{color:#7b421d;background:#f7e5cd}.noluck{padding:16px 0;color:var(--muted)}
+#guide{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#eeece1}
+#guide .facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted)}
+#guide summary{font-size:16px}
+footer{font-size:13px;color:var(--muted);padding:25px 0 38px}
+@media(max-width:1030px){.hero{gap:3%}.witness{padding:18px}.brief{padding:18px;gap:12px}.num{width:49px;height:60px}.num svg{width:42px}.card h3{min-height:50px}.intro{font-size:16px}}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding:28px 0;gap:23px}.hero h1 br{display:none}.intro{max-width:65ch}.witness p{min-height:0}.navigation .row{gap:10px}.navigation>div:last-child{width:100%}#cards{grid-template-columns:1fr}.card h3,.brief p{min-height:0}.card h3{font-size:27px}}
+@media(max-width:560px){.mast{gap:2px}.brand{font-size:13px}.brand svg{width:20px;height:25px}.mast .cap,.witness .cap{font-size:10px}.hero{padding:20px 0}h1{font-size:46px}.hero h1 br{display:block}.go{gap:13px;margin-top:15px}.link{padding:11px 13px}.witness{padding:16px 13px}.witness .row{gap:6px}.witness .tiny{font-size:11px}.switch button{font-size:13px;padding:7px 4px}.witness p{font-size:13px}.cap{font-size:10px}.num{width:40px;height:46px}.num svg{width:34px}.brief{gap:10px;padding:15px}.card h3{font-size:24px}.brief p{font-size:14px}.pick{gap:1px}.pick button{font-size:13px;padding:9px 7px}.search,.search input{width:100%}.navigation{padding:15px 0}.card summary{padding:12px 15px}.facts{padding:0 15px 16px;font-size:14px}#guide .facts{grid-template-columns:1fr;gap:4px}}
+</style>
+</head><body><header><div class="wrap mast row">
+<div class="brand"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><span class="cap">Clean Peaches &nbsp; / &nbsp; Offline field guide &nbsp; 06</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="cap">Which quote? &nbsp; / &nbsp; Procurement review</div>
+<h1>One invoice.<br> <i>Three quotes.</i></h1>
+<p class="intro">The buyer checks two prices at a time. There’s always a quote that matches. Try to find one that covers the whole bill, then see what happens when a supplier withholds a price.</p>
+<div class="go"><a class="link" href="invoice-review.html">Try the five-minute review <span>→</span></a><a href="no-shorter-list/index.html">Check your own table</a></div></div>
+<div class="witness"><div class="row"><span class="cap">Fabrication invoice</span><span class="tiny">Fictional amounts</span></div>
+<div class="switch" role="group" aria-label="What is visible"><button data-pick="0">All lines</button><button data-pick="1">Hide delivery</button><button data-pick="2">Hide plate</button></div>
+<table id="record" aria-label="Exact quoted amounts"><thead><tr><th>Line</th><th>Invoice</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody></tbody></table>
+<div class="outcome"><span>Visible match</span><strong id="answer"></strong></div>
+<p id="finding" aria-live="polite"></p><a href="#receipts" id="view">Inspect this result ↓</a></div>
+</section>
+<div class="navigation row"><div class="row"><h2>Field guide</h2><span id="count" role="status"></span></div>
+<div class="row"><div class="pick" role="group" aria-label="Topic"><button aria-pressed="true">All</button><button>Match</button><button>Privacy</button></div>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input id="query" type="search" aria-label="Search by subject or law" placeholder="Search by topic or law"></label></div></div>
+<div id="cards"></div>
+<p class="noluck" hidden>No matches. Try a different topic or search for “PriceLaw”.</p>
+<section id="receipts">
+<h2>Which conclusion did we earn?</h2>
+<p>These are three separate inputs from one fictional job. Each receipt has a proof in Lean and another in Rocq. The demonstration includes the full synthetic bill. For a private review, send only a separately prepared visible sheet.</p>
+<div class="entry" id="scope0"><span>Full invoice · Three lines are necessary and sufficient to rule out every listed quote.</span><nav><a href="invoice-receipts/sheets/full.tsv" download>TSV</a><a href="invoice-receipts/full/Invoice.lean">Lean</a><a href="invoice-receipts/full/Invoice.v">Rocq</a><a href="invoice-receipts/full/result.json">Receipt</a></nav></div>
+<div class="entry" id="scope1"><span>Delivery withheld · The three remaining lines still prove a conflict.</span><nav><a href="invoice-receipts/sheets/delivery.tsv" download>TSV</a><a href="invoice-receipts/delivery/Invoice.lean">Lean</a><a href="invoice-receipts/delivery/Invoice.v">Rocq</a><a href="invoice-receipts/delivery/range.json">Receipt</a></nav></div>
+<div class="entry" id="scope2"><span>Plate withheld · Quote A survives. A full match and conflicts needing one to three lines are all possible.</span><nav><a href="invoice-receipts/sheets/plate.tsv" download>TSV</a><a href="invoice-receipts/plate/Invoice.lean">Lean</a><a href="invoice-receipts/plate/Invoice.v">Rocq</a><a href="invoice-receipts/plate/profile.json">Receipt</a></nav></div>
+</section>
+<details id="guide"><summary>What do two proofs buy me?</summary><div class="facts"><div><strong>Compare the promises.</strong><p>A peach starts with a question. A PEAR gives the same intended statement a proof in Lean and another in Rocq. Each study includes its assumptions, a test that could have gone wrong and a way to replay the work.</p></div><div><strong>Decide what the evidence earns.</strong><p>The proof systems can share the same mistaken specification. Here the reviewer must establish line alignment, units, eligible quotes and any permission to combine orders. Hidden prices are free to differ independently. A known total can change the answer.</p></div></div></details>
+</main>
+<footer class="wrap row"><span>Christopher D. Pang with Hearthline &nbsp; · &nbsp; 26 December 2026</span><a href="invoice.json">Machine-readable index</a></footer>
+<script id="catalog" type="application/json">{
+  "title": "Which quote?",
+  "version": "06",
+  "date": "26 December 2026",
+  "baskets": [
+    {
+      "folder": "which-quote",
+      "module": "LineItems",
+      "family": "Match",
+      "name": "Which quote matched?",
+      "title": "Can every pair agree?",
+      "try": "Cycle the six pairs on a welding invoice. Ask for one quote that matches the entire bill.",
+      "result": "Checking every combination up to the smaller of the number of lines and quotes suffices. Any smaller cap can fail on some table.",
+      "question": "Who supplied the quote list and the mapping between invoice items?",
+      "law": "ThresholdLaw",
+      "test": "Execution",
+      "rust": "invoice",
+      "laws": [
+        "WholeLaw",
+        "ViewLaw",
+        "ItemLaw",
+        "QuoteLaw",
+        "SharingLaw",
+        "DisjointLaw",
+        "MinimalLaw",
+        "ItemsLaw",
+        "SquareLaw",
+        "BuildLaw",
+        "PriceLaw",
+        "ThresholdLaw",
+        "ZeroLaw"
+      ],
+      "source_package": "Which-Quote.zip",
+      "source_sha256": "c39cbb55dba30461eccce7958d57416fef3c7c37549db58d75092be97aeee732"
+    },
+    {
+      "folder": "no-shorter-list",
+      "module": "Shortest",
+      "family": "Match",
+      "name": "No shorter list",
+      "title": "Is this the shortest conflict?",
+      "try": "Choose Can’t trim. Then show a minimum. Try to beat the two-line answer on the triangle.",
+      "result": "Every selected line can matter even when a smaller conflict exists. The stronger proof checks all shorter attempts.",
+      "question": "Did the reviewer request a conflict, an irreducible one or the smallest possible one?",
+      "law": "PositiveLaw",
+      "test": "Execution",
+      "rust": "branches",
+      "laws": [
+        "AfterLaw",
+        "StartLaw",
+        "BaseLaw",
+        "SpendLaw",
+        "RestoreLaw",
+        "StepLaw",
+        "ChoiceLaw",
+        "ShorterLaw",
+        "PositiveLaw",
+        "EmptyLaw",
+        "NecessaryLaw",
+        "UniqueLaw",
+        "ControlLaw"
+      ],
+      "source_package": "No-Shorter-List.zip",
+      "source_sha256": "23b59f7ac0a36467a22d1cd10403f4de3362a4dbb5fb638c078a5bc898420cad"
+    },
+    {
+      "folder": "one-line-withheld",
+      "module": "Withheld",
+      "family": "Privacy",
+      "name": "One line withheld",
+      "title": "Can a price stay private?",
+      "try": "Leave the unavailable item out entirely. Compare the sample with and without quote D.",
+      "result": "With one line freely missing, the possible positive minimum sizes form an interval. A full match remains possible exactly when a visible match exists.",
+      "question": "Has a subtotal or another supplied fact already restricted the hidden comparison?",
+      "law": "IntervalLaw",
+      "test": "Execution",
+      "rust": "veil",
+      "laws": [
+        "FindLaw",
+        "BoundLaw",
+        "CompareLaw",
+        "OpenLaw",
+        "MatchLaw",
+        "LossLaw",
+        "PeakLaw",
+        "StepLaw",
+        "FillLaw",
+        "IntervalLaw",
+        "StableLaw",
+        "FanLaw",
+        "TravelLaw",
+        "EmptyLaw"
+      ],
+      "source_package": "One-Line-Withheld.zip",
+      "source_sha256": "4a44650087f40ea6f24e89703fcf9eaefec03128f4173fbe07021e6244cc6296"
+    },
+    {
+      "folder": "how-many-blanks",
+      "module": "Redactions",
+      "family": "Privacy",
+      "name": "How many blanks?",
+      "title": "When does the range stop growing?",
+      "try": "Move the slider to four hidden lines. Then try one million under the same proof receipt.",
+      "result": "For every positive number of hidden lines, the largest possible conflict minimum equals the visible elimination cost plus the smaller of the hidden count and surviving quote count.",
+      "question": "Can the hidden agreements vary independently across quotes?",
+      "law": "IssueLaw",
+      "test": "Execution",
+      "rust": "group",
+      "laws": [
+        "ReduceLaw",
+        "UpperLaw",
+        "WorstLaw",
+        "MatchLaw",
+        "TailLaw",
+        "RangeLaw",
+        "ReorderLaw",
+        "MenuLaw",
+        "IssueLaw",
+        "StopLaw",
+        "GrowLaw",
+        "NoHiddenLaw",
+        "EmptyLaw"
+      ],
+      "source_package": "How-Many-Blanks.zip",
+      "source_sha256": "fdaa0b2dd361afd5cdcebd573cb004a4c59f4ad66607b40722cd24b5fde9b755"
+    }
+  ]
+}</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),cat=JSON.parse($('#catalog').textContent);
+const icons=[
+'<rect x="7" y="6" width="17" height="22" rx="2"/><rect x="32" y="6" width="17" height="22" rx="2"/><path d="M11 13h9m-9 6h6m19-6h9m-9 6h6M16 28v6q0 5 5 5h14q5 0 5-5v-6M28 39v6"/><circle cx="28" cy="48" r="3"/>',
+'<circle cx="10" cy="37" r="6"/><circle cx="28" cy="15" r="6"/><circle cx="46" cy="37" r="6"/><path d="m14 32 10-12m8 0 10 12M10 47h36m-3-3 3 3-3 3"/>',
+'<rect x="8" y="18" width="40" height="21" rx="4"/><path d="M16 18V7h24v11M16 33v16h24V33M13 33h30m-21 6h12m-12 5h8m7-19h4"/>',
+'<path d="M7 14h42v29H7zM21 14v29m14-29v29M11 23l3 3 4-6m7 3 3 3 4-6m7 1 6 6m0-6-6 6M11 35h6m8 0h6m8 0h6"/>',
+'<path d="M21 37h14c0-7 8-9 8-17a15 15 0 0 0-30 0c0 8 8 10 8 17zm1 5h12m-10 5h8m-4-10V25l-5-4m5 4 5-4M7 15l-4-2m46 2 4-2"/>',
+'<rect x="5" y="10" width="46" height="15" rx="2"/><rect x="5" y="31" width="46" height="15" rx="2"/><path d="M20 10v15m15-15v15M28 31v15"/><circle cx="13" cy="18" r="2"/><circle cx="40" cy="38" r="2"/>',
+'<path d="M9 14h35m-6-6 6 6-6 6M47 43H12m6-6-6 6 6 6"/><circle cx="12" cy="28" r="5"/><circle cx="28" cy="28" r="5"/><circle cx="44" cy="28" r="5"/><path d="m41 25 6 6m-6 0 6-6"/>',
+'<path d="M24 14 12 37m20-23 12 23M16 43h24"/><circle cx="28" cy="10" r="7"/><circle cx="9" cy="43" r="7"/><circle cx="47" cy="43" r="7"/>'];
+const sheet=[["Cut plate","450","460","450","450"],["Weld frame","320","320","300","320"],["Finish","140","140","140","160"],["Delivery","90","90","90","90"]];
+function scene(k){
+ const visible=sheet.map((_,i)=>![[],[3],[0]][k].includes(i)),cols=[2,3,4];
+ const matches=cols.filter(col=>sheet.every((row,i)=>!visible[i]||row[col]===row[1]));
+ $('#record tbody').innerHTML=sheet.map((row,i)=>'<tr><th scope="row">'+row[0]+'</th>'+[1,...cols].map(j=>{
+  let cls=!visible[i]?'blank':j===1?'invoice':matches.includes(j)?'fit':row[j]===row[1]?'':'diff';
+  return '<td class="'+cls+'">'+(visible[i]?row[j]:'—')+'</td>'
+ }).join('')+'</tr>').join('');
+ $('#answer').textContent=matches.length?'Quote A · visible only':'None';
+ $('#answer').classList.toggle('bad',!matches.length);
+ $('#finding').textContent=[
+ 'Plate rules out A. Welding rules out B. Finish rules out C. Those three lines are the smallest conflict.',
+ 'Delivery agrees everywhere. Withholding it leaves all three disagreements visible. The reviewer can show the conflict.',
+ 'Quote A now matches every visible amount. Only a comparison on plate would settle this example. No conclusion about payment follows.'
+ ][k];
+ $('#view').href='#scope'+k;
+ document.querySelectorAll('#receipts .entry').forEach((a,i)=>a.classList.toggle('current',i===k));
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pick)===k))
+}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>scene(+b.dataset.pick));scene(0);
+function esc(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+cat.baskets.forEach((r,i)=>{
+ const f=r.folder+'/',entry=document.createElement('article');
+ entry.className='card';entry.id=r.folder;
+ const links=[['Argument','README.md'],['Proof map','MAP.md'],['Lean','lean/'+r.module+'.lean'],['Rocq','rocq/'+r.module+'.v'],['Terms','common/'+r.module+'.terms'],['Replay log','results/Verification.txt'],['Test results','results/'+r.test+'.txt']];
+ if(r.rust)links.push(['Rust','rust/'+r.rust+'.rs']);
+ entry.innerHTML='<div class="brief"><div class="num"><svg width="54" height="54" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[[3,1,2,4][i]]+'</svg></div><div><div class="cap">0'+(i+1)+' &nbsp; / &nbsp; '+esc(r.family)+'</div><h3><a href="'+f+'index.html">'+esc(r.title)+'&nbsp;↗</a></h3><p>'+esc(r.try)+'</p><div class="role" hidden></div></div></div><details><summary>Result &amp; proof files</summary><div class="facts"><span class="cap">'+esc(r.name)+'</span><p>'+esc(r.result)+'</p><div class="question">'+esc(r.question)+'</div><p class="line">Start with <b>'+r.module+'.'+r.law+'</b></p><nav>'+links.map(([a,b])=>'<a href="'+f+b+'">'+a+'</a>').join('')+'</nav></div></details>';
+ $('#cards').append(entry);
+});
+let topic='All';
+function filter(){
+ let k=0,value=$('#query').value.toLowerCase().trim();
+ const ownerOf=r=>r.laws.find(law=>law.toLowerCase()===value||(r.module+'.'+law).toLowerCase()===value);
+ const exact=cat.baskets.some(ownerOf);let owners=0;
+ cat.baskets.forEach(r=>{
+   const match=Object.entries(r).filter(([key])=>!key.startsWith('source_')).flatMap(([,v])=>v).concat(r.laws.map(l=>r.module+'.'+l)).join(' ').toLowerCase().includes(value);
+   const show=(topic==='All'||topic===r.family)&&match;
+   $('#'+r.folder).hidden=!show;
+   const role=$('#'+r.folder+' .role'),law=ownerOf(r);
+   role.hidden=!exact;
+   role.classList.toggle('mention',!law);
+   role.textContent=exact?(law?'Defines '+r.module+'.'+law:'Mentions the name only'):'';
+   if(show){k++;if(law)owners++}
+ });
+ $('#count').textContent=k+' of '+cat.baskets.length+(exact?' · '+owners+' definition'+(owners===1?'':'s'):'');$('.noluck').hidden=k>0
+}
+const buttons=[...document.querySelectorAll('.pick button')];buttons.forEach(b=>b.onclick=()=>{topic=b.textContent;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
+$('#query').oninput=filter;filter();
+</script></body></html>

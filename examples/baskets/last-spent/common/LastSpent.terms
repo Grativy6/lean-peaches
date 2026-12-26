@@ -1,0 +1,36 @@
+@@ Active
+fun p s => atCell p once s
+@@ Wires
+fun n a b z => both (either (sameOld z a) (sameOld z b))
+  (both (Pick (Visits a) (Visits b) (Visits z)) (splice n (field a) (field b) (field z)))
+@@ Robust
+fun p x s => allTape (fun z => implies (eqN (size z) (size (Active p s)))
+  (implies (Wires (size z) (Active p s) (atCell p x s) z)
+    (either (eqT z (Active p s)) (eqT z (atCell p x s)))))
+@@ RealStep
+fun p x s => both (eqB (oldBit x) off) (Robust p x s)
+@@ Position
+fun p s z => both (RealStep p fresh s) (eqT z (atCell p spent s))
+@@ MarkLaw
+allTape (fun a => both (ltN (field a) (power (size a)))
+  (eqN (Assign (size a) a) (addN (mulN (litNum (Visits a)) (power (size a))) (field a))))
+@@ WireLaw
+allTape (fun p => allTape (fun s => allStage (fun x => implies (eqB (oldBit x) off)
+  (iffP (Robust p x s) (eqN (field (Active p s)) (field (atCell p x s)))))))
+@@ RightLaw
+allTape (fun p => allTape (fun s => allStage (fun x => iffP (RealStep p x s)
+  (both (eqS x fresh) (eqB (spentSomewhere s) off)))))
+@@ SecondLaw
+allTape (fun p => allTape (fun s => deny (Robust p spent s)))
+@@ SendLaw
+allTape (fun p => allTape (fun s => allStage (fun x => implies (RealStep p x s)
+  (both (eqS x fresh) (present (size (Active p s)) (atCell p spent s))))))
+@@ BackLaw
+allN (fun n => allTape (fun z => implies (present n z)
+  (someTape (fun p => someTape (fun s => both (eqN (size (Active p s)) n)
+    (Position p s z))))))
+@@ UniqueLaw
+allTape (fun z => allTape (fun p => allTape (fun s => allTape (fun q => allTape (fun t =>
+  implies (Position p s z) (implies (Position q t z) (eqStep p s q t)))))))
+@@ CountLaw
+allN (fun n => both (noRepeat n) (eqN (addN (cardCount n) (power n)) (cube n)))

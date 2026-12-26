@@ -1,0 +1,49 @@
+@@ Within
+fun n k xs => allN (fun i =>
+  both (leN (countN xs i) k) (implies (ltN zero (countN xs i)) (ltN i n)))
+@@ RightPrint
+fun n start step emit =>
+  allTape (fun xs => implies (Within n two xs) (allN (fun i =>
+    implies (eqN (countN xs i) one)
+      (diffB (emit (printOn start step xs) i)
+             (emit (printOn start step (older i xs)) i)))))
+@@ Space
+fun n m start step =>
+  allTape (fun xs => implies (Within n two xs) (ltN (printOn start step xs) m))
+@@ CanPrint
+fun n m => someN (fun start => someStep (fun step => someShow (fun emit =>
+  both (RightPrint n start step emit) (Space n m start step))))
+@@ Target
+fun n a b => allN (fun i => implies (ltN i n) (eqB (a i) (b i)))
+@@ Realize
+fun n start step emit target =>
+  someTape (fun xs => both (Within n one xs)
+    (Target n (emit (printOn start step xs)) target))
+@@ Switch
+fun n state i => pack n (toggle (digit state) i)
+@@ SteerLaw
+allN (fun n => allN (fun start => allStep (fun step => allShow (fun emit =>
+  implies (RightPrint n start step emit)
+    (allProfile (fun target => Realize n start step emit target))))))
+@@ PackLaw
+allN (fun n => allProfile (fun target =>
+  both (ltN (pack n target) (power n))
+    (Target n (digit (pack n target)) target)))
+@@ NumberLaw
+allN (fun n => allN (fun v => implies (ltN v (power n))
+  (eqN (pack n (digit v)) v)))
+@@ PriceLaw
+allN (fun n => allN (fun m => allN (fun start => allStep (fun step =>
+  allShow (fun emit => implies (RightPrint n start step emit)
+    (implies (Space n m start step) (leN (power n) m)))))))
+@@ BuildLaw
+allN (fun n =>
+  both (RightPrint n zero (Switch n) digit)
+       (Space n (power n) zero (Switch n)))
+@@ ExactLaw
+allN (fun n => allN (fun m => iffP (CanPrint n m) (leN (power n) m)))
+@@ BitLaw
+allN (fun n => allN (fun b => iffP (CanPrint n (power b)) (leN n b)))
+@@ DeskLaw
+both (CanPrint seventeen (power seventeen))
+  (deny (CanPrint seventeen (power (addN (addN five five) six))))

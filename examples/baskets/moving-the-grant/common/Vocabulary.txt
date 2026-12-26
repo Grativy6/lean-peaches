@@ -1,0 +1,46 @@
+[Lean]
+import Grants
+
+/-! An absolute grant change. Each branch uses one of two plan versions.
+    A barrier separates register-wide stages. Previously spent grants persist. -/
+namespace Bridge
+open RunNames Grants
+
+def sameSize (x y : Row) := size x = size y
+def mix : Row → Row → Row → Prop
+  | [], [], [] => True
+  | a::x, b::y, c::z => (c=a ∨ c=b) ∧ mix x y z
+  | _,_,_ => False
+def high : Row → Row → Row
+  | a::x, b::y => max a b :: high x y
+  | _,_ => []
+def low : Row → Row → Row
+  | a::x, b::y => min a b :: low x y
+  | _,_ => []
+def gap : Row → Row → Nat
+  | a::x,b::y => ((a-b)+(b-a)) + gap x y
+  | _,_ => 0
+def subN (x y : Nat) := x-y
+def twice (n : Nat) := n+n
+def row4 (a b c d : Nat) : Row := [a,b,c,d]
+[Rocq]
+From Stdlib Require Import Arith Lia List.
+Require Import RunNames Grants.
+Import ListNotations.
+
+Definition sameSize (x y : Row) := size x=size y.
+Fixpoint mix (x y z : Row) : Prop :=
+  match x,y,z with
+  | [],[],[] => True
+  | a::u,b::v,c::w => (c=a \/ c=b) /\ mix u v w
+  | _,_,_ => False
+  end.
+Fixpoint high (x y : Row) : Row :=
+  match x,y with a::u,b::v => Nat.max a b :: high u v | _,_ => [] end.
+Fixpoint low (x y : Row) : Row :=
+  match x,y with a::u,b::v => Nat.min a b :: low u v | _,_ => [] end.
+Fixpoint gap (x y : Row) : nat :=
+  match x,y with a::u,b::v => (a-b+(b-a))+gap u v | _,_ => 0 end.
+Definition subN (x y : nat) := x-y.
+Definition twice (n : nat) := n+n.
+Definition row4 (a b c d : nat) : Row := [a;b;c;d].

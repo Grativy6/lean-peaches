@@ -1,0 +1,60 @@
+@@ Pick
+fun a b c => either (eqB c a) (eqB c b)
+@@ Mix
+fun x y z => both (Pick (oldBit x) (oldBit y) (oldBit z))
+                  (Pick (spentBit x) (spentBit y) (spentBit z))
+@@ Endpoint
+fun x y z => either (eqS z x) (eqS z y)
+@@ CornerLaw
+allStage (fun x => allStage (fun y => allStage (fun z =>
+  iffP (both (Mix x y z) (deny (Endpoint x y z)))
+    (both (eqS z fresh) (either (both (eqS x once) (eqS y spent))
+                                 (both (eqS x spent) (eqS y once)))))))
+@@ InDesk
+fun n p s => eqN (size (atCell p fresh s)) n
+@@ Protected
+fun n code => allTape (fun p => allTape (fun s => implies (InDesk n p s)
+  (allStage (fun x => allStage (fun y => allStage (fun z =>
+    implies (Mix x y z) (implies (Pick (code (atCell p x s)) (code (atCell p y s))
+      (code (atCell p z s))) (Endpoint x y z))))))))
+@@ Toggle
+fun n code => allTape (fun p => allTape (fun s => implies (InDesk n p s)
+  (both (eqB (code (atCell p once s)) (notB (code (atCell p fresh s))))
+        (eqB (code (atCell p spent s)) (notB (code (atCell p fresh s)))))))
+@@ LocalLaw
+allN (fun n => allRule (fun code => iffP (Protected n code) (Toggle n code)))
+@@ Used
+fun x => orB (oldBit x) (spentBit x)
+@@ Light
+foldBits Used
+@@ Visits
+foldBits oldBit
+@@ ParityLaw
+allN (fun n => Protected n Light)
+@@ ClassLaw
+allN (fun n => allRule (fun code => iffP (Protected n code)
+  (allTape (fun xs => implies (eqN (size xs) n)
+    (eqB (code xs) (flipB (Light xs) (code (zeros n))))))))
+@@ FlatLaw
+allN (fun n => allB (fun b => iffP (Protected n (fun _ => b)) (eqN n zero)))
+@@ VisitsLaw
+allN (fun n => iffP (Protected n Visits) (eqN n zero))
+@@ SimultaneousLaw
+allRule (fun code => implies (Protected two code)
+  (both (both (Mix once spent fresh) (deny (Endpoint once spent fresh)))
+    (both (eqB (code (pairOf fresh)) (code (pairOf once)))
+          (eqB (code (pairOf fresh)) (code (pairOf spent))))))
+@@ SecondOnly
+fun n code => allTape (fun p => allTape (fun s => implies (InDesk n p s)
+  (allStage (fun z => implies (Mix once spent z)
+    (implies (Pick (code (atCell p once s)) (code (atCell p spent s))
+                   (code (atCell p z s))) (Endpoint once spent z))))))
+@@ ForwardLaw
+allN (fun n => allRule (fun code => iffP (Protected n code) (SecondOnly n code)))
+@@ Twins
+fun p m s x => atCell p x (atCell m x s)
+@@ AnywhereLaw
+allRule (fun code => allTape (fun p => allTape (fun m => allTape (fun s =>
+  implies (Protected (size (Twins p m s fresh)) code)
+    (both (eqB (code (Twins p m s fresh)) (code (Twins p m s once)))
+          (eqB (code (Twins p m s fresh)) (code (Twins p m s spent))))))))

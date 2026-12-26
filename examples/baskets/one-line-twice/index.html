@@ -1,0 +1,427 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One line twice · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+.grid{grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+.board h2{margin:5px 0;font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#source textarea{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+.grid{grid-template-columns:minmax(0,1.39fr) minmax(335px,1fr)}.panel,.board{justify-content:center;gap:13px}
+#bar{margin-bottom:15px}#bar button{flex:none;padding:8px 15px;min-height:37px}#bar .group{flex-wrap:wrap}
+
+.grid{grid-template-columns:1.14fr 1fr}
+#source input{max-width:100%;font-size:14px}#cap,#index{padding:9px 11px;border:1px solid #c6bfac;border-radius:7px;font-size:16px;background:white}
+#cap{width:55px}#index{width:91px;font-family:Consolas,monospace}
+#source textarea{margin:9px 0;font-size:14px;tab-size:9}#bar .group button{flex:none}
+#app div,#app button,.grid .panel,.grid .board{min-width:0;overflow-wrap:anywhere}
+.head p{max-width:720px}
+.panel,.board{padding:23px 25px;gap:14px}
+#edit,#original{padding:7px 11px;min-height:34px;font-size:13px}
+#instruction{font-size:15px;color:#365663}
+#board{display:grid;gap:6px}#board .block{display:grid;grid-template-columns:1fr 2.8fr 42px;align-items:center;gap:8px;border-top:1px solid #e3dece;padding-top:6px;font-size:14px}
+.block div{display:flex;gap:6px}.block button{flex:1;min-height:36px;padding:6px 4px;font-size:16px;font-weight:650}
+.block button.muted{color:#756d57;background:#f9f7ec;border-style:dashed}
+.block button[aria-pressed=true]{color:white;background:#26634c}
+.block .qty,.block .stop{justify-self:end;font-size:13px;font-weight:600;color:#45675a}.block .stop,#error{color:#903516}
+#look .row{justify-content:start;gap:7px;font-size:14px;color:#274f44;font-weight:600}
+#look button{min-height:36px;font-size:14px;padding:9px 14px}#find{background:var(--pine);color:white}
+#range{margin:6px 0 0}#hint{border-top:1px solid #d6daca;padding-top:10px;font-size:13px}
+#status{padding:5px 10px;font-size:13px;border-radius:6px;background:#224c50;color:#e5efe4}
+#verdict{font-size:clamp(32px,3.15vw,43px);color:#f9e3ad;margin:0}
+#pills{font:18px/1.3 Consolas,monospace;color:#b1ced3}
+#track{display:flex;gap:0;border-radius:5px;overflow:hidden;background:#2a4b54}
+#track span{height:15px}#track .unique,#unique b:before{background:#8bceab}
+#track .repeat,#repeat b:before{background:#f8cf7b}#track .extra,#extra b:before{background:#de9072}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ledger button{padding:9px 8px 11px;text-align:left;color:#f1f8f5;background:#1e4350;border-color:#42646d;font-size:13px}
+.ledger button[aria-pressed=true],.ledger button:hover{background:#2a5560;border-color:#ffde9a}
+.ledger b{display:block;font:29px/1.1 var(--serif);margin:0 0 6px}
+.ledger b:before{content:'';display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:7px;vertical-align:middle}
+#meaning{font-size:16px;color:#f0f4f2}
+.room{background:#fffdf8;border-radius:14px;margin:17px 0 0;border:1px solid var(--line);padding:21px 25px}
+.pair{display:grid;grid-template-columns:1fr 1.07fr;gap:26px;align-items:center;margin-top:12px}
+.ticket{background:#f5efde;border-radius:10px;padding:16px 17px;border-left:4px solid #c88b52}
+#tickets{display:grid;gap:6px;margin:9px 0}
+#tickets button{display:flex;justify-content:space-between;gap:16px;padding:8px 13px;font:15px/1.35 Consolas,monospace}
+#tickets button span{text-align:right}
+#lesson{font-size:14px}
+#fold{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:13px;font:23px/1.3 var(--serif)}
+#fold strong,#fold span.same,#fold span.old{padding:6px 12px;font-weight:400;background:#e2efe3;color:#225642;border-radius:6px}
+#fold span.old{background:#fae7d5;color:#863c1a}
+#rules{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+#rules button{min-width:120px;flex:1;padding:11px}
+#rules strong{display:block;font:23px/1.23 var(--serif)}
+#rules button span{font-size:13px}
+#scope{font-size:14px;margin:20px 0;color:var(--muted)}
+.printOnly{display:none}
+@media(max-width:1000px){.board,.panel,.room{padding:18px}.ledger button span{font-size:12px}#rules button{min-width:100px}}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:1fr;gap:17px}.head{padding:19px 0}#board .block{grid-template-columns:1fr 3fr 48px}}
+@media(max-width:540px){.panel,.board,.room,#source,.ticket{padding:14px}#board .block{grid-template-columns:72px 1fr 23px;font-size:13px;gap:5px}
+.block div{gap:4px}.block button{font-size:14px;min-height:34px}.block .stop{font-size:10px}
+#bar button,#look button{padding:8px;font-size:13px}
+#look input{width:74px}.ledger button{padding:9px 6px}.ledger b{font-size:25px}
+#tickets button{gap:6px;font-size:13px}.head p,#instruction,#meaning{font-size:15px}
+.ledger{gap:5px}#verdict{font-size:31px}
+}
+@media(max-width:370px){#board .block{grid-template-columns:minmax(0,1fr) 36px}#board .block strong{grid-column:1/-1}.ledger b{font-size:21px}.ledger b:before{width:6px;height:6px;margin-right:3px}}
+@page{size:letter;margin:14mm}
+@media print{
+ *{print-color-adjust:exact}header,footer,.head button,#bar,#open,#source,#edit,#look,#original,details,#ledgerHint,.head small,#instruction{display:none!important}
+ body{background:white;font-size:12px}main{width:100%}.printOnly{display:block}
+ .head{padding:6px 0 14px}.head h1{font-size:32px}.head p,.minor,#meaning,#scope{font-size:12px}
+ .grid,.pair{grid-template-columns:1fr 1fr;gap:10px}#app .room,.panel,.board,.ticket{padding:12px;gap:10px;margin-top:6px}
+ #board .block{grid-template-columns:72px 1fr 30px;font-size:12px;gap:6px}.block div{gap:4px}.block button{min-height:28px;font-size:13px;padding:3px}
+ .board h2,#verdict,.room h2{font-size:23px}
+ .ledger{gap:4px}.ledger button{padding:6px;font-size:12px}.ledger button b{font-size:22px}
+ #tickets button{font-size:13px;min-height:26px;padding:6px 8px}
+ #rules{gap:5px}#rules button{min-width:96px;padding:6px}#rules strong{font-size:20px}
+ #app .room{break-inside:avoid}.ticket{margin:0}#fold,#lesson{font-size:14px}
+}
+@media print{#ledgerHint{display:block!important;font-size:10px;color:#d0e1e2}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="printOnly"><b>BRANCHLINE SYSTEMS &nbsp; / &nbsp; Decision review &nbsp; · &nbsp; 44</b> &nbsp; <span id="sheetType"></span></div>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 44</small>
+<h1>One line <i>twice</i></h1>
+<p>Pick one rival per row. The rule is that at least one chosen rival must go before the broad quote (★). How many different rules do we need?</p></div>
+<button id="open" aria-expanded="false" aria-controls="source">Review my sheet</button></section>
+<section id="source" hidden><h2>Bring a price sheet</h2>
+<p>Use approved visible rows only. Start with <b>Line</b> and <b>Invoice</b>, then the broad quote and up to five rivals. The broad quote must match every item. Each selection names the rivals agreeing with every price in it.</p>
+<p class="minor">UTF-8 TSV · 256 KiB · 0–5 items · Up to six full selections · Same unit, two decimal places at most. No uploads or autosaves. <a href="blue.tsv" download>Blue sheet</a> · <a href="gold.tsv" download>Gold sheet</a></p>
+<textarea id="input" rows="6" autocomplete="off" spellcheck="false" aria-label="Price sheet"></textarea>
+<div class="row"><label>Item cap <input id="cap" inputmode="numeric" maxlength="2"></label><input type="file" id="file" accept=".tsv,.txt,text/plain,text/tab-separated-values" aria-label="Load TSV"></div>
+<div class="row"><button id="apply">Calculate</button><button id="cancel">Cancel</button></div>
+<p id="problem" role="alert"></p></section>
+<div id="app">
+<div id="bar" class="row">
+<div class="group" role="group" aria-label="Examples">
+<button id="blue">Blue</button><button id="gold">Gold</button><button id="disjoint">Separate rivals</button><button id="single">Only A twice</button><button id="blank">Empty row</button>
+</div>
+<button id="print">Print this review</button></div>
+<section class="grid">
+<div class="panel"><div class="row"><small>Pick one rival in each row</small><button id="edit">Edit matches</button></div>
+<p id="instruction"></p><div id="board"></div>
+<div id="look"><div class="row"><label for="index">Choice ID</label><input id="index" inputmode="numeric" maxlength="6" aria-describedby="range"><button id="find">Open</button><button id="back" aria-label="Previous choice">←</button><button id="forward" aria-label="Next choice">→</button></div>
+<p class="minor" id="range"></p><p id="error" role="alert"></p></div><p id="hint" class="minor"></p>
+</div>
+<div class="board">
+<div class="row"><small>What reaches the checklist?</small><span id="status"></span></div>
+<h2 id="verdict" aria-live="polite"></h2>
+<div class="row" id="pills"></div>
+<div id="track" aria-hidden="true"></div>
+<div class="ledger">
+<button id="unique"><b></b><span>Distinct rules</span></button>
+<button id="repeat"><b></b><span>Repeat copies</span></button>
+<button id="extra"><b></b><span>Extra names</span></button>
+</div>
+<p id="meaning"></p><p class="minor" id="ledgerHint"></p>
+</div></section>
+<section class="room" id="compare">
+<div class="row"><small>Follow one choice</small><button id="original">Back to the example</button></div>
+<div class="pair"><div><h2 id="title"></h2><p id="explain"></p>
+<div id="fold"></div></div>
+<div class="ticket"><small id="badge"></small>
+<div id="tickets"></div><p id="lesson"></p></div></div>
+</section>
+<section class="room">
+<div class="row"><small>Every indispensable rule</small><span class="minor" id="totalRules"></span></div>
+<h2>Who has to go first?</h2><p id="policy"></p><div id="rules"></div>
+<p id="ruleNote" class="minor"></p>
+</section>
+<details><summary>What changed in the count?</summary>
+<div class="inside"><div><h3>Read each row</h3><p>The broad quote covers every item. Try to remove each quote once. Keep a quote if dropping it would lose the last match for some permitted selection of items. If an entire row of rivals goes first, the broad quote survives alone.</p></div>
+<div><h3>Write one rule</h3><p>Choose one rival per row and collect the names. Demand that at least one of them precede the broad quote. Keeping all the indispensable rules characterizes every successful order.</p></div>
+<div><h3>When multiplication is exact</h3><p>Any empty row makes the product zero and the checklist empty. Otherwise, multiplication overcounts exactly when two rows share a name and one of those rows has an alternative. Rows that both require A alone are harmless.</p></div>
+<div><h3>What each number counts</h3><p>Each essential group earns one line. Further choices printing exactly that group count as repeats. A choice with names that can be dropped counts once under extra names. To count the copies of a minimal group, keep only its names in every row and multiply the remaining sizes.</p></div></div></details>
+<details><summary>Verify this selection with both proof systems</summary>
+<div class="file">
+<p>Run this request with the included tools. The direct request records a bit mask per row. Rivals begin at bit zero. IDs start at zero and the final row varies fastest. The separate price-sheet command also binds exact input bytes.</p>
+<code id="request"></code>
+<p><a href="README.md">Review instructions</a> · <a href="examples/demo/review.json">Receipt for choice 29</a> · <a href="examples/demo/Invoice.lean">Lean</a> · <a href="examples/demo/Invoice.v">Rocq</a> · <a href="results/Execution.txt">Rust checks</a></p></div></details>
+<p id="scope">The result counts rules within the supplied comparison. The price source, completeness and purchasing decision remain with the reviewer.</p>
+</div>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const indices=n=>Array.from({length:n},(_,k)=>k);
+function cents(x){
+ need(/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?$/.test(x),'Enter a nonnegative amount with up to nine whole digits and two decimal places.');
+ let [a,b='']=x.split('.');
+ return 100*Number(a)+Number(b.padEnd(2,'0'));
+}
+function read(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'This table exceeds 256 KiB.');
+ const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+ const [header,...data]=rows;
+ need(data.length<=5,'Use at most 5 visible item rows.');
+ need(header.length>=3&&header.length<=8&&header[0]==='Line'&&header[1]==='Invoice','The first row needs Line, Invoice and 1 to 6 named quote columns separated by tabs.');
+ need(data.every(row=>row.length===header.length),'A row has an extra or missing cell.');
+ const labels=data.map(row=>row[0]);
+ for(let set of [header,labels])need(set.every(x=>x.trim()===x&&x.length&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f]/.test(x))&&set.length===new Set(set).size,'Choose distinct, nonempty names of at most 80 characters without leading or trailing spaces.');
+ const values=data.map((row,i)=>row.slice(1).map((v,j)=>{
+  try{return cents(v)}catch(e){throw Error('Line '+(i+1)+', column '+(j+2)+'. '+e.message)}
+ }));
+ const t=labels.length,m=header.length-2;
+ const rowsByQuote=indices(m).map(j=>values.reduce((mask,row,k)=>mask|(Number(row[0]!==row[j+1])<<k),0));
+ return {raw,t,m,labels,header,values,rowsByQuote};
+}
+function count(x){let n=0;while(x){x&=x-1;n++}return n}
+
+
+
+const demo=["Line\tInvoice\tAll lines\tA\tB\tC\tD\tE\nPlate\t450\t450\t450\t450\t465\t480\t450\nCut\t120\t120\t135\t125\t120\t120\t140\nFinish\t270\t270\t280\t270\t270\t300\t270\nDelivery\t320\t320\t325\t345\t330\t320\t320","Line\tInvoice\tAll lines\tA\tB\tC\tD\tE\nPlate\t450\t450\t460\t450\t450\t450\t475\nCut\t120\t120\t120\t125\t135\t130\t120\nFinish\t270\t270\t280\t270\t270\t300\t270\nDelivery\t320\t320\t325\t345\t330\t320\t320"];
+
+const $id=i=>1<<i,pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
+const choices=(v,m)=>indices(m).filter(j=>v&$id(j));
+const union=path=>path.reduce((g,y)=>g|$id(y),0);
+const parse=(raw,cap)=>{
+ const v=read(raw);need(v.rowsByQuote[0]===0,'The broad quote must match every item.');
+ need(/^(0|[1-9]|1[0-7])$/.test(cap),'Use an item cap from 0 to 17.');
+ const picks=indices($id(v.t)).filter(q=>count(q)===Math.min(+cap,v.t));
+ need(picks.length<=6,'Choose a cap giving up to six full selections.');
+ return {raw,cap:+cap,names:v.header.slice(3),
+    titles:picks.map(q=>v.labels.filter((_,i)=>q&$id(i)).join(' + ')||'Empty test'),
+    d:picks.map(q=>v.rowsByQuote.slice(1).reduce((g,w,i)=>q&w?g:g|$id(i),0))}
+};
+function solve(m,d){
+ const yes=s=>d.every(q=>q&s),res=new Map(),blocks=d.map(q=>choices(q,m));
+ const min=s=>yes(s)&&choices(s,m).every(j=>!yes(s^$id(j)));
+ const reduce=s=>{for(let i of choices(s,m))if(yes(s^$id(i)))s^=$id(i);return s};
+ const select=(path,mask=$id(m)-1)=>blocks.reduce((z,row,b)=>{
+   const ok=row.filter(i=>mask&$id(i));return z*ok.length+ok.indexOf(path[b])
+ },0);
+ function pick(z,mask=$id(m)-1){
+   let rev=[];
+   for(let b=blocks.length-1;b>=0;b--){
+     const ok=blocks[b].filter(i=>mask&$id(i));
+     if(!ok.length)return null;
+     rev.push(ok[z%ok.length]);z=Math.floor(z/ok.length)
+   }
+   return z?null:rev.reverse()
+ }
+ const total=blocks.reduce((n,row)=>n*row.length,1);
+ let useful=0;
+ for(let s=0;s<$id(m);s++){
+   if(!min(s))continue;
+   let copies=d.reduce((z,q)=>z*count(q&s),1);
+   useful+=copies;res.set(s,copies)
+ }
+ function explain(z){
+   const w=pick(z);if(!w)return null;
+   const s=union(w),u=reduce(s),len=res.get(u);
+   const canonical=select(pick(0,u)),index=s===u?select(w,u):null;
+   const kind=s!==u?'extra':index===0?'unique':'repeat';
+   return {z,w,s,u,len,canonical,index,kind}
+ }
+ let fork=null;
+ if(total)for(let [i,row] of blocks.entries()){
+    if(row.length<2)continue;
+    const j=d.findIndex((g,k)=>i!==k&&g&d[i]);
+    if(j===-1)continue;
+    const x=row.find(r=>d[j]&$id(r)),y=row.find(r=>r!==x);
+    const word=blocks.map(row=>row[0]);word[j]=x;word[i]=y;const a=select(word);word[i]=x;
+    fork={i,j,x,y,a,b:select(word)};break
+ }
+ return {m,d,blocks,total,res,counts:{unique:res.size,repeat:useful-res.size,extra:total-useful},select,pick,explain,fork}
+}
+let current,source,mode,editing=false,z=0,epoch=0;
+const fmt=xs=>xs.map(x=>source.names[x]).join(', ')||'None';
+const group=s=>fmt(choices(s,current.m));
+const word=xs=>xs.map(x=>source.names[x]).join(' → ');
+const updateBtn=()=>{
+ $('edit').textContent=editing?'Done editing':'Edit matches';$('edit').disabled=!current.m;
+ pressed($('edit'),editing);
+ write('instruction',editing?'Toggle any match, including the last one in a row. Changes affect this exercise only.':'Choose one available name in each row. A name may appear more than once.');
+};
+function draw(v,kind,initial=0){
+ source=v;mode=kind;editing=false;
+ rebuild(v.d.slice(),initial)
+}
+function rebuild(d,initial){
+ const a=current=solve(source.names.length,d);
+ const edited=d.some((s,i)=>s!==source.d[i]);
+ const context=edited?'Edited example':mode==='custom'?'Local sheet':$(''+mode).textContent+' example';
+ for(let id of ['blue','gold','disjoint','single','blank'])pressed($(id),id===mode&&!edited);
+ document.querySelector('header small').textContent=mode==='custom'?'LOCAL REVIEW   ·   VISIBLE INPUTS ONLY':'LEAN  /  ROCQ  /  RUST   ·   FICTIONAL EXERCISE';
+ write('sheetType',context+' · '+d.length+' rows · '+a.m+' rivals');
+ updateBtn();
+ write('status',!a.total?'Empty row':a.fork?'Overcount':'Exact count');
+ write('verdict',a.total+' choice'+(a.total===1?'':'s')+' · '+a.res.size+' rule'+(a.res.size===1?'':'s'));
+ write('pills',a.blocks.map(row=>row.length).join(' × ')+' = '+a.total);
+ const strip=$('track');strip.replaceChildren();strip.hidden=!a.total;
+ for(let [kind,n] of Object.entries(a.counts)){
+   let b=$(kind);b.querySelector('b').textContent=n;
+   const s=add(strip,'span','',kind);s.style.flex=String(n);
+   b.disabled=!n;
+   b.onclick=()=>{
+     let q=z;
+     for(let j=0;j<a.total;j++){q=(q+1)%a.total;if(a.explain(q).kind===kind){go(q);return}}
+   }
+ }
+ $('board').replaceChildren();
+ for(let [i,row] of a.blocks.entries()){
+   const b=add($('board'),'div','','block');
+   add(b,'strong',source.titles[i]);
+   const menu=add(b,'div','');
+   for(let j=0;j<a.m;j++){
+      let on=row.includes(j);
+      const x=add(menu,'button',on||editing?source.names[j]:'–',on?'on':'muted');x.id='m'+i+'_'+j;
+      x.disabled=!editing&&(!on||!a.total);
+      x.title=source.titles[i]+' · '+source.names[j];
+      x.setAttribute('aria-label',x.title+(editing?' · edit match':on?' · choose':' · unavailable'));
+      x.onclick=()=>{
+        if(editing){
+          const p=d.slice();p[i]^=$id(j);rebuild(p,0);$(x.id).focus();
+        }else{
+          const w=a.pick(z);w[i]=j;go(a.select(w))
+        }
+      }
+   }
+   if(a.m===0)add(menu,'span','No rival');
+   add(b,'span',row.length?String(row.length):'Empty',row.length?'qty':'stop');
+ }
+ const fork=a.fork;
+ write('meaning',!a.total?'At least one row has no rivals. The broad quote can stay from the very start.':
+   fork?source.titles[fork.i]+' and '+source.titles[fork.j]+' share '+source.names[fork.x]+'. '+source.titles[fork.i]+' can also use '+source.names[fork.y]+'.':
+   'No name is shared with a row that has another option. Every possible choice earns a different rule.');
+ write('ledgerHint',a.total?'Each choice goes in one column. The last counts choices with at least one removable name.':'There is no full choice, and no timing rule is needed.');
+ $('look').hidden=!a.total;$('compare').classList.toggle('none',!a.total);
+ $('rules').replaceChildren();
+ write('totalRules',a.res.size+' rule'+(a.res.size===1?'':'s')+' across '+d.length+' row'+(d.length===1?'':'s'));
+ write('policy',a.total?'For each group below, at least one named rival must be tested before the broad quote (★). Select a group to explore its copies.':'An empty checklist asks for nothing.');
+ for(let [s,n] of a.res){
+   const b=add($('rules'),'button','');b.id='r'+s;add(b,'strong',group(s));add(b,'span',n+' choice'+(n===1?'':'s'));
+   b.onclick=()=>{
+     const e=a.explain(z);
+     const k=e.s===s?(e.index+1)%n:0;
+     go(a.select(a.pick(k,s)))
+   }
+ }
+ write('ruleNote',a.total?'The number of choices comes from multiplying how many of that group’s names match each row.':'');
+ go(initial<a.total?initial:0)
+}
+function go(id){
+ z=id;write('error','');
+ const a=current,e=a.explain(z);
+ for(let [i,row] of a.blocks.entries())for(let j=0;j<a.m;j++){
+    pressed($('m'+i+'_'+j),editing?row.includes(j):!!e&&e.w[i]===j)
+ }
+ for(let kind of Object.keys(a.counts))pressed($(kind),!!e&&e.kind===kind);
+ write('hint',(mode==='custom'?'Local input':'Exercise')+(a.d.some((s,i)=>s!==source.d[i])?' · Edited matches':'')+
+   ' · Mask'+(a.d.length===1?'':'s')+' '+a.d.join(', '));
+ write('request','python3 -B certify.py --case "audit '+a.m+' '+a.d.join(' ')+'"'+(e?' --id '+z:''));
+ $('tickets').replaceChildren();$('fold').replaceChildren();
+ if(!e){
+   write('title','No choice can fill every row.');
+   write('explain',source.titles[a.d.indexOf(0)]+' already has no rival. Try adding one in Edit matches.');
+   write('badge','Boundary case');write('lesson','Zero possible choices. Zero indispensable rules.');return
+ }
+ $('index').value=String(z);
+ $('back').disabled=z===0;$('forward').disabled=z===a.total-1;
+ write('range','IDs 0 to '+(a.total-1)+' · The last row changes fastest.');
+ for(let s of a.res.keys())pressed($('r'+s),e.u===s);
+ const title=e.kind==='extra'?'One or more names can go.':e.len>1?'Different choices. Same rule.':'One way to earn this line.';
+ write('title',title);
+ write('explain','Choice '+z+' reads '+word(e.w)+'. Collapse repeated names. Remove names one at a time while every row still has a match.');
+ const fold=$('fold');
+ add(fold,'span',group(e.s),e.u===e.s?'same':'old');add(fold,'span','→');
+ add(fold,'strong',choices(e.u,current.m).map(j=>source.names[j]).join(' or ')+' before ★');
+ const other=e.kind==='extra'?e.canonical:a.select(a.pick((e.index+1)%e.len,e.u));
+ const examples=[...new Set([z,other])].sort((x,y)=>x-y);
+ write('badge',e.kind==='extra'?'One shorter rule':e.len>1?'Two paths to the same line':'Every name is needed');
+ for(let code of examples){
+    const b=add($('tickets'),'button','');b.id='id'+code;pressed(b,z===code);
+    add(b,'b','ID '+code);add(b,'span',word(a.pick(code)));b.onclick=()=>go(code)
+ }
+ write('lesson',e.kind==='extra'?'Remove '+group(e.s^e.u)+'. The remaining group still meets every row. There can be more than one reduction.':
+   'Intersect each row with '+group(e.u)+'. '+a.d.map(g=>count(g&e.u)).join(' × ')+' = '+e.len+' choice'+(e.len===1?'':'s')+'. Only one checklist line.');
+}
+$('edit').onclick=()=>{editing=!editing;rebuild(current.d,z)};
+$('find').onclick=()=>{
+ const x=$('index').value;
+ if(!/^(0|[1-9][0-9]{0,5})$/.test(x)||Number(x)>=current.total){write('error','Use an ID in the displayed range.');return}
+ go(Number(x))
+};
+$('index').onkeydown=e=>{if(e.key==='Enter')$('find').click()};
+$('back').onclick=()=>go(z-1);$('forward').onclick=()=>go(z+1);
+$('blue').onclick=()=>draw(parse(demo[0],'1'),'blue',29);
+$('gold').onclick=()=>draw(parse(demo[1],'1'),'gold',0);
+const basic=(names,d)=>({names,titles:d.map((_,i)=>'Item '+(i+1)),d});
+$('disjoint').onclick=()=>draw(basic(['A','B','C','D'],[3,12]),'disjoint');
+$('single').onclick=()=>draw(basic(['A','B'],[1,1]),'single');
+$('blank').onclick=()=>draw(basic(['A','B','C'],[3,0,6]),'blank');
+$('original').onclick=()=>draw(source,mode,mode==='blue'?29:0);
+$('print').onclick=()=>window.print();
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);$('app').hidden=open;
+ $('open').textContent=open?'Return to review':'Review my sheet';
+ $('file').value='';write('problem','');
+ $('input').value=open?(source.raw||demo[0]):'';$('cap').value=open?(source.cap??1):'';
+ $('apply').disabled=false;
+ if(open)$('input').focus()
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{draw(parse($('input').value,$('cap').value),'custom');editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+$('blue').click();
+</script></body></html>

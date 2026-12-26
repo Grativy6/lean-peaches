@@ -1,0 +1,79 @@
+@@ Dates
+fun a b k => orB (sameN k a) (sameN k b)
+@@ Protected
+fun n t w d => allN (fun i => allSeen (fun s =>
+  implies (ltN i n) (implies (d i s) (Alternative n t w d i s))))
+@@ FitsDates
+fun t m f g => allN (fun k => implies (ltN k m)
+  (both (ltN (f k) t) (ltN (g k) t)))
+@@ Checked
+fun n t m f g d => allN (fun k => implies (ltN k m)
+  (Protected n t (Dates (f k) (g k)) d))
+@@ Enough
+fun n t m f g => allScope (fun d => implies (Checked n t m f g d)
+  (Protected n t allOn d))
+@@ Quiet
+fun m f g q => allN (fun k => implies (ltN k m) (eqB (q (f k)) (q (g k))))
+@@ Level
+fun t q => allN (fun a => allN (fun b =>
+  implies (ltN a t) (implies (ltN b t) (eqB (q a) (q b)))))
+@@ Joined
+fun t m f g => allSeen (fun q => implies (Quiet m f g q) (Level t q))
+@@ Across
+fun t q => someN (fun a => someN (fun b =>
+  both (ltN a t) (both (ltN b t) (deny (eqB (q a) (q b))))))
+@@ Glue
+fun t a b x => choose (sameN x t)
+  (choose (sameN b t) (least a (subN t one)) b)
+  (choose (sameN x b) (choose (sameN a t) b a) x)
+@@ CoversDates
+fun t h => both (allN (fun x => implies (ltN x (successor t)) (ltN (h x) t)))
+  (allN (fun y => implies (ltN y t) (someN (fun x => both (ltN x (successor t)) (eqN (h x) y)))))
+@@ Center
+fun _ => zero
+@@ Spoke
+fun t k => least (successor k) (subN t one)
+@@ Available
+fun n t m => someMap (fun f => someMap (fun g => both (FitsDates t m f g) (Enough n t m f g)))
+@@ RestrictLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allScope (fun d =>
+  implies (Protected n t allOn d) (Checked n t m f g d)))))))
+@@ LocalLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allScope (fun d =>
+  implies (leN three n) (implies (FitsDates t m f g) (implies (Checked n t m f g d)
+    (allN (fun i => allSeen (fun s => implies (ltN i n) (implies (d i s) (Quiet m f g s)))))))))))))
+@@ PhaseTestLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allSeen (fun q =>
+  implies (leN three n) (implies (FitsDates t m f g)
+    (iffP (Checked n t m f g (Phases q)) (Quiet m f g q)))))))))
+@@ EscalateLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g =>
+  implies (leN three n) (implies (leN two t) (implies (FitsDates t m f g)
+    (implies (Joined t m f g) (Enough n t m f g)))))))))
+@@ WitnessLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allSeen (fun q =>
+  implies (leN three n) (implies (FitsDates t m f g) (implies (Quiet m f g q) (implies (Across t q)
+    (both (Checked n t m f g (Phases q)) (deny (Protected n t allOn (Phases q)))))))))))))
+@@ NetworkLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g =>
+  implies (leN three n) (implies (leN two t) (implies (FitsDates t m f g)
+    (iffP (Enough n t m f g) (Joined t m f g)))))))))
+@@ GlueLaw
+allN (fun t => allN (fun a => allN (fun b =>
+  implies (ltN zero t) (implies (ltN a (successor t)) (implies (ltN b (successor t))
+    (both (eqN (Glue t a b a) (Glue t a b b)) (CoversDates t (Glue t a b))))))))
+@@ ShortLaw
+allN (fun t => allN (fun m => allMap (fun f => allMap (fun g =>
+  implies (ltN (successor m) t) (implies (FitsDates t m f g)
+    (someSeen (fun q => both (Quiet m f g q) (Across t q))))))))
+@@ BudgetLaw
+allN (fun n => allN (fun t => allN (fun m => allMap (fun f => allMap (fun g =>
+  implies (leN three n) (implies (leN two t) (implies (FitsDates t m f g)
+    (implies (Enough n t m f g) (leN t (successor m))))))))))
+@@ StarLaw
+allN (fun t => allN (fun m => implies (leN two t) (implies (leN t (successor m))
+  (both (FitsDates t m Center (Spoke t)) (Joined t m Center (Spoke t))))))
+@@ PriceLaw
+allN (fun n => allN (fun t => allN (fun m =>
+  implies (leN three n) (implies (leN two t)
+    (iffP (Available n t m) (leN t (successor m)))))))

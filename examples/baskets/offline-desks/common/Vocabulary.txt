@@ -1,0 +1,38 @@
+[Lean]
+import RunNames
+
+/-! Slot i on desk d is the (i+1)-st local occurrence of a fixed wording.
+    Eligibility counts all copies of that wording across the participating desks. -/
+namespace Isolated
+open RunNames
+
+abbrev Policy := Nat → Nat → Nat
+def allPolicy (p : Policy → Prop) := ∀ f, p f
+def somePolicy (p : Policy → Prop) := ∃ f, p f
+def either (p q : Prop) := p ∨ q
+def mulN (x y : Nat) := x*y
+def subN (x y : Nat) := x-y
+def maxN (x y : Nat) := max x y
+def half (r : Nat) := r/2
+def spare (r : Nat) := r%2
+def early (i h : Nat) := decide (i<h)
+def nine := 9
+def eight := 8
+def ten := 10
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require Import RunNames.
+
+Definition Policy := nat -> nat -> nat.
+Definition allPolicy (p : Policy -> Prop) := forall f, p f.
+Definition somePolicy (p : Policy -> Prop) := exists f, p f.
+Definition either (p q : Prop) := p \/ q.
+Definition mulN (x y : nat) := x*y.
+Definition subN (x y : nat) := x-y.
+Definition maxN (x y : nat) := Nat.max x y.
+Definition half (r : nat) := r/2.
+Definition spare (r : nat) := r mod 2.
+Definition early (i h : nat) := Nat.ltb i h.
+Definition nine := 9.
+Definition eight := 8.
+Definition ten := 10.

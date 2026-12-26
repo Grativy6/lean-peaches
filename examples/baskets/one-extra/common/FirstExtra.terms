@@ -1,0 +1,61 @@
+@@ InRange
+fun p r => both (leN three p) (leN two r)
+@@ Optimal
+fun p r f => both (Scope p r (Cost p r) f) (Sound p r f)
+@@ Size
+fun p r => mulN (half r) p
+@@ Slack
+fun p r => subN (Size p r) p
+@@ Middle
+fun p r => mulN (spare r) (half (mulN p (subN p one)))
+@@ Partner
+fun p r f d i e => both (ltN e p)
+  (eqN (f d (subN r (successor i))) (f e i))
+@@ Hit
+fun p r f j => reach p (fun e =>
+  sameN (f (residue j p) (subN r (successor (quotient j p)))) (f e (quotient j p)))
+@@ Score
+fun p r f => addN (Middle p r) (tally (Size p r) (Hit p r f))
+@@ Late
+fun p q d i => choose (early (Pack p i d) q)
+  (Pack p (successor i) (Next p (Next p d))) (Pack p i (Next p d))
+@@ Layout
+fun p r q d j => choose (early j (addN (half r) (spare r)))
+  (Assign p r d j) (Late p q d (subN r (successor j)))
+@@ ExistsScore
+fun p r s => somePolicy (fun f => both (Optimal p r f) (eqN (Score p r f) s))
+@@ MiddleLaw
+allN (fun p => allN (fun r => allPolicy (fun f => implies (InRange p r)
+  (implies (Optimal p r f) (implies (eqN (spare r) one)
+    (allN (fun d => implies (ltN d p) (eqN (f d (half r)) (f zero (half r))))))))))
+@@ PartnerLaw
+allN (fun p => allN (fun r => allPolicy (fun f => implies (InRange p r)
+  (implies (Optimal p r f) (allN (fun d => allN (fun i =>
+    implies (ltN d p) (implies (ltN i (half r))
+    (allN (fun e => implies (Partner p r f d i e)
+      (both (neN d e) (allN (fun u => implies (Partner p r f d i u) (eqN e u))))))))))))))
+@@ ForcedLaw
+allN (fun p => allN (fun r => allPolicy (fun f => implies (InRange p r)
+  (implies (Optimal p r f) (allN (fun d => implies (ltN d p)
+   (someN (fun e => Partner p r f d (subN (half r) one) e))))))))
+@@ BoundsLaw
+allN (fun p => allN (fun r => allPolicy (fun f => implies (InRange p r)
+  (implies (Optimal p r f)
+    (both (leN (addN (Middle p r) p) (Score p r f))
+          (leN (Score p r f) (addN (Middle p r) (Size p r))))))))
+@@ LayoutLaw
+allN (fun p => allN (fun r => allN (fun q => implies (InRange p r)
+  (implies (leN q (Slack p r)) (Optimal p r (Layout p r q))))))
+@@ TailLaw
+allN (fun p => allN (fun r => allN (fun q => implies (InRange p r)
+  (implies (leN q (Slack p r)) (allN (fun j => implies (ltN j (Size p r))
+    (iffP (eqB (Hit p r (Layout p r q) j) lit) (leN q j))))))))
+@@ ExactLaw
+allN (fun p => allN (fun r => allN (fun s => implies (InRange p r)
+  (iffP (ExistsScore p r s)
+    (both (leN (addN (Middle p r) p) s) (leN s (addN (Middle p r) (Size p r))))))))
+@@ DeskLaw
+allN (fun s => iffP (ExistsScore four nine s) (both (leN ten s) (leN s (addN ten (addN ten two)))))
+@@ HeadroomLaw
+both (eqN (Cost four ten) (addN ten ten))
+  (allN (fun r => iffP (Possible four r (power five)) (leN r (mulN four four))))

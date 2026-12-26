@@ -1,0 +1,45 @@
+@@ Correct
+fun n t => allProfile (fun a => allProfile (fun b => eqB (outcome t a b) (clear n a b)))
+@@ Feasible
+fun n bits => somePlan (fun t => both (leN (depth t) bits) (Correct n t))
+@@ PossibleA
+fun t r i => someProfile (fun a => someProfile (fun b =>
+  both (eqN (path t a b) r) (eqB (a i) lit)))
+@@ CheckLaw
+allN (fun n => allProfile (fun a => allProfile (fun b =>
+  iffP (eqB (clear n a b) lit)
+    (allN (fun i => implies (ltN i n) (implies (eqB (a i) lit) (eqB (b i) off)))))))
+@@ SummaryLaw
+allN (fun n => allProfile (fun a => eqB (clear n a (invert a)) lit))
+@@ RectangleLaw
+allPlan (fun t => allProfile (fun a => allProfile (fun b =>
+  allProfile (fun c => allProfile (fun d =>
+    implies (eqN (path t a b) (path t c d))
+      (both (eqN (path t a d) (path t a b)) (eqB (outcome t a b) (outcome t c d))))))))
+@@ CutLaw
+allN (fun n => allPlan (fun t => implies (Correct n t)
+  (allProfile (fun a => allProfile (fun b => implies (eqB (outcome t a b) lit)
+    (allN (fun i => implies (ltN i n)
+      (both (implies (eqB (a i) lit) (PossibleA t (path t a b) i))
+            (implies (PossibleA t (path t a b) i) (eqB (b i) off))))))))))
+@@ LeakLaw
+allN (fun n => allPlan (fun t => implies (Correct n t)
+  (allProfile (fun a => allN (fun i => implies (ltN i n)
+    (iffP (PossibleA t (path t a (invert a)) i) (eqB (a i) lit)))))))
+@@ DistinctLaw
+allN (fun n => allPlan (fun t => implies (Correct n t)
+  (Separate (power n) (fun v => path t (digit v) (invert (digit v))))))
+@@ DepthLaw
+allN (fun k => allPlan (fun t => implies (Correct (successor k) t)
+  (ltN (power (successor k)) (power (depth t)))))
+@@ SendAll
+fun n => tell n (fun a => askB (clear n a) (fun v => leaf v))
+@@ SendLaw
+allN (fun n => both (eqN (depth (SendAll n)) (successor n)) (Correct n (SendAll n)))
+@@ CostLaw
+allN (fun k => allN (fun bits =>
+  iffP (Feasible (successor k) bits) (ltN (successor k) bits)))
+@@ ZeroLaw
+Feasible zero zero
+@@ DeskLaw
+both (Feasible seventeen (successor seventeen)) (deny (Feasible seventeen seventeen))

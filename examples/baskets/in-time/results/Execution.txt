@@ -1,0 +1,17 @@
+clock.rs bc6c41d88abc5d89f1c4c18543c28b7260cae8e267a0122ab61628fc93feef77 opt 0
+clock.rs bc6c41d88abc5d89f1c4c18543c28b7260cae8e267a0122ab61628fc93feef77 opt 3
+orders.rs 37b6fd2aa984e834eefd9e83c3df5afcf26f9d17d55b646ddf872918e255b672 opt 0
+orders.rs 37b6fd2aa984e834eefd9e83c3df5afcf26f9d17d55b646ddf872918e255b672 opt 3
+issue 2 1 1,2 00 01 => 2,0
+audit 2 1 1,2 1,0 00 01 => late 1 2 | 2,0
+audit 2 1 2,1 1,0 00 01 => ok 1,0
+audit 2 1 1,2 *,* 00 01 => extra 2
+audit 4 1 1,2,3,4 *,*,*,0 0011 0101 0110 1001 => early 1
+audit 4 1 4,1,2,3 *,*,*,0 0011 0101 0110 1001 => ok 2,3,4,0
+audit 4 1 4,1,2,3 1,3,4,0 0011 0101 0110 1001 => shared 1 2 | 2,3,4,0
+audit 4 2 4,1,2,3 *,*,*,0 0011 0101 0110 1001 => lost 6
+PASS 8 route examples, 16 large cases and 19 refusals per build.
+PASS 4490 tables and caps, 55462 permutations checked with old and new readers.
+CHECK 65312 survivor explanations from the old final-list reader.
+TOO LATE 17850 of which 17292 empty witnesses and 17616 requiring strictly more items then.
+PASS all proposed lists and one-card variants through three quotes {'early': 11602, 'extra': 46510, 'lost': 63704, 'named-late': 2840, 'named-ok': 32208, 'named-shared': 7604, 'ok': 17926}

@@ -1,8 +1,10 @@
 # Peachédex
 
-[![Peachédex • 167 studies, 32 families, five walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex • 213 studies, 36 families, seven walks](assets/orchard.svg)](guide/DEPTH.md)
 
-[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Five walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
+[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Seven walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
+
+**[44 decision baskets](../examples/baskets/README.md)** · [Compare two sets of 348 approvals](guide/212.md) · [Check a repeated rule](guide/213.md) · [Browse offline](../examples/baskets/index.html)
 
 **Can you tell what somebody did from the record they left?** Try one of these. Guess before opening the entry.
 
@@ -35,6 +37,11 @@
 | Can three reviewers agree on every overlap and still rule out every draw? | [#165 · Three Reviewers](guide/165.md) · 🔔 **Christmas bell** |
 | Can a line of seventeen bakers keep a secret that a ring cannot? | [#166 · The Bell at the Pie Fair](guide/166.md) |
 | How many signs must Mara cover while she repairs one? | [#167 · Under the Cloth](guide/167.md) |
+| Can two private photos reveal every sale? | [#168 · One Mistake, Two Covers](guide/168.md) |
+| Can every pair protect the secret while all three reveal it? | [#169 · The third photograph](guide/169.md) |
+| Which observation catches a single test with two names? | [#170 · One test, two names](guide/170.md) |
+| Can promises clash on an unwritten row? | [#187 · The missing row](guide/187.md) |
+| Did the new rule keep the old approvals? | [#212 · Same score, different orders](guide/212.md) |
 
 [Lean and Rocq](../examples/christmas-councils/fusion/README.md) each prove five laws written in the [same terms](../examples/christmas-councils/fusion/common/Review.terms). Try changing only Pear’s draw number while both local checks still pass. Then give [Bell the third pair](../examples/christmas-councils/three/README.md) and see which lists can describe a single draw.
 
@@ -42,7 +49,7 @@
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Search for B43, a module such as SameScore or a law such as PairCostLaw. Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

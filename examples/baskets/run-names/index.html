@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One test, two names · Branchline Systems</title>
+<style>
+:root{--ink:#102438;--body:#334d5a;--muted:#4c636a;--leaf:#1e5c4a;--rust:#963f24;--paper:#f6f2e8;--line:#dbd3c2;--gold:#be9545;--light:#fffefa;--sans:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 var(--sans)}main,.bar,footer{margin:auto;width:min(1140px,93%)}header{background:#0d1b2a;color:white}.bar,.brand,.row,nav,.group,footer{display:flex;gap:12px;justify-content:space-between;align-items:center}.bar{min-height:69px}.brand{font-weight:700;letter-spacing:.06em;font-size:15px}.brand svg{height:38px;width:29px}
+.tag{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--leaf)}header .tag{color:#f0d393}a{color:var(--leaf);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 31px/1.13 var(--serif);letter-spacing:-.035em}
+.hero{display:flex;justify-content:space-between;align-items:end;padding:30px 0 22px;gap:25px}h1{font-size:clamp(42px,5.6vw,66px);margin:6px 0}h1 i{color:var(--leaf)}.hero p{max-width:720px;color:var(--body);font-size:17px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.4 var(--sans)}button,select{padding:10px 13px;border:1px solid #cfc2a8;border-radius:7px;background:var(--light);min-height:42px}button:hover,summary:hover,select:hover{background:#f5e8cb}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bf7b39;outline-offset:3px}button[aria-pressed=true],button.primary{background:var(--leaf);color:white;border-color:var(--leaf)}button.primary:hover{background:#154236}button:disabled{opacity:.55;cursor:default}
+.pane,details{background:var(--light);border:1px solid var(--line);border-radius:14px}.pane{padding:25px;display:flex;flex-direction:column;gap:15px}.panes{display:grid;grid-template-columns:1.08fr 1fr;gap:16px}.panes>*{min-width:0}.tag b{color:#996226;margin-right:9px}.muted,.note{font-size:14px;color:var(--muted)}.row{flex-wrap:wrap}.row.start{justify-content:start}
+.trace{background:#112c37;color:white;border-radius:11px;overflow:hidden}.trace svg{width:100%;display:block;font:600 15px var(--sans)}.trace .sub{font-size:12px;font-weight:500;letter-spacing:.03em}.trace text{text-anchor:middle}.trace .heavy{font-size:19px}.trace .box{fill:#fff3d9}.trace .sheet{fill:#1b424b;stroke:#66929a;stroke-width:1.1}
+.trace .arc{stroke:#d5b367;stroke-width:2.2;fill:none;stroke-linecap:round}.trace .dash{stroke-dasharray:4 5}.trace .num{fill:#123941}.trace .ghost{fill:#22434e;stroke:#a1cbc5;stroke-dasharray:4 4}
+.group{gap:7px}.group button{flex:1}.owner{border-left:4px solid var(--gold);background:#f5edda;padding:12px 15px;color:#614a22;font-size:14px}.note{margin-top:auto}
+#status{font:normal 43px/1 var(--serif);letter-spacing:-.04em;color:#935323}#finding{min-height:156px;background:#f7ecda;border-left:4px solid #cb9139;border-radius:4px;padding:17px}#finding.good{background:#e2f0e7;border-color:var(--leaf)}#finding.good h2{color:var(--leaf)}#finding.bad{background:#fae8e1;border-color:var(--rust)}#finding.bad h2{color:var(--rust)}#meaning{margin-top:11px;color:#223c48}#ev{width:100%;max-width:100%}.eyeline{display:flex;justify-content:space-between;padding:8px 0;gap:14px;border-bottom:1px solid var(--line);font-size:14px}.eyeline strong{text-align:right}
+#actions{display:flex;gap:12px;flex-wrap:wrap}#actions button{flex:1}.big{font:normal 34px/1 var(--serif);color:var(--leaf)}
+details{margin:16px 0}summary{font-size:17px;padding:18px 23px;border-radius:14px}details>div{padding:0 23px 22px}.inside{display:grid;grid-template-columns:1fr 1fr;gap:24px}.inside p{color:var(--body);margin:8px 0 12px}.inside h3{font-size:24px}input[type=range]{width:100%;accent-color:#235744}#revision{display:flex;gap:10px;flex-wrap:wrap}.record{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}#old{padding-left:17px}.extra{margin-top:19px}
+footer{margin:23px auto 36px;font-size:14px;color:var(--muted);flex-wrap:wrap}.refs{display:flex;gap:14px;flex-wrap:wrap}#hint{font-size:14px;min-height:45px;color:var(--body)}#caution{font-size:14px;margin:17px 0 22px;color:var(--body);max-width:95ch}.small{font-size:13px}
+@media(max-width:890px){.panes{grid-template-columns:1fr 1fr}.pane{padding:15px}.group button{padding:9px 6px}.hero p{font-size:16px}.tag{font-size:10px}.brand{font-size:13px}.bar{gap:5px}.hero{align-items:start}#status{font-size:34px}#ev{font-size:13px;padding:9px 4px}}
+@media(max-width:760px){.panes,.inside{grid-template-columns:1fr}.hero{padding:18px 0;display:block}.hero p{font-size:15px}.hero>button{margin-top:10px;min-height:34px;padding:6px 11px}.bar{display:block;padding:10px 0}.brand{justify-content:start}.pane{padding:16px;gap:12px}.inside{gap:10px}h1{font-size:clamp(35px,9vw,46px)}h2{font-size:26px}#finding{min-height:0}summary{font-size:16px;padding:15px}details>div{padding:0 14px 14px}button{font-size:13px;padding:9px 8px}.eyeline{font-size:13px}.note{font-size:13px}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 28 40"><g stroke="#dfb960" stroke-width="2" fill="#dfb960"><path d="M5 5V34M5 26L21 11"/><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="34" r="2.5"/><circle cx="21" cy="11" r="2.5"/></g></svg>BRANCHLINE SYSTEMS</div><span class="tag">CLEAN PEACHES &nbsp; / &nbsp; Lean + Rocq &nbsp; / &nbsp; Fictional example</span></div></header>
+<main><div class="hero"><div><div class="tag">Checking an evidence handoff</div><h1>One test, <i>two names.</i></h1><p>QA and Sales both report 98 correct routes out of 100. Their reports cite two source IDs. Did anyone run the test twice?</p></div><button id="reset">Reset example ↻</button></div>
+<div class="panes">
+<section class="pane"><div class="tag"><b>01</b> What happened · presenter’s view</div><h2>Change the history</h2>
+<div class="group" id="world"><button data-world="same" aria-pressed="true">One run, two names</button><button data-world="different" aria-pressed="false">Two real runs</button></div>
+<div class="trace"><svg viewBox="0 0 480 218" role="img" id="map" aria-label="The QA and sales labels lead to one test"><text x="78" y="27" fill="#cae3de" class="sub">REPORT</text><text x="235" y="27" fill="#cae3de" class="sub">DECLARED ID</text><text x="395" y="27" fill="#edd292" class="sub">PRIVATE REGISTER</text>
+<g id="draw"></g></svg></div>
+<div><label class="muted" for="ev">What the source holder supplies</label><select id="ev" aria-label="Select incoming evidence">
+<option value="none">Just the two source IDs</option>
+<option value="fact">A correct same-run comparison</option>
+<option value="prior">A comparison for an older revision</option>
+<option value="both">Two conflicting comparisons</option>
+<option value="wrong">A wrong comparison accepted as true</option>
+</select></div><p class="owner" id="behind">The receiver sees the reports and the IDs. The register stays with the source holder. Switching histories leaves the original input untouched.</p>
+<p class="note">Run means one execution of this test. Identical files can come from two executions. One execution can produce many files.</p></section>
+<section class="pane"><div class="tag"><b>02</b> What travels · receiver’s view</div><h2>Is there a second test?</h2>
+
+<p class="muted">Compare execution identity within one named register. A separate execution must have its own entry. A fresh name alone does not count.</p><div><div class="eyeline"><span>Original source map</span><strong id="oldValue"></strong></div>
+<div class="eyeline"><span>Comparison used</span><strong id="side"></strong></div></div>
+<div id="finding" aria-live="polite"><h2 id="status">Open</h2><p id="meaning"></p></div>
+<div id="actions"><button class="primary" id="try">Send comparison</button><button id="save">Save test receipt</button></div>
+<p class="note">“Send” moves a fictional bit across this page. No network calls. The downloaded record omits private run IDs, drafts and simulated approvals.</p></section></div>
+<p id="caution">The verdict answers a narrow question about the supplied paths and execution identity. It cannot authenticate the comparison, establish statistical independence or validate a product. A second execution could repeat the same mistake.</p>
+<details id="bits"><summary>One bit, two bits or five bits?</summary>
+<div class="inside"><div><h3>Ask about this pair</h3><p>When the same two reports fit opposite histories, reading the reports again cannot separate them. A trusted comparison can answer “same run?” with <strong>one bit</strong>. Obtaining that fact is the real work.</p>
+<p>A record that must also say “unknown” needs three distinct symbols, or <strong>two fixed-width bits</strong>. Encoding the question, evidence, time and scope costs more.</p></div>
+<div><h3>Issue labels before the question</h3>
+<p>Give every execution its own reusable code. Everyone must be able to compare any two of them exactly, using just the codes.</p>
+<label for="n" class="row"><strong id="howMany">17 runs</strong><span class="big" id="totalBits"></span></label>
+<input id="n" type="range" min="1" max="65" value="17"><div id="hint"></div></div></div></details>
+<details id="agreement"><summary>What if one party proposes a new revision?</summary>
+<div class="inside"><div><h3>Keep the decision outside the proof</h3><p>An author can work quietly before offering a revision. In this simulation, two parties must accept the same proposal before it replaces their reference. Their assent never changes a mathematical result.</p>
+<div class="row start"><button id="offer">Offer the next revision</button><button id="discard">Withdraw offer</button></div>
+<p class="small">Local role-play only. No identities, signatures or agreement are created. Refreshing resets the simulation.</p></div>
+<div><h3 id="live"></h3><p id="proposal"></p><div id="revision"><button id="a">A agrees</button><button id="b">B agrees</button></div>
+<div class="record"><b>Prior references</b><ul id="old"></ul></div></div></div>
+</details>
+<details id="verify"><summary>Could both proof systems pass different meanings?</summary>
+<div class="inside"><div><h3>They did, in a controlled test.</h3><p>We changed a temporary Rocq definition so six bits held only 32 labels. Lean still meant 64. The common statements matched and both checked. They had proved results about differently defined capacities.</p>
+<p>The stronger test requires one initial value and a doubling law at every bit. Both provers now reject the same edit.</p></div>
+<div><h3>What a reviewer can inspect</h3><p>The current edition pins its vocabulary, checks the shared term bodies and types, and tests 24 verdicts against both systems. Shared assumptions can still be wrong. Run the free replay before relying on a result.</p>
+<div class="refs"><a href="common/RunNames.terms">24 shared laws</a><a href="common/Vocabulary.txt">Vocabulary</a><a href="results/Verification.txt">Replays</a><a href="MAP.md">Proof map</a></div></div></div>
+</details></main>
+<footer><span>Branchline Systems LLC · Synthetic case BS-EX-01 / alias variant</span><div class="refs"><a href="README.md">Guide</a><a href="results/Checks.txt">Tests</a><a href="example/branchline-cases.json">Inputs</a></div></footer>
+<script type="module">
+/* Unmodified graph logic from CLEAN PEACHES, included under Apache-2.0. See example/js/LICENSE. */
+// One fixed vocabulary. The order also matches Python's sorted() on these ASCII names.
+const names = ["A", "B", ...Array.from({length:32}, (_,i) => "S" + (i+1))].sort();
+const ids = new Map(names.map((name, i) => [name, i]));
+const N = names.length, FAN = 8, ROOT = 255;
+const FROM_A = 1, FROM_B = 2, ACTIVE = 4;
+const graphKeys = ["answers_match", "roots", "links"];
+const linkKeys = ["child", "sources"];
+const scope = "Second matching check under declared dependencies only. A gap or cycle leaves a trace incomplete. Shared ancestry suffices for overlap. Source authenticity, statistical independence and truth remain unverified.";
+
+export class InputError extends Error {}
+
+function requireInput(ok, reason) {
+  if (!ok) throw new InputError(reason);
+}
+
+export function exactFields(value, keys) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+  for (let i = 0; i < keys.length; i++) if (!Object.hasOwn(value, keys[i])) return false;
+  for (const key in value) if (Object.hasOwn(value, key) && !keys.includes(key)) return false;
+  return true;
+}
+
+// A workspace only contains byte-sized numbers. It never holds references to callers.
+// Degree is 0 for an unknown source, ROOT for an original, or 1..8 for a link.
+function workspace() {
+  const bytes = new Uint8Array(N * (2 + FAN));
+  return {bytes, degree:bytes.subarray(0,N), flags:bytes.subarray(N,2*N),
+          edges:bytes.subarray(2*N)};
+}
+
+function readGraph(graph, w) {
+  requireInput(exactFields(graph, graphKeys) && typeof graph.answers_match === "boolean",
+    "Expected an agreement boolean, roots and links.");
+  const {roots, links} = graph;
+  requireInput(Array.isArray(roots) && roots.length <= 32, "Expected at most 32 roots.");
+  requireInput(Array.isArray(links) && links.length <= N, "Expected at most 34 links.");
+  for (let i = 0; i < roots.length; i++) {
+    const id = ids.get(roots[i]);
+    requireInput(id >= 2, "Original checks must use aliases S1 through S32.");
+    requireInput(w.degree[id] === 0, "Duplicate original check.");
+    w.degree[id] = ROOT;
+  }
+  for (let i = 0; i < links.length; i++) {
+    const link = links[i];
+    requireInput(exactFields(link, linkKeys), "Expected a child alias and its sources.");
+    const child = ids.get(link.child), sources = link.sources;
+    requireInput(child !== undefined, "Expected a child alias and its sources.");
+    requireInput(w.degree[child] === 0, "An alias was defined twice.");
+    requireInput(Array.isArray(sources) && sources.length >= 1 && sources.length <= FAN,
+      "Provide one to eight distinct source aliases per link.");
+    w.degree[child] = sources.length;
+    const start = FAN * child;
+    for (let j = 0; j < sources.length; j++) {
+      const id = ids.get(sources[j]);
+      requireInput(id !== undefined, "Expected a source alias.");
+      for (let k = 0; k < j; k++)
+        requireInput(w.edges[start+k] !== id, "Duplicate source on a link.");
+      w.edges[start+j] = id;
+    }
+  }
+}
+
+// At most 34 levels. Rejoining a finished path is fine. A back edge is a cycle.
+// Always visit all branches, even after a gap, to preserve evidence of overlap.
+function visit(w, node, side) {
+  if (w.flags[node] & ACTIVE) return false;
+  if (w.flags[node] & side) return true;
+  w.flags[node] |= side;
+  const count = w.degree[node];
+  if (count === ROOT) return true;
+  if (count === 0) return false;
+  w.flags[node] |= ACTIVE;
+  let complete = true;
+  const start = node * FAN;
+  for (let i = 0; i < count; i++)
+    if (!visit(w, w.edges[start+i], side)) complete = false;
+  w.flags[node] &= ~ACTIVE;
+  return complete;
+}
+
+function evaluate(graph, w) {
+  readGraph(graph, w);
+  const doneA = visit(w, 0, FROM_A), doneB = visit(w, 1, FROM_B);
+  const common = [], missing = [], incomplete = [];
+  for (let id = 0; id < N; id++) {
+    const mask = w.flags[id];
+    requireInput(mask || !w.degree[id], "Remove unrelated nodes.");
+    if (mask === (FROM_A | FROM_B)) common.push(names[id]);
+    if (mask && !w.degree[id]) missing.push(names[id]);
+  }
+  if (!doneA) incomplete.push("A");
+  if (!doneB) incomplete.push("B");
+  const overlap = common.length ? "shared" : incomplete.length ? "open" : "distinct";
+  const second = !graph.answers_match || overlap === "shared" ? "no" :
+    overlap === "distinct" ? "yes" : "open";
+  return {match:graph.answers_match ? "yes" : "no", overlap, second,
+    common_nodes:common, missing_nodes:missing, incomplete_traces:incomplete, scope};
+}
+
+// Take the slot out of circulation while in use. A reentrant caller gets a fresh slot.
+// No await, request, response or I/O object may cross this boundary.
+let spare = workspace();
+export function check(graph) {
+  const w = spare ?? workspace();
+  spare = null;
+  try {
+    return evaluate(graph, w);
+  } finally {
+    w.bytes.fill(0);
+    spare = w;
+  }
+}
+const base={"id":"separate","A":"98/100","B":"98/100","roots":["S1","S2"],"parents":{"A":["S1"],"B":["S2"]}};
+const by=id=>document.getElementById(id);
+const put=(k,v)=>by(k).textContent=v;
+const versions={live:1,offer:false,accepted:[false,false],old:[]};
+let world='same',last=null;
+const original=check({answers_match:base.A===base.B,roots:base.roots,links:Object.entries(base.parents).map(([child,sources])=>({child,sources}))});
+const binding=rev=>({profile:'run-names/1',question:'Do these matching reports come from separate executions?',unit:'one execution of the named test, not a file, report or copy',revision:'P'+rev,register:'Bench-A / executions v1',case:base});
+function inspect(target,evidence){
+  const valid=evidence.filter(e=>JSON.stringify(e.target)===JSON.stringify(target));
+  const relations=[...new Set(valid.map(e=>e.relation))].sort();
+  const same=relations.includes('same'),apart=relations.includes('different');
+  const status=original.match!=='yes'||original.overlap==='shared'?'no':same?(apart?'open':'no'):apart&&original.overlap==='distinct'?'yes':'open';
+  return {declared:original.second,trails:original.overlap,acceptedRelations:relations,outOfScope:evidence.length-valid.length,conflict:(same&&apart)||(original.overlap==='shared'&&apart),secondMatchingExecution:status};
+}
+function draw(){
+ let one=world==='same',g='';
+ function box(x,y,text,sub,privateBox){
+  return '<rect x="'+(x-60)+'" y="'+(y-28)+'" rx="7" width="120" height="56" class="'+(privateBox?'box':'sheet')+'"/><g fill="'+(privateBox?'#123a39':'#fff9e8')+'"><text x="'+x+'" y="'+(y-3)+'" class="heavy">'+text+'</text><text x="'+x+'" y="'+(y+16)+'" class="sub">'+sub+'</text></g>'
+ }
+ for(let i=0;i<2;i++){
+   const y=74+89*i,dest=one?118:y;
+   g+='<path class="arc" d="M139 '+y+'h35m-9 -6l9 6 -9 6"/><path class="arc dash" d="M295 '+y+' C318 '+y+' 309 '+dest+' 335 '+dest+'"/>';
+   g+=box(78,y,i?'Sales':'QA','98 of 100',false)+box(235,y,i?'S2':'S1',i?'Source B':'Source A',false);
+ }
+ if(one)g+=box(395,118,'R-017','One execution',true);
+ else g+=box(395,74,'R-017','First execution',true)+box(395,163,'R-042','Second execution',true);
+ by('draw').innerHTML=g;by('map').setAttribute('aria-label',one?'Two declared IDs point to one execution':'The two IDs point to separate executions');
+}
+function update(){
+ const which=by('ev').value;
+ for(const b of document.querySelectorAll('[data-world]'))b.setAttribute('aria-pressed',String(b.dataset.world===world));
+ draw();
+ const target=binding(versions.live),subject=binding(versions.live-1);
+ const e=(relation,t=target)=>({target:t,relation});
+ const evidence={none:[],fact:[e(world)],prior:versions.old.at(-1)?.receipt.evidence.length?versions.old.at(-1).receipt.evidence:[e(world,subject)],both:[e('same'),e('different')],wrong:[e(world==='same'?'different':'same')]}[which];
+ const result=inspect(target,evidence);
+ last={kind:'fictional-run-comparison/1',target,evidence,result};
+ const choice=result.secondMatchingExecution;
+ put('oldValue',original.overlap==='distinct'?'Distinct IDs':'Check case');
+ put('side',result.conflict?'Conflict':result.outOfScope?'Older version ignored':result.acceptedRelations.length?(result.acceptedRelations[0]==='same'?'Same execution':'Different executions'):'None');
+ put('behind',which==='wrong'?'The presenter can see the false comparison. The receiver cannot. Compare the result with the private register above.':'The register stays with its holder. The receiver sees only the two reports, the source labels and any comparison supplied.');
+ put('status',({open:'Open',no:'One execution',yes:'Two executions'})[choice]);
+ by('finding').className=choice==='open'?'':'good';
+ put('meaning',result.conflict?'The two comparisons contradict each other. Keep the conflict visible until a reviewer can resolve it.':result.outOfScope?'The comparison belongs to '+evidence[0].target.revision+', while the live question is '+target.revision+'. Ask for a comparison tied to this revision.':choice==='open'?'The reports agree, but different names can point to one run. Switch histories and this answer stays open.':choice==='no'?'Both IDs refer to one execution. Keep the two reports. Withdraw the claim of a second matching test.':'The comparison supports separate matching executions under the stated rule. They may still share data or methods.');
+ put('try',which==='none'?'Send comparison':'Remove comparison');
+ put('live','Current reference · '+target.revision);
+ put('proposal',versions.offer?'Proposed P'+(versions.live+1)+' · recheck against a new evidence snapshot. The current comparison remains tied to '+target.revision+'.':'The reference stays in place until both parties accept a new revision.');
+ by('offer').disabled=versions.offer;by('discard').disabled=!versions.offer;
+ ['a','b'].forEach((id,i)=>{by(id).disabled=!versions.offer||versions.accepted[i];put(id,id.toUpperCase()+(versions.accepted[i]?' accepted':' agrees'))});
+ by('old').innerHTML=versions.old.length?versions.old.map(x=>'<li>P'+x.rev+' · verdict '+x.result+' <button data-archive="'+x.rev+'">Save prior receipt</button></li>').join(''):'<li>None yet</li>';
+}
+function agree(i){
+ if(!versions.offer)return;versions.accepted[i]=true;
+ if(versions.accepted.every(Boolean)){
+   versions.old.push({rev:versions.live,receipt:last,result:last.result.secondMatchingExecution});
+   versions.live++;versions.offer=false;versions.accepted=[false,false];
+   by('ev').value=last.evidence.length?'prior':'none';
+ }
+ update()
+}
+function bits(){
+ const n=+by('n').value,b=Math.ceil(Math.log2(n));put('howMany',n+' '+(n===1?'run':'runs'));
+ put('totalBits',b+' '+(b===1?'bit':'bits'));
+ put('hint',n===1?'One known run needs no distinguishing bit.':(b-1)+' '+(b===2?'bit provides ':'bits provide ')+(2**(b-1))+' slots. '+b+' '+(b===1?'bit provides ':'bits provide ')+(2**b)+'. The count is for each reusable label.');
+}
+for(const b of document.querySelectorAll('[data-world]'))b.onclick=()=>{world=b.dataset.world;update()};
+by('n').oninput=bits;by('ev').onchange=update;
+by('reset').onclick=()=>{world='same';by('ev').value='none';by('n').value=17;bits();update()};
+by('try').onclick=()=>{by('ev').value=by('ev').value==='none'?'fact':'none';update()};
+by('offer').onclick=()=>{versions.offer=true;update()};by('discard').onclick=()=>{versions.offer=false;versions.accepted=[false,false];update()};
+by('a').onclick=()=>agree(0);by('b').onclick=()=>agree(1);
+function saveReceipt(last){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.download='example-'+last.target.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),600)};
+by('save').onclick=()=>saveReceipt(last);
+by('old').onclick=e=>{const k=e.target.closest('[data-archive]');if(k)saveReceipt(versions.old.find(x=>x.rev===+k.dataset.archive).receipt)};
+bits();update();
+</script></body></html>

@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One line withheld · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+.grid{grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+.board h2{margin:5px 0;font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#scroll{overflow:auto;max-height:570px;padding:1px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;text-align:right;isolation:isolate}
+th,td{padding:13px 9px;font-size:15px;border-bottom:1px solid #e2dbc9;line-height:1.35}
+th{color:#41606a;font-size:13px}th:first-child{text-align:left;width:27%;min-width:112px}
+td{white-space:nowrap;color:#566971}th:not(:first-child){min-width:71px;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;z-index:2;background:#fffdf7}
+tbody th{padding:2px 0}
+tr>*:first-child{position:sticky;left:0;background:#fffdf7}
+thead th:first-child{z-index:3}
+tr.checked>td,tr.checked>th{background:#e8f1eb;color:#164937}
+td:nth-child(2),th:nth-child(2){font-weight:700;color:#173144;border-right:1px solid #d4d0bd}
+tbody td.no{color:var(--rust);background:#fff3e9;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+tr.checked td.no{background:#fddcc8;color:#822b13;font-weight:650}
+table label{display:flex;align-items:center;gap:7px;padding:8px 4px 8px 0;min-height:43px;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+input[type=checkbox]{width:16px;height:16px;flex:none;accent-color:var(--pine);cursor:pointer}
+.legend{display:flex;gap:9px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{height:11px;width:11px;background:#e8f1eb;border:1px solid #bdd3c5;border-radius:3px}.legend span+span i{background:#fddcc8;border-color:#e9a780}
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#input{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:13;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+@media(max-width:1080px){.panel,.board{padding:18px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}td,th{padding:12px 7px;font-size:14px}}
+@media(max-width:940px){.grid,#summary{grid-template-columns:1fr}.panel,.board{gap:12px}#summary{gap:12px}#marks{max-height:275px}.head{padding:19px 0}.head button{padding:10px 14px}}
+@media(max-width:540px){.head h1{font-size:39px}.panel,.board,#source,#summary>div{padding:14px}td,th{font-size:12px;padding:11px 5px}table label{font-size:12px;gap:4px;line-height:1.25}input[type=checkbox]{width:14px;height:14px}th:first-child{min-width:76px}th:not(:first-child){min-width:53px}.group button{font-size:13px;min-height:39px}#stats b{font-size:28px}.head p{font-size:15px}#source input[type=file]{width:100%}.legend{font-size:12px;gap:5px 12px}}
+@media(max-width:380px){td,th{font-size:11px;padding:10px 3px}th:not(:first-child){min-width:45px}th:first-child{min-width:70px}table label{font-size:11px}#summary h2{font-size:25px}}
+#presets{margin-bottom:14px;gap:8px}
+#presets button{flex:none;padding:8px 16px;min-height:37px}#presets .group{flex-wrap:wrap}
+#reset{background:none;color:#e6fffa;border-color:#68888f;min-height:30px;padding:5px 10px;font-size:13px}
+#reset:hover{background:#294a58}
+tbody td{background:#edf4ee;color:#2e574b}
+#prices tbody th{padding:12px 6px 12px 0;overflow-wrap:anywhere}
+.private{display:flex;align-items:center;gap:15px;border:1px dashed #ac9268;background:#f5efdf;border-radius:9px;color:#725a30;padding:15px;margin-top:auto}.private p{font-size:14px}.private b{font-size:15px}.private svg{flex-shrink:0}
+#sep{border-top:1px solid #4b7177}#fact{color:#d2e9e6;overflow-wrap:anywhere}#options,#bits{display:flex;gap:6px;flex-wrap:wrap}
+#options button{background:#173645;border:1px solid #729497;color:#fbf8ed;min-width:41px;font-size:16px;padding:10px}
+#options button:hover{background:#294e59}#options button[aria-pressed=true]{background:#f4d395;color:#212e30;border-color:#f4d395}
+#options button:first-child{font-size:15px}#story{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0;border:1px solid var(--line);border-radius:13px;background:#fffcf5;padding:21px 24px}
+#story h2{font-size:29px;margin:7px 0 10px}#explain{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+#bits{margin:10px 0;max-height:220px;overflow:auto}
+#bits span{font-weight:650;font-size:14px;border-radius:6px;color:#1e5b47;background:#dbece1;padding:7px 10px;overflow-wrap:anywhere}
+#bits span.miss{color:#863719;background:#f9e1d1}
+#prices.max th:first-child{min-width:90px}
+#prices.max th:not(:first-child){min-width:56px}
+#prices.max th,#prices.max td{font-size:13px}
+.file p{margin:0 0 12px}
+@media(max-width:930px){#story{grid-template-columns:1fr;gap:13px}}
+@media(max-width:540px){#story{padding:15px}#presets button{font-size:13px;padding:7px 10px}#prices tbody th{padding:11px 3px 11px 0}#story h2{font-size:25px}#origin{font-size:13px}#bits span{font-size:13px}.private{padding:11px}.private p{font-size:13px}.panel .row{gap:6px}th:not(:first-child){min-width:43px}th:first-child{min-width:65px}th,td{font-size:12px;padding:10px 4px}}
+@media(max-width:365px){th:not(:first-child){min-width:39px}th,td{font-size:11px;padding:9px 2px}th:first-child{min-width:57px}}
+#prices thead th:nth-child(2){white-space:nowrap;min-width:57px}#prices thead th:nth-child(n+3){font-variant-numeric:tabular-nums}@media(max-width:400px){#prices thead th:nth-child(2){min-width:48px}#prices thead th{font-size:11px}#prices thead th:not(:first-child){padding-inline:2px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Invoice review &nbsp; / &nbsp; 30</small>
+<h1>One line <i>withheld</i></h1>
+<p>What can a reviewer establish without asking for a private price? Keep the visible sheet fixed. Explore every possible size of the shortest conflict.</p></div><button id="open" aria-controls="source" aria-expanded="false">Review visible rows</button></section>
+<section id="source" hidden>
+<h2>Use only the visible rows</h2>
+<p>Omit the private line entirely before pasting or opening a TSV. Do not include its name, amount, or a total that depends on it. Put <b>Line</b> and <b>Invoice</b> first, followed by one header per quote. Align each item across the row. Use a single currency and unit, no currency symbols, and at most two decimals.</p>
+<p class="minor">0–16 visible item rows · 1–64 quotes · 256 KiB limit · No uploads or automatic saves. <a href="visible.tsv" download>Download the sample</a></p>
+<textarea id="input" rows="5" spellcheck="false" autocomplete="off" aria-label="Tab-separated prices"></textarea>
+<div class="row"><button id="apply">Use visible data</button><button id="cancel">Cancel</button><input type="file" id="file" accept=".tsv,.txt,text/tab-separated-values,text/plain" aria-label="Read local TSV"></div>
+<p id="problem" role="alert"></p></section>
+
+<div id="presets" class="row"><div class="group" role="group" aria-label="Visible examples"><button data-s="0">With D</button><button data-s="1">Without D</button><button data-s="2">17 lines</button></div><span id="origin" class="minor"></span></div>
+<section class="grid">
+<div class="panel">
+<div class="row"><small>Evidence on the desk</small><span class="minor" id="count"></span></div>
+<div id="scroll"><table id="prices" aria-label="Visible exact amounts"></table></div>
+<div class="legend"><span><i></i>Same amount</span><span><i></i>Different amount</span></div>
+<div class="private"><svg width="23" height="27" viewBox="0 0 24 28" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="3" y="12" width="18" height="14" rx="3"/><path d="M6 12V8C6 0 18 0 18 8V12M12 17v4"/></svg><div><b>One additional line</b><p>Withheld from every column. No amount entered.</p></div></div>
+</div>
+<div class="board">
+<small>What the visible sheet establishes</small>
+<h2 id="headline"></h2><p id="fact"></p>
+<div id="sep"></div><div class="row"><small>Possible full outcomes</small><button id="reset">Reset</button></div>
+<div id="options" role="group" aria-label="Choose a hypothetical outcome"></div>
+<p class="minor">A number is the fewest lines that could rule out every quote. Select an outcome to see one way it could happen.</p>
+</div>
+</section>
+<section id="story">
+<div><small>One hypothetical completion</small><h2 id="scenario" aria-live="polite"></h2><p id="explain"></p></div>
+<div><small>Private line · assumed comparisons</small><div id="bits"></div><p class="minor">These are assumptions for this example. No private price was recovered.</p></div>
+</section>
+<details><summary>Why is every number in the range possible?</summary><div class="inside">
+<div><h3>Find the high end</h3><p>Give each quote that still agrees everywhere visible a disagreement on the private line. Give the others a match there. Any completion that rules out every quote must include at least those disagreements. This choice makes finding a conflict as hard as possible.</p></div>
+<div><h3>Walk down one line at a time</h3><p>Make one more quote disagree on the private line. The minimum can drop by at most one. Otherwise, restoring a single old mismatch for that quote would beat the old minimum. Eventually the private line alone rules out every quote.</p></div>
+<div><h3>When to stop</h3><p>This assumes the private comparisons can vary independently. A public total, fixed discount, quantity relationship or extra information can rule out some completions. Check that nothing else ties down this line.</p></div>
+<div><h3>What stays open</h3><p>The viewer compares aligned amounts in one unit. The proof concerns a fixed quote list and the agreement flags you supplied. It cannot settle which quotes apply or approve any payment.</p></div>
+</div></details>
+<details><summary>Check the range locally in Lean and Rocq</summary>
+<div class="file"><p>In the extracted kit, use the command below to check this visible agreement pattern. Each word is a quote, each 1 is a visible mismatch. Use a dash for a quote with zero visible lines. Only the command runs the proof systems.</p>
+<code id="request"></code>
+<p>For the price-sheet check use <code>python3 -B certify.py --visible-tsv visible.tsv --save review</code> with a pre-redacted file. To verify it again, supply the visible file independently with <code>--compare review</code>. Even the public comparison pattern can be sensitive.</p>
+<p><a href="examples/demo/range.json">Example statement</a> · <a href="results/Agreement.txt">Proof replay</a> · <a href="results/Execution.txt">Rust tests</a></p></div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const money=x=>Number.isInteger(x/100)?String(x/100):(x/100).toFixed(2);
+const indices=n=>Array.from({length:n},(_,k)=>k), list=v=>indices(v.t).filter(i=>v.mask>>i&1);
+function cents(x){
+ need(/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,2})?$/.test(x),'Enter a nonnegative amount with up to nine whole digits and two decimal places.');
+ let [a,b='']=x.split('.');
+ return 100*Number(a)+Number(b.padEnd(2,'0'));
+}
+function read(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'This table exceeds 256 KiB.');
+ const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+ const [header,...data]=rows;
+ need(data.length<=16,'Use at most 16 visible item rows.');
+ need(header.length>=3&&header.length<=66&&header[0]==='Line'&&header[1]==='Invoice','The first row needs Line, Invoice and 1 to 64 named quote columns separated by tabs.');
+ need(data.every(row=>row.length===header.length),'A row has an extra or missing cell.');
+ const labels=data.map(row=>row[0]);
+ for(let set of [header,labels])need(set.every(x=>x.trim()===x&&x.length&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f]/.test(x))&&set.length===new Set(set).size,'Choose distinct, nonempty names of at most 80 characters without leading or trailing spaces.');
+ const values=data.map((row,i)=>row.slice(1).map((v,j)=>{
+  try{return cents(v)}catch(e){throw Error('Line '+(i+1)+', column '+(j+2)+'. '+e.message)}
+ }));
+ const t=labels.length,m=header.length-2;
+ const rowsByQuote=indices(m).map(j=>values.reduce((mask,row,k)=>mask|(Number(row[0]!==row[j+1])<<k),0));
+ return {raw,t,m,labels,header,values,rowsByQuote};
+}
+function count(x){let n=0;while(x){x&=x-1;n++}return n}
+
+const allRows=[["Line","Invoice","Quote A","Quote B","Quote C","Quote D"],["Cut plate","450","460","450","450","450"],["Weld frame","320","320","300","320","320"],["Finish","140","140","140","160","140"]];
+const format=r=>r.map(a=>a.join('\t')).join('\n');
+const fan=[['Line','Invoice',...indices(16).map(i=>'Q'+(i+1))],...indices(16).map(i=>['Item '+(i+1),100,...indices(16).map(j=>100+Number(i===j))])];
+const sheets=[format(allRows),format(allRows.map(r=>r.slice(0,-1))),format(fan)];
+let v,epoch=0;
+function analyze(data){
+ const {m,t,rowsByQuote:rows}=data,live=indices(m).filter(j=>rows[j]===0);
+ // For each visible selection find the last surviving quote that already
+ // disagrees on a visible line. Flipping the hidden flags through that
+ // index is enough for this particular selection.
+ const threshold=Array(m+1).fill(null);
+ for(let mask=0;mask<(1<<t);mask++){
+   let j=m-1;
+   while(j>=0&&(!rows[j]||(mask&rows[j])))j--;
+   let useHidden=j>=0||live.length>0;
+   let price=count(mask)+Number(useHidden),old=threshold[j+1];
+   if(!old||price<old.price)threshold[j+1]={price,mask,useHidden};
+ }
+ let best=threshold[0],examples=[];
+ for(let j=0;j<=m;j++){
+   if(threshold[j]&&threshold[j].price<best.price)best=threshold[j];
+   if(!examples.length||best.price<examples.at(-1).price){
+     const bits=indices(m).map(i=>Number(live.includes(i)||i<j));
+     examples.push({...best,bits});
+   }
+ }
+ need(examples.length===examples[0].price&&examples.at(-1).price===1,'The review did not yield an unbroken range.');
+ return {...data,live,examples};
+}
+function select(price){
+ for(let b of $('options').children)b.setAttribute('aria-pressed',Number(b.dataset.cost)===price);
+ const scenario=v.examples.find(x=>x.price===price);
+ const bits=price?scenario.bits:indices(v.m).map(()=>0);
+ let target=$('bits');target.replaceChildren();
+ bits.forEach((b,j)=>add(target,'span',v.header[j+2]+(b?' · differs':' · matches'),b?'miss':''));
+ if(!price){
+  write('scenario','A whole quote could match.');
+  write('explain','Let the missing line agree with every quote. '+v.header[2+v.live[0]]+' then agrees with the whole invoice. The visible comparisons stay fixed.');
+ }else{
+  write('scenario',price===1?'One line could suffice.':price+' lines could be necessary.');
+  let lines=indices(v.t).filter(i=>scenario.mask>>i&1).map(i=>v.labels[i]);
+  if(scenario.useHidden)lines.unshift('the withheld line');
+  write('explain','One smallest conflict in this possible completion uses '+lines.join(', ')+'. '+(scenario.useHidden?'It would require access to the private line.':'This example is witnessed entirely by visible lines.'));
+ }
+}
+function load(raw,example){
+ let sheet=analyze(read(raw));v=sheet;
+ const {m,t,header,live,examples}=sheet;
+ const upper=examples[0].price,unknown=live.length>0;
+ document.querySelector('header small').textContent=example===null?'VISIBLE INPUTS ONLY   ·   LOCAL REVIEW':'LEAN  /  ROCQ  /  RUST   ·   FICTIONAL EXERCISE';
+ write('origin',example===null?'Your visible table':'Sample · '+(example===2?'16 visible lines':'fabrication amounts'));
+ write('count',t+' visible / '+m+' quote'+(m===1?'':'s'));
+ for(let b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',Number(b.dataset.s)===example);
+ const table=$('prices');table.replaceChildren();table.className=m>5?'max':'';
+ let top=table.createTHead().insertRow();
+ header.forEach(x=>add(top,'th',x).scope='col');
+ const body=table.createTBody();
+ sheet.labels.forEach((name,k)=>{
+   const row=body.insertRow();add(row,'th',name).scope='row';
+   sheet.values[k].forEach((amount,j)=>add(row,'td',money(amount),j&&amount!==sheet.values[k][0]?'no':''));
+ });
+ $('scroll').scrollTo(0,0);
+ write('headline',unknown?'The full answer is open.':'Every quote is ruled out.');
+ write('fact',unknown?(live.length===1?header[live[0]+2]+' matches':live.length+' quotes match')+
+ ' every visible line. The private one could preserve a match or rule out the remaining candidates.':
+ 'The smallest conflict you can show uses '+upper+' visible line'+(upper===1?'':'s')+'. The full invoice could need '+(upper===1?'only one line.':'as few as one.'));
+ const opts=$('options');opts.replaceChildren();
+ for(let k=unknown?0:1;k<=upper;k++){
+  let b=add(opts,'button',k?String(k):'Match');b.type='button';b.dataset.cost=k;b.onclick=()=>select(k);
+  b.setAttribute('aria-label',k?'Minimum of '+k+' lines':'Possible match');
+ }
+ const words=v.rowsByQuote.map(mask=>indices(t).map(i=>(mask>>i)&1).join('')||'-');
+ write('request','python3 -B certify.py --visible "'+[t,...words].join(' ')+'"');
+ select(unknown?0:1);
+}
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);
+ for(let x of document.querySelectorAll('main>.grid,#presets,#story,main>details'))x.hidden=open;
+ $('file').value='';write('problem','');$('input').value=open?v.raw:'';
+ $('open').textContent=open?'Return to review':'Review visible rows';
+ $('apply').disabled=false;
+ if(open)$('input').focus();
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{load($('input').value,null);editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+
+$('reset').onclick=()=>load(sheets[0],0);
+for(let b of document.querySelectorAll('[data-s]'))b.onclick=()=>load(sheets[+b.dataset.s],+b.dataset.s);
+$('reset').click();
+</script></body></html>

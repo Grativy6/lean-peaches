@@ -1,0 +1,38 @@
+[Lean]
+import RunNames
+
+/-! One old entitlement is permanently retired per identified receipt.
+    Desks may see arbitrary subsets. Each value is an absolute ceiling. -/
+namespace Retired
+open RunNames
+abbrev Seen := Nat → Bool
+abbrev Rule := Seen → Nat
+def allSeen (p : Seen → Prop) := ∀ x,p x
+def allRule (p : Rule → Prop) := ∀ f,p f
+def someRule (p : Rule → Prop) := ∃ f,p f
+def empty : Seen := fun _ => false
+def subN (x y : Nat) := x-y
+def least (x y : Nat) := min x y
+def someSeen (p : Seen → Prop) := ∃ x,p x
+def count : Nat → Seen → Nat
+  | 0,_ => 0
+  | n+1,x => count n x + (if x n then 1 else 0)
+def singleton (k : Nat) : Seen := fun i => decide (i=k)
+def firstTwo : Seen := fun i => decide (i < 2)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames.
+
+Definition Seen := nat -> bool.
+Definition Rule := Seen -> nat.
+Definition allSeen (p : Seen -> Prop) := forall x,p x.
+Definition allRule (p : Rule -> Prop) := forall f,p f.
+Definition someRule (p : Rule -> Prop) := exists f,p f.
+Definition empty : Seen := fun _ => false.
+Definition subN (x y : nat) := x-y.
+Definition least (x y : nat) := Nat.min x y.
+Definition someSeen (p : Seen -> Prop) := exists x,p x.
+Fixpoint count (n : nat) (x : Seen) : nat :=
+  match n with 0 => 0 | S k => count k x+(if x k then 1 else 0) end.
+Definition singleton (k : nat) : Seen := fun i => Nat.eqb i k.
+Definition firstTwo : Seen := fun i => Nat.ltb i 2.

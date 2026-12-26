@@ -1,4 +1,4 @@
-# Five walks
+# Reading walks
 
 [Field guide](../README.md) · [By number](INDEX.md)
 
@@ -51,3 +51,26 @@ Compare three original designs as more kinds of evidence go missing.
 3. [#062 · The seventeenth cut](062.md) — Erase a stretch of entries.
 4. [#064 · The twelfth question](064.md) — Allow a wrong answer.
 5. [#063 · One question in 108](063.md) — Allow a blank as well.
+
+## One answer on two desks
+
+Start with the identity of a test. Follow an old acceptance into an interrupted counter and an ambiguous report.
+
+1. [#170 · One test, two names 🍐](170.md) — Try two tests with the same score.
+2. [#171 · Same words, later offer 🍐](171.md) — Let the price return to its original value.
+3. [#172 · The one-bit printer 🍐](172.md) — Keep the printed bit and change the history.
+4. [#173 · Who stops the third use? 🍐](173.md) — Ask the machine to enforce the limit itself.
+5. [#177 · One name, three promises 🍐](177.md) — Identify the precise law that passed.
+
+## A buyer checks the change
+
+Begin with a welding invoice. Find what the short list forgot, then test the revised rule on every review order.
+
+1. [#197 · Which quote matched? 🍐](197.md) — Compare all pairs, then the whole bill.
+2. [#204 · Every quote is essential 🍐](204.md) — Compare an irreducible list with a shortest list.
+3. [#205 · Right answer. Right time? 🍐](205.md) — Check whether the stated reason was true at that turn.
+4. [#209 · Every pair passed 🍐](209.md) — Try every compulsory pair.
+5. [#210 · One of these first 🍐](210.md) — Delete one rule, then one name.
+6. [#211 · The book too big to print 🍐](211.md) — Open a single line in the unprinted book.
+7. [#212 · Same score, different orders 🍐](212.md) — Compare the two lists of 348 approvals.
+8. [#213 · One line twice 🍐](213.md) — Separate repeated choices from distinct obligations.

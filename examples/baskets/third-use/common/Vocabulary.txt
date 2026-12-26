@@ -1,0 +1,54 @@
+[Lean]
+import Printer
+
+/-! An issuer must stop excessive uses, not assume them away.
+Each cell goes from 0 through cap inclusive. The next accepted visit
+increments it. A refusal leaves the state intact. -/
+namespace Quota
+open RunNames Printer
+
+def someNote (p : (Tape → Nat) → Prop) := ∃ f, p f
+def someReader (p : (Nat → Nat → Nat → Bool) → Prop) := ∃ f, p f
+def under (i cap : Nat) := decide (i < cap)
+def sixteen : Nat := 16
+def twentySix : Nat := 26
+def twentySeven : Nat := 27
+def capacity (cap n : Nat) := (cap+1)^n
+def atCell (cap state i : Nat) : Nat :=
+  match i with
+  | 0 => state % (cap+1)
+  | j+1 => atCell cap (state / (cap+1)) j
+def compact (cap n : Nat) (f : Nat → Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | k+1 => f 0 + (cap+1) * compact cap k (fun i => f (i+1))
+def probe (fuel : Nat) (move : Step) (permit : ShowBit) (q i : Nat) : Nat :=
+  match fuel with
+  | 0 => 0
+  | k+1 => if permit q i then 1 + probe k move permit (move q i) i else 0
+[Rocq]
+From Stdlib Require Import Arith NArith Lia List Bool.
+Require Import RunNames Printer.
+
+Definition someNote (p : (Tape -> nat) -> Prop) := exists f, p f.
+Definition someReader (p : (nat -> nat -> nat -> bool) -> Prop) := exists f, p f.
+Definition under (i cap : nat) := Nat.ltb i cap.
+Definition sixteen := 16.
+Definition twentySix := 26.
+Definition twentySeven := 27.
+Definition capacity (cap n : nat) := (S cap)^n.
+Fixpoint atCell (cap state i : nat) {struct i} : nat :=
+  match i with
+  | 0 => state mod (S cap)
+  | S j => atCell cap (state / (S cap)) j
+  end.
+Fixpoint compact (cap n : nat) (f : nat -> nat) : nat :=
+  match n with
+  | 0 => 0
+  | S k => f 0 + (S cap) * compact cap k (fun i => f (S i))
+  end.
+Fixpoint probe (fuel : nat) (move : Step) (permit : ShowBit) (q i : nat) : nat :=
+  match fuel with
+  | 0 => 0
+  | S k => if permit q i then 1 + probe k move permit (move q i) i else 0
+  end.

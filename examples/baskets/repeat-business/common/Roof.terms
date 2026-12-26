@@ -1,0 +1,55 @@
+@@ Dist
+fun n x y => addN (gap n x y) (gap n y x)
+@@ Spare
+fun n f x => deny (CanChange n f x)
+@@ Higher
+fun n f x i => ltN (Height n f x) (Height n f (flip x i))
+@@ Lower
+fun n f x i => ltN (Height n f (flip x i)) (Height n f x)
+@@ Bend
+fun n f x => someN (fun i => someN (fun j => both (both (ltN i n) (ltN j n))
+  (both (Higher n f x i) (Lower n f x j))))
+@@ Distinct
+fun n k w => allN (fun i => allN (fun j => implies (ltN i k) (implies (ltN j k)
+  (implies (eqB (sameView n (w i) (w j)) lit) (eqN i j)))))
+@@ Witness
+fun n f k w => both (Distinct n k w)
+  (allN (fun i => implies (ltN i k) (Spare n f (w i))))
+@@ AtLeast
+fun n f k => somePoints (fun w => Witness n f k w)
+@@ HalfRule
+fun n x => half (count n x)
+@@ Exception
+fun n => edited n (HalfRule n) special one
+@@ EdgeLaw
+allN (fun n => allRule (fun f => implies (Allowed n f)
+  (allSeen (fun x => allN (fun i => implies (ltN i n)
+    (either (eqN (Height n f (flip x i)) (successor (Height n f x)))
+      (eqN (Height n f x) (successor (Height n f (flip x i))))))))))
+@@ TurnLaw
+allN (fun n => allRule (fun f => implies (Allowed n f)
+  (allSeen (fun x => implies (different n x empty)
+    (iffP (Spare n f x) (Bend n f x))))))
+@@ SquareLaw
+allN (fun n => allRule (fun f => implies (Allowed n f)
+  (allSeen (fun x => allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n) (implies (Higher n f x i)
+      (implies (Lower n f x j)
+        (both (eqN (Height n f (flip (flip x i) j)) (Height n f x))
+              (Bend n f (flip (flip x i) j))))))))))))
+@@ GapLaw
+allN (fun n => allRule (fun f => implies (Allowed n f)
+  (allSeen (fun x => implies (different n x empty)
+    (implies (Spare n f x) (AtLeast n f n))))))
+@@ CeilingLaw
+allN (fun n => both (Allowed n (HalfRule n))
+  (allSeen (fun x => implies (different n x empty) (CanChange n (HalfRule n) x))))
+@@ SharpLaw
+allN (fun n => implies (leN two n)
+  (both (Allowed n (Exception n))
+    (both (Spare n (Exception n) twoOn)
+      (both (AtLeast n (Exception n) n)
+            (deny (AtLeast n (Exception n) (successor n)))))))
+@@ DeskLaw
+both (AtLeast five (Exception five) five)
+     (deny (AtLeast five (Exception five) six))

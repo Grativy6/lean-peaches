@@ -1,0 +1,37 @@
+@@ Allowed
+fun n a => someRule (fun b => Ready n a b)
+@@ Height
+fun n a x => addN (subN n (count n x)) (double (a x))
+@@ CanChange
+fun n a x => someRule (fun g =>
+  both (Allowed n g) (both (neN (g x) (a x))
+    (allSeen (fun y => implies (different n x y) (eqN (g y) (a y))))))
+@@ OneStep
+fun n a x => someN (fun v =>
+  both (either (eqN (successor v) (a x)) (eqN (successor (a x)) v))
+    (Allowed n (edited n a x v)))
+@@ KeepAll
+fun n l a => allSeen (fun x => implies (CanChange n a x) (eqB (touched n l x) lit))
+@@ Recognize
+fun n l a => allRule (fun g => implies (Completion n l g)
+  (allSeen (fun x => eqN (a x) (g x))))
+@@ HeightLaw
+allN (fun n => allRule (fun a => implies (Allowed n a)
+  (allSeen (fun x => allSeen (fun y => implies (different n x y)
+    (implies (eqN (a y) (addN (a x) (gap n y x))) (ltN (Height n a x) (Height n a y))))))))
+@@ UnitLaw
+allN (fun n => allRule (fun a => implies (Allowed n a)
+  (allSeen (fun x => iffP (CanChange n a x) (OneStep n a x)))))
+@@ KeyLaw
+allN (fun n => allRule (fun a => allRule (fun g => implies (Allowed n a)
+  (implies (Allowed n g) (implies
+    (allSeen (fun x => implies (OneStep n a x) (eqN (a x) (g x))))
+    (allSeen (fun y => eqN (a y) (g y))))))))
+@@ ExactLaw
+allN (fun n => allLedger (fun l => allRule (fun a =>
+  implies (Completion n l a) (iffP (Recognize n l a) (KeepAll n l a)))))
+@@ BlankLaw
+allN (fun n => allRule (fun a => implies (Allowed n a) (deny (CanChange n a empty))))
+@@ FlexibleLaw
+both (CanChange two (Reserve two one) (singleton zero))
+     (CanChange two (Reserve two one) firstTwo)

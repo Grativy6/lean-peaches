@@ -1,0 +1,30 @@
+[Lean]
+import Roof
+
+/-! What a genuinely minimal row manifest discloses. The exception is the
+    special singleton. Its bit says which office takes the lone unit. -/
+namespace Fingerprint
+open RunNames Retired CompleteTable Keep Roof
+
+def someBit (p : Bool → Prop) := ∃ b,p b
+def same (n : Nat) (x y : Seen) := sameView n x y=true
+def rise (n : Nat) (f : Rule) (x : Seen) (i : Nat) :=
+  decide (Height n f x < Height n f (flip x i))
+def atIndex (i : Nat) : Seen := flip empty i
+def face (x : Seen) (i j : Nat) := flip (flip x i) j
+def mark (b : Bool) : Nat := if b then 1 else 0
+def pickView (b : Bool) (x y : Seen) := if b then x else y
+def pickBit (b x y : Bool) := if b then x else y
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames Retired CompleteTable Keep Roof.
+
+Definition someBit (p : bool -> Prop) := exists b,p b.
+Definition same (n : nat) (x y : Seen) := sameView n x y=true.
+Definition rise (n : nat) (f : Rule) (x : Seen) (i : nat) :=
+  Nat.ltb (Height n f x) (Height n f (flip x i)).
+Definition atIndex (i : nat) : Seen := flip empty i.
+Definition face (x : Seen) (i j : nat) := flip (flip x i) j.
+Definition mark (b : bool) := if b then 1 else 0.
+Definition pickView (b : bool) (x y : Seen) := if b then x else y.
+Definition pickBit (b x y : bool) := if b then x else y.

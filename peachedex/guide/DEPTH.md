@@ -40,6 +40,14 @@ Count, arrange or compare a few cases under a stated rule.
 - [#160 · Nature’s Veto](160.md) — How can a second missing vote restore certainty?
 - [#161 · Under the Thumb](161.md) — Can covering a vote change the verdict before anyone even uses that power?
 - [#162 · The Open Draw](162.md) — Can a fifth name settle a vote without saying a word?
+- [#170 · One test, two names 🍐](170.md) — Did anyone test it twice?
+- [#171 · Same words, later offer 🍐](171.md) — Which quote got the yes?
+- [#172 · The one-bit printer 🍐](172.md) — What does a short receipt hide?
+- [#177 · One name, three promises 🍐](177.md) — Which check actually passed?
+- [#182 · Show me another case 🍐](182.md) — Can a filename give it away?
+- [#187 · The missing row 🍐](187.md) — Can both promises hold?
+- [#197 · Which quote matched? 🍐](197.md) — Can every pair agree?
+- [#198 · No shorter list 🍐](198.md) — Is this the shortest conflict?
 
 ## ★★★ Structural
 
@@ -136,6 +144,35 @@ Follow one relation through changes, or distinguish something from the record it
 - [#165 · Three Reviewers 🔔](165.md) — Can three reviewers agree on every overlap and still rule out every draw?
 - [#166 · The Bell at the Pie Fair](166.md) — Can Jo find the right correction without learning every baker’s sales?
 - [#167 · Under the Cloth](167.md) — How many signs must Mara hide to repair one without exposing any individual sale?
+- [#168 · One Mistake, Two Covers 🍐](168.md) — Can two private photos together reveal every sale?
+- [#173 · Who stops the third use? 🍐](173.md) — Can a third check slip through?
+- [#174 · One lamp 🍐](174.md) — Can one light guard the desk?
+- [#175 · Can we save the extra bit? 🍐](175.md) — How small can a safe upgrade be?
+- [#176 · The last spent part 🍐](176.md) — Which visit can change another?
+- [#178 · What did the yes reveal? 🍐](178.md) — Who can hear the full exchange?
+- [#179 · Room for both sides 🍐](179.md) — Can both parties keep options?
+- [#180 · Leave one more pair 🍐](180.md) — Can a second explanation always fit?
+- [#183 · Seventeen offline marks 🍐](183.md) — Which copies can share a mark?
+- [#184 · Same five bits 🍐](184.md) — What happens on the tenth issue?
+- [#185 · Before the line goes quiet 🍐](185.md) — Can we promise all nine checks?
+- [#188 · Two desks 🍐](188.md) — Can a delayed copy overpromise?
+- [#189 · Paint the receipts 🍐](189.md) — Do different routes agree?
+- [#190 · Which rows must stay? 🍐](190.md) — What can the recipient infer?
+- [#193 · The odd receipt 🍐](193.md) — What can the courier infer?
+- [#194 · Repeat business 🍐](194.md) — Did a second delivery help?
+- [#195 · Two dates at a time 🍐](195.md) — Which dates need a check?
+- [#196 · The date you skipped 🍐](196.md) — Did one history fit every date?
+- [#199 · One line withheld 🍐](199.md) — Can a price stay private?
+- [#200 · How many blanks? 🍐](200.md) — When does the range stop growing?
+- [#201 · One shared term 🍐](201.md) — What stays private?
+- [#202 · Which quotes matter? 🍐](202.md) — Can one quote stand in?
+- [#203 · The first lost match 🍐](203.md) — Which test will notice?
+- [#205 · Right answer. Right time? 🍐](205.md) — Was that reason true yet?
+- [#206 · How many orders fit? 🍐](206.md) — What did the log omit?
+- [#209 · Every pair passed 🍐](209.md) — Do the required pairs settle the order?
+- [#210 · One of these first 🍐](210.md) — What happens when a name goes missing?
+- [#212 · Same score, different orders 🍐](212.md) — Did the new policy keep all the old approvals?
+- [#213 · One line twice 🍐](213.md) — How many different rules did we get?
 
 ## ★★★★ Advanced
 
@@ -187,6 +224,15 @@ Coordinate several abstractions or track which choices have to work together.
 - [#147 · The seventeenth test](147.md) — How much can two ends of a number hide?
 - [#148 · Two transfers, one start](148.md) — How often can a full stretch of forty-four begin?
 - [#149 · Three paths to no](149.md) — Can you rule out a label without learning its last answer?
+- [#169 · The third photograph 🍐](169.md) — What if every pair of photos is safe?
+- [#181 · The third explanation 🍐](181.md) — What do two more messages buy?
+- [#186 · The cost of changing hands 🍐](186.md) — Which office has to move first?
+- [#191 · Can you leave out just one? 🍐](191.md) — Why does 31 drop straight to 27?
+- [#192 · One row away 🍐](192.md) — What do the labels give away?
+- [#204 · Every quote is essential 🍐](204.md) — Does the order matter?
+- [#207 · The missing factors 🍐](207.md) — Why did the count change?
+- [#208 · The order is gone 🍐](208.md) — Which histories remain?
+- [#211 · The book too big to print 🍐](211.md) — Can we inspect a single rule without writing them all?
 
 ## ★★★★★ Research frontier
 

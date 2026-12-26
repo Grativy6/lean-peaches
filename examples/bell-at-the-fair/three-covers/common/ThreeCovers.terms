@@ -1,0 +1,107 @@
+@@ Keep
+fun d f h j => everyBit d (fun i => orBit (eqBit i h) (f i j))
+@@ Width
+fun m p => accumulate m (fun j => asN (p j))
+@@ Breaks
+fun m d s f =>
+  both (allN (fun h => implies (below h d) (Unseen m s (Keep d f h))))
+    (Known m s (Keep d f d))
+@@ Limit
+fun m d b f => allN (fun i => implies (below i d) (atMost (Width m (f i)) b))
+@@ Band
+fun a j => andBit (leBit a j) (leBit j (nextN a))
+@@ Weave
+fun d i j =>
+  andBit (leBit j (plus d d)) (notBit (Band (nextN (plus i i)) j))
+@@ TestLaw
+allN (fun m => allN (fun d => allN (fun s => implies (below s two)
+  (allWorld (fun f =>
+    iffP (Breaks m d s f)
+      (both (allN (fun h => implies (below h d) (Zigzag m (Keep d f h))))
+        (One m (Keep d f d))))))))
+@@ PriceLaw
+allN (fun m => allN (fun d => allN (fun s => implies (below s two)
+  (allWorld (fun f => implies (Breaks m d s f)
+    (both (below (plus d d) m)
+      (allN (fun i => implies (below i d)
+        (atMost (plus d d) (nextN (Width m (f i))))))))))))
+@@ WeaveLaw
+allN (fun m => allN (fun d => allN (fun s => implies (below s two)
+  (implies (below zero d) (implies (below (plus d d) m)
+    (both (Breaks m d s (Weave d))
+      (allN (fun i => implies (below i d)
+        (equalN (nextN (Width m (Weave d i))) (plus d d))))))))))
+@@ SharpLaw
+allN (fun m => allN (fun d => allN (fun s => allN (fun b =>
+  implies (below zero d) (implies (below s two)
+    (iffP (someWorld (fun f => both (Breaks m d s f) (Limit m d b f)))
+      (both (below (plus d d) m) (atMost (plus d d) (nextN b)))))))))
+@@ Interval
+fun m p =>
+  allN (fun i => allN (fun j => allN (fun k =>
+    implies (Accept m p i) (implies (Accept m p k)
+      (implies (atMost i j) (implies (atMost j k) (onBit (p j))))))))
+@@ StraightLaw
+allN (fun m => allN (fun d => allN (fun s => implies (below s two)
+  (implies (below two d) (allWorld (fun f =>
+    implies (allN (fun i => implies (below i d) (Interval m (f i))))
+      (deniedP (Breaks m d s f))))))))
+@@ LastWidth
+fun s r t => parity (plus (plus s r) t)
+@@ FlipLaw
+allN (fun s => allN (fun r => allN (fun t =>
+  implies (below s two) (implies (below r two) (implies (below t two)
+    (both (equalN (LastWidth s r t) (LastWidth (flipN s) (flipN r) t))
+      (both (equalN (LastWidth s r t) (LastWidth (flipN s) r (flipN t)))
+        (different (LastWidth s r t) (LastWidth (flipN s) r t)))))))))
+@@ CoinLaw
+allN (fun m => implies (below two m)
+  (allN (fun j => implies (below j m)
+    (allN (fun k => implies (below k m)
+      (allN (fun s => implies (below s two)
+        (allN (fun t => implies (below t two)
+          (allN (fun a => implies (below a two)
+            (allN (fun b => implies (below b two)
+              (allN (fun u => implies (below u two)
+                (allN (fun v => implies (below v two)
+                  (implies (Same m j a k u)
+                    (implies (Same m j b k v)
+                      (implies (Same m j (LastWidth s a b) k (LastWidth t u v))
+                        (both (equalN j k) (equalN s t))))))))))))))))))))))
+@@ ThreeLaw
+allN (fun m => allN (fun b => allN (fun s => implies (below s two)
+  (iffP (someWorld (fun f => both (Breaks m three s f) (Limit m three b f)))
+    (both (atMost seven m) (atMost five b))))))
+@@ EightLaw
+allN (fun s => implies (below s two)
+  (both (Breaks seventeen eight s (Weave eight))
+    (deniedP (someWorld (fun f => Breaks seventeen nine s f)))))
+@@ Selected
+fun d f p j => everyBit d (fun i => orBit (notBit (p i)) (f i j))
+@@ SubLaw
+allN (fun m => allN (fun d => allN (fun s =>
+  allWorld (fun f => implies (Breaks m d s f)
+    (allMask (fun p => allN (fun h => implies (below h d)
+      (implies (offBit (p h)) (Unseen m s (Selected d f p))))))))))
+@@ Matches
+fun h s u v a b =>
+  times (pickN (pickN h zero b a) u one zero)
+    (pickN (pickN h two b (LastWidth s a b)) v one zero)
+@@ Tickets
+fun h s u v =>
+  plus (plus (Matches h s u v zero zero) (Matches h s u v zero one))
+    (plus (Matches h s u v one zero) (Matches h s u v one one))
+@@ BalanceLaw
+allN (fun h => allN (fun s => allN (fun u => allN (fun v =>
+  implies (below h three) (implies (below s two)
+    (implies (below u two) (implies (below v two)
+      (equalN (Tickets h s u v) one))))))))
+@@ Reading
+fun h s u v a b =>
+  either (both (equalN h zero) (both (equalN b u) (equalN (LastWidth s a b) v)))
+    (either (both (equalN h one) (both (equalN a u) (equalN (LastWidth s a b) v)))
+      (both (equalN h two) (both (equalN a u) (equalN b v))))
+@@ MatchLaw
+allN (fun h => implies (below h three)
+  (allN (fun s => allN (fun u => allN (fun v => allN (fun a => allN (fun b =>
+    iffP (equalN (Matches h s u v a b) one) (Reading h s u v a b))))))))

@@ -1,0 +1,52 @@
+@@ Cost
+fun p r => choose (sameN p zero) zero
+  (maxN r (addN (mulN (half r) p) (spare r)))
+@@ Together
+fun r d i e j => both (ltN i r) (both (ltN j r)
+  (either (eqN d e) (leN (addN (successor i) (successor j)) r)))
+@@ Scope
+fun p r m f => allN (fun d => allN (fun i => implies (ltN d p)
+  (implies (ltN i r) (ltN (f d i) m))))
+@@ Sound
+fun p r f => allN (fun d => allN (fun i => allN (fun e => allN (fun j =>
+  implies (ltN d p) (implies (ltN e p) (implies (Together r d i e j)
+    (implies (eqN (f d i) (f e j)) (both (eqN d e) (eqN i j)))))))))
+@@ Possible
+fun p r m => somePolicy (fun f => both (Scope p r m f) (Sound p r f))
+@@ Next
+fun p d => choose (sameN (successor d) p) zero (successor d)
+@@ Pack
+fun p i d => addN (mulN i p) d
+@@ Mirror
+fun p r d i => choose (early i (half r)) (Pack p i d)
+  (choose (early i (addN (half r) (spare r))) (mulN (half r) p)
+    (Pack p (subN r (successor i)) (Next p d)))
+@@ Assign
+fun p r d i => choose (sameN p one) i (Mirror p r d i)
+@@ RotateLaw
+allN (fun p => allN (fun d => allN (fun e => implies (leN two p)
+  (implies (ltN d p) (implies (ltN e p)
+    (both (both (ltN (Next p d) p) (neN (Next p d) d))
+      (implies (eqN (Next p d) (Next p e)) (eqN d e))))))))
+@@ LowerLaw
+allN (fun p => allN (fun r => allN (fun m => implies (Possible p r m) (leN (Cost p r) m))))
+@@ RangeLaw
+allN (fun p => allN (fun r => Scope p r (Cost p r) (Assign p r)))
+@@ FrontierLaw
+allN (fun p => allN (fun r => allN (fun d => allN (fun i => allN (fun e => allN (fun j =>
+  implies (ltN d p) (implies (ltN e p) (implies (ltN i r) (implies (ltN j r)
+    (implies (eqN (Assign p r d i) (Assign p r e j))
+      (either (both (eqN d e) (eqN i j))
+        (both (neN d e) (eqN (addN (successor i) (successor j)) (successor r))))))))))))))
+@@ SoundLaw
+allN (fun p => allN (fun r => Sound p r (Assign p r)))
+@@ ExactLaw
+allN (fun p => allN (fun r => allN (fun m => iffP (Possible p r m) (leN (Cost p r) m))))
+@@ LimitLaw
+allN (fun p => allN (fun r => implies (leN two p) (implies (leN two r)
+  (deny (Sound p (successor r) (Assign p r))))))
+@@ DeskLaw
+both (both (eqN (Cost four nine) seventeen)
+  (both (Possible four nine (power five)) (deny (Possible four nine (power four)))))
+  (both (eqN (Assign four nine zero eight) (Assign four nine one zero))
+    (both (deny (Together nine zero eight one zero)) (Together ten zero eight one zero)))

@@ -1,0 +1,79 @@
+[Lean]
+import RunNames
+
+/-! A frozen register. Each short name has a numeric index in the supplied
+    dictionary. The stored mark depends only on the module. -/
+namespace Scope
+open RunNames
+
+inductive Shop where
+  | names | quotes | printer | quota | lamp | marks | last
+open Shop
+abbrev Book := Shop → List Nat
+abbrev Mark := Shop → Nat
+def allShop (p : Shop → Prop) := ∀ x, p x
+def allBook (p : Book → Prop) := ∀ t, p t
+def allMark (p : Mark → Prop) := ∀ f, p f
+def someMark (p : Mark → Prop) := ∃ f, p f
+def eqShop (x y : Shop) := x = y
+def either (p q : Prop) := p ∨ q
+def catalog : Book
+  | names => [1, 2, 5, 7, 8, 10, 11, 13, 16, 19, 21, 25, 32, 34, 35, 43, 46, 47, 48, 50, 54, 55, 57, 59]
+  | quotes => [0, 4, 29, 31, 39, 42, 45, 62, 67]
+  | printer => [6, 9, 17, 20, 30, 33, 38, 60]
+  | quota => [9, 15, 17, 20, 24, 38, 40, 43, 49, 61]
+  | lamp => [3, 12, 14, 22, 23, 26, 36, 56, 65]
+  | marks => [17, 18, 27, 37, 41, 44, 58, 64, 66]
+  | last => [4, 16, 28, 51, 52, 53, 63, 68]
+def palette : Mark
+  | names => 1
+  | quotes => 1
+  | printer => 1
+  | quota => 0
+  | lamp => 0
+  | marks => 2
+  | last => 0
+def lookup (k : Nat) (xs : List Nat) := xs.contains k
+def intersects (xs ys : List Nat) := xs.any fun k => lookup k ys
+def matchOnly (t : Book) (f : Mark) (k label : Nat) (x : Shop) :=
+  [names,quotes,printer,quota,lamp,marks,last].filter
+    (fun y => lookup k (t y) && sameN (f y) label) = [x]
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import RunNames.
+Import ListNotations.
+
+Inductive Shop := names | quotes | printer | quota | lamp | marks | last.
+Definition Book := Shop -> list nat.
+Definition Mark := Shop -> nat.
+Definition allShop (p : Shop -> Prop) := forall x, p x.
+Definition allBook (p : Book -> Prop) := forall t, p t.
+Definition allMark (p : Mark -> Prop) := forall f, p f.
+Definition someMark (p : Mark -> Prop) := exists f, p f.
+Definition eqShop (x y : Shop) := x=y.
+Definition either (p q : Prop) := p \/ q.
+Definition catalog (x : Shop) :=
+  match x with
+  | names => [1; 2; 5; 7; 8; 10; 11; 13; 16; 19; 21; 25; 32; 34; 35; 43; 46; 47; 48; 50; 54; 55; 57; 59]
+  | quotes => [0; 4; 29; 31; 39; 42; 45; 62; 67]
+  | printer => [6; 9; 17; 20; 30; 33; 38; 60]
+  | quota => [9; 15; 17; 20; 24; 38; 40; 43; 49; 61]
+  | lamp => [3; 12; 14; 22; 23; 26; 36; 56; 65]
+  | marks => [17; 18; 27; 37; 41; 44; 58; 64; 66]
+  | last => [4; 16; 28; 51; 52; 53; 63; 68]
+  end.
+Definition palette (x : Shop) :=
+  match x with
+  | names => 1
+  | quotes => 1
+  | printer => 1
+  | quota => 0
+  | lamp => 0
+  | marks => 2
+  | last => 0
+  end.
+Definition lookup (k : nat) (xs : list nat) := existsb (Nat.eqb k) xs.
+Definition intersects (xs ys : list nat) := existsb (fun k => lookup k ys) xs.
+Definition matchOnly (t : Book) (f : Mark) (k label : nat) (x : Shop) :=
+  filter (fun y => lookup k (t y) && sameN (f y) label)
+    [names;quotes;printer;quota;lamp;marks;last] = [x].

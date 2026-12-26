@@ -1,0 +1,148 @@
+@@ Sale
+fun s j i => parity (plus (plus (plus s j) i) (passed i j))
+@@ Accept
+fun m p j => both (below j m) (onBit (p j))
+@@ Join
+fun p q j => andBit (p j) (q j)
+@@ One
+fun m p =>
+  someN (fun j => both (Accept m p j)
+    (allN (fun k => implies (Accept m p k) (equalN k j))))
+@@ Known
+fun m s p =>
+  someN (fun j => both (Accept m p j)
+    (allN (fun k => implies (Accept m p k)
+      (allN (fun i => implies (atMost i m) (equalN (Sale s j i) (Sale s k i)))))))
+@@ Unseen
+fun m s p =>
+  allN (fun i => implies (atMost i m)
+    (someN (fun j => someN (fun k =>
+      both (Accept m p j) (both (Accept m p k)
+        (different (Sale s j i) (Sale s k i)))))))
+@@ Zigzag
+fun m p =>
+  someN (fun a => someN (fun b => someN (fun c =>
+    both (Accept m p a) (both (Accept m p b) (both (Accept m p c)
+      (both (below a b) (both (below b c)
+        (both (different (parity a) (parity b))
+          (different (parity b) (parity c))))))))))
+@@ Window
+fun a j => andBit (leBit a j) (leBit j (plus a two))
+@@ EdgeLaw
+allN (fun s => implies (below s two)
+  (allN (fun j => allN (fun i =>
+    equalN (plus (Sale s j i) (Sale s j (nextN i)))
+      (pickN i j (plus s s) one)))))
+@@ KnownLaw
+allN (fun m => allN (fun s => implies (below s two)
+  (allMask (fun p => iffP (Known m s p) (One m p)))))
+@@ UnseenLaw
+allN (fun m => allN (fun s =>
+  allMask (fun p => iffP (Unseen m s p) (Zigzag m p))))
+@@ PairLaw
+allN (fun m => allN (fun s => implies (below s two)
+  (allMask (fun p => allMask (fun q =>
+    both (iffP (Known m s (Join p q)) (One m (Join p q)))
+      (iffP (Unseen m s (Join p q)) (Zigzag m (Join p q))))))))
+@@ DistanceLaw
+allN (fun s => allN (fun a => allN (fun b => implies (below a b)
+  (allN (fun i => iffP (equalN (Sale s a i) (Sale s b i))
+    (iffP (both (below a i) (atMost i b))
+      (different (parity a) (parity b))))))))
+@@ WitnessLaw
+allN (fun m => implies (below four m)
+  (allN (fun s => implies (below s two)
+    (both (Unseen m s (Window zero))
+      (both (Unseen m s (Window two))
+        (Known m s (Join (Window zero) (Window two))))))))
+@@ After
+fun m j => pickN (nextN j) m zero (nextN j)
+@@ Shows
+fun m j t i =>
+  either (equalN i j) (both (equalN t one) (equalN i (After m j)))
+@@ Same
+fun m j t k u =>
+  allN (fun i => iffP (Shows m j t i) (Shows m k u i))
+@@ First
+fun _s r => r
+@@ Second
+fun s r => parity (plus s r)
+@@ ComplementLaw
+allN (fun s => implies (below s two)
+  (allN (fun j => allN (fun i =>
+    equalN (plus (Sale s j i) (Sale (flipN s) j i)) one))))
+@@ AloneLaw
+allN (fun m => allN (fun s => implies (below s two)
+  (allN (fun j => allN (fun r => implies (below r two)
+    (both (Same m j (First s r) j (First (flipN s) r))
+      (Same m j (Second s r) j (Second (flipN s) (flipN r)))))))))
+@@ ReadMaskLaw
+allN (fun m => implies (below two m)
+  (allN (fun j => implies (below j m)
+    (allN (fun k => implies (below k m)
+      (allN (fun r => implies (below r two)
+        (allN (fun t => implies (below t two)
+          (iffP (Same m j r k t)
+            (both (equalN j k) (equalN r t))))))))))))
+@@ TogetherLaw
+allN (fun m => implies (below two m)
+  (allN (fun j => implies (below j m)
+    (allN (fun k => implies (below k m)
+      (allN (fun s => implies (below s two)
+        (allN (fun t => implies (below t two)
+          (allN (fun r => implies (below r two)
+            (allN (fun u => implies (below u two)
+              (implies (Same m j (First s r) k (First t u))
+                (implies (Same m j (Second s r) k (Second t u))
+                  (both (equalN j k) (equalN s t)))))))))))))))))
+@@ FairLaw
+allN (fun s => implies (below s two)
+  (both (equalN (plus (First s zero) (First s one)) one)
+        (equalN (plus (Second s zero) (Second s one)) one)))
+@@ LimitLaw
+allN (fun m => allN (fun s => implies (below s two)
+  (iffP (someMask (fun p => someMask (fun q =>
+    both (Unseen m s p) (both (Unseen m s q) (Known m s (Join p q))))))
+    (below four m))))
+@@ Total
+fun m w => accumulate m w
+@@ Count
+fun m s w i => accumulate m (fun j => times (w j) (Sale s j i))
+@@ Prior
+fun m w => allN (fun j => implies (below j m) (below zero (w j)))
+@@ Covered
+fun m v p => allN (fun j => implies (below j m)
+  (implies (below zero (v j)) (onBit (p j))))
+@@ EqualOdds
+fun m s w v => both (equalN (Total m w) (Total m v))
+  (allN (fun i => implies (atMost i m)
+    (equalN (Count m s w i) (Count m s v i))))
+@@ OddsLaw
+allN (fun m => allN (fun s => implies (below s two)
+  (allWeight (fun w => allWeight (fun v => allMask (fun p =>
+    implies (Prior m w) (implies (Covered m v p)
+      (implies (EqualOdds m s w v)
+        (allN (fun j => implies (below j m) (onBit (p j))))))))))))
+@@ Eligible
+fun m w j s => both (below s two) (Accept m (w s) j)
+@@ SomeCard
+fun m w => someN (fun j => someN (fun s => Eligible m w j s))
+@@ UniqueCard
+fun m w => both (SomeCard m w)
+  (allN (fun j => allN (fun s => allN (fun k => allN (fun t =>
+    implies (Eligible m w j s) (implies (Eligible m w k t)
+      (both (equalN j k) (equalN s t))))))))
+@@ WholeLedger
+fun m w => both (SomeCard m w)
+  (allN (fun j => allN (fun s => allN (fun k => allN (fun t =>
+    implies (Eligible m w j s) (implies (Eligible m w k t)
+      (allN (fun i => implies (atMost i m)
+        (equalN (Sale s j i) (Sale t k i))))))))))
+@@ JointLaw
+allN (fun m => allWorld (fun w =>
+  iffP (WholeLedger m w) (UniqueCard m w)))
+@@ NoBellLaw
+allN (fun m => allMask (fun p =>
+  implies (someN (fun j => Accept m p j))
+    (allN (fun i => someN (fun j =>
+      both (Accept m p j) (different (Sale zero j i) (Sale one j i)))))))

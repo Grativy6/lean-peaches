@@ -1,0 +1,43 @@
+[Lean]
+import MissingFactors
+
+/-! Exact counts of compatible full review orders with only the final list given. -/
+namespace ForgottenOrder
+open RunNames LineItems EveryQuote DecisionTime OmissionClock MissingFactors
+
+def sumTo : Nat → View → Nat
+  | 0, _ => 0
+  | n+1, g => sumTo n g + g n
+
+def countFold (op : Nat → (Mark → Nat) → Mark → Nat) : Nat → Mark → Nat
+  | 0, _ => 1
+  | n+1, s => op n (countFold op n) s
+
+def pathFold (op : (Mark → View → Prop) → Mark → View → Prop) : Nat → Mark → View → Prop
+  | 0, _, _ => True
+  | n+1, s, w => op (pathFold op n) s w
+
+def rankFold (op : Nat → (Mark → View → Nat) → Mark → View → Nat) : Nat → Mark → View → Nat
+  | 0, _, _ => 0
+  | n+1, s, w => op n (rankFold op n) s w
+
+abbrev Rule := Mark → Mark
+def allRule (p : Rule → Prop) := ∀ g,p g
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+Require Import RunNames LineItems EveryQuote DecisionTime OmissionClock MissingFactors.
+
+Fixpoint sumTo (n:nat) (g:View) : nat :=
+  match n with 0 => 0 | S u => sumTo u g + g u end.
+
+Fixpoint countFold (op:nat -> (Mark -> nat) -> Mark -> nat) (n:nat) (s:Mark) {struct n} : nat :=
+  match n with 0 => 1 | S u => op u (countFold op u) s end.
+
+Fixpoint pathFold (op:(Mark -> View -> Prop) -> Mark -> View -> Prop) (n:nat) (s:Mark) (w:View) {struct n} : Prop :=
+  match n with 0 => True | S u => op (pathFold op u) s w end.
+
+Fixpoint rankFold (op:nat -> (Mark -> View -> nat) -> Mark -> View -> nat) (n:nat) (s:Mark) (w:View) {struct n} : nat :=
+  match n with 0 => 0 | S u => op u (rankFold op u) s w end.
+
+Definition Rule := Mark -> Mark.
+Definition allRule (p:Rule -> Prop) := forall g,p g.

@@ -23,7 +23,7 @@ function select(title,id,opts,value,placeholder=''){return `<label class="select
 const peachColors=[['#ffd89b','#ff9c57','#db5538','#983529'],['#fff0ae','#f9b94c','#dc7732','#93401e'],['#ffddd0','#fc9a7e','#cc4e45','#8c3141'],['#ffe0aa','#fa9952','#ce4840','#8e2d42'],['#fff2ba','#fccb78','#f08051','#a74c31'],['#ffdec2','#fd9d80','#e25b3d','#ab3c31']];
 const shapes={fork:'M0 20V6L-16-9V-19M0 6 16-9V-19M0-8v-14',ring:'M19 0A19 19 0 1 1-19 0 19 19 0 1 1 19 0ZM-13 13 14-13M2-15l13 1-1 12',clock:'M20 0A20 20 0 1 1-20 0 20 20 0 1 1 20 0ZM0-14V0l10 6M0 17v3M-20 0h3M17 0h3',row:'M-20-12H8M-6 0H21M-20 12H3M15-15v6M-14-3v6M12 9v6',lens:'M-18-3a15 15 0 1 0 30 0 15 15 0 1 0-30 0ZM9 9l12 12M-8-3h10M-3-8V2',grid:'M-15-17h30v34h-30ZM-5-16v32M5-16v32M-15-6h30M-15 6h30M-14 6l9-12',mirror:'M0-21V21M-7-13l-13 13 13 13M7-13 20 0 7 13',triangle:'M0-21l22 36h-44ZM-11-3h22L0 15Z'};
 const keySymbol=c=>data.families[c.family].symbol;
-const ornament=c=>({pear:'Our first pear · Lean + Rocq',bell:'Christmas bell · Lean + Rocq'})[c.fruit];
+const ornament=c=>c.fruit==='basket'?(c.basket?'B'+String(c.basket).padStart(2,'0')+' · Lean + Rocq':'Pie fair · Lean + Rocq'):({pear:'Our first pear · Lean + Rocq',bell:'Christmas bell · Lean + Rocq'})[c.fruit];
 function mini(c){
  if(c.fruit==='bell')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
  <defs><linearGradient id="bell${c.id}" x1="0" x2="1"><stop stop-color="#a35124"/><stop offset=".33" stop-color="#ffef9d"/><stop offset=".62" stop-color="#f8b63d"/><stop offset="1" stop-color="#ac5620"/></linearGradient></defs>
@@ -32,12 +32,12 @@ function mini(c){
  <path d="M15 74Q50 83 85 74M50 36L33 65H67Z" fill="none" stroke="#81441b" stroke-width="3"/>
  <g fill="#63321a"><circle cx="50" cy="36" r="4"/><circle cx="33" cy="65" r="4"/><circle cx="67" cy="65" r="4"/></g>
  <path d="M49 20C17 -4 16 32 49 20C83 31 80 -3 49 20Z" fill="#ce4033" stroke="#ab2a1b" stroke-width="3"/></svg>`;
- if(c.fruit==='pear')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
+ if(c.fruit==='pear'||c.fruit==='basket')return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
  <defs><radialGradient id="pear${c.id}" cx=".33" cy=".34" r=".75"><stop stop-color="#fff8ae"/><stop offset=".54" stop-color="#c9df65"/><stop offset=".86" stop-color="#90b642"/><stop offset="1" stop-color="#48783d"/></radialGradient></defs>
  <path fill="#286547" d="M48 18Q25 23 13 5Q37 0 48 18"/><path stroke="#845d29" stroke-width="3.5" fill="none" d="M49 26Q50 8 62 4"/>
  <path d="M50 21C32 20 39 37 25 51C-2 83 34 98 51 93C82 99 94 69 74 50C63 39 68 20 50 21Z" fill="url(#pear${c.id})" stroke="#546e27" stroke-width="1.2"/>
  <path fill="none" stroke="#fffdda" stroke-width="2.5" stroke-linecap="round" d="M40 34Q39 43 31 50M25 59Q20 66 24 74"/>
- <text x="50" y="75" fill="#315839" font-family="Georgia,serif" font-size="38" text-anchor="middle">B</text></svg>`;
+ ${c.fruit==='basket'?`<path transform="translate(50 61) scale(.81)" d="${shapes[keySymbol(c)]}" stroke="#244c37" stroke-width="3.2" stroke-linecap="round" fill="none"/>`:'<text x="50" y="75"  fill="#315839" font-family="Georgia,serif" font-size="38" text-anchor="middle">B</text>'} </svg>`;
  let k=c.id,h=peachColors[(k*5+c.depth)%6],d=keySymbol(c),r=(k*19%23)-11,n='f'+k;
  return `<svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${n}" cx=".29" cy=".24" r=".79">${h.map((t,i)=>`<stop offset="${[0,.5,.83,1][i]}" stop-color="${t}"/>`).join('')}</radialGradient></defs>
  <g transform="rotate(${r} 50 50)"><path fill="#2b6449" d="M48 26Q49 3 90 6Q80 27 48 26"/><path fill="#92a568" d="M48 25Q34 2 13 7Q23 24 48 25"/><path d="M50 28Q46 22 41 13M50 25L80 10" stroke="#997542" fill="none" stroke-width="2"/>
@@ -46,6 +46,7 @@ function mini(c){
  <g transform="translate(46 55) scale(.85)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${shapes[d]}" stroke="#8f3e22" opacity=".55" transform="translate(0 2)"/><path d="${shapes[d]}" stroke="#fff6d9"/></g></svg>`
 }
 function plate(c){let h=peachColors[(c.id*5+c.depth)%6],d=keySymbol(c);
+ if(c.fruit==='basket')return window.PEAR.replaceAll('ENTRYID',num(c.id)).replace('ETCHING',`<g transform="translate(267 307) scale(2.4)" fill="none" stroke="#29482e" stroke-width="1.6" stroke-linecap="round"><circle r="27" stroke="#657d3d" stroke-width=".7"/><path d="${shapes[d]}"/></g>`);
  if(c.fruit==='bell')return window.BELL.replaceAll('ENTRYID',num(c.id)).replace('ETCHING','');
  if(c.fruit==='pear')return window.PEAR.replaceAll('ENTRYID',num(c.id)).replace('ETCHING',`<g transform="translate(267 310) scale(.86)">
  <g stroke="#42602e" stroke-width="2.6" fill="none"><path d="M-79 0H-40M39 0H80M-48-6l8 6-8 6M72-6l8 6-8 6"/><circle r="34"/><circle r="39" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.5"/></g>
@@ -69,6 +70,9 @@ function help(){return '<button class="text" data-action="gloss">Field terms '+i
 function picker(id,val,label){return select(label,id,allNames,val)}
 
 const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?','Four names need two labels per reviewer. What happens when you add a fifth name?','Peach saw A → B. Pear saw B → C. Can two honest reviewers still be talking about different draws?','Peach and Pear agree on B. Give Bell a list of CA pairs. Can the three lists rule out every draw?','Seventeen stalls in a ring. Can changing the shape of the fair save a question?','The same three signs are covered. Change the rule and see who can tell what each baker sold.'];
+for(const i of [212,168,169,170,187,197,211,213]){
+ const c=byID.get(i);featured.push(i);featureNotes.push(c.question)
+}
 function spotlight(){
  let c=byID.get(featured[feature]);
  return `<div class="shell hero"><div class="intro"><span class="upper flourish">${ornament(c)||'A field guide to '+list.length+' mathematical studies'}</span>
@@ -96,10 +100,10 @@ function collection(mode,args){
  <div id="matches"></div></section>`;
  search=()=>{
  let a=new FormData($('#filters')),q=fold(a.get('q')).replace(/peachedex/g,'').trim(),fields=Array.from(a.entries()).filter(([k,v])=>v),par=new URLSearchParams(fields).toString(),nr=/^(?:#|№|no\.?\s*)?0*(\d+)$/i.exec(q);
- const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^pears?$/.test(w)?c.fruit==='pear':searchIndex.get(c.id).includes(w))));
+ const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^pears?$/.test(w)?c.kind==='Lean + Rocq':searchIndex.get(c.id).includes(w))));
  let arr=list.filter(ok),sort=a.get('sort');
  arr.sort((x,y)=>nr&&[x.id,y.id].includes(+nr[1])?Number(y.id===+nr[1])-Number(x.id===+nr[1]):sort==='id'?x.id-y.id:sort==='title'?x.title.localeCompare(y.title):sort==='first'?x.first-y.first||order(x,y):order(x,y));
- const pears=arr.filter(c=>c.fruit==='pear').length, bells=arr.filter(c=>c.fruit==='bell').length, peaches=arr.length-pears-bells;
+ const pears=arr.filter(c=>c.fruit==='pear'||c.fruit==='basket').length, bells=arr.filter(c=>c.fruit==='bell').length, peaches=arr.length-pears-bells;
  $('#total').textContent=[(!arr.length||peaches)?peaches+(peaches===1?' peach':' peaches'):'',pears?pears+(pears===1?' pear':' pears'):'',bells?bells+(bells===1?' bell':' bells'):''].filter(Boolean).join(' · ');
  $('#matches').innerHTML=arr.length?cards(arr,{open}):`<div class="empty"><h3>${journal&&!read.size?'Your first page is waiting.':'No matches here.'}</h3>${journal&&!read.size?'<a href="#walks">Choose a beginner’s walk</a>':'<button class="text" data-action="reset">Show all on this shelf</button>'}</div>`;
  let target='#'+(scope?'family/'+slug(scope):mode)+(par?'?'+par:'');
@@ -112,7 +116,7 @@ function collection(mode,args){
 }
 function order(a,b){return a.depth-b.depth||a.id-b.id}
 function walks(){
- M.innerHTML=header('Five ways in','Take a walk','Choose one question. Stop wherever you like. These are suggested routes, and every page is open from the start.')+'<div class="shell block">'+data.walks.map((w,n)=>`
+ M.innerHTML=header('Reading paths','Take a walk','Choose one question. Stop wherever you like. These are suggested routes, and every page is open from the start.')+'<div class="shell block">'+data.walks.map((w,n)=>`
  <section class="walk"><div class="row"><div><div class="upper">Walk 0${n+1} · ${w.ids.length} stops</div><h2>${esc(w.title)}</h2><p>${esc(w.intro)}</p></div><a class="outline" href="${link(w.ids.find(k=>!read.has(k))||w.ids[0])}">${w.ids.some(k=>read.has(k))&&!w.ids.every(k=>read.has(k))?'Continue':'Start here'} ${icon('go')}</a></div>
  <ol class="stops">${w.ids.map((id,i)=>{let c=byID.get(id);return `<li><a href="${link(id)}"><span class="num">${read.has(id)?'✓ ':''}№ ${num(id)}</span><h3>${esc(c.title)}</h3>${esc(w.steps[i])}</a></li>`}).join('')}</ol></section>`).join('')+'</div>'
 }
@@ -142,6 +146,7 @@ function insight(c){
  <div class="sheet"><div class="row"><span class="upper">02 &nbsp; / &nbsp; What survived?</span><b class="small">${c.kind==='Mixed'?'Lean + example':c.kind}</b></div>
  <details id="answer"><summary>Reveal the result</summary><p class="lead">${esc(c.plain)}</p><h3>What the study establishes</h3><p>${esc(c.claim)}</p><div class="boundary"><b>${c.open?'Open in this study':'Where the claim stops'}</b><p>${esc(c.limit)}</p></div>
  <a class="text" href="${link(c.id)}/proof">Inspect the evidence ${icon('go')}</a></details><p class="small hint">Take a guess first, or go straight to the evidence.</p></div></div><div id="lab"></div>
+ ${c.basket?'<p class="aside"><a href="../examples/baskets/index.html">Find another business question or search all 522 shared statements →</a></p>':''}
  ${c.id===158?`<p class="aside">Grown by seed01 from the elevator recipe. ${source(c.companions.find(a=>a.path.endsWith('/PieFair.html')),'Open the agent’s original experiment')}</p>`:''}
  ${c.id===151?'<p class="aside"><a href="specimen-151/index.html">Visit the original illustrated plate →</a> &nbsp; All 50 proof entries, the loop experiment and the original receipts.</p>':''}
  <div class="nextbox"><div class="upper">A question to take with you</div><h2>${esc(c.next)}</h2><span class="small">A suggested experiment. ${c.open?'See the result above for the separate question recorded by the study.':'No claim of novelty.'}</span></div>

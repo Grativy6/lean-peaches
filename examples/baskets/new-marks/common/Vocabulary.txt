@@ -1,0 +1,54 @@
+[Lean]
+import Lamp
+
+/-! Keep the old one-bit flags. Pack the new record into a single
+    independently written field with m possible values. -/
+namespace Palette
+open Lamp Lamp.Stage RunNames
+
+abbrev Tag := Tape → Nat
+def allTag (p : Tag → Prop) := ∀ c, p c
+def someTag (p : Tag → Prop) := ∃ c, p c
+def eqT (x y : Tape) := x = y
+def sameOld (x y : Tape) := x.map oldBit = y.map oldBit
+def field : Tag
+  | [] => 0
+  | once::xs => field xs
+  | fresh::xs => 2 * field xs
+  | spent::xs => 2 * field xs + 1
+def quiet : Nat → Nat → Tape
+  | 0, _ => []
+  | k+1, i => (if i % 2 = 0 then fresh else spent) :: quiet k (i / 2)
+def leading (s : Tape) : Tape := once::s
+def rankRow (k i : Nat) :=
+  if i < power (k+1) then quiet (k+1) i else leading (quiet k (i - power (k+1)))
+def extra : Nat → Nat
+  | 0 => 0
+  | n+1 => power n
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import RunNames Lamp.
+Import ListNotations.
+
+Definition Tag := Tape -> nat.
+Definition allTag (p : Tag -> Prop) := forall c, p c.
+Definition someTag (p : Tag -> Prop) := exists c, p c.
+Definition eqT (x y : Tape) := x = y.
+Definition sameOld (x y : Tape) := map oldBit x = map oldBit y.
+Fixpoint field (xs : Tape) : nat :=
+  match xs with
+  | [] => 0
+  | once::ys => field ys
+  | fresh::ys => 2 * field ys
+  | spent::ys => 2 * field ys + 1
+  end.
+Fixpoint quiet (n i : nat) : Tape :=
+  match n with
+  | 0 => []
+  | S k => (if Nat.eqb (i mod 2) 0 then fresh else spent) :: quiet k (i/2)
+  end.
+Definition leading (s : Tape) : Tape := once::s.
+Definition rankRow (k i : nat) :=
+  if Nat.ltb i (power (S k)) then quiet (S k) i else leading (quiet k (i - power (S k))).
+Definition extra (n : nat) :=
+  match n with 0 => 0 | S k => power k end.

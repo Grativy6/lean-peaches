@@ -1,0 +1,122 @@
+@@ Remaining
+fun q j => notB (ltBit j q)
+@@ Ready
+fun t k b n d i q => someRead (fun a =>
+  Alone t k (addN b n) d (Remaining q) (addN b i) a)
+@@ Release
+fun t k b n d h => allN (fun i => implies (ltN i n)
+  (both (leN (h i) b) (both (Ready t k b n d i (h i))
+    (allN (fun q => implies (Ready t k b n d i q) (leN (h i) q))))))
+@@ Sequence
+fun b r => allN (fun i => allN (fun j =>
+  implies (ltN i j) (implies (ltN j b) (ltN (r i) (r j)))))
+@@ Sorted
+fun b n h => both (allN (fun i => implies (ltN i n) (leN (h i) b)))
+  (allN (fun i => allN (fun j => implies (ltN i j)
+    (implies (ltN j n) (leN (h j) (h i))))))
+@@ After
+fun b n h r => allN (fun i => implies (ltN i n)
+  (allN (fun j => implies (ltN j (h i)) (ltN (r j) (r (addN b i))))))
+@@ Allowed
+fun b n h r => both (Order (addN b n) r) (both (Sequence b r) (After b n h r))
+@@ History
+fun t k b n d r => both (Order (addN b n) r) (both (Sequence b r)
+  (Ends t k (addN b n) d r (Remaining b)))
+@@ Width
+fun b h j => successor (minus (addN b j) (h j))
+@@ Count
+fun b n h => productTo (Width b h) n
+@@ Raise
+fun p x => choose (ltBit x p) x (successor x)
+@@ Lower
+fun p x => choose (ltBit x p) x (minus x one)
+@@ Insert
+fun m p r i => choose (sameN i m) p (Raise p (r i))
+@@ Extract
+fun m r i => Lower (r m) (r i)
+@@ Unrank
+fun b n h => insertions
+  (fun j old z => Insert (addN b j) (addN (h j) (residue z (Width b h j)))
+    (old (quotient z (Width b h j)))) n
+@@ Agree
+fun m r u => allN (fun i => implies (ltN i m) (eqN (r i) (u i)))
+@@ Enumerates
+fun b n h => both
+  (allN (fun z => implies (ltN z (Count b n h)) (Allowed b n h (Unrank b n h z))))
+  (allMap (fun r => implies (Allowed b n h r) (someN (fun z => both (ltN z (Count b n h))
+    (both (Agree (addN b n) (Unrank b n h z) r)
+      (allN (fun w => implies (ltN w (Count b n h))
+        (implies (Agree (addN b n) (Unrank b n h w) r) (eqN z w)))))))))
+@@ Rise
+fun t k b n d i => firstTrue b (fun q =>
+  Lock t k (addN b n) d (Remaining q) (addN b i))
+@@ ThreeWaits
+fun i => minus two i
+@@ BothWait
+fun i => choose (ltBit i two) two zero
+@@ ReadyLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allN (fun i => allN (fun p => allN (fun q =>
+  implies (leN p q) (implies (Ready t k b n d i p) (Ready t k b n d i q))))))))))
+@@ RiseLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  implies (FinalOnly t k (addN b n) d (Remaining b))
+    (Release t k b n d (Rise t k b n d)))))))
+@@ TimedLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allMap (fun h => allMap (fun r => allN (fun i =>
+  implies (Release t k b n d h) (implies (Sequence b r) (implies (ltN i n)
+    (iffP (someRead (fun a => Timely t k (addN b n) d r (Remaining b) (addN b i) a))
+      (allN (fun j => implies (ltN j (h i)) (ltN (r j) (r (addN b i))))))))))))))))
+@@ HistoryLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allMap (fun h => allMap (fun r =>
+  implies (Covers t k (addN b n) d (Remaining b))
+    (implies (Release t k b n d h) (iffP (History t k b n d r) (Allowed b n h r))))))))))
+@@ FrontLaw
+allN (fun b => allN (fun n => allMap (fun h => allMap (fun r => allN (fun q =>
+  implies (Allowed b n h r) (implies (leN q b)
+    (implies (allN (fun i => implies (ltN i n) (leN q (h i))))
+      (allN (fun j => implies (ltN j q) (eqN (r j) j))))))))))
+@@ InsertLaw
+allN (fun b => allN (fun n => allMap (fun h => allMap (fun r => allN (fun p =>
+  implies (Sorted b (successor n) h) (implies (Allowed b n h r)
+    (implies (leN (h n) p) (implies (leN p (addN b n))
+      (Allowed b (successor n) h (Insert (addN b n) p r))))))))))
+@@ ExtractLaw
+allN (fun b => allN (fun n => allMap (fun h => allMap (fun r =>
+  implies (Sorted b (successor n) h) (implies (Allowed b (successor n) h r)
+    (both (leN (h n) (r (addN b n))) (both (leN (r (addN b n)) (addN b n))
+      (Allowed b n h (Extract (addN b n) r)))))))))
+@@ RestoreLaw
+allN (fun m => allMap (fun r =>
+  implies (Order (successor m) r)
+    (Agree (successor m) (Insert m (r m) (Extract m r)) r)))
+@@ FactorLaw
+allN (fun b => allN (fun n => allMap (fun h =>
+  eqN (Count b (successor n) h)
+    (times (Count b n h) (Width b h n)))))
+@@ PositiveLaw
+allN (fun b => allN (fun n => allMap (fun h =>
+  ltN zero (Count b n h))))
+@@ CountLaw
+allN (fun b => allN (fun n => allMap (fun h =>
+  implies (Sorted b n h) (Enumerates b n h))))
+@@ IndexLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun n => allMenu (fun d =>
+  allMap (fun h =>
+  implies (Covers t k (addN b n) d (Remaining b))
+    (implies (Release t k b n d h) (implies (Sorted b n h)
+      (both (allN (fun z => implies (ltN z (Count b n h)) (History t k b n d (Unrank b n h z))))
+        (allMap (fun r => implies (History t k b n d r) (someN (fun z => both (ltN z (Count b n h))
+          (both (Agree (addN b n) (Unrank b n h z) r)
+            (allN (fun w => implies (ltN w (Count b n h))
+              (implies (Agree (addN b n) (Unrank b n h w) r) (eqN z w))))))))))))))))))
+@@ FifteenLaw
+eqN (Count two three ThreeWaits) (times three five)
+@@ TenLaw
+eqN (Count two three BothWait) (times two five)
+@@ SortingLaw
+both (eqN (Count one two Forward) four)
+  (both (ltN zero (Count one two Forward))
+    (deny (Allowed one two Forward (Unrank one two Forward zero))))

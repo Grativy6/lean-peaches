@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seventeen offline marks · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.grid{grid-template-columns:1.3fr 1fr}
+.board{padding:24px 22px;gap:11px}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;padding:15px 0;border-top:1px solid #446779;border-bottom:1px solid #446779}
+.stats span{display:block;font-size:13px;line-height:1.28;color:#d4e2dc}.stats strong{font:30px var(--serif)}.stats div{flex:1}
+.stats .star{color:#f5d58c}.stats div+div{border-left:1px solid #4e6b74}
+#strip{display:grid;grid-template-columns:26px repeat(9,minmax(0,1fr));gap:5px;align-items:center;text-align:center}
+#strip .side{font:21px Georgia;color:#ffe3a6}#strip .pos{font:12px var(--ui);color:#c5d9d6}
+#strip button{position:relative;padding:0;min-width:0;font:20px Georgia;color:#c6d9db;background:#203f4e;border:1px solid #40616d;display:grid;place-items:center;border-radius:6px;min-height:49px}
+#strip .done{background:#a9d3bc;border-color:#b4dabc;color:#143b36}
+#strip .similar{border:2px dashed #f3c26a}
+#strip .same{box-shadow:0 0 0 2px #e5c078;outline-offset:3px}
+#strip .conflict{background:#9d3d2d;border-color:#eea487;color:white}
+#strip button:hover{background:#eccc8a;color:#142e38}
+#strip .same.done:not(.conflict){background:#f5d492;color:#173140}
+.hint{color:#cee0da;font-size:13px;margin-top:3px}
+#pick{background:#0d2330;border-radius:8px;padding:12px 14px;color:#e0edeb;font-size:14px;min-height:62px}#pick b{color:#f3d38b}
+.deskrow{display:grid;grid-template-columns:54px 1fr 20px 34px 34px;gap:9px;align-items:center}
+.deskrow output{font:20px Georgia;text-align:center}.deskrow button{padding:0;min-height:34px;font-size:17px}.deskrow label{font-weight:600;font-size:14px}
+.deskrow input,.room input{min-width:0;accent-color:var(--pine);width:100%}
+#issues{display:grid;gap:8px}.panel{gap:14px}
+#result h2{font-size:28px}
+.panel .group button{font-size:13px;line-height:1.25}
+#measure{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:5px 0 12px;gap:10px}
+#measure span{font-size:15px;font-weight:600}#measure b{font:25px Georgia}
+.room{border:1px solid var(--line);background:#fffefa;border-radius:16px;margin-top:19px}
+.calculator{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:20px auto}
+.calculator label{display:grid;grid-template-columns:80px minmax(0,1fr) 36px;align-items:center;gap:15px}
+.calculator output{font:26px Georgia;text-align:right;color:var(--pine)}#price{font:26px Georgia;color:var(--pine);margin:11px 0}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.board{padding:19px}.calculator{grid-template-columns:1fr;gap:12px}}
+@media(max-width:560px){.board{padding:13px 10px}.stats strong{font-size:25px}.stats span{font-size:11px}#strip{gap:3px;grid-template-columns:16px repeat(9,minmax(0,1fr))}#strip button{font:16px Georgia;min-height:39px}#strip .side{font-size:17px}.deskrow{grid-template-columns:50px 1fr 20px 33px 33px;gap:5px}.panel .group button{font-size:12px}.calculator label{grid-template-columns:60px minmax(0,1fr) 35px;gap:9px}#measure b{font-size:22px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="head"><div><small>Four branches &nbsp; / &nbsp; One quote</small>
+<h1>Seventeen <i>offline marks.</i></h1><p>A customer asks for the same quote at different branches. Each office sees only its own history. Can a buyer tell the copies apart when the records come back together?</p></div><button id="reset">Reset desks</button></div>
+<section class="grid">
+<div class="board">
+<div class="row"><small>Mark by local occurrence</small><span class="minor">Four desks · maximum nine total</span></div>
+<div id="strip"></div>
+<div class="hint">Across the top, local visit number. Inside, mark on the quote. Select any cell to find the others using its mark.</div>
+<div id="pick" role="status"></div>
+<p class="minor">Green and gold have been issued. Red means a repeated mark. A dashed outline shows a matching unissued position.</p>
+<div class="stats"><div><strong>36</strong><span>Separate ranges</span></div><div class="star"><strong>17</strong><span>Shared marks</span></div><div><strong>5</strong><span>Bits per mark</span></div></div>
+</div>
+<div class="panel">
+<small>Merge the registers</small>
+<div id="issues"></div>
+<div id="measure"><span id="total"></span><b id="unique"></b></div>
+<div class="group"><button data-demo="0">Nine at A</button><button data-demo="1">Add B’s first</button><button data-demo="2">Ten distinct</button></div>
+<div id="result" role="status"><small id="signal"></small><h2 id="verdict"></h2><p id="reason"></p></div>
+</div></section>
+<section class="room"><small>Capacity calculator</small><h2>What if we open another office?</h2>
+<p>The minimum depends on the number of participating desks and the maximum number of appearances of the same wording. Each desk has a distinct identity, remembers its own rank and knows the same plan.</p>
+<div class="calculator"><label>Desks<input type="range" id="p" min="1" max="32" value="4"><output id="op"></output></label>
+<label>Total cap<input type="range" id="r" min="1" max="35" value="9"><output id="or"></output></label></div>
+<p id="price"></p><p id="why"></p></section>
+<details><summary>Why the trick works</summary><div class="inside">
+<div><h3>Where 17 comes from</h3><p>First through fourth occurrences from all four desks need separate names. Any two can coexist. One fifth occurrence can also coexist with each of those sixteen, so it needs a seventeenth mark. Two fifth occurrences would already cost ten quotes.</p></div>
+<div><h3>Read the next office backwards</h3><p>For positions six through nine, use the early marks from the next office in reverse order. Every repeated pair sums to ten. The buyer can distinguish all actual copies under the cap, even though the mark alone may not identify its issuing desk.</p></div>
+<div><h3>The cap needs evidence</h3><p>Across the 282 count patterns with ten quotes and no more than nine at one desk, 22 give a collision in this layout. The other 260 do not. These are possible allocations, without a probability model.</p></div>
+<div><h3>What breaks after a restart?</h3><p>Reset a local counter without changing the register version and the first mark can be reissued immediately. The model assumes persistent counters. A fresh-looking mark does not establish that no counter reset occurred.</p></div></div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),say=(q,t)=>$(q).textContent=t;
+const letters='ABCD',layout=[...letters].map((_,d)=>[d,d+4,d+8,d+12,16,(d+1)%4+12,(d+1)%4+8,(d+1)%4+4,(d+1)%4]);
+const examples=[[9,0,0,0],[9,1,0,0],[3,3,2,2]];
+let counts=examples[0].slice(),sel=1;
+$('#strip').innerHTML='<span></span>'+Array.from({length:9},(_,i)=>'<span class="pos">'+(i+1)+'</span>').join('')+
+ layout.map((row,d)=>'<span class="side">'+letters[d]+'</span>'+row.map((code,i)=>'<button data-j="'+i+'" data-d="'+d+'" aria-label="'+letters[d]+(i+1)+', mark '+code+'">'+code+'</button>').join('')).join('');
+$('#issues').innerHTML=[...letters].map((letter,d)=>'<div class="deskrow"><label for="i'+d+'">Desk '+letter+'</label><input type="range" min="0" max="9" id="i'+d+'"><output id="o'+d+'" for="i'+d+'"></output><button data-minus="'+d+'" aria-label="Remove one from '+letter+'">−</button><button data-plus="'+d+'" aria-label="Add one at '+letter+'">+</button></div>').join('');
+function render(){
+ let total=0,issued=Array(17).fill(0),matches=[];
+ counts.forEach((k,d)=>{
+   total+=k;$('#i'+d).value=k;say('#o'+d,k);
+   $('[data-plus="'+d+'"]').disabled=k===9;$('[data-minus="'+d+'"]').disabled=k===0;
+   for(const tag of layout[d].slice(0,k))issued[tag]++;
+ });
+ const repeat=issued.map((k,j)=>k>1?j:-1).filter(j=>j>=0);
+ document.querySelectorAll('[data-d]').forEach(e=>{
+   let d=+e.dataset.d,j=+e.dataset.j,id=layout[d][j],on=j<counts[d];
+   if(id===sel)matches.push(letters[d]+(j+1));
+   e.className=(on?issued[id]>1?'conflict done':'done':'')+(id===sel?on?' same':' similar':'');
+   e.setAttribute('aria-pressed',String(sel===id));
+ });
+ $('#pick').innerHTML='<b>Mark '+sel+'</b> &nbsp; '+matches.join(' &nbsp;·&nbsp; ')+'<br>Any two of these positions need at least ten total quotes.';
+ say('#total',total+' / 9 issued');say('#unique',issued.filter(v=>v).length+' distinct');
+ say('#signal',total>9?'Outside the global cap':'Inside the stated cap');
+ say('#verdict',repeat.length?'Repeated '+(repeat.length===1?'mark':'marks'):total>9?'Overrun without a collision':'Distinct within this run');
+ say('#reason',repeat.length?'The repeated marks are '+repeat.join(', ')+'. The branches could have followed their local rules exactly.':total>9?'The original promise stops at nine. These marks happen to differ. A duplicate-only alarm would stay silent. The count itself catches the breach.':'Every pair of positions used here has different marks. The guarantee assumes the counts are complete, counters persist and the total stays within nine.');
+ $('#result').className=total>9?'warn':'';
+ document.querySelectorAll('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(examples[+b.dataset.demo].join()===counts.join())));
+}
+function load(i){counts=examples[i].slice();sel=1;render()}
+function update(d,x){counts[d]=x;sel=layout[d][Math.max(0,x-1)];render()}
+for(let d=0;d<4;d++){
+ $('#i'+d).oninput=e=>update(d,+e.target.value);$('[data-minus="'+d+'"]').onclick=()=>update(d,counts[d]-1);$('[data-plus="'+d+'"]').onclick=()=>update(d,counts[d]+1)
+}
+document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{sel=layout[+e.dataset.d][+e.dataset.j];render()});
+document.querySelectorAll('[data-demo]').forEach(e=>e.onclick=()=>load(+e.dataset.demo));
+function cost(){
+ let p=+$('#p').value,r=+$('#r').value,h=Math.floor(r/2),m=Math.max(r,p*h+r%2),bits=m===1?0:(m-1).toString(2).length;
+ say('#op',p);say('#or',r);say('#price',m+(m===1?' mark':' marks')+' · '+bits+(bits===1?' bit':' bits')+' per quote');
+ say('#why',p===1?'One desk has to name every possible local occurrence.':p+' desks × '+h+' early marks'+(r%2?' + 1 shared middle mark':'')+'. Separate ranges would reserve '+p*r+' marks.');
+}
+$('#p').oninput=$('#r').oninput=cost;$('#reset').onclick=()=>{load(0);$('#p').value=4;$('#r').value=9;cost()};
+cost();render();
+</script></body></html>

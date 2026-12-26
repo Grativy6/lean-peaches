@@ -1,0 +1,85 @@
+@@ Drop
+fun m i j => eqB (m i j) lit
+@@ Fit
+fun n m => allN (fun i => allN (fun j => implies (Drop m i j)
+  (both (ltN i n) (both (ltN j n) (neN i j)))))
+@@ Absent
+fun m i a b => either (both (eqN i a) (Drop m i b))
+  (both (eqN i b) (Drop m i a))
+@@ LooksSame
+fun m i p j => allN (fun a => allN (fun b =>
+  iffP (Absent m i a b) (Absent p j a b)))
+@@ Full
+fun m i => allN (fun j => deny (Drop m i j))
+@@ Covered
+fun n m => allN (fun i => implies (ltN i n)
+  (someN (fun j => both (ltN j n) (both (neN i j) (LooksSame m i m j)))))
+@@ Matching
+fun m => allN (fun i => allN (fun j => implies (Drop m i j)
+  (both (Drop m j i) (allN (fun k => implies (Drop m i k) (eqN j k))))))
+@@ Company
+fun n m => allN (fun i => implies (ltN i n) (implies (Full m i)
+  (someN (fun j => both (ltN j n) (both (neN i j) (Full m j))))))
+@@ Saved
+fun n m i => total n (fun j => mark (m i j))
+@@ Savings
+fun n m => total n (Saved n m)
+@@ Feasible
+fun n s => somePlan (fun m =>
+  both (Fit n m) (both (Covered n m) (eqN (Savings n m) s)))
+@@ LegalCount
+fun n s => both (leN s n) (both (eqN (parity s) zero) (neN (successor s) n))
+@@ Block
+fun s i j => andB (andB (testLT i s) (testLT j s))
+  (andB (notB (sameN i j)) (sameN (half i) (half j)))
+@@ Best
+fun n => choose (sameN (parity n) zero) n (subN n three)
+@@ Turn
+fun n b i => choose b
+  (choose (testLT (successor i) n) (successor i) zero)
+  (choose (sameN i zero) (subN n one) (subN i one))
+@@ Around
+fun n b i j => andB (testLT i n) (sameN j (Turn n b i))
+@@ SpareLaw
+allN (fun n => allPlan (fun m => allB (fun b => allN (fun i => allN (fun j =>
+  implies (leN three n) (implies (Fit n m) (implies (Drop m i j)
+    (Spare n (Policy n i b) (flip (atIndex i) j)))))))))
+@@ CollisionLaw
+allPlan (fun m => allN (fun i => allPlan (fun p => allN (fun j =>
+  implies (neN i j) (implies (LooksSame m i p j)
+    (allN (fun k => implies (Drop m i k) (both (eqN k j) (Drop p j i)))))))))
+@@ PriceLaw
+allN (fun n => allPlan (fun m => allN (fun i => allPlan (fun p => allN (fun j =>
+  implies (neN i j) (implies (LooksSame m i p j) (leN (Saved n m i) one)))))))
+@@ CharacterLaw
+allN (fun n => allPlan (fun m => implies (Fit n m)
+  (iffP (Covered n m) (both (Matching m) (Company n m)))))
+@@ EvenLaw
+allN (fun n => allPlan (fun m => implies (Fit n m) (implies (Covered n m)
+  (eqN (parity (Savings n m)) zero))))
+@@ LimitLaw
+allN (fun n => allPlan (fun m => implies (Fit n m) (implies (Covered n m)
+  (LegalCount n (Savings n m)))))
+@@ BuildLaw
+allN (fun n => allN (fun s => implies (LegalCount n s)
+  (both (Fit n (Block s)) (both (Covered n (Block s)) (eqN (Savings n (Block s)) s)))))
+@@ SpectrumLaw
+allN (fun n => allN (fun s => iffP (Feasible n s) (LegalCount n s)))
+@@ BestLaw
+allN (fun n => implies (leN two n)
+  (both (Feasible n (Best n)) (allN (fun s => implies (Feasible n s) (leN s (Best n))))))
+@@ OddLaw
+allN (fun k => eqN (Best (addN (double k) three)) (double k))
+@@ RingLaw
+allN (fun n => allB (fun b => implies (leN three n)
+  (both (Fit n (Around n b)) (allN (fun i => implies (ltN i n)
+    (eqN (Saved n (Around n b) i) one))))))
+@@ HiddenLaw
+allN (fun n => allB (fun b => allN (fun i =>
+  implies (leN three n) (implies (ltN i n)
+    (both (ltN (Turn n b i) n) (both (neN i (Turn n b i))
+      (LooksSame (Around n b) i (Around n (notB b)) (Turn n b i))))))))
+@@ VisibleLaw
+allN (fun n => allB (fun b => allN (fun i => allN (fun j =>
+  implies (leN three n) (implies (ltN i n) (implies (ltN j n)
+    (implies (LooksSame (Around n b) i (Around n b) j) (eqN i j))))))))

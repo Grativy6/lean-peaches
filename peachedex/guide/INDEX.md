@@ -169,3 +169,49 @@
 - [#165 · Three Reviewers 🔔](165.md) · ★★★ · What a record reveals
 - [#166 · The Bell at the Pie Fair](166.md) · ★★★ · What a record reveals
 - [#167 · Under the Cloth](167.md) · ★★★ · What a record reveals
+- [#168 · One Mistake, Two Covers 🍐](168.md) · ★★★ · What a record reveals
+- [#169 · The third photograph 🍐](169.md) · ★★★★ · What a record reveals
+- [#170 · One test, two names 🍐](170.md) · ★★ · Following a report
+- [#171 · Same words, later offer 🍐](171.md) · ★★ · Memory for the next reading
+- [#172 · The one-bit printer 🍐](172.md) · ★★ · Memory for the next reading
+- [#173 · Who stops the third use? 🍐](173.md) · ★★★ · Memory for the next reading
+- [#174 · One lamp 🍐](174.md) · ★★★ · What a meter misses
+- [#175 · Can we save the extra bit? 🍐](175.md) · ★★★ · Private memory
+- [#176 · The last spent part 🍐](176.md) · ★★★ · Changing a decision
+- [#177 · One name, three promises 🍐](177.md) · ★★ · Following a report
+- [#178 · What did the yes reveal? 🍐](178.md) · ★★★ · What a record reveals
+- [#179 · Room for both sides 🍐](179.md) · ★★★ · What a record reveals
+- [#180 · Leave one more pair 🍐](180.md) · ★★★ · What a record reveals
+- [#181 · The third explanation 🍐](181.md) · ★★★★ · What a record reveals
+- [#182 · Show me another case 🍐](182.md) · ★★ · What a record reveals
+- [#183 · Seventeen offline marks 🍐](183.md) · ★★★ · Offline allowances
+- [#184 · Same five bits 🍐](184.md) · ★★★ · Offline allowances
+- [#185 · Before the line goes quiet 🍐](185.md) · ★★★ · Offline allowances
+- [#186 · The cost of changing hands 🍐](186.md) · ★★★★ · Offline allowances
+- [#187 · The missing row 🍐](187.md) · ★★ · Offline allowances
+- [#188 · Two desks 🍐](188.md) · ★★★ · Offline allowances
+- [#189 · Paint the receipts 🍐](189.md) · ★★★ · Offline allowances
+- [#190 · Which rows must stay? 🍐](190.md) · ★★★ · Offline allowances
+- [#191 · Can you leave out just one? 🍐](191.md) · ★★★★ · Offline allowances
+- [#192 · One row away 🍐](192.md) · ★★★★ · Offline allowances
+- [#193 · The odd receipt 🍐](193.md) · ★★★ · Disclosures across dates
+- [#194 · Repeat business 🍐](194.md) · ★★★ · Disclosures across dates
+- [#195 · Two dates at a time 🍐](195.md) · ★★★ · Disclosures across dates
+- [#196 · The date you skipped 🍐](196.md) · ★★★ · Disclosures across dates
+- [#197 · Which quote matched? 🍐](197.md) · ★★ · Checking a price sheet
+- [#198 · No shorter list 🍐](198.md) · ★★ · Checking a price sheet
+- [#199 · One line withheld 🍐](199.md) · ★★★ · Checking a price sheet
+- [#200 · How many blanks? 🍐](200.md) · ★★★ · Checking a price sheet
+- [#201 · One shared term 🍐](201.md) · ★★★ · Checking a price sheet
+- [#202 · Which quotes matter? 🍐](202.md) · ★★★ · Checking a price sheet
+- [#203 · The first lost match 🍐](203.md) · ★★★ · Checking a price sheet
+- [#204 · Every quote is essential 🍐](204.md) · ★★★★ · Checking a price sheet
+- [#205 · Right answer. Right time? 🍐](205.md) · ★★★ · Order of review
+- [#206 · How many orders fit? 🍐](206.md) · ★★★ · Order of review
+- [#207 · The missing factors 🍐](207.md) · ★★★★ · Order of review
+- [#208 · The order is gone 🍐](208.md) · ★★★★ · Order of review
+- [#209 · Every pair passed 🍐](209.md) · ★★★ · Order of review
+- [#210 · One of these first 🍐](210.md) · ★★★ · Order of review
+- [#211 · The book too big to print 🍐](211.md) · ★★★★ · Order of review
+- [#212 · Same score, different orders 🍐](212.md) · ★★★ · Order of review
+- [#213 · One line twice 🍐](213.md) · ★★★ · Order of review

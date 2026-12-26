@@ -67,3 +67,11 @@ Within each family the lowest central depth comes first.
 [What a record reveals](families/31.md) · What extra information did the record give away?
 
 [Which answer survives?](families/32.md) · What else could have left this same answer?
+
+[Offline allowances](families/33.md) · How can several offices share a limit while their information differs?
+
+[Disclosures across dates](families/34.md) · What can a listener infer from repeated releases?
+
+[Checking a price sheet](families/35.md) · Does a single quote cover the items that matter?
+
+[Order of review](families/36.md) · Which order of review could explain the surviving list?
