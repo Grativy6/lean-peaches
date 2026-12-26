@@ -1,8 +1,14 @@
 # Lean PEACHES
 
-[![Peachédex · 167 studies, 32 families, five walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 213 studies, 36 families, seven walks](peachedex/assets/orchard.svg)](peachedex/README.md)
 
-**[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Five walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
+**[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Seven walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
+
+**[Explore 44 decision baskets](examples/baskets/README.md)** · [One-page comparison](examples/baskets/same-score/example.pdf) · [Proof and replay map](examples/baskets/MAP.md) · [Searchable inventory](examples/baskets/guide.json)
+
+Two purchasing rules approve 348 orders each. **Do they approve the same 348?** Start with [Same score, different orders](peachedex/guide/212.md). Pick a single order where they disagree and follow it to the source. Then compare [two choices that lead to the same rule](peachedex/guide/213.md).
+
+Each basket pairs a statement in Lean and Rocq. Read the assumptions, try a counterexample and compare the two proofs. The shared model is still a human choice. To explore offline, [download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open **examples/baskets/index.html**.
 
 Try one question. Predict the answer, change something and follow the evidence as far as it goes.
 
@@ -19,6 +25,8 @@ Try one question. Predict the answer, change something and follow the evidence a
 - **[Three Reviewers](#three-reviewers)** 🔔 Can the reviewers agree on every overlap and still rule out every draw?
 - **[The Bell at the Pie Fair](peachedex/guide/166.md)** What changes when seventeen bakers stand in a line instead of a ring?
 - **[Under the Cloth](peachedex/guide/167.md)** Mara covers three signs. Can her rule reveal which one she fixed?
+- **[One Mistake, Two Covers](peachedex/guide/168.md)** Each photograph leaves every baker’s sales open. What happens when Jo combines them?
+- **[The third photograph](peachedex/guide/169.md)** Every pair is private. What can the third picture settle?
 - **[The Pie Fair](#the-pie-fair)** Which pair of bakers can the school paper ask about without revealing everyone’s sales?
 - **[The elevator trilogy](#the-elevator-trilogy)** The display changes every time you look. How could you still know nothing about your floor?
 - **[Do two proof arrows make a chain?](peachedex/audit/README.md)** Of 423 apparent gaps in the warning lab, the wider search recovered 67 trails. Inspect a path or a closed cut yourself.

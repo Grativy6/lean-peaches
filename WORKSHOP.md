@@ -4,6 +4,21 @@
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
 
+## Does the old promise survive?
+
+*26 December 2026 · Christopher D. Pang with Hearthline*
+
+A buyer tests every quote for removal. Keep it if dropping it would cost the last match for a permitted selection of items. On each of two sheets, one quote covers everything. It finishes alone in 348 out of 720 labeled review orders on both sheets.
+
+[Try C and D first](examples/baskets/same-score/index.html). On Blue, only the broad quote is left to cover the cut. On Gold, A and E are still waiting. Put A and E first and the other sheet wins. The [one-page comparison](examples/baskets/same-score/example.pdf) shows all four counts, including the decisions that changed.
+
+- [B01 · One test, two names](peachedex/guide/170.md). Did two reports establish two executions?
+- [B18 · The missing row](peachedex/guide/187.md). Can both managers keep their promises?
+- [B43 · Same score, different orders](peachedex/guide/212.md). When is every old approval preserved by the revised rule?
+- [B44 · One line twice](peachedex/guide/213.md). Can two distinct choices lead to the same obligation?
+
+[Browse all 44](examples/baskets/README.md) · [Replay one basket](examples/baskets/MAP.md) · [Try the offline finder](examples/baskets/index.html)
+
 ## The bell at the pie fair
 
 *Christmas 2026 · Christopher D. Pang with Hearthline*
@@ -15,6 +30,12 @@ Suppose you know what an instrument displayed and have the little extra record t
 **[167 · Under the Cloth](peachedex/guide/167.md).** Mara announces the right amount and covers signs 1, 2 and 3 before the repair. In [the cover experiment](examples/bell-at-the-fair/covers.html) change just one thing. Make her start at the mistake every time. Look at how many sales are suddenly certain. Then compare preserving possibilities with preserving odds.
 
 [Full argument](examples/bell-at-the-fair/README.md) · [59 new named Lean results](examples/bell-at-the-fair/MAP.md) · [Independent enumeration](examples/bell-at-the-fair/results/masks.txt) · [Replay](examples/bell-at-the-fair/README.md#replay)
+
+**[168 · One Mistake, Two Covers](peachedex/guide/168.md).** Jo sees the same repair twice. Signs 1, 2 and 3 are hidden in one photograph. Signs 3, 4 and 5 are hidden in the other. If the correction is known, what does she now know about each stall?
+
+**[169 · The third photograph](peachedex/guide/169.md).** Try seven signs. Leave a different pair exposed each time. Even when every pair of photographs preserves the secret, all three can reveal it.
+
+[Read the paired-proof method](examples/bell-at-the-fair/two-covers/PEAR.md) · [Compare both proof maps](examples/bell-at-the-fair/three-covers/MAP.md)
 
 ## The Christmas Councils
 

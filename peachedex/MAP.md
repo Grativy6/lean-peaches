@@ -28,6 +28,10 @@ The five new reading suggestions connect the trilogy with [Divide by zero](guide
 
 The published studies retain their credit and revision links. The four entries where individual attribution was uncertain mark it as unconfirmed. First questions, suggested walks and depth judgments are editorial. The three reading links into #152 and the links from #152 to #153 and from #153 to #154 are suggestions by the study authors. None asserts a Lean dependency.
 
+26 December 2026 · Christopher D. Pang authorized the paired studies and experiments. Hearthline added [two covers](guide/168.md), [three photographs](guide/169.md) and [44 decision baskets](../examples/baskets/README.md) through [#213](guide/213.md). These entries point to the shared terms and both proof languages at the source revision. Two new walks follow an acceptance and a purchasing review. Their links are editorial reading suggestions. The separate proof graph still concerns the warning lab.
+
+Use the [basket map](../examples/baskets/MAP.md) for the 522-law search and export commands. The fields basket and series identify the local number and route. They are independent of the Peachédex ID.
+
 ## Machine routes
 
 1. Open [index.json](index.json) and choose an ID. Open the Markdown path there for an individual entry. To read all fields, look up the integer ID in the `cards` array of [catalog.json](catalog.json). Paths inside the data start at this directory.
@@ -39,7 +43,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 167 cards and 520 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 213 cards and 574 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 
