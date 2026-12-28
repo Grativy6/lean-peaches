@@ -1,0 +1,92 @@
+[Lean]
+import StopCode
+import TenTicks
+import Examples
+import SevenLamps
+import PublicCounter
+
+namespace BranchWalk
+open Window.K Window.Warning Window.Binary
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8192
+
+def allN (p : Nat → Prop) := ∀ n, p n
+def someN (p : Nat → Prop) := ∃ n, p n
+def allL (p : OneLamp.Lamp → Prop) := ∀ f, p f
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def given (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬p
+def eqN (a b : Nat) := a=b
+def leN (a b : Nat) := a≤b
+def ltN (a b : Nat) := a<b
+def addN (a b : Nat) := a+b
+def subN (a b : Nat) := a-b
+def nextN (a : Nat) := a+1
+def pow (d : Nat) := 2^d
+def lengthAt := span
+def catalogue (k u d n : Nat) := n ∈ periodRows k u d
+def passes (k d n : Nat) := 2^d ∣ ways n k
+def price := WalkPrice.size
+def warns (k n : Nat) := Extra n k
+def step := jump
+def readout (k u v : Nat) := jump k u=v
+def route := walk
+def earlier := Lift.jump
+def finish := Odd.bound
+def band := WalkPrice.budget
+def clipped := WalkPrice.bounded
+def answer := WalkPrice.answer
+def sensitive := OneLamp.sensitive
+def exactLight (f : OneLamp.Lamp) (k b : Nat) :=
+  OneLamp.faithful (OneLamp.signal f k b) (span k b)
+def lightWindow (f : OneLamp.Lamp) (k b t : Nat) :=
+  OneLamp.recovers (OneLamp.signal f k b) (span k b) t
+def spots (k b t n m : Nat) := OneLamp.window (OneLamp.signal OneLamp.zeroLamp k b) t n m
+def remembered := PublicCounter.agrees
+def zeroLamp := OneLamp.zeroLamp
+def minN (u v : Nat) := min u v
+[Rocq]
+From Stdlib Require Import Arith List ZArith Lia.
+Require PublicCounter ShiftedRow BinaryRows FollowColumns SafeWalk
+  OddStop OneLamp StopCode TenTicks RowScale SevenLamps.
+Open Scope nat_scope.
+
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition someN (p:nat->Prop) := exists n,p n.
+Definition allL (p:OneLamp.Lamp->Prop) := forall f,p f.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition given (p q:Prop) := p -> q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition deny (p:Prop) := ~p.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition addN (a b:nat) := a+b.
+Definition subN (a b:nat) := a-b.
+Definition nextN := S.
+Definition pow := PublicCounter.pow.
+Definition lengthAt := ShiftedRow.span_at.
+Definition catalogue k u d n := In (Z.of_nat n) (BinaryRows.tree k (Z.of_nat u) d).
+Definition passes k d n := Nat.divide (pow d) (BinaryRows.count n k).
+Definition price := BinaryRows.size.
+Definition warns := SafeWalk.hit.
+Definition step := BinaryRows.jump.
+Definition readout k u (v:Z) := BinaryRows.jumpZ k (Z.of_nat u)=v.
+Definition route := BinaryRows.walk.
+Definition earlier := FollowColumns.earlier_jump.
+Definition finish := OddStop.cap.
+Definition band := SafeWalk.budget.
+Definition clipped := SafeWalk.bounded.
+Definition answer := SafeWalk.answer.
+Definition sensitive := OneLamp.sensitive.
+Definition exactLight f k b :=
+  OneLamp.faithful (OneLamp.signal f k b) (ShiftedRow.span_at k b).
+Definition lightWindow f k b t :=
+  OneLamp.recovers (OneLamp.signal f k b) (ShiftedRow.span_at k b) t.
+Definition spots k b t n m := OneLamp.prefix (OneLamp.signal OneLamp.zeroLamp k b) t n m.
+Definition remembered := PublicCounter.agrees.
+Definition zeroLamp := OneLamp.zeroLamp.
+Definition minN := Nat.min.

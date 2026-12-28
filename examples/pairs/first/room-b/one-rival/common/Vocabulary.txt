@@ -1,0 +1,42 @@
+[Lean]
+import OutsideLCM
+open Window.Block Window.Warning
+
+namespace OneRival
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def oddK (k : Nat) := Odd k
+def warns (n k : Nat) := Extra n k
+def common (k : Nat) := Nat.lcmUpto k
+def divides (a b : Nat) := a ∣ b
+def power (n : Nat) := 2^n
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia.
+Require RivalBound ShortPrice RowScale.
+Module L := RowScale.
+Module R := RivalBound.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition oddK k := exists m,k=2*m+1.
+Definition warns := L.hit.
+Definition common := L.common.
+Definition divides := Nat.divide.
+Definition power := OddArithmetic.power.

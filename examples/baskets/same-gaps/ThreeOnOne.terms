@@ -1,0 +1,19 @@
+@@ Flat
+fun a b p => eqZ (Area a b p) zz
+@@ Far
+fun w a b p => both (ltZ zz (Length1 a b))
+  (both (leZ zz (Area a b p)) (leZ (Area a b p) (mulZ (castZ w) (Length1 a b))))
+@@ BoxThree
+fun w a b p => someN (fun d0 =>
+ someP (fun x => someP (fun y => someP (fun z => both (positive d0)
+   (both (Cell w d0 a x) (both (Cell w d0 b y) (both (Cell w d0 p z) (Flat x y z))))))))
+@@ BetweenLaw
+allP (fun a => allP (fun b => allP (fun c => imp (Flat a b c) (imp (inRange (xx a) (xx b) (xx c)) (imp (deny (eqZ (xx a) (xx b))) (Segment a b c))))))
+@@ ThreeLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Flat a b c) (Arms a b c p)))))
+@@ AlignedLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (BoxThree w a b c) (Quad w a b c p))))))
+@@ CollinearLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Flat a b c) (Quad w a b c p))))))
+@@ RepeatLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Quad w a b c p) (Quad w a b p c))))))

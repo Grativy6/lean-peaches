@@ -1,0 +1,135 @@
+@@ OpenSlot
+fun k a b x => eqB (free a b k x) lit
+@@ Tick
+fun a p => choose (sameN p zero) zero a
+@@ Deposit
+fun k a p => choose (atLeast k a) (Tick a p) zero
+@@ Paid
+fun k a b p q => addN (Deposit k a p) (Deposit k b q)
+@@ Mark
+fun a b p q s => andB (visible a p s) (visible b q s)
+@@ RowOK
+fun k x s => both (inRoll s (history k)) (eqN (assess (ladder k) s) (addN (triangle k) x))
+@@ Witness
+fun k a b p q x s => both (RowOK k x s) (eqB (Mark a b p q s) lit)
+@@ Extends
+fun k a b p q x => someRow (Witness k a b p q x)
+@@ Remainder
+fun k a b p q x => someN (fun y =>
+   both (OpenSlot k a b y) (eqN x (addN (Paid k a b p q) y)))
+@@ Slot
+fun k a => both (ltN zero a) (leN a k)
+@@ Names
+fun k a b => both (ltN zero a) (both (ltN a b) (leN b k))
+@@ OneOpen
+fun k x => allN (fun a => implies (Slot k a)
+   (allN (fun p => implies (leN p one) (Extends k a zero p zero x))))
+@@ TwoOpen
+fun k x => allN (fun a => allN (fun b => implies (Names k a b)
+  (allN (fun p => allN (fun q => implies (leN p one)
+     (implies (leN q one) (Extends k a b p q x)))))))
+@@ Reserve
+fun k => minus (times two k) one
+@@ SingleRange
+fun k x => both (leN k x)
+  (both (leN x (triangle (minus k one))) (implies (eqN k four) (eqN x five)))
+@@ DoubleRange
+fun k x => both (leN (Reserve k) x) (leN x (triangle (minus k two)))
+@@ SingleTest
+fun k x => andB (atLeast x k)
+  (andB (atLeast (triangle (minus k one)) x) (orB (notB (sameN k four)) (sameN x five)))
+@@ DoubleTest
+fun k x => andB (atLeast x (Reserve k)) (atLeast (triangle (minus k two)) x)
+@@ Room
+fun k a b l h => allN (fun y =>
+  implies (leN l y) (implies (leN y h) (OpenSlot k a b y)))
+@@ TestRoom
+fun k a b l h => upTo h (fun y => orB (notB (atLeast y l)) (free a b k y))
+@@ Solo
+fun k t => andB (atLeast t (triangle k)) (SingleTest k (minus t (triangle k)))
+@@ Duo
+fun k t => andB (atLeast t (triangle k)) (DoubleTest k (minus t (triangle k)))
+@@ View42
+fun a b p q => whereTrue (Ways capExample one midBill) (Mark a b p q)
+@@ Spread
+fun a b p q => number (View42 a b p q)
+@@ Rare
+push zero (push zero (push one (push one (push one (push one (push zero blank))))))
+@@ RowSweep
+fun k => upTo k (fun a => orB (sameN a zero)
+   (TestRoom k a zero (minus k a) (triangle (minus k one))))
+@@ PairSweep
+fun k => upTo k (fun b => upTo b (fun a =>
+   orB (orB (sameN a zero) (sameN a b))
+     (TestRoom k a b (minus (Reserve k) (addN a b)) (triangle (minus k two)))))
+@@ CellLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun h => allN (fun l =>
+  iffP (eqB (TestRoom k a b l h) lit) (Room k a b l h))))))
+@@ SkipLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun x =>
+  implies (either (eqN a (successor k)) (eqN b (successor k)))
+  (iffP (OpenSlot (successor k) a b x) (OpenSlot k a b x))))))
+@@ FreeLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun x =>
+  implies (neN a (successor k)) (implies (neN b (successor k))
+  (iffP (OpenSlot (successor k) a b x)
+    (either (OpenSlot k a b x)
+      (both (leN (successor k) x) (OpenSlot k a b (minus x (successor k)))))))))))
+@@ ExcessLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun x =>
+  implies (OpenSlot k a b x) (leN x (triangle k))))))
+@@ OrdinaryLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun x =>
+  implies (either (eqN a zero) (ltN k a))
+   (implies (either (eqN b zero) (ltN k b))
+     (iffP (OpenSlot k a b x) (leN x (triangle k))))))))
+@@ SoloRoomLaw
+allN (fun k => allN (fun a =>
+  implies (leN five k) (implies (Slot k a) (Room k a zero (minus k a) (triangle (minus k one))))))
+@@ DuoRoomLaw
+allN (fun k => allN (fun a => allN (fun b =>
+  implies (leN seven k) (implies (Names k a b) (Room k a b (minus (Reserve k) (addN a b)) (triangle (minus k two)))))))
+@@ RepliesLaw
+allN (fun k => allN (fun a => allN (fun b => allN (fun p => allN (fun q => allN (fun x =>
+  implies (neN a b) (implies (leN p one) (implies (leN q one)
+    (iffP (Extends k a b p q x) (Remainder k a b p q x))))))))))
+@@ TestOneLaw
+allN (fun k => allN (fun x =>
+  iffP (eqB (SingleTest k x) lit) (SingleRange k x)))
+@@ TestTwoLaw
+allN (fun k => allN (fun x =>
+  iffP (eqB (DoubleTest k x) lit) (DoubleRange k x)))
+@@ FourLaw
+both (deny (Extends four two zero one zero four)) (deny (Extends four two zero zero zero six))
+@@ OneLineLaw
+allN (fun k => allN (fun x =>
+  implies (ltN zero k) (iffP (OneOpen k x) (SingleRange k x))))
+@@ AnyPairLaw
+allN (fun k => allN (fun x =>
+  implies (leN two k) (iffP (TwoOpen k x) (DoubleRange k x))))
+@@ BreakLaw
+allN (fun k => allN (fun x =>
+  implies (leN two k) (implies (TwoOpen k x) (leN seven k))))
+@@ BuyerLaw
+allN (fun k => allN (fun t =>
+  implies (leN two k) (both
+   (iffP (eqB (Solo k t) lit) (someN (fun x => both (eqN t (addN (triangle k) x)) (OneOpen k x))))
+   (iffP (eqB (Duo k t) lit) (someN (fun x => both (eqN t (addN (triangle k) x)) (TwoOpen k x)))))))
+@@ AtSevenLaw
+allRows (fun s =>
+  iffP (RowOK seven (times two seven) s) (inRoll s (Ways capExample one midBill)))
+@@ FirstPairLaw
+TwoOpen seven (times two seven)
+@@ ScopeLaw
+allN (fun a => allN (fun b => allN (fun p => allN (fun q => allRows (fun s =>
+  iffP (inRoll s (View42 a b p q)) (Witness seven a b p q (times two seven) s))))))
+@@ FullExposureLaw
+listEq (View42 six seven zero zero) (singleton Rare)
+@@ BothKnownLaw
+allRows (fun s =>
+  implies (Witness seven six seven zero zero (times two seven) s) (eqR s Rare))
+@@ FourPricesLaw
+both (eqN (Spread six seven zero zero) one) (both (eqN (Spread six seven one zero) three)
+   (both (eqN (Spread six seven zero one) three) (eqN (Spread six seven one one) one)))
+@@ SweepLaw
+both (eqB (RowSweep five) lit) (both (eqB (PairSweep seven) lit) (eqB (PairSweep eight) lit))

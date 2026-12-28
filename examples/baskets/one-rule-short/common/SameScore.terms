@@ -1,0 +1,158 @@
+@@ Bill
+fun d i x => andB (notB (sameN i zero)) (notB (d x (minus i one)))
+@@ Rivals
+fun t k d b j => Reads t (Bill d) (successor j) (Trim t k (Bill d) zero b)
+@@ Early
+fun r j => lower (r (successor j)) (r zero)
+@@ TryFirst
+fun m s => Probe (successor m) FirstOnly zero (fun j => s (minus j one))
+@@ FitsInside
+fun m a s => notB (anyIndex m (fun j => andB (a j) (notB (s j))))
+@@ Accepts
+fun n m g s => anyIndex n (fun b => FitsInside m (g b) s)
+@@ Survives
+fun t k m d r => Ends t k (successor m) (Bill d) r FirstOnly
+@@ Keeps
+fun m t k d h l e => allMap (fun r => implies (Order (successor m) r)
+  (implies (Survives t k m d r) (Survives h l m e r)))
+@@ Tests
+fun m n g q c => allN (fun b => implies (ltN b n)
+  (eqB (Accepts q m c (g b)) lit))
+@@ Certificate
+fun m n g q c w => allN (fun b => implies (ltN b n)
+   (both (ltN (w b) q) (EveryQuote.Sub m (c (w b)) (g b))))
+@@ Scope
+fun m f => eachMark (fun s => eachMark (fun u =>
+   implies (allN (fun j => implies (ltN j m) (eqB (s j) (u j)))) (eqN (f s) (f u))))
+@@ Blank
+fun _ => zero
+@@ Fact
+fun m => Count zero m Blank
+@@ Schedule
+fun m z => Unrank zero (successor m) Blank z
+@@ Tally
+fun m f => sumN (Fact (successor m)) (fun z => f (Early (Schedule m z)))
+@@ Weight
+fun m s => times (Fact (size m s)) (Fact (minus m (size m s)))
+@@ Weighted
+fun m f => splitPay m (fun s => times (Weight m s) (f s))
+@@ PayIf
+fun b => choose b one zero
+@@ InBoth
+fun m s u => size m (fun j => andB (s j) (u j))
+@@ SameStats
+fun n m g c =>
+   both (allN (fun j => implies (ltN j m)
+     (eqN (size n (fun b => g b j)) (size n (fun b => c b j)))))
+   (allN (fun a => allN (fun b => implies (ltN a n) (implies (ltN b n)
+     (eqN (InBoth m (g a) (g b)) (InBoth m (c a) (c b)))))))
+@@ Blue
+fun x j => bitIf (sameN x zero)
+    (orB (sameN j zero) (orB (sameN j one) (sameN j four)))
+    (bitIf (sameN x one) (orB (sameN j two) (sameN j three))
+      (bitIf (sameN x two) (orB (sameN j one) (orB (sameN j two) (sameN j four)))
+        (orB (sameN j three) (sameN j four))))
+@@ Gold
+fun x j => bitIf (sameN x zero)
+    (orB (sameN j one) (orB (sameN j two) (sameN j three)))
+    (bitIf (sameN x one) (orB (sameN j zero) (sameN j four)) (Blue x j))
+@@ BlueOnly
+fun s => andB (notB (s one)) (andB (s two) (andB (s three) (notB (s four))))
+@@ GoldOnly
+fun s => andB (s zero) (andB (notB (s one)) (andB (notB (s three)) (s four)))
+@@ ApartBit
+fun a b => andB a (notB b)
+@@ Wins
+fun d s => PayIf (Accepts four five d s)
+@@ Joint
+fun x y s => PayIf (andB (bitIf x (Accepts four five Blue s) (notB (Accepts four five Blue s)))
+   (bitIf y (Accepts four five Gold s) (notB (Accepts four five Gold s))))
+@@ At
+fun b f s => times (PayIf (sameN (size five s) b)) (f s)
+@@ Net
+times two (times two six)
+@@ Gross
+addN Net (addN (times (successor six) (times two six)) (times two (Fact five)))
+@@ InsideLaw
+allN (fun m => eachMark (fun s => eachMark (fun u =>
+  iffP (eqB (FitsInside m s u) lit) (EveryQuote.Sub m s u))))
+@@ WitnessLaw
+allN (fun n => allN (fun m => allMenu (fun g => eachMark (fun s =>
+  iffP (eqB (Accepts n m g s) lit)
+    (someN (fun b => both (ltN b n) (EveryQuote.Sub m (g b) s)))))))
+@@ DecisionLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  implies (Order (successor m) r)
+    (iffP (Survives t k m d r) (eqB (Accepts (Ways t k) m (Rivals t k d) (Early r)) lit)))))))
+@@ ProbeLaw
+allN (fun m => eachMark (fun s =>
+  both (Order (successor m) (TryFirst m s))
+    (allN (fun j => implies (ltN j m) (eqB (Early (TryFirst m s) j) (s j))))))
+@@ SampleLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  iffP (Survives t k m d (TryFirst m s))
+    (eqB (Accepts (Ways t k) m (Rivals t k d) s) lit))))))
+@@ BreakLaw
+allN (fun m => allN (fun t => allN (fun k => allMenu (fun d => allN (fun h => allN (fun l => allMenu (fun e => allN (fun b =>
+  implies (ltN b (Ways t k))
+   (both (Survives t k m d (TryFirst m (Rivals t k d b)))
+    (iffP (deny (Survives h l m e (TryFirst m (Rivals t k d b))))
+      (eqB (Accepts (Ways h l) m (Rivals h l e) (Rivals t k d b)) off)))))))))))
+@@ BridgeLaw
+allN (fun m => allN (fun t => allN (fun k => allMenu (fun d => allN (fun h => allN (fun l => allMenu (fun e =>
+  iffP (Keeps m t k d h l e)
+    (Tests m (Ways t k) (Rivals t k d) (Ways h l) (Rivals h l e)))))))))
+@@ MapLaw
+allN (fun m => allN (fun n => allMenu (fun g => allN (fun q => allMenu (fun c =>
+  iffP (Tests m n g q c) (someMap (fun w => Certificate m n g q c w)))))))
+@@ OrdersLaw
+allN (fun m =>
+  Enumerates zero (successor m) Blank)
+@@ ScheduleLaw
+allN (fun m =>
+  both (allN (fun z => implies (ltN z (Fact (successor m)))
+     (Order (successor m) (Schedule m z))))
+   (allMap (fun r => implies (Order (successor m) r)
+     (someN (fun z => both (ltN z (Fact (successor m)))
+       (both (Agree (successor m) (Schedule m z) r)
+         (allN (fun k => implies (ltN k (Fact (successor m)))
+           (implies (Agree (successor m) (Schedule m k) r) (eqN z k))))))))))
+@@ FactorLaw
+allN (fun n =>
+  eqN (Fact (successor n)) (times (Fact n) (successor n)))
+@@ TimeLaw
+allN (fun m => allN (fun z =>
+  implies (ltN z (Fact (successor m)))
+   (eqN (size m (Early (Schedule m z))) (Schedule m z zero))))
+@@ WeightLaw
+allN (fun m => eachPay (fun f =>
+  implies (Scope m f) (eqN (Tally m f) (Weighted m f))))
+@@ StatsLaw
+SameStats four five Blue Gold
+@@ TableLaw
+eachMark (fun s =>
+  both (eqB (Accepts (Ways four one) five (Rivals four one Blue) s) (Accepts four five Blue s))
+        (eqB (Accepts (Ways four one) five (Rivals four one Gold) s) (Accepts four five Gold s)))
+@@ DifferenceLaw
+eachMark (fun s =>
+  both (eqB (ApartBit (Accepts four five Blue s) (Accepts four five Gold s)) (BlueOnly s))
+        (eqB (ApartBit (Accepts four five Gold s) (Accepts four five Blue s)) (GoldOnly s)))
+@@ ChangeLaw
+allMap (fun r =>
+  implies (Order six r)
+    (both (iffP (both (Survives four one five Blue r) (deny (Survives four one five Gold r)))
+             (eqB (BlueOnly (Early r)) lit))
+          (iffP (both (Survives four one five Gold r) (deny (Survives four one five Blue r)))
+             (eqB (GoldOnly (Early r)) lit))))
+@@ TotalsLaw
+both (eqN (Fact six) (times six (Fact five)))
+    (both (eqN (Tally five (Wins Blue)) Gross) (eqN (Tally five (Wins Gold)) Gross))
+@@ JointLaw
+both (eqN (Tally five (Joint lit lit)) (minus Gross Net))
+    (both (eqN (Tally five (Joint lit off)) Net)
+      (both (eqN (Tally five (Joint off lit)) Net)
+        (eqN (Tally five (Joint off off)) Gross)))
+@@ StrataLaw
+allN (fun b =>
+  implies (ltN b six)
+    (eqN (Tally five (At b (Wins Blue))) (Tally five (At b (Wins Gold)))))

@@ -1,0 +1,56 @@
+[Lean]
+import StripeLower
+open Window.Settling Window.Roots Polynomial
+open Stripes.Deep Finset
+open scoped Classical
+noncomputable section
+set_option maxRecDepth 16000
+set_option maxHeartbeats 2400000
+set_option Elab.async false
+
+namespace AllWindows
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def block (b d a x : ℕ) := (Finset.Ico a (a+x)).filter (fun k => k%2^d=b)
+def population (b d a x : ℕ) := (block b d a x).card
+def low (k e : ℕ) := k % 2^e
+def allLists (P : List Nat → Prop) := ∀ xs,P xs
+def someList (P : List Nat → Prop) := ∃ xs,P xs
+def inList (n : ℕ) (xs : List Nat) := n∈xs
+def uniqueRows (xs : List Nat) := xs.Nodup
+def lengthN (xs : List Nat) := xs.length
+
+def address (d : ℕ) (z : D) := (view d z).val
+
+def reaches (k d r : ℕ) : Prop :=
+  ∀ b : ℕ, ∃ n : ℕ, n%2^d = r ∧ (2:ℤ)^b ∣ (cleared k).eval (n:ℤ)
+[Rocq]
+From Stdlib Require Import Arith Lia List.
+Require FourSites ManyRows StripeProof MovingWindow.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition population := MovingWindow.population.
+Definition low k d := k mod 2^d.
+Definition allLists (P:list nat->Prop) := forall xs,P xs.
+Definition someList (P:list nat->Prop) := exists xs,P xs.
+Definition inList := @In nat.
+Definition uniqueRows := @NoDup nat.
+Definition lengthN := @length nat.
+Definition reaches := FourSites.reaches.

@@ -1,0 +1,17 @@
+@@ Input : Scalar → Prop
+fun x => both (ltR r0 x) (leR (twice x) r1)
+@@ Quiet : Rates → Nat → Scalar → Prop
+fun w h q => allN (fun j => implies (leN h j) (eqR (w j zero) q))
+@@ StartLaw : Prop
+allR (fun x => implies (Input x) (someW (fun w => followsRule x w)))
+@@ StopLaw : Prop
+allR (fun x => implies (Input x) (allW (fun w => implies (followsRule x w)
+  (both (hit w 19) (Quiet w 19 (complement (twice x)))))))
+@@ FreedomLaw : Prop
+allR (fun q => implies (leR r0 q) (implies (ltR q r1) (someR (fun x =>
+  someW (fun w => both (Input x) (both (followsRule x w) (both (hit w 19) (Quiet w 19 q))))))))
+@@ UniqueLaw : Prop
+allR (fun x => allW (fun w => allW (fun v =>
+ implies (followsRule x w) (implies (followsRule x v)
+ (allN (fun j => allN (fun r => implies (leN r j)
+   (eqR (w j r) (v j r)))))))))

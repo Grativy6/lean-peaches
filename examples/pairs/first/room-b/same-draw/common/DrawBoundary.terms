@@ -1,0 +1,34 @@
+@@ Match : Nat → Nat → Nat → (Nat → Prop) → Prop
+fun n p q s =>
+  allN (fun d => implies (ltN d n) (implies (s d) (eqB (chooseA p d) (chooseA q d))))
+@@ Checks : Nat → Nat → (Nat → Prop) → Prop
+fun n p s =>
+  allN (fun q => implies (leN q n) (implies (Match n p q s) (eqN q p)))
+@@ Edges : Nat → Nat → (Nat → Prop) → Prop
+fun n p s =>
+  both (implies (ltN zero p) (s (beforeN p))) (implies (ltN p n) (s p))
+@@ Stable : (Nat → Prop) → Prop
+fun s => allN (fun d => implies (negP (negP (s d))) (s d))
+@@ StrictLaw : Prop
+allN (fun p => allN (fun d => iffP (eqB (chooseA p d) yesB) (ltN d p)))
+@@ WeakLaw : Prop
+allN (fun n => allN (fun p => allSet (fun s =>
+  implies (leN p n) (iffP (Checks n p s) (Edges n p (fun d => negP (negP (s d))))))))
+@@ StableLaw : Prop
+allN (fun n => allN (fun p => allSet (fun s =>
+  implies (Stable s) (implies (leN p n) (iffP (Checks n p s) (Edges n p s))))))
+@@ MaskLaw : Prop
+allN (fun n => allN (fun p => allMask (fun s =>
+  implies (leN p n) (iffP (Checks n p (fun i => eqB (s i) yesB))
+                          (Edges n p (fun i => eqB (s i) yesB))))))
+@@ BoundaryLaw : Prop
+allN (fun n => allN (fun p => allSet (fun s =>
+  implies (leN p n) (iffP (Checks n p s) (Edges n p s)))))
+@@ DneLaw : Prop
+iffP BoundaryLaw (allP (fun a => implies (negP (negP a)) a))
+@@ UniversalLaw : Prop
+allN (fun n => allSet (fun s =>
+  iffP (allN (fun p => implies (leN p n) (Checks n p s)))
+       (allN (fun d => implies (ltN d n) (s d)))))
+@@ SixtyLaw : Prop
+allSet (fun s => iffP (Checks 100 60 s) (both (s 59) (s 60)))

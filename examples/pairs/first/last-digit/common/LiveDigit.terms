@@ -1,0 +1,90 @@
+@@ same
+  fun f g => allN (fun d => eqN (f d) (g d))
+@@ live
+  fun d x => either (eqN x (w d)) (eqN x (e d))
+@@ dies
+  fun f d x => both (valid (plus d 1) x) (both (deny (joins (plus d 1) x))
+    (allN (fun i => given (leN i d) (eqN (remN x (size i)) (f i)))))
+@@ tie
+  fun d => eqN (high d (w (plus d 1))) (high d (e (plus d 1)))
+@@ apart
+  fun h d => someN (fun i => both (ltN i (plus d 2)) (both (checked h i)
+    (deny (eqN (slot 19 i (w d)) (slot 19 i (e d))))))
+@@ nine
+  fun x => eqN (answer x) 9
+@@ loss
+  fun n => someN (fun t => both (both (leN 1 t) (ltN t 17)) (eqN (remN n 4913) (name t)))
+@@ BaseLaw
+  allN (fun x => iffP (valid 0 x) (both (ltN x 361) (eqN (remN x 19) 5)))
+@@ StartLaw
+  both (eqN (w 0) 214) (eqN (e 0) 290)
+@@ DistinctLaw
+  allN (fun d => deny (eqN (w d) (e d)))
+@@ BookLaw
+  allPaths (fun f => iffP (notebook f) (either (same f w) (same f e)))
+@@ AnyLaw
+  allN (fun d => someN (fun n => trial d n))
+@@ FixedLaw
+  allN (fun n => deny (allN (fun d => trial d n)))
+@@ RowLaw
+  allPaths (fun f => given (notebook f)
+    (deny (someN (fun n => allN (fun d => eqN (f d) (remN n (size d)))))))
+@@ NextLaw
+  allN (fun d => allN (fun x => iffP (joins d x) (live d x)))
+@@ AllLaw
+  allN (fun d => allN (fun x => allN (fun i =>
+    given (ltN x (size d)) (given (ltN i 19)
+      (iffP (valid (plus d 1) (child d x i)) (joins d x))))))
+@@ EndingsLaw
+  allN (fun d => allN (fun y => iffP (valid (plus d 1) y)
+    (someN (fun x => someN (fun i => both (live d x)
+      (both (ltN i 19) (eqN (child d x i) y)))))))
+@@ NamesLaw
+  allN (fun d => allN (fun x => allN (fun i => allN (fun y => allN (fun j =>
+    given (live d x) (given (live d y) (given (ltN i 19) (given (ltN j 19)
+      (iffP (eqN (child d x i) (child d y j)) (both (eqN x y) (eqN i j)))))))))))
+@@ LateLaw
+  allPaths (fun f => allN (fun d => given (notebook f) (someN (fun x => dies f d x))))
+@@ PanelLaw
+  allPanels (fun h => allN (fun d => iffP (decides h d)
+    (both (checked h (plus d 2)) (either (tie d) (apart h d)))))
+@@ SingleLaw
+  allN (fun d => iffP (lastOnly d) (tie d))
+@@ OlderLaw
+  allN (fun d => deny (oldest d))
+@@ TwoLaw
+  allN (fun d => twoTests d)
+@@ DigitsLaw
+  both (eqN (high 0 (w 1)) 14) (both (eqN (high 0 (e 1)) 2)
+    (both (eqN (high 9 (w 10)) 16) (eqN (high 9 (e 10)) 16)))
+@@ BlindLaw
+  allN (fun n => deny (pair19 n))
+@@ FirstLaw
+  allN (fun n => iffP (tests 1 n) (either (eqN (remN n 17) 1) (eqN (remN n 17) 9)))
+@@ SecondLaw
+  allN (fun n => iffP (tests 2 n) (either (eqN (remN n 289) 52) (eqN (remN n 289) 43)))
+@@ ThirdLaw
+  allN (fun n => iffP (tests 3 n) (eqN (remN n 4913) 43))
+@@ ProgressLaw
+  both (learns (tests 1) (tests 2)) (deny (gains (tests 1) (tests 2)))
+@@ MeaningLaw
+  both (gains (tests 2) (tests 3)) (knows (tests 3) nine)
+@@ OnlyLaw
+  allN (fun d => iffP (knows (tests d) nine) (eqN d 3))
+@@ EmptyLaw
+  allN (fun d => given (leN 4 d) (allFacts (fun p => deny (knows (tests d) p))))
+@@ RootsLaw
+  allN (fun n => iffP (dropped n) (loss n))
+@@ CopiesLaw
+  allN (fun t => allN (fun c => given (both (leN 1 t) (ltN t 17))
+    (dropped (plus (name t) (times 4913 c)))))
+@@ RivalLaw
+  allN (fun x => given (tests 2 x) (someN (fun n => both (tests 2 n)
+    (both (deny (eqN n x)) (eqN (answer n) (answer x))))))
+@@ OptionLaw
+  allN (fun n => given (tests 2 n) (iffP (continuation n) (nine n)))
+@@ ExactLaw
+  allN (fun n => given (tests 2 n) (iffP (tests 3 n) (both (nine n) (eqN (third n) 0))))
+@@ WireLaw
+  allPanels (fun h => iffP (works h) (both (checked h 2)
+    (either (checked h 0) (checked h 1))))

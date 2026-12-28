@@ -1,0 +1,21 @@
+@@ ProbeMask
+fun x y i b => ifBit b (y i) (x i)
+@@ SameOn
+fun n x y f g => allN (fun i => allB (fun b =>
+  implies (ltN i n) (implies (eqB (ProbeMask x y i b) lit) (eqN (f i b) (g i b)))))
+@@ Full
+fun n x y => allN (fun i => implies (ltN i n) (both (eqB (x i) lit) (eqB (y i) lit)))
+@@ SeenLaw
+allProblems (fun _ P Q a b => allN (fun m => allB (fun label => allSeen (fun x => allSeen (fun y =>
+   implies (leN (plusC a b) m)
+     (iffP (decides P Q m (Spaces m a b) label x y) (Full (successor m) x y)))))))
+@@ BudgetLaw
+allProblems (fun _ P Q a b => allN (fun m => allB (fun label => allN (fun cost =>
+  implies (leN (plusC a b) m)
+    (iffP (budgeted P Q m (Spaces m a b) label cost)
+      (leN (plusC (successor m) (successor m)) cost))))))
+@@ DirectLaw
+allB (fun label => allN (fun cost =>
+   iffP (budgeted reserve reserve fortyTwo fourteen label cost) (leN eightySix cost)))
+@@ MissingLaw
+allB (fun label => deny (decides reserve reserve fortyTwo fourteen label onEvery empty))

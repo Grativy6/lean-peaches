@@ -1,0 +1,65 @@
+@@ Seats
+fun n slots =>
+  someMap (fun tag => both (Fits n slots tag)
+    (someCompare (fun allow => allN (fun i => allN (fun j =>
+      implies (ltN i n) (implies (ltN j n)
+        (eqB (allow (tag i) j) (sameN i j))))))))
+@@ SeatLaw
+allN (fun n => allN (fun slots =>
+  iffP (Seats n slots) (leN n slots)))
+@@ ChairLaw
+both (deny (Seats seventeen (power four))) (Seats seventeen (power five))
+@@ Other
+fun n run tag =>
+  someCompare (fun read => allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n) (implies (neN i j)
+      (eqB (read (tag i) (tag j)) (sameN (run i) (run j))))))))
+@@ TwinLaw
+allN (fun n => allMap (fun run => allN (fun i =>
+  iffP (eqB (twin n run i) lit)
+    (someN (fun k => both (ltN k n) (both (neN i k) (eqN (run i) (run k))))))))
+@@ Bucket
+fun n run i => choose (twin n run i) (successor (run i)) zero
+@@ BucketLaw
+allN (fun n => allMap (fun run => allMap (fun tag =>
+  iffP (Other n run tag) (Recover n (Bucket n run) tag))))
+@@ Price
+fun n run slots => someMap (fun tag => both (Fits n slots tag) (Other n run tag))
+@@ Full
+fun n run slots => someMap (fun tag => both (Fits n slots tag) (Recognize n run tag))
+@@ WidthLaw
+allN (fun n => allMap (fun key => allN (fun slots =>
+  iffP (someMap (fun tag => both (Fits n slots tag) (Recover n key tag)))
+    (leN (width n key) slots))))
+@@ CostLaw
+allN (fun n => allMap (fun run => allN (fun slots =>
+  both (iffP (Price n run slots) (leN (width n (Bucket n run)) slots))
+       (iffP (Full n run slots) (leN (width n run) slots)))))
+@@ Demo
+fun i => choose (below i seventeen) i (subN i seventeen)
+@@ RosterLaw
+allN (fun i =>
+  both (implies (ltN i seventeen) (eqN (Demo i) i))
+       (implies (ltN i fifteen) (eqN (Demo (addN seventeen i)) i)))
+@@ SavingsLaw
+both (Price thirtyTwo Demo (power four))
+  (both (deny (Price thirtyTwo Demo fifteen))
+    (both (deny (Full thirtyTwo Demo (power four)))
+          (Full thirtyTwo Demo (power five))))
+@@ AliasLimitLaw
+both (Other two (fun i => i) (fun _i => zero))
+  (deny (Recognize two (fun i => i) (fun _i => zero)))
+@@ AppendAt
+fun n f k i => choose (sameN i n) (f k) (f i)
+@@ AddLabel
+fun n tag fresh i => choose (sameN i n) fresh (tag i)
+@@ Ready
+fun n run tag => allN (fun k => implies (ltN k n)
+  (someN (fun fresh => Other (successor n) (AppendAt n run k) (AddLabel n tag fresh))))
+@@ ReturnLaw
+allN (fun n => allMap (fun run => allMap (fun tag =>
+  iffP (Ready n run tag) (Recover n run tag))))
+@@ ReserveLaw
+allN (fun n => allMap (fun run => allN (fun slots =>
+  iffP (someMap (fun tag => both (Fits n slots tag) (Ready n run tag)))
+    (leN (width n run) slots))))

@@ -1,0 +1,50 @@
+[Lean]
+import LastHit
+open Window.Warning Window.FiniteHits
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 7000
+set_option Elab.async false
+
+namespace LastWait
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def someMap (f : (Nat → Nat) → Prop) := ∃ p, f p
+def plusN (a b : Nat) := a+b
+def minusN (a b : Nat) := a-b
+def timesN (a b : Nat) := a*b
+def bell := Extra
+def quo (a b : Nat) := a / b
+def remN (a b : Nat) := a % b
+def smaller (a b : Nat) := min a b
+def issue (n x a : Nat) := if x≤n then a+1 else 0
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require LastSignal AlarmTags.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition someMap (f : (nat -> nat) -> Prop) := exists p, f p.
+Definition plusN (a b : nat) := a+b.
+Definition minusN (a b : nat) := a-b.
+Definition timesN (a b : nat) := a*b.
+Definition bell := LastSignal.bell.
+Definition quo (a b:nat) := a/b.
+Definition remN (a b:nat) := a mod b.
+Definition smaller := Nat.min.
+Definition issue (n x a:nat) := if x<=?n then S a else 0.

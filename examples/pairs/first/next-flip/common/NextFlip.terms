@@ -1,0 +1,57 @@
+@@ valid
+  fun m k => both (leN (block m) k) (ltN k (addN (block m) (block m)))
+@@ contains
+  fun x r => allN (fun j => leN (digit r j) (digit x j))
+@@ active
+  fun t => leN 2 (phase t)
+@@ keyAt
+  fun m k n => contains (subN (addN n (pow m)) 1) (subN k (block m))
+@@ uniform
+  fun k q b s => allN (fun n => given (leN s n) (allN (fun t => fits k n q t b)))
+@@ miss
+  fun m a k n t u => deny (fits k n (step m a u) t (addN (widthAt a) 1))
+@@ within
+  fun m a k t u s w => allN (fun n => given (leN s n)
+    (someN (fun j => both (leN j w) (miss m a k (addN n j) t u))))
+@@ LevelLaw
+  allN (fun k => given (leN 2 k) (valid (level k) k))
+@@ NaturalLaw
+  allN (fun k => allN (fun n => allN (fun q => allN (fun t => allN (fun b =>
+    iffP (fits k n q t b) (natural k n q t b))))))
+@@ PrecisionLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun b => allN (fun s =>
+    given (valid m k) (iffP (uniform k (gap m a) b s) (leN b (widthAt a))))))))
+@@ OddLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun b => allN (fun s => allN (fun u =>
+    given (valid m k) (iffP (uniform k (step m a u) b s) (leN b (widthAt a)))))))))
+@@ StraightLaw
+  allN (fun n => allN (fun q => allN (fun t => both (straightAt 1 n q t) (straightAt 0 n q t))))
+@@ RepairLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun n => allN (fun t => allN (fun u =>
+    given (valid m k) (corrected m a k n t (step m a u))))))))
+@@ DigitsLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun n => allN (fun t => allN (fun u =>
+    given (valid m k) (iffP (miss m a k n t u) (both (active t) (keyAt m k n)))))))))
+@@ PowerLaw
+  allN (fun m => allN (fun a => allN (fun n => allN (fun t => allN (fun u =>
+    iffP (miss m a (block m) n t u) (active t))))))
+@@ WindowLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun t => allN (fun u =>
+    allN (fun s => allN (fun w => given (valid m k) (iffP (within m a k t u s w)
+      (both (active t) (leN (subN k (block m)) w))))))))))
+@@ RoundLaw
+  allN (fun b => allN (fun x => allN (fun r => given (ltN r (pow b))
+    (both (leN x (roundUp b x r)) (both (contains (roundUp b x r) r)
+      (allN (fun z => given (leN x z) (given (contains z r) (leN (roundUp b x r) z)))))))))
+@@ FirstLaw
+  allN (fun m => allN (fun a => allN (fun k => allN (fun n => allN (fun t => allN (fun u =>
+    given (valid m k) (given (active t)
+      (both (leN (waitFor m k n) (subN k (block m)))
+       (both (miss m a k (addN n (waitFor m k n)) t u)
+        (allN (fun j => given (ltN j (waitFor m k n)) (deny (miss m a k (addN n j) t u)))))))))))))
+@@ PairLaw
+  both (pairAt 16 17 128 2 8 239 239) (pairAt 16 17 128 2 9 495 239)
+@@ DelayLaw
+  both (eqN (waitFor 2 14 21) 6)
+    (both (pairAt 14 21 64 2 9 144 144)
+     (both (pairAt 14 27 64 2 9 348 92) (pairAt 14 27 64 4 9 508 508)))

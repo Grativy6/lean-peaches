@@ -1,0 +1,25 @@
+@@ Reach : ∀ T : Type, (T → Nat → T → Prop) → T → T → Prop
+fun T e x y => someN (fun c => run T e x y c)
+@@ Cover : ∀ T : Type, (T → Nat → T → Prop) → T → List T → Prop
+fun T e s states => allAt T (fun x => implies (Reach T e s x) (inList T x states))
+@@ Cap : ∀ T : Type, (T → Nat → T → Prop) → T → Prop
+fun T e s => allAt T (fun x => allN (fun w => allAt T (fun y =>
+  implies (Reach T e s x) (implies (e x w y) (leN w one)))))
+@@ Paid : ∀ T : Type, (T → Nat → T → Prop) → T → Prop
+fun T e s => someAt T (fun x => someAt T (fun y => someN (fun w =>
+  both (Reach T e s x) (both (e x w y) (both (ltN zero w) (Reach T e y x))))))
+@@ Cycle : ∀ T : Type, (T → Nat → T → Prop) → T → Prop
+fun T e s => someAt T (fun x => someAt T (fun y => someN (fun w => someList T (fun l =>
+  both (Reach T e s x) (both (e x w y) (both (ltN zero w)
+    (both (route T e y x l) (noRepeats T l))))))))
+@@ CycleLaw : Prop
+allTypes (fun T => edgeSets T (fun e => allAt T (fun s =>
+  iffP (Paid T e s) (Cycle T e s))))
+@@ PumpLaw : Prop
+allTypes (fun T => edgeSets T (fun e => allAt T (fun s =>
+  implies (Paid T e s) (allN (fun b => someAt T (fun y => someN (fun c =>
+    both (run T e s y c) (ltN b c))))))))
+@@ ExactLaw : Prop
+allTypes (fun T => edgeSets T (fun e => allAt T (fun s => allLists T (fun states =>
+  implies (Cover T e s states) (implies (Cap T e s)
+    (iffP (Cycle T e s) (someAt T (fun y => run T e s y (lengthOf T states)))))))))

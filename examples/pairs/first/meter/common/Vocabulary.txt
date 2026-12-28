@@ -1,0 +1,64 @@
+[Lean]
+import BridgeAPCI
+import SixPoints
+
+noncomputable section
+namespace OneMeter
+open APCILeanAudit CleanPeaches.Precision SixPoints
+
+def allType (p : Type → Prop) := ∀ X, p X
+def allOf (X : Type) (p : X → Prop) := ∀ x, p x
+def allMap (X Z : Type) (p : (X → Z) → Prop) := ∀ f, p f
+def allSignal (X : Type) (p : (X → ℝ) → Prop) := ∀ f, p f
+def allR (p : ℝ → Prop) := ∀ x, p x
+def different (X : Type) (x y : X) := x ≠ y
+def either (p q : Prop) := p ∨ q
+def leR (x y : ℝ) := x ≤ y
+def ltR (x y : ℝ) := x < y
+def distance (x y : ℝ) := |x-y|
+def mag (x : ℝ) := |x|
+def one := (1:ℝ)
+def exactMeter (X Z : Type) (f : X → ℝ) (ask : X → Z) (e : ℝ) :=
+  ExactOnReachable (shown (allows := within f e)) (answer ask)
+def named (w : Point) (flag : Bool) := if flag then edited w else original w
+def identified (w : Point) (e : ℝ) := exactMeter Bool Bool (named w) id e
+def scalarReader (u v e t : ℝ) := ∃ read : ℝ → ℝ,
+  ∀ a y : ℝ, |a*u-y| ≤ e → |a*v-read y| ≤ t
+def probeReader (w v : Point) (e t : ℝ) := ∃ read : ℝ → ℝ,
+  ∀ (q : Coeff) (y : ℝ), vanishes q → |value q w-y| ≤ e → |value q v-read y| ≤ t
+
+abbrev Scalar := ℝ
+def aMid (x y : ℝ) := (x+y)/2
+def multiple := (81:ℝ)
+[Rocq]
+From Stdlib Require Import Reals Psatz Classical_Prop Description.
+Require Import SixPoints.
+Open Scope R_scope.
+
+Definition allType (p : Type -> Prop) := forall X, p X.
+Definition allOf (X : Type) (p : X -> Prop) := forall x, p x.
+Definition allMap (X Z : Type) (p : (X -> Z) -> Prop) := forall f, p f.
+Definition allSignal (X : Type) (p : (X -> R) -> Prop) := forall f, p f.
+Definition allR (p : R -> Prop) := forall x, p x.
+Definition different (X : Type) (x y : X) := x<>y.
+Definition either (p q : Prop) := p \/ q.
+Definition leR (x y : R) := x <= y.
+Definition ltR (x y : R) := x < y.
+Definition distance (x y : R) := Rabs (x-y).
+Definition mag := Rabs.
+Definition one := 1.
+Definition reachable (X : Type) (f : X -> R) (e : R) :=
+  { y : R | exists x : X, distance (f x) y <= e }.
+Definition exactMeter (X Z : Type) (f : X -> R) (ask : X -> Z) (e : R) :=
+  exists read : reachable X f e -> Z, forall r x,
+    distance (f x) (proj1_sig r) <= e -> read r = ask x.
+Definition named w (flag : bool) := if flag then edited w else original w.
+Definition identified w e := exactMeter bool bool (named w) (fun i => i) e.
+Definition scalarReader (u v e t : R) := exists read : R -> R,
+  forall a y : R, Rabs (a*u-y)<=e -> Rabs (a*v-read y)<=t.
+Definition probeReader (w v : Point) (e t : R) := exists read : R -> R,
+  forall (q : Coeff) (y : R), vanishes q -> Rabs (value q w-y)<=e -> Rabs (value q v-read y)<=t.
+
+Definition Scalar := R.
+Definition aMid (x y : R) := (x+y)/2.
+Definition multiple := 81.

@@ -1,0 +1,73 @@
+[Lean]
+import FourTrails
+open TwoReadings Trace17
+set_option maxRecDepth 16000
+set_option maxHeartbeats 2400000
+set_option Elab.async false
+
+namespace SameSheet
+
+def eqN (a b : Nat) := a = b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allB (f : Bool → Prop) := ∀ i, f i
+def block (a b c d e f g h : Nat) (s : List Nat) := a::b::c::d::e::f::g::h::s
+def octet (x : Nat) (s : List Nat) := x::s
+def endBytes : List Nat := []
+def size (s : List Nat) := s.length
+def equalBytes (s t : List Nat) := s = t
+def windows (s : List Nat) := s.flatMap (fun x => if x=10 then [13,10] else [x])
+def yesR := Result.yes
+def noR := Result.no
+def openR := Result.unresolved
+def line (a b c d : Result) := [a,b,c,d]
+def equalRows (a b : List Result) := a = b
+def checked := [out .fresh,out .dissent,out .copy,out .missing]
+def patch (i : Nat) (r : Result) (xs : List Result) := xs.set i r
+def allR (p : Result → Prop) := ∀ r,p r
+def sameR (a b : Result) := a = b
+def force (i j : Nat) (r : Result) := Source17.forces (graph .copy) true 3 4 [i,j] r
+def price (r : Result) (n : Nat) := Source17.least (graph .copy) true 3 4 r n
+def openField := TwoEndorsements.OneBit TwoEndorsements.allowed
+def decodes (xs : List Result) (u v w z : Bool) :=
+  ∃ f : Result → Bool → Result,
+    line (f (xs[0]?.getD openR) u) (f (xs[1]?.getD openR) v)
+      (f (xs[2]?.getD openR) w) (f (xs[3]?.getD openR) z) = checked
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import TwoEndorsements Source17 HeldRecords FewRecords FourTrails.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allB (f : bool -> Prop) := forall i, f i.
+Definition block (a b c d e f g h:nat) (s:list nat) := a::b::c::d::e::f::g::h::s.
+Definition octet (x:nat) (s:list nat) := x::s.
+Definition endBytes : list nat := [].
+Definition size (s:list nat) := length s.
+Definition equalBytes (s t:list nat) := s=t.
+Definition windows (s:list nat) := flat_map (fun x=>if Nat.eqb x 10 then [13;10] else [x]) s.
+Definition yesR := accepted.
+Definition noR := refused.
+Definition openR := unknown.
+Definition line (a b c d:Result) := [a;b;c;d].
+Definition equalRows (a b:list Result) := a=b.
+Definition checked := [out newTest;out dissent;out ledger;out absent].
+Fixpoint patch (i:nat) (r:Result) (xs:list Result) :=
+  match xs with []=>[] | x::s => match i with O=>r::s | S j=>x::patch j r s end end.
+Definition allR (p:Result->Prop) := forall r,p r.
+Definition sameR (a b:Result) := a=b.
+Definition force i j r := HeldRecords.forces (file ledger) true 3 4 [i;j] r.
+Definition price r n := FewRecords.least (file ledger) true 3 4 r n.
+Definition openField := TwoEndorsements.OneBit TwoEndorsements.allowed.
+Definition decodes (xs:list Result) (u v w z:bool) :=
+  exists f:Result->bool->Result,
+    line (f (nth 0 xs openR) u) (f (nth 1 xs openR) v)
+         (f (nth 2 xs openR) w) (f (nth 3 xs openR) z) = checked.

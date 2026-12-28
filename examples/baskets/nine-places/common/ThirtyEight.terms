@@ -1,0 +1,120 @@
+@@ Ticket
+fun f i e => f (Delivered i e)
+@@ PlainLog
+fun f i => mapHist (Ticket f i) Errors
+@@ Journal
+fun f i => insertRow (Ticket f i zero) (PlainLog f i)
+@@ Unlinked
+fun f => Hides f (Extra zero)
+@@ FairLog
+fun f => allN (fun i => implies (ltN i eight) (sameHistory (Journal f i) (Journal f zero)))
+@@ ReachLevel
+fun k s => choose (lessB k (total s)) one zero
+@@ OrdinaryUses
+fun f i k => applyCost (PlainLog f i) (ReachLevel k)
+@@ WeightedUses
+fun f i k => applyCost (Journal f i) (ReachLevel k)
+@@ OtherUses
+fun f i k => applyCost (mapHist (Ticket f i) (indicesFromOne twentyEight)) (ReachLevel k)
+@@ ThresholdSum
+fun f i => addN (OrdinaryUses f i zero) (OrdinaryUses f i one)
+@@ Extreme
+fun i => either (eqN i zero) (eqN i seven)
+@@ FloorAt
+fun i => choose (orB (sameN i zero) (sameN i seven)) thirtyEight thirtySix
+@@ Protects
+fun f => both (Honors f) (Unlinked f)
+@@ Under
+fun f m => allN (fun i => implies (ltN i eight) (leN (Bill f i) m))
+@@ Feasible
+fun m => someDesk (fun f => both (Protects f) (Under f m))
+@@ AverageAtMost
+fun f m => allN (fun i => implies (ltN i eight) (leN (WeightedBill f (Extra zero) i) m))
+@@ WeightedFeasible
+fun m => someDesk (fun f => both (Protects f) (AverageAtMost f m))
+@@ Exception
+fun z => orB (sameWord z spareA) (sameWord z spareH)
+@@ Prefer
+fun u => orB (sameRequest u groupABE) (sameRequest u groupDGH)
+@@ ThreeWay
+fun u => choose (Prefer u) five
+   (choose (Separates u (askTwo two seven)) six
+    (choose (Separates u (askTwo one seven)) five four))
+@@ Code
+fun z => choose (lessB (total (Origins z)) two) (choose (Exception z) six zero)
+   (choose (sameN (total (Origins z)) two) (OneCode (Origins z)) (ThreeWay (Origins z)))
+@@ AnswerDesk
+fun z => requested (Code z)
+@@ Accepted
+fun i e => andB (Verified (Delivered i e) (Ticket AnswerDesk i e))
+  (allowed (Ticket AnswerDesk i e))
+@@ Histogram
+fun i => mapN (fun j => measure (requested j) (Journal AnswerDesk i)) (indices seven)
+@@ EachCost
+fun i => andB (sameN (Bill AnswerDesk i) (FloorAt i))
+    (sameN (WeightedBill AnswerDesk (Extra zero) i) thirtyEight)
+@@ Audit
+fun i => andB (belowAll twentyEight (Accepted i))
+   (andB (sameRequest (Histogram i) counts) (EachCost i))
+@@ Better
+fun f g => allN (fun i => implies (ltN i eight)
+    (both (leN (Bill f i) (Bill g i))
+     (leN (WeightedBill f (Extra zero) i) (WeightedBill g (Extra zero) i))))
+@@ ReceiptLaw
+everyDesk (fun f => allN (fun i => allRows (fun s =>
+  eqN (measure s (Journal f i)) (WeightOf twentyEight (Extra zero) (Visible f i s)))))
+@@ HistogramLaw
+everyDesk (fun f =>
+  iffP (Unlinked f) (FairLog f))
+@@ ChargeLaw
+everyDesk (fun f => allN (fun i =>
+  eqN (applyCost (Journal f i) total) (WeightedBill f (Extra zero) i)))
+@@ ThresholdLaw
+everyDesk (fun f => allN (fun i => allN (fun k =>
+  implies (Unlinked f) (implies (ltN i eight) (eqN (WeightedUses f i k) (WeightedUses f one k))))))
+@@ LevelsLaw
+everyDesk (fun f => allN (fun i =>
+  leN (ThresholdSum f i) (Bill f i)))
+@@ BenchmarkLaw
+both (eqN (WeightedUses LocalCall one zero) twentyFive)
+    (eqN (WeightedUses LocalCall one one) thirteen)
+@@ EndpointLaw
+allN (fun i =>
+  implies (Extreme i) (both (eqN (OtherUses LocalCall i zero) twentyFourN)
+   (eqN (OtherUses LocalCall i one) twelveN)))
+@@ SourceLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Protects f) (implies (Extreme i)
+    (both (leN twentyFive (OrdinaryUses f i zero)) (leN thirteen (OrdinaryUses f i one))))))
+@@ LowerLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Protects f) (implies (ltN i eight) (leN (FloorAt i) (Bill f i)))))
+@@ WeightedLowerLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Protects f) (implies (ltN i eight) (leN thirtyEight (WeightedBill f (Extra zero) i)))))
+@@ AuditLaw
+eqB (belowAll eight Audit) lit
+@@ ValidLaw
+Honors AnswerDesk
+@@ CountsLaw
+allN (fun i =>
+  implies (ltN i eight) (equalRequest (Histogram i) counts))
+@@ PrivacyLaw
+Unlinked AnswerDesk
+@@ AchieveLaw
+allN (fun i =>
+  implies (ltN i eight) (both (eqN (Bill AnswerDesk i) (FloorAt i))
+   (eqN (WeightedBill AnswerDesk (Extra zero) i) thirtyEight)))
+@@ OptimumLaw
+everyDesk (fun f =>
+  implies (Protects f) (Better AnswerDesk f))
+@@ WorstLaw
+allN (fun n =>
+  iffP (Feasible n) (leN thirtyEight n))
+@@ MeanLaw
+allN (fun n =>
+  iffP (WeightedFeasible n) (leN thirtyEight n))
+@@ AnswerLaw
+both (Protects AnswerDesk) (both (Under AnswerDesk thirtyEight)
+   (both (AverageAtMost AnswerDesk thirtyEight) (both (deny (Feasible thirtySeven))
+      (deny (WeightedFeasible thirtySeven)))))

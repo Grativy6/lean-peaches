@@ -1,0 +1,15 @@
+@@ Covers : Nat → Nat → Prop
+fun k c => allN (fun n => implies (warns n k) (divides (nextN n) (timesN (common k) c)))
+@@ Special : Nat → Prop
+fun k => someN (fun d => eqN (nextN k) (power d))
+@@ TriggerLaw : Prop
+allN (fun n => allN (fun k =>
+ iffP (warns n k) (both (ltN k n) (someN (fun b => eqN (total n k) (power b))))))
+@@ MidLaw : Prop
+allN (fun k => warns (nextN (timesN 2 k)) k)
+@@ LocalLaw : Prop
+allN (fun k => allN (fun c => implies (leN 3 k) (implies (oddK k)
+ (iffP (Covers k c) (implies (Special k) (divides 4 c))))))
+@@ UniformLaw : Prop
+allN (fun c => iffP (allN (fun k => implies (leN 3 k) (implies (oddK k)
+ (Covers k c)))) (divides 4 c))

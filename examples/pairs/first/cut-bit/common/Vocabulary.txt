@@ -1,0 +1,79 @@
+[Lean]
+import TheOtherBit
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+noncomputable section
+namespace EndShare
+open OtherBit
+
+def allR (p : ℝ → Prop) := ∀ x, p x
+def allSend (p : (ℝ → Bool) → Prop) := ∀ s, p s
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def implies (p q : Prop) := p → q
+def deny (p : Prop) := ¬p
+def leR (a b : ℝ) := a ≤ b
+def ltR (a b : ℝ) := a < b
+def eqR (a b : ℝ) := a = b
+def eqB (a b : Bool) := a=b
+def zero := (0 : ℝ)
+def one := (1 : ℝ)
+def ref := (26 : ℝ)
+def tick (r : ℝ) := 0<r ∧ 2*r^240=1
+def limit (r : ℝ) := cut r
+def valid (a : ℝ) := OtherBit.Valid a
+def strict (r a : ℝ) := OtherBit.Strict r a
+def lower60 (r a : ℝ) := Lower r a slow fast
+def lower150 (r a : ℝ) := Lower r a fast slow
+def tied (r a : ℝ) := Tied r a
+def works (r : ℝ) (send : ℝ → Bool) := Works r (Strict r) send
+def heavy (a : ℝ) := endsHeavy a
+def three (r : ℝ) := Works r Valid (report r) ∧ ¬ ∃ send : ℝ → Bool, Works r Valid send
+def boundedCut (r : ℝ) := 2630476743 < 100000000 * cut r ∧ 100000000 * cut r < 2630476744
+def guard (r u a : ℝ) := Valid a ∧ (a ≤ cut r-u ∨ cut r+u ≤ a)
+def meter (r : ℝ) (allowed : ℝ → Prop) (eps : ℝ) :=
+  ∃ read : ℝ → Answer, ∀ a y, allowed a → |a-y| ≤ eps → Correct r a (read y)
+def inventory := slow.length = 120 ∧ fast.length = 244
+[Rocq]
+From Stdlib Require Import Reals Psatz List Bool.
+Require Import SliceBounds SliceDecay SlicePeak.
+Open Scope R_scope.
+
+Definition allR (p : R -> Prop) := forall x, p x.
+Definition allSend (p : (R -> bool) -> Prop) := forall s, p s.
+Definition both (p q : Prop) := p /\ q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition implies (p q : Prop) := p -> q.
+Definition deny (p : Prop) := ~p.
+Definition leR (a b : R) := a <= b.
+Definition ltR (a b : R) := a < b.
+Definition eqR (a b : R) := a = b.
+Definition eqB (a b : bool) := a=b.
+Definition zero := 0.
+Definition one := 1.
+Definition ref := 26.
+Definition limit := cut.
+Definition valid a := 0<=a /\ a<=50.
+Definition strict r a := valid a /\ a<>cut r.
+Definition lower60 r a := Lower r a slow fast.
+Definition lower150 r a := Lower r a fast slow.
+Definition tied := Tied.
+Inductive Answer := Sixty | Tie | OneFifty.
+Definition correct r a t :=
+  match t with Sixty => lower60 r a | Tie => tied r a | OneFifty => lower150 r a end.
+Definition works r (send : R -> bool) :=
+  exists read : bool -> Answer, forall a, strict r a -> correct r a (read (send a)).
+Definition heavy a := if Rlt_dec 25 a then true else false.
+Definition winner r a := if Rlt_dec a (cut r) then Sixty
+                         else if Req_EM_T a (cut r) then Tie else OneFifty.
+Definition three r :=
+  (forall a, valid a -> correct r a (winner r a)) /\
+  ~(exists (send:R -> bool) (read:bool -> Answer), forall a, valid a -> correct r a (read (send a))).
+Definition boundedCut r :=
+  2630476743 < 100000000 * cut r /\ 100000000 * cut r < 2630476744.
+Definition guard r u a := valid a /\ (a<=cut r-u \/ cut r+u<=a).
+Definition meter r (allowed : R -> Prop) eps :=
+  exists read : R -> Answer, forall a y, allowed a -> Rabs (a-y) <= eps -> correct r a (read y).
+Definition inventory := length slow=120%nat /\ length fast=244%nat.

@@ -1,0 +1,70 @@
+[Lean]
+import Examples
+import EarlyPrice
+
+namespace LastLamp
+
+abbrev Plan := Lamps.Plan
+def allN (f : Nat → Prop) := ∀ i, f i
+def allPlans (f : Plan → Prop) := ∀ p, f p
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def given (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def eqN (a b : Nat) := a=b
+def leN (a b : Nat) := a≤b
+def ltN (a b : Nat) := a<b
+def plus (a b : Nat) := a+b
+def sub (a b : Nat) := a-b
+def half (a : Nat) := a/2
+def scale (a : Nat) := 2^a
+def select := Nat.choose
+def total := Lamps.run
+def zeroCase (m a b : Nat) := if m=0 then a else b
+def fixed := BeforeOne.Desk.Fixed
+def adaptive := BeforeOne.Desk.AdaptiveAt
+def matchesAll := Lamps.correct
+def separates := Lamps.safe
+def same (p : Plan) (i j : Nat) := p.first i=p.first j
+def strategy := Lamps.valid
+def menu := Lamps.allows
+def seats := Lamps.seats
+def makePlan := Lamps.survey
+def single := Lamps.wire
+def visible := Lamps.Four.room
+def joint := Lamps.Four.together
+[Rocq]
+From Stdlib Require Import List Arith Lia Bool PeanoNat.
+Require VoteOverlap Paths Middle LampDesk OneWire AllLit Panels Follow PriceFour Combined Examples.
+
+Definition Plan := LampDesk.Plan.
+Definition allN (f:nat->Prop) := forall i, f i.
+Definition allPlans (f:Plan->Prop) := forall p, f p.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~ p.
+Definition given (p q:Prop) := p -> q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition plus (a b:nat) := a+b.
+Definition sub (a b:nat) := a-b.
+Definition half (a:nat) := a/2.
+Definition scale (a:nat) := 2^a.
+Definition select := VoteOverlap.binom.
+Definition total := Paths.run.
+Definition zeroCase (m a b:nat) := if m=?0 then a else b.
+Definition fixed := Panels.fixed.
+Definition adaptive := Follow.adaptive.
+Definition matchesAll := LampDesk.correct.
+Definition separates := LampDesk.safe.
+Definition same (p:Plan) i j := LampDesk.first p i=LampDesk.first p j.
+Definition strategy := LampDesk.valid.
+Definition menu := LampDesk.allows.
+Definition seats := Middle.seats.
+Definition makePlan := LampDesk.survey.
+Definition single := OneWire.wire.
+Definition visible := PriceFour.room.
+Definition joint := Combined.together.

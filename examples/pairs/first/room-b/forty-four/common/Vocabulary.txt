@@ -1,0 +1,45 @@
+[Lean]
+import EveryInterval
+import OneDepth
+open Stripes Stripes.Reentry Window.Roots Window.Settling
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+namespace LastTwo
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def direct (k : Nat) := 0 < loss (cleared k) 10 7
+def fires (k q : Nat) := OneDepth.payment k q=2
+def missing (k : Nat) := (places k).card+2≤k
+def eligible (s : Nat) := s%128=47
+def sameLow := OneDepth.agrees
+[Rocq]
+From Stdlib Require Import ZArith Lia Arith.
+Require FortyFour DepthWords.
+Open Scope nat_scope.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition direct k := FortyFour.red (Z.of_nat k).
+Definition fires k q := FortyFour.fire (Z.of_nat k) q.
+Definition missing k := FortyFour.gap (Z.of_nat k).
+Definition eligible s := FortyFour.entry (Z.of_nat s).
+Definition sameLow p k l := (Z.of_nat k mod DepthWords.size p = Z.of_nat l mod DepthWords.size p)%Z.

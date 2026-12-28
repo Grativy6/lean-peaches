@@ -1,0 +1,97 @@
+[Lean]
+import Unique
+
+/-! A direct certificate for the two-break lower bound. The supplied 545
+colors are Mirrors.entry. See CREDIT.md for the Ember record. -/
+namespace NineReads
+open Mirrors
+set_option maxRecDepth 4096
+set_option maxHeartbeats 3000000
+
+abbrev Deck := List Nat
+abbrev Paint := Nat → Nat
+def allPaint (p : Paint → Prop) := ∀ c, p c
+def existsPaint (p : Paint → Prop) := ∃ c, p c
+def allDeck (p : Deck → Prop) := ∀ s, p s
+def allN (p : Nat → Prop) := ∀ n, p n
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def different (a b : Nat) := a ≠ b
+def color (i : Nat) := i < 6
+def valid (i : Nat) := 0 < i ∧ i ≤ 545
+def agrees (s : Deck) (c : Paint) := ∀ i ∈ s, c i = entry i
+def observe (s : Deck) (i : Nat) := i ∈ s ∧ 0 < i ∧ i ≤ 273 ∧ i ≠ 182
+def banned (s : Deck) (k : Nat) :=
+  ∃ i j, observe s i ∧ observe s j ∧ entry i = k ∧ entry j = k ∧
+    (i + 182 = j ∨ i + j = 182 ∨ i + j = 364)
+def cost (s : Deck) := s.length
+def nine := [24,25,44,70,91,112,138,158,207]
+def code := entry
+def legal (c : Paint) := Good c
+def palette (c : Paint) := Six c
+def low (c : Paint) := SameLow c
+def mismatch (c : Paint) (i : Nat) := Break c i
+def oneBreak (c : Paint) := AtMostOne c
+def twoBreaks (c : Paint) := AtMostTwo c
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia.
+Import ListNotations.
+Open Scope nat_scope.
+
+(* Ember. Original data copyright 2026 Onur Eşer, CC BY 4.0.
+   Hearthline Wick permuted the sites and changed 64 colors.
+   Room A adds a leading zero for one-based reading. See CREDIT.md. *)
+Definition table : list nat := [
+  0;1;3;0;5;0;2;1;2;2;2;0;4;4;3;5;1;3;5;1;3;5;2;3;1;0;0;2;4;5;1;4;4;3;0;
+  4;1;5;5;3;5;2;0;5;3;3;5;1;3;0;1;5;3;2;5;0;0;5;4;1;3;1;5;0;0;5;2;1;5;2;
+  2;5;0;5;4;4;3;4;0;3;4;4;1;4;1;0;0;5;1;2;1;4;1;5;0;3;1;4;3;4;4;5;1;3;5;
+  2;3;5;0;0;3;3;2;1;3;5;0;4;5;3;4;5;3;0;0;1;5;1;2;5;1;0;3;2;5;3;4;5;3;0;
+  4;3;4;4;4;0;0;2;5;2;1;5;2;0;5;0;1;3;1;4;3;0;5;2;2;5;2;1;0;3;5;1;3;5;0;
+  0;0;2;3;1;2;3;5;0;5;4;4;5;3;4;5;3;0;1;3;2;2;3;5;1;3;5;1;3;5;0;0;0;2;5;
+  3;2;2;0;0;3;1;5;5;3;0;0;0;5;1;2;5;2;0;4;4;3;4;1;3;0;1;5;4;1;5;1;0;0;2;
+  5;4;1;4;4;3;0;4;3;4;4;3;0;0;5;2;3;5;2;1;0;0;2;1;3;1;4;0;0;0;4;1;3;1;2;
+  0;0;1;2;5;3;2;5;0;0;3;4;4;3;4;0;3;4;4;1;4;5;2;0;0;1;5;1;4;5;1;0;3;1;4;
+  3;4;4;0;2;5;2;1;5;0;0;0;3;5;5;1;3;0;0;2;2;3;5;2;3;0;0;5;3;1;5;3;1;5;3;
+  2;2;3;1;0;3;5;4;3;5;4;4;5;0;0;3;2;1;3;2;0;0;0;5;3;1;5;3;0;1;2;5;2;2;5;
+  0;3;4;1;3;1;0;5;0;2;5;1;2;5;2;0;0;4;4;4;3;4;0;3;5;4;3;5;2;3;0;1;5;2;1;
+  5;1;0;0;3;5;4;3;5;4;0;5;3;1;2;3;3;0;0;5;3;2;5;3;1;5;4;4;3;4;1;3;0;5;1;
+  4;1;2;1;5;0;0;1;4;1;4;4;3;0;4;3;4;4;5;0;5;2;2;5;1;2;5;0;0;5;1;3;1;4;5;
+  0;0;5;2;3;5;1;0;3;1;5;3;3;5;0;2;5;3;5;5;1;4;0;3;4;4;1;5;4;2;0;0;1;3;2;
+  5;3;1;5;3;1;5;3;4;4;0;2;2;2;1;2;0;5;0;3;1].
+Definition code (i : nat) := nth i table 0.
+Definition Deck := list nat.
+Definition Paint := nat -> nat.
+Definition allPaint (p : Paint -> Prop) := forall c, p c.
+Definition existsPaint (p : Paint -> Prop) := exists c, p c.
+Definition allDeck (p : Deck -> Prop) := forall s, p s.
+Definition allN (p : nat -> Prop) := forall n, p n.
+Definition given (p q : Prop) := p -> q.
+Definition both (p q : Prop) := p /\ q.
+Definition either (p q : Prop) := p \/ q.
+Definition deny (p : Prop) := ~p.
+Definition iffP (p q : Prop) := p <-> q.
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition different (a b : nat) := a <> b.
+Definition color (i : nat) := i < 6.
+Definition valid (i : nat) := 0 < i /\ i <= 545.
+Definition agrees (s : Deck) (c : Paint) := forall i, In i s -> c i = code i.
+Definition observe (s : Deck) (i : nat) := In i s /\ 0 < i /\ i <= 273 /\ i <> 182.
+Definition banned (s : Deck) (k : nat) :=
+  exists i j, observe s i /\ observe s j /\ code i = k /\ code j = k /\
+    (i + 182 = j \/ i + j = 182 \/ i + j = 364).
+Definition cost (s : Deck) := length s.
+Definition nine := [24;25;44;70;91;112;138;158;207].
+Definition legal (c : Paint) :=
+  forall x y, 0<x -> 0<y -> x+y<546 -> c x = c y -> c x <> c (x+y).
+Definition palette (c : Paint) := forall i, 0<i -> i<=545 -> c i < 6.
+Definition low (c : Paint) := forall i, 0<i -> i<=273 -> c i = code i.
+Definition mismatch (c : Paint) (i : nat) := 0<i /\ i<=272 /\ c i <> c (546-i).
+Definition oneBreak (c : Paint) := forall i j, mismatch c i -> mismatch c j -> i = j.
+Definition twoBreaks (c : Paint) := forall i j k,
+  mismatch c i -> mismatch c j -> mismatch c k -> i=j \/ i=k \/ j=k.

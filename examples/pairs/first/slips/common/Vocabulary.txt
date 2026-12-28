@@ -1,0 +1,67 @@
+[Lean]
+import Refund
+
+namespace TwoSlips
+
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def deny (p : Prop) := ¬ p
+def implies (a b : Prop) := a → b
+def iffP (a b : Prop) := a ↔ b
+def allN (p : Nat → Prop) := ∀ i, p i
+def allB (p : Bool → Prop) := ∀ b, p b
+def someN (p : Nat → Prop) := ∃ i, p i
+def someB (p : Bool → Prop) := ∃ b, p b
+def eqN (i j : Nat) := i = j
+def leN (i j : Nat) := i ≤ j
+def ltN (i j : Nat) := i < j
+def eqB (a b : Bool) := a = b
+def porch := false
+def dust := true
+def yes := true
+def choose (b : Bool) (i j : Nat) := if b then i else j
+def test (b : Bool) (p q : Prop) := if b then p else q
+def same (i j : Nat) := decide (i = j)
+def plus (i j : Nat) := i+j
+def times (i j : Nat) := i*j
+def sub (i j : Nat) := i-j
+def qr (n d : Nat) := ReviewerTwo.slip n d
+def refunded (n d : Nat) := qr n d = (0,n)
+def identical (n d e : Nat) := qr n d = qr n e
+
+def vec (a b c d e f g h i j : Nat) : Nat → Nat :=
+  fun k => [a,b,c,d,e,f,g,h,i,j][k]?.getD 0
+def sumTen (f : Nat → Nat) := ((List.range 10).map f).sum
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List PeanoNat.
+Import ListNotations.
+
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition deny (p : Prop) := ~ p.
+Definition implies (a b : Prop) := a -> b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition allN (p : nat -> Prop) := forall i, p i.
+Definition allB (p : bool -> Prop) := forall b, p b.
+Definition someN (p : nat -> Prop) := exists i, p i.
+Definition someB (p : bool -> Prop) := exists b, p b.
+Definition eqN (i j : nat) := i = j.
+Definition leN (i j : nat) := i <= j.
+Definition ltN (i j : nat) := i < j.
+Definition eqB (a b : bool) := a = b.
+Definition porch := false.
+Definition dust := true.
+Definition yes := true.
+Definition choose (b : bool) (i j : nat) := if b then i else j.
+Definition test (b : bool) (p q : Prop) := if b then p else q.
+Definition same := Nat.eqb.
+Definition plus := Nat.add.
+Definition times := Nat.mul.
+Definition sub := Nat.sub.
+Definition qr (n d : nat) := (n/d, n mod d).
+Definition refunded (n d : nat) := qr n d = (0,n).
+Definition identical (n d e : nat) := qr n d = qr n e.
+
+Definition vec (a b c d e f g h i j : nat) : nat -> nat :=
+  fun k => nth k [a;b;c;d;e;f;g;h;i;j] 0.
+Definition sumTen (f : nat -> nat) := fold_right Nat.add 0 (map f (seq 0 10)).

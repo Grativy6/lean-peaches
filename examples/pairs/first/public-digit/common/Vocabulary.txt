@@ -1,0 +1,86 @@
+[Lean]
+import SeparateCosts
+import TwoStarts
+import EdgeRule
+import LampClock
+import SevenTicks
+
+noncomputable section
+namespace FutureCost
+open Window.K Window.Warning Window.Cover Window.Samples
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1000000
+
+def allN (p : ℕ → Prop) := ∀ n,p n
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def deny (p : Prop) := ¬p
+def eqN (a b : ℕ) := a=b
+def leN (a b : ℕ) := a≤b
+def ltN (a b : ℕ) := a<b
+def inc (a : ℕ) := a+1
+def addN (a b : ℕ) := a+b
+def subN (a b : ℕ) := a-b
+def timesN (a b : ℕ) := a*b
+def cap (b : ℕ) := 2^b
+def ends (j y : ℕ) := 2^j ∣ y
+def futures (k b d y : ℕ) := (PriceKit.possible k b d y).card
+def privateCost := PriceKit.cost
+def lampCost := PriceKit.glow
+def sameWidth := Window.Cover.Given
+def splits := TwoStarts.splits
+def mixed := TwoStarts.singles.card
+def locked (y : ℕ) := (TwoStarts.doubles y).card
+def block (m : ℕ) := 2^(m+1)
+def digit := FlipDigits.digit
+def border := EdgeRule.border
+def atOrder := EdgeRule.level
+def onBranch (k m a n b y : ℕ) := Window.Census.count k (m+1) a n b y
+def accepts := Window.Census.yes
+def missing (k m a n t : ℕ) :=
+  ¬ ways (n+EdgeRule.gap m a*t) k ≡ EdgeRule.missing k a n [MOD 2^(border a+2)]
+def numberWindow := SevenTicks.solves
+def lightWindow := LampClock.tells
+def flash := LampClock.flash
+def within (n q : ℕ) := n%q
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia.
+Require BranchCount PriceKit Roster TwoStarts SeparateCosts NextSlope Forever EdgeRule
+  TwinLag TriggerDigits PublicCounter AddressSum OddSpacing LampClock ShortLamp SevenTicks.
+
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition given (p q:Prop) := p -> q.
+Definition deny (p:Prop) := ~p.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition inc := S.
+Definition addN (a b:nat) := a+b.
+Definition subN (a b:nat) := a-b.
+Definition timesN (a b:nat) := a*b.
+Definition cap := PublicCounter.pow.
+Definition ends j y := Nat.divide (cap j) y.
+Definition futures := Roster.size.
+Definition privateCost := PriceKit.cost.
+Definition lampCost := PriceKit.glow.
+Definition sameWidth k b y := PriceKit.cost k b b y.
+Definition splits := TwoStarts.splits.
+Definition mixed := Roster.splitCount 14 11.
+Definition locked := Roster.locked 14 11.
+Definition block := TwinLag.block.
+Definition digit := TriggerDigits.digit.
+Definition border := EdgeRule.border.
+Definition atOrder k m a n v := AddressSum.order v (NextSlope.slope k m a n).
+Definition onBranch k m a n b y := AddressSum.count k m a n b (Z.of_nat y).
+Definition accepts k d y n := AddressSum.matches k d (Z.of_nat y) n.
+Definition missing k m a n t :=
+  AddressSum.matches k (border a+2) (EdgeRule.missing k a n) (n+TwinLag.stride m a*t)=0.
+Definition numberWindow := SevenTicks.solves.
+Definition lightWindow := ShortLamp.tells.
+Definition flash := LampClock.flash.
+Definition within (n q:nat) := n mod q.

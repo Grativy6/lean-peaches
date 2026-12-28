@@ -1,0 +1,23 @@
+@@ Centered
+fun q m a x => both (eqB q lit) (someN (fun j =>
+  both (eqN a (successor (addN j j))) (eqN x (times m (times (successor j) (successor j))))))
+@@ Doubled
+fun v => someN (fun k => eqN v (addN k k))
+@@ Alone
+fun q m r x => someN (fun a => someRow (fun s =>
+  both (sameBag r (push a s)) (both (Centered q m a x) (eqN (hits (Sheet q m s) x) zero))))
+@@ ReflectionLaw
+allB (fun q => allN (fun m => allN (fun a => allN (fun x => implies (SoundPart q m a)
+  (either (Doubled (hits (Strip q m a) x)) (Centered q m a x))))))
+@@ PairPriceLaw
+allN (fun m => allRows (fun r => allN (fun x => implies (RangeOK off m r) (Doubled (hits (Sheet off m r) x)))))
+@@ CenterLaw
+allB (fun q => allN (fun m => allN (fun a => allN (fun x => implies (ltN zero m) (implies (SoundPart q m a)
+  (iffP (eqN (hits (Strip q m a) x) one) (Centered q m a x)))))))
+@@ AloneLaw
+allB (fun q => allN (fun m => allRows (fun r => allN (fun x => implies (RangeOK q m r)
+  (iffP (eqN (hits (Sheet q m r) x) one) (Alone q m r x))))))
+@@ CaseLaw
+both (eqN (hits (Sheet off (timesAll (push two (push four blank)))
+    (push two (push four blank))) four) four)
+  (eqN (hits (Sheet lit one (push two (push two (push three blank)))) four) one)

@@ -1,0 +1,66 @@
+[Lean]
+import BreakIt
+import PrimeRhythm
+
+namespace ThirdRow
+open SixBeats PrimeRhythm
+
+def allN (p : Nat → Prop) := ∀ n, p n
+def someN (p : Nat → Prop) := ∃ n, p n
+def allFlag (q : (Nat → Prop) → Prop) := ∀ f, q f
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def deny (p : Prop) := ¬p
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def ltN (a b : Nat) := a < b
+def divides (a b : Nat) := a ∣ b
+def square (a : Nat) := a*a
+def indivisible := BreakIt.Prime
+def heardOn (a : Nat) := SixBeats.prime a = true
+def lightPair := PrimeRhythm.light
+def rankAt := SixBeats.count
+def onThird (a : Nat) := PrimeRhythm.third a = true
+def repeats (s w : Nat) (f : Nat → Prop) :=
+  (∃ x, s ≤ x ∧ x < s+w ∧ f x) ∧
+  ∀ x, s ≤ x → x < s+2*w → (f (x+w) ↔ f x)
+def band (x : Nat) := 2 + (x-5)/6
+[Rocq]
+From Stdlib Require Import Arith PeanoNat List Bool Lia Wf_nat.
+Import ListNotations.
+
+Definition allN (p : nat -> Prop) := forall n, p n.
+Definition someN (p : nat -> Prop) := exists n, p n.
+Definition allFlag (q : (nat -> Prop) -> Prop) := forall f, q f.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition deny (p : Prop) := ~p.
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition ltN (a b : nat) := a < b.
+Definition divides := Nat.divide.
+Definition square (a : nat) := a*a.
+Definition indivisible n := 2<=n /\ forall a b, n=a*b -> a=1 \/ b=1.
+Definition prime n :=
+  (2 <=? n) && forallb (fun d => (d <? 2) || negb (n mod d =? 0)) (seq 0 n).
+Definition heardOn a := prime a = true.
+Fixpoint tally (f:nat -> bool) n :=
+  match n with 0 => 0 | S k => tally f k + if f k then 1 else 0 end.
+Definition high f x := prime (tally f (S x)).
+Definition rankAt x := tally prime (S x).
+Definition onThird x := prime (rankAt (rankAt x)) = true.
+Definition hits f s w := tally f (s+w) - tally f s.
+Definition triple (f:nat -> bool) s w :=
+  forall x, s<=x -> x<s+2*w -> f (x+w) = f x.
+Definition heard (f:nat -> bool) s w := exists x, s<=x /\ x<s+w /\ f x=true.
+Definition lightPair s w :=
+  triple prime s w /\ triple (high prime) s w /\
+  heard prime s w /\ heard (high prime) s w /\ hits prime s w<6.
+Definition repeats s w (f:nat -> Prop) :=
+  (exists x, s<=x /\ x<s+w /\ f x) /\
+  forall x, s<=x -> x<s+2*w -> (f (x+w) <-> f x).
+Definition band (x : nat) := 2 + (x-5)/6.

@@ -1,0 +1,133 @@
+{
+  "module": "NextFlip",
+  "expected": {
+    "lean": 15,
+    "rocq": 14
+  },
+  "bridges": {
+    "precision_law": [
+      "Window.Samples.exact_precision"
+    ],
+    "odd_law": [
+      "ShiftError.exact_odd"
+    ],
+    "straight_law": [
+      "Window.Samples.straight"
+    ],
+    "repair_law": [
+      "ShiftError.odd_stride"
+    ],
+    "digits_law": [
+      "FlipDigits.flips"
+    ],
+    "power_law": [
+      "NextFlip.digits_law"
+    ],
+    "window_law": [
+      "ShiftError.exact_window"
+    ],
+    "round_law": [
+      "NextStart.least"
+    ],
+    "first_law": [
+      "NextStart.earliest"
+    ],
+    "read_count": [
+      "Window.Warning.along_exact"
+    ],
+    "pair_law": [
+      "NextFlip.read_count"
+    ],
+    "delay_law": [
+      "NextFlip.read_count"
+    ]
+  },
+  "controls": [
+    [
+      "Give the line one unsupported bit",
+      "uniform k (gap m a) b s) (leN b (widthAt a))",
+      "uniform k (gap m a) b s) (leN b (addN (widthAt a) 1))"
+    ],
+    [
+      "Miss the third sample",
+      "leN 2 (phase t)",
+      "leN 3 (phase t)"
+    ],
+    [
+      "Move the mask one starting row",
+      "subN (addN n (pow m)) 1",
+      "subN (addN n (pow m)) 0"
+    ],
+    [
+      "Shorten the sharp waiting window",
+      "leN (subN k (block m)) w",
+      "leN (subN k (block m)) (addN w 1)"
+    ],
+    [
+      "Stop one row before the first failure",
+      "waitFor 2 14 21) 6",
+      "waitFor 2 14 21) 5"
+    ],
+    [
+      "Copy the forecast into the ninth actual bit",
+      "9 495 239",
+      "9 495 495"
+    ],
+    [
+      "Repeat a flip after four steps",
+      "4 9 508 508",
+      "4 9 508 252"
+    ]
+  ],
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "deepStack": true,
+  "rocqBytecode": true,
+  "lean": [
+    "Capacity",
+    "KSwaps",
+    "Seven",
+    "Warnings",
+    "FiveSwaps",
+    "SevenSwaps",
+    "OddLimit",
+    "NineSwaps",
+    "OddMultiple",
+    "OddRows",
+    "Pulse",
+    "Column",
+    "Period",
+    "Inverse",
+    "Resume",
+    "Handoff",
+    "Gap",
+    "PascalError",
+    "Curvature",
+    "TwoReadings",
+    "ShiftError",
+    "FlipDigits",
+    "NextStart"
+  ],
+  "rocq": [
+    "DeeperRows",
+    "VoteOverlap",
+    "FlatRoster",
+    "OddArithmetic",
+    "InverseOdd",
+    "OddProducts",
+    "RowScale",
+    "LastCrate",
+    "PublicCounter",
+    "ShiftedRow",
+    "TwinLag",
+    "OddSpacing",
+    "WorstStart",
+    "TriggerDigits",
+    "FirstTrigger",
+    "ReadTable"
+  ],
+  "inventory": {
+    "pins.json": "cfd7f1e2fe79b2a5cc671d5faa50f5a497bef530983caf369297c125a4e83932",
+    "common/Vocabulary.txt": "01e91898471818aca15740bedb5958933a47d73f5326fcdf09f3140d69c0cd50",
+    "common/NextFlip.terms": "7c9c9c0e4c51ad193b81f8a2e173df4aedbc01ed4e450d46809663ce6572ea91"
+  }
+}

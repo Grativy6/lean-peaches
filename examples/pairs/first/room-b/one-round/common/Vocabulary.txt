@@ -1,0 +1,40 @@
+[Lean]
+import Flexible
+open DrawBatches
+
+namespace LostRound
+
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def beforeN (a : Nat) := a-1
+def search (n r t : Nat) := Flexible n r t (fun p => p ≤ n)
+def pow2 (k : Nat) := 2^k
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia PeanoNat.
+Import ListNotations.
+
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition beforeN (a : nat) := Nat.pred a.
+Definition output (ds:list nat) p := map (fun d=>d <? p) ds.
+Fixpoint flexible (n r t:nat) (live:nat->Prop) : Prop :=
+ match r with
+ | 0 => forall p q, live p -> live q -> p=q
+ | S k => exists ds:list nat, length ds<=t /\ (forall d, In d ds -> d<n) /\
+           forall p, live p -> flexible n k (t-length ds)
+                         (fun q=>live q /\ output ds q=output ds p)
+ end.
+Definition search n r t := flexible n r t (fun p=>p<=n).
+Definition pow2 (k:nat) := 2^k.

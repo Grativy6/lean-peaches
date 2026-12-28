@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which eight? · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.44fr) minmax(356px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+
+
+.board,.panel{gap:16px;justify-content:space-between;min-width:0;padding:21px 24px}
+#tracks{width:100%;height:124px;display:block;border-radius:8px}.board .minor{color:#bddbd3}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.stamps button{padding:8px 0;border:1px solid #64848b;background:#1a3941;color:#b4cdcf;font:600 15px/1.4 var(--ui)}
+.stamps button span{font:13px/1.35 Consolas,monospace;display:block}.stamps button:hover{border-color:white}
+.stamps button[aria-pressed=true]{background:#88e5d0;border-color:#88e5d0;color:#102f30}.stamps .y[aria-pressed=true]{background:#ffd47f;border-color:#ffd47f}
+.panel h2{margin:8px 0;color:var(--pine)}.panel p{max-width:46ch}.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+figcaption{color:#abc8ca;font-size:14px}.meter{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-around}
+.meter b{display:block;font:33px/1.2 var(--serif)}#lost{font-size:15px;margin-top:5px}#lost b{color:var(--pine)}
+#bloom{width:121px;height:94px;flex-shrink:0;border-radius:11px;background:#112b36}
+.under{display:flex;gap:19px;align-items:center;padding:20px 0 9px}.under p{max-width:81ch;margin-top:6px}.under h3{font-size:27px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-size:16px;padding:6px 0}
+details p{max-width:81ch;margin:9px 0}footer{padding:15px 0 26px;font-size:14px}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(306px,1fr)}.panel,.board{padding:16px}}
+@media(max-width:745px){.grid{grid-template-columns:1fr}.mast{gap:3px;min-height:62px}.mark{font-size:13px}.head h1{font-size:41px}.head{padding:15px 0}.head p{font-size:15px}.board,.panel{gap:12px;padding:14px}.under{align-items:flex-start;gap:10px}.under p{font-size:14px}#bloom{width:80px;height:80px}.under h3{font-size:22px}.stamps{gap:4px}.stamps button{font-size:14px}.stamps button span{font-size:11px}#tracks{height:107px}.panel h2{font-size:25px}}
+@media(max-width:370px){.stamps{grid-template-columns:repeat(3,1fr)}.under{flex-direction:column}}
+@media print{@page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:13px;background:white}main,footer,.mast{width:100%}.mast{gap:8px;min-height:39px;justify-content:start}.mast small{font-size:9px}.head h1{font-size:34px}.head p{font-size:14px}.head{padding:14px 0}.grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.board,.panel{padding:14px;gap:12px}.stamps{gap:6px}.stamps button{font-size:13px}.stamps button span{font-size:11px}footer,.set{display:none}.panel h2{font-size:25px}.under{padding:13px 0}.under h3{font-size:22px}.under p,details p{max-width:100%}summary{font-size:14px}details{padding:3px 0}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 89 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>Which <i>eight?</i></h1>
+<p>The bend crosses fifteen rounding thresholds as the display counts in tenths. Keep the exact time of each selected crossing. How many can you throw away and still recover the motion?</p></div></section>
+<section class="grid"><div class="board">
+<div class="row"><small>Crossing times</small><span id="tot"></span></div>
+<canvas id="tracks" role="img" aria-label="Tracks of x and y readings across the sweep. Filled marks are kept."></canvas>
+<div class="stamps" id="chips" role="group" aria-label="Toggle individual crossings in time order"></div>
+<p class="minor" id="detail"></p>
+</div><div class="panel">
+<div aria-live="polite"><small>Can another clock fit?</small><h2 id="verdict"></h2><p id="why"></p></div>
+<div class="meter"><div><small>x kept</small><b id="x"></b></div><div><small>y kept</small><b id="y"></b></div><div><small>Useful eights</small><b id="ways"></b></div></div>
+<div><small>One more loss</small><p id="lost"></p></div>
+<div class="set"><small>Try a selection</small><div class="presets">
+<button id="even">4 x + 4 y</button><button id="one">5 x + 3 y</button><button id="trap">11 x + 2 y</button><button id="spare">5 x + 4 y</button><button id="all">Keep all</button><button id="clear">Clear</button></div></div></div></section>
+<div class="under"><canvas id="bloom" aria-label="Two arms meeting at the moving tip"></canvas><div><h3>Eight, with three on each side</h3>
+<p>Each coordinate is a quadratic divided by the same positive quadratic in sweep time. For this bend, eight exact scalar readings are enough if each axis contributes at least three. Out of 6,435 sets of eight, exactly 2,178 qualify.</p></div></div>
+<details><summary>What does a tile promise?</summary><p>An x tile records one exact value of x at one exact time. Its event is a crossing between two adjacent rounded displays. The tile shows the approximate percentage of the sweep. Calculations assume the full time and the correct axis and threshold, with no information about discarded events.</p></details>
+<details><summary>Why can thirteen readings still fail?</summary><p>With only two y times you can add a nonzero quadratic vanishing at both times to the y numerator. Every x value stays put. All twelve digits of a printed timestamp would still carry less information than the exact instant used here.</p></details>
+<details><summary>What makes four plus four work?</summary><p>Compare the motions by cross multiplication. Each difference has four known zeros. The old denominator has two roots outside the sweep. There the signs of the two numerators rule out two nonzero differences at once. The proof uses polynomial values at those roots, so no division by zero is needed.</p></details>
+</main><footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/RealLean.txt">Lean</a> · <a href="results/RealRocq.txt">Rocq</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('bloom'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+const pink='#ffabcf',gold='#ffcf67',blue='#78d9ed',paper='#fffeee',ink='#112b36';
+const pivots=[[-189.5,154],[437,-539]];
+const rx=542304780/2918329,ry=-163709175/2918329,di=2918329,lv=534938164808790960;
+const weight=497/1396,peakAt=Math.sqrt(662236909040)/(Math.sqrt(662236909040)+Math.sqrt(661926281058));
+const norm=Math.hypot(74065550719,181074119525);
+
+const calc=r=>{
+ const w=1-weight*r,xa=641-w,ya=148+w,xb=396-w,yb=438+w;
+ const L=308*xa-379*ya,R=874*yb+1078*xb,N=xa*yb+ya*xb;
+ const c=[(xb*L+xa*R)/(2*N),(yb*L-ya*R)/(2*N)];
+ const sag=333987753288*497*weight*r*(1-r)/(2*N*norm);
+ return {r,w,c,sag,clearance:r*weight/2,angle:180-180*Math.atan2(N,xa*xb-ya*yb)/pi,
+   ends:[[-536,(L/2+536*ya)/xa],[212,(-R/2+212*yb)/xb]]};
+};
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c=paper,align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+function flower(r){
+ const [k,w,h]=setup(canvas,ink),s=Math.min(w/3.33,h/2.69);
+ const pt=([x,y])=>[w/2+x*s/1000,h/2+y*s/1000];
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(s,s);petals(.3);disk(.3);
+ for(const [i,g] of [field.left,field.right].entries())for(const f of g)if(!field.removed[i].has(f[3]))floret(f,i);
+ outline(.3);ctx.fillStyle='rgba(7,26,32,.5)';ctx.fill();ctx.restore();
+ const m=calc(r),c=pt(m.c);
+ for(const [j,a] of m.ends.entries()){
+   const col=j?blue:gold;path(k,[pt(a),c],ink,3);path(k,[pt(a),c],col,1.5);
+   for(let id of j?[56,54,61]:[11,2,22,57])diskDot(k,pt(gaps[id]),Math.max(1.4,s*.023),col,ink,1.3)
+ }
+ diskDot(k,c,5,'#fff1',paper,1);diskDot(k,c,2.2,paper,ink);
+}
+
+const events=[{"t":"10541865508778588914","axis":"x","index":8440},{"t":"101147140894093374926","axis":"x","index":8441},{"t":"156350375108975107344","axis":"y","index":-866},{"t":"191732889529595893081","axis":"x","index":8442},{"t":"282299118225196235908","axis":"x","index":8443},{"t":"372845833787310581345","axis":"x","index":8444},{"t":"377639585578098617706","axis":"y","index":-865},{"t":"463373043018863692022","axis":"x","index":8445},{"t":"553880752719291412153","axis":"x","index":8446},{"t":"598916371741524857147","axis":"y","index":-864},{"t":"644368969684543162069","axis":"x","index":8447},{"t":"734837700707084430371","axis":"x","index":8448},{"t":"820180683318233066851","axis":"y","index":-863},{"t":"825286952575899263714","axis":"x","index":8449},{"t":"915716732076492754240","axis":"x","index":8450}];
+const key=s=>s.axis==='x'?'X':'Y',pct=s=>(Number(s.t)/1e19).toFixed(2)+'%';
+let mask=0,last=0;const el=[];
+for(const [i,o]of events.entries()){
+ const b=document.createElement('button');b.className=o.axis;b.id='e'+i;
+ b.innerHTML=key(o)+(events.slice(0,i).filter(a=>a.axis===o.axis).length+1)+'<span>'+pct(o)+'</span>';
+ b.setAttribute('aria-label',key(o)+' '+((2*o.index+1)/20).toFixed(2)+' at '+pct(o));
+ b.onclick=()=>{mask^=1<<i;last=i;update()};
+ $('chips').appendChild(b);el.push(b)
+}
+function count(m){
+ let x=0,y=0;
+ for(let i=0;i<15;i++)if(m>>i&1){if(events[i].axis==='x')x++;else y++}
+ const choose=(n,t)=>{if(n<t)return 0;let c=1;for(let j=1;j<=t;j++)c=c*(n+1-j)/j;return c};
+ let ways=0;for(let j=3;j<=5;j++)ways+=choose(x,j)*choose(y,8-j);
+ return {x,y,ways}
+}
+function drawn(){
+ const [k,w,h]=setup($('tracks'),'#0d222b'),a=29,b=w-17,px=t=>a+t*(b-a);
+ for(let j=0;j<=4;j++){
+   const x=px(j/4);
+   path(k,[[x,8],[x,h-28]],'#32535d',1,[2,4]);label(k,(j*25)+'%',x,h-10,'#bececd','center',11)
+ }
+ for(const [axis,y,col] of [['x',h*.24,'#88e5d0'],['y',h*.61,'#ffd47f']]){
+   path(k,[[a,y],[b,y]],'#62848a',1);label(k,axis,9,y+4,col,'left',16);
+   events.forEach((e,i)=>{if(e.axis!==axis)return;const v=[px(Number(e.t)/1e21),y];
+     if(last===i)diskDot(k,v,10,'#0d222b',paper,1);
+     diskDot(k,v,6,(mask>>i&1)?col:'#0d222b',col,1.45)
+   })
+ }
+ flower(Number(events[last].t)/1e21)
+}
+function update(){
+ let {x,y,ways}=count(mask),o=events[last],n=x+y;
+ $('x').textContent=x;$('y').textContent=y;$('tot').textContent=n+' / 15 kept';
+ $('ways').textContent=ways.toLocaleString('en-US');
+ $('verdict').textContent=ways?'Only this motion fits.':'Another motion fits.';
+ $('verdict').style.color=ways?'var(--pine)':'var(--rust)';
+ $('why').textContent=ways?'Every clock in the stated class that matches this selection agrees throughout the sweep.':(x<3||y<3?'Too few '+(x<3&&y<3?'x and y':x<3?'x':'y')+' readings. A different numerator can agree at every retained time.':'You need at least eight readings in total. A change to the coefficients can still pass.');
+ let lost=0;for(let i=0;i<15;i++)if((mask>>i&1)&&!count(mask^(1<<i)).ways)lost++;
+ $('lost').textContent=!ways?'The record is already ambiguous.':lost===0?'Even if you drop any one tile, the motion stays fixed.':lost===n?'Every tile is essential. Remove any one to reopen the question.':lost+' of the '+n+' tiles are essential. Try dropping one from the shorter row.';
+ $('detail').textContent=(mask>>last&1?'Kept':'Omitted')+' · '+o.axis+' = '+((2*o.index+1)/20).toFixed(2)+' at about '+pct(o)+' of the sweep.';
+ el.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(mask>>i&1))));
+ drawn()
+}
+function select(a,b){
+ mask=0;last=0;
+ events.forEach((o,i)=>{if(o.axis==='x'?a-->0:b-->0){mask|=1<<i;last=i}});update()
+}
+for(const [id,a,b] of [['even',4,4],['one',5,3],['trap',11,2],['spare',5,4],['all',11,4],['clear',0,0]])$(id).onclick=()=>select(a,b);
+window.addEventListener('resize',drawn);select(4,4);
+</script></body></html>

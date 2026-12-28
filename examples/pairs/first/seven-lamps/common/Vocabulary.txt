@@ -1,0 +1,155 @@
+[Lean]
+import ElevenSwaps
+import ThirteenSwaps
+
+/-! Compare only the stated divisor candidates. Overflow at an allowed
+row must pay for an additional report bit. Indices start at zero. -/
+namespace SevenLamps
+open Window.K Window.Warning
+set_option maxRecDepth 16384
+set_option maxHeartbeats 15000000
+set_option Elab.async false
+
+abbrev Panel := List Nat
+def bound (k : Nat) := if k=11 then 332640 else 360360
+def target (k : Nat) := 2*k+1
+def allowed (k : Nat) := k=11 ∨ k=13
+def candidate (k n : Nat) := target k ≤ n ∧ n+1 ∣ bound k
+def sample (k n : Nat) := (along n k).2
+def lamps (k n : Nat) := (List.range 18).filter (sample k n).testBit
+def sees (xs ys : Panel) := ∃ i ∈ xs, i ∈ ys
+def valid (p : Panel) := ∀ i ∈ p, i < 18
+def works (p : Panel) := valid p ∧ ∀ k n, allowed k → candidate k n →
+  (¬sees p (lamps k n) ↔ Extra n k)
+def rows (k : Nat) :=
+  (List.range 601).flatMap fun d =>
+    if 0 < d ∧ d ∣ bound k ∧ d ≤ bound k / d then
+      [d,bound k / d].filter (fun x => decide (target k < x))
+    else []
+def roster (k total : Nat) :=
+  (rows k).length=total ∧ (rows k).Nodup ∧ ∀ n, candidate k n ↔ n+1 ∈ rows k
+def identifies := Identifies
+def shared (b : Nat) :=
+  ∀ k n, allowed k → candidate k n →
+    (sample k n % 2^b = 2^22 % 2^b ∨ sample k n % 2^b = 2^26 % 2^b) → n = target k
+def allN (p : Nat → Prop) := ∀ n, p n
+def allPanels (p : Panel → Prop) := ∀ x, p x
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def eqN (n m : Nat) := n=m
+def leN (n m : Nat) := n≤m
+def widthCost (n k : Nat) := Extra n k
+def full (n k : Nat) := k<n ∧ ∃ b, ways n k = 2^b
+def panel := [3,5,8,9,11,13,17]
+def lengthP (p : Panel) := p.length
+def subsetP (p q : Panel) := p ⊆ q
+def shortlist : List (Nat × Nat) := [
+  (11,4619),(11,791),(13,461),(13,359),(11,10079),(11,3695),(13,2573),(11,87),
+  (11,263),(13,1539),(13,923),(13,71),(13,615),(13,5004),(11,12319),(13,29),
+  (11,659),(11,6929),(13,2001),(13,285),(11,1583),(13,139),(11,188),(13,89)]
+
+def readAt (k n i : Nat) := (sample k n).testBit i
+def label (k n : Nat) := if n=target k then k else 0
+def fits23 (p : Panel) := ∀ i ∈ p, i < 23
+def resolves (p : Panel) := fits23 p ∧
+  ∀ k n j, allowed k → candidate k n → allowed j →
+    (∀ i ∈ p, readAt k n i = readAt j (target j) i) → k=j ∧ n=target k
+def eight := 22 :: panel
+
+inductive Tree
+  | leaf (answer : Nat)
+  | ask (i : Nat) (low high : Tree)
+open Tree
+def legal : Tree → Prop
+  | leaf _ => True
+  | ask i l r => i < 23 ∧ legal l ∧ legal r
+def depth : Tree → Nat
+  | leaf _ => 0
+  | ask _ l r => max (depth l) (depth r) + 1
+def eval : Tree → (Nat → Bool) → Nat
+  | leaf z, _ => z
+  | ask i l r, f => if f i then eval r f else eval l f
+def solves (t : Tree) := legal t ∧
+  ∀ k n, allowed k → candidate k n → eval t (readAt k n) = label k n
+def path : Panel → Nat → Tree
+  | [],k => leaf k
+  | i::is,k => ask i (path is k) (leaf 0)
+def smart := ask 22 (path [12,13,15,19,20] 13) (path [12,18,19,20,21] 11)
+def allTrees (p : Tree → Prop) := ∀ t, p t
+def falseAlarm (k n : Nat) :=
+  ¬candidate k n ∧ ¬widthCost n k ∧ ¬sees panel (lamps k n)
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia List Bool ZArith.
+Require RowScale OddArithmetic ShortPrice.
+Require Import CheckPascal PolynomialRows CertifiedRows ProofRows5.
+Import ListNotations.
+Open Scope nat_scope.
+
+Definition Panel := list nat.
+Definition bound (k:nat) : Z := if Nat.eqb k 11 then 332640%Z else 360360%Z.
+Definition target (k:nat) := 2*k+1.
+Definition allowed (k:nat) := k=11 \/ k=13.
+Definition candidate (k n:nat) := target k <= n /\ (Z.of_nat n + 1 | bound k)%Z.
+Definition amount (k:nat) (n:Z) := (poly k n / fact k)%Z.
+Definition sample (k n:nat) := amount k (Z.of_nat n).
+Definition lampList (k:nat) (n:Z) :=
+  filter (fun i=>Z.testbit (amount k n) (Z.of_nat i)) (seq 0 18).
+Definition lamps k n := lampList k (Z.of_nat n).
+Definition sees (xs ys:Panel) := exists i, In i xs /\ In i ys.
+Definition valid (p:Panel) := forall i, In i p -> i<18.
+Definition widthCost n k :=
+  Nat.log2_up (RowScale.ways n k + (if Nat.ltb k n then 1 else 0)) =
+  S (Nat.log2_up (RowScale.ways n k)).
+Definition full := RowScale.hit.
+Definition works (p:Panel) := valid p /\ forall k n, allowed k -> candidate k n ->
+  (~sees p (lamps k n) <-> widthCost n k).
+Definition rows (k:nat) := flat_map (fun a =>
+  let d:=Z.of_nat a in let m:=bound k in
+  if (0 <? d)%Z && (m mod d =? 0)%Z && (d <=? m/d)%Z then
+    filter (fun x => (Z.of_nat (target k) <? x)%Z) [d;(m/d)%Z]
+  else []) (seq 0 601).
+Definition roster (k total:nat) :=
+  length (rows k)=total /\ NoDup (rows k) /\
+  forall n, candidate k n <-> In (Z.of_nat n+1)%Z (rows k).
+Definition identifies (b:nat) := forall n, candidate 13 n ->
+  (sample 13 n mod bits b = bits 26 mod bits b)%Z -> n=27.
+Definition shared (b:nat) := forall k n, allowed k -> candidate k n ->
+  (sample k n mod bits b = bits 22 mod bits b \/
+   sample k n mod bits b = bits 26 mod bits b)%Z -> n=target k.
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition allPanels (p:Panel->Prop) := forall x,p x.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition given (p q:Prop) := p -> q.
+Definition eqN (n m:nat) := n=m.
+Definition leN (n m:nat) := n<=m.
+Definition panel : Panel := [3;5;8;9;11;13;17].
+Definition lengthP (p:Panel) := length p.
+Definition subsetP (p q:Panel) := incl p q.
+Definition shortlist : list (nat * Z) := [
+  (11,4619%Z);(11,791%Z);(13,461%Z);(13,359%Z);(11,10079%Z);(11,3695%Z);(13,2573%Z);(11,87%Z);
+  (11,263%Z);(13,1539%Z);(13,923%Z);(13,71%Z);(13,615%Z);(13,5004%Z);(11,12319%Z);(13,29%Z);
+  (11,659%Z);(11,6929%Z);(13,2001%Z);(13,285%Z);(11,1583%Z);(13,139%Z);(11,188%Z);(13,89%Z)].
+
+Definition readAt (k n i:nat) := Z.testbit (sample k n) (Z.of_nat i).
+Definition label k n := if Nat.eqb n (target k) then k else 0.
+Definition fits23 (p:Panel) := forall i, In i p -> i<23.
+Definition resolves (p:Panel) := fits23 p /\
+  forall k n j, allowed k -> candidate k n -> allowed j ->
+    (forall i, In i p -> readAt k n i = readAt j (target j) i) -> k=j /\ n=target k.
+Definition eight := 22 :: panel.
+
+Inductive Tree := leaf (answer:nat) | ask (i:nat) (low high:Tree).
+Fixpoint legal t := match t with leaf _ => True | ask i l r => i<23 /\ legal l /\ legal r end.
+Fixpoint depth t := match t with leaf _=>0 | ask _ l r=>S (Nat.max (depth l) (depth r)) end.
+Fixpoint eval (t:Tree) (f:nat->bool) :=
+  match t with leaf z=>z | ask i l r=>if f i then eval r f else eval l f end.
+Definition solves t := legal t /\
+  forall k n, allowed k -> candidate k n -> eval t (readAt k n)=label k n.
+Fixpoint path (p:Panel) (k:nat) :=
+  match p with []=>leaf k | i::is'=>ask i (path is' k) (leaf 0) end.
+Definition smart := ask 22 (path [12;13;15;19;20] 13) (path [12;18;19;20;21] 11).
+Definition allTrees (p:Tree->Prop) := forall t,p t.
+Definition falseAlarm (k n:nat) :=
+  ~candidate k n /\ ~widthCost n k /\ ~sees panel (lamps k n).

@@ -1,0 +1,88 @@
+@@ Sub
+fun t a b => allN (fun x => implies (ltN x t)
+  (implies (eqB (a x) lit) (eqB (b x) lit)))
+@@ Support
+fun d i x => notB (d i x)
+@@ HitList
+fun t m d a => someN (fun i => both (ltN i m) (Sub t a (Support d i)))
+@@ Sole
+fun t m d i a => both (Sub t a (Support d i))
+  (allN (fun j => implies (ltN j m) (implies (Sub t a (Support d j)) (eqN i j))))
+@@ Irreducible
+fun t k m d => allN (fun i => implies (ltN i m)
+  (someRead (fun a => both (leN (size t a) k) (Sole t m d i a))))
+@@ Same
+fun t k m d n e => eachMark (fun a => implies (leN (size t a) k)
+  (iffP (HitList t m d a) (HitList t n e a)))
+@@ Trim
+fun t k e j b x => andB (card t k b x) (Support e j x)
+@@ Ticket
+fun t k m d n e i z => someN (fun j => someN (fun b =>
+  both (ltN j n) (both (ltN b (Ways t k))
+    (both (eqN z (addN (times j (Ways t k)) b)) (Sole t m d i (Trim t k e j b))))))
+@@ Specialists
+fun t k i x => notB (card t k i x)
+@@ Generalist
+fun _ _ => off
+@@ Factor
+fun t k b => allN (fun m => allMenu (fun d => allN (fun n => allMenu (fun e =>
+  implies (Irreducible t k m d) (implies (Same t k m d n e) (leN m (times n b)))))))
+@@ Others
+fun t m d i a => someN (fun j => both (ltN j m)
+  (both (neN j i) (Sub t a (Support d j))))
+@@ EdgeLaw
+both (allN (fun t => eqN (Ways t zero) one))
+  (allN (fun t => allN (fun k => implies (leN t k) (eqN (Ways t k) one))))
+@@ PascalLaw
+allN (fun t => allN (fun k => implies (ltN k t)
+  (eqN (Ways (successor t) (successor k)) (addN (Ways t (successor k)) (Ways t k)))))
+@@ SizeLaw
+allN (fun t => allN (fun k => allN (fun b => implies (ltN b (Ways t k))
+  (eqN (size t (card t k b)) (least t k)))))
+@@ SpreadLaw
+allN (fun t => allN (fun k => eachMark (fun a => implies (leN (size t a) k)
+  (someN (fun b => both (ltN b (Ways t k)) (Sub t a (card t k b)))))))
+@@ DistinctLaw
+allN (fun t => allN (fun k => allN (fun b => allN (fun c =>
+  implies (ltN b (Ways t k)) (implies (ltN c (Ways t k))
+    (implies (Sub t (card t k b) (card t k c)) (eqN b c)))))))
+@@ AssignLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allN (fun n => allMenu (fun e =>
+  implies (Irreducible t k m d) (implies (Same t k m d n e)
+    (allN (fun i => implies (ltN i m) (someN (fun z =>
+      both (ltN z (times n (Ways t k))) (Ticket t k m d n e i z))))))))))))
+@@ UniqueLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allN (fun n => allMenu (fun e =>
+  allN (fun i => allN (fun j => allN (fun z =>
+    implies (ltN j m) (implies (Ticket t k m d n e i z)
+      (implies (Ticket t k m d n e j z) (eqN i j))))))))))))
+@@ BoundLaw
+allN (fun t => allN (fun k => Factor t k (Ways t k)))
+@@ SharpLaw
+allN (fun t => allN (fun k =>
+  both (Irreducible t k (Ways t k) (Specialists t k))
+    (Same t k (Ways t k) (Specialists t k) one Generalist)))
+@@ ExactLaw
+allN (fun t => allN (fun k => allN (fun b =>
+  iffP (Factor t k b) (leN (Ways t k) b))))
+@@ FullLaw
+allN (fun t => allN (fun k =>
+  implies (either (eqN k zero) (leN t k)) (Factor t k one)))
+@@ PairsLaw
+allN (fun t =>
+  eqN (times two (Ways (successor (successor t)) two)) (times (successor t) (successor (successor t))))
+@@ NextLaw
+allN (fun t => allN (fun k => implies (ltN k t)
+  (deny (Same t (successor k) (Ways t k) (Specialists t k) one Generalist))))
+@@ DeleteLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d =>
+  iffP (Irreducible t k m d) (allN (fun i => implies (ltN i m)
+    (someRead (fun a => both (leN (size t a) k)
+      (both (HitList t m d a) (deny (Others t m d i a)))))))))))
+@@ WhenLaw
+allN (fun t => allN (fun k =>
+  iffP (Factor t k one) (either (eqN k zero) (leN t k))))
+@@ ExampleLaw
+both (eqN (Ways seventeen two) (times seventeen (power three)))
+  (both (Irreducible seventeen two (Ways seventeen two) (Specialists seventeen two))
+    (Same seventeen two (Ways seventeen two) (Specialists seventeen two) one Generalist))

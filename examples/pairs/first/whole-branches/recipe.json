@@ -1,0 +1,215 @@
+{
+  "module": "BranchWalk",
+  "expected": {
+    "lean": 26,
+    "rocq": 27
+  },
+  "bridges": {
+    "catalogue_law": [
+      "Window.Binary.periodRows_iff"
+    ],
+    "step_law": [
+      "Window.Binary.jump_spec",
+      "WalkPrice.right_bound"
+    ],
+    "safe_law": [
+      "Window.Binary.no_skip"
+    ],
+    "fixed_law": [
+      "Window.Binary.fixed_iff"
+    ],
+    "lanes_law": [
+      "Window.Binary.agree"
+    ],
+    "progress_law": [
+      "Window.Binary.walk_progress"
+    ],
+    "complete_law": [
+      "Window.Binary.complete_interval"
+    ],
+    "stop_law": [
+      "Window.Binary.stop_odd"
+    ],
+    "merge_law": [
+      "WalkPrice.monotone",
+      "WalkPrice.same"
+    ],
+    "between_law": [
+      "WalkPrice.between"
+    ],
+    "arrival_law": [
+      "WalkPrice.arrival"
+    ],
+    "growth_law": [
+      "WalkPrice.two_bits"
+    ],
+    "space_law": [
+      "WalkPrice.limited"
+    ],
+    "budget_law": [
+      "WalkPrice.search",
+      "WalkPrice.access"
+    ],
+    "light_law": [
+      "OneLamp.test_iff"
+    ],
+    "window_law": [
+      "OneLamp.one_short"
+    ],
+    "sharp_law": [
+      "OneLamp.sharp"
+    ],
+    "zero_law": [
+      "BranchWalk.window_law",
+      "OneLamp.zero_on"
+    ],
+    "counter_law": [
+      "BranchWalk.zero_law",
+      "PublicCounter.period_law"
+    ],
+    "route_law": [
+      "Window.Binary.two_controls",
+      "Window.Binary.three_controls"
+    ],
+    "large_law": [
+      "Window.Binary.fourteen_step",
+      "Window.Binary.sixteen_step"
+    ],
+    "stop_order_law": [
+      "StopCode.order"
+    ],
+    "stop_time_law": [
+      "StopCode.difference"
+    ],
+    "settled_law": [
+      "StopCode.done"
+    ],
+    "ten_law": [
+      "TenTicks.shortest"
+    ]
+  },
+  "controls": [
+    [
+      "Reuse the earlier precision at a later start",
+      "passes k (price v k) (step k u)",
+      "passes k (price u k) (step k u)"
+    ],
+    [
+      "Forbid a one-step lead",
+      "given (visits k v r n) (both (leN r t) (leN t (nextN r)))",
+      "given (visits k v r n) (both (leN r t) (leN t r))"
+    ],
+    [
+      "Read the bottom bit instead of the top",
+      "iffP (exactLight f k (nextN b)) (sensitive f b)",
+      "iffP (exactLight f k (nextN b)) (sensitive f 0)"
+    ],
+    [
+      "Declare a full recovery window too short",
+      "subN (lengthAt 1 (nextN b)) 2",
+      "subN (lengthAt 1 (nextN b)) 1"
+    ],
+    [
+      "Take the 6 destination when starting at 8",
+      "eqN (step 2 8) 37",
+      "eqN (step 2 8) 26"
+    ],
+    [
+      "Stop one row before the large fourteen-step jump",
+      "readout 14 30 134217757",
+      "readout 14 30 134217756"
+    ],
+    [
+      "Overshoot the sixteen-step jump",
+      "readout 16 34 2881672198",
+      "readout 16 34 2881672199"
+    ],
+    [
+      "Replace an actual landing by the interval result",
+      "eqN (clipped 2 8 20 1) 37",
+      "eqN (clipped 2 8 20 1) 21"
+    ],
+    [
+      "Keep 37 as an in-range position",
+      "eqN (code 2 8 20 1) 21",
+      "eqN (code 2 8 20 1) 37"
+    ],
+    [
+      "Separate all sixteen starts one tick early",
+      "leN 10 t",
+      "leN 9 t"
+    ]
+  ],
+  "deepStack": true,
+  "rocqBytecode": true,
+  "rocqReal": [
+    "stop_law"
+  ],
+  "lean": [
+    "Branches",
+    "Capacity",
+    "KSwaps",
+    "Seven",
+    "Warnings",
+    "FiveSwaps",
+    "SevenSwaps",
+    "OddLimit",
+    "NineSwaps",
+    "OddMultiple",
+    "OddRows",
+    "Pulse",
+    "Column",
+    "Period",
+    "Inverse",
+    "Resume",
+    "Handoff",
+    "Gap",
+    "Binomial",
+    "LiftBound",
+    "Advance",
+    "AnyLimit",
+    "AnyJump",
+    "ElevenSwaps",
+    "ThirteenSwaps",
+    "SevenLamps",
+    "PublicCounter",
+    "Examples",
+    "WalkPrice",
+    "OneLamp",
+    "StopCode",
+    "TenTicks"
+  ],
+  "rocq": [
+    "DeeperRows",
+    "VoteOverlap",
+    "FlatRoster",
+    "OddArithmetic",
+    "InverseOdd",
+    "OddProducts",
+    "RowScale",
+    "ShortPrice",
+    "Response",
+    "RivalBound",
+    "CheckPascal",
+    "PolynomialRows",
+    "SplitRows",
+    "ProofRows5",
+    "CertifiedRows",
+    "SevenLamps",
+    "LastCrate",
+    "PublicCounter",
+    "ShiftedRow",
+    "BinaryRows",
+    "FollowColumns",
+    "OddStop",
+    "SafeWalk",
+    "OneLamp",
+    "StopCode",
+    "TenTicks"
+  ],
+  "inventory": {
+    "pins.json": "3988236c5f004631011638db723a5bf2d9fb72616405eb86d4e96559657d40a2",
+    "common/Vocabulary.txt": "7edac67dee411a3c33421839b15aebca9c6ee21314b7cf40be45f62a5181f760",
+    "common/BranchWalk.terms": "cdfe1ffe1b3364215efab06d6c653122409281b01e4179f17fac320901d30c2e"
+  }
+}

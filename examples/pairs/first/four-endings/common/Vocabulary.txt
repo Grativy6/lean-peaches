@@ -1,0 +1,38 @@
+[Lean]
+import PrefixPrice
+noncomputable section
+namespace FourEndings
+open Stripes.Deep
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def eqN (x y : Nat) := x=y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def subN (x y : Nat) := x-y
+def leN (x y : Nat) := x≤y
+def words (t : Nat) := 4^t
+def pays := Stripes.Deep.score
+def agrees (b t i j : Nat) :=
+  atWord b t (i+4^t*j)=atWord b t i
+def tested (b t n : Nat) := work b t=n
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require Walk CountFour ReturnCounts PrefixPrice.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition eqN (x y:nat) := x=y.
+Definition addN := Nat.add.
+Definition mulN := Nat.mul.
+Definition subN := Nat.sub.
+Definition leN (x y:nat) := x<=y.
+Definition words t := 4^t.
+Definition pays := ReturnCounts.cost.
+Definition agrees (b t i j : nat) := exists v,
+  PrefixPrice.atWord b t (i+4^t*j) v /\ PrefixPrice.atWord b t i v.
+Definition tested := PrefixPrice.work.

@@ -1,0 +1,78 @@
+[Lean]
+import CommonFilter
+noncomputable section
+namespace ThreeMultipliers
+open Window.Warning Window.K Window.Cofactor
+set_option maxRecDepth 65536
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def neN (x y : Nat) := x≠y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def remN (x y : Nat) := x%y
+def mulN (x y : Nat) := x*y
+def prime := Nat.Prime
+def product (a p e : Nat) := a*p^e
+def power (n b : Nat) := ways n 16=2^b
+def label (b a : Nat) := b%Window.Hundred.ceiling=a
+def far := Far 16 32
+def inputs := Filtered.Inputs
+def primary := Window.Inside.PrimeHit
+def pureHit := Window.Signs.PowerHit
+def later := continuation
+def low (n i : Nat) := n%16=i
+def small (n i : Nat) := n%6435=i
+def special (n : Nat) := n%6435=6033
+def len := @List.length Nat
+def distinct (xs : Names) := xs.Nodup
+def containsN (n : Nat) (xs : Names) := n∈xs
+def pairFits := works
+def changes := ∀ x y : Fin 4, adaptive (location x)=adaptive (location y) → x=y
+def readFixed (x y i j : Nat) := rigid x i j=rigid y i j
+def readAdaptive (x y : Nat) := adaptive x=adaptive y
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat ZArith Lia Bool.
+Require RowScale DeeperRows LabelProgram PrimeLabel IntegerShifts FarRow GateList FourRecords FinalRows SightLine.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition neN (x y:nat) := x<>y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition remN := Nat.modulo.
+Definition mulN (x y:nat) := x*y.
+Definition prime := DeeperRows.prime.
+Definition product (a p e:nat) := a*p^e.
+Definition power (n b:nat) := RowScale.ways n 16=2^b.
+Definition label (b a:nat) := (Z.of_nat b mod LabelProgram.full=Z.of_nat a)%Z.
+Definition far := FarRow.far.
+Definition inputs := FinalRows.input.
+Definition primary := FinalRows.primary.
+Definition pureHit := FinalRows.pure.
+Definition later := FinalRows.candidate.
+Definition low (n i:nat) := FourRecords.low n=Z.of_nat i.
+Definition small (n i:nat) := FourRecords.rem n=Z.of_nat i.
+Definition special (n:nat) := FourRecords.rem n=6033%Z.
+Definition len := @length nat.
+Definition distinct := @NoDup nat.
+Definition containsN := @In nat.
+Definition pairFits := FinalRows.works.
+Definition changes := forall s r, In s FinalRows.endings -> In r FinalRows.endings ->
+    FinalRows.adaptive (SightLine.seed s)=FinalRows.adaptive (SightLine.seed r) -> s=r.
+Definition readFixed (x y i j:nat) :=
+    FinalRows.rigid (Z.of_nat x) i j=FinalRows.rigid (Z.of_nat y) i j.
+Definition readAdaptive (x y:nat) :=
+    FinalRows.adaptive (Z.of_nat x)=FinalRows.adaptive (Z.of_nat y).
+Local Opaque RowScale.ways FinalRows.pure FinalRows.primary FinalRows.candidate FinalRows.input.

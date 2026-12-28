@@ -1,0 +1,96 @@
+[Lean]
+import MoreLimits
+noncomputable section
+namespace Signals
+
+abbrev Hint := Signal.Hint
+abbrev Info := Signal.Info
+abbrev Logic := Signal.Logic
+abbrev Code := Signal.Code
+abbrev Tag := Signal.Tag
+def allN (f : Nat → Prop) := ∀ i, f i
+def allHints (f : Hint → Prop) := ∀ h, f h
+def allLogic (f : Logic → Prop) := ∀ g, f g
+def allInfo (f : Info → Prop) := ∀ u, f u
+def allCodes (f : Code → Prop) := ∀ c, f c
+def someN (f : Nat → Prop) := ∃ i, f i
+def someTag (f : Tag → Prop) := ∃ g, f g
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def given (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def eqN (a b : Nat) := a=b
+def eqB (a b : Bool) := a=b
+def leN (a b : Nat) := a≤b
+def ltN (a b : Nat) := a<b
+def addN (a b : Nat) := a+b
+def scale (a : Nat) := 2^a
+def count := Window.Spill.seen
+def answers := Signal.answers
+def protects := Signal.protects
+def shared := Signal.shared
+def known := Signal.known
+def hidden := Signal.hidden
+def tagBy := Signal.use
+def bounded := Signal.bounded
+def repeated := Signal.repeats
+def raw := Signal.raw
+def gate := Signal.pick
+def parity := Signal.uniqueTruth
+def commonRule := Signal.same
+def special := Signal.guide
+def enlarged := Signal.Plus.expanded
+def price := Signal.Plus.price
+def cycle := Signal.Plus.cycle
+def plan := Signal.Plus.design
+def hint := Signal.Plus.group
+def dial := Signal.Plus.dial
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Bool List Lia ZArith.
+Require OrbitCounts SignalTable ExchangeRule Hint Lost Repeater ShortClock TwoWires Dyadic MoreLimits.
+Open Scope nat_scope.
+
+Definition Hint := Hint.Hint.
+Definition Info := ExchangeRule.Info.
+Definition Logic := TwoWires.Logic.
+Definition Code := ExchangeRule.Code.
+Definition Tag := Hint.Tag.
+Definition allN (f:nat->Prop) := forall i,f i.
+Definition allHints (f:Hint->Prop) := forall h,f h.
+Definition allLogic (f:Logic->Prop) := forall g,f g.
+Definition allInfo (f:Info->Prop) := forall u,f u.
+Definition allCodes (f:Code->Prop) := forall c,f c.
+Definition someN (f:nat->Prop) := exists i,f i.
+Definition someTag (f:Tag->Prop) := exists g,f g.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition given (p q:Prop) := p->q.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (a b:nat) := a=b.
+Definition eqB (a b:bool) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition addN := Nat.add.
+Definition scale (a:nat) := 2^a.
+Definition count := OrbitCounts.seen.
+Definition answers := ExchangeRule.answers.
+Definition protects := ExchangeRule.protects.
+Definition shared := Hint.shared.
+Definition known := ExchangeRule.known.
+Definition hidden := ExchangeRule.hidden.
+Definition tagBy := Hint.use.
+Definition bounded := Hint.bounded.
+Definition repeated := Hint.repeats.
+Definition raw := TwoWires.raw.
+Definition gate := TwoWires.pick.
+Definition parity := TwoWires.unique.
+Definition commonRule := TwoWires.same.
+Definition special := TwoWires.guide.
+Definition enlarged := MoreLimits.expanded.
+Definition price := MoreLimits.price.
+Definition cycle := MoreLimits.cycle.
+Definition plan := MoreLimits.design.
+Definition hint := MoreLimits.group.
+Definition dial := MoreLimits.dial.

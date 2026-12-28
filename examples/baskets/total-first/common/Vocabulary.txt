@@ -1,0 +1,48 @@
+[Lean]
+import LineItems
+
+/-! One prefix per group. All suffixes are read most significant bit first. -/
+namespace TotalFirst
+open RunNames LineItems
+
+def addUp (v : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => addUp v i + v i
+
+def bits : Nat → Nat
+  | 0 => 0
+  | n+1 => let k := bits n
+           if n+1 ≤ power k then k else k+1
+
+def minus (a b : Nat) := a-b
+def times (a b : Nat) := a*b
+def larger (a b : Nat) := max a b
+def quotient (a b : Nat) := a/b
+def residue (a b : Nat) := a%b
+def under (a b : Nat) := decide (a<b)
+
+def high (v : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => max (high v i) (v i)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool.
+Require Import RunNames LineItems.
+
+Fixpoint addUp (v:View) (n:nat) :=
+  match n with 0 => 0 | S i => addUp v i+v i end.
+
+Fixpoint bits (n:nat) :=
+  match n with
+  | 0 => 0
+  | S x => let k := bits x in if S x <=? power k then k else S k
+  end.
+
+Definition minus (a b:nat) := a-b.
+Definition times (a b:nat) := a*b.
+Definition larger (a b:nat) := Nat.max a b.
+Definition quotient (a b:nat) := a/b.
+Definition residue (a b:nat) := a mod b.
+Definition under (a b:nat) := a <? b.
+
+Fixpoint high (v:View) (n:nat) :=
+  match n with 0 => 0 | S i => Nat.max (high v i) (v i) end.

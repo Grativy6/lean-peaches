@@ -1,0 +1,27 @@
+@@ Agreed
+fun n x y v w => allN (fun k => implies (ltN k n)
+  (eqB (agreesBit (v (x k)) (v (y k))) (agreesBit (w (x k)) (w (y k)))))
+@@ Decisive
+fun n x y => allSeen (fun v => allSeen (fun w =>
+  implies (Agreed n x y v w)
+    (iffP (aware reserve reserve fortyTwo (Spin v))
+          (aware reserve reserve fortyTwo (Spin w)))))
+@@ Settles
+fun n x y => allSeen (fun v => implies (Quiet n x y v) (Aligned v))
+@@ Spares
+fun limit => anyPos (fun n => someMap (fun x => someMap (fun y =>
+  both (leN n limit) (both (FitsDates high n x y) (Decisive n x y)))))
+@@ SameLaw
+allN (fun n => allMap (fun x => allMap (fun y =>
+  iffP (Decisive n x y) (Settles n x y))))
+@@ LinksLaw
+both (FitsDates high thirtySix fromCut toCut)
+  (allSeen (fun v => iffP (Quiet thirtySix fromCut toCut v)
+                          (aware reserve reserve fortyTwo (Spin v))))
+@@ ShortLaw
+allN (fun n => allMap (fun x => allMap (fun y =>
+  implies (ltN n thirtySix) (implies (FitsDates high n x y)
+    (someSeen (fun v => both (Agreed n x y empty v)
+      (deny (aware reserve reserve fortyTwo (Spin v)))))))))
+@@ ThirtySixLaw
+allN (fun limit => iffP (Spares limit) (leN thirtySix limit))

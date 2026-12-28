@@ -1,0 +1,103 @@
+[Lean]
+import ClosingRule
+import TwoReaders
+import AfterTheVote
+
+/-! One whole case at a time. The last possible change is gap t+1.
+N is the observation date and n is the number of old gaps in the ring job. -/
+noncomputable section
+namespace OneQuiet
+open Pattern
+
+def capacity := TwoEnds.capacity
+def legal := Flow.Law
+def present := TwoEnds.present
+def best := ClosingRule.optimum
+def stops := ClosingRule.stops
+def earliest := First.first
+def paceFirst := PaceCut.First
+def counted := Units.counted
+def safe := AfterTheVote.Always
+def tomorrow := AfterTheVote.Next
+def allW (p : Rates → Prop) := ∀ w, p w
+def someW (p : Rates → Prop) := ∃ w, p w
+def allN (p : Nat → Prop) := ∀ n, p n
+def allR (p : ℝ → Prop) := ∀ x, p x
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def deny (p : Prop) := ¬p
+def eqN (i j : Nat) := i=j
+def leN (i j : Nat) := i≤j
+def step (n : Nat) := n+1
+def leR (a b : ℝ) := a≤b
+def zero := (0:ℝ)
+def oneCase (D : Nat) := 1/(D:ℝ)
+def onGrid (w : Rates) (N j D : Nat) := ∃ a : Nat, (D:ℝ)*w N j = a
+def quietAt (w : Rates) (N : Nat) := w N 0
+def snapshot (w : Rates) (D : Nat) := ∀ j, j≤16 → (D:ℝ)*w 16 j = if j=0 then 5 else 4
+def wholeNext (w : Rates) (N D k : Nat) :=
+  ∃ v, Reserve.same w v N ∧ counted v (N+1) D ∧ (D:ℝ)*v (N+1) 0 = k
+def room (t N : Nat) := 2^(t-N)+1
+def singleRow (w : Rates) (N j D : Nat) :=
+  (D:ℝ) * (Pattern.size j:ℝ) * w N j = 1
+def stock (w : Rates) (N D p : Nat) :=
+  ∀ j, j≤N → (↑(2^p:Nat):ℝ) ≤ (D:ℝ)*w N j
+def canChange (w : Rates) (N D p : Nat) :=
+  ∃ v, Reserve.same w v N ∧ counted v (N+p+1) D ∧ 0 < v (N+p+1) (N+p+1)
+def follows (w v : Rates) (N D k : Nat) :=
+  Reserve.same w v N ∧ counted v (N+1) D ∧ (D:ℝ)*v (N+1) 0 = k
+def fits (t N k p : Nat) := 2^p + 1 ≤ k ∧ k + 2^p ≤ room t N
+[Rocq]
+From Stdlib Require Import Reals Psatz Lia Arith Bool.
+Require TwoReaders AfterTheVote PaceCut.
+Open Scope R_scope.
+
+Definition Rates := AfterTheVote.Rates.
+Definition capacity (t : nat) := (2^t+1)%nat.
+Definition legal := AfterTheVote.legal.
+Definition onGrid (w : Rates) (N j D : nat) := exists a, INR D*w N j = INR a.
+Definition counted (w : Rates) (N D : nat) :=
+  (0<D)%nat /\ forall r, (r<=N)%nat -> onGrid w N r D.
+Definition present (w : Rates) (t D : nat) :=
+  legal w /\ counted w (S t) D /\ 0<w (S t) O /\ 0<w (S t) (S t).
+Definition candidate (n : nat) (w : Rates) (t D : nat) :=
+  TwoReaders.handoff n (S t) /\ present w t D.
+Definition best (n : nat) (w : Rates) (t D : nat) :=
+  candidate n w t D /\ forall v s E, candidate n v s E -> (D<=E)%nat.
+Definition stops (w : Rates) (H : nat) :=
+  (0<H)%nat /\ 0<w H H /\ forall j, (H<=j)%nat -> w (S j) (S j)=0.
+Definition earliest := TwoReaders.earliest.
+Definition paceFirst := PaceCut.First.
+Definition safe := AfterTheVote.Always.
+Definition tomorrow := AfterTheVote.Next.
+Definition allW (p : Rates -> Prop) := forall w, p w.
+Definition someW (p : Rates -> Prop) := exists w, p w.
+Definition allN (p : nat -> Prop) := forall i, p i.
+Definition allR (p : R -> Prop) := forall x, p x.
+Definition both (p q : Prop) := p /\ q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition given (p q : Prop) := p -> q.
+Definition deny (p : Prop) := ~p.
+Definition eqN (i j : nat) := i=j.
+Definition leN (i j : nat) := (i<=j)%nat.
+Definition step (n : nat) := S n.
+Definition leR (a b : R) := a<=b.
+Definition zero := 0.
+Definition oneCase (D : nat) := 1/INR D.
+Definition quietAt (w : Rates) (N : nat) := w N O.
+Definition snapshot (w : Rates) (D : nat) :=
+  forall j, (j<=16)%nat -> INR D*w 16%nat j = if Nat.eqb j 0 then 5 else 4.
+Definition wholeNext (w : Rates) (N D k : nat) :=
+  exists v, AfterTheVote.past w v N /\ counted v (S N) D /\ INR D*v (S N) O = INR k.
+Definition room (t N : nat) := (2^(t-N)+1)%nat.
+Definition singleRow (w : Rates) (N j D : nat) :=
+  INR D * AfterTheVote.size j * w N j = 1.
+Definition stock (w : Rates) (N D p : nat) :=
+  forall j, (j<=N)%nat -> INR (2^p) <= INR D*w N j.
+Definition canChange (w : Rates) (N D p : nat) :=
+  exists v, AfterTheVote.past w v N /\ counted v (S (N+p)) D /\
+    0 < v (S (N+p)) (S (N+p)).
+Definition follows (w v : Rates) (N D k : nat) :=
+  AfterTheVote.past w v N /\ counted v (S N) D /\ INR D*v (S N) O = INR k.
+Definition fits (t N k p : nat) := (2^p+1 <= k /\ k+2^p <= room t N)%nat.

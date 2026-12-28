@@ -1,0 +1,22 @@
+@@ Slide
+fun h i j x => Nudge (Stretch h x) i j
+@@ CutX
+fun a b p => negZ (mulZ (Area a b p) (Unit (Ydiff a b)))
+@@ CutY
+fun a b p => mulZ (Area a b p) (Unit (Xdiff a b))
+@@ Across
+fun w a b p => leZ (Area a b p) (mulZ (castZ w) (Length1 a b))
+@@ ExistsEdge
+fun w a b c p => either (Across w a b p) (either (Across w b c p) (Across w c a p))
+@@ OffsetLaw
+allN (fun w => allN (fun d0 => allZ (fun i => allZ (fun j => allP (fun p => imp (leZ (mag (double i)) (castZ (prod w d0))) (imp (leZ (mag (double j)) (castZ (prod w d0)))
+   (Cell w d0 p (Slide (castZ d0) i j p))))))))
+@@ StraightLaw
+allZ (fun h => allZ (fun i => allZ (fun j => allP (fun a => allP (fun b => allP (fun p => imp (eqZ h (double (Length1 a b))) (imp (eqZ i (CutX a b p)) (imp (eqZ j (CutY a b p))
+  (Flat (Slide h i j a) (Slide h i j b) (Slide h (negZ i) (negZ j) p))))))))))
+@@ TouchLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun p => imp (Far w a b p) (BoxThree w a b p)))))
+@@ ExitLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (ltZ zz (Area a b p)) (imp (Across w a b p) (Quad w a b c p)))))))
+@@ ThresholdLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Strict a b c p) (iffP (Quad w a b c p) (ExistsEdge w a b c p)))))))

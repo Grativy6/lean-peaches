@@ -1,0 +1,24 @@
+@@ First : Nat → Prop
+fun s => allN (fun i => implies (ltN i 44) (negP (direct (plusN s i))))
+@@ Survives : Nat → Prop
+fun s => allN (fun i => implies (ltN i 44)
+  (both (negP (direct (plusN s i)))
+    (allN (fun q => implies (leN 8 q) (negP (fires (plusN s i) q))))))
+@@ Shortcut : Nat → Prop
+fun s => both (eligible s) (both (negP (fires (plusN s 12) 9))
+  (allN (fun q => implies (both (leN 8 q) (leN q 70))
+    (negP (fires (plusN s 31) q)))))
+@@ Reads : Nat → Prop
+fun p => allN (fun s => allN (fun t => implies (sameLow p s t) (iffP (Survives s) (Survives t))))
+@@ CoverageLaw : Prop
+allN (fun s => someN (fun k => both (both (leN s k) (ltN k (plusN s 45))) (missing k)))
+@@ DirectLaw : Prop
+allN (fun s => someN (fun k => both (both (leN s k) (ltN k (plusN s 45))) (direct k)))
+@@ StartLaw : Prop
+allN (fun s => iffP (First s) (eligible s))
+@@ ShortcutLaw : Prop
+allN (fun s => iffP (Survives s) (Shortcut s))
+@@ PriceLaw : Prop
+allN (fun p => iffP (Reads p) (leN 76 p))
+@@ ExampleLaw : Prop
+both (Survives (plusN 3000 3063)) (both (negP (Survives 47)) (negP (Survives 559)))

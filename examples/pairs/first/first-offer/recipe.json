@@ -1,0 +1,48 @@
+{
+  "module": "FirstOffer",
+  "lean": [
+    "TheCostOfRemembering"
+  ],
+  "rocq": [],
+  "expected": {
+    "lean": 14,
+    "rocq": 18
+  },
+  "inventory": {
+    "pins.json": "0c418840cdf35abaa5ebb4e6408eaec1e46b5c511cde2f5a5f48bbee3b49ef00",
+    "common/FirstOffer.terms": "a134320a80d3ba2ad6f71bd76329bf7e64d7b7633cc927e76999e8fc41b50f6b",
+    "common/Vocabulary.txt": "4689641d615f6e18e45de4f8dfe5aed45e06a119fa6d5afa5b5cdb03429e9ee5"
+  },
+  "controls": [
+    [
+      "Drop the obligation to charge a first offer",
+      "(iffP (eqB (ask n slots L h i) yes) (fresh n h i))",
+      "(implies (eqB (ask n slots L h i) yes) (fresh n h i))"
+    ],
+    [
+      "Forget the empty start state",
+      "(leN (succN n) slots)",
+      "(leN n slots)"
+    ],
+    [
+      "Claim sixteen bits suffice",
+      "deny (Serves seventeen (power sixteen) yes)",
+      "deny (Serves seventeen (power seventeen) yes)"
+    ],
+    [
+      "Permit a separated duplicate",
+      "(deny (allowed separated))",
+      "(allowed separated)"
+    ],
+    [
+      "Omit the last ID from an empty earlier set",
+      "either (sameId n j i) (eqB (keep j) yes)",
+      "either (eqB (keep j) yes) (eqB (keep j) yes)"
+    ],
+    [
+      "Forget which ID arrived last",
+      "(iffP (latest n h i) (latest n g i))",
+      "(iffP (fresh n h i) (fresh n g i))"
+    ]
+  ]
+}

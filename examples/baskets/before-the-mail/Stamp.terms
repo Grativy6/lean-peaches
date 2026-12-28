@@ -1,0 +1,37 @@
+@@ Sends
+fun f k u v p q z => both (Trip k u v p q)
+  (either (eqB (f u v) z) (someN (fun n => both (eqN k (successor n)) (Trip n u v p q))))
+@@ Protects
+fun f => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => allRows (fun p => allRows (fun q => allB (fun z =>
+  implies (Possible u v) (implies (Possible w t)
+    (implies (Sends f one u v p q z) (implies (Sends f two w t p q z) (ExactMail u v w t)))))))))))
+@@ Colors
+fun f => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Possible u v) (implies (Possible w t)
+  (implies (PairRoute u v w t) (deny (eqB (f u v) (f w t)))))))))
+@@ Slips
+fun u v => oddN (addN (total u) (total v))
+@@ Fives
+fun u v => oddN (hits (OddList u v) three)
+@@ Chains
+fun u v => oddN (addN (total (EvenList u)) (total (OddList u v)))
+@@ FitMove
+fun f => allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Explains r s u v) (implies (Explains i1 i2 w t)
+  (implies (sameBag r i1) (implies (StepTo s i2) (deny (eqB (f u v) (f w t))))))))))))))
+@@ CriterionLaw
+allSenders (fun f => iffP (Protects f) (Colors f))
+@@ ChangeLaw
+allSenders (fun f => iffP (Protects f) (FitMove f))
+@@ SlipLaw
+Protects Slips
+@@ FiveLaw
+Protects Fives
+@@ ChainLaw
+deny (Protects Chains)
+@@ ConstantLaw
+allB (fun c => deny (Protects (fun _ _ => c)))
+@@ RefuteLaw
+allSenders (fun f => allDecisions (fun g =>
+  implies (allRows (fun p => allRows (fun q =>
+    implies (Trip one blank SixTwos p q) (eqB (g p q (f p q)) lit))))
+  (someRow (fun p => someRow (fun q =>
+    both (Trip two blank NewPeak p q) (eqB (g p q (f p q)) lit))))))

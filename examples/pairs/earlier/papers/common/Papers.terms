@@ -1,0 +1,94 @@
+@@ PublicLaw : Prop
+allN (fun n => allR (fun R => allR (fun X => allR (fun Y =>
+  implies (Fits n R X)
+  (implies (Fits n R Y)
+  (allN (fun i => allN (fun j =>
+  implies (ltN i n)
+  (implies (ltN j n)
+  (iffP (eqZ (plus (X i) (X j)) (plus (Y i) (Y j))) (either (other i j) (eqZ (X 0) (Y 0)))))))))))))
+@@ StallLaw : Prop
+allN (fun n => allR (fun R => allR (fun X => allR (fun Y =>
+  implies (Fits n R X)
+  (implies (Fits n R Y)
+  (allN (fun i =>
+  implies (ltN i n)
+  (iffP (eqZ (X i) (Y i)) (eqZ (X 0) (Y 0))))))))))
+@@ SegmentLaw : Prop
+allN (fun n => allR (fun R => allZ (fun u => allZ (fun w => allZ (fun z =>
+  implies (feasible n R u)
+  (implies (feasible n R w)
+  (implies (leZ u z)
+  (implies (leZ z w)
+  (feasible n R z)))))))))
+@@ RangeLaw : Prop
+allN (fun k => allZ (fun z =>
+  iffP (feasible 6 (sign k) z) (both (leZ zeroI z) (leZ z (plus (inject k) (inject k))))))
+@@ FitLaw : Prop
+allN (fun k => allN (fun t =>
+  implies (leN t (twice k))
+  (Fits 6 (sign k) (ledger k t))))
+@@ HeadlinesLaw : Prop
+allN (fun k =>
+  implies (ltN 0 k)
+  (both (quiet (add (twice k) 1) k (leftNote k))
+    (quiet (add (twice k) 1) k (rightNote k))))
+@@ RevealLaw : Prop
+allN (fun k => allR (fun X =>
+  implies (Fits 6 (sign k) X)
+  (iffP (both (eqN (first k X) 0) (eqN (second k X) 0)) (allN (fun i =>
+  implies (ltN i 6)
+  (eqZ (X i) (inject k)))))))
+@@ WindowLaw : Prop
+allN (fun n => allN (fun k => allF (fun f =>
+  implies (ltN 0 k)
+  (implies (leN k n)
+  (implies (legal n k f)
+  (quiet n k (label f)))))))
+@@ CutsLaw : Prop
+allN (fun n => allN (fun k => allF (fun f =>
+  implies (quiet n k (label f))
+  (implies (internal n f)
+  (legal n k f)))))
+@@ NamesLaw : Prop
+allN (fun n => allN (fun k => allH (fun v =>
+  implies (ltN 0 k)
+  (implies (leN k n)
+  (iffP (rewriteable n k v) (both (ordered n v) (quiet n k v)))))))
+@@ JointLaw : Prop
+allP (fun p => allN (fun q => allN (fun x => allN (fun y =>
+  iffP (eqN (label (combine p q) x) (label (combine p q) y)) (indist p q x y)))))
+@@ RanksLaw : Prop
+allN (fun n => allN (fun k => allN (fun q => allP (fun p => allN (fun y =>
+  implies (ltN 0 k)
+  (implies (leN k n)
+  (implies (valid n k q p)
+  (iffP (hasRank p q n y) (ltN y (groups p q n))))))))))
+@@ PrintLaw : Prop
+allN (fun n => allN (fun k => allN (fun q =>
+  valid n k q (edition n k))))
+@@ ReachLaw : Prop
+allN (fun n => allN (fun k => allN (fun q => allN (fun d => allN (fun r =>
+  implies (ltN 0 k)
+  (implies (leN k n)
+  (implies (eqN (slots n k) (add (times d k) r))
+  (implies (ltN r k)
+  (eqN (groups (edition n k) q n) (add 1 (add (times d (smaller k q)) (smaller r q))))))))))))
+@@ PriceLaw : Prop
+allN (fun n => allN (fun k => allN (fun q => allN (fun d => allN (fun r => allN (fun t =>
+  implies (ltN 0 k)
+  (implies (leN k n)
+  (implies (eqN (slots n k) (add (times d k) r))
+  (implies (ltN r k)
+  (iffP (reach n k q t) (leN t (add 1 (add (times d (smaller k q)) (smaller r q))))))))))))))
+@@ MiddleLaw : Prop
+allN (fun n => allN (fun k => allN (fun q => allN (fun x =>
+  implies (leN 2 k)
+  (implies (leN k n)
+  (implies (ltN x n)
+  (iffP (isolates n k q x) (both (leN 2 q)
+    (both (leN k x)
+    (ltN (add x k) n))))))))))
+@@ DensityLaw : Prop
+allN (fun n => allN (fun k => allN (fun q => allF (fun f =>
+  implies (ltN 0 k)
+  (iffP (assemble n k q f) (both (anchored n k f) (density k q f)))))))

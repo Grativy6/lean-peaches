@@ -1,0 +1,23 @@
+@@ Keep
+fun q r => choose q (minus (total r) (times two (ratio (total r) two))) (timesAll r)
+@@ Contest
+fun q m r t => both (RangeOK q m r) (both (RangeOK q m t)
+  (both (eqN (Keep q r) (Keep q t)) (Near two (Sheet q m r) (Sheet q m t))))
+@@ Ahead
+fun q m => allRows (fun r => allRows (fun t =>
+  implies (Contest q m r t) (deny (ltN (high t) (high r)))))
+@@ ExchangeLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun t => implies (Contest q m r t) (Contest q m t r)))))
+@@ SmallerLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun t => allRows (fun s => allRows (fun w => allN (fun a => implies (Contest q m r t)
+  (implies (sameBag r (push a s)) (implies (sameBag t (push a w))
+    (Contest q m s w))))))))))
+@@ TieLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun t => implies (Ahead q m)
+  (implies (Contest q m r t) (sameBag r t))))))
+@@ LeftLaw
+allN (fun m => Ahead off m)
+@@ FirstLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (RangeOK off m r) (implies (RangeOK off m t)
+  (implies (eqN (timesAll r) (timesAll t))
+    (implies (Near two (Sheet off m r) (Sheet off m t)) (sameBag r t)))))))

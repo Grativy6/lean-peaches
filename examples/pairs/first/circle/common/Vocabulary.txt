@@ -1,0 +1,103 @@
+[Lean]
+import Domains
+
+noncomputable section
+namespace SixPoints
+open CollisionRing WindowBridge WindowBridge.Domains
+
+abbrev Point := CollisionRing.V
+structure Coeff where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  d : ℝ
+  e : ℝ
+  f : ℝ
+
+def value (q : Coeff) (p : Point) : ℝ :=
+  q.a*(p 0)^2 + q.b*(p 1)^2 + q.c*(p 2)^2 +
+  q.d*(p 0)*(p 1) + q.e*(p 0)*(p 2) + q.f*(p 1)*(p 2)
+
+def allPoint (P : Point → Prop) := ∀ v, P v
+def somePoint (P : Point → Prop) := ∃ v, P v
+def allScale (P : ℝ → Prop) := ∀ t, P t
+def allCoeff (P : Coeff → Prop) := ∀ q, P q
+def allRegion (P : Region → Prop) := ∀ d, P d
+def eqR (u v : ℝ) := u=v
+def zero := (0 : ℝ)
+def two := (2 : ℝ)
+def mul (u v : ℝ) := u*v
+def add (u v : ℝ) := u+v
+def both (p q : Prop) := p ∧ q
+def implies (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬ p
+def planeOrMore (d : Region) := rank .plane ≤ rank d
+def member (d : Region) (v : Point) := v ∈ inputs d
+def plane (v : Point) := RoomA.InPlane v
+def ringPoint (v : Point) := onCircle v
+def original (v : Point) := lastX v
+def edited (v : Point) := RoomA.CircleOnly v
+def residual (v : Point) := edited v - original v
+def scale (t : ℝ) (v : Point) := t • v
+def cubic (v : Point) := residual v * (v 0 - 4*v 2)
+def pA : Point := !₂[9/2,0,0]
+def pB : Point := !₂[9/4,9/4,0]
+def pC : Point := !₂[18/5,0,9/5]
+def pD : Point := !₂[2,2,1]
+def pE : Point := !₂[4,1,-1]
+def extra := RoomA.testPoint
+def missed : Point := !₂[0,0,9]
+def someScale (P : ℝ → Prop) := ∃ t, P t
+def samePoint (p q : Point) := p = q
+def planeEdit := WindowBridge.Meaning.OnPlane
+def origin : Point := 0
+[Rocq]
+From Stdlib Require Import Reals Psatz.
+Open Scope R_scope.
+
+Record Point := point { x : R; y : R; z : R }.
+Record Coeff := coeff { a : R; b : R; c : R; d : R; e : R; f : R }.
+Definition value q v :=
+  a q*(x v)^2 + b q*(y v)^2 + c q*(z v)^2 +
+  d q*x v*y v + e q*x v*z v + f q*y v*z v.
+
+Inductive Region := Circle | Plane | Space.
+Definition allPoint (P : Point -> Prop) := forall v, P v.
+Definition somePoint (P : Point -> Prop) := exists v, P v.
+Definition allScale (P : R -> Prop) := forall t, P t.
+Definition allCoeff (P : Coeff -> Prop) := forall q, P q.
+Definition allRegion (P : Region -> Prop) := forall g, P g.
+Definition eqR (u v : R) := u=v.
+Definition zero := 0.
+Definition two := 2.
+Definition mul (u v : R) := u*v.
+Definition add (u v : R) := u+v.
+Definition both (p q : Prop) := p /\ q.
+Definition implies (p q : Prop) := p -> q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition deny (p : Prop) := ~p.
+Definition planeOrMore g := match g with Circle => False | _ => True end.
+Definition plane v := 2*x v + 2*y v + z v = 9.
+Definition squared v := (x v-13/4)^2 + (y v-1)^2 + (z v-1/2)^2.
+Definition ringPoint v :=
+  (x v-13/4)*(2/3) + (y v-1)*(2/3) + (z v-1/2)*(1/3) = 0 /\
+  sqrt (squared v) = 3*sqrt 5/4.
+Definition member g v := match g with Circle => ringPoint v | Plane => plane v | Space => True end.
+Definition original v := x v/2.
+Definition edited v := x v/2 +
+  (2*((x v)^2+(y v)^2+(z v)^2) - x v*(2*x v+2*y v+z v)).
+Definition residual v := edited v - original v.
+Definition scale t v := point (t*x v) (t*y v) (t*z v).
+Definition cubic v := residual v * (x v - 4*z v).
+Definition pA := point (9/2) 0 0.
+Definition pB := point (9/4) (9/4) 0.
+Definition pC := point (18/5) 0 (9/5).
+Definition pD := point 2 2 1.
+Definition pE := point 4 1 (-1).
+Definition extra := point 4 0 1.
+Definition missed := point 0 0 9.
+Definition someScale (P : R -> Prop) := exists t, P t.
+Definition samePoint (p q : Point) := p=q.
+Definition planeEdit v := original v + (2*x v+2*y v+z v-9).
+Definition origin := point 0 0 0.

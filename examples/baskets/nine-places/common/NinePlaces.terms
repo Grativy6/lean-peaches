@@ -1,0 +1,172 @@
+@@ Capped
+fun f => both (Protects f) (Under f thirtyEight)
+@@ Joint
+fun f => both (Capped f) (AverageAtMost f thirtyEight)
+@@ Inside
+fun i => both (ltN zero i) (ltN i seven)
+@@ UnitSlot
+fun a => both (ltN zero a) (ltN a four)
+@@ TwoMore
+fun a b i e => orB (andB (sameN i zero) (sameN e a))
+  (andB (sameN i seven) (sameN e b))
+@@ PatternCost
+fun a b i e => choose (TwoMore a b i e) two (CountAt LocalCall i e)
+@@ Placed
+fun f a b => allN (fun i => allN (fun e => implies (ltN i eight) (implies (ltN e twentyEight)
+    (eqN (CountAt f i e) (PatternCost a b i e)))))
+@@ AmongNine
+fun f => someN (fun a => someN (fun b => both (UnitSlot a) (both (UnitSlot b) (Placed f a b))))
+@@ SameLength
+fun f g => allN (fun i => allN (fun e => implies (ltN i eight) (implies (ltN e twentyEight)
+   (eqN (CountAt f i e) (CountAt g i e)))))
+@@ SecondUse
+fun f i e => ReachLevel one (Ticket f i e)
+@@ TailPrice
+fun f i => SumOver rest (CountAt f i)
+@@ TailSecond
+fun f i => SumOver rest (SecondUse f i)
+@@ Peer
+fun e => label (atRow bridges e) zero
+@@ PeerEvent
+fun e => label (atRow bridges e) one
+@@ Bridge
+fun e => andB (andB (lessB zero (Peer e)) (lessB (Peer e) seven))
+    (andB (lessB (PeerEvent e) twentyEight)
+      (andB (sameWord (Delivered zero e) (Delivered (Peer e) (PeerEvent e)))
+        (sameWord (Delivered seven e) (Delivered (Opp (Peer e)) (PeerEvent e)))))
+@@ MiddleData
+fun i => andB (sameN (CountAt LocalCall i zero) two)
+  (sameN (WeightedUses LocalCall i one) thirteen)
+@@ DoubleAll
+fun f => allN (fun i => implies (ltN i eight) (both (eqN (Bill f i) thirtyEight)
+   (both (eqN (CountAt f i zero) two) (eqN (WeightedBill f (Extra zero) i) forty))))
+@@ Switch
+fun t z => chooseRow (sameN (total (Origins z)) one)
+  (chooseRow (andB (lessB t twentyEight) (sameWord z (Delivered (label (Origins z) zero) t)))
+    (askTwo two seven) noneR)
+  (AnswerDesk z)
+@@ AtDesk
+fun w z => Switch (w (label (Origins z) zero)) z
+@@ Resolve
+fun a b i => choose (sameN i zero) a (choose (sameN i seven) b twentyEight)
+@@ Nine
+fun a b => AtDesk (Resolve a b)
+@@ HighSlot
+fun i => label lateIndex i
+@@ LargeDesk
+AtDesk HighSlot
+@@ Target
+fun i t e => choose (sameN e t) two (CountAt LocalCall i e)
+@@ PerCase
+fun f i t e => andB (Verified (Delivered i e) (Ticket f i e))
+  (andB (allowed (Ticket f i e)) (sameN (CountAt f i e) (Target i t e)))
+@@ Totals
+fun f i => mapN (fun j => measure (requested j) (Journal f i)) (indices seven)
+@@ TableOK
+fun f i t p => andB (belowAll twentyEight (PerCase f i t))
+  (andB (sameRequest (Totals f i) (onWhich p lateCounts counts))
+   (andB (sameN (Bill f i) (choose p thirtyEight (FloorAt i)))
+     (sameN (WeightedBill f (Extra zero) i) (choose p forty thirtyEight))))
+@@ RunBook
+fun w p => allN (fun i => implies (ltN i eight)
+    (eqB (TableOK (AtDesk w) i (w i) p) lit))
+@@ ShortList
+fun i => applyB (orB (sameN i zero) (sameN i seven))
+    (each (indicesFromOne four) (fun t => TableOK (Switch t) i t off))
+    (TableOK (Switch twentyEight) i twentyEight off)
+@@ LongList
+fun i => TableOK (Switch (HighSlot i)) i (HighSlot i) lit
+@@ EndsOnly
+fun f => allN (fun i => implies (Inside i) (eqN (Bill f i) thirtySix))
+@@ Grid
+uniteAll (indicesFromOne four)
+  (fun a => mapHist (askTwo a) (indicesFromOne four))
+@@ LogLaw
+everyDesk (fun f => allN (fun i =>
+  eqN (WeightedBill f (Extra zero) i) (addN (CountAt f i zero) (Bill f i))))
+@@ SameWeightLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Protects f) (implies (ltN i eight)
+  (eqN (WeightedBill f (Extra zero) i) (WeightedBill f (Extra zero) zero)))))
+@@ EndBillLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Capped f) (implies (Extreme i) (both (eqN (Bill f i) thirtyEight)
+  (both (eqN (OrdinaryUses f i zero) twentyFive) (eqN (OrdinaryUses f i one) thirteen))))))
+@@ MiddleDataLaw
+eqB (each (indicesFromOne seven) MiddleData) lit
+@@ BridgeLaw
+eqB (each rest Bridge) lit
+@@ BaseLaw
+allN (fun i =>
+  implies (Extreme i) (both (eqN (TailPrice LocalCall i) thirtySix)
+    (both (eqN (TailSecond LocalCall i) twelveN)
+          (eqB (belowAll four (fun e => sameN (CountAt LocalCall i e) zero)) lit))))
+@@ TailFloorLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Capped f) (implies (Extreme i) (leN thirtySix (TailPrice f i)))))
+@@ NoOneLaw
+everyDesk (fun f =>
+  implies (Capped f) (neN (CountAt f zero zero) one))
+@@ DichotomyLaw
+everyDesk (fun f =>
+  implies (Capped f) (either (Joint f) (DoubleAll f)))
+@@ InsideLaw
+everyDesk (fun f => allN (fun i => allN (fun e =>
+  implies (Joint f) (implies (Inside i) (implies (ltN e twentyEight)
+   (eqN (CountAt f i e) (CountAt LocalCall i e)))))))
+@@ NecessityLaw
+everyDesk (fun f =>
+  implies (Joint f) (AmongNine f))
+@@ CriterionLaw
+everyDesk (fun f =>
+  implies (Capped f) (iffP (AmongNine f) (AverageAtMost f thirtyEight)))
+@@ IffLaw
+everyDesk (fun f =>
+  implies (Capped f) (iffP (AmongNine f) (eqN (CountAt f zero zero) zero)))
+@@ SeparatingLaw
+everyDesk (fun f => everyDesk (fun g => allN (fun a => allN (fun b => allN (fun j => allN (fun k =>
+  implies (UnitSlot a) (implies (UnitSlot b) (implies (UnitSlot j) (implies (UnitSlot k)
+   (implies (Placed f a b) (implies (Placed g j k)
+   (iffP (SameLength f g) (both (eqN a j) (eqN b k))))))))))))))
+@@ FreeLaw
+everyDesk (fun f =>
+  implies (Capped f) (iffP (deny (AmongNine f)) (DoubleAll f)))
+@@ AccessLaw
+allMap (fun w => allN (fun i => allN (fun e =>
+  implies (ltN i eight) (implies (ltN e twentyEight)
+   (equalRequest (Ticket (AtDesk w) i e) (Ticket (Switch (w i)) i e))))))
+@@ PanelsLaw
+both (eqB (belowAll eight ShortList) lit) (eqB (belowAll eight LongList) lit)
+@@ MenuLaw
+allN (fun a => allN (fun b =>
+  implies (UnitSlot a) (implies (UnitSlot b) (RunBook (Resolve a b) off))))
+@@ ExtraLaw
+RunBook HighSlot lit
+@@ RecoveryLaw
+allMap (fun w => allB (fun p =>
+  implies (RunBook w p) (Protects (AtDesk w))))
+@@ AttainLaw
+allN (fun a => allN (fun b =>
+  implies (UnitSlot a) (implies (UnitSlot b)
+  (both (Joint (Nine a b)) (Placed (Nine a b) a b)))))
+@@ TenthLaw
+both (Capped LargeDesk) (both (DoubleAll LargeDesk) (deny (AmongNine LargeDesk)))
+@@ UniquenessLaw
+everyDesk (fun f =>
+  implies (Joint f) (someN (fun a => someN (fun b => both (UnitSlot a) (both (UnitSlot b)
+   (both (SameLength f (Nine a b)) (allN (fun j => allN (fun k =>
+     implies (UnitSlot j) (implies (UnitSlot k) (implies (SameLength f (Nine j k))
+        (both (eqN a j) (eqN b k)))))))))))))
+@@ GridLaw
+both (eqN (sizeOfMap Grid) nine) (allN (fun a =>
+   iffP (has a (indicesFromOne four)) (UnitSlot a)))
+@@ OnlyEndsLaw
+everyDesk (fun f =>
+  implies (Capped f) (iffP (EndsOnly f) (AmongNine f)))
+@@ SaturationLaw
+everyDesk (fun f => allN (fun i =>
+  implies (Capped f) (implies (DoubleAll f) (implies (ltN i eight)
+   (both (eqN (OrdinaryUses f i zero) twentyFive) (eqN (OrdinaryUses f i one) thirteen))))))
+@@ ExampleLaw
+both (eqN (CountAt LargeDesk zero zero) two)
+  (both (eqN (Bill LargeDesk one) thirtyEight) (eqN (WeightedBill LargeDesk (Extra zero) one) forty))

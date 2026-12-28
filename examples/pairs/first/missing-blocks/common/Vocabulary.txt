@@ -1,0 +1,65 @@
+[Lean]
+import FirstWidths
+noncomputable section
+namespace MissingBlocks
+open Stripes Stripes.SquareTest Stripes.Expansion
+set_option maxRecDepth 24000
+
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def neN (x y : Nat) := x≠y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def subN (x y : Nat) := x-y
+def divN (x y : Nat) := x/y
+def remN (x y : Nat) := x%y
+def power (i : Nat) := 2^i
+def logN := Nat.log2
+def divides (x y : Nat) := x∣y
+def negP (p : Prop) := ¬p
+def full := SideBySide.both
+def source := Handoff.Supplied
+def countLe := SideBySide.countLe
+def pass := Spacing.Test
+def joint := Spacing.Joint
+def build := Spacing.build
+def several := Spacing.Several
+def band (m s : Nat) := 2^(m-s)
+[Rocq]
+From Stdlib Require Import PeanoNat Arith ZArith Lia List.
+Require BlockPacket PacketShape RepeatedBits UniqueTicket SampleFloor DistinctTails.
+Local Open Scope nat_scope.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition neN (x y:nat) := x<>y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition subN (x y:nat) := x-y.
+Definition divN (x y:nat) := x/y.
+Definition remN (x y:nat) := x mod y.
+Definition power (i:nat) := 2^i.
+Definition logN := Nat.log2.
+Definition divides := Nat.divide.
+Definition negP (p:Prop) := ~p.
+Definition full := BlockPacket.full.
+Definition source := BlockPacket.supplied.
+Definition countLe := UniqueTicket.count_le.
+Definition pass := BlockPacket.test.
+Definition joint := DistinctTails.joint.
+Definition build := DistinctTails.build.
+Definition several := DistinctTails.several.
+Definition band := BlockPacket.lengthAt.
+Local Opaque BlockPacket.exact BlockPacket.full BlockPacket.supplied BlockPacket.test
+  DistinctTails.joint DistinctTails.several UniqueTicket.count_le.

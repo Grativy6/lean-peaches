@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the total first · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head{padding:18px 0 23px}.head h1{font-size:clamp(38px,5vw,64px)}.head p{max-width:750px}.letter{width:175px;margin-right:22px}
+[hidden]{display:none!important}.space{flex:1}.options,#inputs,.controls,.form,.stamp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.options,#inputs{margin-bottom:14px}.options label,#inputs label,.panel label,.form label{font-weight:650;font-size:15px}
+#preset{min-width:250px}#contrast,#cheapest{background:var(--pine);border-color:var(--pine);color:white}
+#contrast:hover,#cheapest:hover{background:#173d31}button:disabled{opacity:.5;cursor:default}
+#inputs,#error{border:1px solid var(--line);background:#fffdf5;padding:15px;gap:14px;border-radius:12px}#error{color:var(--rust);font-weight:650}
+#inputs label,.form label{flex:1 1 140px;min-width:0}.form select,#inputs input{width:100%;display:block;margin-top:5px}
+#inputs input{font:16px/1.4 Consolas,monospace;border-radius:5px;padding:8px;border:1px solid #afa997}
+#inputs p{flex:1 0 100%}
+.board,.panel{min-width:0;justify-content:center;gap:17px}
+.board{background:linear-gradient(145deg,#193d47,#0d2133 93%)}
+#seen{font:14px var(--ui);color:#c6dfdd}
+#wire{display:flex;gap:6px;flex-wrap:nowrap;border-radius:12px;background:#081e2c;padding:13px}
+#wire span{min-width:0;flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed #436371;border-radius:8px;padding:9px 0;color:#9db9c4;min-height:79px}
+#wire span b{font:bold clamp(24px,3vw,35px) Consolas,monospace}
+#wire span i{font:600 11px var(--ui);letter-spacing:.05em}
+#wire .headBit{background:#dfc488;color:#1c3542;border:1px solid #f7dda4}
+#wire .leafBit{background:#88d4c0;color:#183940;border:1px solid #b3f4de}
+#wire .badBit{background:#f0b59e;color:#422d1e;border:1px solid #efb292}
+#wire.empty{min-height:76px;align-items:center;justify-content:center;color:#f9d699}
+.stamp{justify-content:flex-start;font:700 12px var(--ui);text-transform:uppercase;letter-spacing:.105em;color:#a8e3d1}
+#signal{border-radius:50%;height:8px;width:8px;background:#9bdfc7;box-shadow:0 0 10px #8bfcd191}.stamp[data-warning=yes]{color:#ffcfb7}.stamp[data-warning=yes] #signal{background:#f49b78;box-shadow:none}
+#readout{min-height:103px}#readout h2{font-size:clamp(27px,3vw,38px);margin:0 0 10px}
+#readout p{color:#e1ecea;font-size:15px}
+.controls button{background:#183e4b;color:white;border-color:#63828a;flex:auto}
+.controls button:hover{background:#325b65}
+#stop{background:#ebc880;color:#162e3c;border-color:#ebc880}
+#whole{background:#a7decd;color:#0a2c3a;border-color:#a7decd}
+#stop:hover,#whole:hover{filter:brightness(1.07)}
+#widthRow,#deadlineRow{display:grid;grid-template-columns:122px 1fr 70px;gap:10px;align-items:center}
+input[type=range]{width:100%;min-width:0;accent-color:var(--pine);height:25px;cursor:pointer}
+output{font:700 17px var(--ui);text-align:right}
+#minimum{font-size:15px;font-weight:650;color:var(--pine)}
+#meter{background:#fffaf1;height:10px;border-radius:4px;margin:12px 0 10px;display:flex;gap:1px;overflow:hidden}
+#meter i{background:#296b5c}#meter i:nth-child(even){background:#64a697}#meter i.bad{background:#bd5833}#meter i.bad:nth-child(even){background:#e19170}
+.room{background:#fffdf7;margin:16px 0;border:1px solid var(--line);border-radius:13px}
+.room .inside{padding:0;gap:30px}.inside>div{min-width:0}
+.room h2{font-size:29px;margin:5px 0 15px}.room .inside p.minor{font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px}th{font-size:14px;font-weight:600}th:first-child{text-align:left}
+td:nth-child(4){background:#f9efd8;font:bold 16px Consolas,monospace;letter-spacing:.08em}
+#codes tr.lit{background:#e3efe6}#codes tr.lit td:nth-child(4){background:#f4d494}
+#prices{border-block:1px solid var(--line);margin-bottom:10px}
+#prices .row{padding:10px 0;font-size:15px;border-bottom:1px solid var(--line)}
+#prices .row:last-child{border:0}
+#prices b{color:var(--pine);font-size:17px}
+#trade{background:#ebf1e8;padding:13px;border-left:4px solid var(--pine)}
+#word{font:17px Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:1090px){.head p{max-width:670px}.letter{width:140px;margin-right:0}.controls{gap:5px}
+.panel,.board,.room{padding:18px}.board,.panel{gap:13px}.controls button{font-size:13px;padding:9px 6px}
+#widthRow,#deadlineRow{grid-template-columns:106px 1fr 60px;gap:7px}
+#wire{gap:4px;padding:9px}#wire span b{font-size:24px}td,th{padding:7px 5px;font-size:14px}
+}
+@media(max-width:930px){.letter{display:none}.options .space{display:none}.options{gap:6px}
+#widthRow,#deadlineRow{grid-template-columns:100px 1fr 70px}.panel label{font-size:14px}.panel output{font-size:16px}}
+@media(max-width:825px){.room .inside{gap:14px}.board,.panel{padding:20px}#readout{min-height:0}#wire span b{font-size:29px}}
+@media(max-width:610px){.options label{display:none}#preset{min-width:0;width:100%}.options button{flex:auto;padding:9px 6px;font-size:13px}
+.head{padding:13px 0 15px}.board,.panel,.room{padding:14px}.controls{display:grid;grid-template-columns:1fr 1fr}.controls button{font-size:14px}#wire span{min-height:57px}
+#wire.long span b{font-size:19px}#wire.long span i{font-size:10px}#wire span b{font-size:25px}
+#result h2{font-size:27px}#prices .row{font-size:14px}.room h2{font-size:27px}
+td,th{font-size:13px;padding:7px 5px}td:nth-child(4){font-size:14px;letter-spacing:0}
+.inside{padding:0 14px 14px}.room .inside{padding:0}
+}
+@media(max-width:385px){.options button{padding:7px 5px;font-size:12px}.board,.panel,.room{padding:11px}.options{gap:4px}
+#minimum{font-size:14px}#wire{padding:5px;gap:3px}#wire.long span b{font-size:17px}td,th{font-size:12px;padding:6px 2px}
+td:nth-child(4){font-size:12px}#prices b{font-size:15px}.group button{font-size:13px}
+#widthRow,#deadlineRow{grid-template-columns:98px 1fr 57px}.panel output{font-size:14px}
+}
+@media print{
+ @page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white}.mast,main,footer{width:100%}.mast{min-height:34px;padding:8px}.mast small{font-size:8px}
+ .head{padding:12px 0}.head h1{font-size:33px}.head p{font-size:13px}
+ .options,.tools,.controls,.group,.letter,details,#inputs,footer a,input[type=range]{display:none!important}
+ .grid{grid-template-columns:1.05fr 1fr}.room .inside{grid-template-columns:1fr 1fr;gap:18px}
+ .board,.panel,.room{padding:14px;gap:11px}
+ #widthRow,#deadlineRow{grid-template-columns:1fr auto}
+ .panel label,.panel output,.minor,#seen,#minimum,#result p,#readout p,.room .inside p,.room .inside p.minor,.stamp{font-size:12px}
+ #wire{padding:6px;gap:4px}#wire span{min-height:47px;padding:5px 0}#wire span b{font-size:20px}#wire span i{font-size:10px}
+ .room{break-inside:avoid;margin-top:12px}
+ #readout{min-height:0}.room h2,#result h2,#readout h2{font-size:22px}
+ #result{padding:12px}td,th,td:nth-child(4){font-size:12px;padding:6px 4px;letter-spacing:0}
+ #prices .row,#prices b{font-size:12px;padding:5px 0}#trade{padding:9px}
+ footer{margin-top:0;font-size:10px}
+}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 54</small><h1>Read the <i>total first</i></h1>
+<p>The buyer wants to know how many cases both reviewers flagged. Can they stop there and leave the exact ledger for later?</p></div>
+<svg class="letter" viewBox="0 0 194 121" aria-hidden="true" fill="none" stroke="#283c45" stroke-width="2" stroke-linejoin="round">
+<ellipse fill="#dbd4bf" stroke="none" cx="101" cy="108" rx="90" ry="8"/>
+<path d="M11 51l61-44 68 38 4 59-127 3z" fill="#efbb76"/><path d="M25 28l96-7 10 68-97 7z" fill="#fffdf3"/>
+<path d="M39 45l27-3m15-1l29-2m-68 18l16-1m12-1l42-3" stroke="#66867a" stroke-width="3"/>
+<path d="M11 51l67 29 62-35 4 59-127 3z" fill="#386e60"/><path d="M17 107l52-34 20-1 55 32z" fill="#6dab96"/>
+<circle cx="80" cy="78" r="13" fill="#ce6944"/><path d="M74 79l4 4 8-11" stroke="#ffe9a8" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M155 45v52m0-52l32 6-13 6 7 11-26-4z" fill="#e7ae55"/>
+</svg></section>
+<div class="options"><label for="preset">Review file</label><select id="preset">
+<option value="desk">23 cases · One number, two answers</option>
+<option value="extra">5 singles · The extra bit</option><option value="time">7 singles · An earlier deadline</option>
+<option value="priority">3 groups · Who goes first?</option><option value="never">3 groups · One bit each</option>
+<option value="solo">1 group · Nothing to announce</option>
+<option value="custom">Try my own group sizes</option>
+</select><button id="contrast">Try the extra bit</button><span class="space"></span><button id="save">Save input</button><button id="print">Print</button></div>
+<div id="inputs" hidden><label>Ledgers per group<input id="counts" spellcheck="false" maxlength="40"></label><label>Latest bit per group<input id="times" spellcheck="false" maxlength="36"></label><p class="minor">Up to ten groups. Separate entries with commas. Sizes are 1–128, deadlines 0–10, and each deadline plus its group’s ledger width can reach at most ten.</p></div>
+<div id="error" role="status" hidden></div>
+<div id="app">
+<div class="grid">
+<section class="board">
+<div class="row"><small>Buyer’s view</small><span id="seen"></span></div>
+<div id="wire" aria-label="Received bits"></div>
+<div class="stamp"><span id="signal"></span><b id="stage"></b></div>
+<div id="readout" role="status" aria-live="polite"><h2 id="answer"></h2><p id="message"></p></div>
+<div class="controls"><button id="rewind">Reset</button><button id="step">Next bit</button><button id="stop">Stop at total</button><button id="whole">Read the rest</button></div>
+<p id="info" class="minor"></p>
+</section>
+<section class="panel">
+<div class="row"><small>Delivery terms</small><span id="minimum"></span></div>
+<div id="widthRow"><label for="budget">Full message</label><input id="budget" type="range" min="0" max="10" value="6"><output for="budget" id="amount"></output></div>
+<div id="deadlineRow"><label for="deadline">Total due by</label><input id="deadline" type="range" min="0" max="6" value="3"><output for="deadline" id="due"></output></div>
+<div id="result"><small id="verdict"></small><h2 id="cost"></h2><div id="meter"></div><p id="why"></p></div>
+<div class="group"><button id="cheapest">Use minimum</button><button id="slack">Relax deadlines</button><button id="swap">Swap priority</button></div>
+</section></div>
+<section class="room"><div class="inside">
+<div><small>Shared codebook</small><h2 id="codeTitle">Where the reader stops</h2>
+<table id="codes"><thead><tr><th id="kind">Total</th><th>Ledgers</th><th>By bit</th><th>Prefix</th><th>Slots</th></tr></thead>
+<tbody></tbody></table><p class="minor" id="key"></p></div>
+<div><small>Same groups, different terms</small><h2>What did early access cost?</h2>
+<div id="prices"></div><p id="trade"></p><p id="limits" class="minor"></p></div></div></section>
+<details id="sender"><summary>Sender’s controls and bad-message tests</summary>
+<div class="inside"><div><h3>Pick a ledger</h3><p>The local demonstration has both sides of the message. Change the sender’s choice to see which bits the reader actually needs.</p>
+<div class="form"><label><span id="groupName">Total</span><select id="group"></select></label><label>Page in this group<select id="idx"></select></label></div>
+<p id="word"></p><p id="route" class="minor"></p></div>
+<div><h3>Try to break the handoff</h3><p>An unused suffix follows a valid total but names no page. An unassigned prefix cannot start any valid message.</p>
+<div class="tools"><button id="spare">Unused suffix</button><button id="gap">Unassigned prefix</button><button id="valid">Restore message</button></div>
+<p id="control"></p></div></div></details>
+<details><summary>What the two readers can check</summary><div class="inside">
+<div><h3>Each group gets one prefix.</h3><p>The sender gives every ledger with the same total exactly the same opening bits. Different totals have different beginnings, and no beginning is contained at the start of another. At the end of that prefix there is no distinction between ledgers inside its group.</p>
+<p>When a group has just one ledger, the total alone already identifies it. The full message is readable by anyone who has it. A real sender would need to hold back the remaining bits to withhold the page.</p></div>
+<div><h3>Follow the 23 cases</h3><p>The five totals are four through eight. Six flags in common leave ten ledgers. In the original file, page 29 of the full catalog becomes page 9 of that group, counting from zero.</p>
+<p><a href="ARGUMENT.md">See the proof</a> · <a href="results/Bridge.txt">Replay the three baskets</a> · <a href="examples/desk/review.json">Inspect the receipt</a></p>
+<p>The saved input is the sender’s chosen request. It includes the group and page, even when the buyer’s view is paused.</p></div></div></details></div>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,v)=>$(id).textContent=v;
+const add=(el,tag,body)=>{let c=document.createElement(tag);c.textContent=body;el.append(c);return c};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const bits=n=>n<=1?0:Math.ceil(Math.log2(n));
+const width=n=>n+' bit'+(n===1?'':'s');
+const binary=(n,b)=>b?n.toString(2).padStart(b,'0'):'';
+const files={"desk":[6,[1,4,10,12,8],[3,3,3,3,3],2,9],"extra":[3,[1,4,3],[3,3,3],1,2],"never":[6,[1,2,3],[1,1,1],2,2],"priority":[3,[4,2,2],[1,2,2],0,3],"time":[5,[1,6,10,4],[2,2,2,2],2,5],"solo":[3,[5],[0],0,4]};
+function plan(c,t,b){
+ const suffix=(k,i)=>Math.max(bits(c[i]),k-t[i]);
+ const cost=k=>sum(c.map((_,i)=>2**suffix(k,i)));
+ const cut=Math.max(...c.map((x,i)=>bits(x)+t[i]));
+ let best=null;for(let k=0;k<=cut;k++)if(cost(k)<=2**k){best=k;break}
+ const w=c.map((x,i)=>suffix(b,i)),s=w.map(x=>2**x);
+ const bill=sum(s),cap=2**b,good=bill<=cap;
+ const tag={c,t,b,w,s,cut,bill,cap,good,best};
+ if(!good)return tag;
+ const start=s.map((x,i)=>sum(s.map((v,j)=>v>x||v===x&&j<i?v:0)));
+ const codes=s.map((v,i)=>binary(start[i]/v,b-w[i]));
+ if(codes.some((v,i)=>start[i]%s[i]||v.length>t[i]||codes.some((u,j)=>i!==j&&v.startsWith(u))))throw Error('Invalid code');
+ return {...tag,codes,start}
+}
+function decode(p,text){
+ for(let i=0;i<p.c.length;i++){
+   const h=p.codes[i];
+   if(text.startsWith(h)){
+     if(text.length<p.b)return {status:'total',i,d:h.length};
+     const x=parseInt(text.slice(h.length)||'0',2);
+     return {status:x>=p.c[i]?'unused':'ledger',i,d:h.length,x};
+   }
+ }
+ return {status:p.codes.some(h=>h.startsWith(text))?'wait':'unassigned'}
+}
+let cfg=null,active=null,payload='',pos=0,test='normal';
+function groupLabel(i){
+ return String(i+cfg.low)
+}
+function description(i){
+ let v=groupLabel(i);
+ return cfg.isDesk?v+' double flag'+(v==='1'?'':'s'):'Group '+v;
+}
+function selectGroup(i,x){
+ cfg.i=i;cfg.x=x;
+ $('group').value=String(i);$('idx').replaceChildren();
+ for(let k=0;k<cfg.c[i];k++)add($('idx'),'option',k).value=String(k);
+ $('idx').value=String(x);
+}
+function controls(){
+ const {c,t,i,x,b}=cfg;
+ $('group').replaceChildren();
+ for(let j=0;j<c.length;j++)add($('group'),'option',description(j)).value=String(j);
+ selectGroup(i,x);
+ write('groupName',cfg.isDesk?'Overlap total':'Group number');
+ $('budget').value=b;$('deadline').value=t[0];
+}
+function sheet(){
+ const p=active,{c,b,t,good,cap,bill,best,cut}=p,n=c.length;
+ const mixed=t.some(d=>d!==t[0]);
+ write('amount',width(b));write('due',mixed?'Varies':t[0]===0?'Start':'Bit '+t[0]);
+ $('deadlineRow').hidden=cfg.user;
+ $('deadline').disabled=mixed;
+ $('deadline').max=Math.min(...c.map(z=>10-bits(z)));
+ $('deadline').value=t[0];
+ write('minimum',best===null?'No width fits':'Min. '+width(best));
+ $('swap').hidden=cfg.id!=='priority';
+ $('cheapest').disabled=best===null||b===best;
+ $('slack').disabled=t.every((d,i)=>d===10-bits(c[i]));
+ const meter=$('meter');meter.replaceChildren();
+ p.s.forEach((v,i)=>{
+   let bar=add(meter,'i','');
+   bar.style.width=(100*v/Math.max(cap,bill))+'%';
+   bar.title=description(i)+' · '+v+' slots';bar.classList.toggle('bad',!good);
+ });
+ $('result').className=good?'':'warn';
+ write('verdict',good?'Fits the request':best===null?'Impossible deadlines':'Needs more space');
+ write('cost',bill+' of '+cap+' slots');
+ write('why',good?(bill===cap?'Every slot is reserved.':(cap-bill)+' slots sit outside all prefixes. ')+(bill>sum(c)?' '+(bill-sum(c))+' reserved slots have no ledger.':' Every reserved slot is used.'):
+ best===null?'By '+width(cut)+', the deadline cost already exceeds capacity. Every additional bit doubles both numbers.':
+ 'The requested layout is short by '+(bill-cap)+' slots. The first width that works is '+width(best)+'.');
+ write('kind',cfg.isDesk?'Total':'Group');
+ const body=$('codes').tBodies[0];body.replaceChildren();
+ c.forEach((a,i)=>{
+  let row=add(body,'tr','');
+  add(row,'th',groupLabel(i)).scope='row';
+  [a,t[i],good?p.codes[i]||'Empty':'—',p.s[i]].forEach(v=>add(row,'td',v));
+ });
+ write('codeTitle',good?'Where the reader stops':'What each group needs');
+ write('key',good?'The opening bits name the group. Count the remaining bits as a zero-based page inside it.':'Each prefix reserves a whole block of messages. No arrangement of the prefixes can use fewer slots.');
+ const plain=bits(sum(c)),local=Math.max(...c.map(bits)),fixed=bits(n)+local;
+ const rounded=bits(sum(c.map(v=>2**bits(v))));
+ const prices=$('prices');prices.replaceChildren();
+ const line=(a,v)=>{const r=add(prices,'div','');r.className='row';add(r,'span',a);add(r,'b',v)};
+ line('One index, no early answer',width(plain));
+ line('Prefix, no deadline',width(rounded));
+ line('Prefix with these deadlines',best===null?'Never':width(best));
+ line('Separate fixed fields',width(fixed));
+ write('trade',best===null?'The first answers compete for the same beginnings. Even one ledger per group would be too many.':
+ best===plain?'The total can come first without adding a bit to the full message.':
+ 'Reading the total first under these terms costs '+width(best-plain)+' beyond a single joint index.');
+ write('limits','Separate fields spend '+width(bits(n))+' on the group and '+width(local)+' on a page. That format meets the deadlines only if the group field fits every deadline.');
+}
+function read(){
+ const p=active,{c,b,good,best}=p,wire=$('wire');
+ const text=good?payload.slice(0,pos):'',r=good?decode(p,text):{status:'over'};
+ const resolved=r.i!==undefined;
+ write('seen',good?text.length+' of '+b+' bits':'No packet');
+ for(let [j,row] of [...$('codes').tBodies[0].rows].entries())row.classList.toggle('lit',r.i===j);
+ wire.replaceChildren();wire.className=!good||!b?'empty':b>=8?'long':'';
+ if(!good||b===0)wire.textContent=!good?'No valid layout at this width':'The empty word';
+ else for(let i=0;i<b;i++){
+   let cell=add(wire,'span','');
+   if(i<text.length)cell.className=r.status==='unassigned'||r.status==='unused'&&i>=r.d?'badBit':resolved&&i>=r.d?'leafBit':'headBit';
+   add(cell,'b',text[i]??'·');add(cell,'i',i+1)
+ }
+ const label=(step,title,msg,info,bad=false)=>{
+   document.querySelector('.stamp').dataset.warning=bad?'yes':'no';
+   write('stage',step);write('answer',title);write('message',msg);write('info',info);
+ };
+ if(!good){
+  label('No delivery',best===null?'Time is the obstacle.':'The message is too short.',
+    best===null?'More bits at the end cannot fix an impossible promise about the beginning.':'The groups need more complete messages than this width can provide.',
+    best===null?'Try relaxing the deadlines.':'Use the minimum button to see a working layout.',true);
+ }else if(r.status==='wait'){
+  label('Reading the prefix','Still open.','The reader has no complete prefix yet.','A dot stands for a bit the buyer has not read.');
+ }else if(r.status==='unassigned'){
+  label('Unassigned prefix','No group starts this way.','A valid message cannot continue from these bits.','An unassigned prefix and an unused page are different errors.',true);
+ }else if(r.status==='unused'){
+  label('Unused suffix',description(r.i)+' · page rejected','The prefix names a group, but page '+r.x+' does not exist there.','The last page in this group is '+(c[r.i]-1)+'.',true);
+ }else if(r.status==='ledger'){
+  label('Full message',description(r.i)+' · page '+r.x,'The prefix gives the group. The remaining '+width(b-r.d)+(b-r.d===1?' gives':' give')+' its ledger number.',
+   cfg.id==='desk'&&r.i===2&&r.x===9?'That is page 29 of the original 35-ledger catalog.':'This page number starts at zero inside its group.');
+ }else{
+  const more=pos>r.d,shared=c[r.i];
+  label(more?'Inside the suffix':'First answer · you can stop',cfg.isDesk?groupLabel(r.i)+' shared case'+(groupLabel(r.i)==='1'?'':'s'):description(r.i),
+    shared===1?'The group has one ledger. Its identity is already settled.':
+    more?'Part of the page is now visible. This reader checks it when the full message arrives.':
+    'All '+shared+' ledgers in this group begin the same way. The buyer has learned the total and can leave the page unread.',
+    more?'Reset or go back to the end of the prefix to compare.':
+    (r.d===0?'No bits were needed.':'First answer after '+width(r.d)+'.')+' '+width(b-r.d)+(b-r.d===1?' remains.':' remain.'));
+ }
+ $('step').disabled=$('whole').disabled=!good||pos===b;
+ $('stop').disabled=!good||test==='gap'||pos===stopAt();
+ $('rewind').disabled=!good||pos===0;
+}
+function stopAt(){
+ return active.good?active.codes[cfg.i].length:0
+}
+function start(which='normal'){
+ if(!active)return;
+ const {c,w,codes,good,b,bill,cap}=active;
+ test=which;
+ $('spare').disabled=!good||!active.s.some((v,i)=>v>c[i]);$('gap').disabled=!good||bill===cap;
+ $('valid').disabled=!good||test==='normal';
+ $('save').disabled=test!=='normal'||bill>4095;
+ $('save').title=bill>4095?'This view exceeds the concrete proof limit of 4,095 reserved slots.':test!=='normal'?'Restore the message before saving.':'Save the original request for replay.';
+ if(bill>4095)write('limits','This layout needs more than 4,095 slots. Lower the full width for a saved proof request.');
+ write('control',test==='normal'?'A test message temporarily replaces the selected ledger.':test==='gap'?'Testing a prefix outside every reserved block.':'Testing a page just beyond the group’s end.');
+ if(good){
+  if(which==='gap'){payload=binary(bill,b);pos=b}
+  else{
+    if(which==='spare'&&active.s[cfg.i]===c[cfg.i])selectGroup(active.s.findIndex((v,j)=>v>c[j]),0);
+    const {i,x}=cfg;
+    payload=codes[i]+binary(which==='spare'?c[i]:x,w[i]);pos=which==='spare'?b:codes[i].length;
+  }
+  write('word','Full test word · '+(payload||'empty'));
+  write('route',test==='normal'?'Page '+cfg.x+' in '+description(cfg.i)+'. Save input records the sender’s numbers.':'Restore the ordinary message to save input.');
+ }else{payload='';pos=0;write('word','The sender cannot issue a word.');write('route','You can save the request to verify why it failed.')}
+ read()
+}
+function apply(){
+ active=plan(cfg.c,cfg.t,cfg.b);
+ $('budget').value=cfg.b;
+ if(cfg.user){$('times').value=cfg.t.join(',')}
+ sheet();start()
+}
+function setup(id,c,t,b,i,x){
+ cfg={id,c,t,b,i,x,user:id==='custom',isDesk:['desk','extra','time'].includes(id),low:id==='desk'?4:0};
+ $('error').hidden=true;$('app').hidden=false;
+ $('print').disabled=false;
+ controls();apply()
+}
+function parse(id){
+ const s=$(id).value.split(',').map(x=>x.trim());
+ return s.length&&s.length<=10&&s.every(x=>/^(0|[1-9][0-9]{0,2})$/.test(x))?s.map(Number):null
+}
+function custom(){
+ const c=parse('counts'),t=parse('times'),b=Number($('budget').value);
+ if(!c||!t||c.length!==t.length||c.some((v,i)=>v<1||v>128||bits(v)+t[i]>10)){
+  $('app').hidden=true;$('error').hidden=false;
+  write('error','Check the two rows. Give each positive group a deadline and keep its deadline plus local width at most ten.');
+  $('save').disabled=$('print').disabled=true;active=null;return
+ }
+ const i=Math.min(cfg.i,c.length-1);
+ setup('custom',c,t,b,i,Math.min(cfg.x,c[i]-1));
+}
+function pick(id){
+ $('preset').value=id;$('inputs').hidden=id!=='custom';write('contrast',id==='desk'?'Try the extra bit':'Back to 23 cases');
+ if(id==='custom'){$('counts').value=cfg.c.join(',');$('times').value=cfg.t.join(',');custom();return}
+ const [b,c,t,i,x]=files[id];
+ setup(id,[...c],[...t],b,i,x)
+}
+$('preset').onchange=e=>pick(e.target.value);
+$('contrast').onclick=()=>pick(cfg.id==='desk'?'extra':'desk');
+$('counts').oninput=$('times').oninput=custom;
+$('budget').oninput=e=>{cfg.b=Number(e.target.value);apply()};
+$('deadline').oninput=e=>{cfg.t=cfg.c.map(()=>Number(e.target.value));apply()};
+$('group').onchange=e=>{selectGroup(Number(e.target.value),0);start()};
+$('idx').onchange=e=>{cfg.x=Number(e.target.value);start()};
+$('step').onclick=()=>{pos=Math.min(pos+1,cfg.b);read()};
+$('whole').onclick=()=>{pos=cfg.b;read()};
+$('rewind').onclick=()=>{pos=0;read()};
+$('stop').onclick=()=>{pos=stopAt();read()};
+$('spare').onclick=()=>start('spare');$('gap').onclick=()=>start('gap');$('valid').onclick=()=>start();
+$('cheapest').onclick=()=>{cfg.b=active.best;apply()};
+$('slack').onclick=()=>{cfg.t=cfg.c.map(v=>10-bits(v));apply()};
+$('swap').onclick=()=>{[cfg.t[0],cfg.t[1]]=[cfg.t[1],cfg.t[0]];apply()};
+$('save').onclick=()=>{
+ const s='width,'+cfg.b+'\nsizes,'+cfg.c+'\ndeadlines,'+cfg.t+'\ngroup,'+cfg.i+'\nindex,'+cfg.x+'\n';
+ const a=document.createElement('a');a.download='stop.csv';a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('print').onclick=()=>window.print();
+pick('desk');
+</script></body></html>

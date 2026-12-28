@@ -1,0 +1,35 @@
+@@ FourLaw
+  allReaders (fun _U t => allFour (fun i j k l => given (ordered i j k l)
+    (given (separates t i j k l) (given (shared t j k)
+      (gives t j (price i j k l))))))
+@@ CloseLaw
+  allReaders (fun _U t => allFour (fun i j k l => given (narrow i j k l)
+    (given (separates t i j k l) (allR (fun x => allR (fun y =>
+      given (both (safeAt t x) (safeAt t y))
+        (given (both (close x j) (close y k)) (given (shared t x y)
+          (gives t x barrier)))))))))
+@@ ExtraLaw
+  allReaders (fun _U t => allFour (fun i j k l => given (narrow i j k l)
+    (given (separates t i j k l) (allR (fun x => allR (fun y =>
+      given (both (safeAt t x) (safeAt t y))
+        (given (both (close x j) (close y k)) (given (cheap t x)
+          (deny (shared t x y))))))))))
+@@ EdgeLaw
+  allSamples (fun s => hasEdges s)
+@@ ThresholdLaw
+  allSamples (fun s => allMoney (fun m => atEdges s (fun b c d e =>
+    allR (fun a => iffP (can s m a) (covers m a (price b c d e))))))
+@@ JointLaw
+  allSamples (fun s => allMoney (fun m => allR (fun a =>
+    iffP (can s m a) (together s m a))))
+@@ LimitLaw
+  allSamples (fun s => allMoney (fun m => given (anchored s) (deny (can s m below))))
+@@ GrantLaw
+  allSamples (fun s => allMoney (fun m => together s m above))
+@@ SeparateLaw
+  allSamples (fun s => allMoney (fun m => available s m))
+@@ WitnessLaw
+  calibrated
+@@ FlatLaw
+  allSamples (fun s => allMoney (fun m => allR (fun a =>
+    iffP (can s m a) (flat s m a))))

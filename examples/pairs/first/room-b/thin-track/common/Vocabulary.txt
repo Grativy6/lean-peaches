@@ -1,0 +1,63 @@
+[Lean]
+import ShortTrack
+open PairOrder
+
+namespace LastAddress
+
+def eqN (a b : Nat) := a = b
+def both (a b : Prop) := a ∧ b
+def readAt (a : Nat) := (ShortTrack.mark a).val
+def serves (k : Nat) := Rotation.supports ShortTrack.mark 16 k
+def everyZig (p : (Nat → A) → Prop) := ∀ s, Turns.legal s 16 → zig s → p s
+def endsHere (s : Nat → A) (z : Nat) :=
+  ∀ p : Turns.legal s 16, ∀ h : zig s,
+    Meter.final (Print.device (ShortTrack.layout p h)) 0 z
+[Rocq]
+From Stdlib Require Import List Arith Lia Bool PeanoNat.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition both (a b : Prop) := a /\ b.
+Definition readAt p :=
+ let x:=(p-16) mod 49 in
+ (if p <? 16 then p+1 else if x <? 34 then x mod 17 else x-33) mod 17.
+Definition freq := nat->nat.
+Fixpoint total (d:freq) n :=
+ match n with 0=>0 | S k=>total d k+d k end.
+Definition demand (c:freq) i := 17-c i.
+Definition feasible c := total (demand c) 17 <= 16 /\
+  forall i, i<17 -> 2*demand c i <= 17.
+Definition zig (s:freq) := forall i,i<8 -> s (2*i)<s (2*i+1).
+Definition legal (s:freq) := (forall t,t<16 -> s t<17) /\
+  forall t,t+1<16 -> s t<>s (S t).
+Definition everyZig (p:freq->Prop) := forall s,legal s -> zig s -> p s.
+Definition low i a := 16+49*i+a.
+Definition high i a := 33+49*i+a.
+Definition bridge i a := 49+49*i+(if a=?16 then 0 else if a=?0 then 16 else a).
+Definition initial a := if a=?0 then 16 else a-1.
+Definition edge (s:freq) t :=
+ if t mod 2=?0 then low (t/2) (s t) else high (t/2) (s t).
+Definition slot (s:freq) t a :=
+ if (t <? 16) && (a=?s t) then edge s t else
+ if (0 <? t) && (a=?s (t-1)) then edge s (t-1) else
+ if t=?0 then initial a else if t mod 2=?0 then bridge ((t-1)/2) a
+ else if s (t-1) <=? a then low (t/2) a else high (t/2) a.
+Definition history := list nat.
+Fixpoint emit s (l:history) :=
+ match l with
+ | []=>0
+ | a::h=>if a=?hd 17 h then emit s h else slot s (length h) a
+ end.
+Definition valid (h:history) := Forall (fun i=>i<17) h.
+Definition final (out:history->nat) a z :=
+  exists h, valid h /\ length h=16 /\ out (a::h)=z.
+Definition endsHere s z := final (emit s) 0 z.
+Definition good (out:history->nat) :=
+  (forall a h, a<17 -> valid h -> length h<=16 -> out h<=out (a::h)) /\
+  (forall a h, a<17 -> valid h -> length h<16 -> out (a::a::h)=out (a::h)) /\
+  (forall a h, a<17 -> valid h -> length h<=16 -> readAt (out (a::h))=a).
+Definition serves k := forall c, feasible c -> exists out,
+  good out /\
+  (forall a, a<17 -> exists slots:list nat, length slots<=c a /\
+     forall z, final out a z -> In z slots) /\
+  forall a z, a<17 -> final out a z -> z<k /\ readAt z=a.

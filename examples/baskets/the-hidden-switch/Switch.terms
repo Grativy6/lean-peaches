@@ -1,0 +1,40 @@
+@@ Covered
+fun n k c => both (Fits n k c)
+  (allN (fun j => implies (ltN j k) (anyPos (fun i => both (ltN i n) (eqN (c i) j)))))
+@@ Split
+fun n c w j => ever n (fun i => andB (sameN (c i) j) (w i))
+@@ Room
+fun k v => addN k (count k v)
+@@ Size
+fun n k c w => Room k (Split n c w)
+@@ Within
+fun n slots f => allN (fun i => implies (ltN i n)
+  (allB (fun b => ltN (f i b) slots)))
+@@ Changes
+fun n w f => allN (fun i => implies (ltN i n)
+  (iffP (eqB (w i) lit) (neN (f i off) (f i lit))))
+@@ Blind
+fun n c f => allN (fun i => allN (fun j => allB (fun b => allB (fun d =>
+  implies (ltN i n) (implies (ltN j n) (implies (eqN (f i b) (f j d)) (eqN (c i) (c j))))))))
+@@ Codec
+fun n c f => someMap (fun g => allN (fun i => implies (ltN i n)
+    (allB (fun b => eqN (g (f i b)) (c i)))))
+@@ Plan
+fun n slots c w => someTable (fun f => both (Within n slots f)
+  (both (Changes n w f) (Blind n c f)))
+@@ Mint
+fun n c w i b => addN (Room (c i) (Split n c w)) (choose (andB (w i) b) one zero)
+@@ SplitLaw
+allN (fun n => allMap (fun c => allSeen (fun w => allN (fun j =>
+  iffP (eqB (Split n c w j) lit) (anyPos (fun i =>
+    both (ltN i n) (both (eqN (c i) j) (eqB (w i) lit))))))))
+@@ ReadLaw
+allN (fun n => allMap (fun c => allTable (fun f =>
+  iffP (Codec n c f) (Blind n c f))))
+@@ MintLaw
+allN (fun n => allN (fun k => allMap (fun c => allSeen (fun w =>
+  implies (Fits n k c) (both (Within n (Size n k c w) (Mint n c w))
+    (both (Changes n w (Mint n c w)) (Blind n c (Mint n c w))))))))
+@@ SymbolsLaw
+allN (fun n => allN (fun k => allMap (fun c => allSeen (fun w => allN (fun slots =>
+  implies (Covered n k c) (iffP (Plan n slots c w) (leN (Size n k c w) slots)))))))

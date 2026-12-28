@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same gaps, different rules · Sunflower field notes</title>
+<style>
+:root{color-scheme:light;--paper:#f6f1e4;--card:#fffdf6;--ink:#183e37;--forest:#133d35;--muted:#506359;--copper:#a14326;--line:#cfc6af;--sage:#e4eddd;--gold:#f8cf89;--book:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+h1,h2,h3,p{margin:0}a{color:var(--copper);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #157087;outline-offset:4px}
+button,select,input{font:inherit;min-height:44px;max-width:100%;border:1px solid #b9b29b;background:var(--card);border-radius:7px;color:var(--ink);padding:7px 13px}
+button,select,summary{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:var(--copper)}button:disabled{opacity:.52;cursor:default}button.major{background:var(--forest);border-color:var(--forest);color:white}button.major:hover{background:#225b49}
+.wrap,main,footer{width:min(1100px,92%);margin:auto}header{background:var(--forest);color:var(--card);border-bottom:4px solid #b6643c}header .wrap,.brand,nav,footer,.line,.actions,.pager,.resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header .wrap,footer,.line{justify-content:space-between}
+.brand{font:25px var(--book);letter-spacing:-.02em;gap:10px}.brand svg{width:45px}.brand span{color:var(--gold)}
+nav{gap:6px}nav a{color:#f5efda;border-bottom:3px solid transparent;text-decoration:none;padding:22px 13px 19px}nav a[aria-current]{border-color:var(--gold);color:var(--gold);font-weight:600}nav a:hover{background:#244f43}
+main{padding:34px 0 18px}.tag,.flag{font:700 12px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--copper)}
+h1,h2,h3{font:normal 34px/1.12 var(--book);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(39px,5.2vw,64px);margin:5px 0 10px}h1 i,h2 i{color:var(--copper)}
+.intro{max-width:770px;font-size:18px;color:var(--muted);text-wrap:pretty}.feature{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(285px,1fr);gap:24px;margin:28px 0}
+div,article,section{min-width:0}article,.panel,details{background:var(--card);border:1px solid var(--line);border-radius:13px}.panel,article{padding:clamp(16px,2.3vw,27px)}
+small,.small{color:var(--muted);font-size:14px}.counter,code,.number,output{font-variant-numeric:tabular-nums}
+.counter{font-size:14px;color:var(--muted)}.letter{background:linear-gradient(135deg,#f5e2bb,#fdefcd 70%,#f8e5c5);margin:22px 0;border-block:1px dashed #b99b62;display:flex;align-items:center;justify-content:space-between;padding:22px 24px;gap:8px;position:relative;min-height:153px}
+.letter:before,.letter:after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:var(--card);top:calc(50% - 12px)}
+.letter:before{left:-12px}.letter:after{right:-12px}
+.letter .tag{letter-spacing:.085em;color:#80502d;font-size:11px}.law{font:normal clamp(29px,4.3vw,50px)/1.12 var(--book);margin-top:6px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.stamp{flex:none;color:#913c25;border:2px dashed currentColor;outline:1px solid currentColor;outline-offset:4px;transform:rotate(8deg);width:91px;height:91px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1;margin:4px}
+.stamp b{font:normal 46px/.95 var(--book)}.stamp small{font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:inherit}
+.pick{margin-top:13px}label{display:block;font-size:14px;font-weight:600}.pick select,.pick input,label select{width:100%;margin-top:5px;font-weight:400;font-size:16px}
+.actions{margin-top:16px;justify-content:space-between}.pager{gap:8px}
+#result{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}#result h3{font-size:25px;color:var(--copper)}#why{margin-top:8px;max-width:58ch}
+.loading{background:var(--sage);border-radius:10px;padding:18px;margin-top:16px}.loading h3{font-size:24px;margin-bottom:7px}
+.readers{display:grid;align-content:start;gap:13px}.reader{position:relative;border-top:4px solid #38745c}.reader+.reader{border-top-color:#b36835}
+.reader .tag{color:var(--muted)}.reader h2{font-size:28px;margin:10px 0 5px;overflow-wrap:anywhere}.reader p{color:var(--muted);font-size:15px}.reader a{display:inline-block;font-size:14px;margin-top:10px}.reader .status{font:italic 21px/1.5 var(--book);color:var(--muted);margin-top:10px}
+.tally{display:flex;gap:12px;align-items:baseline;padding:5px 0}.tally b{font:32px var(--book);color:var(--copper)}
+details{margin:12px 0;padding:14px 20px}summary{font-weight:650}details p,details ol{margin:10px 0 4px;max-width:84ch}ol{padding-left:22px}li+li{margin-top:10px}summary+div{padding-top:10px}
+.resources a{font-size:15px}footer{border-top:1px solid var(--line);padding:18px 0 30px}footer small{max-width:540px}footer a{font-size:14px}
+.meter{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.meter output{font:38px var(--book);color:var(--copper)}input[type=range]{width:100%;accent-color:var(--forest);padding:0;margin:10px 0;border:0;background:transparent;cursor:pointer}
+.quick{display:flex;gap:6px;flex-wrap:wrap}.quick button{flex:1;padding:7px 9px;font-size:15px}.quick button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+#budget h3{font-size:25px}#floor{font:normal 48px var(--book);color:var(--copper)}.bigrow{display:flex;gap:15px;align-items:center;margin:18px 0}.bigrow p{font-size:17px}
+.rack{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.rack span{border:1px solid #9bb4a0;border-radius:7px;min-width:34px;padding:6px 5px;display:inline-block;text-align:center;background:var(--sage);font:600 14px var(--sans)}
+.rack .extra{background:#f8d3b0;border:1px dashed var(--copper);color:#783820}.costLine+ .costLine {margin-top:18px}.costLine h3{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline}.costLine small{font:500 14px var(--sans);letter-spacing:0}.blurb{margin:16px 0 0}
+#race{margin-top:20px}.notes{margin-top:14px;font-size:15px}.trail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.trail article{display:flex;gap:12px;flex-direction:column;justify-content:space-between}.trail h3{font-size:26px}.trail .resources{gap:13px}.trail .resources a{font-size:14px}.trail .resources{border-top:1px solid var(--line);padding-top:10px}
+code{overflow-wrap:anywhere}.space{margin:20px 0}.actions .major{flex-grow:1}.tip{line-height:1.45}
+[hidden]{display:none!important}
+@media(max-width:830px){.feature{grid-template-columns:1fr;gap:15px}.readers{grid-template-columns:1fr 1fr}.tally{grid-column:1/-1}.reader{padding:17px}header .wrap{padding-top:12px;gap:3px}.brand{font-size:23px}nav a{padding:14px 8px 11px}}
+@media(max-width:640px){main{padding-top:24px}.wrap,main,footer{width:92%}.brand{margin-inline:auto}.brand svg{width:35px}nav{justify-content:space-between;width:100%;gap:0}nav a{font-size:14px;padding:13px 3px 10px}.intro{font-size:16px}.feature{margin:20px 0}.stamp{width:62px;height:62px}.stamp b{font-size:32px}.stamp small{font-size:8px}.letter{padding:18px;min-height:124px;margin:15px 0}.readers,.trail{grid-template-columns:1fr}.actions{gap:9px}.pager{flex:auto}.pager button{flex:1}.counter{font-size:13px}h2{font-size:26px}.letter .tag{font-size:10px}button{font-size:15px}.reader .status{font-size:19px}.line{gap:6px}.tag{font-size:11px}.quick button{flex:1 1 22%}details{padding:13px}footer{gap:16px}}
+@media print{body{background:white}nav,.pick,.actions,footer,.quick,input{display:none}main{width:100%}article,.panel,.letter,.reader{break-inside:avoid}.feature{grid-template-columns:1fr 1fr}h1{font-size:38px}.letter{print-color-adjust:exact}}
+
+:root{--night:#103830;--honey:#fac55d;--cold:#93ebe1}
+body{background:radial-gradient(ellipse at 50% 0,#fffaf0,transparent 850px),var(--paper)}
+header{border-color:#c88636}nav a{padding-block:17px 14px}main{padding-top:26px}
+h1{font-size:clamp(38px,4.9vw,62px)}.intro{max-width:890px}
+section{scroll-margin:10px}.label{font:600 14px var(--sans)}
+.grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(345px,1fr);gap:17px;margin:22px 0 16px;align-items:start}
+.panel{padding:19px;box-shadow:0 4px 18px #53412d08}
+.field{overflow:hidden;color:white;background:var(--night);padding:0;border:1px solid #103830;border-radius:14px;box-shadow:0 6px 15px #142f2220}
+.field small{color:#deeadf}.field .tag{color:var(--gold)}.field .line{padding:13px 18px;gap:9px}
+.field .line:last-child{border-top:1px solid #54746b}.field .line:first-child{background:#18463b}
+.field button{color:white;border:1px solid #78968d;background:#12362e;font-size:14px;min-height:36px;padding:6px 10px}
+.field button[aria-pressed=true]{background:var(--gold);color:#331f12;border-color:var(--gold)}
+canvas{display:block;width:100%;aspect-ratio:1.43}#plot{cursor:crosshair;touch-action:manipulation}
+.pad{padding:15px 18px}.field p{font-size:15px}.mini{font:600 13px var(--sans);letter-spacing:.01em}
+.fixed{font-variant-numeric:tabular-nums}.slots,.headrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slots{margin:8px 0}.slots select{padding:4px 5px;min-height:39px;width:100%;text-align:center;margin-top:4px}
+.slots label.active select{color:var(--ink);background:#fce3ac;border:1px solid #af712c}
+.slots label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+#preset{width:100%;font-size:15px;margin:0;min-height:39px}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flex>*{flex:1 0 auto}
+#verdict{margin:13px 0;border-left:4px solid var(--copper);padding:10px 14px;background:#f9e5ca}
+#verdict[data-k=yes]{background:#e1eddb;border-color:#367452}
+#verdict[data-k=depends]{background:#f7efc7;border-color:#be8a1d}
+#verdict h3,.panel h3{font-size:24px}#because{font-size:15px;margin-top:5px}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick2 select{font-size:15px;margin-top:4px;padding-inline:7px;min-height:40px}
+.spread{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+.width{margin-top:11px}.width output{font:24px var(--book);color:var(--copper)}
+input[type=range]{margin:0;min-height:32px}
+.quick button{font-size:14px;white-space:nowrap;min-height:38px}
+#ctrl .quick{margin-bottom:11px}.costs{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:13px}
+.costs button{text-align:left;background:#fffcf3;padding:12px;border-radius:10px;min-width:0;white-space:normal}
+.costs span{font-size:13px;display:block}.costs b{font:clamp(18px,2.2vw,26px) var(--book);overflow-wrap:anywhere;display:block;margin-top:3px}
+.costs button[aria-pressed=true]{border-color:var(--copper);box-shadow:inset 0 -3px #bc663a;background:#fff2da}
+#decision{margin-top:7px;font-size:14px;color:var(--muted)}
+#handoff{background:var(--night);border-color:var(--night);padding:11px 13px;border-radius:8px;color:#fffef5;font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;margin-top:10px}
+#copy{min-height:39px;font-size:15px}#save{font-size:15px;min-height:41px}#cases{margin-top:10px}
+.ruling{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
+.book{border-top:1px solid #c7bda8;padding-top:29px;margin-top:36px}.book h2{font-size:clamp(31px,4vw,45px);margin:6px 0 11px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.numbers div{border-left:3px solid #59866d;padding:6px 12px}.numbers b{font:32px var(--book);display:block}.numbers .highlight{border-color:var(--copper);color:var(--copper);background:#f9e4bc}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:6px;margin:14px 0}#picks button{padding-inline:6px}
+#picks button[aria-pressed=true]{color:white;background:var(--forest)}
+#near{width:100%;aspect-ratio:2.45;border-radius:10px;background:#163d35}
+.note{margin:8px 0 10px}.note+.note{margin-top:14px}
+.price{font:30px var(--book);color:var(--copper)}.framed{border-bottom:1px solid #ccc2ae;padding:0 0 14px;margin-bottom:12px}
+.clean{margin:17px 0 4px}.clean .tag{display:block;margin-bottom:6px}
+#which button{min-width:45px;flex:auto}
+.stat{font:40px var(--book);color:var(--copper);letter-spacing:-.02em}
+#motionLabel,#fiveText{min-height:48px}#timeline{margin:7px 0}
+#trace{aspect-ratio:1.7}#travel{aspect-ratio:5.2}#rim{background:#14352e;border-top:1px solid #3d6960;padding:12px 18px}.motionlegend{color:#aed4bd;font-size:13px}#fivePlot{aspect-ratio:1.55}
+#trail .tag{letter-spacing:.09em}
+#sources{margin-top:24px}.trail .mini{color:var(--muted)}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1.32fr) minmax(310px,1fr)}.panel{padding:15px}.costs{gap:5px}.costs button{padding:10px}.field .line{padding:10px 12px}.numbers{grid-template-columns:1fr 1fr}.numbers b{font-size:27px}}
+@media(max-width:790px){.grid{grid-template-columns:1fr;gap:12px}.intro{font-size:16px}h1{font-size:clamp(36px,7.5vw,54px)}.book{margin-top:24px;padding-top:20px}.numbers div{font-size:14px}nav a{font-size:14px}.field .line{padding:9px 11px}}
+@media(max-width:440px){.quick button{white-space:normal;padding:6px;flex:1 1 auto}.costs button{padding:8px}.costs span{font-size:12px}.costs b{font-size:17px}.pick2 select{font-size:14px}.panel{padding:13px}.numbers div{padding-left:9px}.field .line{gap:6px}.field .tag{letter-spacing:.07em}nav a{font-size:13px}.field button{font-size:13px;padding:4px 7px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 52 50" aria-hidden="true"><path fill="#efad66" d="M25 15C7 6 1 31 17 41Q23 46 26 47C54 37 48 7 25 15"/><path fill="#e37551" d="M25 15C36 21 34 37 26 47C54 37 48 7 25 15"/><path stroke="#925032" stroke-width="1.6" d="M24 16Q33 24 25 40" fill="none"/><path d="M24 12Q29 0 47 4Q43 15 24 12" fill="#a6c681"/><path d="M11 3Q24 6 25 16" fill="none" stroke="#eed69c" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div>Peachédex <span>·</span> Field notes</div></div>
+<nav aria-label="Sections"><a href="#field">Field</a><a href="#touch">23 cases</a><a href="#five">Five gaps</a><a href="#motion">Motion</a><a href="#trail">Proofs</a></nav></div></header>
+<main>
+<section id="field">
+<div class="tag">Sunflower geometry &nbsp; / &nbsp; B69 – B75</div>
+<h1>Same gaps, <i>different rules.</i></h1>
+<p class="intro">Two spirals overlap. Can one seam bend just once and still touch four empty spots? Start with the four marked here, then ask for a sliver of room inside each square.</p>
+<div class="grid">
+<div>
+<div class="field"><div class="line"><span class="tag" id="fieldTitle">01 · Two spirals</span>
+<div class="flex"><button id="hide" aria-pressed="false">Gaps only</button><button id="zoom" aria-pressed="false">Zoom in</button></div></div>
+<canvas id="plot" role="img" aria-label="Four gaps selected from a synthetic field. Use the numbered row menus to change the selection."></canvas>
+<div class="line"><small id="whichRow">Pick a gap to replace A</small><small id="meter">62 gaps · simulated</small></div></div>
+<div class="costs" id="costs"></div>
+<p id="decision"></p>
+</div>
+<div class="panel" id="ctrl">
+<div class="spread"><label for="preset">Choose four gaps</label><small>Rows start at 0</small></div>
+<select id="preset"><option value="kiss">Just touching · row 4 inside</option><option value="little">A smaller turn of the dial · 47/209</option><option value="line">Four on a line · 899/1396</option><option value="deep">The deepest triangle</option><option value="square">A square · no smallest width</option><option value="custom">My selection</option></select>
+<div id="slots" class="slots"></div>
+<div class="spread width"><label for="side">Full side of each square</label><output id="size" for="side"></output></div>
+<input type="range" id="side" min="0" max="1000" step="1" value="1000">
+<div class="quick" id="snap"><button data-w="0">Centers</button><button data-w="price">Threshold</button><button data-w="1">Unit side</button></div>
+<div class="pick2">
+<label>Allowed seam<select id="seam"><option value="line">One line</option><option value="bend" selected>One bend</option><option value="pair">Two free lines</option><option value="ask">Ask all three</option></select></label>
+<label>Edge rule<select id="edge"><option value="closed">Touch counts</option><option value="room">Leave room</option><option value="ask">Try both</option></select></label>
+</div>
+<div id="verdict" aria-live="polite"><h3 id="call"></h3><p id="because"></p></div>
+<div class="quick"><button id="toggle" class="major">Leave room</button><button id="unknown">Compare rules</button></div>
+<div class="spread"><button id="save">Save ruling ↓</button><a href="#replay">Replay it</a></div></div></div>
+<details id="replay"><summary>What does this ruling actually say?</summary>
+<div id="cases"></div>
+<p>Touch counts on the edge of a closed square. Leave room asks whether some smaller nonnegative width would still work. A joint can be anywhere in the plane, including outside the flower. A straight continuation is allowed.</p>
+<p>Keep your own question. Save the ruling as <code>gaps.json</code> and replay this command from the <code>same-gaps</code> folder in the kit.</p>
+<div id="handoff"></div>
+<p>Exit 0 means yes, 1 means no, 3 means the answer depends on a rule and 2 signals a bad request or a mismatch. The file includes the full question, the field identity and the applicable decisions. It cannot tell you what you intended. <a href="ENGINEERING.md">Read the comparison guide</a>.</p></details>
+</section>
+<section class="book" id="touch">
+<div class="tag">02 · A closer look</div><h2>Twenty-three ways to <i>just</i> make it.</h2>
+<p class="intro">Take all 557,845 groups of four from this field. How many can a single bend reach as you widen the squares from their centers to one grid unit?</p>
+<div class="numbers"><div><b>380,113</b>Fit at the centers</div><div><b>2,808</b>First fit below 1</div><div class="highlight"><b>23</b>First fit at 1</div><div><b>174,901</b>Still out of reach</div></div>
+<div class="grid">
+<div class="panel"><h3>Try a fourth gap</h3><p class="note">Fix rows <b>1, 4 and 24</b>. Every button completes a triangle around row 4. Open one to see why the edge matters.</p>
+<div id="picks"></div>
+<canvas id="near" aria-label="Three magnified unit cells with the line just touching opposite corners."></canvas>
+<p class="small note">Three separate close-ups, centered on each gap. The same straight arm touches all three corners. The other arm reaches the row you choose.</p></div>
+<div class="panel"><div class="tag">One arm · 24 → 1</div><h3 class="note">Why exactly one?</h3><p>The line through the centers misses row 4. To bring it in, shift both endpoints toward 4 and let 4 move the other way.</p>
+<div class="price note">404 ÷ (368 + 36) = 1</div>
+<p>404 is twice the triangle area. Divide by the horizontal and vertical travel added together to get the required full side. Of the three edges, this one is cheapest for all 23 choices.</p>
+<p class="note">Rows 44, 37 and 49 also give equality. <b>No fourth row</b> clears both remaining edges there.</p>
+<a href="Boundary.terms">Read the exact condition</a></div></div>
+<details><summary>Move the width through all 96 positive thresholds up to one</summary>
+<div class="spread"><label for="stairs">First fits at <output id="fraction"></output></label><span class="stat" id="howmany"></span></div>
+<input type="range" id="stairs" min="0" max="95" value="95"><p id="delta"></p></details>
+</section>
+<section class="book" id="five">
+<div class="tag">03 · A trap for a careful inspector</div><h2>Every four fit. <i>All five fail.</i></h2>
+<p class="intro">Hide any one of these five gaps. You can draw a different seam each time. Can you keep one seam when you uncover the last gap?</p>
+<div class="grid"><div class="field"><canvas id="fivePlot" aria-label="Five gaps with one gap optionally hidden and a possible bend drawn through the remaining four."></canvas>
+<div class="line"><small id="fiveNote"></small><button id="frame">Fit joint</button></div></div>
+<div class="panel"><label>Hide a row</label><div class="quick note" id="which"></div>
+<div class="spread"><span class="stat" id="fiveResult"></span><button id="unhide">Show all five</button></div><p class="note" id="fiveText" aria-live="polite"></p>
+<p>Of the ten possible triples, <b>zero</b> fit one straight line at unit width. With five contacts and two arms, one arm would have to touch at least three.</p>
+<p class="note small">The proof also covers smaller sets and repeated gaps. Five is the first possible size of this particular inspection failure.</p>
+<a href="Fifth.terms">See the five-gap control</a></div></div></section>
+<section class="book" id="motion">
+<div class="tag">04 · Can we trust a replay?</div><h2>One path. <i>Three different counts.</i></h2>
+<p class="intro">Keep the two arms fixed at each setting. Move one gap. Does the recorded path of the joint disclose which gaps the arms touched?</p>
+<div class="grid"><div class="field"><canvas id="trace" aria-label="Two arms meeting at the moving joint across the selected field."></canvas><div id="rim"><div class="spread"><span class="tag">Joint up close</span><span class="motionlegend">Travel ≈ 1.19 grid units</span></div><canvas id="travel" aria-label="Magnified path of the joint, equal horizontal and vertical scales."></canvas></div>
+<div class="line"><small>Gold and blue arms · ringed contacts</small><small>Grid coordinates</small></div></div>
+<div class="panel"><label for="scene">Choose the measurements</label>
+<select id="scene"><option value="reference">Original field</option><option value="removed">Lower row 57 by one grid step</option><option value="extra">Move row 0 onto the gold arm</option></select>
+<div class="spread note"><label for="timeline">Setting <output id="step">0</output> of 1,000</label><span class="stat" id="hits"></span></div>
+<input id="timeline" type="range" min="0" max="1000" value="0">
+<div class="spread framed"><span id="coordinates" class="fixed"></span><button id="play">Play</button></div>
+<p id="motionLabel"></p><p class="small note" id="equalities"></p><p>Only four anchors set the path. We replayed 63 fields. All 63 produced the same joint readings, alongside six distinct full replies about the arms and their contacts.</p>
+<p class="small note">This reuses the original motion. Choosing the best path for a changed field would be another problem.</p>
+</div></div></section>
+<section class="book" id="trail"><div class="tag">05 · Follow the work</div><h2>Eight cards, <i>seven baskets.</i></h2>
+<p class="intro">The field is a simulation of two sunflower spirals with 377 sites apiece, one turned by 32°. The 62 rounded gaps come from nearby pairs. You can test the geometry without assuming that any plant grew this way.</p>
+<div id="sources" class="resources"><a href="README.md">Start here</a><a href="MAP.md">Proof map</a><a href="results/joint.txt">Lean &amp; Rocq replay</a><a href="results/claims.txt">Report checks</a><a href="../sunflower-gaps/examples/70-32.csv">Field data</a></div>
+<div id="cards" class="trail"></div></section>
+</main>
+<footer><small>PEACHES · Crab Apples &nbsp; / &nbsp; The drawing rounds for display. Each four-gap decision compares integer products. Open the kit for the proofs, scripts and printable cards.</small><a href="#field">Back to the field ↑</a></footer>
+<script id="data" type="application/json">{"trail":[{"id":"B69","b":69,"title":"The fifth gap","question":"How many of these cells can one line touch?","why":"The original field goes from two exact centers to four cells. Moving row 0 can make it five.","limits":"A rejected straight seam still leaves other explanations. We did not inspect real plants.","folder":"sunflower-gaps","law":"ThresholdLaw","requests":122},{"id":"B70","b":70,"title":"One bend","question":"How far can two free lines get before we ask them to join?","why":"Seven unit cells fit on two lines. The question of whether the arms meet needs a separate test.","limits":"An upper bound for a bend does not supply a common endpoint. See the companion for a four-cell decision.","folder":"one-bend","law":"BottleneckLaw","requests":122},{"id":"census","b":70,"title":"Same gaps, different rules","question":"When can two finite arms with one joint reach four cells?","why":"Of 557,845 field quartets, exactly 23 fit at unit width with no room. Each uses rows 1, 4 and 24.","limits":"The finite counts come from readers. Lean and Rocq separately characterize the boundary and its 23 choices. Four-at-a-time tests can miss a failure at five.","folder":"one-bend","law":"PreciseLaw","requests":578325},{"id":"B71","b":71,"title":"The gentlest turn","question":"Which triples can reach the proposed windows for a joint?","why":"Of 30,856 triples outside the original quartet, 82 fit a line. One pairing of triple and window passes.","limits":"Window feasibility alone does not assert that two directed segments can meet there.","folder":"gentlest-turn","law":"SweepLaw","requests":15},{"id":"B72","b":72,"title":"Room to spare","question":"How small can the full side get while a line still reaches four?","why":"The first four fit at 899/1396. That leaves 497/2792 on each side of a unit cell.","limits":"Finding the best strip prices one arm. The seven-site claim also needs its matching second arm.","folder":"room-to-spare","law":"WidthLaw","requests":120},{"id":"B73","b":73,"title":"Five corners","question":"Which second arm can still turn far enough?","why":"On the original field 16 triples qualify at full width. Seven remain at 899/1396. Rows 54, 56 and 61 win both times.","limits":"A slope test alone leaves the position of the joint to check.","folder":"five-corners","law":"ScreenLaw","requests":15},{"id":"B74","b":74,"title":"Two midpoints","question":"Do the same arms keep touching the same gaps?","why":"There are six distinct full replies. Changing just one non-anchor can give six, seven or eight hits on the same motion.","limits":"The altered fields test an existing path. The best path on each new field is a separate question.","folder":"two-midpoints","law":"FormulaLaw","requests":74},{"id":"B75","b":75,"title":"The bend’s trace","question":"Can we tell those fields apart from the joint alone?","why":"All 63 fields give one identical reply about the joint, even with different lists of gaps touched.","limits":"Agreement on a path cannot certify a hit list. The hyperbola statement uses the stated geometric model.","folder":"bend-trace","law":"ArcLaw","requests":74}],"P":[[-202,-67],[-236,-150],[-249,168],[-336,-208],[-145,-160],[-306,234],[-253,-241],[-175,220],[-551,-70],[-408,246],[-238,293],[-510,228],[-92,242],[-349,321],[14,85],[-177,-330],[34,-94],[47,-196],[79,158],[-645,-238],[-332,-426],[24,-288],[131,80],[-168,-434],[132,-186],[112,-289],[-546,-437],[-383,-513],[114,327],[-203,-533],[99,426],[-378,578],[-262,625],[325,16],[-238,-622],[-468,598],[292,242],[165,-458],[-349,661],[369,199],[385,-190],[-179,-721],[115,615],[367,307],[69,-650],[441,-100],[482,-180],[276,-586],[150,-711],[-6,-797],[569,34],[528,336],[-74,850],[356,615],[363,-621],[-71,-887],[239,-758],[623,-35],[647,88],[660,-118],[398,690],[635,-320]],"source":[[5,98],[10,119],[11,124],[15,174],[18,85],[19,158],[23,140],[24,103],[25,276],[27,213],[32,137],[35,268],[37,82],[40,192],[42,35],[44,127],[47,30],[60,38],[63,27],[67,352],[70,216],[73,59],[76,14],[78,148],[81,25],[94,46],[96,339],[104,271],[105,53],[112,203],[126,87],[129,294],[142,273],[144,0],[146,258],[150,349],[152,24],[162,88],[163,328],[186,16],[191,15],[201,279],[202,155],[207,37],[209,177],[212,10],[246,23],[251,130],[264,198],[277,266],[288,26],[296,63],[299,320],[304,147],[306,151],[311,355],[319,219],[322,39],[343,47],[356,52],[359,181],[369,78]],"sha":"1023acfd20b2134154b84120c0e23dd8c026095d0f24253339812652927db92e","peaks":[3,6,15,17,19,20,21,23,25,26,27,29,34,37,41,44,47,48,49,54,55,56,61],"five":[59,52,35,26,55],"counts":{"atOne":[[1,3,4,24],[1,4,6,24],[1,4,15,24],[1,4,17,24],[1,4,19,24],[1,4,20,24],[1,4,21,24],[1,4,23,24],[1,4,24,25],[1,4,24,26],[1,4,24,27],[1,4,24,29],[1,4,24,34],[1,4,24,37],[1,4,24,41],[1,4,24,44],[1,4,24,47],[1,4,24,48],[1,4,24,49],[1,4,24,54],[1,4,24,55],[1,4,24,56],[1,4,24,61]],"atOrBelowOne":[["37/1129",12],["29/827",27],["1/28",47],["8/193",54],["40/907",37],["16/359",36],["10/183",8],["49/733",36],["17/250",11],["8/117",45],["32/443",16],["26/303",40],["77/834",50],["184/1749",35],["118/995",26],["87/661",56],["79/595",19],["124/879",33],["49/291",13],["95/556",27],["147/835",32],["57/319",31],["277/1533",26],["303/1582",5],["229/1195",33],["254/1301",32],["36/179",21],["245/1153",38],["56/263",23],["47/209",17],["459/1625",26],["57/191",22],["113/373",37],["19/62",20],["6/19",39],["106/315",38],["328/971",21],["613/1747",22],["195/536",21],["404/1075",23],["47/125",39],["120/319",33],["303/749",11],["581/1357",28],["113/263",28],["517/1167",31],["47/104",34],["663/1396",23],["667/1397",7],["633/1322",32],["24/49",31],["267/526",12],["24/47",43],["411/803",11],["661/1272",52],["144/259",42],["48/85",12],["43/76",42],["742/1293",24],["233/401",38],["107/184",9],["893/1525",41],["831/1393",28],["353/587",9],["963/1531",39],["899/1396",23],["233/359",19],["212/325",15],["737/1118",55],["731/1081",40],["13/19",39],["50/73",26],["135/194",29],["500/691",22],["1245/1693",51],["170/227",41],["173/231",31],["242/323",29],["151/194",14],["984/1259",28],["29/36",44],["1051/1273",2],["1370/1651",41],["913/1097",29],["59/67",9],["478/541",45],["17/19",19],["1462/1607",13],["530/581",42],["1029/1126",48],["287/314",31],["737/797",38],["359/382",50],["730/743",29],["425/431",52],["1",23]],"firstPositive":"37/1129","maximum":"474336/1759","mostOftenInside":[[16,9316],[17,8657],[14,8615],[4,7956],[22,7905]],"states":{"equal":23,"large":174901,"small":2808,"zero":380113},"total":557845,"widest":[14,26,52,59],"witnessChecks":4623},"motion":{"distinctOutputs":6,"extra":[[0,[0,2,11,22,57],[54,56,61],[11,22,56,61]],[1000,[0,2,11,22,57],[54,56,61],[11,22,56,57,61]]],"inputs":63,"matchOriginal":56,"reference":[[0,[2,11,22,57],[54,56,61],[11,22,56,61]],[1000,[2,11,22,57],[54,56,61],[11,22,56,57,61]]],"removed":[[0,[2,11,22],[54,56,61],[11,22,56,61]]],"settings":1001}}</script><script>
+'use strict';
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent),P=d.P,abs=Math.abs;
+const models=['line','bend','pair'],titles={line:'One line',bend:'One bend',pair:'Two free lines'},rules={closed:'Touch counts',room:'Leave room'};
+const gcd=(a,b)=>b?gcd(b,a%b):a,q=(x,y=1)=>{let g=gcd(x,y);return [x/g,y/g]},parse=s=>s.includes('/')?s.split('/').map(Number):[Number(s),1],str=v=>v[1]===1?String(v[0]):v.join('/'),diff=(v,u)=>v[0]*u[1]-v[1]*u[0],decimal=v=>v[0]/v[1];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],norm=(a,b)=>[a[1]-b[1],b[0]-a[0]],det=(a,b,p)=>dot(norm(a,b),sub(p,a)),len=([x,y])=>abs(x)+abs(y);
+const indices=[0,1,2,3],other=(...skip)=>indices.filter(i=>!skip.includes(i)),pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const perm=indices.flatMap(i=>other(i).flatMap(j=>other(i,j).map(k=>[i,j,k,6-i-j-k])));
+const square=[[0,0],[5,0],[5,5],[0,5]],preset={kiss:[1,3,4,24],little:[0,1,2,27],deep:[14,26,52,59],line:[2,11,22,57]};
+function analyze(xs){
+ const [a,b,c,p]=xs, vals=[-det(b,c,p),det(a,c,p),-det(a,b,p),det(a,b,c)],positive=vals.filter(v=>v>0).length;
+ let rate=[0,1],attained=true,inner=-1,near=null;
+ if(!vals.includes(0)){
+   if(positive===2)attained=new Set(vals.map(abs)).size!==1;
+   else{
+     inner=vals.findIndex(v=>(v>0)===(positive===1));
+     for(let [i,j] of pairs)if(i!==inner&&j!==inner){
+       let u=xs[i],v=xs[j],z=det(u,v,xs[inner]),r=q(abs(z),len(sub(u,v)));
+       if(!near||diff(r,rate)<0){rate=r;near=[i,j,z]}
+     }
+   }
+ }
+ let minimum=null,cut;
+ for(let n of [[1,0],[0,1],...pairs.map(([i,j])=>norm(xs[i],xs[j]))]){
+   if(!len(n))continue;
+   let l=xs.map(z=>dot(z,n)),hi=Math.max(...l),lo=Math.min(...l),r=q(hi-lo,len(n));
+   if(!minimum||diff(r,minimum)<0){minimum=r;cut=[n,(lo+hi)/2]}
+ }
+ return {rates:{line:minimum,bend:rate,pair:[0,1]},cut,attained,inner,near};
+}
+function receipt(ids,w,m,e){
+ const A=analyze(ids==='square'?square:ids.map(i=>P[i])),cases=[];
+ for(let s of models)if(m==='ask'||m===s)for(let rule of ['closed','room'])if(e==='ask'||rule===e){
+   const r=A.rates[s],ok=s!=='bend'||A.attained,t=diff(w,r);
+   cases.push({seam:s,boundary:rule,threshold:str(r),closedAtThreshold:ok,fits:t>0||t===0&&ok&&rule==='closed'});
+ }
+ return {format:'four-gaps/1',field:ids==='square'?'side-five-square':d.sha,rows:String(ids),side:str(w),seam:m,boundary:e,cases,verdict:cases.every(v=>v.fits)?'yes':cases.some(v=>v.fits)?'depends':'no'};
+}
+function bend(xs,A,w){
+ if(!A.attained){
+   if(!w)return null;
+   let [a,b,c,p]=perm.find(([i,j,k,l])=>!len(sub(add(xs[i],xs[k]),add(xs[j],xs[l])))).map(i=>xs[i]);
+   return [b,add(p,mul(sub(p,c),2*len(sub(a,p))/w)),c];
+ }
+ const far=z=>z.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ if(A.inner>=0){
+   let [i,j,z]=A.near,n=norm(xs[i],xs[j]),shift=mul(n.map(x=>x>0?1:-1),z/(2*len(n)));
+   let [a,,b]=far([add(xs[i],shift),add(xs[j],shift),sub(xs[A.inner],shift)]);
+   return [b,a,xs[6-i-j-A.inner]];
+ }
+ for(let i of indices){
+   let [a,b,c]=far(other(i).map(j=>xs[j]));
+   if(!det(a,b,c))return [c,a,xs[i]];
+ }
+ for(let t of perm){
+    let [a,b,c,p]=t.map(i=>xs[i]),f=det(a,b,c),g=det(a,b,p);
+    if(f>g&&g>0&&det(c,p,a)>0&&det(c,p,b)>0)return [b,mul(sub(mul(p,f),mul(c,g)),1/(f-g)),c];
+ }
+ throw Error('No pair of supporting edges');
+}
+let ids=preset.kiss.slice(),isSquare=false,width=[1,1],slot=0,gapsOnly=false,zoom=false,chosen=3,omit=59,showFar=false;
+const field=()=>isSquare?square:ids.map(i=>P[i]),current=()=>receipt(isSquare?'square':ids,width,$('seam').value,$('edge').value);
+function choose(i,n){
+ if(isSquare)return;
+ ids[i]=n;slot=(i+1)%4;$('preset').value='custom';chosen=null;refresh();
+}
+for(let i of indices){
+ let label=document.createElement('label');label.textContent='ABCD'[i]+' · row';
+ let s=document.createElement('select');s.id='s'+i;
+ P.forEach((p,n)=>s.add(new Option(n,n)));
+ s.onfocus=()=>{slot=i;mark()};s.onchange=()=>choose(i,+s.value);
+ label.append(s);$('slots').append(label);
+}
+function mark(){
+ indices.forEach(i=>$('s'+i).parentElement.classList.toggle('active',!isSquare&&i===slot));
+ $('whichRow').textContent=isSquare?'Synthetic square · side 5':'Click a gap to replace '+ 'ABCD'[slot]+' · row '+ids[slot];
+}
+function selectCase(k){
+ if(k==='custom'&&isSquare)k='kiss';
+ $('preset').value=k;
+ if(k==='custom')return;
+ isSquare=k==='square';ids=(preset[k]||preset.kiss).slice();slot=0;chosen=k==='kiss'?3:null;
+ $('seam').value=k==='line'?'line':'bend';$('edge').value='closed';zoom=false;
+ width=k==='little'?[47,209]:k==='line'?[899,1396]:isSquare?[0,1]:[1,1];refresh();
+}
+$('preset').onchange=e=>selectCase(e.target.value);
+$('seam').onchange=$('edge').onchange=()=>refresh();
+$('toggle').onclick=()=>{$('edge').value=$('edge').value==='closed'?'room':'closed';refresh()};
+$('unknown').onclick=()=>{$('edge').value=$('seam').value='ask';refresh()};
+$('side').oninput=e=>{width=q(+e.target.value,1000);refresh()};
+$('snap').onclick=e=>{
+ let v=e.target.dataset.w;if(!v)return;
+ width=v==='price'?analyze(field()).rates[$('seam').value==='ask'?'bend':$('seam').value]:q(+v);refresh();
+};
+$('hide').onclick=()=>{gapsOnly=!gapsOnly;refresh()};
+$('zoom').onclick=()=>{zoom=!zoom;refresh()};
+$('costs').onclick=e=>{const el=e.target.closest('button');if(!el)return;$('seam').value=el.dataset.s;refresh()};
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(current(),null,2)+'\n'],{type:'application/json'}));
+ a.download='gaps.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+function refresh(){
+ const v=current(),m=v.seam==='ask'?'bend':v.seam, xs=field(), A=analyze(xs), r=A.rates[m];
+ indices.forEach(i=>{
+   const el=$('s'+i);
+   el.disabled=isSquare;el.value=isSquare?i:ids[i];el.title='('+xs[i].join(', ')+')';
+ });
+ $('slots').hidden=isSquare;mark();
+ $('hide').disabled=isSquare;$('hide').setAttribute('aria-pressed',gapsOnly&&!isSquare);
+ $('fieldTitle').textContent=isSquare?'01 · Square control':'01 · Two spirals';
+ $('meter').textContent=isSquare?'4 corners':'62 gaps · simulated';
+ $('zoom').setAttribute('aria-pressed',zoom);
+ $('size').textContent=str(width);$('side').max=Math.ceil(Math.max(decimal(r),decimal(width),1))*1000;$('side').value=Math.round(decimal(width)*1000);
+ $('side').setAttribute('aria-valuetext',str(width)+' grid units');
+ $('snap').querySelector('[data-w=price]').textContent=v.seam==='ask'?'Bend threshold':'Threshold';
+ $('costs').innerHTML=models.map(s=>'<button data-s="'+s+'" aria-pressed="'+(s===v.seam)+'"><span>'+titles[s]+'</span><b>'+(s==='bend'&&!A.attained?'&gt; ':'')+str(A.rates[s])+'</b></button>').join('');
+ $('decision').textContent='Full side needed when touching counts. '+(A.attained?'Pick a rule above to test it.':'For a parallelogram, every positive side works but zero fails.');
+ $('verdict').dataset.k=v.verdict;
+ $('call').textContent={yes:'Yes, it fits.',no:'No, it cannot fit.',depends:'It depends on the rule.'}[v.verdict];
+ const edge=v.boundary,cmp=diff(width,r);
+ $('because').textContent=v.cases.length>1?(v.cases.filter(c=>c.fits).length+' of '+v.cases.length+' choices fit. The field highlights '+titles[m].toLowerCase()+'. See all rulings below.'):
+ m==='bend'&&!A.attained?(!cmp?'Opposite sides stay parallel. Allow any positive width and a joint can meet both arms.':'The joint can be very far away. Try “Fit joint” to follow it.'):
+ cmp===0?(edge==='room'?'The side equals the threshold. There is no smaller working width.':m==='bend'&&A.inner>=0?'A straight arm just grazes three squares. Any smaller width loses this fit.':'This is the first working width. Try asking for a little room.'):
+ cmp<0?'The width is below '+str(r)+'. The dashed line marks a candidate that misses.':
+ m==='pair'?'Two gaps per line always work. There is no requirement to join them.':'A narrower square would still work. The threshold is '+str(r)+'.';
+ $('toggle').textContent=edge==='closed'?'Leave room':'Count touches';
+ $('cases').innerHTML=v.cases.map(c=>'<div class="ruling"><span>'+titles[c.seam]+' · '+rules[c.boundary]+'</span><b>'+(c.fits?'Yes':'No')+' · '+(c.closedAtThreshold&&c.boundary==='closed'?'≥ ':'> ')+c.threshold+'</b></div>').join('');
+ $('handoff').textContent='python3 -B gate.py '+[v.rows,v.side,v.seam,v.boundary].join(' ')+' --compare gaps.json';
+ document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===chosen));
+ paintField();
+}
+const art=document.createElement('canvas');art.width=2940;art.height=2400;
+function grow(){
+ const c=art.getContext('2d');c.translate(1470,1200);
+ const sky=c.createRadialGradient(-100,0,0,0,0,1980);
+ sky.addColorStop(0,'#295d47');sky.addColorStop(.75,'#0b302a');sky.addColorStop(1,'#12382d');
+ c.fillStyle=sky;c.fillRect(-1470,-1200,2940,2400);
+ for(const center of [-300,300]){
+  c.save();c.translate(center,0);
+  for(let j=0;j<68;j++){
+    c.save();c.rotate(j*Math.PI/34+(center<0?0:.03));
+    let L=1100+Math.sin(2.1*j)*55;
+    const petal=c.createLinearGradient(860,0,L,0);
+    petal.addColorStop(0,'#80521d');petal.addColorStop(.6,j%3?'#dc9032':'#bd742c');petal.addColorStop(1,'#ffcb5e');c.fillStyle=petal;
+    c.beginPath();c.moveTo(848,-27);c.quadraticCurveTo(1000,-100,L,6);c.quadraticCurveTo(1000,75,848,27);c.closePath();c.fill();
+    c.beginPath();c.moveTo(926,0);c.quadraticCurveTo(1009,-22,L-22,3);c.strokeStyle='#7f50175a';c.lineWidth=4;c.stroke();c.restore();
+  }c.restore();
+ }
+ for(const center of [-300,300]){
+   const hue=c.createRadialGradient(center,0,0,center,0,1000);
+   hue.addColorStop(0,'#526635');hue.addColorStop(.7,'#49411e');hue.addColorStop(1,'#392816');
+   c.fillStyle=hue;c.beginPath();c.arc(center,0,1003,0,2*Math.PI);c.fill();
+ }
+ for(let k=0;k<2;k++){
+   const omit=new Set(d.source.map(t=>t[k]));
+   for(let j=0;j<377;j++){
+     if(omit.has(j))continue;
+     let a=j*Math.PI*(3-Math.sqrt(5))+k*32*Math.PI/180,r=1000*Math.sqrt((j+.5)/377);
+     c.save();c.translate((k?300:-300)+r*Math.cos(a),r*Math.sin(a));c.rotate(a+.72);
+     const seed=c.createLinearGradient(-28,-32,21,28);
+     seed.addColorStop(0,k?'#f6bf5b':'#ffe070');seed.addColorStop(.37,k?'#bf7425':'#d9a531');seed.addColorStop(1,k?'#563719':'#73511c');
+     c.beginPath();c.ellipse(0,0,28,39,0,0,Math.PI*2);c.fillStyle=seed;c.fill();
+     c.strokeStyle='#1e2114c0';c.lineWidth=3;c.stroke();c.fillStyle=k?'#492b17':'#4c3c19';c.beginPath();c.ellipse(1,4,14,23,.1,0,Math.PI*2);c.fill();c.restore();
+   }
+ }
+}
+grow();
+const bounds=(rows,pad=1.32)=>{
+ let xs=rows.map(t=>t[0]),ys=rows.map(t=>t[1]),a=Math.min(...xs),b=Math.max(...xs),u=Math.min(...ys),v=Math.max(...ys);
+ return [(a+b)/2,(u+v)/2,Math.max(1,b-a)*pad,Math.max(1,v-u)*pad];
+};
+function page(id,frame,background){
+ let el=$(id),w=el.clientWidth,h=el.clientHeight,ratio=Math.min(2,devicePixelRatio||1);
+ el.width=Math.round(w*ratio);el.height=Math.round(h*ratio);
+ const c=el.getContext('2d');c.scale(ratio,ratio);
+ let [a,b,d,e]=frame,s=Math.min(w/d,h/e),ox=w/2-s*a,oy=h/2+s*b;
+ function pos([x,y]){return [ox+s*x,oy-s*y]}
+ c.fillStyle='#10372f';c.fillRect(0,0,w,h);
+ if(background){c.save();c.translate(ox,oy);c.scale(s,-s);c.drawImage(art,-1470,-1200);c.restore();c.fillStyle='rgba(15,24,10,.22)';c.fillRect(0,0,w,h)}
+ else{
+   let stride=10**Math.ceil(Math.log10(34/s));if(stride*s>120)stride/=2;
+   c.fillStyle='#8ecfbb24';
+   for(let i=ox%(s*stride);i<w;i+=s*stride)c.fillRect(i,0,1,h);
+   for(let i=oy%(s*stride);i<h;i+=s*stride)c.fillRect(0,i,w,1);
+ }
+ function circle(p,r,fill,stroke='#10372f',lw=1.4){
+   c.beginPath();c.arc(...pos(p),r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.lineWidth=lw;c.strokeStyle=stroke;c.stroke();
+ }
+ function lines(points,col,dash=false,thin=false){
+   c.save();c.lineJoin='round';c.lineCap='round';if(dash)c.setLineDash([5,6]);
+   c.beginPath();c.moveTo(...pos(points[0]));for(let p of points.slice(1))c.lineTo(...pos(p));
+   if(!thin){c.strokeStyle='#102017cd';c.lineWidth=6;c.stroke()}
+   c.strokeStyle=col;c.lineWidth=thin?1.4:3;c.stroke();c.restore()
+ }
+ const used=[],avoid=[];
+ function label(p,str,col='#fff3d0'){
+   const [x,y]=pos(p);if(x<0||x>w||y<0||y>h)return;
+   c.save();c.font='bold '+(w<410?12:14)+'px Segoe UI, sans-serif';c.textAlign='center';c.textBaseline='middle';
+   const a=c.measureText(str).width/2+6;let r=x,t=y;
+   for(let [dx,dy]of [[0,-27],[0,27],[a+13,0],[-a-13,0],[a+12,-27],[-a-12,27],[a+12,27],[-a-12,-27],[0,-51],[0,51],[a+14,51],[-a-14,-51],[a+14,-51],[-a-14,51]]){
+     r=Math.max(a+2,Math.min(w-a-2,x+dx));t=Math.max(13,Math.min(h-13,y+dy));
+     if(!avoid.some(([u,v])=>abs(u-r)<a+9&&abs(v-t)<20)&&!used.some(([u,v,b])=>abs(u-r)<a+b+3&&abs(v-t)<25)&&Math.hypot(r-x,t-y)>15)break;
+   }
+   used.push([r,t,a]);
+   c.strokeStyle=col;c.lineWidth=1.2;c.beginPath();c.moveTo(x,y);c.lineTo(r,t);c.stroke();
+   c.beginPath();c.roundRect(r-a,t-11,2*a,22,6);c.fillStyle='#0c3129';c.fill();c.stroke();
+   c.fillStyle=col;c.fillText(str,r,t);c.restore();
+ }
+ function spot(p,bright=true){circle(p,Math.max(3,Math.min(w/103,6)),bright?'#99eee0':'#6ea695','#022a25',1.7)}
+ function joint(p){circle(p,5,'#fffcee','#143329',2)}
+ return {c,w,h,pos,s,spot,avoid,circle,lines,label,joint,out:p=>{let [x,y]=pos(p);return x<10||y<10||x>w-10||y>h-10}};
+}
+let hover=[];
+function paintField(){
+ const xs=field(),A=analyze(xs),m=$('seam').value==='ask'?'bend':$('seam').value,fail=diff(width,A.rates[m])<0||!decimal(width)&&!A.attained&&m==='bend';
+ const trial=bend(xs,A,decimal(width)),extra=m==='bend'&&trial?[trial[1]]:[],frame=isSquare||zoom?bounds(xs.concat(zoom?extra:[]),1.55):[0,0,2840,2140];
+ const obj=page('plot',frame,!gapsOnly&&!isSquare&&(!zoom||frame[2]>560)),{w,c,s,pos,spot,lines,circle,label,out,joint}=obj;
+ if(!isSquare)P.forEach(p=>spot(p));
+ hover=P.map(pos);obj.avoid.push(...xs.map(pos));
+ if(isSquare)lines(xs.concat([xs[0]]),'#7fb7aa',true,true);
+ if(!isSquare&&A.inner>=0){let tri=other(A.inner).map(i=>xs[i]);lines([...tri,tri[0]],'#fff5d4c9',true,true)}
+ let side=decimal(width)*s;
+ if(side>=1.5)for(let p of xs){let [x,y]=pos(p);c.fillStyle='#a6efda4a';c.strokeStyle='#e3f8eb';c.lineWidth=1.4;c.fillRect(x-side/2,y-side/2,side,side);c.strokeRect(x-side/2,y-side/2,side,side)}
+ const jointOutside=!!extra.length&&out(extra[0]),noRoom=!fail&&diff(width,A.rates[m])===0&&$('edge').value==='room',miss=fail||noRoom;
+ if(m==='bend'&&trial){
+    lines([trial[0],trial[1]],miss?'#ffb290':'#ffe079',miss);
+    lines([trial[2],trial[1]],miss?'#ffb290':'#70fff0',miss);
+    joint(trial[1]);
+ }else if(m==='line'){
+    let [n,c]=A.cut,x=mul(n,c/dot(n,n)),v=mul([-n[1],n[0]],5000/len(n));
+    lines([sub(x,v),add(x,v)],miss?'#ffb290':'#ffe079',miss);
+ }else{lines(xs.slice(0,2),'#ffe079',miss);lines(xs.slice(2),'#70fff0',miss)}
+ let spots=new Map();
+ xs.forEach((p,i)=>{let n=spots.get(String(p))||{p,letters:'',id:isSquare?'':ids[i]};n.letters+='ABCD'[i];spots.set(String(p),n)});
+ for(let {p,letters,id} of spots.values()){
+    let tint=A.inner>=0&&letters.includes('ABCD'[A.inner])?'#ffbc7b':'#fff4b7';
+    circle(p,7,'#0f362c',tint,2.6);circle(p,2.6,tint,tint,1);label(p,letters+' '+id,tint);
+ }
+ if(extra.length&&!out(extra[0])&&!xs.some(p=>len(sub(p,extra[0]))*s<25))label(extra[0],'joint','#fff');
+ $('zoom').disabled=isSquare&&!trial&&!zoom;$('zoom').textContent=zoom?'Reset view':jointOutside?'Fit joint':'Zoom in';
+ if(jointOutside)$('meter').textContent='Joint outside frame';
+ if(isSquare&&trial&&!zoom&&jointOutside&&current().cases.length===1)$('because').textContent='The two arms meet far outside this square. Choose “Fit joint” to find their common endpoint.';
+}
+function closest(ev){
+ const box=$('plot').getBoundingClientRect();
+ let x=ev.clientX-box.left,y=ev.clientY-box.top,p=-1,best=20;
+ hover.forEach(([a,b],i)=>{let r=Math.hypot(x-a,y-b);if(r<best){p=i;best=r}});
+ return p;
+}
+$('plot').onclick=e=>{let i=closest(e);if(!isSquare&&i>=0)choose(slot,i)};
+$('plot').onpointermove=e=>{let i=closest(e);if(!isSquare&&i>=0)$('whichRow').textContent='Row '+i+' · ('+P[i].join(', ')+') → '+'ABCD'[slot];else mark()};
+$('plot').onpointerleave=mark;
+function paintNear(){
+ const {w,h,c}=page('near',[0,0,4,2],false),l=Math.min(h*.53,w*.2);
+ for(let i=0;i<3;i++){
+   let cx=(i+.5)*w/3,cy=h*.55,k=i===1?1:-1;
+   c.fillStyle='#c1e6bd28';c.fillRect(cx-l/2,cy-l/2,l,l);c.lineWidth=1.5;c.strokeStyle='#d9efbb';c.strokeRect(cx-l/2,cy-l/2,l,l);
+   c.textAlign='center';c.font='bold 13px Segoe UI, sans-serif';c.fillStyle='#faf6e9';c.fillText('Row '+[1,4,24][i],cx,18);
+   let x=cx+k*l/2,y=cy-k*l/2;c.beginPath();c.moveTo(cx-l*.72,y+(cx-l*.72-x)*36/368);c.lineTo(cx+l*.72,y+(cx+l*.72-x)*36/368);
+   c.strokeStyle='#ffda77';c.lineWidth=2;c.stroke();c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fillStyle='#ffde68';c.fill();
+ }
+}
+for(let k of d.peaks){
+ let el=document.createElement('button');el.textContent=k;el.setAttribute('aria-label','Try row '+k);
+ el.onclick=()=>{isSquare=false;ids=[1,k,4,24];chosen=k;slot=1;zoom=true;width=q(1);$('preset').value=k===3?'kiss':'custom';$('edge').value='closed';$('seam').value='bend';refresh();$('preset').focus({preventScroll:true});$('field').scrollIntoView()};
+ $('picks').append(el);
+}
+function count(){
+ let i=+$('stairs').value,prices=d.counts.atOrBelowOne,[p,n]=prices[i],all=380113+prices.slice(0,i+1).reduce((a,v)=>a+v[1],0);
+ $('fraction').textContent=p;$('howmany').textContent=all.toLocaleString('en-US');
+ $('delta').textContent=n+' enter at exactly this width. '+(all-n).toLocaleString('en-US')+' still fit with room to spare.';
+}
+$('stairs').oninput=count;
+for(let i of d.five){
+ const el=document.createElement('button');el.textContent=i;el.onclick=()=>{omit=i;showFar=false;fiveDraw()};$('which').append(el);
+}
+$('unhide').onclick=()=>{omit=null;showFar=false;fiveDraw()};$('frame').onclick=()=>{showFar=!showFar;fiveDraw()};
+function fiveDraw(){
+ const xs=d.five.filter(i=>i!==omit).map(i=>P[i]), trial=omit===null?null:bend(xs,analyze(xs),1);
+ const pts=d.five.map(i=>P[i]), pen=page('fivePlot',bounds(showFar&&trial?pts.concat([trial[1]]):pts,1.38),false);
+ document.querySelectorAll('#which button').forEach(el=>el.setAttribute('aria-pressed',+el.textContent===omit));
+ if(trial){pen.lines(trial.slice(0,2),'#ffdd72');pen.lines(trial.slice(1),'#80ebe3');pen.joint(trial[1])}
+ for(let i of d.five){pen.circle(P[i],7,i===omit?'#163a31':'#9befdd',i===omit?'#9bb6a8':'#f2f7da');pen.label(P[i],i===omit?i+' hidden':String(i),i===omit?'#b5ccbc':'#ffedb1')}
+ let distant=trial&&pen.out(trial[1]);
+ if(trial&&!distant&&!pts.some(z=>len(sub(z,trial[1]))*pen.s<22))pen.label(trial[1],'joint','#fff');
+ $('fiveNote').textContent=!trial?'All five visible':distant?'Joint outside the frame':'One joint · two arms';
+ $('frame').hidden=!showFar&&!distant;$('frame').textContent=showFar?'Fit gaps':'Fit joint';
+ $('unhide').disabled=!trial;
+ $('fiveResult').textContent=trial?'Four fit':'Five fail';
+ $('fiveText').textContent=trial?'Row '+omit+' is covered up. These four gaps fit one bend. Try a different group and watch where its joint has to go.':'Every four passed. Their witnesses used different seams. There is no single witness for all five.';
+}
+function pose(j,scene){
+ const D=1396000,r=D-497*j,g=148*D+r,v=641*D-r,h=438*D+r,z=396*D-r,a=308*v-379*g,b=874*h+1078*z;
+ const t=P.slice();if(scene==='extra')t[0]=[0,110];if(scene==='removed')t[57]=[623,-36];
+ const gold=[],blue=[],touch=[];
+ t.forEach(([x,y],i)=>{
+    let u=abs(2*(g*x+v*y)-a)-789*r,w=abs(2*(h*x-z*y)-b)-834*r;
+    if(u<=0)gold.push(i);if(w<=0)blue.push(i);if(u===0||w===0)touch.push(i);
+ });
+ const k=2*(g*z+v*h),o=[(a*z+v*b)/k,(a*h-g*b)/k];
+ return {gold,blue,touch,t,o,ends:[[-920,(a/2+920*g)/v],[-920,(-920*h-b/2)/z]]};
+}
+const arc=Array.from({length:1001},(_,j)=>pose(j,'reference').o);
+function track(j,o){
+ const obj=page('travel',[844.59,-86.395,1.62,.59],false);
+ obj.lines(arc,'#91bba3',true,true);
+ if(j)obj.lines(arc.slice(0,j+1),'#ffdd73');
+ obj.circle(arc[0],3,'#fbe097');obj.circle(arc[1000],3,'#8cecdf');
+ obj.joint(o);obj.circle(o,9,'#ffe4932b','#ffe38b',1.5);
+ const ctx=obj.c;ctx.fillStyle='#deeddf';ctx.font='600 12px Segoe UI';ctx.textAlign='left';ctx.fillText('0',6,obj.h-6);ctx.textAlign='right';ctx.fillText('1,000',obj.w-4,15)
+}
+function motion(){
+ const j=+$('timeline').value, scene=$('scene').value;
+ const {gold,blue,touch,t,o,ends}=pose(j,scene),pen=page('trace',[90,0,2010,1960],false);
+ t.forEach(p=>pen.spot(p));
+ pen.avoid.push(...[...gold,...blue].map(k=>pen.pos(t[k])),pen.pos(o));
+ for(let [i,color,rows]of [[0,'#ffdb66',gold],[1,'#7ceaff',blue]]){
+    pen.lines([o,ends[i]],color);
+    for(let k of rows){pen.circle(t[k],6,'#11362a',color,2);pen.label(t[k],String(k),color)}
+ }
+ pen.joint(o);pen.label(o,'joint','#fff');
+ if(scene!=='reference'){let i=scene==='extra'?0:57;pen.circle(t[i],10,'#ff9c5524','#fff',1.4)}
+ track(j,o);$('step').textContent=j;$('hits').textContent=new Set([...gold,...blue]).size+' hits';
+ $('coordinates').textContent='('+o.map(x=>x.toFixed(5)).join(', ')+')';
+ $('motionLabel').textContent='Gold touches '+gold.join(', ')+'. Blue touches '+blue.join(', ')+'.';
+ $('equalities').textContent='On an edge · '+touch.join(', ');
+}
+let clock=0;
+function stop(){clearInterval(clock);clock=0;$('play').textContent='Play'}
+$('timeline').oninput=()=>{stop();motion()};$('scene').onchange=motion;
+$('play').onclick=()=>{
+ if(clock){stop();return}
+ if(+$('timeline').value===1000)$('timeline').value=0;
+ $('play').textContent='Pause';clock=setInterval(()=>{let j=Math.min(1000,+$('timeline').value+5);$('timeline').value=j;motion();if(j===1000)stop()},45);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('cards').innerHTML=d.trail.map(r=>{
+ let f='cards/'+r.id+'/CRAB-APPLES.',tag=r.id==='census'?'B70 · Companion':r.id,folder=r.id==='census'?'':'../'+r.folder+'/';
+ return '<article><span class="tag">'+tag+' · '+r.title+'</span><h3>'+r.question+'</h3><p>'+r.why+'</p><p class="small">'+r.limits+'</p><span class="mini">'+r.requests.toLocaleString('en-US')+' requests · '+r.law+'</span><div class="resources"><a href="'+f+'md">Method</a><a href="'+f+'html">Edit card</a><a href="'+f+'pdf">Print</a><a href="'+folder+'MAP.md">Proof map</a><a href="'+(r.id==='census'?'#field':folder+'index.html')+'">Try it</a></div></article>';
+}).join('');
+function route(){
+ let target=location.hash||'#field';document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ if(target==='#replay')$('replay').open=true;
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{paintField();paintNear();fiveDraw();motion()});
+refresh();count();fiveDraw();motion();paintNear();route();
+</script></body></html>

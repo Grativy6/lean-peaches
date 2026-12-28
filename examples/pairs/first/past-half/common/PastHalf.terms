@@ -1,0 +1,111 @@
+@@ halfwayRow
+  fun k => addN (times 2 k) 1
+@@ forward
+  fun a d => addN (times 2 a) d
+@@ firstLine
+  fun k => addN (addN (times 3 k) 13) (cut (addN k 14) 18)
+@@ extra
+  fun k => bigger (cut (addN k 14) 18) (cut (subN k 202) 14)
+@@ endRow
+  fun k => addN (addN (times 3 k) 13) (extra k)
+@@ isPower
+  fun x => someN (fun b => eqN x (power 2 b))
+@@ eventAt
+  fun n k => both (ltN k n) (isPower (count n k))
+@@ reads
+  fun w => allN (fun k => allN (fun n => given (leN 2 k) (given (ltN k 958)
+    (given (ltN (halfwayRow k) n) (given (leN n (firstLine k)) (visible w (count n k)))))))
+@@ allowed
+  fun c => allN (fun k => allN (fun n => given (leN 2 k)
+    (given (leN (times 18 n) (addN (times 55 k) c)) (iffP (warning n k) (eqN n (halfwayRow k))))))
+@@ affine
+  fun b => allN (fun k => allN (fun n => given (leN 2 k)
+    (given (leN n (addN (addN (times 3 k) b) (extra k))) (iffP (eventAt n k) (eqN n (halfwayRow k))))))
+@@ PowerLaw
+  allN (fun n => allN (fun k =>
+    iffP (warning n k) (eventAt n k)))
+@@ OriginalLaw
+  allN (fun k => allN (fun n => given (ltN 0 k) (
+    given (leN n (times 3 (next k))) (
+    iffP (warning n k) (eqN n (halfwayRow k))))))
+@@ HalfLaw
+  allN (fun k => allN (fun d =>
+    eqN (addN (times 2 (count (forward (next k) d) k)) (span (next k) d)) (power 2 (forward (next k) d))))
+@@ DivisorLaw
+  allN (fun n => allN (fun a => allN (fun e =>
+    allN (fun t => given (both (ltN 0 a) (leN a n)) (given (ltN 0 t) (
+    given (divides (power 2 e) (times (bin n a) t)) (
+    leN (power 2 e) (times n t))))))))
+@@ CommonLaw
+  allN (fun t =>
+    someN (fun b => both (ltN 0 b) (both
+      (allN (fun i => given (leN i t) (divides (bin t i) b)))
+      (leN (times (next t) b) (power 4 t)))))
+@@ ObstructionLaw
+  allN (fun a => allN (fun d => allN (fun e =>
+    given (ltN 0 a) (given (divides (power 2 e) (span a d)) (
+    leN (power 2 e) (times (forward a d) (times (power 2 (next d)) (bin (addN a d) (cut d 2)))))))))
+@@ CountLaw
+  allN (fun a => allN (fun d => allN (fun k =>
+    given (eqN a (next k)) (given (eventAt (forward a d) k) (
+    leN (count (forward a d) k) (times (forward a d) (times (power 2 d) (bin (addN a d) (cut d 2)))))))))
+@@ ReachLaw
+  allN (fun a => allN (fun u => given (leN (times 5 u) a) (
+    leN (times (power 16 u) (bin (times 3 a) a)) (times (power 11 u) (bin (addN (times 3 a) u) a)))))
+@@ CompareLaw
+  allN (fun a => allN (fun d => allN (fun u =>
+    allN (fun k => given (eqN a (next k)) (given (leN (times 5 u) a) (
+    given (leN d (addN a u)) (given (eventAt (forward a d) k) (
+    leN (times (power 16 u) (bin (times 3 a) a))
+      (times (times (times (times 16 a) (power 11 u)) (power 2 (addN a u)))
+        (bin (forward a u) (cut d 2)))))))))))
+@@ TiltLaw
+  allN (fun a => allN (fun u => allN (fun t =>
+    given (leN (times 2 t) (addN a u)) (
+    leN (times (times (power (bin (forward a u) t) 2) (power 27 a)) (power 3 u))
+      (times (power 256 a) (power 16 u))))))
+@@ SeedLaw
+  safeCompare 959 64
+@@ GlideLaw
+  allN (fun a => allN (fun i => given (leN (addN 959 (times 14 i)) a) (
+    safeCompare a (addN 64 i))))
+@@ BanLaw
+  allN (fun a => allN (fun d => allN (fun u =>
+    allN (fun k => given (eqN a (next k)) (given (leN (times 5 u) a) (
+    given (leN d (addN a u)) (given (safeCompare a u) (
+    deny (eventAt (forward a d) k)))))))))
+@@ LargeLaw
+  allN (fun k => allN (fun n => given (leN 958 k) (
+    given (ltN (halfwayRow k) n) (given (leN n (endRow k)) (
+    deny (eventAt n k))))))
+@@ WitnessLaw
+  tailValue 1239 503 30 29 18
+@@ SmallLaw
+  allN (fun w => given (ltN w 30) (
+    deny (visible w (count 1239 503))))
+@@ PrecisionLaw
+  both (reads 30) (allN (fun w => given (reads w) (leN 30 w)))
+@@ GeometryLaw
+  allN (fun k => allN (fun n => given (leN 2 k) (
+    iffP (leN n (endRow k))
+      (either (leN (times 18 n) (addN (times 55 k) 248)) (leN (addN (times 14 n) 20) (times 43 k))))))
+@@ FullLaw
+  allN (fun k => allN (fun n => given (leN 2 k) (
+    given (leN n (endRow k)) (
+    iffP (warning n k) (eqN n (halfwayRow k))))))
+@@ AllCountsLaw
+  allN (fun k => allN (fun n => given (leN 2 k) (
+    given (leN n (endRow k)) (
+    iffP (isPower (count n k)) (either (leN n k) (eqN n (halfwayRow k)))))))
+@@ PriceLaw
+  allN (fun b =>
+    iffP (affine b) (leN b 13))
+@@ SlopeLaw
+  allN (fun c =>
+    iffP (allowed c) (leN c 248))
+@@ LaterLaw
+  allN (fun k => allN (fun n => given (leN 2 k) (
+    given (warning n k) (given (diff n (halfwayRow k)) (
+    both (ltN (addN (times 55 k) 248) (times 18 n)) (ltN (times 43 k) (addN (times 14 n) 20)))))))
+@@ ExamplesLaw
+  both (warning 7 1) (warning 23 3)

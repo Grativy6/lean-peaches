@@ -1,0 +1,26 @@
+@@ Depart : Clock → Nat → Nat → Scalar
+fun c n h => subtract unitMass (sumTo n (fun r => sumTo r (fun f => c h r f)))
+@@ Always : Rates → Nat → Scalar → Prop
+fun w n x => allW (fun v => implies (past w v n)
+ (allN (fun h => implies (leN n h) (leR x (v h zero)))))
+@@ Next : Rates → Nat → Scalar → Prop
+fun w n y => someW (fun v => both (past w v n) (eqR (v (nextN n) zero) y))
+@@ TableLaw : Prop
+allM (fun c => implies (table c) (allN (fun n => allN (fun h =>
+ implies (leN n h) (implies (positiveR (Depart c n h)) (allN (fun r =>
+ implies (leN r n) (allN (fun f =>
+  eqR (quotient (subtract (c n r f) (c h r f)) (Depart c n h))
+      (quotient (countRF r f) (masks n)))))))))))
+@@ BeforeLaw : Prop
+allW (fun w => implies (legal w) (allN (fun n => allN (fun h =>
+ implies (leN n h) (allN (fun r => implies (leN r n) (allN (fun f =>
+  eqR (cellMass w n r f) (plusR (cellMass w h r f)
+   (productR (subtract unitMass (heldMass w n h)) (quotient (countRF r f) (masks n))))))))))))
+@@ QuietLaw : Prop
+allW (fun w => implies (legal w) (allN (fun n => allR (fun x =>
+ iffP (Always w n x) (someN (fun j => both (leN j n)
+  (leR (plusR x (w n j)) (w n zero))))))))
+@@ RangeLaw : Prop
+allW (fun w => implies (legal w) (allN (fun n => allR (fun y =>
+ iffP (Next w n y) (both (leR y (w n zero))
+  (allN (fun j => implies (leN j n) (leR (subtract (w n zero) y) (w n j)))))))))

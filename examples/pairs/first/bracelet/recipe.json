@@ -1,0 +1,112 @@
+{
+  "module": "TwoReaders",
+  "lean": [
+    "RingJob",
+    "Selection",
+    "Travel",
+    "Arithmetic",
+    "First",
+    "NextPrime",
+    "Nineteen",
+    "PaceCut"
+  ],
+  "rocq": [
+    "PaceCut"
+  ],
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "deepStack": true,
+  "rocqBytecode": true,
+  "expected": {
+    "lean": 28,
+    "rocq": 49
+  },
+  "inventory": {
+    "pins.json": "1a5f7262195484f8b59d9389a0c0f8a65ab2a00e42a8fd36de4b74a77189a5ad",
+    "common/TwoReaders.terms": "a0efacaa0ef4e28d02501b8fcd113fce33fcca9599df3d7434a5ce0bf1b9f38a",
+    "common/Vocabulary.txt": "ffb4f87de589e59fe22899bc6444e61518711c38efe668bd47356f7b7f577c28"
+  },
+  "bridges": {
+    "translate_law": [
+      "NextPrime.translate"
+    ],
+    "pace_prime": [
+      "PaceCut.ordinary_law"
+    ],
+    "coverage_law_helper": [
+      "RingJob.covers_iff"
+    ],
+    "reader_law": [
+      "PaceCut.empty_law",
+      "TwoReaders.translate_law",
+      "TwoReaders.pace_prime",
+      "Selection.selector_iff"
+    ],
+    "joint_law": [
+      "TwoReaders.reader_law",
+      "TwoReaders.coverage_law_helper"
+    ],
+    "first_law": [
+      "First.nineteen",
+      "PaceCut.first_law"
+    ],
+    "tie_blocks": [
+      "PaceCut.repeat_law"
+    ],
+    "twins_block": [
+      "PaceCut.repeat_law",
+      "Selection.selector_iff"
+    ],
+    "clock_only_law": [
+      "TwoReaders.shifted_free",
+      "TwoReaders.shifted_ready",
+      "TwoReaders.four_case"
+    ],
+    "ring_only_law": [
+      "TwoReaders.doubled_period",
+      "TwoReaders.doubled_ready",
+      "TwoReaders.four_case"
+    ]
+  },
+  "controls": [
+    [
+      "Omit the room for a hold",
+      "(both (soon n h) (prime h))",
+      "(prime h)"
+    ],
+    [
+      "Use the earlier gap",
+      "earliest 16 19",
+      "earliest 16 18"
+    ],
+    [
+      "Claim an eligible comparison at gap two",
+      "(noPace 2)",
+      "(deny (noPace 2))"
+    ],
+    [
+      "Put a rotation on the tied example",
+      "(deny (twins 6 onceAround))",
+      "(twins 6 onceAround)"
+    ],
+    [
+      "Force a tie in the repeated example",
+      "(deny (quiet 6 twiceAround))",
+      "(quiet 6 twiceAround)"
+    ],
+    [
+      "Treat every later success as first",
+      "(deny (earliest 16 23))",
+      "(earliest 16 23)"
+    ],
+    [
+      "Allow clock-only at four",
+      "(both (quiet h w) (deny (twins h w)))))\n    (both (large h) (composite h))",
+      "(both (quiet h w) (deny (twins h w)))))\n    (composite h)"
+    ],
+    [
+      "Allow ring-only at four",
+      "(both (deny (quiet h w)) (twins h w))))\n    (both (large h) (composite h))",
+      "(both (deny (quiet h w)) (twins h w))))\n    (composite h)"
+    ]
+  ]
+}

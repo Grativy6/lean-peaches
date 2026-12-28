@@ -1,0 +1,94 @@
+[Lean]
+import LineItems
+
+/-! Recover chain lengths from two unlabeled lists of frequencies. -/
+namespace BlindTables
+open RunNames LineItems
+
+abbrev Row := List Nat
+def allRows (p : Row → Prop) := ∀ r, p r
+def someRow (p : Row → Prop) := ∃ r, p r
+def total (r : Row) := r.length
+def blank : Row := []
+def push (x : Nat) (s : Row) := x::s
+def unite (s t : Row) := s++t
+def sameBag (s t : Row) := s.Perm t
+def bagTest (s t : Row) := s.isPerm t
+def has (v : Nat) (s : Row) := v ∈ s
+def useAll (f : Nat → Row) (s : Row) := s.flatMap f
+def emit (n : Nat) (f : Nat → Row) := useAll f (List.range n)
+def minus (x y : Nat) := x-y
+def times (x y : Nat) := x*y
+def ratio (x y : Nat) := x/y
+def timesAll : Row → Nat
+  | [] => 1
+  | x::s => x*timesAll s
+def chooseRow (q : Bool) (s t : Row) := if q then s else t
+def longEnough (r : Row) := r.all (fun a => decide (2≤a))
+def atLeast (a b : Nat) := decide (b≤a)
+def oddN (a : Nat) := decide (a%2=1)
+def low : Row → Nat
+  | [] => 0
+  | x::s => s.foldr Nat.min x
+def high (s : Row) := s.foldr Nat.max 0
+def cut : Row → Row → Row
+  | [],s => s
+  | x::r,s => cut r (s.erase x)
+def rounds (read : Nat → Nat) (part : Nat → Row) : Nat → Row → Row
+  | 0,_ => []
+  | _+1,[] => []
+  | n+1,x::r =>
+    let a := read (low (x::r))
+    if 2≤a ∧ a≤(x::r).length then
+      a :: rounds read part n (cut (part a) (x::r))
+    else []
+def mass : Row → Nat
+  | [] => 0
+  | x::t => x+mass t
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems.
+
+Definition Row := list nat.
+Definition allRows (p:Row -> Prop) := forall r, p r.
+Definition someRow (p:Row -> Prop) := exists r, p r.
+Definition total (r:Row) := length r.
+Definition blank : Row := [].
+Definition push (x:nat) (s:Row) := x::s.
+Definition unite (s t:Row) := s++t.
+Definition sameBag (s t:Row) := Permutation.Permutation s t.
+Definition has (v:nat) (s:Row) := In v s.
+Definition useAll (f:nat -> Row) (s:Row) := flat_map f s.
+Definition emit (n:nat) (f:nat -> Row) := useAll f (seq 0 n).
+Definition minus (x y:nat) := x-y.
+Definition times (x y:nat) := x*y.
+Definition ratio (x y:nat) := x/y.
+Fixpoint timesAll (r:Row) : nat :=
+  match r with [] => 1 | x::s => x*timesAll s end.
+Definition chooseRow (q:bool) (s t:Row) := if q then s else t.
+Definition longEnough (r:Row) := forallb (fun a => 2<=?a) r.
+Definition atLeast (a b:nat) := b<=?a.
+Definition oddN (a:nat) := a mod 2 =? 1.
+Definition low (r:Row) :=
+  match r with []=>0 | x::s=>fold_right Nat.min x s end.
+Definition high (s:Row) := fold_right Nat.max 0 s.
+Fixpoint eraseOne (x:nat) (s:Row) :=
+  match s with []=>[] | y::t=> if x=?y then t else y::eraseOne x t end.
+Fixpoint bagTest (r s:Row) :=
+  match r with
+  | []=>match s with []=>true | _=>false end
+  | x::t=>existsb (Nat.eqb x) s && bagTest t (eraseOne x s)
+  end.
+Fixpoint cut (r s:Row) :=
+  match r with []=>s | x::t=>cut t (eraseOne x s) end.
+Fixpoint rounds (read:nat -> nat) (part:nat -> Row) (fuel:nat) (s:Row) :=
+  match fuel,s with
+  | S n,x::r =>
+    let a := read (low (x::r)) in
+    if (2<=?a) && (a<=?length (x::r)) then
+      a::rounds read part n (cut (part a) (x::r))
+    else []
+  | _,_=>[]
+  end.
+Fixpoint mass (r:Row) := match r with []=>0 | x::t=>x+mass t end.

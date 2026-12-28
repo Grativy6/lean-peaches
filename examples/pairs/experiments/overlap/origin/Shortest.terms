@@ -1,0 +1,75 @@
+@@ minusOne
+fun x => subtract x one
+@@ Start
+fun _ => lit
+@@ Available
+fun m p i => both (ltN i m) (eqB (p i) lit)
+@@ After
+fun d p x i => andB (p i) (notB (d i x))
+@@ Safe
+fun t m k d p => allMap (fun w => someN (fun i =>
+  both (Available m p i) (FitsView t k d w i)))
+@@ Branch
+fun t m k d p i => both (Available m p i)
+  (allN (fun x => implies (ltN x t) (implies (Miss d i x)
+    (Safe t m k d (After d p x)))))
+@@ Prepend
+fun x w a => choose (sameN a zero) x (w (minusOne a))
+@@ Delete
+fun k w j a => w (Omit k j a)
+@@ Minimum
+fun t m k d w => both (Exposes t m k d w)
+  (allN (fun q => allMap (fun v => implies (Exposes t m q d v) (leN k q))))
+@@ Essential
+fun t m k d w => both (Exposes t m k d w)
+  (allN (fun j => implies (ltN j k) (deny (Exposes t m (minusOne k) d (Delete (minusOne k) w j)))))
+@@ TwoQuotes
+fun i x => orB (sameN x zero) (sameN x (successor i))
+@@ Long
+fun j => successor j
+@@ Brief
+fun _ => zero
+@@ AfterLaw
+allN (fun m => allMenu (fun d => allPool (fun p => allN (fun i => allN (fun x =>
+  iffP (Available m (After d p x) i)
+    (both (Available m p i) (eqB (d i x) off)))))))
+@@ StartLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d =>
+  iffP (Safe t m k d Start) (Passes t m k d)))))
+@@ BaseLaw
+allN (fun t => allN (fun m => allMenu (fun d => allPool (fun p =>
+  iffP (Safe t m zero d p) (someN (Available m p))))))
+@@ SpendLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allPool (fun p => allN (fun x =>
+  implies (ltN x t) (implies (Safe t m (successor k) d p) (Safe t m k d (After d p x)))))))))
+@@ RestoreLaw
+allN (fun t => allN (fun k => allMenu (fun d => allMap (fun w => allN (fun a => allN (fun j =>
+  implies (ltN a (successor k)) (implies (eqB (d j (w a)) off)
+    (implies (FitsView t k d (Delete k w a) j) (FitsView t (successor k) d w j)))))))))
+@@ StepLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allPool (fun p => allN (fun i =>
+  implies (Available m p i)
+    (iffP (Safe t m (successor k) d p) (Branch t m k d p i))))))))
+@@ ChoiceLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allPool (fun p =>
+  iffP (Safe t m (successor k) d p) (someN (Branch t m k d p)))))))
+@@ ShorterLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allN (fun q =>
+  implies (leN q k) (implies (Passes t m k d) (Passes t m q d)))))))
+@@ PositiveLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allMap (fun w =>
+  iffP (Minimum t m (successor k) d w)
+    (both (Exposes t m (successor k) d w) (Safe t m k d Start)))))))
+@@ EmptyLaw
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun w =>
+  iffP (Minimum t m zero d w) (eqN m zero)))))
+@@ NecessaryLaw
+allN (fun t => allN (fun m => allN (fun k => allMenu (fun d => allMap (fun w =>
+  implies (Minimum t m k d w) (Essential t m k d w))))))
+@@ UniqueLaw
+allN (fun t => allN (fun m => allN (fun k => allN (fun q => allMenu (fun d =>
+  allMap (fun w => allMap (fun v => implies (Minimum t m k d w)
+    (implies (Minimum t m q d v) (eqN k q)))))))))
+@@ ControlLaw
+both (Essential three two two TwoQuotes Long)
+  (both (Minimum three two one TwoQuotes Brief) (deny (Minimum three two two TwoQuotes Long)))

@@ -1,0 +1,37 @@
+# Counting what can still be seen
+
+[Question](README.md) · [Proof map](MAP.md)
+
+## Human notes
+
+26 December 2026 · Hearthline B on Dust, for Chris Pang. The two exact second-test thresholds extend the original classification on #110. For the two allowances write k = 2m with m equal to 7 or 23. The target total is k − 2.
+
+## Keep an ending or count a row?
+
+For a depth d, retain a row n when Sₖ(n), the sum of the first k + 1 binomial coefficients, is divisible by 2ᵈ. Keep only rows beyond a fixed lower bound N, including N itself. Now retain the low L digits of each accepted row. Several rows can have the same ending. Count that ending only once.
+
+[The first proof](lean/pinned/Buckets.lean) shows that for odd m the square-fit labels agree exactly when these endings agree. Changing coordinates preserves the total. The [original faithfulness proof](lean/pinned/OneToOne.lean) asks for every root to have its own label and every occupied label to come from a root.
+
+[The second proof](rocq/pinned/Persistent.v) asks for k − 2 ordinary endings, each still represented at every greater depth. The witness row may move. This version can be checked by asking whether every subsequent total still equals k − 2. Indeed, the sets are nested. A subset of a finite set with the same size contains every member of that set. The Lean bridge proves this same all-depth criterion equivalent to the original meaning of faithfulness for the two allowances. Thus agreement on a label count at one depth alone has acquired no hidden return assumption.
+
+## The count from first principles
+
+The [#124 proof](../two-968s/ARGUMENT.md) splits an integer polynomial into even and odd inputs until the remaining cells are flat or live. We reuse exactly the plans for 14 and 46. This time count distinct suffixes of length L instead of individual rows.
+
+- At a flat cell of depth e, all 2ᴸ suffixes occur when d ≤ e. Above e there are none.
+- At a live cell of depth e, each extra demand fixes one further low digit. The number remaining is 2 raised to max(0, L − max(0, d − e)). This is always positive, even after the requested depth has grown beyond the visible width.
+- At a split and positive width, the low bit already separates the two sides, so add the counts at width one smaller. At width zero count the empty suffix once if either side is occupied.
+
+The cutoffs on the even and odd branches become ⌊(N+1)/2⌋ and ⌊N/2⌋ respectively. [Suffixes.listed](rocq/pinned/Suffixes.v) turns the recursive count into a list without duplicates of exactly the residues that occur.
+
+## Where the finite checks end
+
+Ignore all flat cells, give each live cell one, and combine them by the same split rule. This is a lower bound at every depth, nondecreasing in the visible width. At 14 swaps the bound reaches 12 at width 5. At 46 it reaches 44 at width 9. For all greater widths a correct total must therefore persist, since later totals can only decrease.
+
+Below these widths, a single depth puts every remaining count strictly below its target. These checkpoints are 12 at 14 swaps and 11 at 46. The [checked finite tables](rocq/pinned/WidthCounts.v) cover every earlier depth in those short widths. No later false match is possible there. The longest consecutive deceptive intervals have lengths nine and two. Their initial points give the lower bounds for the uniform second test. Their endpoints give the upper bounds.
+
+The [script](check.py) independently walks one complete block at each of two lower cutoffs, 0 and 10¹² + 17. It reconstructs the centered polynomial, solves the square coefficients in rational arithmetic and checks the actual labels. The [numbers](../../../../receipt-archives/2026-12-25-gen1-b-more/false-totals-cases.txt) are finite controls. The bounds over all rows and cutoffs use the proofs.
+
+## Unresolved
+
+For a different allowance the number of permanent endings, the required width and the deceptive runs must be established afresh. No general waiting time follows from these two examples.

@@ -1,0 +1,77 @@
+[Lean]
+import FourSwitches
+open Finset Orchard Stripes.Slide Filter Topology
+open scoped Classical
+noncomputable section
+
+namespace WholeSums
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def calibrated (f : Reading) := f=deficit
+def sparseInput := cover
+def everyPattern (f : Reading) :=
+  ∀ s : Finset Nat, Tendsto (fun N : Nat =>
+    (((range N).filter (fun r => ∀ b∈s, f (b+2^r)=f b)).card:ℝ)/N) atTop (𝓝 1)
+def margin := thin
+def priceFits (f : Reading) (b m w c : Nat) :=
+  ∃ fail : Finset Nat, fail.card≤c ∧ accepts f b m w fail
+def freeBits (f : Reading) (b m w c : Nat) :=
+  ∃ keys : Finset Nat, keys⊆range w ∧ w≤keys.card+c ∧ good f b m keys
+def sharp (w c : Nat) :=
+  ∃ fail : Finset Nat, fail.card=c ∧ (∀ i∈fail, i<2^w) ∧
+    ∀ keys : Finset Nat, keys⊆range w →
+      (∀ s⊆keys, value s∉fail) → keys.card+c≤w
+def streak (f : Reading) (b m w L : Nat) :=
+  ∃ i, m ≤ i ∧ i+L≤m+w ∧ block f b i L
+def after (f : Reading) (b m L : Nat) := ∃ i, m ≤ i ∧ block f b i L
+def together (f : Reading) (b : Nat) := ∃ T, thick T ∧ unrestricted f b T
+def bounded (g : Reading) := ∀ n, g n≤n
+def missing (g : Reading) (n : Nat) := n-g n
+def measured (t v : Nat) := estimate (16+2*t)=some v
+def same := actual
+[Rocq]
+From Stdlib Require Import List PeanoNat Arith Lia Bool.
+Require Import GoodPositions WholeBlocks EveryWindow FourSwitches.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition calibrated := cover.
+Definition sparseInput := cover.
+Definition everyPattern := density.
+Definition margin := thin.
+Definition priceFits f b m w c := exists fail, length fail<=c /\ accepts f b m w fail.
+Definition freeBits f b m w c :=
+  exists keys,NoDup keys /\ incl keys (seq 0 w) /\ w<=length keys+c /\ good f b m keys.
+Definition sharp w c :=
+  exists fail:list nat,length fail=c /\ (forall i,In i fail->i<2^w) /\
+    forall keys,NoDup keys->incl keys (seq 0 w)->
+     (forall xs,NoDup xs->incl xs keys->~In (value xs) fail)-> length keys+c<=w.
+Definition streak f b m w L := exists i,m<=i /\ i+L<=m+w /\ block f b i L.
+Definition after f b m L := exists i,m<=i /\ block f b i L.
+Definition together f b := exists T,thick T /\ unrestricted f b T.
+Definition bounded (g:Reading) := forall n,g n<=n.
+Definition missing (g:Reading) (n:nat) := n-g n.
+Definition measured t v := estimate (16+2*t)=Some v.
+Definition same := actual.

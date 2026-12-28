@@ -1,0 +1,41 @@
+[Lean]
+import Through137
+open Window.OddSurvey Window.Warning Window.K Window.High
+set_option maxRecDepth 16384
+set_option maxHeartbeats 3000000
+set_option Elab.async false
+
+namespace OddThrough
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def oddK (k : Nat) := Odd k
+def warns (n k : Nat) := Extra n k
+def reads (n k : Nat) := ways n k
+def passes (d x : Nat) := 2^d ∣ x
+def edge : Nat := 0xfe46f7ee8b9d84ab80db2c3ac34dfaf291e684de9944981d9063ed1adfc7db87484
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia ZArith.
+Require RowScale SurveyRows LowWindow.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition oddK k := exists m,k=2*m+1.
+Definition warns := RowScale.hit.
+Definition reads := RowScale.ways.
+Definition passes d x := Nat.divide (2^d) x.
+Definition edge := Z.to_nat 0xfe46f7ee8b9d84ab80db2c3ac34dfaf291e684de9944981d9063ed1adfc7db87484%Z.

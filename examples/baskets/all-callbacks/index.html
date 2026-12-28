@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The callback invoice · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.head{flex-wrap:nowrap;padding:21px 0}.head svg{width:164px;flex:none}.tools{margin-bottom:12px}.tools label{font-size:14px;font-weight:650}.tools input,.manual input{background:#fffdfa;border:1px solid #b7b198;border-radius:5px;max-width:100%;color:#163148;font:600 16px var(--ui);padding:9px 10px}
+#sample{min-width:225px;max-width:100%}.row{gap:7px}button[disabled]{cursor:default;opacity:.47}.accent{background:#24624f;color:white;border-color:#24624f}.accent:hover{background:#173e32}.grid{align-items:stretch}.board{background:linear-gradient(138deg,#163844,#0e2737);gap:15px;padding:23px 27px}.board small{color:#efd395}.board .minor{color:#bfd8d9}.board button{border-color:#527583;background:#254958;color:white}.board button:hover{background:#436977}
+.hero{display:flex;justify-content:space-between;gap:10px;align-items:end}.hero h2{font-size:65px;margin:0 0 -4px;letter-spacing:-.045em}.hero h2 span{font:normal 23px var(--serif);color:#bcd4d6;letter-spacing:0}.hero strong{display:block;font:normal 32px var(--serif);letter-spacing:-.03em;color:#f6d287;text-align:right}
+.hero .right{text-align:right}.chart{position:relative;height:124px;display:flex;align-items:end;gap:3px;padding:4px 0 0;border-bottom:1px solid #71939a;background:repeating-linear-gradient(0deg,#62838826 0 1px,transparent 1px 30px)}
+.chart i{display:block;background:#7daea6;min-width:0;flex:1 1 0;border-radius:3px 3px 0 0;min-height:2px;cursor:pointer}
+.chart i.active{background:#f4ce7d;box-shadow:0 0 12px #f4ce7d42}
+.chart i:hover{background:#fff1c9}.ticks{display:flex;justify-content:space-between;margin-top:3px;gap:8px;font-size:13px;color:#d0dfde}
+.slider{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;margin-top:9px}.slider input{min-width:0;width:100%;margin:0;accent-color:#f4cd7e;cursor:pointer}.slider button{font-size:21px;line-height:1}
+.rule{border-top:1px dashed #678a8f;padding-top:12px}.counts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px}.counts span,.counts strong{display:block}.counts strong{font-size:21px;font-weight:600}.counts span{font-size:13px;color:#c4dddd}
+.code{font:600 19px/1.45 Consolas,monospace;letter-spacing:.1em;color:#f8dfaa;overflow-wrap:anywhere}.codeblock{margin-top:auto}.codeblock p{font-size:14px}
+.panel{gap:11px;padding:22px 24px;justify-content:flex-start}.panel h2{font-size:30px}.panel .row strong{font-family:Consolas,monospace}.tag{color:#285941;background:#deeddf;border-radius:22px;font:650 13px var(--ui);padding:4px 10px}.tag.bad{background:#fae5dc;color:#973b21}
+#reportRows{max-height:290px;overflow:auto;scrollbar-color:#9ab1a5 transparent;scrollbar-width:thin}
+.slip{display:grid;grid-template-columns:1.55fr 1fr 1fr .7fr;align-items:center;gap:8px;padding:4px 5px 4px 0;border-bottom:1px solid #e6dfce;min-height:37px}
+.slip.heading{font-size:12px;font-weight:650;color:var(--muted);min-height:25px;padding-top:0}
+.slip button{font-size:13px;padding:6px 5px;min-height:30px;line-height:1.15}
+.slip .step{border:none;background:none;text-align:left;border-radius:0;font-family:Consolas,monospace;padding-left:2px;font-size:15px}
+.slip .step:hover,.slip .step.focus{color:#095e4c;text-decoration:underline;text-underline-offset:4px}
+.slip .step.focus{box-shadow:inset 0 -2px #c79a45;text-decoration:none}
+.slip .fee{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.slip .yes[aria-pressed=true]{background:#276451;border-color:#276451;color:white}
+.slip .no[aria-pressed=true]{background:#f1cb82;border-color:#c19b5f;color:#163044}.slip .center{text-align:center}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:auto;flex-wrap:wrap}
+.pager button{padding:8px 11px;min-height:38px}#trace{overflow-wrap:anywhere;color:#214d43;font:600 14px Consolas,monospace;letter-spacing:.07em}.rowEnd{display:flex;justify-content:space-between;gap:10px;border-top:2px solid #334957;padding-top:8px;align-items:baseline}
+.rowEnd b:last-child{font-size:20px}#reportRows .step[aria-pressed=true]{background:transparent;color:#176147}#trace{min-width:0}.detail{border:1px solid var(--line);border-radius:13px;padding:20px 24px;background:#fffcf5;margin-top:15px}.detail h2{font-size:27px;margin:6px 0 9px}.detail p{font-size:15px;margin:5px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.layout>section+section{border-left:1px dashed #c5beaa;padding-left:22px}.layout .row{margin-top:9px}
+#choices{height:12px;border-radius:5px;overflow:hidden;background:#f1cb82;position:relative;margin:10px 0}#bar{height:100%;background:#327662}
+#distribution{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#distribution button{max-width:100%;overflow-wrap:anywhere;padding:8px 12px;font:600 14px Consolas,monospace;min-height:34px}
+#distribution button[aria-pressed=true]{color:white}#privacy{color:#365563}
+.manual{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:12px 0}.manual label{font-size:14px;font-weight:600;flex:1 1 110px;max-width:235px}.manual input{display:block;width:100%;margin-top:4px}
+summary{font-size:16px;color:var(--pine);line-height:22px}details[open] summary{margin-bottom:14px}#error{font-weight:600;color:#a13f22}#anchors{font-family:Consolas,monospace;overflow-wrap:anywhere}
+footer{font-size:14px;color:#435b63;padding:22px 0}.print{display:none}[hidden]{display:none!important}.pending{margin:30px 0;line-height:1.6;color:#8c311c}.screen .row button{min-height:36px}
+@media(max-width:995px){.board,.panel{padding:19px}.panel h2{font-size:25px}.slip{gap:5px}.slip .step{font-size:13px}.hero h2{font-size:50px}.hero strong{font-size:26px}.head svg{width:134px}.head p{font-size:16px}.tools{gap:9px}}
+@media(max-width:800px){.grid,.layout{grid-template-columns:1fr}.layout>section+section{border:0;border-top:1px dashed var(--line);padding:16px 0 0}.head svg{display:none}.mast{min-height:53px;padding:9px 0}.mark{font-size:13px}.mark svg{height:24px;width:19px}.mast small{font-size:10px}.head{padding:18px 0}.detail{padding:16px 18px}.layout{gap:15px}.chart{height:100px}.hero h2{font-size:54px}.board{gap:11px}.slip .step{font-size:15px}.tools .row{justify-content:flex-start}}
+@media(max-width:520px){.tools .row,.tools select{width:100%}.tools label,.mast small{display:none}.head p{font-size:15px}.head h1{font-size:clamp(35px,9.8vw,47px)}.tools button{font-size:13px;flex:auto;padding:8px 6px}.board,.panel{padding:16px}
+.hero h2{font-size:49px}.hero h2 span{font-size:17px}.hero strong{font-size:24px}.hero{flex-wrap:wrap}.counts{gap:7px}.counts strong{font-size:18px}.counts span{font-size:12px}.chart{gap:2px}.code{font-size:16px}.slip{grid-template-columns:1.5fr 1fr 1fr .6fr}.slip .step{font-size:13px}.pager button{padding:8px}.pager span{font-size:13px}.ticks{font-size:12px}.detail h2{font-size:24px}.slip.heading{font-size:11px}.detail{padding:15px}.manual button{flex:auto}footer{gap:6px}}
+@media print{@page{size:letter;margin:12mm}body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,.mast,footer{width:100%}
+header{background:white;color:#132b38}.mast{min-height:42px;padding:6px 0;border-bottom:1px solid var(--line)}.mast small{color:#245e4c}.head{padding:10px 0}.head h1{font-size:33px;margin:0 0 6px}.head p{font-size:13px}
+.tools,footer,details,.head svg,.screen,.slider,.pager,.panel .minor,#reportRows,.slip.heading{display:none!important}.grid{grid-template-columns:1.05fr 1fr}.board,.panel,.detail{padding:13px;gap:8px}.board{background:#16323c}.panel h2{font-size:19px}.hero h2{font-size:41px}.hero strong{font-size:20px}.hero h2 span{font-size:16px}.hero{flex-wrap:wrap}.minor,.detail p,.board p{font-size:12px}.chart{height:82px}.board .counts strong{font-size:15px}.counts span{font-size:11px}.code{font-size:15px}.layout{grid-template-columns:1fr 1fr}.layout>section+section{border:0;padding-left:12px;border-left:1px solid var(--line)}.detail h2{font-size:19px}.print{display:block;overflow-wrap:anywhere}.detail{break-inside:avoid}.print h3{font-size:17px}.panel .print{font:normal 13px/1.4 var(--ui)}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div>
+<small>Decision review &nbsp; / &nbsp; 60</small><h1>The <i>callback</i> invoice</h1>
+<p>Each line can cost its base rate or twice that. If the buyer receives only the total, how much of the conversation survives?</p></div>
+<svg viewBox="0 0 170 119" aria-hidden="true"><ellipse cx="88" cy="106" rx="73" ry="7" fill="#d7cdb6"/><g stroke="#153444" stroke-width="1.8" stroke-linejoin="round">
+<path d="M29 49L48 35H117L139 50V102H29Z" fill="#6e9180"/><rect x="29" y="49" width="110" height="53" rx="4" fill="#acd1b6"/><rect x="41" y="58" width="87" height="17" fill="#173d40" rx="3"/>
+<path d="M47 65V11L54 16L62 11L71 16L80 11L90 16L100 11L109 16L120 11V66Z" fill="#fff7e5"/>
+<path d="M58 27H102M58 35H81M58 42H92M58 50H77" stroke="#998966"/>
+<g fill="#f7ce77"><rect x="50" y="83" width="14" height="10" rx="2"/><rect x="70" y="83" width="14" height="10" rx="2"/><rect x="90" y="83" width="28" height="10" rx="2"/></g>
+<g fill="#e7b45e"><ellipse cx="131" cy="101" rx="19" ry="5"/><path d="M112 90V101Q132 109 150 101V90Z"/><ellipse cx="131" cy="90" rx="19" ry="5" fill="#f7d791"/>
+<path d="M112 95Q131 103 150 95M108 80V89Q125 97 144 89V80Z"/><ellipse cx="126" cy="80" rx="18" ry="5" fill="#fce6aa"/></g></g></svg>
+</section>
+<div class="tools"><div class="row"><label for="sample">Invoice</label><select id="sample" aria-label="Example"></select></div><div class="row"><button class="accent" id="edit">Enter a bill</button><button id="move">Next cap</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<div class="grid">
+<section class="board">
+<div class="row"><small>Submitted total</small><span class="minor" id="capLabel"></span></div>
+<div class="hero"><h2><b id="amount">42</b> <span>units</span></h2><div class="right"><strong id="ways"></strong><span class="minor" id="word"></span></div></div>
+<div><div id="chart" class="chart" role="img" aria-label="Number of histories by total"></div><div class="ticks"><span id="start"></span><span id="graph"></span><span id="end"></span></div>
+<div class="slider"><button id="prev" aria-label="Lower by one">−</button><input type="range" id="range" aria-label="Pick a possible total"><button id="plus" aria-label="Raise by one">+</button></div></div>
+<div class="counts rule"><div><strong id="calls"></strong><span>Replies</span></div><div><strong id="prices"></strong><span>Totals</span></div><div><strong id="bits"></strong><span>Bits for the total</span></div></div>
+<div class="codeblock rule"><div class="row"><small>Buyer’s code</small><b class="code" id="code"></b></div><p class="minor" id="coding"></p></div>
+</section>
+<section class="panel" aria-live="polite">
+<div class="row"><small>One possible history</small><span class="tag" id="state"></span></div>
+<h2 id="prompt">What could they have said?</h2>
+<p class="minor">Each report needs one call. Click a reply to change the bill, or a pair of heights to inspect that line.</p>
+<div id="ledger"><div class="slip heading"><span>Heights</span><span class="center">Yes</span><span class="center">No</span><span class="fee">Cost</span></div>
+<div id="reportRows"></div></div>
+<div class="pending" id="rejection" hidden></div>
+<div class="rowEnd" id="lineSum"><b id="trace"></b><b id="sum"></b></div>
+<div class="print" id="linesText"></div>
+<div class="pager" id="pager"><button id="back">← Previous</button><span id="index"></span><button id="forth">Next →</button></div></section>
+</div>
+<div class="detail layout" id="lower">
+<section><small>Inspect a line</small><h2 id="lineName"></h2><p id="line"></p><div id="choices"><div id="bar"></div></div><p id="freedom"></p></section>
+<section><small>What the buyer can infer</small><h2 id="hidden"></h2><p id="privacy"></p><div class="row screen"><button id="leave">Show an endpoint</button><button id="half">Try the middle</button></div></section>
+</div>
+<section class="detail screen" id="histories"><small>Same bill, different answers</small><h2 id="historyTitle"></h2><p>Zero means yes. One means no. Read from the top line down. Each sequence is a possible explanation of the submitted total.</p><div id="distribution"></div></section>
+<details class="detail" id="input"><summary>Enter a cap and a submitted total</summary>
+<form class="manual" id="form"><label>Height cap<input id="cap" inputmode="numeric" autocomplete="off"></label><label>Bill in units<input id="bill" inputmode="numeric" autocomplete="off"></label><button class="accent" id="apply">Check invoice</button></form>
+<p id="error" role="alert"></p><p>Use a cap from 0 to 2,500 and a bill from 0 to 1,300. The download uses the last applied values. The standalone reader handles much larger caps.</p></details>
+<details class="detail"><summary>Which reports earned a call?</summary>
+<p>Use one independent branch per distinct eligible report, with the highest value at most the cap. A report gives the two highest distinct slip counts H and J. Only call when two different numbers of smallest cards are possible.</p>
+<p>On each call, ask whether H and J have the same number of copies. Yes gives half the gap. No gives the whole gap. The branch is charged one unit per smallest card. A line’s height values identify the report. They are not prices.</p>
+<p id="anchors"></p><p id="stopReason"></p>
+<p>Agreement with a total proves only that at least one reply pattern could explain it. This is a fictional exercise. Neither the displayed history nor its alternates are evidence that a call took place.</p></details>
+<section class="detail print"><small>What this receipt covers</small><p id="paper"></p><p>Each line represents one distinct report with two possible prices. Yes (0) pays the base rate. No (1) doubles it. The code represents the total after subtracting the fixed base. This is a possible history only.</p></section>
+<footer><span>BRANCHLINE &nbsp; / &nbsp; 60 &nbsp; · &nbsp; Offline exercise</span><span><a href="README.md">Guide</a> &nbsp; · &nbsp; <a href="ARGUMENT.md">Proof</a> &nbsp; · &nbsp; <a href="MAP.md">Replay</a></span></footer>
+</main><script>
+'use strict';
+const samples={"middle":["42 · Eight histories",512,42],"low":["28 · Every yes",512,28],"high":["56 · Every no",512,56],"wrong":["57 · One over",512,57],"zero":["0 · Before the first call",0,0],"before":["1 · A charge with no call",71,1],"single":["2 · First tie",72,2],"two":["4 · Two calls",144,4],"four":["17 · Four calls",288,17],"seventeen":["169 · Seventeen calls",1225,169],"floor":["595 · Before the new family",2449,595],"lost":["595 · The new minimum",2450,595],"last":["600 · First family",2449,600],"second":["600 · Two families",2450,600],"limit":["1,192 · Upper edge",2500,1192]};
+const $=k=>document.getElementById(k),txt=(id,v)=>$(id).textContent=v,fmt=x=>x.toLocaleString('en-US');
+const el=(tag,s,cls='')=>{const q=document.createElement(tag);q.textContent=s;q.className=cls;return q};
+for(const [k,a] of Object.entries(samples))$('sample').add(new Option(a[0],k));
+$('sample').add(new Option('Custom invoice','custom'));$('sample').lastElementChild.disabled=true;
+function calculate(b){
+ let c=6,d=8,w=0,k=0,blocks=[],rows=[];
+ while(2*c*c<=b){
+    const size=Math.floor(b/(2*c*c));blocks.unshift([c,d,size]);
+    w+=size*(size+1)/2;k++;[c,d]=[3*c+2*d+1,4*c+3*d+1]
+ }
+ for(const [a,_,size] of blocks)for(let n=size;n>0;n--)rows.push({h:2*n*a*a,j:2*n*(a*a-1),n});
+ const ws=rows.map(x=>x.n),n=rows.length,bits=w?Math.floor(Math.log2(w))+1:0;
+ const ways=Array(n+1);ways[n]=[1];
+ for(let i=n-1;i>=0;i--){
+    const t=ways[i+1],a=ws[i];ways[i]=Array.from({length:t.length+a},(_,j)=>(t[j]||0)+(t[j-a]||0));
+ }
+ function unrank(x,rank){
+    let r=x-w,path='';
+    if(!Number.isInteger(rank)||rank<0||rank>=(ways[0][r]||0))throw Error('No such history');
+    for(let i=0;i<n;i++){
+      let k=ways[i+1][r]||0;
+      if(rank<k){path+='0'}else{rank-=k;r-=ws[i];path+='1'}
+    }
+    if(rank||r)throw Error('Incomplete decode');
+    return path
+ }
+ function rank(s){
+    if(s.length!==n||/[^01]/.test(s))throw Error('Wrong word');
+    let plus=ws.reduce((t,x,i)=>t+(s[i]==='1'?x:0),0),r=plus,id=0;
+    for(let i=0;i<n;i++)if(s[i]==='1'){id+=(ways[i+1][r]||0);r-=ws[i]}
+    return [w+plus,id]
+ }
+ function splits(x){
+   // Remove one line from the coefficient table by division by 1+z^n.
+   const all=ways[0],t=x-w;
+   return ws.map(a=>{
+     let yes=0;
+     for(let j=t,sign=1;j>=0;j-=a,sign=-sign)yes+=sign*(all[j]||0);
+     return [yes,(all[t]||0)-yes]
+   })
+ }
+ return {b,c,d,w,k,n,bits,blocks,rows,ws,ways,unrank,rank,splits}
+}
+let current,x,id,selected=0,path='';
+function setForm(){ $('cap').value=current.b;$('bill').value=x;txt('error','') }
+function newInvoice(b,y,key='custom'){
+ current=calculate(b);selected=0;$('sample').value=key;
+ $('move').disabled=b===2500;
+ const {w,c,d,n,blocks}=current;
+ txt('anchors',blocks.length?blocks.map(([a,d,l])=>'Ratio '+fmt(a*a)+' · '+l+' '+(l===1?'line':'lines')+' starting at '+fmt(2*a*a)).join('   /   '):'No groups yet.');
+ txt('stopReason','The first omitted family starts at '+fmt(2*c*c)+', above the cap of '+fmt(b)+'. The list starts with the largest ratio and works down. Within each family the largest base charge comes first.');
+ txt('paper','Height cap '+b+'. '+n+' calls. '+(w+1)+' possible totals. The first omitted family starts at '+fmt(2*c*c)+'.');
+ setPrice(y,0,false)
+}
+function setPrice(y,index=0,custom=true){
+ x=y;id=index;
+ if(custom)$('sample').value='custom';
+ setForm();render();
+}
+function switchReply(i,bit){
+ let s=path.slice(0,i)+bit+path.slice(i+1);
+ const [t,j]=current.rank(s);selected=i;setPrice(t,j);
+ if(path!==s)throw Error('Rank mismatch');
+ const button=$('reportRows').children[i].querySelector(bit==='1'?'.no':'.yes');
+ button.focus({preventScroll:true})
+}
+function page(step){
+ const count=current.ways[0][x-current.w]||0;
+ if(!count)return;
+ id=(id+step+count)%count;render();
+}
+function paint(){
+ const {w,ways}=current;
+ const data=ways[0],peak=Math.max(...data),chart=$('chart');
+ chart.replaceChildren();
+ const grouped=data.length>70, size=Math.ceil(data.length/(grouped?65:70));
+ for(let a=0;a<data.length;a+=size){
+   const e=el('i',''),end=Math.min(a+size,data.length)-1;
+   const val=Math.max(...data.slice(a,end+1)),loc=data.indexOf(val,a);
+   if(x-w>=a&&x-w<=end)e.className='active';
+   e.style.height=(100*val/peak)+'%';
+   e.title=(size===1?(a+w)+' units':(a+w)+'–'+(end+w)+' units · peak')+' · '+fmt(val)+' '+(val===1?'history':'histories');
+   e.onclick=()=>setPrice(w+loc);chart.append(e)
+ }
+ txt('start','Min '+fmt(w));txt('end','Max '+fmt(2*w));
+ txt('graph',grouped?'Peak per group':'Histories per total');
+ chart.setAttribute('aria-label','From '+w+' to '+(2*w)+' units. Highest multiplicity '+peak+'. Use the price slider.');
+ $('range').max=2*w;$('range').min=w;$('range').disabled=w===0;
+ $('range').value=Math.min(Math.max(x,w),2*w);
+ $('prev').disabled=x<=w;$('plus').disabled=x>=2*w;
+}
+function inspect(){
+ const {rows,w,n}=current;
+ const count=current.ways[0][x-w]||0;
+ $('lower').hidden=!count||n===0;
+ if(!count||n===0)return;
+ const facts=current.splits(x),r=rows[selected],free=facts.filter(([a,b])=>a&&b).length;
+ const [yes,no]=facts[selected];
+ document.querySelectorAll('.step').forEach((b,i)=>{b.classList.toggle('focus',i===selected);b.setAttribute('aria-pressed',String(i===selected))});
+ txt('lineName','Report '+fmt(r.h)+' and '+fmt(r.j));
+ txt('line','Did these two values appear equally often? Yes costs '+r.n+'. No costs '+r.n*2+'. Flipping only this reply changes the total by '+r.n+'.');
+ $('bar').style.width=(100*yes/count)+'%';
+ txt('freedom',fmt(yes)+(yes===1?' history says yes here. ':' histories say yes here. ')+fmt(no)+(no===1?' says no.':' say no.')+(yes&&no?' Either reply fits this bill.':' The total fixes this reply.'));
+ txt('hidden',free===n?'Every reply could go either way.':free===0?'Every reply is exposed.':(n-free)+' of '+n+' replies fixed.');
+ txt('privacy',free===n?'Each line can change if other branches compensate. The bill still rules out many combinations.':free?'The buyer can infer some replies from the total. Select a line above to see which ones.':'Only one history works at this total. Even an invoice with no names can disclose every choice if the roster is known.');
+ $('leave').textContent=x===w?'Show upper endpoint':'Show lower endpoint'
+}
+function render(){
+ const {n,w,b,bits,rows,ways}=current;
+ const count=ways[0][x-w]||0;
+ txt('capLabel','Height cap '+fmt(b));txt('amount',fmt(x));txt('ways',fmt(count));
+ txt('word',count===1?'reply history':'reply histories');
+ txt('calls',fmt(n));txt('bits',bits);txt('prices',fmt(w+1));
+ txt('code',count?(bits?(x-w).toString(2).padStart(bits,'0'):'Empty code'):'No code');
+ txt('coding',!count?'No set of allowed replies can reach this price.':!n?'Zero replies give one possible total. Nothing needs sending.':'Subtract the base of '+fmt(w)+' and encode '+fmt(x-w)+'. Sending every answer separately would use '+n+(n===1?' bit.':' bits.'));
+ paint();
+ txt('state',count?'Possible':'Impossible');$('state').classList.toggle('bad',!count);
+ txt('prompt',!count?'Check the amount.':count===1?'One history fits.':'What could they have said?');
+ $('ledger').hidden=!count||!n;$('lineSum').hidden=!count;$('rejection').hidden=!!(count&&n);
+ document.querySelector('.panel .minor').hidden=!count||!n;
+ let notice=!count?'The range is '+fmt(w)+' through '+fmt(2*w)+' units. The bill is '+fmt(x<w?w-x:x-2*w)+' outside it.':'This roster is empty. The single valid history contains no replies.';
+ txt('rejection',notice);
+ const holder=$('reportRows'),previous=holder.scrollTop;holder.replaceChildren();
+ path=count?current.unrank(x,id):'';
+ if(count)rows.forEach(({h,j,n},i)=>{
+   const item=el('div','','slip'),bit=path[i],a=el('button',h+' / '+j,'step');
+   a.onclick=()=>{selected=i;inspect()};a.setAttribute('aria-label','Inspect report '+h+' and '+j);item.append(a);
+   for(const key of ['0','1']){
+     const value=key==='0'?n:2*n;
+     const btn=el('button',value,key==='0'?'yes':'no');
+     btn.setAttribute('aria-label','Report '+h+' and '+j+', '+(key==='0'?'yes':'no')+', '+value+' units');
+     btn.setAttribute('aria-pressed',String(bit===key));
+     btn.onclick=()=>switchReply(i,key);item.append(btn);
+   }
+   item.append(el('b',bit==='0'?n:2*n,'fee'));holder.append(item)
+ });
+ holder.scrollTop=previous;
+ txt('trace',path||'No replies');txt('sum',fmt(x));
+ txt('linesText',!count?notice:!n?'No callbacks.':n>10?'In the bit sequence above, 0 pays the base rate and 1 doubles it.':'Charges in row order   '+rows.map((r,i)=>r.n*(path[i]==='0'?1:2)).join(' + ')+'.');
+ txt('index',fmt(id+1)+' of '+fmt(count));$('pager').hidden=count<=1;
+ const hist=$('distribution');hist.replaceChildren();$('histories').hidden=count<=1;
+ if(count>1){
+   txt('historyTitle',count<=16?'All '+count+' ways to make '+fmt(x):'History '+fmt(id+1)+' of '+fmt(count));
+   const first=Math.max(0,Math.min(id-6,count-12));
+   for(let t=count<=16?0:first;t<(count<=16?count:Math.min(count,first+12));t++){
+     const s=current.unrank(x,t);
+     const label=el('button',s);
+     label.setAttribute('aria-pressed',String(t===id));label.setAttribute('aria-label','View history '+(t+1)+', '+s);
+     label.onclick=()=>{id=t;render()};hist.append(label)
+   }
+ }
+ inspect();
+}
+$('prev').onclick=()=>setPrice(Math.min(x-1,2*current.w));$('plus').onclick=()=>setPrice(Math.max(x+1,current.w));
+$('range').oninput=()=>setPrice(Number($('range').value));
+$('back').onclick=()=>page(-1);$('forth').onclick=()=>page(1);
+$('half').onclick=()=>setPrice(Math.floor(1.5*current.w));$('leave').onclick=()=>setPrice(x===current.w?2*current.w:current.w);
+$('move').onclick=()=>newInvoice(current.b+1,x);
+function loadSample(k){if(Object.hasOwn(samples,k))newInvoice(samples[k][1],samples[k][2],k)}
+$('sample').onchange=()=>loadSample($('sample').value);
+$('edit').onclick=()=>{$('input').open=true;$('cap').focus()};
+$('form').onsubmit=e=>{
+ e.preventDefault();const b=$('cap').value.trim(),x=$('bill').value.trim();
+ if(![b,x].every(s=>/^(0|[1-9][0-9]{0,3})$/.test(s))||+b>2500||+x>1300){txt('error','Use cap 0–2500 and total 0–1300 without leading zeros.');return}
+ newInvoice(+b,+x);$('input').open=false;$('capLabel').scrollIntoView({block:'center'})
+};
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+ const blob=new Blob(['cap,'+current.b+'\ntotal,'+x+'\n'],{type:'text/csv'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='invoice.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+loadSample('middle');
+</script></body></html>

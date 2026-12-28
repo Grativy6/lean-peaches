@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of a call · Peachédex field notes</title>
+<style>
+
+:root{color-scheme:light;--paper:#f6f1e4;--card:#fffdf6;--ink:#183e37;--forest:#133d35;--muted:#506359;--copper:#a14326;--line:#cfc6af;--sage:#e4eddd;--gold:#f8cf89;--book:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+h1,h2,h3,p{margin:0}a{color:var(--copper);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #157087;outline-offset:4px}
+button,select,input{font:inherit;min-height:44px;max-width:100%;border:1px solid #b9b29b;background:var(--card);border-radius:7px;color:var(--ink);padding:7px 13px}
+button,select,summary{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:var(--copper)}button:disabled{opacity:.52;cursor:default}button.major{background:var(--forest);border-color:var(--forest);color:white}button.major:hover{background:#225b49}
+.wrap,main,footer{width:min(1100px,92%);margin:auto}header{background:var(--forest);color:var(--card);border-bottom:4px solid #b6643c}header .wrap,.brand,nav,footer,.line,.actions,.pager,.resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header .wrap,footer,.line{justify-content:space-between}
+.brand{font:25px var(--book);letter-spacing:-.02em;gap:10px}.brand svg{width:45px}.brand span{color:var(--gold)}
+nav{gap:6px}nav a{color:#f5efda;border-bottom:3px solid transparent;text-decoration:none;padding:22px 13px 19px}nav a[aria-current]{border-color:var(--gold);color:var(--gold);font-weight:600}nav a:hover{background:#244f43}
+main{padding:34px 0 18px}.tag,.flag{font:700 12px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--copper)}
+h1,h2,h3{font:normal 34px/1.12 var(--book);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(39px,5.2vw,64px);margin:5px 0 10px}h1 i,h2 i{color:var(--copper)}
+.intro{max-width:770px;font-size:18px;color:var(--muted);text-wrap:pretty}.feature{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(285px,1fr);gap:24px;margin:28px 0}
+div,article,section{min-width:0}article,.panel,details{background:var(--card);border:1px solid var(--line);border-radius:13px}.panel,article{padding:clamp(16px,2.3vw,27px)}
+small,.small{color:var(--muted);font-size:14px}.counter,code,.number,output{font-variant-numeric:tabular-nums}
+.counter{font-size:14px;color:var(--muted)}.letter{background:linear-gradient(135deg,#f5e2bb,#fdefcd 70%,#f8e5c5);margin:22px 0;border-block:1px dashed #b99b62;display:flex;align-items:center;justify-content:space-between;padding:22px 24px;gap:8px;position:relative;min-height:153px}
+.letter:before,.letter:after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:var(--card);top:calc(50% - 12px)}
+.letter:before{left:-12px}.letter:after{right:-12px}
+.letter .tag{letter-spacing:.085em;color:#80502d;font-size:11px}.law{font:normal clamp(29px,4.3vw,50px)/1.12 var(--book);margin-top:6px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.stamp{flex:none;color:#913c25;border:2px dashed currentColor;outline:1px solid currentColor;outline-offset:4px;transform:rotate(8deg);width:91px;height:91px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1;margin:4px}
+.stamp b{font:normal 46px/.95 var(--book)}.stamp small{font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:inherit}
+.pick{margin-top:13px}label{display:block;font-size:14px;font-weight:600}.pick select,.pick input,label select{width:100%;margin-top:5px;font-weight:400;font-size:16px}
+.actions{margin-top:16px;justify-content:space-between}.pager{gap:8px}
+#result{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}#result h3{font-size:25px;color:var(--copper)}#why{margin-top:8px;max-width:58ch}
+.loading{background:var(--sage);border-radius:10px;padding:18px;margin-top:16px}.loading h3{font-size:24px;margin-bottom:7px}
+.readers{display:grid;align-content:start;gap:13px}.reader{position:relative;border-top:4px solid #38745c}.reader+.reader{border-top-color:#b36835}
+.reader .tag{color:var(--muted)}.reader h2{font-size:28px;margin:10px 0 5px;overflow-wrap:anywhere}.reader p{color:var(--muted);font-size:15px}.reader a{display:inline-block;font-size:14px;margin-top:10px}.reader .status{font:italic 21px/1.5 var(--book);color:var(--muted);margin-top:10px}
+.tally{display:flex;gap:12px;align-items:baseline;padding:5px 0}.tally b{font:32px var(--book);color:var(--copper)}
+details{margin:12px 0;padding:14px 20px}summary{font-weight:650}details p,details ol{margin:10px 0 4px;max-width:84ch}ol{padding-left:22px}li+li{margin-top:10px}summary+div{padding-top:10px}
+.resources a{font-size:15px}footer{border-top:1px solid var(--line);padding:18px 0 30px}footer small{max-width:540px}footer a{font-size:14px}
+.meter{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.meter output{font:38px var(--book);color:var(--copper)}input[type=range]{width:100%;accent-color:var(--forest);padding:0;margin:10px 0;border:0;background:transparent;cursor:pointer}
+.quick{display:flex;gap:6px;flex-wrap:wrap}.quick button{flex:1;padding:7px 9px;font-size:15px}.quick button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+#budget h3{font-size:25px}#floor{font:normal 48px var(--book);color:var(--copper)}.bigrow{display:flex;gap:15px;align-items:center;margin:18px 0}.bigrow p{font-size:17px}
+.rack{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.rack span{border:1px solid #9bb4a0;border-radius:7px;min-width:34px;padding:6px 5px;display:inline-block;text-align:center;background:var(--sage);font:600 14px var(--sans)}
+.rack .extra{background:#f8d3b0;border:1px dashed var(--copper);color:#783820}.costLine+ .costLine {margin-top:18px}.costLine h3{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline}.costLine small{font:500 14px var(--sans);letter-spacing:0}.blurb{margin:16px 0 0}
+#race{margin-top:20px}.notes{margin-top:14px;font-size:15px}.trail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.trail article{display:flex;gap:12px;flex-direction:column;justify-content:space-between}.trail h3{font-size:26px}.trail .resources{gap:13px}.trail .resources a{font-size:14px}.trail .resources{border-top:1px solid var(--line);padding-top:10px}
+code{overflow-wrap:anywhere}.space{margin:20px 0}.actions .major{flex-grow:1}.tip{line-height:1.45}
+[hidden]{display:none!important}
+@media(max-width:830px){.feature{grid-template-columns:1fr;gap:15px}.readers{grid-template-columns:1fr 1fr}.tally{grid-column:1/-1}.reader{padding:17px}header .wrap{padding-top:12px;gap:3px}.brand{font-size:23px}nav a{padding:14px 8px 11px}}
+@media(max-width:640px){main{padding-top:24px}.wrap,main,footer{width:92%}.brand{margin-inline:auto}.brand svg{width:35px}nav{justify-content:space-between;width:100%;gap:0}nav a{font-size:14px;padding:13px 3px 10px}.intro{font-size:16px}.feature{margin:20px 0}.stamp{width:62px;height:62px}.stamp b{font-size:32px}.stamp small{font-size:8px}.letter{padding:18px;min-height:124px;margin:15px 0}.readers,.trail{grid-template-columns:1fr}.actions{gap:9px}.pager{flex:auto}.pager button{flex:1}.counter{font-size:13px}h2{font-size:26px}.letter .tag{font-size:10px}button{font-size:15px}.reader .status{font-size:19px}.line{gap:6px}.tag{font-size:11px}.quick button{flex:1 1 22%}details{padding:13px}footer{gap:16px}}
+@media print{body{background:white}nav,.pick,.actions,footer,.quick,input{display:none}main{width:100%}article,.panel,.letter,.reader{break-inside:avoid}.feature{grid-template-columns:1fr 1fr}h1{font-size:38px}.letter{print-color-adjust:exact}}
+
+main>section{scroll-margin-top:170px}main{padding-top:24px}header .brand{padding-block:6px}header nav a{padding-inline:11px}
+h1{font-size:clamp(38px,5vw,58px);margin-bottom:10px}h2{font-size:clamp(26px,2.5vw,32px)}h3{font-size:24px}
+.intro{max-width:860px}.twins{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(320px,1fr);align-items:stretch;gap:18px;margin-top:20px}
+.dark{background:var(--forest);padding:clamp(17px,2vw,26px);border-radius:15px;color:#fffaf0}.dark small,.dark .small{color:#d4e9da}
+.dark .tag,.dark a,.dark strong{color:#ffdb9d}.dark h2{font:normal clamp(27px,2.6vw,34px)/1.2 var(--book);margin:8px 0 10px}
+.dark input,.dark button{color:#133d35}.dark :focus-visible{outline-color:#ffce83}.dark button.minor{color:var(--card);background:none;border:1px solid #82a991}
+.line{gap:8px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.controls button{font-size:15px}
+p+p{margin-top:9px}.quick{margin-top:10px}.quick button{line-height:1.25}
+.tag{letter-spacing:.11em}.chip{font-size:14px;color:var(--copper)}.chip b{font-weight:700}
+#runs{display:flex;gap:7px;margin-bottom:12px}#runs button{flex:1;line-height:1.3;font-size:16px;padding:8px 7px}#runs .n{font:normal 25px var(--book);margin-right:7px}
+#runs button[aria-pressed=true]{background:var(--sage);border-color:#3f705c;box-shadow:inset 0 0 0 1px #3f705c}
+.legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin:13px 0 9px;font-size:14px}.legend span{display:flex;align-items:center;gap:5px}
+.legend i{font:600 13px/1 var(--sans);font-style:normal;width:23px;height:23px;display:grid;place-items:center}
+.scroller{margin:10px 0 5px}
+.rank{display:grid;grid-template-columns:32px repeat(14,1fr);gap:4px;align-items:center;margin-bottom:4px}
+.rank .col,.rank .label{font-size:14px;text-align:center;font-weight:600;line-height:1;border-radius:5px;padding:5px 0}
+.rank .col{font-weight:500}.rank .col.hit{color:#fff6e7;background:#a14326;font-weight:700}
+.rank button,.rank span.off,.legend i{padding:0;min-width:0;border-radius:6px;line-height:1.1}
+.rank button,.rank .off{height:36px;min-height:36px;font-size:15px}
+.rank button:hover{outline:2px solid #894632;outline-offset:1px}.rank .off{display:grid;place-items:center}
+.yes{background:#29694f;color:white;border:1px solid #29694f}.no{background:#f7e5ba;border:1px solid #d9c395;color:#6b461d}
+.off{background:#f1eee5;color:#9c9582}.hole{background:var(--copper);color:white;border:1px solid var(--copper)}
+#outside{font-size:15px;max-width:126px}.note{font-size:14px;line-height:1.4;color:var(--muted)}
+#bank{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.tile{padding:13px 14px;background:#275648;border-radius:10px}
+.tile b{display:block;font:normal 33px var(--book);color:#ffdc9c;line-height:1.18}
+#finding{border-top:1px solid #57806d;margin-top:17px;padding:12px 0 8px}.dark hr{border:0;border-top:1px solid #57806d;margin:16px 0}
+#story .controls{gap:10px}#story button{padding-inline:11px;font-size:14px}#story .banner{font:normal 25px var(--book);color:#ffc9a3;margin-bottom:9px}
+#story .answers{display:flex;gap:9px;margin:12px 0}.answers b{background:#fff2d9;color:#173c35;border-radius:5px;padding:4px 10px}
+details{padding:14px 18px}.links{margin:14px 0 5px}.resources{gap:9px 15px}.token{font:normal 29px var(--book)}
+.costline{border-bottom:1px dashed var(--line);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#money{display:grid;gap:7px}.costline b{font:normal 33px var(--book);color:var(--copper)}
+.track{width:100%;display:flex;height:12px;gap:2px}.track span{background:#286147;border-radius:5px}.track i{background:#de975d;border-radius:5px}
+#best{margin-block:13px}#stable{border-block:1px solid #59836e;padding-block:14px;margin:21px 0}.dark .token{color:#ffdc9c}
+#delay .twins{grid-template-columns:1fr 1fr}table{border-collapse:collapse;width:100%;margin:13px 0}th,td{font-size:15px;text-align:center;border-bottom:1px solid var(--line);padding:9px 5px}
+th:first-child,td:first-child{text-align:left}td[data-diff]{color:#983610;text-decoration:line-through}
+td.hit{background:var(--sage);font-weight:bold}.dark .quick button[aria-pressed=true]{background:#ffda9d;color:var(--ink)}
+.order{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:13px 0}.order b{border:1px solid #62967e;padding:8px 13px;border-radius:6px}.order b.now{color:var(--ink);background:#ffdb9d}
+.box{background:#f6e9c9;border-radius:10px;padding:14px;margin-top:12px;line-height:1.45}
+#difference .tiles{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:14px auto}#difference i{height:7px;border-radius:3px;display:block;background:#d2c9b4}
+#difference .blue{background:#27698a}#difference .gold{background:#c17821}#difference .together{background:#508068}#difference i.chosen{background:#872b34;outline:2px solid #4f1b29;outline-offset:1px}
+.trail h3{font-size:25px}.trail .resources{padding-top:10px;border-top:1px solid var(--line)}.trail .resources a{font-size:14px}
+@media(max-width:980px){.twins,#delay .twins{grid-template-columns:1fr;gap:14px}.rank{gap:5px}.rank button,.rank .off{min-height:42px}.scroller{max-width:710px;margin-inline:auto}}
+@media(max-width:690px){header nav a{padding-inline:3px;font-size:14px}.intro{font-size:16px}.rank{gap:3px;grid-template-columns:23px repeat(14,minmax(0,1fr))}.rank .col,.rank .label{font-size:12px}.rank button,.rank .off{font-size:13px;min-height:34px}.trail{grid-template-columns:1fr}.meter output{font-size:28px}.quick button{font-size:14px}.meter{flex-wrap:wrap;gap:6px}.twins{margin-top:15px}.order b{padding-inline:10px}}
+@media(max-width:500px){.legend{font-size:13px;gap:5px 10px}.rank{grid-template-columns:18px repeat(14,minmax(0,1fr));gap:2px}.rank button,.rank .off{border-radius:4px;font-size:12px;min-height:33px}.rank .col,.rank .label{font-size:10px}.tile{padding:11px 9px}.tile b{font-size:28px}#runs .n{display:block;margin:0 0 3px}#runs button{font-size:14px}.controls button{font-size:14px;padding:8px}.tag{font-size:11px}#outside{max-width:98px}th,td{font-size:13px;padding:7px 2px}.quick button{padding-inline:6px}}
+@media(max-width:375px){header nav a{font-size:13px}.rank{gap:1px}.dark,article{padding:14px}.tile b{font-size:24px}#story .answers b{font-size:13px;padding:4px 6px}.rank .col,.rank .label{font-size:10px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 52 50" aria-hidden="true"><path fill="#efad66" d="M25 15C7 6 1 31 17 41Q23 46 26 47C54 37 48 7 25 15"/><path fill="#e37551" d="M25 15C36 21 34 37 26 47C54 37 48 7 25 15"/><path stroke="#925032" stroke-width="1.6" d="M24 16Q33 24 25 40" fill="none"/><path d="M24 12Q29 0 47 4Q43 15 24 12" fill="#a6c681"/><path d="M11 3Q24 6 25 16" fill="none" stroke="#eed69c" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div>Peachédex <span>·</span> Field notes</div></div><nav aria-label="Chapters"><a href="#grid">One call</a><a href="#price">Costs</a><a href="#delay">Timing</a><a href="#trail">Proof trail</a></nav></div></header>
+<main>
+<section id="grid">
+<div class="tag">B22 companion &nbsp; / &nbsp; The price of a call</div>
+<h1>Can you <i>spare one call?</i></h1>
+<p class="intro">A courier stamps the position where 42 records split into two parcels. Each row of this test grid is a different shipment. Each column is a divider position. Remove any paid answer and see what mistake slips through.</p>
+<div class="twins">
+<article>
+<div id="runs"><button data-mode="seven"><span class="n">7 lists</span>114 calls</button><button data-mode="eight"><span class="n">8 lists</span>92 calls</button></div>
+<div class="line"><label for="outside">First column · outside cuts</label><select id="outside" aria-label="Outside position"></select></div>
+<div class="scroller" id="chart" role="group" aria-label="Select a paid answer to remove it"></div>
+<div class="legend"><span><i class="yes">1</i> Pass</span><span><i class="no">0</i> Fail</span><span><i class="off">·</i> Skip</span><span><i class="hole">×</i> Removed</span></div>
+<p class="note">The first column can stand for any of the 30 cuts outside 15–27. Use its selector to inspect each one. Pick a different paid cell to move the hole.</p>
+<div class="controls"><button class="major" id="demo">Remove a call</button><button id="fix">Restore</button><button id="save">Save sheet</button></div>
+</article>
+<aside class="dark" aria-live="polite" id="story">
+<div class="tag" id="state">Test coverage</div>
+<h2 id="summary"></h2>
+<div id="bank"><div class="tile"><b id="billed"></b><small>Paid calls</small></div><div class="tile"><b id="held"></b><small>Pairs separated</small></div></div>
+<p id="scope"></p><div id="finding"></div>
+<div class="resources"><a href="ENGINEERING.md">Check a download</a><a href="#price">Compare costs</a></div>
+</aside></div>
+<details><summary>What is a passing split?</summary>
+<p>Two offices share credits. Each parcel must give enough evidence to continue with at most one unit in reserve, even if the other parcel disappears. In the <a href="../one-step-away/index.html#sky">seven-flag example</a>, each parcel needs at least 15 records. With 42, only cuts 15 through 27 could pass. What the rows say still matters.</p>
+<p>Every test list gives an interval of passing positions. We pay for selected entries in its row. The sender may mark only the position. The reader sees that mark and the list. If one cut can work and another cannot, the test has to ask both positions on a common list where their correct answers differ.</p></details>
+<details><summary>Why 468 pairs?</summary><p>There are 13 positions inside the band. Compare each to every outside position for 390 pairs. Among the 13, add 78 more. All 30 outside positions can share a mark. We still have to test each of them because the device might encode them differently.</p></details>
+</section>
+<section id="price" hidden>
+<div class="tag">Engineering &nbsp; / &nbsp; the same promise, three instruments</div>
+<h1>When is the extra list <i>worth it?</i></h1>
+<p class="intro">The old full sweep asked every question on seven lists. The two schedules here ask only selected questions. Charge one unit per call. How much should it cost to set up each new list?</p>
+<div class="twins">
+<article>
+<div class="meter"><label for="fee">Setup cost per list</label><output id="amount" for="fee"></output></div>
+<input id="fee" type="range" min="0" max="50" value="0">
+<div class="quick" id="fees"><button data-fee="0">Free</button><button data-fee="21">21</button><button data-fee="22">22</button><button data-fee="23">23</button></div>
+<div id="money"></div><p class="hint note">Green shows calls. Copper shows setup costs. All three approaches use reference decisions for the same comparison.</p>
+</article>
+<aside class="dark"><div class="tag">Least total cost</div><h2 id="best" aria-live="polite"></h2><p id="delta"></p>
+<div id="stable"><div class="token">43 direct mark readings</div><p>Can you see the mark itself? If it depends only on the position, one observation per cut lets you check the entire mark table. It cannot establish that the program always obeys that restriction.</p></div>
+<div class="resources"><a href="../where-to-cut/trace.html">Try a changing mark</a><a href="Direct.lean">Lean</a><a href="Direct.v">Rocq</a></div>
+</aside></div>
+<details open><summary>How can eight lists cost less than seven?</summary><p>Seven lists have only 14 boundaries available. Each one has to do a different job. An eighth list can spend two transitions on the entire live band. Then every outside cut needs only one reading. That saves 30 calls. The live positions need eight more calls, so the net saving is 22.</p>
+<p>If a setup costs 22 calls, either schedule costs 268 units. More expensive setup favors seven lists. The theorem measures a stable position stamp and correct reference answers. Testing an arbitrary decoder has a different cost.</p></details></section>
+<section id="delay" hidden>
+<div class="tag">B36 × B43 &nbsp; / &nbsp; what the ending forgot</div>
+<h1>Was it true <i>in time?</i></h1>
+<p class="intro">“We kept A because only A matched the cut charge.” The final list supports that explanation. Move C earlier or later and check the reason at the instant A came up for review.</p>
+<div class="twins"><article>
+<div class="tag">One invoice · three quotes</div>
+<table><thead><tr><th>Item</th><th>Bill</th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody id="offers"></tbody></table>
+<p class="note">A crossed amount disagrees with the bill. A reviewer may inspect up to two items at once. Drop a quote unless its removal loses the last match on some allowed selection.</p>
+<div class="quick" id="orderButtons"><button data-order="0">A goes first</button><button data-order="1">C goes first</button></div>
+<div id="reason" class="box" aria-live="polite"></div>
+</article><div class="dark"><div class="tag">At A’s turn</div>
+<div class="order" id="names"></div><h2 id="clockTitle"></h2><p id="clockBody"></p><hr>
+<div id="review"></div><div class="resources links"><a href="../in-time/index.html">Original study</a><a href="results/rows36.json">Measured response</a></div>
+</div></div>
+<div class="gap"></div><h2 style="margin:24px 0 7px">Same number. Different orders.</h2>
+<p class="intro">A second buyer has a broad quote ★ plus five rivals. Choose a review order that favors one price sheet, then try the opposite. Each sheet keeps ★ in 348 orders out of 720.</p>
+<div class="twins" id="difference"><article><div class="choices line"><b>Every order · 720</b><span class="chip">One square per order</span></div>
+<div class="tiles" id="tiles" aria-hidden="true"></div>
+<p class="note">Green · 324 both &nbsp; / &nbsp; cream · 348 neither &nbsp; / &nbsp; blue and gold · 24 each. Red marks the order you selected.</p>
+<div class="quick" id="choose"><button data-index="blue">Blue only</button><button data-index="gold">Gold only</button><button data-index="both">Both</button></div>
+<div class="meter" style="margin-top:15px"><label for="ordinal">Order</label><output id="index" for="ordinal"></output></div>
+<input type="range" min="1" max="720" value="1" id="ordinal">
+</article><div class="dark"><div class="tag">Selected history</div><div class="order" id="sequence"></div>
+<div id="comparison" aria-live="polite"></div><hr>
+<p>Try to remove each quote once. Before ★ comes up, it still covers every line, so each earlier rival goes. To keep ★, at least one item must have no other remaining match.</p>
+<div class="resources links"><a href="../same-score/index.html">Inspect both sheets</a><a href="results/rows43.json">Joint counts</a></div>
+</div></div></section>
+<section id="trail" hidden><div class="tag">B22 &nbsp; / &nbsp; B36–B44</div><h1>Keep the <i>question</i> with the score.</h1>
+<p class="intro">The same ending can have many histories. Each comparison card gives the scope, the methods, what the readers share and a limit on the claim.</p>
+<div class="resources links"><a href="README.md">The argument</a><a href="MAP.md">Proof map</a><a href="results/proof.txt">Replay log</a><a href="ENGINEERING.md">Test a file</a></div>
+<div class="trail" id="cards"></div></section>
+</main>
+<footer><small>Peachédex · The price of a call · Hearthline for Chris Pang</small><div class="resources"><a href="README.md">Read the proof</a><a href="MAP.md">Replay</a><a href="../where-to-cut/index.html#bench">The full sweep</a></div></footer>
+<script id="data" type="application/json">{"trail":[{"b":22,"title":"The price of a call","question":"How many individual readings expose every bad stamp?","why":"At most seven lists need 114 individual calls. An eighth allows 92. Direct access to a fixed position stamp needs 43 readings.","limits":"These calls detect inadequate position-only stamps given truthful expected answers. Different decoders, payload dependence and real equipment need their own checks.","folder":"below-the-roof","law":"ExactPriceLaw","requests":1423},{"b":36,"title":"Right answer. Right time?","question":"Was the stated reason true when the decision was made?","why":"Only A matches the cut charge at the end. If A went first, C was still available then. A needed the combined cut and finish test.","limits":"A reason valid at the end may be late for the decision. These checks cannot authenticate a historical order.","folder":"in-time","law":"ReceiptLaw","requests":3053},{"b":37,"title":"How many orders fit?","question":"How much of the full schedule survives an omission log?","why":"With three survivors, D then E leaves 15 schedules. Reversing the two omissions leaves 10.","limits":"The count is conditional on the stated review rule. It does not select the actual history.","folder":"how-many-orders","law":"CountLaw","requests":4001},{"b":38,"title":"The missing factors","question":"Can swapping just two omissions change the number of possible reviews?","why":"On the sample the second omission has two options one way and three the other. The histories fall from 15 to 10.","limits":"The local update applies to adjacent swaps. Counting schedules alone cannot show who made a choice.","folder":"missing-factors","law":"SwapLaw","requests":4787},{"b":39,"title":"The order is gone","question":"How many histories fit when only the final list remains?","why":"Of 120 schedules, 25 produce A, B and C at cap one. Five begin with C, twelve with D and eight with E.","limits":"Order counts are neither probabilities nor proof of which sequence ran.","folder":"log-without-order-r2","law":"TotalLaw","requests":5159},{"b":40,"title":"Every pair passed","question":"Could every mandatory pair be in order and the review still fail?","why":"In the example A, C, D, B, E respects the pairs. D still needs a choice that neither earlier review supplied.","limits":"Passing pair checks cannot establish that a required choice among alternatives was available.","folder":"every-pair","law":"IntersectionLaw","requests":4777},{"b":41,"title":"One of these first","question":"Which groups genuinely need a member to go first?","why":"For C and D to remain, D needs someone from A or B and someone from B or E to have gone first. B can fill both roles.","limits":"These obligations characterize the chosen procedure. A group does not name the member that went first.","folder":"one-of-these","law":"CompleteLaw","requests":1741},{"b":42,"title":"The book too big to print","question":"Can a reviewer locate one missed rule without printing the full list?","why":"Eight rules fit the six-specialist example. One particular order misses four and its first missed rule is page 2.","limits":"The direct enumeration covers the small books tested. Check the original proof for general claims.","folder":"too-many-rules","law":"IndexLaw","requests":45444},{"b":43,"title":"Same score, different orders","question":"Do equal approval totals mean the same orders passed?","why":"Blue and Gold each accept 348 of 720 orders. Twenty-four work only on Blue and another 24 only on Gold.","limits":"Equal totals need not preserve the people or histories affected. The pinning of identities is an independent premise.","folder":"same-score","law":"JointLaw","requests":16854},{"b":44,"title":"One line twice","question":"How much of the printed rule count is repetition?","why":"Blue pages 27 and 29 both give C or E. The 36 raw choices contain four distinct indispensable rules.","limits":"A minimum-size group and an inclusion-minimal group answer different questions. The receiver checks the supplied family.","folder":"one-line-twice","law":"FibreLaw","requests":3529}],"cases":{"seven":{"obj":{"format":"call-sheet/1","model":"GG","length":42,"tests":[{"rows":[0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127],"cuts":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]},{"rows":[7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0],"cuts":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]},{"rows":[0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0],"cuts":[15,16,17,18,19,24,25,26,27]},{"rows":[0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0],"cuts":[15,16,20,21,22,23]},{"rows":[0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,0,0],"cuts":[15,16,17,18,19]},{"rows":[0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0],"cuts":[20,21,22,23]},{"rows":[0,0,0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0],"cuts":[24,25,26,27]}]},"summary":{"calls":114,"fault":null,"holes":[[0,0,4,24,0],[0,1,4,24,1],[0,2,4,24,2],[0,3,4,24,3],[0,4,4,24,4],[0,5,4,24,5],[0,6,4,24,6],[0,7,4,24,7],[0,8,4,24,8],[0,9,4,24,9],[0,10,4,24,10],[0,11,4,24,11],[0,12,4,24,12],[0,13,4,24,13],[0,14,4,24,14],[0,15,2,15,22],[0,16,2,16,20],[0,17,4,17,20],[0,18,4,18,20],[0,19,4,19,20],[0,20,4,16,20],[0,21,4,16,21],[0,22,4,15,22],[0,23,4,15,23],[0,24,30,24,0],[0,25,30,25,0],[0,26,30,26,0],[0,27,30,27,0],[0,28,4,24,28],[0,29,4,24,29],[0,30,4,24,30],[0,31,4,24,31],[0,32,4,24,32],[0,33,4,24,33],[0,34,4,24,34],[0,35,4,24,35],[0,36,4,24,36],[0,37,4,24,37],[0,38,4,24,38],[0,39,4,24,39],[0,40,4,24,40],[0,41,4,24,41],[0,42,4,24,42],[1,0,5,15,0],[1,1,5,15,1],[1,2,5,15,2],[1,3,5,15,3],[1,4,5,15,4],[1,5,5,15,5],[1,6,5,15,6],[1,7,5,15,7],[1,8,5,15,8],[1,9,5,15,9],[1,10,5,15,10],[1,11,5,15,11],[1,12,5,15,12],[1,13,5,15,13],[1,14,5,15,14],[1,15,30,15,0],[1,16,30,16,0],[1,17,30,17,0],[1,18,30,18,0],[1,19,30,19,0],[1,20,4,20,24],[1,21,4,21,24],[1,22,4,22,24],[1,23,4,23,24],[1,24,4,20,24],[1,25,4,20,25],[1,26,4,20,26],[1,27,4,20,27],[1,28,5,15,28],[1,29,5,15,29],[1,30,5,15,30],[1,31,5,15,31],[1,32,5,15,32],[1,33,5,15,33],[1,34,5,15,34],[1,35,5,15,35],[1,36,5,15,36],[1,37,5,15,37],[1,38,5,15,38],[1,39,5,15,39],[1,40,5,15,40],[1,41,5,15,41],[1,42,5,15,42],[2,15,1,15,19],[2,16,1,16,19],[2,17,1,17,18],[2,18,1,17,18],[2,19,2,15,19],[2,24,1,24,27],[2,25,1,25,26],[2,26,1,25,26],[2,27,1,24,27],[3,15,1,15,16],[3,16,1,15,16],[3,20,1,20,23],[3,21,1,21,22],[3,22,1,21,22],[3,23,1,20,23],[4,15,1,15,17],[4,16,1,16,17],[4,17,2,15,17],[4,18,1,18,19],[4,19,1,18,19],[5,20,1,20,21],[5,21,1,20,21],[5,22,1,22,23],[5,23,1,22,23],[6,24,1,24,25],[6,25,1,24,25],[6,26,1,26,27],[6,27,1,26,27]],"lists":7,"live":54,"missed":0,"multiplicity":{"1":317,"2":141,"3":10},"outside":60,"pairs":468,"plan":[[20,27,0,13,1,0],[15,23,0,5,6,13],[18,25,1,5,10,13],[16,21,1,2,6,9],[17,18,1,3,4,5],[21,22,6,7,8,9],[25,26,10,11,12,13]],"status":"complete"}},"eight":{"obj":{"format":"call-sheet/1","model":"GG","length":42,"tests":[{"rows":[7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127],"cuts":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]},{"rows":[0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127],"cuts":[15,16,17,18,19,20,21,22,23,24,25,26,27]},{"rows":[0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0],"cuts":[15,16,17,18,19,20,21,22,23,24,25,26,27]},{"rows":[0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0],"cuts":[15,16,17,18,19,20,21,22]},{"rows":[0,0,0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0],"cuts":[23,24,25,26,27]},{"rows":[0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0,0,0,0,0],"cuts":[15,16,17,18]},{"rows":[0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0,0,0,0],"cuts":[19,20,21,22]},{"rows":[0,0,0,0,0,0,0,0,0,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,7,25,97,42,82,76,52,120,102,30,85,45,51,75,127,0,0,0],"cuts":[23,24]}]},"summary":{"calls":92,"fault":null,"holes":[[0,0,13,15,0],[0,1,13,15,1],[0,2,13,15,2],[0,3,13,15,3],[0,4,13,15,4],[0,5,13,15,5],[0,6,13,15,6],[0,7,13,15,7],[0,8,13,15,8],[0,9,13,15,9],[0,10,13,15,10],[0,11,13,15,11],[0,12,13,15,12],[0,13,13,15,13],[0,14,13,15,14],[0,15,30,15,0],[0,16,30,16,0],[0,17,30,17,0],[0,18,30,18,0],[0,19,30,19,0],[0,20,30,20,0],[0,21,30,21,0],[0,22,30,22,0],[0,23,30,23,0],[0,24,30,24,0],[0,25,30,25,0],[0,26,30,26,0],[0,27,30,27,0],[0,28,13,15,28],[0,29,13,15,29],[0,30,13,15,30],[0,31,13,15,31],[0,32,13,15,32],[0,33,13,15,33],[0,34,13,15,34],[0,35,13,15,35],[0,36,13,15,36],[0,37,13,15,37],[0,38,13,15,38],[0,39,13,15,39],[0,40,13,15,40],[0,41,13,15,41],[0,42,13,15,42],[1,15,2,15,26],[1,16,2,16,26],[1,17,2,17,26],[1,18,2,18,26],[1,19,3,19,23],[1,20,3,20,23],[1,21,3,21,23],[1,22,3,22,23],[1,23,4,19,23],[1,24,4,19,24],[1,25,4,19,25],[1,26,4,15,26],[1,27,4,15,27],[2,15,2,15,21],[2,16,2,16,21],[2,17,2,17,19],[2,18,2,18,19],[2,19,2,17,19],[2,20,2,17,20],[2,21,2,15,21],[2,22,2,15,22],[2,23,1,23,27],[2,24,1,24,27],[2,25,1,25,26],[2,26,1,25,26],[2,27,2,23,27],[3,15,1,15,18],[3,16,1,16,17],[3,17,1,16,17],[3,18,1,15,18],[3,19,1,19,22],[3,20,1,20,21],[3,21,1,20,21],[3,22,1,19,22],[4,23,1,23,25],[4,24,1,24,25],[4,25,2,23,25],[4,26,1,26,27],[4,27,1,26,27],[5,15,1,15,16],[5,16,1,15,16],[5,17,1,17,18],[5,18,1,17,18],[6,19,1,19,20],[6,20,1,19,20],[6,21,1,21,22],[6,22,1,21,22],[7,23,1,23,24],[7,24,1,23,24]],"lists":8,"live":62,"missed":0,"multiplicity":{"1":433,"2":35},"outside":30,"pairs":468,"plan":[[15,27,0,13,1,0],[23,27,1,13,1,0],[19,25,1,8,9,13],[17,20,1,4,5,8],[25,26,9,11,12,13],[16,17,1,2,3,4],[20,21,5,6,7,8],[24,24,9,10,1,0]],"status":"complete"}}},"ports":{"eight-alias":{"calls":92,"changedAtCut":[],"firstMarkPerCutAdequate":false,"mistakes":[17,84]},"eight-base":{"calls":92,"changedAtCut":[],"firstMarkPerCutAdequate":true,"mistakes":[]},"eight-decoder":{"calls":92,"changedAtCut":[],"firstMarkPerCutAdequate":true,"mistakes":[22,50,63,76,89]},"eight-drift":{"calls":92,"changedAtCut":[15,16,17,18,19,20,21,22,23,24,25,26,27],"firstMarkPerCutAdequate":true,"mistakes":[]},"seven-alias":{"calls":114,"changedAtCut":[],"firstMarkPerCutAdequate":false,"mistakes":[60,97]},"seven-base":{"calls":114,"changedAtCut":[],"firstMarkPerCutAdequate":true,"mistakes":[]},"seven-decoder":{"calls":114,"changedAtCut":[],"firstMarkPerCutAdequate":true,"mistakes":[22,65,99,108]},"seven-drift":{"calls":114,"changedAtCut":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42],"firstMarkPerCutAdequate":true,"mistakes":[]}},"blue":[0,14,10,9,5,2],"gold":[0,13,10,10,6,1],"clock":[1,2,5]}</script><script>
+'use strict'
+const $=id=>document.getElementById(id),each=(s,f)=>document.querySelectorAll(s).forEach(f)
+const data=JSON.parse($('data').textContent),span=n=>Array.from({length:n},(_,k)=>k), ABC='ABCDEFGH', cuts=span(43)
+const live=k=>k>=15&&k<=27,positions=cuts.filter(live),outer=cuts.filter(k=>!live(k))
+const grp=k=>live(k)?k-14:0
+let key='eight',hole=null
+function expected(t,k){
+ const [l,h]=data.cases[key].summary.plan[t];return +(k>=l&&k<=h)
+}
+function bill(){
+ const o=data.cases[key].obj
+ return {...o,tests:o.tests.map((s,i)=>({...s,cuts:s.cuts.filter(k=>!hole||hole[0]!==i||hole[1]!==k)}))}
+}
+function remedy(t,i){
+ const rule=data.cases[key].summary.holes.find(x=>x[0]===t&&x[1]===i)
+ if(!rule)throw Error('unknown call')
+ return rule
+}
+function reverseProgram(){
+ if(!hole)return null
+ const [t,k,n,i,j]=hole, marks=cuts.map(grp)
+ marks[j]=marks[i]
+ const tables=bill().tests.map((test,index)=>{
+    const values=[0,...positions.map(c=>expected(index,c))]
+    if(test.cuts.includes(j))values[marks[j]]=expected(index,j)
+    return values.join('')
+ })
+ return {format:'cut-reader/1',merge:[i,j],marks,lookup:tables}
+}
+$('outside').innerHTML=outer.map(i=>'<option value="'+i+'">Cut '+i+'</option>').join('')
+function redraw(){
+ const d=data.cases[key],r=d.summary
+ each('[data-mode]',b=>b.setAttribute('aria-pressed',b.dataset.mode===key))
+ const out=+$('outside').value,display=[out,...positions]
+ const bottom=hole?hole[2]:0
+ $('chart').innerHTML='<div class="rank"><span class="label">#</span>'+display.map(k=>'<span class="col '+(hole&&hole.slice(-2).includes(k)?'hit':'')+'">'+k+'</span>').join('')+'</div>'+
+   d.obj.tests.map((s,t)=>'<div class="rank"><span class="label">'+ABC[t]+'</span>'+display.map(k=>{
+     if(!s.cuts.includes(k))return '<span class="off" title="Unasked">·</span>'
+     const chosen=hole&&hole[0]===t&&hole[1]===k,v=expected(t,k)
+     return '<button data-t="'+t+'" data-k="'+k+'" class="'+(chosen?'hole':v?'yes':'no')+'" aria-label="'+(chosen?'Restore':'Remove')+' list '+ABC[t]+', cut '+k+', answer '+v+'">'+(chosen?'×':v)+'</button>'
+   }).join('')+'</div>').join('')
+ each('#chart button',b=>b.onclick=()=>{
+   const t=+b.dataset.t,k=+b.dataset.k
+   selectCall(t,k)
+   document.querySelector('[data-t="'+t+'"][data-k="'+k+'"]')?.focus({preventScroll:true})
+ })
+ $('billed').textContent=r.calls-Number(hole!==null)
+ $('held').textContent=(468-bottom)+' / 468'
+ $('fix').disabled=!hole;$('demo').textContent=hole?'Another hole':'Remove a call'
+ $('summary').textContent=hole?'A bad stamp can pass.':'Every required pair is covered.'
+ $('scope').textContent=hole?('Removing list '+ABC[hole[0]]+' at cut '+hole[1]+' leaves '+bottom+(bottom===1?' pair':' pairs')+' without a test that separates them.'):
+   ('The '+positions.length+' possible cuts cost '+r.live+' calls. The 30 outside cuts cost '+r.outside+'. This is the minimum for '+r.lists+' lists.')
+ if(hole){
+   const [t,k,n,i,j]=hole,prog=reverseProgram(),wrong=prog.lookup[t][prog.marks[k]]
+   $('finding').innerHTML='<div class="banner">Give cut '+j+' the mark of '+i+'.</div><p>Only list '+ABC[t]+' checked both cuts with different answers. Cut '+i+' needs '+expected(t,i)+' and cut '+j+' needs '+expected(t,j)+'.</p><div class="answers"><b>Cut '+k+' · '+expected(t,k)+'</b><b>Device · '+wrong+'</b></div><p class="small">The faulty mark table and decoder agree with every remaining paid answer. The receiver gets only the list ID and the mark.</p><div class="controls"><button id="download">Save faulty reader</button><button id="pair" class="minor">Show both cuts</button></div>'
+   $('download').onclick=()=>save(prog,'fault-'+r.calls+'-'+ABC[t]+'-'+k)
+   $('pair').onclick=()=>{if(!live(j))$('outside').value=j;redraw();$('chart').scrollIntoView({block:'center'});document.querySelector('[data-t="'+t+'"][data-k="'+k+'"]')?.focus({preventScroll:true})}
+ }else{
+   $('finding').innerHTML='<div class="banner">Try breaking it.</div><p>Some pairs were checked more than once. Find a single paid call you can safely remove.</p><hr><small>We test whether the marks contain enough information. A reader can still misuse a perfectly adequate mark.</small>'
+ }
+}
+let pointer=0
+function selectCall(t,k){
+ hole=hole&&hole[0]===t&&hole[1]===k?null:remedy(t,k)
+ if(hole&&!live(hole[4]))$('outside').value=hole[4]
+ redraw()
+}
+function save(obj,n){
+ const a=document.createElement('a'),src=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+ a.href=src;a.download=n+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(src),800)
+}
+$('save').onclick=()=>save(bill(),'sheet-'+key+(hole?'-minus-one':''))
+$('demo').onclick=()=>{
+ const arr=data.cases[key].summary.holes
+ let pick=arr[(pointer++*31+16)%arr.length]
+ if(pick===hole)pick=arr[(pointer++*31+16)%arr.length]
+ hole=pick;if(!live(hole[4]))$('outside').value=hole[4]
+ redraw()
+}
+$('fix').onclick=()=>{hole=null;redraw()}
+$('outside').onchange=redraw
+each('[data-mode]',b=>b.onclick=()=>{key=b.dataset.mode;hole=null;pointer=0;redraw()})
+redraw()
+function pricing(s){
+ return [[7,301,'Full sweep'],[7,114,'Seven lists'],[8,92,'Eight lists']].map(([n,c,title])=>({title,c,setup:n*s,bill:n*s+c}))
+}
+function price(s){
+ $('fee').value=s;$('amount').textContent=s
+ const rows=pricing(s),m=Math.max(...rows.map(x=>x.bill))
+ $('money').innerHTML=rows.map(x=>'<div class="costline"><span>'+x.title+' · '+x.c+' + '+x.setup+'</span><b>'+x.bill+'</b><div class="track"><span style="width:'+99*x.c/m+'%"></span><i style="width:'+99*x.setup/m+'%"></i></div></div>').join('')
+ $('best').textContent=s===22?'A tie at 268':s<22?'Eight lists win.':'Seven lists win.'
+ $('delta').textContent=s===22?'The extra setup exactly balances the 22 calls saved.':'The difference is '+Math.abs(22-s)+' units. The eighth list saves 30 outside calls and spends eight more on the live cuts.'
+ each('[data-fee]',b=>b.setAttribute('aria-pressed',s===+b.dataset.fee))
+}
+$('fee').oninput=e=>price(+e.target.value)
+each('[data-fee]',b=>b.onclick=()=>price(+b.dataset.fee));price(0)
+const amounts=[[450,460,450,460],[120,120,130,120],[270,270,270,275]]
+$('offers').innerHTML=amounts.map((r,j)=>'<tr><th>'+['Plate','Cut','Finish'][j]+'</th>'+r.map((v,i)=>'<td '+(i===0?'':v!==r[0]?'data-diff':'class="hit"')+'>'+v+'</td>').join('')+'</tr>').join('')
+function timing(alt){
+ const w=alt?[2,0,1]:[0,1,2]
+ const stock=new Set(w)
+ const fits=(items)=>[...stock].filter(i=>(data.clock[i]&items)===0).sort()
+ let before=[]
+ for(const i of w){
+   if(!i)before=fits(2)
+   if(![0,1,2,4,3,5,6].some(v=>fits(v).length===1&&fits(v)[0]===i))stock.delete(i)
+ }
+ const timely=before.length===1
+ $('names').innerHTML=w.map(i=>'<b class="'+(i===0?'now':'')+'">'+ABC[i]+'</b>').join(' → ')
+ $('clockTitle').textContent=timely?'The reason holds.':'The reason came too late.'
+ $('clockBody').textContent=timely?'C was removed before A was tested. A alone matches the cut charge.':'A and C both match the cut charge at A’s turn. To support A now, compare cut and finish together.'
+ $('reason').textContent='Final list · '+[...stock].sort().map(i=>ABC[i]).join(' and ')+'. Only A matches the cut.'
+ $('review').innerHTML='<p>At A’s decision, cut matches <strong>'+before.map(i=>ABC[i]).join(' and ')+'</strong>.</p><p>At the end, cut matches <strong>'+fits(2).map(i=>ABC[i]).join(' and ')+'</strong>.</p>'
+ each('[data-order]',b=>b.setAttribute('aria-pressed',+b.dataset.order===alt))
+ return [[...stock].sort(),before,fits(2)]
+}
+each('[data-order]',b=>b.onclick=()=>timing(+b.dataset.order));timing(0)
+function permutations(xs){return xs.length<=1?[xs]:xs.flatMap(i=>permutations(xs.filter(j=>j!==i)).map(p=>[i,...p]))}
+const itemNames=['Plate','Cut','Finish','Delivery']
+function broad(w,sheet){
+ const left=w.slice(w.indexOf(0)+1)
+ return span(4).filter(i=>left.every(j=>(sheet[j]>>i&1)))
+}
+const entries=permutations(span(6)).map(w=>{
+ const x=broad(w,data.blue),y=broad(w,data.gold)
+ return {w,x,y,what:x.length?(y.length?'together':'blue'):y.length?'gold':'neither'}
+})
+$('tiles').innerHTML=entries.map(s=>'<i class="'+s.what+'"></i>').join('')
+function chooseEntry(k){
+ const e=entries[k];$('ordinal').value=k+1;$('index').textContent=k+1
+ document.querySelector('#tiles i.chosen')?.classList.remove('chosen')
+ $('tiles').children[k].classList.add('chosen')
+ $('sequence').innerHTML=e.w.map(i=>'<b class="'+(i===0?'now':'')+'">'+'★ABCDE'[i]+'</b>').join('')
+ $('comparison').innerHTML=[['Blue',e.x],['Gold',e.y]].map(([title,v])=>'<p><strong>'+title+' · '+(v.length?'keep ★':'drop ★')+'</strong><br>'+(v.length?'Only ★ still covers '+v.map(i=>itemNames[i]).join(', ')+'.':'The remaining rivals cover every item.')+'</p>').join('')
+}
+each('[data-index]',b=>b.onclick=()=>chooseEntry(entries.findIndex(x=>x.what===(b.dataset.index==='both'?'together':b.dataset.index))))
+chooseEntry(entries.findIndex(e=>e.w.join()==='3,4,0,1,2,5'))
+$('cards').innerHTML=data.trail.map(x=>{
+ const path='cards/B'+x.b+'/CRAB-APPLES.',target=x.b===22?'#grid':'../'+x.folder+'/index.html'
+ return '<article><div class="line"><span class="tag">B'+x.b+(x.b===22?' companion':'')+' · '+x.title+'</span><span class="chip">'+x.requests.toLocaleString('en-US')+' queries</span></div><h3>'+x.question+'</h3><p>'+x.why+'</p><small>'+x.limits+'</small><div class="resources"><a href="'+target+'">Try</a><a href="'+path+'html">Card</a><a href="'+path+'pdf">Print</a><a href="'+path+'md">Evidence</a><a href="results/rows'+x.b+'.json">Record</a></div></article>'
+}).join('')
+function route(){
+ const tab=['grid','price','delay','trail'].includes(location.hash.slice(1))?location.hash.slice(1):'grid'
+ each('main>section',s=>s.hidden=s.id!==tab)
+ each('nav a',a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route);route()
+</script></body></html>

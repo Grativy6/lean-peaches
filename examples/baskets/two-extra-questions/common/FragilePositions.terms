@@ -1,0 +1,215 @@
+@@ Errors
+indices twentyEight
+@@ BadPositions
+fun e => atRow pairLabels e
+@@ Marks
+fun e => readQ places (containsN (BadPositions e))
+@@ Delivered
+fun i e => joinWords (Protected i) (Marks e)
+@@ GroupId
+fun e => successor (scaleFour e)
+@@ RootSlot
+fun e => timesN four (scaleFour e)
+@@ Back
+fun e => addN (RootSlot e) (choose (sameN (remFour e) three) one zero)
+@@ LeftId
+fun e => label (atRow linkRows e) zero
+@@ RightId
+fun e => label (atRow linkRows e) one
+@@ Channel
+fun z => foldXor (selectN lines (fun a => atB z (minus eight a)))
+@@ PairsCover
+andB (sameN (total Errors) twentyEight)
+  (eachWord (surround padWord two) (fun x =>
+    sameN (countIf Errors (fun e => sameWord (Marks e) x)) one))
+@@ Traces
+fun e => andB (sameN (foldXor (BadPositions e)) (GroupId e))
+  (belowAll eight (fun i =>
+   andB (sameN (mismatch (Protected i) (Delivered i e)) two)
+    (sameN (Channel (Delivered i e)) (GroupId e))))
+@@ JoinCheck
+fun e => andB (lessB (LeftId e) eight) (andB (lessB (RightId e) eight)
+   (andB (lessB (Back e) twentyEight) (andB (lessB (RootSlot e) twentyEight)
+    (andB (sameN (Back (Back e)) (RootSlot e))
+     (sameWord (Delivered (LeftId e) e) (Delivered (RightId e) (Back e)))))))
+@@ ConstantError
+fun f => allN (fun i => allN (fun e => implies (ltN i eight) (implies (ltN e twentyEight)
+    (equalRequest (f (Delivered i e)) (f (Delivered zero e))))))
+@@ Grouped
+fun f => allN (fun i => allN (fun e => implies (ltN i eight) (implies (ltN e twentyEight)
+    (equalRequest (f (Delivered i e)) (f (Delivered zero (RootSlot e)))))))
+@@ Light
+fun t => orB (sameN t three) (orB (sameN t five) (sameN t six))
+@@ Tariff
+fun e => choose (Light (GroupId e)) two three
+@@ UseGroup
+fun t => chooseRow (sameN t three) (askTwo one four)
+    (chooseRow (Light t) (askTwo one two) (askThree one two four))
+@@ FromWire
+fun z => UseGroup (Channel z)
+@@ LocalCall
+fun z => Pick (Origins z)
+@@ WorksAt
+fun z s => both (Legal s) (CanAsk (Origins z) s)
+@@ Honors
+fun f => allN (fun i => allN (fun e => implies (ltN i eight) (implies (ltN e twentyEight)
+  (WorksAt (Delivered i e) (f (Delivered i e))))))
+@@ CountAt
+fun f i e => total (f (Delivered i e))
+@@ Bill
+fun f i => SumOver Errors (CountAt f i)
+@@ Visible
+fun f i s e => sameRequest (f (Delivered i e)) s
+@@ WeightOf
+fun n w b => SumOver (indices n) (fun e => choose (b e) (w e) zero)
+@@ Hides
+fun f w => allN (fun i => implies (ltN i eight) (allRows (fun s =>
+  eqN (WeightOf twentyEight w (Visible f i s)) (WeightOf twentyEight w (Visible f zero s)))))
+@@ EveryMix
+fun f => allMap (fun w => Hides f w)
+@@ Uneven
+fun w => both (allN (fun e => implies (ltN e twentyEight) (ltN zero (w e))))
+  (someN (fun e => someN (fun k => both (ltN e twentyEight) (both (ltN k twentyEight)
+    (neN (w e) (w k))))))
+@@ AllUneven
+fun f => allMap (fun w => implies (Uneven w) (Hides f w))
+@@ Offset
+fun m e => addN (power e) (timesN (power twentyEight) m)
+@@ Extra
+fun k e => choose (sameN e k) two one
+@@ WeightedBill
+fun f w i => SumOver Errors (fun e => timesN (w e) (CountAt f i e))
+@@ Single
+fun _ => one
+@@ UpperMass
+fun w => SumOver Errors (fun e => choose (Light (GroupId e)) zero (w e))
+@@ OptimalCost
+fun w => addN (timesN two (SumOver Errors w)) (UpperMass w)
+@@ MatchesAll
+fun t s => everyRow (atSamples t) (fun r =>
+   Separates (Origins (Delivered (label r one) (label r zero))) s)
+@@ Admissible
+fun t => everyRow (atSamples t) (fun r =>
+   andB (lessB (label r one) eight) (andB (lessB (label r zero) twentyEight)
+    (sameN (scaleFour (label r zero)) t)))
+@@ Refutation
+fun t => andB (notB (MatchesAll t noneR))
+  (each lines (fun a => andB (notB (MatchesAll t (oneLine a)))
+   (orB (Light (successor t)) (each lines (fun d => notB (MatchesAll t (askTwo a d)))))))
+@@ BandOK
+fun t => andB (Admissible t) (Refutation t)
+@@ Verified
+fun z s => andB (validQuestion s) (Separates (Origins z) s)
+@@ Screen
+fun e => andB (sameN (total (UseGroup (GroupId e))) (Tariff e))
+   (belowAll eight (fun i => Verified (Delivered i e) (UseGroup (GroupId e))))
+@@ EqualPrice
+fun f n => allN (fun i => implies (ltN i eight) (eqN (Bill f i) n))
+@@ LeastPrice
+fun w n => both (someDesk (fun f => both (Honors f)
+  (both (Hides f w) (EqualPrice f n)))) (everyDesk (fun f => allN (fun i =>
+    implies (Honors f) (implies (Hides f w) (implies (ltN i eight) (leN n (Bill f i)))))))
+@@ BumpCheck
+fun i => belowAll six (fun j =>
+    sameN (WeightOf twentyEight (Extra eight) (Visible LocalCall i (Panel j)))
+          (WeightOf twentyEight (Extra eight) (Visible LocalCall zero (Panel j))))
+@@ RouteCheck
+fun i => andB (sameN (Bill LocalCall i) thirtySix)
+   (belowAll twentyEight (fun e => lessB (Route (Origins (Delivered i e))) six))
+@@ InvoicePrice
+fun f n => both (Honors f) (both (EqualPrice f n) (everyDesk (fun g =>
+    allN (fun i => implies (Honors g) (implies (ltN i eight) (leN n (Bill g i)))))))
+@@ PairsCoverLaw
+eqB PairsCover lit
+@@ TraceCheckLaw
+eqB (belowAll twentyEight Traces) lit
+@@ JoinCheckLaw
+eqB (belowAll twentyEight JoinCheck) lit
+@@ TraceLaw
+allN (fun i => allN (fun e =>
+  implies (ltN i eight) (implies (ltN e twentyEight)
+  (both (OnHold (Delivered i e) i) (eqN (Channel (Delivered i e)) (GroupId e))))))
+@@ GroupLaw
+everyDesk (fun f =>
+  iffP (ConstantError f) (Grouped f))
+@@ CompleteLaw
+allN (fun i => allWords (fun z =>
+  iffP (OnHold z i) (both (ltN i eight)
+     (someN (fun e => both (ltN e twentyEight) (eqB (sameWord (Delivered i e) z) lit))))))
+@@ OffsetLaw
+allN (fun m =>
+  Uneven (Offset m))
+@@ PlaceLaw
+allN (fun n => allLamps (fun b =>
+  ltN (WeightOf n power b) (power n)))
+@@ DetectLaw
+allN (fun m => allLamps (fun b =>
+  allLamps (fun a => implies (eqN (WeightOf twentyEight (Offset m) b) (WeightOf twentyEight (Offset m) a))
+    (allN (fun e => implies (ltN e twentyEight) (eqB (b e) (a e)))))))
+@@ MaskLaw
+everyDesk (fun f =>
+  iffP (EveryMix f) (ConstantError f))
+@@ OffsetTestLaw
+everyDesk (fun f => allN (fun m =>
+  iffP (Hides f (Offset m)) (EveryMix f)))
+@@ EveryUnevenLaw
+everyDesk (fun f =>
+  iffP (AllUneven f) (EveryMix f))
+@@ ObstructionLaw
+eqB (belowAll seven BandOK) lit
+@@ ScreenLaw
+eqB (belowAll twentyEight Screen) lit
+@@ CannotShortenLaw
+allN (fun t => allRows (fun s =>
+  implies (ltN t seven) (implies (Legal s) (implies (eqB (MatchesAll t s) lit)
+     (leN (choose (Light (successor t)) two three) (total s))))))
+@@ PointwiseLaw
+everyDesk (fun f => allN (fun i => allN (fun e =>
+  implies (Honors f) (implies (EveryMix f) (implies (ltN i eight)
+   (implies (ltN e twentyEight) (leN (Tariff e) (CountAt f i e))))))))
+@@ DispatchLaw
+both (Honors FromWire) (EveryMix FromWire)
+@@ AchievedLaw
+allN (fun i => allN (fun e =>
+  implies (ltN i eight) (implies (ltN e twentyEight) (eqN (CountAt FromWire i e) (Tariff e)))))
+@@ LowerLaw
+everyDesk (fun f => allN (fun i => allMap (fun w =>
+  implies (Honors f) (implies (EveryMix f) (implies (ltN i eight)
+    (leN (OptimalCost w) (WeightedBill f w i)))))))
+@@ ExactLaw
+allMap (fun w => allN (fun i =>
+  implies (ltN i eight) (eqN (WeightedBill FromWire w i) (OptimalCost w))))
+@@ SeventyTwoLaw
+both (EqualPrice FromWire seventyTwo) (everyDesk (fun f => allN (fun i =>
+    implies (Honors f) (implies (AllUneven f) (implies (ltN i eight) (leN seventyTwo (Bill f i)))))))
+@@ DemandingLaw
+allN (fun m =>
+  LeastPrice (Offset m) seventyTwo)
+@@ CounterDataLaw
+eqB (belowAll eight BumpCheck) lit
+@@ LocalDataLaw
+eqB (belowAll eight RouteCheck) lit
+@@ LocalFloorLaw
+everyDesk (fun f => allN (fun i => allN (fun e =>
+  implies (Honors f) (implies (ltN i eight) (implies (ltN e twentyEight)
+    (leN (CountAt LocalCall i e) (CountAt f i e)))))))
+@@ ThirtySixLaw
+InvoicePrice LocalCall thirtySix
+@@ BumpLaw
+both (Uneven (Extra eight)) (Hides LocalCall (Extra eight))
+@@ CounterLaw
+LeastPrice (Extra eight) thirtySix
+@@ FailureLaw
+both (eqN (WeightOf twentyEight (Extra zero) (Visible LocalCall zero noneR)) five)
+    (both (eqN (WeightOf twentyEight (Extra zero) (Visible LocalCall one noneR)) four)
+     (deny (Hides LocalCall (Extra zero))))
+@@ ExamplesLaw
+both (eqN (SumOver Errors (Extra eight)) twentyNine)
+   (both (eqN (OptimalCost (Extra eight)) seventyFour)
+    (both (eqN (OptimalCost (Extra zero)) seventyFive)
+       (eqN (WeightedBill LocalCall (Extra eight) zero) (successor thirtySix))))
+@@ SpreadLaw
+allN (fun m => allN (fun e =>
+  implies (ltN e twentyEight)
+  (both (ltN (timesN (power twentyEight) m) (Offset m e))
+    (ltN (Offset m e) (timesN (power twentyEight) (successor m))))))

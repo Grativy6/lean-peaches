@@ -1,0 +1,84 @@
+[Lean]
+import SlotBudget
+noncomputable section
+namespace FirstChange
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def either (p q : Prop) := p ∨ q
+def neN (x y : Nat) := x≠y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def power (k : Nat) := 2^k
+def len := @List.length Nat
+def nodup (xs : Names) := xs.Nodup
+def containsN (i : Nat) (xs : Names) := i ∈ xs
+def rangeN := List.range
+def nilN : Names := []
+def consN (i : Nat) (xs : Names) := i :: xs
+def negP (p : Prop) := ¬p
+def divides (x y : Nat) := x∣y
+def prime := Nat.Prime
+def value (n : Nat) (xs : Names) := (xs.map (Nat.choose n)).foldr Nat.gcd 0
+def cost := PrimeWorkshop.Growth.price
+abbrev Plan := Nat → Names
+abbrev Fees := Nat → Nat
+abbrev Batch := List Names
+def someP (p : Plan → Prop) := ∃ f,p f
+def allF (p : Fees → Prop) := ∀ f,p f
+def someB (p : Batch → Prop) := ∃ w,p w
+def allB (p : Batch → Prop) := ∀ w,p w
+def panels := @List.length Names
+def has (xs : Names) (w : Batch) := xs ∈ w
+def nilB : Batch := []
+def consB (xs : Names) (w : Batch) := xs :: w
+[Rocq]
+From Stdlib Require Import List Arith Lia.
+Require DeeperRows FlatRoster GrowingLists FirstRow Fork820 SpareSlot SixQuestions TeachFour.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition either (p q:Prop) := p \/ q.
+Definition neN (x y:nat) := x<>y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition power (k:nat) := 2^k.
+Definition len := @length nat.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition rangeN := seq 0.
+Definition nilN := @nil nat.
+Definition consN := @cons nat.
+Definition negP (p:Prop) := ~p.
+Definition divides := Nat.divide.
+Definition prime := DeeperRows.prime.
+Definition value := FlatRoster.value.
+Definition cost := Fork820.price.
+Definition Plan := nat->Names.
+Definition Fees := nat->nat.
+Definition Batch := list Names.
+Definition someP (p:Plan->Prop) := exists f,p f.
+Definition allF (p:Fees->Prop) := forall f,p f.
+Definition someB (p:Batch->Prop) := exists w,p w.
+Definition allB (p:Batch->Prop) := forall w,p w.
+Definition panels := @length Names.
+Definition has := @In Names.
+Definition nilB := @nil Names.
+Definition consB := @cons Names.

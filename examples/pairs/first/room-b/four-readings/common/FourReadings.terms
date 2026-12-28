@@ -1,0 +1,51 @@
+@@ Keys : Menu
+put 14 7 (
+put 27 10 (
+put 29 12 (
+put 46 7 (
+put 78 13 (
+put 91 7 (
+put 110 8 (
+put 123 7 (
+put 155 8 (
+put 187 9 (
+put 206 9 (
+put 238 8 (
+put 283 9 (
+put 315 9 (
+put 334 9 (
+put 443 11 (
+put 462 11 (
+put 539 10 (
+put 571 11 (
+put 974 11 (
+put 1012 12 (
+put 1053 14 (
+put 1102 11 (
+put 1467 11 (
+put 1486 14 (
+put 1595 11 (
+put 1614 11 (
+put 1998 13 (
+put 2036 14 nilBook))))))))))))))))))))))))))))
+@@ Missing : Nat → Prop
+fun k => allN (fun q => allLists (fun xs => implies (uniqueRows xs)
+  (implies (allN (fun r => implies (inList r xs) (reaches k q r)))
+    (leN (plusN (lengthN xs) 2) k))))
+@@ CensusLaw : Prop
+both (eqN (lengthN small) 127) (both (uniqueRows small)
+  (allN (fun r => implies (inList r small)
+    (allN (fun k => implies (eqN (low k 14) r) (Missing k))))))
+@@ SpreadLaw : Prop
+allN (fun k => implies (lit (badge Keys k)) (Missing k))
+@@ EarlyLaw : Prop
+allN (fun i => implies (leN i 2048) (eqB (badge Keys i) (prediction i)))
+@@ CountLaw : Prop
+both (eqN (bookSize Keys) 29) (eqN (total Keys 14) 975)
+@@ PeriodLaw : Prop
+allN (fun k => eqB (badge Keys k) (badge Keys (low k 14)))
+@@ FlipLaw : Prop
+allN (fun j => implies (ltN j 14)
+  (someN (fun x => both (ltN (plusN x (pow2 j)) (pow2 14))
+    (both (ltN (low x (nextN j)) (pow2 j))
+       (negP (eqB (badge Keys x) (badge Keys (plusN x (pow2 j)))))))))

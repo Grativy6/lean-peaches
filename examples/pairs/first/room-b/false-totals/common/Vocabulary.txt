@@ -1,0 +1,34 @@
+[Lean]
+import FalseTotals
+open Window.Missing
+noncomputable section
+set_option maxHeartbeats 2000000
+
+namespace LaterLabels
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def matchTotal (m l d n : Nat) := (words m l d n).card=2*m-2
+def rawTotal (m l d n : Nat) := (support (2*m) l d n).card=2*m-2
+def faithful := Faithful
+[Rocq]
+From Stdlib Require Import Arith Lia List.
+Require Import Persistent WidthCounts.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition matchTotal m l d n := collection (2*m) l d n (2*m-2).
+Definition rawTotal m l d n := positions (2*m) l d n (2*m-2).
+Definition faithful m l d n := honest (2*m) l d n (2*m-2).

@@ -1,0 +1,39 @@
+@@ BookLaw
+allN (fun d => allN (fun m =>
+  iffP (BookSize d m) (leN (more d) m)))
+@@ TrialLaw
+allN (fun n => allN (fun k => allN (fun m =>
+  implies (positive n)
+    (iffP (TrialSize n k m) (leN (smaller (more k) n) m)))))
+@@ PackLaw
+allN (fun d => allN (fun n => allN (fun k => allN (fun m =>
+  implies (positive n)
+    (iffP (Joint d n k m) (leN (mulN (more d) (smaller (more k) n)) m))))))
+@@ SizeLaw
+both (Joint 4 17 4 25) (deny (Joint 4 17 4 24))
+@@ RateLaw
+eachBatch (fun x => eachReport (fun r =>
+  implies (truth x r)
+    (iffP (eqN (mulN (wins r) (size x)) (mulN (passes x) (shown r)))
+      (eqN (mulN (losses r) (gaps r)) (mulN (minus (fails x) (losses r)) (shown r))))))
+@@ PossibleLaw
+allType (fun A => eachTag A (fun tag => eachHistory A (fun h =>
+  implies (detect A tag) (implies (deleted A h)
+    (allOf A (fun a => iffP (possible A tag h a) (absent A h a)))))))
+@@ IdentityLaw
+allType (fun A => eachTag A (fun tag => eachHistory A (fun h =>
+  implies (detect A tag) (implies (deleted A h)
+    (iffP (both (knowsLoss A tag h) (deny (someOf A (fun a => knowsWho A tag h a))))
+          (someOf A (fun a => someOf A (fun b =>
+            both (apart A a b) (both (absent A h a) (absent A h b))))))))))
+@@ WitnessLaw
+iffP IdentityLaw (allP (fun P => implies (deny (deny P)) P))
+@@ ResidueLaw
+allN (fun x => allN (fun y => allN (fun u => allN (fun v =>
+  implies (leN (distance x y u v) 4)
+    (implies (eqN (residue x y) (residue u v))
+      (both (eqN x u) (eqN y v)))))))
+@@ SharedLaw
+allN (fun n => allN (fun m =>
+  implies (leN 5 n)
+    (iffP (SharedFour n m) (leN 13 m))))

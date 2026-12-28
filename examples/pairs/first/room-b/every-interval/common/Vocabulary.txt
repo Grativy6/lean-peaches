@@ -1,0 +1,50 @@
+[Lean]
+import DuoDensity
+open Stripes Stripes.Duo Stripes.Reentry Finset
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+namespace LatePrice
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def paid (n x : Nat) := ∃ c : Nat,
+  2^83*c ≤ 1574122160956548404568*n+74*2^83 ∧
+  x + n/2^74 ≤ c + (n+(2^77-1))/2^77
+def improved (n : Nat) := 1624494070107157953509377≤n
+def reported (a n c : Nat) := (startsIn a n).card=c
+def earlier (n : Nat) := 1650509502228355999000049≤n
+def previous : Nat := 1624494070107157953509376
+def witness : Nat := 264403331723170239829
+[Rocq]
+From Stdlib Require Import ZArith Arith Lia.
+Require PriceStarts.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition paid n x := PriceStarts.charge (Z.of_nat n) (Z.of_nat x).
+Definition improved n := (PriceStarts.first<=Z.of_nat n)%Z.
+Definition reported := PriceStarts.report.
+Definition earlier n := (PriceStarts.old<=Z.of_nat n)%Z.
+Definition previous := Z.to_nat PriceStarts.last.
+Definition witness := Z.to_nat PriceStarts.witness.

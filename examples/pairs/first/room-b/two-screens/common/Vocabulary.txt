@@ -1,0 +1,73 @@
+[Lean]
+import WindowShare
+import ExactReading
+open Stripes.Left Stripes.Group3 Finset
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+namespace LitShare
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMask (f : (Nat → Bool) → Prop) := ∀ s, f s
+def someN (f : Nat → Prop) := ∃ i, f i
+def timesN (a b : Nat) := a*b
+def yesB := true
+def chosen (m : Nat) (D : Nat → Bool) := (Icc 1 m).filter (fun i => D i=true)
+def price (m : Nat) (D : Nat → Bool) := (chosen m D).card
+def reads (m : Nat) (D : Nat → Bool) :=
+  ∀ a ∈ Icc 1 (2^(m-1)), ∀ b ∈ Icc 1 (2^(m-1)),
+    (∀ j ∈ chosen m D, atDigit m a j=atDigit m b j) → (openCase m a ↔ openCase m b)
+def ask (m j : Nat) := decide (j ∈ request m)
+def width := headLength
+def steps := levels
+def population (m : Nat) := 2^(m-1)
+def accepted (m : Nat) := (answered m).card
+def pending := openCase
+def litAll := pass
+def legal (m t : Nat) := 1≤t ∧ t≤2^(m-1)
+def slots : Nat → Nat
+  | 0 => 128
+  | n+1 => slots n * 2^(n+10)
+def bright : Nat → Nat
+  | 0 => 127
+  | n+1 => bright n * (2^(n+10)-1)
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia List.
+Require BandCount ScreenDigits TwoExamples.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMask (f : (nat -> bool) -> Prop) := forall s, f s.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition yesB := true.
+Definition price := ScreenDigits.price.
+Definition reads := ScreenDigits.decides.
+Definition ask := ScreenDigits.pick.
+Definition width := ScreenDigits.width.
+Definition steps := BandCount.levels.
+Definition population m := 2^(m-1).
+Definition accepted := BandCount.answered.
+Definition pending m t := ScreenDigits.gate m (ScreenDigits.digits m t).
+Definition litAll := TwoExamples.bright.
+Definition legal := TwoExamples.allowed.
+Definition slots := BandCount.slots.
+Definition bright := BandCount.bright.

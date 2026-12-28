@@ -1,0 +1,42 @@
+[Lean]
+import SunflowerGaps
+namespace OneBend
+open SunflowerGaps
+
+def orB (x y : Bool) := x || y
+def notB (x : Bool) := !x
+def prod (a b : Nat) := a*b
+def double (u : Zed) := u+u
+def negZ (z : Zed) := -z
+def someN (p : Nat → Prop) := ∃ n, p n
+def someM (p : Mask → Prop) := ∃ m, p m
+def allLater (f : Spot → Field → Bool) : Field → Bool
+  | [] => true
+  | p::r => f p r && allLater f r
+def inMask (l : Field) : Mask := fun p => decide (p ∈ l)
+def inRange (x y z : Zed) := (x≤z ∧ z≤y) ∨ (y≤z ∧ z≤x)
+def leZ (x y : Zed) := x ≤ y
+def positive (d : Nat) := 0 < d
+def triple (p q z : Spot) : Field := [p,q,z]
+
+[Rocq]
+From Stdlib Require Import Arith Bool ZArith Lia List.
+Import ListNotations.
+Require Import SunflowerGaps.
+
+Definition orB (x y:bool) := orb x y.
+Definition notB (x:bool) := negb x.
+Definition prod (a b:nat) := a*b.
+Definition double (u:Zed) := (u+u)%Z.
+Definition negZ (z:Zed) := (-z)%Z.
+Definition someN (p:nat -> Prop) := exists n,p n.
+Definition someM (p:Mask -> Prop) := exists m,p m.
+Fixpoint allLater (f:Spot -> Field -> bool) (l:Field) : bool :=
+  match l with [] => true | p::r => f p r && allLater f r end.
+Definition spotEq (a b:Spot) : {a=b}+{a<>b}.
+Proof. decide equality; apply Z.eq_dec. Defined.
+Definition inMask (l:Field) : Mask := fun p => if in_dec spotEq p l then true else false.
+Definition inRange (x y z:Zed) := ((x<=z /\ z<=y) \/ (y<=z /\ z<=x))%Z.
+Definition leZ (x y:Zed) := (x<=y)%Z.
+Definition positive (d:nat) := 0 < d.
+Definition triple (p q z:Spot) : Field := [p;q;z].

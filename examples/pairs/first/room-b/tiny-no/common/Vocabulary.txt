@@ -1,0 +1,43 @@
+[Lean]
+import TinyNo
+
+namespace SmallWithdrawal
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def minusN (a b : Nat) := a-b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def zero := 0
+def two := 2
+def yesB := true
+def noB := false
+def lost (k : Nat) := TinyNo.Choice.weight k .withdrawn
+def total (k : Nat) (acted pick : Bool) := TinyNo.Choice.side k acted pick
+[Rocq]
+From Stdlib Require Import Arith Bool Lia.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition minusN (a b : nat) := a-b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition zero := 0.
+Definition two := 2.
+Definition yesB := true.
+Definition noB := false.
+Definition lost (_k : nat) := 2.
+Definition total (k : nat) (acted pick : bool) :=
+  if pick then (if acted then 0 else lost k) + k else k+1.

@@ -1,0 +1,72 @@
+[Lean]
+import WhichSide
+open Window.K Window.Turn Window.Warning Window.EvenRoot
+noncomputable section
+set_option exponentiation.threshold 4096
+set_option maxRecDepth 16384
+
+namespace FourStreams
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+abbrev Index := Nat
+def allI (f : Index → Prop) := ∀ i, f i
+def leI (i j : Index) := i≤j
+def eqI (i j : Index) := i=j
+def costs (k n : Nat) := k.factorial*ways n k ≤ (n+1)^k
+def price (n k : Nat) := Extra n k
+def early (n : Nat) (u : Index) := n.log2<u
+def single (n k : Nat) := n=2*k+1
+def inputsA :=
+  EarlySignal.Report (word 9 0 (digits 9 25)) 30 48946543 0 ∧
+  EarlySignal.Report (word 9 1 (digits 9 25)) 26 183432127 0
+def inputsB :=
+  EarlySignal.Report (word 10 0 (digits 10 25)) 32 147848581 1 ∧
+  EarlySignal.Report (word 10 1 (digits 10 25)) 27 60971821 1
+def onlyRun := ∀ i : Nat, EarlySignal.Run panel i 32 → i=147848581
+def fitsA (c : Nat) := EarlySignal.Depth 9 c
+def fitsB (c : Nat) := EarlySignal.Depth 10 c
+def budget := EarlySignal.Safe
+def clears := EarlySignal.SafeEverywhere
+def looks := EarlySignal.Test
+def bills (m j c s : Nat) := 2^(64+c) ∣ word m j (s+64)+1
+def defined (m c s d : Nat) := c≤s ∧ d≤64 ∧ s+d≤digits m 25
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia.
+Require Import PolynomialRows SignedFits WhichSide FirstPass KeepFactorial BeyondIt.
+Require RowScale ShortPrice.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition Index := Z.
+Definition allI (f:Index->Prop) := forall i:Index,(0<=i)%Z -> f i.
+Definition leI (i j:Index) := (i<=j)%Z.
+Definition eqI (i j:Index) := i=j.
+Definition costs k n := ShortPrice.fac k*RowScale.ways n k <= (n+1)^k.
+Definition price := BeyondIt.warning.
+Definition early n (u:Index) := (Z.log2 (Z.of_nat n)<u)%Z.
+Definition single n k := n=2*k+1.
+Definition inputsA := BeyondIt.input18.
+Definition inputsB := BeyondIt.input20.
+Definition onlyRun := BeyondIt.unique32.
+Definition fitsA c := forall n:nat,exists z:Z,(eval (Z.of_nat n) fit18=bits c*(2*z+1))%Z.
+Definition fitsB c := forall n:nat,exists z:Z,(eval (Z.of_nat n) fit20=bits c*(2*z+1))%Z.
+Definition budget := BeyondIt.safe.
+Definition clears := WhichSide.everywhere.
+Definition looks := WhichSide.test.
+Definition bills (m:nat) j c s := (2^(64+c)|word (2*m) j (s+64)+1)%Z.
+Definition defined m c s d := (c<=s /\ d<=64 /\ s+d<=digits m)%Z.
+Open Scope Z_scope.

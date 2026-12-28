@@ -1,0 +1,27 @@
+@@ Spaces
+fun m a b => plusC one (minusC (plusC m one) (plusC a b))
+@@ MustSplit
+fun m a b tag => allN (fun i => allN (fun j =>
+  implies (Band m a b i) (implies (leN j m)
+    (implies (eqN (tag i) (tag j)) (eqN i j)))))
+@@ Cell
+fun m a b i => ifBoth a i (plusC i b) m (plusC one (minusC i a)) zero
+@@ IndexAt
+fun a i => choose (sameN i zero) zero (minusC (plusC a i) one)
+@@ TagLaw
+allProblems (fun _ P Q a b => allN (fun m => allMap (fun tag =>
+  iffP (knows P Q m tag) (MustSplit m a b tag))))
+@@ RankLaw
+allProblems (fun _ P Q a b => allN (fun m => both
+  (Fits (plusC m one) (Spaces m a b) (Cell m a b))
+  (knows P Q m (Cell m a b))))
+@@ StampLaw
+allProblems (fun _ P Q a b => allN (fun m => allN (fun slots =>
+  iffP (possible P Q m slots) (leN (Spaces m a b) slots))))
+@@ WidthLaw
+allProblems (fun _ P Q a b => allN (fun m => allN (fun bits =>
+  iffP (possible P Q m (power bits)) (leN (Spaces m a b) (power bits)))))
+@@ UniversalLaw
+allProblems (fun _ P Q a b => allN (fun m => allMap (fun tag =>
+  iffP (knows P Q m tag) (allProblems (fun _ R S c d =>
+    implies (both (eqN a c) (eqN b d)) (knows R S m tag))))))

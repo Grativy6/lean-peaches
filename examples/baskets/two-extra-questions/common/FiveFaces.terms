@@ -1,0 +1,229 @@
+@@ Key
+fun a => choose (lessB a eight) a (minus fifteen a)
+@@ Recode
+fun a q => applyB (lessB a eight) q (notB q)
+@@ Opp
+fun i => minus seven i
+@@ MarkAt
+fun a i => applyB (lessB i four) (early a i) (notB (early a (Opp i)))
+@@ Answer
+fun a i => Recode a (MarkAt (Key a) i)
+@@ Digit
+fun q => choose q one zero
+@@ Letters
+fun r i => mapN (fun a => Digit (Answer a i)) r
+@@ Render
+fun r => mapHist (Letters r) (indices eight)
+@@ Basis
+fun r => mapN Key r
+@@ Tint
+fun a => parityN (countIf (indices four) (MarkAt a))
+@@ Match
+fun a b => sameN (Tint a) (Tint b)
+@@ Bucket
+fun a b p q => countIf (indices eight)
+  (fun i => andB (sameBool (Answer a i) p) (sameBool (Answer b i) q))
+@@ Open
+fun a b => andB (lessB zero (Bucket a b off off)) (andB (lessB zero (Bucket a b off lit))
+  (andB (lessB zero (Bucket a b lit off)) (lessB zero (Bucket a b lit lit))))
+@@ Fair
+fun a b => andB (sameN two (Bucket a b off off)) (andB (sameN two (Bucket a b off lit))
+   (andB (sameN two (Bucket a b lit off)) (sameN two (Bucket a b lit lit))))
+@@ Chain
+fun a b c => andB (Fair a b) (andB (Fair a c) (Fair b c))
+@@ EqualView
+fun a b c i j => andB (sameBool (Answer a i) (Answer a j))
+  (andB (sameBool (Answer b i) (Answer b j)) (sameBool (Answer c i) (Answer c j)))
+@@ EqualKey
+fun a b c i j => andB (sameBool (MarkAt a i) (MarkAt a j))
+  (andB (sameBool (MarkAt b i) (MarkAt b j)) (sameBool (MarkAt c i) (MarkAt c j)))
+@@ First
+fun a b c i => notB (anyBelow i (EqualKey a b c i))
+@@ Outcomes
+fun a b c => countIf (indices eight) (First (Key a) (Key b) (Key c))
+@@ Distinguish
+fun a b c => allN (fun i => allN (fun j =>
+   implies (ltN i eight) (implies (ltN j i) (eqB (EqualView a b c i j) off))))
+@@ ByKey
+fun a b c => andB (notB (sameN a b))
+  (andB (notB (sameN a c)) (notB (sameN b c)))
+@@ SheetOK
+fun r => both (eqN (total r) seven)
+  (both (allN (fun x => implies (has x r) (ltN x sixteen))) (differentKeys (Basis r)))
+@@ Universe
+indices eight
+@@ OtherKeys
+fun h => selectN Universe (fun i => notB (sameN h i))
+@@ Missing
+fun r h => both (ltN h eight) (sameBag (Basis r) (OtherKeys h))
+@@ Family
+fun s h => selectN s (Match h)
+@@ Clan
+fun h => Family (OtherKeys h) h
+@@ Mix
+fun s i => parityN (countIf s (fun a => MarkAt a i))
+@@ ApartAt
+fun i j a => notB (sameBool (MarkAt a i) (MarkAt a j))
+@@ Distance
+fun r i j => countIf r (fun a => notB (sameBool (Answer a i) (Answer a j)))
+@@ Ordinary
+fun i j => both (ltN i eight) (both (ltN j eight) (both (neN i j) (neN i (Opp j))))
+@@ Perfect
+fun r => allN (fun i => allN (fun j => implies (Ordinary i j)
+  (eqN (Distance r i j) four)))
+@@ AllPairs
+fun r => together Open r
+@@ byTwo
+fun s => mass (mapN (fun a => countIf s (fun b => andB (lessB a b) (Fair a b))) s)
+@@ byThree
+fun s => mass (mapN (fun a => mass (mapN (fun b =>
+    choose (lessB a b) (countIf s (fun c => andB (lessB b c) (Chain a b c))) zero) s)) s)
+@@ MatchKeys
+fun a b c => andB (Match a b) (Match b c)
+@@ Tally
+fun a b c => countIf Universe (First a b c)
+@@ ToFrame
+fun h => andB (sameN (total (Clan h)) three)
+  (andB (sameN (byTwo (OtherKeys h)) nine) (sameN (byThree (OtherKeys h)) five))
+@@ Encoded
+fun a => addN (times eight (Digit (Answer a zero)))
+   (addN (times four (Digit (Answer a one)))
+      (addN (times two (Digit (Answer a two))) (Digit (Answer a three))))
+@@ Crossed
+fun a b => orB
+  (andB (sameN (Bucket a b off off) one) (andB (sameN (Bucket a b lit lit) one)
+    (andB (sameN (Bucket a b lit off) three) (sameN (Bucket a b off lit) three))))
+  (andB (sameN (Bucket a b off off) three) (andB (sameN (Bucket a b lit lit) three)
+    (andB (sameN (Bucket a b lit off) one) (sameN (Bucket a b off lit) one))))
+@@ PairAudit
+fun a b => andB (sameBool (Open a b) (notB (sameN (Key a) (Key b))))
+ (andB (sameBool (Fair a b) (andB (Open a b) (Match (Key a) (Key b))))
+    (sameBool (Crossed a b) (andB (Open a b) (notB (Match (Key a) (Key b))))))
+@@ NumViews
+fun a b c => choose (ByKey a b c)
+  (choose (MatchKeys a b c) eight six)
+  (choose (andB (sameN a b) (sameN b c)) two four)
+@@ TripleAudit
+fun a b c => sameN (Tally a b c) (NumViews a b c)
+@@ PairSweepAll
+belowAll sixteen (fun a => belowAll sixteen (PairAudit a))
+@@ TripleSweepAll
+belowAll eight (fun a => belowAll eight (fun b => belowAll eight (TripleAudit a b)))
+@@ ExtendTest
+fun h => belowAll eight (fun i => sameN (Mix (Clan h) i) (Digit (MarkAt h i)))
+@@ FilledTest
+belowAll eight (fun i => belowAll eight (fun j =>
+    sameN (countIf Universe (ApartAt i j))
+       (choose (sameN i j) zero (choose (sameN i (Opp j)) eight four))))
+@@ FullKeyTest
+belowAll sixteen (fun a => andB (sameN (Encoded a) a)
+  (belowAll eight (fun i => sameBool (Answer a (Opp i)) (notB (Answer a i)))))
+@@ CanPick
+fun r x y z => someN (fun a => someN (fun b => someN (fun c =>
+   both (has a r) (both (has b r) (both (has c r)
+     (both (eqN (Key a) x) (both (eqN (Key b) y)
+       (both (eqN (Key c) z) (Distinguish a b c)))))))))
+@@ FaceKey
+fun h x y z => both (has x (OtherKeys h)) (both (has y (OtherKeys h))
+   (both (has z (OtherKeys h)) (eqB (Chain x y z) lit)))
+@@ EncodingLaw
+eqB FullKeyTest lit
+@@ PairDataLaw
+eqB PairSweepAll lit
+@@ ThreeDataLaw
+eqB TripleSweepAll lit
+@@ FrameDataLaw
+both (eqB (belowAll eight ToFrame) lit) (eqB (belowAll eight ExtendTest) lit)
+@@ FilledLaw
+eqB FilledTest lit
+@@ KeyLaw
+allN (fun a =>
+  implies (ltN a sixteen) (both (ltN (Key a) eight) (eqN (Encoded a) a)))
+@@ OppositeLaw
+allN (fun a => allN (fun i =>
+  implies (ltN a sixteen) (implies (ltN i eight) (eqB (Answer a (Opp i)) (notB (Answer a i))))))
+@@ SupportLaw
+allN (fun a => allN (fun b =>
+  implies (ltN a sixteen) (implies (ltN b sixteen)
+    (iffP (eqB (Open a b) lit) (neN (Key a) (Key b))))))
+@@ BalanceLaw
+allN (fun a => allN (fun b =>
+  implies (ltN a sixteen) (implies (ltN b sixteen)
+  (both (iffP (eqB (Fair a b) lit)
+     (both (neN (Key a) (Key b)) (eqN (Tint (Key a)) (Tint (Key b)))))
+    (iffP (eqB (Crossed a b) lit)
+     (both (neN (Key a) (Key b)) (neN (Tint (Key a)) (Tint (Key b)))))))))
+@@ OrientLaw
+allN (fun a => allN (fun b => allN (fun c => allN (fun i => allN (fun j =>
+  eqB (EqualView a b c i j) (EqualKey (Key a) (Key b) (Key c) i j))))))
+@@ TallyLaw
+allN (fun a => allN (fun b => allN (fun c =>
+  implies (ltN a sixteen) (implies (ltN b sixteen) (implies (ltN c sixteen)
+    (eqN (Outcomes a b c) (NumViews (Key a) (Key b) (Key c))))))))
+@@ DetectLaw
+allN (fun a => allN (fun b => allN (fun c =>
+  iffP (Distinguish a b c) (eqN (Outcomes a b c) eight))))
+@@ FacesLaw
+allN (fun a => allN (fun b => allN (fun c =>
+  implies (ltN a sixteen) (implies (ltN b sixteen) (implies (ltN c sixteen)
+    (iffP (Distinguish a b c) (eqB (Chain a b c) lit)))))))
+@@ TwoShortLaw
+allN (fun a => allN (fun b =>
+  implies (ltN a sixteen) (implies (ltN b sixteen) (deny (Distinguish a b b)))))
+@@ KeysLaw
+allRows (fun r =>
+  implies (allN (fun x => implies (has x r) (ltN x sixteen)))
+  (iffP (eqB (AllPairs r) lit) (differentKeys (Basis r))))
+@@ HoleLaw
+allRows (fun r =>
+  implies (SheetOK r) (someN (fun h => Missing r h)))
+@@ OmittedLaw
+allRows (fun r => allN (fun h =>
+  implies (Missing r h) (noColumn (Basis r) h)))
+@@ UniqueLaw
+allRows (fun r => allN (fun h => allN (fun j =>
+  implies (Missing r h) (implies (Missing r j) (eqN h j)))))
+@@ StructureLaw
+allRows (fun r => allN (fun h =>
+  implies (Missing r h)
+  (both (eqN (total (Family (Basis r) h)) three)
+    (both (eqN (byTwo (OtherKeys h)) nine) (eqN (byThree (OtherKeys h)) five)))))
+@@ ParityLaw
+allRows (fun r => allN (fun h => allN (fun i =>
+  implies (Missing r h) (implies (ltN i eight)
+  (eqN (Mix (Family (Basis r) h) i) (Digit (Answer h i)))))))
+@@ RoundLaw
+allRows (fun r => allN (fun h => allN (fun i => allN (fun j =>
+  implies (Missing r h) (implies (ltN i eight) (implies (ltN j eight)
+  (eqN (Distance (push h r) i j)
+    (choose (sameN i j) zero (choose (sameN i (Opp j)) eight four)))))))))
+@@ BeforeLaw
+allRows (fun r => allN (fun i => allN (fun j =>
+  implies (SheetOK r) (implies (Ordinary i j)
+  (either (eqN (Distance r i j) three) (eqN (Distance r i j) four))))))
+@@ RepairLaw
+allRows (fun r => allN (fun h => allN (fun a =>
+  implies (Missing r h) (implies (ltN a sixteen)
+  (iffP (Perfect (push a r)) (eqN (Key a) h))))))
+@@ TwoChoicesLaw
+allN (fun a => allN (fun h =>
+  implies (ltN a sixteen) (implies (ltN h eight)
+  (iffP (eqN (Key a) h) (either (eqN a h) (eqN a (minus fifteen h)))))))
+@@ InvoiceLaw
+listEq (Render sample) (Ways capExample one midBill)
+@@ ConcreteLaw
+both (SheetOK sample) (both (Missing sample one) (both (eqN (byTwo sample) nine) (eqN (byThree sample) five)))
+@@ TransferLaw
+allRows (fun r => allN (fun h => allN (fun x => allN (fun y => allN (fun z =>
+  implies (SheetOK r) (implies (Missing r h) (iffP (CanPick r x y z) (FaceKey h x y z))))))))
+@@ WitnessLaw
+allRows (fun r =>
+  implies (SheetOK r) (someN (fun a => someN (fun b => someN (fun c =>
+   both (has a r) (both (has b r) (both (has c r) (Distinguish a b c))))))))
+@@ EndLaw
+allRows (fun r => allN (fun i =>
+  implies (SheetOK r) (implies (ltN i eight) (eqN (Distance r i (Opp i)) seven))))
+@@ GapLaw
+allRows (fun r => allN (fun h => allN (fun x =>
+  implies (Missing r h) (implies (ltN x eight)
+   (iffP (noColumn (Basis r) x) (eqN h x))))))

@@ -1,0 +1,32 @@
+@@ upWall (k u n : Zed)
+bothI (sideI 0 k) (bothI (sideI (u-k) n) (sideI n (u+k+1)))
+@@ downWall (k u n : Zed)
+bothI (sideI 0 k) (bothI (sideI (u-k-1) n) (sideI n (u+k)))
+@@ oldBand (k u : Zed)
+iv (u-k) (u+k)
+@@ denominator (j : Zed)
+1324473818080 * 10000000000000 * 10000000000000 - 620267928 * 10000000000000 * j - 988036 * j * j
+@@ xFromTime (j : Zed)
+1117906717836720 * 10000000000000 * 10000000000000 + 938082390840 * 10000000000000 * j + 220085019 * j * j
+@@ yFromTime (j : Zed)
+(0-114726784278288) * 10000000000000 * 10000000000000 + 652213807728 * 10000000000000 * j - 119305347 * j * j
+@@ roundedB (j scale nt tick : Zed)
+joinB (belowZ ((tick-1) * denominator j) (2 * scale * nt)) (belowZ (2 * scale * nt) ((tick+1) * denominator j))
+@@ scaleB (j scale : Zed) (u : XY Zed)
+joinB (roundedB j scale (xFromTime j) (zx u)) (roundedB j scale (yFromTime j) (zy u))
+@@ legalB (k t : Zed)
+joinB (belowZ (0-k) t) (atleastZ t k)
+@@ wallsB (k signX : Zed) (o f : XY Zed)
+joinB (legalB k (signX * (zx f - k * zx o))) (legalB k ((0-signX) * (zy f - k * zy o)))
+@@ testedB (j scale k s : Zed) (o f : XY Zed)
+joinB (belowZ 0 (denominator j)) (joinB (scaleB j scale o) (joinB (scaleB j (scale*k) f) (wallsB k s o f)))
+@@ calB (scale k a b c d e : Zed) (o f : Deck)
+joinB (testedB a scale k 1 (pick0 o) (pick0 f))
+   (joinB (testedB b scale k (-1) (pick1 o) (pick1 f))
+    (joinB (testedB c scale k 1 (pick2 o) (pick2 f))
+     (joinB (testedB d scale k (-1) (pick3 o) (pick3 f))
+             (testedB e scale k 1 (pick4 o) (pick4 f)))))
+@@ names
+upper_law
+lower_law
+align_law

@@ -1,0 +1,98 @@
+@@ passes
+  fun q n b => allN (fun p => given (prime p) (given (ltN 16 p) (given (leN p q)
+    (eqN (remN (count n) p) (remN (power b) p)))))
+@@ old
+  fun a => either (leN a 16) (eqN a 32)
+@@ forced
+  fun q k => allN (fun n => allN (fun b =>
+    given (passes q n b) (old (remN b (period k)))))
+@@ reaches
+  fun q k a => someN (fun n => someN (fun b =>
+    both (passes q n b) (eqN (remN b (period k)) a)))
+@@ ends
+  fun k => both (leN 71 k) (leN k 82)
+@@ cutoff
+  whole 11503
+@@ prior
+  whole 11502
+@@ exception
+  fun k => remN (whole 37002008445610036842837247278254416) (period k)
+@@ picked
+  whole 71270956347639663183344833735945298490015588005028887247722737190794347750096912
+@@ target
+  bits 4200
+@@ roof
+  fun h => addW target (bits (subN 4200 h))
+@@ wrong
+  fun q n h d => both (passes q n 4200) (both (ltN 16 n) (both (leN h 4200)
+    (both (ltW target (wideCount n)) (both (ltW (wideCount n) (roof h))
+      (eqW (modW (wideCount n) (bits d)) (modW target (bits d)))))))
+@@ everySplit
+  fun q w => allN (fun h => allN (fun d => given (leN (addN h d) w)
+    (someN (fun n => wrong q n h d))))
+@@ low
+  fun n d => both (passes 82 n 4200)
+    (both (ltW target (wideCount n)) (dividesW (bits d) (wideCount n)))
+@@ reads
+  fun n h d => both (low n d) (both (leN h 4200) (ltW (wideCount n) (roof h)))
+@@ yesAt
+  fun h d => someN (fun n => reads n h d)
+@@ serves
+  fun xs => allN (fun d => given (leN d 166)
+    (someN (fun n => both (containsN n xs) (reads n (subN 166 d) d))))
+@@ countFrom
+  fun q => allN (fun n => allN (fun b => given
+    (allN (fun p => given (prime p) (given (ltN 16 p) (given (leN p q)
+      (eqN (remN (pascal n) p) (remN (power b) p)))))) (old (remN b (period 71)))))
+@@ OriginalLaw
+  everySplit 82 166
+@@ PrimePriceLaw
+  allN (fun q =>
+    iffP (everySplit q 166) (ltN q 83))
+@@ SeventeenthLaw
+  both (eqN (howMany 82) 16) (eqN (howMany 83) 17)
+@@ ImpossibleLaw
+  allN (fun n =>
+    neN (remN (count n) 83) (remN (power 4200) 83))
+@@ FixedRowLaw
+  allN (fun d => given (leN d 166) (
+    iffP (reads picked (subN 166 d) d) (both (leN 76 d) (leN d 84))))
+@@ BudgetLaw
+  allN (fun w =>
+    iffP (everySplit 82 w) (leN w 184))
+@@ TwoGapsLaw
+  allN (fun d => given (leN d 185) (
+    iffP (negP (yesAt (subN 185 d) d)) (either (eqN d 21) (eqN d 117))))
+@@ NearestLaw
+  allN (fun d => given (leN d 184) (
+    both (reads (atRow d) (best d) d)
+    (both (allN (fun n => given (low n d) (leN (atRow d) n)))
+      (allN (fun h => iffP (yesAt h d) (leN h (best d)))))))
+@@ SpanLaw
+  allN (fun n => allN (fun i => allN (fun j =>
+    given (leN i 166) (given (leN j 166) (given (reads n (subN 166 i) i) (
+    given (reads n (subN 166 j) j) (
+    leN j (addN i 32))))))))
+@@ LongestLaw
+  allN (fun d => given (leN 72 d) (given (leN d 104) (
+    reads (atRow 104) (subN 166 d) d)))
+@@ EightLaw
+  both (eqN (len samples) 8) (serves samples)
+@@ CoverLaw
+  allN (fun k =>
+    iffP (someL (fun xs => both (serves xs) (leN (len xs) k))) (leN 8 k))
+@@ ExplicitLaw
+  allN (fun q =>
+    iffP (countFrom q) (leN cutoff q))
+@@ PriceLaw
+  allN (fun k => allN (fun q => given (ends k) (
+    iffP (forced q k) (leN cutoff q))))
+@@ DifferentLaw
+  allN (fun k => given (ends k) (
+    negP (old (exception k))))
+@@ NineteenLaw
+  allN (fun k => allN (fun r => given (ends k) (
+    iffP (reaches prior k r) (either (old r) (eqN r (exception k))))))
+@@ EighteenLaw
+  allN (fun k => allN (fun r => given (ends k) (
+    iffP (reaches cutoff k r) (old r))))

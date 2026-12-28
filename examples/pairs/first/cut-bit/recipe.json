@@ -1,0 +1,85 @@
+{
+  "module": "EndShare",
+  "lean": [
+    "TheOtherBit"
+  ],
+  "rocq": [
+    "SliceBounds",
+    "SliceDecay",
+    "SlicePeak"
+  ],
+  "expected": {
+    "lean": 10,
+    "rocq": 13
+  },
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "deepStack": true,
+  "rocqBytecode": true,
+  "inventory": {
+    "common/EndShare.terms": "a33eaecb2e734e0ed02be8657760e43908fe736f23291a36cf26285ab3042dab",
+    "common/Vocabulary.txt": "8fc6b46ad731cf75cae7170ffe77569d5a28e66e0599b141932c6844504e184e",
+    "pins.json": "2180dc2b2491aa9eb666444ab3a3f121f4e47a47e631441f4cbf12870423fcb4"
+  },
+  "bridges": {
+    "bracket_law": [
+      "OtherBit.exact_bracket"
+    ],
+    "peak_law": [
+      "OtherBit.winner_iff"
+    ],
+    "bit_law": [
+      "OtherBit.one_bit_iff"
+    ],
+    "heavy_law": [
+      "OtherBit.ends_bit_fails"
+    ],
+    "tie_law": [
+      "OtherBit.three_messages"
+    ],
+    "guard_law": [
+      "OtherBit.interior",
+      "OtherBit.correct_iff"
+    ]
+  },
+  "rocqReal": [
+    "bracket_law",
+    "peak_law",
+    "sixty",
+    "left_ok",
+    "right_ok",
+    "bit_law",
+    "heavy_law",
+    "answer_correct",
+    "tie_law",
+    "band",
+    "guard_law",
+    "noise_law"
+  ],
+  "controls": [
+    [
+      "Mistake heavy ends for a sufficient bit",
+      "(deny (works r heavy))",
+      "(works r heavy)"
+    ],
+    [
+      "Include the tie in a strict win",
+      "(lower60 r a) (ltR a (limit r))",
+      "(lower60 r a) (leR a (limit r))"
+    ],
+    [
+      "Read the anchor backwards",
+      "(eqB (send a) (send ref))",
+      "(deny (eqB (send a) (send ref)))"
+    ],
+    [
+      "Accept touching measurement intervals",
+      "(meter r (guard r u) eps) (ltR eps u)",
+      "(meter r (guard r u) eps) (leR eps u)"
+    ],
+    [
+      "Allow a positive radius without a margin",
+      "(eqR eps zero)",
+      "(leR zero eps)"
+    ]
+  ]
+}

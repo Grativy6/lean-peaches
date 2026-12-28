@@ -1,0 +1,22 @@
+@@ perp (p q : V)
+  mkQ (qb p*qc q-qc p*qb q) (qc p*qa q-qa p*qc q) (qa p*qb q-qb p*qa q)
+@@ inner3 (p q : V)
+  qa p*qa q + qb p*qb q + qc p*qc q
+@@ volume (p q d : V)
+  inner3 (perp p q) d
+@@ area (p : V)
+  qb p*qb p - (qa p+qa p)*(qc p+qc p)
+@@ blend3 (u v w : V) (x y z : K)
+  mkQ (qa u*x+qa v*y+qa w*z) (qb u*x+qb v*y+qb w*z) (qc u*x+qc v*y+qc w*z)
+@@ pairing (p q : V)
+  (qb p+qb p)*qb q - qa p*qc q - qc p*qa q
+@@ equation (u v w : V) (x y z : K)
+  pairing (blend3 u v w x y z) (blend3 u v w x y z)
+@@ traceForm (u v w : V)
+  mkQ (pairing u u) (pairing u v) (pairing u w)
+@@ fullDet (u v w : V)
+  volume (traceForm u v w) (mkQ (pairing v u) (pairing v v) (pairing v w)) (mkQ (pairing w u) (pairing w v) (pairing w w))
+@@ partDisc (u v : V)
+  pairing u v*pairing u v - pairing u u*pairing v v
+@@ slopeGap (p d : V) (s t : K)
+  qb p*qa d-qa p*qb d+(qc p*qa d-qa p*qc d)*(s+t)+(qc p*qb d-qb p*qc d)*s*t

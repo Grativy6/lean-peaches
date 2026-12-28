@@ -1,0 +1,134 @@
+@@ Possible
+fun n target seen r => distinct (project target
+  (keep (entries n) (fun i => sameN (seen i) r)))
+@@ Width
+fun n target seen => maximum (project
+  (fun i => num (Possible n target seen (seen i))) (entries n))
+@@ Justified
+fun n target seen r a => both
+  (someN (fun i => both (ltN i n) (eqN (seen i) r)))
+  (allN (fun i => implies (ltN i n) (implies (eqN (seen i) r) (eqN (target i) a))))
+@@ OneAnswer
+fun l a => both (member l a) (allN (fun v => implies (member l v) (eqN v a)))
+@@ Encode
+fun n target seen sensor slots => someJoin (fun code =>
+  both (Fits n slots (fun i => code (seen i) (sensor i)))
+    (Solves n target seen (fun i => code (seen i) (sensor i))))
+@@ Blind
+fun n target seen sensor slots => someMap (fun code =>
+  both (Fits n slots (fun i => code (sensor i)))
+    (Solves n target seen (fun i => code (sensor i))))
+@@ Color
+fun n target seen sensor paint =>
+  allN (fun i => allN (fun j => implies (ltN i n) (implies (ltN j n)
+    (implies (eqN (seen i) (seen j)) (implies (neN (target i) (target j))
+      (neN (paint (sensor i)) (paint (sensor j))))))))
+@@ Budget
+fun n target seen sensor bits => Encode n target seen sensor (power bits)
+@@ Sharp
+fun n target seen b => both (Budget n target seen triv (successor b))
+  (deny (Budget n target seen triv b))
+@@ SixRows
+fun a b c d e f => get (bothList a b (bothList c d (bothList e f emptyList)))
+@@ Edition
+SixRows zero zero one one two two
+@@ Profile
+SixRows zero one zero one zero one
+@@ Image
+SixRows zero one two three two three
+@@ Warning
+SixRows zero zero one one one one
+@@ Active
+fun i => choose (before i six) (Image i) four
+@@ Copied
+fun i => choose (before i six) (Image i) (minus i six)
+@@ Corner
+SixRows zero one one two two zero
+@@ Panel
+SixRows zero zero one one two two
+@@ Launched
+fun i => choose (before i six) one zero
+@@ MembershipLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allN (fun r => allN (fun a => 
+  iffP (member (Possible n target seen r) a)
+    (someN (fun i => both (ltN i n) (both (eqN (seen i) r) (eqN (target i) a)))))))))
+@@ VerdictLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allN (fun r => allN (fun a => 
+  iffP (Justified n target seen r a) (OneAnswer (Possible n target seen r) a))))))
+@@ EvidenceLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => 
+  iffP (Solves n target seen sensor) (Refines n target seen sensor)))))
+@@ ReceiptLaw
+allN (fun n => allMap (fun target => allMap (fun seen => 
+  iffP (Recover n target seen) (NoMerge n target seen))))
+@@ ReplayLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => allMap (fun post => 
+  implies (deny (Refines n target seen sensor))
+    (deny (Solves n target seen (fun i => post (sensor i)))))))))
+@@ WidthLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allN (fun slots => 
+  iffP (leN (Width n target seen) slots)
+    (allN (fun r => leN (num (Possible n target seen r)) slots))))))
+@@ SlotBudgetLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => allN (fun slots => 
+  iffP (Encode n target seen sensor slots)
+    (both (Refines n target seen sensor) (leN (Width n target seen) slots)))))))
+@@ PriceLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => allN (fun bits => 
+  iffP (Budget n target seen sensor bits)
+    (both (Refines n target seen sensor) (leN (Width n target seen) (power bits))))))))
+@@ UnlimitedLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => 
+  iffP (someN (fun slots => Encode n target seen sensor slots))
+    (Refines n target seen sensor)))))
+@@ UninformedLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => allN (fun slots => 
+  iffP (Blind n target seen sensor slots)
+    (someMap (fun paint => both (Fits n slots (fun i => paint (sensor i)))
+      (Color n target seen sensor paint))))))))
+@@ WitnessLaw
+allN (fun n => allMap (fun target => allMap (fun seen => allMap (fun sensor => 
+  implies (NoMerge n target sensor) (Solves n target seen sensor)))))
+@@ PricesLaw
+both (eqN (Width six Image anyone) four)
+    (both (eqN (Width six Edition anyone) three) (eqN (Width six triv anyone) six))
+@@ ImagePriceLaw
+Sharp six Image anyone one
+@@ CommitPriceLaw
+Sharp six Edition anyone one
+@@ BuildPriceLaw
+Sharp six triv anyone two
+@@ ControlPriceLaw
+Sharp six Image Warning zero
+@@ OneMoreLaw
+both (Sharp six Edition Image zero) (Sharp six triv Image zero)
+@@ SameReceiptLaw
+both (deny (Recover six Image anyone)) (deny (Recover six Edition anyone))
+@@ SameImageLaw
+both (eqN (Image two) (Image four))
+  (both (neN (Edition two) (Edition four))
+    (deny (someN (fun slots => Encode six Edition anyone Image slots))))
+@@ TwoLinksLaw
+both (Solves six triv Edition Profile)
+    (both (deny (Recover six triv Edition)) (deny (Recover six triv Profile)))
+@@ ControlLaw
+both (Solves six Image Warning Profile)
+    (both (deny (Recover six Image Warning)) (deny (Recover six Image Profile)))
+@@ RunOrCopyLaw
+both (eqN (Copied zero) (Copied six))
+    (both (neN (Active zero) (Active six))
+      (deny (someN (fun slots => Encode ten Active anyone Copied slots))))
+@@ PresenceLaw
+both (eqN (Width ten Active anyone) five)
+    (both (Sharp ten Active anyone two) (Sharp ten Active Copied zero))
+@@ TriangleLaw
+both (Budget six Corner Panel Corner one)
+  (both (deny (Blind six Corner Panel Corner two))
+    (Blind six Corner Panel Corner three))
+@@ LiveLaw
+both (Solves ten Active Copied Launched)
+  (both (deny (Recover ten Active Copied)) (deny (Recover ten Active Launched)))
+@@ CertaintyLaw
+both (Justified six Edition Image zero zero)
+  (both (deny (Justified six Edition Image two one))
+        (deny (Justified six Edition Image four zero)))

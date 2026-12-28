@@ -1,0 +1,22 @@
+@@ Band
+fun m a b i => both (leN a i) (leN (plusC i b) m)
+@@ Inside
+fun lo hi k => both (leN lo k) (leN k hi)
+@@ SpaceLaw
+allProblems (fun T P Q a b => allLists T (fun xs => allN (fun k =>
+  implies (success P Q xs k) (Band (width xs) a b k))))
+@@ BetweenLaw
+allProblems (fun T P Q _ _ => allLists T (fun xs =>
+  allN (fun lo => allN (fun hi => allN (fun i =>
+    implies (success P Q xs lo) (implies (success P Q xs hi)
+      (implies (Inside lo hi i) (success P Q xs i))))))))
+@@ BlankLaw
+allProblems (fun T P Q _ _ => allN (fun m =>
+  someList T (fun xs => both (eqN (width xs) m)
+    (allN (fun k => deny (success P Q xs k))))))
+@@ IntervalLaw
+allProblems (fun T P Q a b => allN (fun m =>
+  allN (fun lo => allN (fun hi => implies (leN lo hi)
+    (iffP (both (leN a lo) (leN (plusC hi b) m))
+      (someList T (fun xs => both (eqN (width xs) m)
+        (allN (fun k => iffP (success P Q xs k) (Inside lo hi k))))))))))

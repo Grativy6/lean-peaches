@@ -1,0 +1,104 @@
+[Lean]
+import ArrowCorners
+noncomputable section
+namespace MissingArrow
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def either (p q : Prop) := p ∨ q
+def neN (x y : Nat) := x≠y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def power (k : Nat) := 2^k
+def len := @List.length Nat
+def nodup (xs : Names) := xs.Nodup
+def containsN (i : Nat) (xs : Names) := i ∈ xs
+def rangeN := List.range
+def nilN : Names := []
+def consN (i : Nat) (xs : Names) := i :: xs
+def isClear (m i : Nat) := m.testBit i = false
+def splitAt (q i j : Nat) := q.testBit i ≠ q.testBit j
+abbrev Pt := Twelve.Space
+abbrev Shot := Twelve.Mark
+def someP (p : Pt → Prop) := ∃ x,p x
+def allP (p : Pt → Prop) := ∀ x,p x
+def allS (p : Shot → Prop) := ∀ t,p t
+def frame := Marked.Frame
+def named := Twelve.all
+def tetra := Twelve.tet
+def nArrows := Twelve.arrows.length
+def inFrame (t : Shot) := t ∈ Twelve.arrows
+def hits (a b : Pt) (m : Nat) := Twelve.chosen a b m
+def eqP (x y : Pt) := x=y
+def minusP (x y : Pt) := x-y
+def origin (a b : Pt) := Twelve.actual a b (Twelve.just Twelve.center)
+def lengthOK (a b : Pt) (t : Shot) := Twelve.norm (Twelve.actual a b t) = Twelve.target/144
+def positive := 0 < Twelve.target/144
+def position (m : Nat) := (1/12:ℝ) • Twelve.geom (Twelve.corner m).1
+abbrev Plan := Detect.Tree
+def allT (p : Plan → Prop) := ∀ t,p t
+def stopQ := Detect.Tree.stop
+def askQ := Detect.Tree.ask
+def solves (p : Names) (t : Plan) (xs : Names) := Detect.solves p t xs = true
+def depth := Detect.depth
+def bill := Detect.bill
+[Rocq]
+From Stdlib Require Import List Reals Arith.
+Require ArrowFrame ArrowLabels ArrowCode ArrowCorners ArrowMenus ArrowTree.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition either (p q:Prop) := p \/ q.
+Definition neN (x y:nat) := x<>y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition power (k:nat) := 2^k.
+Definition len := @length nat.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition rangeN := seq 0.
+Definition nilN := @nil nat.
+Definition consN := @cons nat.
+Definition isClear m i := Nat.testbit m i=false.
+Definition splitAt q i j := Nat.testbit q i <> Nat.testbit q j.
+Definition Pt := ArrowFrame.space.
+Definition Shot := ArrowLabels.label.
+Definition someP (p:Pt->Prop) := exists x,p x.
+Definition allP (p:Pt->Prop) := forall x,p x.
+Definition allS (p:Shot->Prop) := forall t,p t.
+Definition frame := ArrowFrame.frame.
+Definition named := ArrowCode.masks.
+Definition tetra := ArrowCode.tet.
+Definition nArrows := length ArrowCode.arrows.
+Definition inFrame (t:Shot) := In t ArrowCode.arrows.
+Definition hits := ArrowCode.chosen.
+Definition eqP (x y:Pt) := x=y.
+Definition minusP := ArrowFrame.sub.
+Definition origin a b := ArrowLabels.actual a b ArrowCode.center.
+Definition lengthOK a b t := ArrowFrame.norm (ArrowLabels.actual a b t) = (ArrowFrame.target/144)%R.
+Definition positive := (0<ArrowFrame.target/144)%R.
+Definition position m := ArrowFrame.mul (1/12)%R (ArrowLabels.plain (ArrowCorners.corner m)).
+Definition Plan := ArrowTree.tree.
+Definition allT (p:Plan->Prop) := forall t,p t.
+Definition stopQ := ArrowTree.stop.
+Definition askQ := ArrowTree.ask.
+Definition solves p t xs := ArrowTree.solves p t xs=true.
+Definition depth := ArrowTree.depth.
+Definition bill := ArrowTree.bill.

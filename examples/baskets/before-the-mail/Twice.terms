@@ -1,0 +1,15 @@
+@@ Tallied
+fun m r => both (RangeOK lit m r) (leN three (total r))
+@@ Close
+fun m r n t => both (Tallied m r) (both (Tallied n t)
+    (Near one (Sheet lit m r) (Sheet lit n t)))
+@@ RowsLaw
+allN (fun n => allRows (fun t => allN (fun x => implies (has x (Sheet lit n t)) (divides n x))))
+@@ TwoLaw
+allN (fun m => allRows (fun r => allN (fun n => allRows (fun t => implies (Close m r n t) (divides n (times m two))))))
+@@ RatioLaw
+allN (fun m => allRows (fun r => allN (fun n => allRows (fun t => implies (Close m r n t) (implies (ltN m n) (eqN n (times m two)))))))
+@@ CarryLaw
+allN (fun m => allRows (fun r => allRows (fun t => allN (fun a => implies (Close m r (times m two) t)
+  (implies (has a r) (both (Doubled a)
+   (allN (fun x => implies (has x (Strip lit m a)) (has x (Sheet lit (times m two) t))))))))))

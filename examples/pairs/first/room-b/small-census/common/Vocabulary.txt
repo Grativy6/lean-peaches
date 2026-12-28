@@ -1,0 +1,81 @@
+[Lean]
+import BundleExact
+import BlockGate
+open Window.Settling Window.Roots Polynomial
+open Finset
+open scoped Classical
+noncomputable section
+set_option maxRecDepth 30000
+set_option maxHeartbeats 8500000
+set_option Elab.async false
+
+namespace ThirteenChecks
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def asN (z : ℤ) := z.toNat
+def allLists (P : List Nat → Prop) := ∀ xs,P xs
+def someList (P : List Nat → Prop) := ∃ xs,P xs
+def inList (n : ℕ) (xs : List Nat) := n∈xs
+def uniqueRows (xs : List Nat) := xs.Nodup
+def lengthN (xs : List Nat) := xs.length
+
+def address (d : ℕ) (z : D) := (view d z).val
+
+def reaches (k d r : ℕ) : Prop :=
+  ∀ b : ℕ, ∃ n : ℕ, n%2^d = r ∧ (2:ℤ)^b ∣ (cleared k).eval (n:ℤ)
+def losses := (List.range 2049).filter Stripes.Run.predicts
+def charge (k : ℕ) := if k ∈ losses then 2 else 0
+def emptyG : List (List ℕ) := []
+def putGroup (r : List ℕ) (rs : List (List ℕ)) := r::rs
+def oneN (n : ℕ) := [n]
+def pairN (n m : ℕ) := [n,m]
+def memberG (r : List ℕ) (rs : List (List ℕ)) := r ∈ rs
+def choices : List (ℕ × ℕ) := [
+  (78,13), (187,9), (206,9), (315,9), (334,9), (443,11), (462,11), (571,11), (974,11), (1102,11), (1467,11), (1486,13), (1595,11), (1614,11), (1998,13), (2126,17), (2638,13), (4046,15), (4174,15), (5582,13)]
+def offer (i : ℕ) :=
+  let start := 47+128*i
+  (choices.filter fun p =>
+    (start+12)%2^p.2 == p.1 || (start+31)%2^p.2 == p.1).map Prod.fst
+def modN (n m : ℕ) := n%m
+[Rocq]
+From Stdlib Require Import List Arith ZArith Lia.
+Require FourSites ReadCensus ReadingPlan Thirteen.
+Import ListNotations. Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition asN := Z.to_nat.
+Definition allLists (P:list nat->Prop) := forall xs,P xs.
+Definition someList (P:list nat->Prop) := exists xs,P xs.
+Definition inList := @In nat.
+Definition uniqueRows := @NoDup nat.
+Definition lengthN := @length nat.
+Definition reaches := FourSites.reaches.
+Definition losses := ReadCensus.rows.
+Definition charge := ReadCensus.delta.
+Definition emptyG : list (list nat) := [].
+Definition putGroup (r:list nat) (rs:list (list nat)) := r::rs.
+Definition oneN (n:nat) := [n].
+Definition pairN (n m:nat) := [n;m].
+Definition memberG := @In (list nat).
+Definition offer := ReadingPlan.names.
+Definition modN := Nat.modulo.

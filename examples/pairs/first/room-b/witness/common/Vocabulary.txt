@@ -1,0 +1,40 @@
+[Lean]
+import ReturningWitness
+
+namespace CycleCredit
+
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allTypes (f : Type → Prop) := ∀ T : Type, f T
+def allAt (T : Type) (f : T → Prop) := ∀ x, f x
+def someAt (T : Type) (f : T → Prop) := ∃ x, f x
+def sameAt (T : Type) (x y : T) := x = y
+def allLists (T : Type) (f : List T → Prop) := ∀ xs, f xs
+def inList (T : Type) (x : T) (xs : List T) := x ∈ xs
+def family (T : Type) (f : (T → Prop) → Prop) := ∀ q, f q
+def anyFamily (T : Type) (f : (T → Prop) → Prop) := ∃ q, f q
+def allEdges (T : Type) (f : (T → T → Prop) → Prop) := ∀ e, f e
+def credit (T : Type) := @ReturningWitness.Has T
+[Rocq]
+From Stdlib Require Import List Lia Classical_Prop.
+
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allTypes (f : Type -> Prop) := forall T : Type, f T.
+Definition allAt (T : Type) (f : T -> Prop) := forall x, f x.
+Definition someAt (T : Type) (f : T -> Prop) := exists x, f x.
+Definition sameAt (T : Type) (x y : T) := x = y.
+Definition allLists (T : Type) (f : list T -> Prop) := forall xs, f xs.
+Definition inList (T : Type) (x : T) (xs : list T) := In x xs.
+Definition family (T : Type) (f : (T -> Prop) -> Prop) := forall q, f q.
+Definition anyFamily (T : Type) (f : (T -> Prop) -> Prop) := exists q, f q.
+Definition allEdges (T : Type) (f : (T -> T -> Prop) -> Prop) := forall e, f e.
+Inductive credit (T : Type) (e : T -> T -> Prop) (s : T -> Prop) : T -> Prop :=
+  | start : forall x, s x -> credit T e s x
+  | relay : forall x y, credit T e s x -> e x y -> credit T e s y.

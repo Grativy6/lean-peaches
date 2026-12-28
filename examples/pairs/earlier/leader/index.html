@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two labels for the same leader</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　162 × 163</b><nav><a href="#slips">Two slips</a><a href="#rules">Two desks</a><a href="#planner">Your labels</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Two labels</h1>
+ <p>A council has four possible leaders. Each desk reports just a pair of names. A clerk files two slips together without checking the draw numbers.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#163f44" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <path d="M41 36C62 3 156 5 174 38m0 69c-28 30-103 31-135-5" stroke-dasharray="4 7"/>
+ <g transform="rotate(-13 83 68)"><path d="M9 52h96l35 30-35 30H9Z" fill="#ce703e"/>
+ <path d="M9 45h96l35 30-35 30H9Z" fill="#f9c377"/><circle cx="111" cy="75" r="6" fill="#fffdf6"/>
+ <path d="M29 59h48M29 92h54"/><circle cx="35" cy="76" r="6" fill="#163f44"/><circle cx="53" cy="76" r="6" fill="#163f44"/><circle cx="71" cy="76" r="6"/><circle cx="89" cy="76" r="6"/></g>
+ <g transform="rotate(17 144 79)"><path d="m83 74 32-29h94v60h-94Z" fill="#498d83"/>
+ <path d="m83 68 32-29h94v60h-94Z" fill="#bde3d1"/><circle cx="109" cy="69" r="6" fill="#fffdf6"/>
+ <path d="M130 54h56m-56 30h38"/><circle cx="135" cy="69" r="6"/><circle cx="153" cy="69" r="6" fill="#163f44"/><circle cx="171" cy="69" r="6"/><circle cx="189" cy="69" r="6" fill="#163f44"/></g>
+ <path d="M111 59c-9 1-17-3-22-7-17-16 14-35 30-19 8 7 3 22-5 23" stroke-width="4"/>
+</svg>
+</section>
+<section class="demo" id="slips">
+ <div class="kicker">01　/　A, B, C and D sit clockwise</div>
+ <h2>Who looks like the leader?</h2>
+ <div class="columns slips">
+  <div class="tag"><b>Vote desk · Monday</b><div><strong>A</strong><strong>B</strong><span>C</span><span>D</span></div>The actual leader was A.</div>
+  <div class="tag"><b>Review desk · Tuesday</b><div><span>A</span><strong>B</strong><span>C</span><strong>D</strong></div>The actual leader was D.</div>
+ </div>
+ <p>The clerk sees only the highlighted pairs. If these slips were from one draw, which name would fit both?</p>
+ <div class="buttons"><button data-guess="A">A</button><button data-guess="B">B</button><button data-guess="C">C</button><button data-guess="D">D</button><button class="soft" data-guess="none">No match</button></div>
+ <div id="answer" hidden><p id="feedback" role="status"></p>
+ <p>Neither draw had that leader. Checking the labels can tell us who <em>would</em> fit. It can’t tell us the slips belong together.</p></div>
+</section>
+<section id="rules">
+ <div class="kicker">02　/　Why the desks group differently</div>
+ <h2>One ring, two questions</h2>
+ <div class="columns">
+ <div><h3>The vote officer</h3>
+ <p>Start with a secret leader. The leader may lie or refuse. The next two people tell the truth, though one vote may be missing. The officer sees the votes under their names and a label for the leader.</p>
+ <p><b>AB / CD works.</b> Opposite starts can give exactly the same board under opposite truths. The label separates every such pair.</p></div>
+ <div><h3>The seating reviewers</h3>
+ <p>One reviewer knows the leader. Another sees two consecutive followers, so knows the name just before them. They send separate labels to check whether the two names agree. A leader cannot also be a follower.</p>
+ <p><b>AC / BD works.</b> Opposite names can share a label because a mismatch between them would put the leader in a follower’s seat.</p></div>
+ </div>
+ <p>On any ring, the pairs one desk can leave together are precisely the pairs the other desk must separate. Read the two leader labels for a <strong>single draw</strong> and only one person can fit.</p>
+</section>
+<section id="planner" class="demo">
+ <div class="kicker">03　/　Your labels</div>
+ <h2>Try to keep a name hidden</h2>
+ <p>Give each name a single letter or digit, clockwise from A. Repeated symbols group names together. Test a new plan, swap the desks or let the calculator build two minimum codes.</p>
+ <div class="buttons" id="presets"><button class="soft" id="four">Four names</button><button class="soft" id="five">Add E</button><button class="soft" id="seven">Seven names</button><button class="soft" id="swap">Swap the labels</button></div>
+ <div class="columns">
+  <div class="edit">
+   <div class="numbers">
+    <label>Names<input id="n" type="number" min="2" max="12" value="4"></label>
+    <label>Seats<input id="r" type="number" min="2" max="12" value="3"></label>
+    <label>Free seats<input id="k" type="number" min="1" max="11" value="1"></label>
+   </div>
+   <p class="muted">The free seats come first. They may lie or refuse. At least one of the remaining reliable seats must speak. Nonparticipants stay blank.</p>
+   <label for="vote">Vote labels</label>
+   <input id="vote" spellcheck="false" value="0011">
+   <label for="review">Leader labels for seating</label>
+   <input id="review" spellcheck="false" value="0101">
+   <p class="muted">The other reviewer uses this same code for the predecessor. The check compares the labels.</p>
+   <div class="buttons"><button id="run">Check both</button><button class="soft" id="make">Build minimum codes</button></div>
+  </div>
+  <div class="pad">
+   <div class="kicker">Results</div>
+   <h3 id="message" aria-live="polite">Try a grouping</h3>
+   <div id="solution" hidden>
+    <p id="price"></p><p id="officer"></p><p id="seating"></p><p id="exposure"></p>
+    <button id="again" class="soft">Recheck</button>
+   </div>
+  </div>
+ </div>
+ <section id="mix" hidden>
+  <h3>Read the slips together</h3>
+  <p>Choose the source names. Different names mean different draws. Try to make a third name appear.</p>
+  <div class="buttons">
+   <label>Vote source <select id="left"></select></label><label>Review source <select id="right"></select></label>
+  </div>
+  <div id="joined" aria-live="polite"></div>
+  <div class="buttons" id="targets"></div>
+ </section>
+ <div class="carry">
+  <label for="note">What evidence would you want before joining the slips?</label>
+  <textarea id="note" rows="2" placeholder="Leave a question for the next reader"></textarea>
+  <div class="buttons"><button id="save" hidden>Save table + note</button><button id="question" class="soft">Save inputs</button></div>
+  <p class="muted">The table includes one example for every name that a pair of different draws can imitate. Files stay on your device. <a href="MAP.md">Recheck a saved table</a></p>
+ </div>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="ARGUMENT.md">Proof</a><a href="CARD.md">Row key</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav>
+<p>Room A　/　28 December 2026　·　The Open Draw and The Blind Review</p></footer>
+<script src="labels.js"></script><script src="audit.js"></script><script src="page.js"></script>
+</body></html>

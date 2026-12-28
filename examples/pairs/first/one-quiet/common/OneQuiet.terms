@@ -1,0 +1,62 @@
+@@ SharpLaw
+  allN (fun t => both
+    (someW (fun w => present w t (capacity t)))
+    (allW (fun w => allN (fun D => given (present w t D) (leN (capacity t) D)))))
+@@ OptimumLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    iffP (best n w t D) (both (earliest n (step t))
+      (both (present w t D) (eqN D (capacity t))))))))
+@@ PaceLaw
+  allN (fun n => allN (fun h =>
+    iffP (earliest n h) (paceFirst (step n) h)))
+@@ DirectLaw
+  both (someW (fun w => best 16 w 18 (capacity 18)))
+    (allW (fun w => allN (fun t => allN (fun D =>
+      given (best 16 w t D) (both (eqN (step t) 19)
+        (both (eqN D (capacity 18)) (both (stops w 19) (snapshot w D))))))))
+@@ StopLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    given (best n w t D) (stops w (step t))))))
+@@ StartLaw
+  allW (fun w => given (legal w) (allR (fun x =>
+    iffP (safe w 0 x) (leR x zero))))
+@@ FloorLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    given (best n w t D) (allN (fun N => given (leN 1 N) (allR (fun x =>
+      iffP (safe w N x) (leR x (oneCase D))))))))))
+@@ RangeLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    given (best n w t D) (allN (fun N => given (leN 1 N) (allR (fun y =>
+      iffP (tomorrow w N y) (both (leR (oneCase D) y) (leR y (quietAt w N)))))))))))
+@@ GridLaw
+  allW (fun w => given (legal w) (allN (fun N => allN (fun D =>
+    given (counted w N D) (allN (fun j => given (leN j (step N))
+      (iffP (counted w (step N) D) (onGrid w (step N) j D))))))))
+@@ WholeLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    given (best n w t D) (allN (fun N => given (both (leN 1 N) (leN N t))
+      (allN (fun k => iffP (wholeNext w N D k)
+        (both (leN 1 k) (leN k (room t N)))))))))))
+@@ FiveLaw
+  allW (fun w => given (best 16 w 18 (capacity 18)) (allN (fun k =>
+    iffP (wholeNext w 16 (capacity 18) k) (both (leN 1 k) (leN k 5)))))
+@@ DriftLaw
+  someW (fun w => both (legal w) (both (deny (counted w 1 3))
+    (both (allN (fun j => given (leN j 2) (singleRow w 2 j 3)))
+      (both (onGrid w 2 0 3) (deny (counted w 2 3))))))
+@@ RowLaw
+  someW (fun w => both (legal w) (both (counted w 1 2)
+    (both (singleRow w 2 2 2) (deny (counted w 2 2)))))
+@@ ReachLaw
+  allW (fun w => given (legal w) (allN (fun N => allN (fun D =>
+    given (counted w N D) (allN (fun p =>
+      iffP (canChange w N D p) (stock w N D p)))))))
+@@ BranchLaw
+  allN (fun n => allW (fun w => allN (fun t => allN (fun D =>
+    given (best n w t D) (allN (fun N => given (both (leN 1 N) (leN N t))
+      (allW (fun v => allN (fun k => given (follows w v N D k)
+        (allN (fun p => iffP (canChange v (step N) D p) (fits t N k p))))))))))))
+@@ MiddleLaw
+  allW (fun w => given (best 16 w 18 (capacity 18))
+    (allW (fun v => allN (fun k => given (follows w v 16 (capacity 18) k)
+      (iffP (canChange v 17 (capacity 18) 1) (eqN k 3))))))

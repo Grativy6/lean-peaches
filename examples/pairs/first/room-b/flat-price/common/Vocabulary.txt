@@ -1,0 +1,50 @@
+[Lean]
+import FlatPrice
+open PrimeWorkshop.Frontier
+
+namespace FlatRoster
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def allN (f : Nat → Prop) := ∀ i, f i
+def nextN (a : Nat) := a+1
+abbrev Labels := Roster
+def each (p : Labels → Prop) := ∀ s, p s
+def least := PrimeWorkshop.Frontier.best
+def keeps := PrimeWorkshop.Frontier.stable
+def uniqueBest (n k : Nat) := ∃! s, least n k s
+def size (s : Labels) := s.card
+def same (a b : Labels) := a = b
+def shows := visible
+def includes := wider
+[Rocq]
+From Stdlib Require Import List Arith Lia PeanoNat.
+Require DeeperRows VoteOverlap.
+Module D := DeeperRows.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition nextN (a : nat) := S a.
+Definition bin := VoteOverlap.binom.
+Definition Labels := list nat.
+Definition each (p:Labels->Prop) := forall s, NoDup s -> p s.
+Definition inside n i := 0<i<n.
+Definition valid n k (q:list nat) := length q<=k /\ forall i, In i q -> inside n i.
+Fixpoint value n (q:list nat) :=
+ match q with []=>0 | i::t=>Nat.gcd (bin n i) (value n t) end.
+Definition serves n k (s:Labels) := forall q, valid n k q -> value n q<>1 ->
+  exists p, In p s /\ D.prime p /\ Nat.divide p (value n q).
+Definition least n k (s:Labels) :=
+ serves n k s /\ forall t, NoDup t -> serves n k t -> length s <= length t.
+Definition keeps n k s := least n k s /\ serves n (S k) s.
+Definition size (s:Labels) := length s.
+Definition same (s t:Labels) := forall i, In i s <-> In i t.
+Definition uniqueBest n k := exists s, NoDup s /\ least n k s /\
+ forall t, NoDup t -> least n k t -> same t s.
+Definition shows n p := exists i,inside n i /\ Nat.divide p (bin n i).
+Definition includes n p q := D.prime q /\
+ forall i, inside n i -> Nat.divide p (bin n i) -> Nat.divide q (bin n i).

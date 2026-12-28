@@ -1,0 +1,111 @@
+[Lean]
+import ChainOrCut
+import Scopes
+
+namespace DeskRoutes
+open Peach151
+
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬ p
+def implies (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def allP (p : Prop → Prop) := ∀ a, p a
+def allType (p : Type → Prop) := ∀ T, p T
+def allOf (T : Type) (p : T → Prop) := ∀ x, p x
+def someAnswer (p : Bool → Prop) := ∃ a, p a
+def isYes (a : Bool) := a = true
+def graph (V : Type) := V → V → Prop
+def ways (V : Type) := @Peach151.Reach V
+def wall (V : Type) := @Peach151.Cut V
+def clean (V : Type) := @Peach151.Acyclic V
+def add (V : Type) := @Peach151.Insert V
+def family (V : Type) := graph V → Prop
+def bounds (V : Type) := @ChainOrCut.Envelope V
+def allQuestion (W V : Type) (p : Proposal W V → Prop) := ∀ q, p q
+def allScope (W : Type) (p : Scope W → Prop) := ∀ s, p s
+def inSome (W : Type) (s : Scope W) (p : W → Prop) := ∃ i, s.admits i ∧ p i
+def safe (W V : Type) := @Peach151.Fits W V
+def returns (W V : Type) := @Peach151.Return W V
+def separates (W V : Type) := @Peach151.Separates W V
+def mixed (W V : Type) := @Peach151.Mixed W V
+abbrev Port := Nat × Bool
+def allN (p : Nat → Prop) := ∀ n, p n
+def allSwitch (p : (Nat → Bool) → Prop) := ∀ f, p f
+def ltN (i j : Nat) := i < j
+def neN (i j : Nat) := i ≠ j
+def eqB (a b : Bool) := a = b
+def dark (b : Bool) := b = false
+def top (i : Nat) : Port := (i,false)
+def entry := top 0
+def toggle (w : Nat → Bool) (j i : Nat) := if i = j then !(w i) else w i
+def track (w : Nat → Bool) : Nat → Bool
+  | 0 => false
+  | n+1 => xor (track w n) (w n)
+def rail (n : Nat) (w : Nat → Bool) (u v : Port) :=
+  u.1 < n ∧ v.1 = u.1 + 1 ∧ v.2 = xor u.2 (w u.1)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool Classical_Prop.
+
+Definition both (p q : Prop) := p /\ q.
+Definition either (p q : Prop) := p \/ q.
+Definition deny (p : Prop) := ~ p.
+Definition implies (p q : Prop) := p -> q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition allP (p : Prop -> Prop) := forall a, p a.
+Definition allType (p : Type -> Prop) := forall T, p T.
+Definition allOf (T : Type) (p : T -> Prop) := forall x, p x.
+Definition someAnswer (p : bool -> Prop) := exists a, p a.
+Definition isYes (a : bool) := a = true.
+Definition graph (V : Type) := V -> V -> Prop.
+Inductive ways (V : Type) (g : graph V) (s : V) : V -> Prop :=
+  | here : ways V g s s
+  | step : forall u v, ways V g s u -> g u v -> ways V g s v.
+Definition wall V (g : graph V) s t :=
+  exists left : V -> Prop, left s /\ ~left t /\ forall x y, left x -> g x y -> left y.
+Definition clean V (g : graph V) := forall x y, g x y -> ~ ways V g y x.
+Definition add V (g : graph V) p c : graph V := fun x y => g x y \/ (x=p /\ y=c).
+Definition family V := graph V -> Prop.
+Definition sub V (g k : graph V) := forall i j, g i j -> k i j.
+Definition bounds V (f : family V) lo hi :=
+  f lo /\ f hi /\ forall g, f g -> sub V lo g /\ sub V g hi.
+Record Proposal (W V : Type) := {
+  net : W -> graph V; parent : V; child : V;
+  valid : forall w, clean V (net w);
+  absent : forall w, ~net w parent child
+}.
+Arguments net {W V} _ _ _ _.
+Arguments parent {W V} _.
+Arguments child {W V} _.
+Record Scope (W : Type) := {
+  admits : W -> Prop; live : exists w, admits w
+}.
+Arguments admits {W} _ _.
+Definition allQuestion W V (p : Proposal W V -> Prop) := forall q, p q.
+Definition allScope W (p : Scope W -> Prop) := forall s, p s.
+Definition inSome W (s : Scope W) (p : W -> Prop) := exists i, admits s i /\ p i.
+Definition safe W V (q : Proposal W V) (i : W) :=
+  clean V (add V (net q i) (parent q) (child q)).
+Definition returns W V (q : Proposal W V) (i : W) :=
+  ways V (net q i) (child q) (parent q).
+Definition separates W V (q : Proposal W V) (i : W) :=
+  wall V (net q i) (child q) (parent q).
+Definition mixed W V (q : Proposal W V) (s : Scope W) :=
+  inSome W s (safe W V q) /\ inSome W s (fun i => ~ safe W V q i).
+Definition Port := (nat * bool)%type.
+Definition allN (p : nat -> Prop) := forall n, p n.
+Definition allSwitch (p : (nat -> bool) -> Prop) := forall f, p f.
+Definition ltN (i j : nat) := i < j.
+Definition neN (i j : nat) := i <> j.
+Definition eqB (a b : bool) := a = b.
+Definition dark (b : bool) := b = false.
+Definition top (i : nat) : Port := (i,false).
+Definition entry := top 0.
+Definition toggle (w : nat -> bool) (j i : nat) := if Nat.eqb i j then negb (w i) else w i.
+Fixpoint track (w : nat -> bool) (n : nat) :=
+  match n with
+  | 0 => false
+  | S k => xorb (track w k) (w k)
+  end.
+Definition rail (n : nat) (w : nat -> bool) (u v : Port) :=
+  fst u < n /\ fst v = S (fst u) /\ snd v = xorb (snd u) (w (fst u)).

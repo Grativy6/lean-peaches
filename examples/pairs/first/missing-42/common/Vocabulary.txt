@@ -1,0 +1,42 @@
+[Lean]
+import LateQuery
+noncomputable section
+namespace NoNewSplit
+def allN (f : Nat → Prop) := ∀ i, f i
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (i j : Nat) := i=j
+def leN (i j : Nat) := i≤j
+def ltN (i j : Nat) := i<j
+def pick (i j x y : Nat) := if i=j then x else y
+def plus (i j : Nat) := i+j
+def times (i j : Nat) := i*j
+def sub (i j : Nat) := i-j
+def scale (t : Nat) := 2^t
+def rows := Window.Drift.rows
+def visible := Window.Drift.visible
+def sizeAt (d w N c : Nat) := (Window.Missing.support 46 w d N).card=c
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require Moves46 Echo46 Compare46 OnlyTen OneQuery SwitchQuery LastFour WidthCounts.
+Open Scope nat_scope.
+Definition allN (f:nat->Prop) := forall i,f i.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (i j:nat) := i=j.
+Definition leN (i j:nat) := i<=j.
+Definition ltN (i j:nat) := i<j.
+Definition pick i j (x y:nat) := if i=?j then x else y.
+Definition plus (i j:nat) := i+j.
+Definition times (i j:nat) := i*j.
+Definition sub (i j:nat) := i-j.
+Definition scale (t:nat) := 2^t.
+Definition rows := Moves46.rows.
+Definition visible := OneQuery.visible.
+Definition sizeAt d w N c := WidthCounts.positions 46 w d N c.

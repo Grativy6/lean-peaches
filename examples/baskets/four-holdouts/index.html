@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The four holdouts · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.12fr) minmax(350px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+.board{background:linear-gradient(150deg,#0e3035,#102531);justify-content:space-between;align-items:stretch;gap:14px}.panel{padding:24px 28px;justify-content:space-between;gap:15px}.panel h3{font-size:26px}
+.board h2{font-size:29px}.board p{font-size:14px;color:#c4dad6}.board .cap{color:#f1d792}
+.rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rack button{margin:0;position:relative;padding:12px 0;min-width:0;background:#102834;min-height:46px;color:#ecf0e7;border:1px dashed #698683;font-size:16px;font-variant-numeric:tabular-nums}
+.rack button.fixed{background:#285455;border:1px solid #386663;color:#cdede0}
+.rack button.chosen{background:#eee7bd;border:1px solid #eee7bd;color:#133937}
+.rack button.hold{border:2px solid #f49f85;color:#ffcbb1}
+.rack button.hold.chosen{background:#f7ac97;color:#421c1b}
+.rack button.chosen:after{position:absolute;right:4px;top:3px;content:'+';font-size:12px}
+.rack button.hold:after{position:absolute;right:4px;top:2px;content:'×';font-size:14px}
+.rack button:hover{border-color:#ffe393;box-shadow:inset 0 0 0 1px #ffe393}
+.rack button[aria-current=true]{box-shadow:0 0 0 2px #ffcf7c,inset 0 0 0 1px #112839;z-index:2}
+.tools{justify-content:flex-start;gap:8px}.tools button{padding:10px 13px;background:#19424a;border-color:#557679;color:white}.tools button:hover{background:#29605f}
+.tools button:first-child{background:#ffda89;border-color:#ffda89;color:#15353e}
+.extra{border-top:1px solid #537173;display:flex;gap:9px;padding-top:14px;align-items:center}
+#clear{color:#ffdfa4}.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{width:16px;height:3px;background:var(--c);content:''}
+.legend span:nth-child(2):before{height:0;border-bottom:2px dashed var(--c);background:none}
+.legend span:last-child:before{height:0;border-bottom:3px dotted var(--c);background:none}
+canvas{width:100%;height:251px;display:block;background:#f5f0e3;border-radius:9px}
+#answer{font-size:clamp(26px,2.7vw,34px);color:var(--pine);margin:5px 0 10px}
+#detail{background:#f2ebd5;border-radius:8px;padding:13px 15px;color:#314944;font-size:14px}
+#detail strong{display:block;color:#193c37;margin-bottom:4px}
+#hint{font-size:14px;color:#3b6064}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{padding:8px 0;font-size:16px}
+details p{margin:9px 0;max-width:80ch}
+footer{padding:14px 0 26px;font-size:14px}
+@media(max-width:970px){.panel,.board{padding:16px 18px}.rack{gap:5px}.rack button{font-size:15px}.tools{gap:6px}.tools button{padding:10px}.rack button.hold:after,.rack button.chosen:after{font-size:11px;right:2px;top:1px}}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}.head h1{font-size:38px}.head p{font-size:15px}.head{padding:13px 0}.board,.panel{gap:14px}.mast{gap:4px;padding:8px 0;min-height:55px}.mark{font-size:12px}.rack{gap:6px}.panel{display:contents}.decision{order:0;padding:15px 16px 6px}.board{order:1}.plot{order:2;padding:13px 14px 0}.plot .row{margin-bottom:11px}.legend{margin-top:10px}#detail{order:3;margin:10px}#hint{order:4;margin:0 14px 14px}}
+@media(max-width:440px){.board{padding:14px 10px}.board h2{font-size:24px}.tools button{font-size:13px;padding:9px 7px}.rack{gap:5px}.rack button{min-height:43px;font-size:14px}.extra{padding-top:10px}.head h1{font-size:36px}.legend{justify-content:start;gap:9px}.legend span{font-size:12px}}
+@media print{@page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:12px}.mast{min-height:45px;gap:10px;justify-content:start}.mast small{font-size:9px}main,footer,.mast{width:100%}.grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.head h1{font-size:34px}.head p{font-size:14px}.head{padding:12px 0}.panel{display:flex}.panel,.board{padding:13px;gap:10px;order:0}.board p,.minor,#hint,#detail{font-size:12px}.board h2,#answer,.panel h3{font-size:22px}.rack button{min-height:33px;padding:6px 0;font-size:13px}.tools,footer{display:none}.extra{padding-top:9px}.decision,.plot,#detail,#hint{padding:0;margin:0}.legend{font-size:11px}canvas{height:185px}details{padding:7px 0}summary{font-size:13px;padding:0}details p{font-size:12px;max-width:100%;margin:6px 0}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 80 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The four <i>holdouts</i></h1>
+<p>Twenty-five readings still admit an ellipse. Add a missing tick and see if you can rule it out. Then try to rule out every ellipse.</p></div></section>
+<section class="grid">
+<div class="board"><div class="row"><h2 id="count"></h2><span class="cap">11 decimal places</span></div>
+<p>The solid green tiles came from both clocks together. Select a green tile to inspect it. Choose an empty tile to add that observation.</p>
+<div class="rack" id="rack" role="group" aria-label="Reading times in forty-eighths of maximum clearance"></div>
+<div class="tools"><button id="all">All 49</button><button id="safe">All 45 that fit</button><button id="four">Show the four</button><button id="reset">Reset</button></div>
+<div class="extra"><p id="clear"></p></div></div>
+<div class="panel">
+<div class="decision" aria-live="polite"><small>What the whole record allows</small><h2 id="answer"></h2><p id="ruling"></p></div>
+<div class="plot"><div class="row"><h3 id="tick"></h3><small id="scope"></small></div>
+<canvas id="chart" role="img" aria-label="Local portions of the three conics near the selected measurement square"></canvas>
+<div class="legend"><span style="--c:#087167">True path</span><span style="--c:#bb4d28">First ellipse</span><span style="--c:#665199">Second ellipse</span></div></div>
+<div id="detail"></div><p id="hint">The shaded square is one printed unit wide. The axes follow the original image, with y increasing down the page.</p>
+</div></section>
+<details><summary>What survives every combination?</summary>
+<p>The five quarter readings already exclude all ellipses at twelve places. The second ellipse fits all 49 at eleven places, as well as all coarser reports. Keep those five anchors and pick any of the other 44. Every one of the 2⁴⁴ schedules has exactly the same twelve-place threshold.</p></details>
+<details><summary>Can I force the first ellipse out without knowing where to look?</summary>
+<p>Of the 24 missing ticks, four exclude it. The other twenty all admit it. A blind choice of 20 can miss all four. Any 21 distinct additions must hit at least one. If you know the four, a single reading at any of them suffices.</p></details>
+<details><summary>How do we check an entire square?</summary><p>On these small squares the first ellipse’s polynomial increases to the right and increases upward. At each of the four misses, its value even at the upper-right corner is strictly negative. The paired proof checks the bound including every edge. At the other 45 ticks it supplies a rational point strictly inside.</p></details>
+</main><footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/Verification.txt">Checks</a> · <a href="README.md">Replay</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c='#274348',align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const data={"rows":[{"tick":0,"original":true,"upper":"1124003512955670204053540496826171875000000000","mid":["168807673292822","-17324130188484"]},{"tick":1,"original":false,"upper":"6170675326799091828533201385498046875000000000","mid":["168812271497908","-17322247405052"]},{"tick":2,"original":false,"upper":"12242465962583229923877983367919921875000000000","mid":["168816869930894","-17320364611734"]},{"tick":3,"original":true,"upper":"4804327354994506845549857635498046875000000000","mid":["168821468591796","-17318481808524"]},{"tick":4,"original":true,"upper":"2972832355468584719236285858154296875000000000","mid":["168826067480626","-17316598995422"]},{"tick":5,"original":false,"upper":"4836883130516163186655296600341796875000000000","mid":["168830666597404","-17314716172422"]},{"tick":6,"original":true,"upper":"20389659064967096161252861297607421875000000000","mid":["168835265942144","-17312833339522"]},{"tick":7,"original":false,"upper":"13319343254654298914534561248779296875000000000","mid":["168839865514860","-17310950496714"]},{"tick":8,"original":true,"upper":"15358449800925479084383229461669921875000000000","mid":["168844465315568","-17309067643998"]},{"tick":9,"original":true,"upper":"2815782861888405588294890594482421875000000000","mid":["168849065344286","-17307184781366"]},{"tick":10,"original":false,"upper":"16531875674777518646752434783935546875000000000","mid":["168853665601028","-17305301908820"]},{"tick":11,"original":false,"upper":"11048642212828337469159121795654296875000000000","mid":["168858266085810","-17303419026350"]},{"tick":12,"original":true,"upper":"11761207979498504386363901824951171875000000000","mid":["168862866798646","-17301536133956"]},{"tick":13,"original":false,"upper":"10386175956919503698633323944091796875000000000","mid":["168867467739554","-17299653231632"]},{"tick":14,"original":false,"upper":"1434466210609246545253040252685546875000000000","mid":["168872068908548","-17297770319374"]},{"tick":15,"original":true,"upper":"1167122584385468935542869842529296875000000000","mid":["168876670305644","-17295887397180"]},{"tick":16,"original":true,"upper":"10402135504282479826685008026123046875000000000","mid":["168881271930858","-17294004465046"]},{"tick":17,"original":false,"upper":"-928573376115736033922067413330078125000000000","mid":["168885873784206","-17292121522964"]},{"tick":18,"original":true,"upper":"7981197648860264607842490692138671875000000000","mid":["168890475865702","-17290238570936"]},{"tick":19,"original":false,"upper":"-2073331765375473663196424591064453125000000000","mid":["168895078175364","-17288355608952"]},{"tick":20,"original":true,"upper":"9705413319821303622628042449951171875000000000","mid":["168899680713206","-17286472637014"]},{"tick":21,"original":true,"upper":"13221622525341570090573875701904296875000000000","mid":["168904283479244","-17284589655114"]},{"tick":22,"original":false,"upper":"2937126626266668927928695526123046875000000000","mid":["168908886473492","-17282706663248"]},{"tick":23,"original":false,"upper":"1385827412704827417836378875732421875000000000","mid":["168913489695968","-17280823661414"]},{"tick":24,"original":true,"upper":"9336312306769483906728244110107421875000000000","mid":["168918093146688","-17278940649608"]},{"tick":25,"original":false,"upper":"5788922012050531173565529022216796875000000000","mid":["168922696825666","-17277057627824"]},{"tick":26,"original":false,"upper":"6943585340000791024848476043701171875000000000","mid":["168927300732918","-17275174596060"]},{"tick":27,"original":true,"upper":"13550414036166049101361612030029296875000000000","mid":["168931904868460","-17273291554312"]},{"tick":28,"original":true,"upper":"4589513292391097325712106170654296875000000000","mid":["168936509232306","-17271408502574"]},{"tick":29,"original":false,"upper":"2561266795428389320593663299560546875000000000","mid":["168941113824474","-17269525440844"]},{"tick":30,"original":true,"upper":"8197224266645765932335115447998046875000000000","mid":["168945718644980","-17267642369118"]},{"tick":31,"original":false,"upper":"9588686508645386749267906951904296875000000000","mid":["168950323693836","-17265759287392"]},{"tick":32,"original":true,"upper":"20089002265187456806867046356201171875000000000","mid":["168954928971062","-17263876195662"]},{"tick":33,"original":true,"upper":"12327432079542264037665294891357421875000000000","mid":["168959534476670","-17261993093922"]},{"tick":34,"original":false,"upper":"8776437771902093576938769012451171875000000000","mid":["168964140210678","-17260109982170"]},{"tick":35,"original":false,"upper":"10136714096717392486177805633544921875000000000","mid":["168968746173102","-17258226860402"]},{"tick":36,"original":true,"upper":"10785878281005572974466634979248046875000000000","mid":["168973352363956","-17256343728614"]},{"tick":37,"original":false,"upper":"11412332946914907320805068817138671875000000000","mid":["168977958783256","-17254460586802"]},{"tick":38,"original":false,"upper":"12698291942374936896819734588623046875000000000","mid":["168982565431018","-17252577434962"]},{"tick":39,"original":true,"upper":"9002976056744397182661269989013671875000000000","mid":["168987172307256","-17250694273090"]},{"tick":40,"original":true,"upper":"13629857670713190794085575653076171875000000000","mid":["168991779411990","-17248811101182"]},{"tick":41,"original":false,"upper":"14609003415898806702606868133544921875000000000","mid":["168996386745232","-17246927919234"]},{"tick":42,"original":true,"upper":"12597955390431780244723358856201171875000000000","mid":["169000994306998","-17245044727242"]},{"tick":43,"original":false,"upper":"8248066118400173789970451629638671875000000000","mid":["169005602097304","-17243161525202"]},{"tick":44,"original":true,"upper":"17661039050845384451998848114013671875000000000","mid":["169010210116166","-17241278313112"]},{"tick":45,"original":true,"upper":"10563380597961545606948297821044921875000000000","mid":["169014818363600","-17239395090964"]},{"tick":46,"original":false,"upper":"-3272806465034611907703522247314453125000000000","mid":["169019426839620","-17237511858756"]},{"tick":47,"original":false,"upper":"-1445881789027425566251380645751953125000000000","mid":["169024035544244","-17235628616486"]},{"tick":48,"original":true,"upper":"1207401375343547355473776336669921875000000000","mid":["169028644477488","-17233745364148"]}],"old":["-34842526563720703125000000000","-130257568359375000000000000000","-3105468750000000000000000000000","679324645299836401367187500000000","-1971002281335449218750000000000000","-705506244956354464552591371888110387"],"new":["-950606759562500000000000000000000","-26128187500000000000000000000000000","-302375000000000000000000000000000000","64036831773708408750000000000000000000","-188328643681875000000000000000000000000","-69326980413825972810059832129835615514887"],"hyperbola":["290","-1623","-245","-198825","274110","-131857839"]};
+const original=data.rows.filter(p=>p.original).map(p=>p.tick);
+const hold=data.rows.filter(p=>BigInt(p.upper)<0n).map(p=>p.tick);
+let view=17,chosen=new Set(original),show=false;
+function curve(row,key){
+ // Recenter with integers before evaluating the local arc for display.
+ const [x,y]=row.mid.map(BigInt),z=200000000000n;
+ const [a,b,c,d,e,f]=data[key].map(BigInt);
+ const [A,B,C,D,E,F]=[a,b,c,2n*a*x+b*y+d*z,2n*c*y+b*x+e*z,
+    (a*x+b*y+d*z)*x+(c*y+e*z)*y+f*z*z].map(Number);
+ return u=>{const v=B*u+E,w=(A*u+D)*u+F;return -2*w/(v+Math.sign(v)*Math.sqrt(v*v-4*C*w))}
+}
+function draw(){
+ const row=data.rows[view],[k,w,h]=setup($('chart'),'#f5f0e3');
+ const s=Math.min(h*.29,w*.28),x0=w/2,y0=h/2;
+ k.fillStyle='#d8e5da';k.fillRect(x0-s,y0-s,2*s,2*s);
+ k.strokeStyle='#7b9787';k.lineWidth=1.4;k.strokeRect(x0-s,y0-s,2*s,2*s);
+ for(let i=-1;i<=1;i+=2)path(k,[[x0+i*s,9],[x0+i*s,h-9]],'#879c94',.8,[2,5]);
+ path(k,[[0,y0],[w,y0]],'#8ba899',.7,[2,5]);
+ path(k,[[x0,8],[x0,h-8]],'#8ba899',.7,[2,5]);
+ for(const [id,color,dash] of [['hyperbola','#087167',[]],['old','#bb4d28',[9,5]],['new','#665199',[1,5]]]){
+    const g=curve(row,id),pts=[];
+    for(let x=0;x<=w+1;x+=2)pts.push([x,y0+s*g((x-x0)/s)]);
+    path(k,pts,color,id==='new'?3.6:2.4,dash)
+ }
+ k.fillStyle='#f5f0e3';k.fillRect(0,0,94,24);label(k,'y ↓      x →',11,16,'#3a5456');
+ if(hold.includes(view)){
+    k.beginPath();k.arc(x0+s,y0-s,4.8,0,Math.PI*2);k.fillStyle='#96351d';k.fill()
+ }
+}
+function repaint(){
+ const blocked=hold.filter(t=>chosen.has(t));
+ const row=data.rows[view],miss=hold.includes(view);
+ $('count').textContent=chosen.size+' / 49 readings';
+ $('tick').textContent='Tick '+view+' / 48';
+ $('scope').textContent=row.original?'Shared ledger':chosen.has(view)?'Added':'Preview only';
+ $('answer').textContent=blocked.length?'First out, second still in':'Both ellipses fit';
+ $('ruling').textContent=blocked.length?
+   (blocked.length===1?'Tick '+blocked[0]+' excludes':'Ticks '+blocked.join(', ')+' exclude')+' the first ellipse. The replacement still meets every box.':
+   'All '+chosen.size+' squares meet both ellipses and the original hyperbola. The type is still open.';
+ $('clear').textContent=show?'Only 17, 19, 46 and 47 exclude the first ellipse. No tick excludes the second.':'Try tick 17 first. Then add the other 23 missing readings.';
+ $('detail').innerHTML=miss?'<strong>Even the best corner falls short.</strong>The dashed ellipse misses the entire square at tick '+view+'. The second ellipse crosses it.':'<strong>All three curves reach this square.</strong>Each one can use its own point. Both ellipses have exact rational witnesses here.';
+ $('four').textContent=show?'Hide the four':'Show the four';
+ $('four').setAttribute('aria-pressed',show);
+ for(let t of data.rows){
+    let i=t.tick,e=$('slot'+i),added=chosen.has(i)&&!t.original,isMiss=hold.includes(i)&&(show||added||i===view);
+    e.className=t.original?'fixed':(added?'chosen ':'')+(isMiss?'hold':'');
+    if(!t.original)e.setAttribute('aria-pressed',added);
+    e.setAttribute('aria-current',i===view);
+    e.setAttribute('aria-label','Tick '+i+(t.original?', inspect original':added?', remove':', add')+(isMiss?', excludes the first ellipse':''))
+ }
+ draw()
+}
+for(const r of data.rows){
+ const t=r.tick,e=document.createElement('button');e.textContent=t;e.id='slot'+t;
+ e.onclick=()=>{view=t;if(!r.original){if(chosen.has(t))chosen.delete(t);else chosen.add(t)}repaint()};$('rack').append(e)
+}
+$('all').onclick=()=>{chosen=new Set(data.rows.map(r=>r.tick));view=17;show=true;repaint()};
+$('safe').onclick=()=>{chosen=new Set(data.rows.map(r=>r.tick).filter(t=>!hold.includes(t)));view=32;show=true;repaint()};
+$('four').onclick=()=>{show=!show;repaint()};
+$('reset').onclick=()=>{chosen=new Set(original);view=17;show=false;repaint()};
+window.addEventListener('resize',draw);repaint();
+</script></body></html>

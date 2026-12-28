@@ -1,0 +1,25 @@
+@@ original : Curve
+  conic 290 (-1623) (-245) (-198825) 274110 (-131857839)
+@@ rival : Curve
+  conic (-217965913270000) (-2625740000000000) (-36910000000000000)
+    7903944368324118600 (-23137869563400000000) (-8435200618331819340687)
+@@ value (c : Curve) (x y z : Num)
+  (aa c*x+bb c*y+dd c*z)*x + (cc c*y+ee c*z)*y + ff c*z*z
+@@ polar (c : Curve) (x y u v z : Num)
+  2*aa c*x*u + bb c*(x*v+u*y) + 2*cc c*y*v + (dd c*(x+u)+ee c*(y+v)+2*ff c*z)*z
+@@ leftX (a _m b v : Num)
+  a*v+b
+@@ rowY (m v : Num)
+  m*v
+@@ ends (c : Curve) (x y u v z : Num)
+  bothB (ltN (value c x y z) 0) (bothB (ltN (value c u v z) 0) (ltN (polar c x y u v z) 0))
+@@ starts (c : Curve) (x y u v z : Num)
+  bothB (ltN 0 (value c x y z)) (bothB (ltN 0 (value c u v z)) (ltN 0 (polar c x y u v z)))
+@@ straddles (c : Curve) (x y u v z : Num)
+  bothB (ends c x y u v z) (starts c (x+1) y (u+1) v z)
+@@ strip (k l h a m b : Num)
+  bothB (ltN l h) (bothB (ltN 0 m) (bothB (ltN 0 a)
+    (bothB (leN (838*(k*m)) (leftX a m b l))
+    (bothB (leN (leftX a m b h+1) (852*(k*m)))
+    (bothB (straddles original (leftX a m b l) (rowY m l) (leftX a m b h) (rowY m h) (k*m))
+           (straddles rival (leftX a m b l) (rowY m l) (leftX a m b h) (rowY m h) (k*m)))))))

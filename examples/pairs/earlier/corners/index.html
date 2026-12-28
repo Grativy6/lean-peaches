@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three corners · The Pitch and the Weld</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　152</b><nav><a href="#pairs">The vote</a><a href="#desk">The workers</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Three corners</h1>
+ <p>A welder gets a yes after a pitch. Can they do every job? Did the pitch turn a no into a yes? We need to know <strong>both</strong>.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#143c46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <g transform="translate(14 12) rotate(-7 68 60)">
+ <rect x="5" y="9" width="126" height="111" rx="9" fill="#cc7756"/>
+ <rect width="126" height="111" rx="9" fill="#fffdf5"/>
+ <path d="M63 1v109M1 55h124" opacity=".45"/>
+ <g fill="#a5d7bf"><circle cx="31" cy="28" r="16"/><circle cx="94" cy="28" r="16"/><circle cx="31" cy="82" r="16"/></g>
+ <path d="m23 28 6 6 11-13m46 7 6 6 11-13m-80 61 6 6 11-13" stroke-width="4"/>
+ <circle cx="94" cy="82" r="16" stroke-dasharray="2 6" opacity=".62"/>
+ </g>
+ <g transform="rotate(16 169 64)"><path d="m158 95 1-65h20l-1 65-10 22Z" fill="#efac54"/>
+ <path d="m158 95 10 22 10-22-5 3-6-4-5 4Z" fill="#fff8e4"/>
+ <path d="m165 110 3 7 3-7Z" fill="#143c46"/><path d="M159 38h20m-20-6v-9q0-10 10-10t10 10v9z" fill="#cc7756"/>
+ <path d="m168 40-.7 52" opacity=".46"/></g>
+ <path d="m158 129 8 8m-1-13 14 1m-14-8 8-6" stroke="#aa451f" stroke-width="3"/>
+</svg>
+</section>
+<section class="demo" id="pairs">
+ <div class="columns">
+  <div><div class="kicker">01　/　Seven passes, one failure</div>
+   <h2>One question left</h2>
+   <p>Three jobs passed twice. Repair passed once and failed once. The entire record allows one false pass and one false failure.</p>
+   <p>Another repair test will settle ability. A matched control will tell us how the same listener would have voted without the pitch.</p>
+   <p>If we rule out <strong>one</strong> of the four pairs, can a single question always settle both answers?</p>
+   <div class="buttons"><button data-guess="yes" class="soft">Yes</button><button data-guess="no" class="soft">No</button></div>
+  </div>
+  <div><div class="kicker">Possible pairs</div>
+   <p class="muted">Try leaving just two checks on a diagonal.</p>
+   <div class="matrix" id="matrix" role="group" aria-label="Permitted answer pairs">
+    <b>Ability</b><b>No vote change</b><b>Pitch won</b>
+    <b>Falls short</b><button data-g="0" aria-pressed="false" aria-label="Falls short, no change">Out</button><button data-g="1" aria-pressed="true" aria-label="Falls short, pitch won">✓ In</button>
+    <b>Meets all</b><button data-g="2" aria-pressed="true" aria-label="Meets all, no change">✓ In</button><button data-g="3" aria-pressed="true" aria-label="Meets all, pitch won">✓ In</button>
+   </div>
+   <div class="buttons"><button class="soft" id="diag">Diagonal</button><button class="soft" id="reset">Three corners</button></div>
+   <div aria-live="polite"><p id="answer" class="panel" hidden></p></div>
+  </div>
+ </div>
+ <p id="decision" role="status"></p>
+</section>
+<section id="desk">
+ <div class="kicker">02　/　The same four answers</div>
+ <h2>Which job should we test?</h2>
+ <p>Start fresh with just <strong>cut</strong> and <strong>weld</strong>. Keep every worker. Allow either effect for someone who meets both standards. Can we save a question even with all four pairs in play?</p>
+ <div class="buttons" id="presets"><button class="soft" id="free">Allow everything</button><button class="soft" id="point">Point to a fault</button><button class="soft" id="noise">Allow one error of each kind</button></div>
+ <div class="columns">
+  <div><h3>Set the permissions</h3>
+   <div id="workers" class="matrix" role="group" aria-label="Worker permissions">
+   <b>Can do</b><b>No vote change</b><b>Pitch won</b>
+   <b>Neither</b><button data-w="0"></button><button data-w="1"></button>
+   <b>Cut only</b><button data-w="2"></button><button data-w="3"></button>
+   <b>Weld only</b><button data-w="4"></button><button data-w="5"></button>
+   <b>Both</b><b>✓ In</b><b>✓ In</b></div>
+   <div class="limits"><label>False failures <select id="a"><option>0</option><option>1</option><option>2</option></select></label>
+   <label>False passes <select id="b"><option>0</option><option>1</option><option>2</option></select></label></div>
+   <button id="run">Find the lowest cost</button>
+  </div>
+  <div class="pad">
+   <div class="kicker">Worst case　/　including the control</div>
+   <div aria-live="polite"><h3 id="message">Make a prediction first.</h3></div>
+   <div id="proof" hidden>
+    <p id="which"></p><div id="instructions"></div>
+    <p class="muted">Aim for the listed passes. If failures exceed their shared allowance, stop and report a weakness. A second search tries every possible first question.</p>
+    <button id="again" class="soft">Recheck this result</button>
+   </div>
+  </div>
+ </div>
+ <div class="carry">
+  <label for="note">What would you challenge?</label>
+  <textarea id="note" rows="2" placeholder="Who could justify these permissions or supply that control?"></textarea>
+  <div class="buttons"><button id="save" hidden>Save result + note</button><button class="soft" id="question">Save inputs</button></div>
+  <p class="muted">The download concerns the two-job experiment. Your note stays on this page unless you save the result. <a href="MAP.md">How to replay it locally</a></p>
+ </div>
+</section>
+<section class="demo"><h2>Where the promise ends</h2>
+ <p>The first rule treats every worker with the same ability alike. The second can single out particular faults. Both experiments assume a matched control exists. A vote last week or another listener’s opinion cannot supply that by itself.</p>
+ <nav><a href="ARGUMENT.md">Walk through the proof</a><a href="CRAB-APPLES.html">Comparison card</a><a href="results/Proofs.txt">Proof log</a><a href="origin/Source.txt">Original question</a></nav>
+</section>
+</main>
+<footer>Room A　/　28 December 2026　·　<a href="README.md">Three corners</a>　·　Offline experiment</footer>
+<script src="corners.js"></script><script src="page.js"></script>
+</body></html>

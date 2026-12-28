@@ -1,0 +1,102 @@
+@@ CoreHit
+fun d e c a p => someP (fun z => both (InCell d e p z) (Segment c a z))
+@@ CoreSet
+fun d e c a t => allP (fun p => imp (yes (t p)) (CoreHit d e c a p))
+@@ Ordered
+fun d e c a b => both (positive d) (both (below e d) (both (Arm c a) (both (Arm c b)
+  (both (allP (fun p => imp (member quartet p) (CoreHit d e c a p)))
+  (someM (fun t => both (CoreSet d e c b t) (below threeN (hits Away t))))))))
+@@ FieldFit
+fun d e c a b => someM (fun m => both (Track d e c a b m) (below sevenN (hits report m)))
+@@ Full
+fun d e c a b => both (FieldFit d e c a b)
+  (leZ (mulZ normQ (castZ e)) (mulZ minQ (castZ d)))
+@@ Tight
+fun d e => eqZ (mulZ minQ (castZ d)) (mulZ normQ (castZ e))
+@@ Erase
+fun p => filterOn Away (fun z => notB (inMask (solo p) z))
+@@ Accept
+fun p r => Pair up down tenK slotL slotR p r
+@@ Trio
+fun t => both (yes (t startB)) (both (yes (t middleB)) (yes (t finishB)))
+@@ CrossPair
+fun d e p r => both (InCell d e startB p) (InCell d e finishB r)
+@@ Slash
+fun d e p r => both
+  (both (eqZ (double (subZ (xx p) (mulZ (castZ d) (xx startB)))) (castZ e))
+        (eqZ (double (subZ (yy p) (mulZ (castZ d) (yy startB)))) (negZ (castZ e))))
+  (both (eqZ (double (subZ (xx r) (mulZ (castZ d) (xx finishB)))) (negZ (castZ e)))
+        (eqZ (double (subZ (yy r) (mulZ (castZ d) (yy finishB)))) (castZ e)))
+@@ Locked
+fun d c => both (eqZ (mulZ hingeD (xx c)) (mulZ hingeX (castZ d)))
+  (eqZ (mulZ hingeD (yy c)) (mulZ hingeY (castZ d)))
+@@ Cost
+fun c a b => both (ltZ zz (Product c a b))
+  (leZ (mulZ bottom (mag (Area c a b))) (mulZ top (Product c a b)))
+@@ Optimal
+fun c a b => both (ltZ zz (Product c a b))
+  (eqZ (mulZ bottom (mag (Area c a b))) (mulZ top (Product c a b)))
+@@ Pins
+fun d e c a b => both (Locked d c) (both
+  (eqZ (mulZ qY (Ydiff c a)) (negZ (mulZ qX (Xdiff c a))))
+  (both (eqZ (mulZ bRun (Ydiff c b)) (mulZ bRise (Xdiff c b)))
+  (both (CoreHit d e c b middleB) (someP (fun p => someP (fun r =>
+    both (Segment c b p) (both (Segment c b r) (Slash d e p r))))))))
+@@ BinaryCell
+fun d e p z => both
+  (leZ (mag (double (subZ (mulZ d (xx p)) (xx z)))) e)
+  (leZ (mag (double (subZ (mulZ d (yy p)) (yy z)))) e)
+@@ Certificate
+fun d e c a b => both (ltZ zz d) (both (leZ zz e) (both (leZ e d)
+  (both (eqZ (mulZ minQ d) (mulZ normQ e)) (both (Arm c a) (both (Arm c b)
+  (allP (fun p => imp (member chosen p) (someP (fun z => both (BinaryCell d e p z)
+    (either (Segment c a z) (Segment c b z)))))))))))
+@@ CanOpen
+fun n k => someN (fun d => someN (fun e => someP (fun c => someP (fun a => someP (fun b =>
+  both (Full d e c a b) (leZ (mulZ n (Product c a b)) (mulZ k (mag (Area c a b)))))))))
+@@ ExactWidthLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (Full d e c a b) (Tight d e))))))
+@@ AssignmentLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (FieldFit d e c a b) (either (Ordered d e c a b) (Ordered d e c b a)))))))
+@@ ScreenLaw
+both (yes (NoTriple Accept (Erase startB)))
+ (both (yes (NoTriple Accept (Erase middleB))) (yes (NoTriple Accept (Erase finishB))))
+@@ NamesLaw
+allM (fun t =>
+  imp (below threeN (hits Away t)) (imp
+    (allP (fun p => allP (fun r => imp (yes (t p)) (imp (yes (t r)) (yes (Accept p r))))))
+    (Trio t)))
+@@ SpanPairLaw
+allN (fun d => allN (fun e => allP (fun p => allP (fun r =>
+  imp (positive d) (imp (Tight d e) (imp (CrossPair d e p r)
+    (both (ltZ zz (Xdiff p r))
+      (both (leZ (mulZ bRun (Ydiff p r)) (mulZ bRise (Xdiff p r)))
+        (imp (eqZ (mulZ bRun (Ydiff p r)) (mulZ bRise (Xdiff p r))) (Slash d e p r))))))))))
+@@ AngleLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (Full d e c a b) (Cost c a b))))))
+@@ RigidityLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (Full d e c a b) (imp (Optimal c a b)
+    (either (Pins d e c a b) (Pins d e c b a))))))))
+@@ LiftLaw
+allZ (fun u => allZ (fun v => allP (fun c => allP (fun a => allP (fun b =>
+  imp (Certificate u v c a b)
+    (someN (fun d => someN (fun e => both (Full d e c a b)
+      (both (eqZ (castZ d) u) (eqZ (castZ e) v))))))))))
+@@ ContactLaw
+Certificate contactD contactE pivot5 endQ endB
+@@ RatioLaw
+Optimal pivot5 endQ endB
+@@ AttainedLaw
+someN (fun d => someN (fun e => someP (fun c => someP (fun a => someP (fun b =>
+  both (Full d e c a b) (Optimal c a b))))))
+@@ BudgetLaw
+allZ (fun n => allZ (fun k =>
+  imp (ltZ zz k) (iffP (CanOpen n k) (leZ (mulZ bottom n) (mulZ top k)))))
+@@ RefundLaw
+both (ltZ (mulZ bottom (mag (Area winnerJoint winnerTipA winnerTipB)))
+          (mulZ top (Product winnerJoint winnerTipA winnerTipB)))
+  (ltZ (mulZ rho top) (mulZ kappa bottom))

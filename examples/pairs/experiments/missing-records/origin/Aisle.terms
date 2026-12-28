@@ -1,0 +1,47 @@
+@@ RepliesLaw : Prop
+allN (fun n => allS (fun s =>
+  given (ready n s)
+  (allP (fun p => allP (fun q =>
+  iffP (sameLog n s p q) (agreeOn p q (allTests s)))))))
+@@ LearnLaw : Prop
+allN (fun n => allS (fun s =>
+  given (ready n s)
+  (both (iffP (learns n s) (covers n s)) (iffP (detects n s) (covers n s)))))
+@@ ResetLaw : Prop
+allN (fun n => allS (fun s =>
+  given (permitted n s)
+  (leN (openings s) (timesN (episodes s) (minus n 1)))))
+@@ LimitLaw : Prop
+allN (fun n => allS (fun s =>
+  given (leN 2 n)
+  (given (permitted n s)
+  (given (covers n s)
+  (both (leN (needed n) (episodes s))
+   (both (leN (plus (timesN 5 (timesN n (minus n 1))) (timesN 2 (episodes s))) (timesN 2 (total s)))
+         (leN (bill n) (total s))))))))
+@@ BuildLaw : Prop
+allN (fun n =>
+  given (leN 2 n)
+  (sharp n (schedule n)))
+@@ CostLaw : Prop
+allN (fun n => allN (fun r => allN (fun b =>
+  given (leN 2 n)
+  (iffP (possible n r b) (both (leN (needed n) r) (leN (bill n) b))))))
+@@ DetectLaw : Prop
+allN (fun n => allN (fun r => allN (fun b =>
+  iffP (detectable n r b) (possible n r b))))
+@@ UnknownLaw : Prop
+allN (fun n => allS (fun s =>
+  given (leN 5 n)
+  (given (ready n s)
+  (iffP (sound n s) (covers n s)))))
+@@ BranchLaw : Prop
+allN (fun n => allS (fun s => allV (fun v =>
+  given (leN 5 n)
+  (given (permitted n s)
+  (given (testedEnough n s v)
+  (both (leN (needed n) (episodes s)) (leN (bill n) (total s))))))))
+@@ FiveLaw : Prop
+both (possible 5 3 53) (both (deny (possible 5 3 52)) (deny (possible 5 2 53)))
+@@ SeventeenLaw : Prop
+both (possible 17 9 689) (both (deny (possible 17 9 688)) (deny (possible 17 8 689)))

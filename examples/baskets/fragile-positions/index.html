@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a quiet call · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tools{margin:0 0 15px}.tools .row{justify-content:flex-start}.head{padding:24px 0 19px}.head h1{font-size:clamp(35px,5.1vw,61px)}.head p{max-width:860px}.head svg{width:160px}.tools{margin:0 0 14px}.row{gap:8px}.start{justify-content:flex-start}.tools button,.tools select{padding:8px 11px;min-height:39px}.modes button[aria-pressed=true]{box-shadow:inset 0 -3px #173e35}.modes button:hover,.panel button:hover{border-color:#889587}
+h2{font-size:30px}.grid{grid-template-columns:minmax(0,1.01fr) minmax(0,1.03fr)}
+.board{background:radial-gradient(ellipse at 8% 0%,#1b4945,#11333b 53%,#0e2335);gap:14px;padding:23px 25px}
+.board h2{color:#fff8e9}.board .minor{color:#c4dddc}.board .tag{color:#fed890}.board button,.board select{background:#234651;border-color:#527b7a;color:#f1fcf7;min-height:36px;padding:7px 10px}
+.board button:hover{border-color:#f7ce7e}.board button[aria-pressed=true]{background:#ffdb90;color:#152c3f;border-color:#ffdc8e}
+.panel{padding:23px 25px;gap:12px;justify-content:flex-start}.panel p,.sheet p{font-size:15px}.badge{background:#e3efe8;color:#145742;font-weight:650;font-size:13px;border-radius:18px;padding:4px 11px}.badge.warn{background:#f9e4d5;color:#8c361a}
+.lead{font-size:15px;color:#e1f0e8}.price{border:1px solid #87a7a45e;border-radius:10px;background:#122a32aa;padding:13px 16px}
+.price .row{align-items:baseline}.price strong{font:normal 48px/1 var(--serif);letter-spacing:-.05em;color:#ffdd9c}.price b{font-size:17px;letter-spacing:-.016em}.price .minor{margin:6px 0 0}.price .tail{border-top:1px dashed #688382;padding-top:8px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tail span{color:#d0ebe6;font-size:13px;max-width:100%;overflow-wrap:anywhere}.tail b{color:#edf5ee;font-size:21px}
+#choice{font-size:15px;color:#edfaf5}#weightCaption{font-size:13px;color:#c7dfda}.groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}.groups button{padding:9px 8px}.panel select{max-width:100%;padding:6px 9px;min-height:36px;font-size:14px}
+#bars{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;text-align:center;align-items:end;min-height:123px}#bars span{display:block;font-size:14px;font-weight:650;margin-top:5px}#bars b{background:#c7e1d1;color:#1b5140;display:flex;align-items:flex-start;justify-content:center;border-radius:6px 6px 0 0;border-top:3px solid #2a6855;padding:6px 0 0;font-size:12px}#bars b.hi{color:#813919;background:#f6d6a6;border-color:#b86d31}#bars b.zero{color:#793116;background:#f6e5da;border-color:#cd9476}
+#exact{font-size:14px;color:#405967;overflow-wrap:anywhere}.result{margin-top:auto;padding:12px 14px;border-radius:8px;background:#e4eee5;border-left:3px solid #2c6957}.result.warn{background:#f8eadd;border-color:#b36c38}.result p{font-size:14px}.result strong{font:normal 23px/1.15 var(--serif);display:block;margin-bottom:7px}
+.caption{margin:12px 0 18px;font-size:14px;color:#365362}.sheet,details{margin:15px 0;background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:20px 23px}.sheet h2{margin:5px 0 8px}.sheet .row select,.sheet button{min-height:38px;padding:7px 10px}
+#menu{margin:14px 0 4px}.tile{display:grid;grid-template-columns:minmax(66px,.7fr) repeat(4,minmax(0,1fr)) minmax(82px,1fr);text-align:center;gap:8px;padding:6px;border-bottom:1px solid #e1dac9;align-items:center}.tile span{font-size:14px}.tile.active{background:#ebf2e9;border-radius:8px}
+.tile button{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f9f7ef;border:1px solid #dad2ba;min-width:0;color:var(--ink);font-size:15px;padding:7px 11px}.tile button:hover{border-color:#406f6b}.tile button[aria-pressed=true]{background:#285e51;color:white;border-color:#285e51}.tile button b{font:600 14px/1.3 Consolas,monospace}.tile button span{font-size:12px;opacity:.82;overflow:hidden;text-overflow:ellipsis}
+.tile .highlight{border-color:#b77835;background:#fff0cc}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+#controls{background:#e7eee8;border-radius:9px;padding:12px 15px;margin:10px 0 0}label{font-size:14px;font-weight:600}input{font:600 15px Consolas,monospace;color:var(--ink);width:190px;max-width:100%;padding:9px 11px;background:white;border-radius:6px;border:1px solid #b5bcb4}
+#error{color:#89361e}.money{font-size:14px;color:#405965;overflow-wrap:anywhere;margin-top:10px}.order{padding:14px 0;margin:7px 0;border-bottom:1px solid #d5d0be;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px}.order b,.order span{font:600 18px/1.3 Consolas,monospace;letter-spacing:.06em}.order span{color:#185944}.order i{font-style:normal;color:#8e381e;background:#f7ddbd;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}th,td{padding:7px 4px;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:650;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+details{padding:0 20px;background:#fcf8ed}summary{font-size:16px;color:var(--pine);padding:14px 0}details p{margin:0 0 12px;max-width:900px}footer{padding:10px 0 26px;color:var(--muted);font-size:14px}footer .row{gap:17px}a{font-weight:600}
+@media(max-width:1000px){.panel,.board{padding:18px 15px}.head svg{display:none}.tile{gap:5px}.tile button{flex-direction:column;justify-content:center;gap:2px;padding:6px}.tile button span{font-size:11px;max-width:100%}}
+@media(max-width:834px){.grid,.split{grid-template-columns:1fr}.mast,main,footer{width:min(94%,637px)}.mast{gap:4px;min-height:56px}header small{font-size:10px}.tools{gap:8px}.head p{font-size:16px}.panel,.board,.sheet{padding:18px}.head{padding:16px 0}.tools button{padding:7px 9px}.price strong{font-size:42px}.split{gap:11px}}
+@media(max-width:576px){.tile{grid-template-columns:32px repeat(4,minmax(0,1fr)) 48px;gap:4px;padding:5px 0}.tile span,.tile button b{font-size:13px}.tile button{padding:5px 3px!important;font-size:13px}.sheet,.panel,.board{padding:15px 12px}.tile small{font-size:9px;letter-spacing:.01em}.tools button{font-size:13px;min-height:36px}.board h2,h2{font-size:26px}.modes{display:grid;grid-template-columns:1fr 1fr;width:100%}.price{padding:12px}.price b{font-size:15px}.price .tail b{font-size:19px}#bars{gap:3px}#bars b{font-size:10px}.groups button{font-size:13px}.tag,.cap,small{font-size:10px}#controls{padding:10px}#controls input{max-width:100%}.sheet button,.sheet .row select{font-size:13px}.row{gap:6px}.sheet p{font-size:14px}table{font-size:13px}td,th{padding:5px 1px}.mark{font-size:14px}}
+@media(max-width:370px){.tile{grid-template-columns:26px repeat(4,minmax(0,1fr)) 38px;gap:3px}.groups button{font-size:12px}.badge{font-size:12px}.price .tail span{font-size:12px}.head h1{font-size:33px}.panel .row label{font-size:13px}}
+@page{size:letter;margin:.32in}@media print{*{print-color-adjust:exact}main,footer,.mast{width:100%;max-width:none}.mast{min-height:31px;padding:1px 12px}.head{padding:10px 0}.head h1{font-size:31px;margin:0 0 3px}.head p,.board p,.panel p,.sheet p,.minor,.caption,#choice,#exact,#weightCaption,.lead,.price .tail span,.money{font-size:11px}.grid,.split{grid-template-columns:1fr 1fr}.board,.panel,.sheet{padding:12px;gap:8px}.board h2,h2{font-size:21px}.price{padding:7px}.price strong{font-size:32px}.price b,.price .tail b{font-size:15px}.tail{padding-top:4px!important;margin-top:5px!important}.price .minor{margin-top:2px}.caption,.sheet{margin:8px 0}.sheet h2{font-size:21px;margin:3px 0}.tile{padding:2px 0;gap:5px}.tile button{flex-direction:row;padding:2px 7px!important;min-height:21px!important}.tile button b,.tile button span,.tile span,.tile button{font-size:11px}.tile small{font-size:9px}.tools,details,footer .row,#controls,#event,.head svg{display:none}#bars{min-height:100px}.groups button,.panel select{font-size:11px;padding:4px;min-height:24px}.result{padding:7px}.result strong{font-size:18px}footer{font-size:10px;padding:0}#menu{margin:7px 0 0}.badge{font-size:11px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><h1>The cost of a <i>quiet call</i></h1><p>A clerk confirms a damaged invoice. A bystander hears which lines the clerk asks about, including silence. Do unequal odds really force the clerk to ask twice as much?</p></div>
+<svg viewBox="0 0 166 94" aria-hidden="true"><g stroke="#296451" stroke-width="2" stroke-linecap="round"><path d="M10 49Q35 6 70 44T156 31" fill="none" stroke-dasharray="4 5"/><g fill="#f6d59a" transform="rotate(-11 61 36)"><rect x="24" y="13" width="70" height="44" rx="5"/><path d="M25 15L59 40 93 15" fill="#fff3dd"/><circle cx="59" cy="38" r="6" fill="#ad4b2a" stroke="#8a3721"/></g><g transform="translate(109 43)"><circle r="25" fill="#d9ead8"/><path d="M-12 -4V5M-6 -10V11M0 -15V15M6 -7V7M12 -2V3" fill="none"/></g></g></svg></section>
+<div class="tools"><div class="row modes" role="group" aria-label="Error weights"><button data-preset="flat">Even odds</button><button data-preset="easy">Double 7 + 4</button><button data-preset="leak">Double 7 + 6</button><button data-preset="fine">Almost even</button></div><div class="row"><button id="reset">Reset</button><button id="print">Print</button></div></div>
+<noscript>Open the included example PDF for a static copy or enable JavaScript for this offline exercise.</noscript>
+<section class="grid"><section class="board"><div class="row"><small>01 &nbsp; / &nbsp; The two plans</small><small class="tag" id="preset"></small></div>
+<h2 id="headline"></h2><p class="lead" id="explain"></p>
+<div id="local" class="price"></div><div id="universal" class="price"></div>
+<p id="choice"></p><p id="weightCaption"></p>
+</section>
+<section class="panel"><div class="row"><small>02 &nbsp; / &nbsp; Public requests</small><span class="badge" id="verdict"></span></div>
+<div class="groups"><button id="cheap">Shortest plan</button><button id="safe">All-weights plan</button></div>
+<h2 id="hear"></h2>
+<div class="row"><label for="what">Overheard</label><select id="what"></select></div>
+<div id="bars"></div><p id="exact"></p>
+<div class="result" id="judgment"><strong id="finding"></strong><p id="reason"></p></div>
+</section></section>
+<p class="caption">The large totals count each error pair once per order. Weighted averages use the chosen odds. The eight possible orders are A through H. Exactly two different positions change, and a reliable sender answers one request for individual line choices.</p>
+<section class="sheet"><small>03 &nbsp; / &nbsp; Seven groups of errors</small><h2>Which positions are fragile?</h2>
+<p>Select any pair. The number next to it is its relative weight. All four pairs on one row must share a request when the same plan has to hide the sender under every mix. K is the transmitted check.</p>
+<div id="menu"></div>
+<div class="row start" id="controls"><label for="amount" id="amountLabel">Weight</label><input id="amount" inputmode="numeric" autocomplete="off"><button id="apply">Set weight</button><button id="saveProfile">Save weights</button></div><p id="error" role="alert"></p>
+<p class="money" id="formula"></p></section>
+<section class="sheet" id="event"><div class="split"><section><small>04 &nbsp; / &nbsp; Inspect an event</small><h2 id="scene"></h2><div class="row start"><label for="sender">Original order</label><select id="sender"></select><button id="same">Same arrival</button><button id="save">Save event</button></div>
+<div class="order" id="trace"></div><p id="xor"></p></section>
+<section><small>Two ways to confirm</small><table><thead><tr><th>Plan</th><th>Lines</th><th>Reply</th></tr></thead><tbody id="answers"></tbody></table><p id="matches"></p></section></div></section>
+<details><summary>Why do these groups share a request?</summary>
+<p>Label the original positions 7 down to 1 and K as 0. Add the labels of the ones in binary without carrying, also called XOR. Every valid order gives zero. A damaged order gives the XOR of the two positions that changed. The clerk can compute that group directly.</p>
+<p>If the bystander must hear the same distribution for every common mix, even a mix concentrated on one error pair must work. That forces the same request for all eight senders under that pair. When two pairs can produce the same arrival, a deterministic clerk cannot tell which one happened. The requirement then passes from pair to pair. These connections make the seven groups.</p>
+<p>The clerk needs three answers in four groups and two answers in the other three. That adds up to 16 × 3 + 12 × 2 = 72. A shorter plan can use zero, one or two answers depending on the arrival. Its total is 36.</p></details>
+<details><summary>Why can almost even odds be expensive?</summary>
+<p>Number the pairs 0 through 27 in the displayed order. Give pair e the weight 100 × 2²⁸ + 2ᵉ. The largest weight differs from the smallest by less than 0.5%. But each subset of error pairs has a distinct sum. Exact equality of the probability of a request therefore forces the very same pairs to produce that request for every sender.</p>
+<p>This example concerns exact mathematical equality. A small statistical difference can take many observations to measure. The exercise does not estimate real error frequencies, certify the information available to a bystander or establish any legal standard of privacy.</p></details>
+<details><summary>How the invoice and the two plans work</summary>
+<p>A 0 pays the base rate, a 1 doubles it. The base rates 1 through 7 total 28. Eight orders cost 42. K records the parity of lines 3, 5 and 6 before transit. A candidate is any legal order within two bit changes of the delivery.</p>
+<p>The shortest plan asks nothing for one candidate. For two candidates, select a separating line from 1, 2, 4 using the cyclic rule in the argument. For three, ask 1 and 2 if that separates them, otherwise 4 and 7. The all-weights plan uses the numbered group instead. The test keeps the arrival, reply and source hidden from the bystander.</p>
+<p>Custom weights are whole numbers up to 2⁶⁴−1, with at least one positive entry. The event download contains both the original order letter and the two changed positions. Each example is synthetic.</p></details>
+</main><footer><span>Branchline Systems &nbsp; · &nbsp; Invoice 42 &nbsp; / &nbsp; Offline exercise</span><div class="row"><a href="README.md">Guide</a><a href="ARGUMENT.md">Argument</a><a href="lean/FragilePositions.lean">Lean</a><a href="rocq/FragilePositions.v">Rocq</a><a href="MAP.md">Replay</a></div></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s,html=(id,h)=>$(id).innerHTML=h
+const ids='ABCDEFGH',cols='7654321K',seq=n=>Array.from({length:n},(_,j)=>j)
+const rows=seq(128).map(i=>i.toString(2).padStart(7,'0')).filter(s=>[...s].reduce((n,v,i)=>n+(+v+1)*(7-i),0)===42)
+const word=rows.map(s=>s+((+s[4]+ +s[2]+ +s[1])%2))
+const labels=['-','1','2','4','12','47'],paid=['12','14','124'],pairs=[]
+for(let g=1;g<=7;g++)for(let a=7;a>0;a--){const b=g^a;if(a>b)pairs.push(String(a)+(b?String(b):'K'))}
+const name=q=>q==='-'?'Silence':[...q].join(' + '),cost=q=>BigInt(q==='-'?0:q.length)
+const response=(i,q)=>q==='-'?'—':[...q].map(a=>rows[i].at(-Number(a))).join('')
+const separated=(c,q)=>new Set(c.map(i=>response(i,q))).size===c.length
+const distance=(x,y)=>[...x].filter((v,i)=>v!==y[i]).length
+const folded=s=>[...s].reduce((a,b,j)=>a^(b==='1'?7-j:0),0)
+function inspect(z){
+ const c=seq(8).filter(i=>distance(word[i],z)<=2),g=folded(z)
+ const fits=q=>separated(c,q)
+ const local=c.length===1?'-':c.length===3?(fits('12')?'12':'47'):
+    fits('1')&&!fits('4')?'1':fits('2')&&!fits('1')?'2':'4'
+ const universal=g===3?'14':g===5||g===6?'12':'124'
+ return {z,c,g,local,universal}
+}
+const events=word.map(s=>pairs.map(t=>inspect([...s].map((b,i)=>t.includes(cols[i])?1-Number(b):b).join(''))))
+const total=t=>t.reduce((x,y)=>x+y,0n),fmt=x=>x.toLocaleString('en-US')
+const approx=(n,d,p=4)=>Number(n*1000000000000n/d)/1e12
+const fixed=(n,d,p=4)=>approx(n,d).toFixed(p)
+const profileNames={flat:'Even odds',easy:'7 and 4 doubled',leak:'7 and 6 doubled',fine:'Almost even',custom:'Custom odds'}
+let selected=8,origin=0,preset='easy',weight=Array(28).fill(1n),method='local',key='-'
+function measures(w){
+ const sum=total(w)
+ const values=(k,L)=>events.map(t=>L.map(q=>total(t.map((e,i)=>e[k]===q?w[i]:0n))))
+ const brief=values('local',labels),robust=values('universal',paid)
+ const bills=(h,L)=>h.map(x=>total(x.map((n,j)=>n*cost(L[j]))))
+ return {sum,brief,robust,small:bills(brief,labels),large:bills(robust,paid),same:brief.every(r=>String(r)===String(brief[0]))}
+}
+function card(title,ticks,short,n,d){
+ return '<div class="row"><b>'+title+'</b><strong>'+ticks+'</strong></div><p class="minor">'+short+'</p><div class="tail"><span>Order '+ids[origin]+' · '+fmt(n)+' / '+fmt(d)+'</span><b>≈ '+fixed(n,d)+' lines</b></div>'
+}
+function result(){
+ const v=measures(weight),q=method==='local'?labels:paid,t=method==='local'?v.brief:v.robust
+ const same=method==='universal'||v.same
+ txt('preset',profileNames[preset])
+ for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===preset))
+ txt('headline',preset==='fine'?'72 is forced here.':v.same?'36 still works.':'The short plan gives a clue.')
+ txt('explain',preset==='fine'?'The weights differ by less than 0.5%. Each subset has a distinct sum. Even for this one known mix the request must be constant on every group.':v.same?'Every source gives exactly the same visible request frequencies with the shortest plan. Each request is already as short as the case allows.':'Some requests have different frequencies for different sources. The all-weights plan restores exact equality. A different plan tailored to this mix might cost less.')
+ html('local',card('Shortest per arrival',36,'Ask only what separates the current candidates.',v.small[origin],v.sum))
+ html('universal',card('One plan for all weights',72,'Use a fixed request for each of seven groups.',v.large[origin],v.sum))
+ txt('choice','The weighted averages use order '+ids[origin]+'. Change the source in Inspect an event.')
+ txt('weightCaption','Each large number is the sum of 28 question counts, one per pair. The means depend on the weights.')
+ txt('verdict',same?'Same distribution':'Different distributions')
+ $('verdict').className='badge'+(same?'':' warn')
+ $('cheap').setAttribute('aria-pressed',String(method==='local'))
+ $('safe').setAttribute('aria-pressed',String(method==='universal'))
+ if(!q.includes(key))key=q[0]
+ html('what',q.map(x=>'<option value="'+x+'" '+(x===key?'selected':'')+'>'+name(x)+'</option>').join(''))
+ txt('hear',key==='-'?'Who stays silent?':'Who asks about '+name(key)+'?')
+ const points=t.map(x=>x[q.indexOf(key)]),top=points.reduce((a,b)=>a>b?a:b),lo=points.reduce((a,b)=>a<b?a:b)
+ const pct=x=>fixed(100n*x,v.sum,1)+'%'
+ html('bars',points.map((x,i)=>'<div title="'+ids[i]+': '+fmt(x)+' / '+fmt(v.sum)+'"><b class="'+(x===0n?'zero':x===top&&top>lo?'hi':'')+'" style="height:'+(27+(top?Number(x*72n/top):0))+'px">'+pct(x)+'</b><span>'+ids[i]+'</span></div>').join(''))
+ txt('exact','Exact weights in A–H order: '+points.map(n=>String(n)).join(' · ')+'. Divide each by '+fmt(v.sum)+'. The bars show rounded percentages.')
+ $('judgment').className='result'+(same?'':' warn')
+ txt('finding',same?'Every request matches.':lo===top?'This request ties. Another differs.':'The request changes the odds.')
+ txt('reason',same?'For the chosen weights, an observer of only the request learns nothing about the source under this model.':lo===top?'The verdict checks every request, including silence. Select a different request above.':'For this request the highest weight exceeds the lowest by '+fmt(top-lo)+' out of '+fmt(v.sum)+'. The observer might have a clue even if no source is excluded.')
+ txt('formula','The all-weights minimum is 2 × '+fmt(v.sum)+' + '+fmt(v.robust[0][2])+' = '+fmt(v.large[0])+'. Divide by '+fmt(v.sum)+' for the mean. The extra term counts weight in groups 1, 2, 4 and 7.')
+}
+function drawMenu(){
+ let blocks='<div class="tile"><small>Group</small><small>Pair 1</small><small>Pair 2</small><small>Pair 3</small><small>Pair 4</small><small>Ask</small></div>'
+ for(let g=0;g<7;g++){
+  const a=g*4
+  blocks+='<div class="tile '+(Math.floor(selected/4)===g?'active':'')+'"><span>'+(g+1)+'</span>'+seq(4).map(k=>{
+   const i=a+k
+   return '<button data-pair="'+i+'" class="'+(weight[i]!==weight[27]?'highlight':'')+'" aria-label="'+pairs[i]+', weight '+weight[i]+'" aria-pressed="'+(i===selected)+'"><b>'+pairs[i]+'</b><span>× '+weight[i]+'</span></button>'
+  }).join('')+'<span>'+events[0][a].universal+'</span></div>'
+ }
+ html('menu',blocks)
+ txt('amountLabel','Weight of '+name(pairs[selected]))
+ $('amount').value=String(weight[selected]);txt('error','')
+}
+function example(){
+ const s=word[origin],p=pairs[selected],e=events[origin][selected]
+ txt('scene',ids[origin]+' with '+name(p)+' changed')
+ $('sender').value=origin
+ html('trace','<b>'+s+'</b> → <span>'+[...e.z].map((b,i)=>s[i]===b?b:'<i>'+b+'</i>').join('')+'</span>')
+ txt('xor','Group '+e.g+' = '+p[0]+' XOR '+(p[1]==='K'?0:p[1])+'. The same number comes from the received word. '+(weight[selected]===0n?'This case currently has zero weight.':''))
+ html('answers',[['Shortest',e.local],['All weights',e.universal]].map(([n,q])=>'<tr><td>'+n+'</td><td>'+name(q)+'</td><td>'+response(origin,q)+'</td></tr>').join(''))
+ txt('matches','Possible origins: '+e.c.map(i=>ids[i]).join(', ')+'. '+(e.c.length>1?'Choose Same arrival to change the explanation while keeping the received bits fixed.':'This arrival already identifies the order under the two-change limit.'))
+ $('same').disabled=e.c.length<2
+}
+function draw(){result();drawMenu();example()}
+function applyPreset(p){
+ preset=p
+ weight=seq(28).map(i=>p==='fine'?100n*2n**28n+2n**BigInt(i):p==='easy'&&i===8||p==='leak'&&i===0?2n:1n)
+ selected=p==='easy'?8:0;origin=0;method='local';key='-';draw()
+}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>applyPreset(b.dataset.preset)
+for(let i of seq(8))$('sender').add(new Option(ids[i]+' · '+word[i],i))
+$('sender').onchange=e=>{origin=Number(e.target.value);result();example()}
+$('what').onchange=e=>{key=e.target.value;result()}
+$('cheap').onclick=()=>{method='local';key='-';result()}
+$('safe').onclick=()=>{method='universal';key='124';result()}
+$('reset').onclick=()=>applyPreset('easy')
+$('print').onclick=()=>window.print()
+$('menu').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ selected=Number(b.dataset.pair);drawMenu();example()
+ $('menu').querySelectorAll('button')[selected].focus({preventScroll:true})
+}
+$('apply').onclick=()=>{
+ const a=$('amount').value
+ if(!/^(0|[1-9][0-9]{0,19})$/.test(a)||BigInt(a)>2n**64n-1n){txt('error','Enter a whole number from 0 through 18,446,744,073,709,551,615.');return}
+ if(total(weight)-weight[selected]+BigInt(a)===0n){txt('error','Keep at least one positive weight.');return}
+ weight[selected]=BigInt(a);preset='custom';draw()
+}
+$('amount').onkeydown=e=>{if(e.key==='Enter')$('apply').click()}
+$('same').onclick=()=>{
+ const {c,z}=events[origin][selected]
+ origin=c[(c.indexOf(origin)+1)%c.length]
+ selected=events[origin].findIndex(e=>e.z===z)
+ draw()
+}
+function download(n,s){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}))
+ a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('save').onclick=()=>download('event.csv','pair,order\n'+pairs[selected]+','+ids[origin]+'\n')
+$('saveProfile').onclick=()=>download('weights.txt','weigh '+weight.join(',')+'\n')
+applyPreset('easy')
+</script></body></html>

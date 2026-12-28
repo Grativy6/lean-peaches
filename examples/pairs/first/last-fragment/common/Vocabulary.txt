@@ -1,0 +1,62 @@
+[Lean]
+import Endpoint
+noncomputable section
+namespace LastFragment
+abbrev Whole := ℤ
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def mulN (x y : Nat) := x*y
+def addN (x y : Nat) := x+y
+def divN (x y : Nat) := x/y
+def bits (x : Nat) := 2^x
+def nodup (xs : Names) := xs.Nodup
+def containsN (x : Nat) (xs : Names) := x∈xs
+def len (xs : Names) := xs.length
+def reaches := Fragments.reaches
+def up (x : Nat) := (x:Whole)
+def times (a b : Whole) := a*b
+def plusI (a b : Whole) := a+b
+def minusI (a b : Whole) := a-b
+def eqI (a b : Whole) := a=b
+def leI (a b : Whole) := a≤b
+def ltI (a b : Whole) := a<b
+[Rocq]
+From Stdlib Require Import List ZArith Lia.
+Require FourSites MarginBound.
+Definition Whole := Z.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition mulN (x y:nat) := x*y.
+Definition addN (x y:nat) := x+y.
+Definition divN := Nat.div.
+Definition bits (x:nat) := 2^x.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition len := @length nat.
+Definition reaches := FourSites.reaches.
+Definition up := Z.of_nat.
+Definition times := Z.mul.
+Definition plusI := Z.add.
+Definition minusI := Z.sub.
+Definition eqI (a b:Whole) := a=b.
+Definition leI := Z.le.
+Definition ltI := Z.lt.
+Open Scope Z_scope.

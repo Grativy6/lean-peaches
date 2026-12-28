@@ -1,0 +1,18 @@
+@@ Paired
+fun u => allN (fun x => Doubled (hits u x))
+@@ ThreeLaw
+allRows (fun r => implies (eqN (total r) three)
+  (someN (fun x => deny (Doubled (hits r x)))))
+@@ DiscardLaw
+allRows (fun u => allRows (fun v => implies (Paired u) (implies (Paired v)
+  (implies (Near three u v) (Near two u v)))))
+@@ Locked
+fun r s i1 i2 a b => both (Valid r s) (both (Valid i1 i2)
+  (both (leN (addN a b) three)
+    (both (Near a (Side off r s) (Side off i1 i2))
+          (Near b (Side lit r s) (Side lit i1 i2)))))
+@@ ScaleFixedLaw
+allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => allN (fun a => allN (fun b => implies (Locked r s i1 i2 a b) (eqN (timesAll r) (timesAll i1))))))))
+@@ UnchangedLaw
+allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => allN (fun a => allN (fun b => implies (Locked r s i1 i2 a b) (both (sameBag r i1)
+  (sameBag (Side off r s) (Side off i1 i2)))))))))

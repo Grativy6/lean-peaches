@@ -1,0 +1,133 @@
+@@ Forms
+fun o d m => selectRows (words m) (legal o d)
+@@ Part
+fun m => size (Forms lit one m)
+@@ Raw
+fun o m => size (Forms o two m)
+@@ Room
+fun k => successor (times two k)
+@@ AnyRow
+fun o m r => both (eqN (mass r) m) (eqB (legal o two r) lit)
+@@ Eligible
+fun o k r => both (AnyRow o (Room k) r) (leN three (oddCount r))
+@@ Wins
+fun o k => selectRows (Forms o two (Room k)) (fun r => under two (oddCount r))
+@@ Lone
+fun o k => selectRows (Forms o two (Room k)) (fun r => sameN (oddCount r) one)
+@@ Rejected
+fun o k => size (Lone o k)
+@@ Manuals
+fun k => size (Wins lit k)
+@@ Layouts
+fun k => size (Wins off k)
+@@ Suffix
+fun k => addUp Part k
+@@ Shapes
+fun k => minus (minus (Part (Room k)) (Part (times two k))) (Suffix k)
+@@ Orders
+fun k => minus (fib (times two k)) (times (successor k) (power (minus k two)))
+@@ Hole
+fun k j r => both (member (Lone lit k) r)
+    (eqN (stamp r) (Room (minus k j)))
+@@ Make
+fun k j r => insertAt (Room (minus k j)) (doubleAll r)
+@@ Reorder
+fun r t => allN (fun i => eqN (copies i r) (copies i t))
+@@ Column
+fun m d => size (Forms lit d m)
+@@ Cell
+fun g m d => both (implies (eqN m zero) (eqN (g m d) one))
+  (implies (ltN zero m) (both (implies (ltN m d) (eqN (g m d) zero))
+    (implies (leN d m) (eqN (g m d) (addN (g m (successor d)) (g (minus m d) d))))))
+@@ Table
+fun n g => allN (fun m => allN (fun d => implies (leN m n)
+  (implies (ltN zero d) (implies (leN d (successor n)) (Cell g m d)))))
+@@ ReadCount
+fun k g => minus (minus (g (Room k) one) (g (times two k) one))
+  (addUp (fun j => g j one) k)
+@@ WordLaw
+allN (fun m => allRows (fun r =>
+  iffP (member (words m) r)
+    (both (eqN (mass r) m) (eqB (legal off one r) lit))))
+@@ DistinctLaw
+allN (fun m =>
+  unique (words m))
+@@ DividerLaw
+allN (fun m =>
+  eqN (size (words (successor m))) (power m))
+@@ ListLaw
+allB (fun o => allN (fun k => allRows (fun r =>
+  iffP (member (Wins o k) r) (Eligible o k r))))
+@@ OnceLaw
+allB (fun o => allN (fun k =>
+  unique (Wins o k)))
+@@ ParityLaw
+allRows (fun r =>
+  eqN (residue (oddCount r) two) (residue (mass r) two))
+@@ SplitLaw
+allB (fun o => allN (fun k =>
+  eqN (Raw o (Room k)) (addN (size (Wins o k)) (Rejected o k))))
+@@ UnitLaw
+allN (fun m =>
+  eqN (Part (successor m)) (addN (Part m) (Raw lit (successor m))))
+@@ PathLaw
+allN (fun m =>
+  eqN (Raw off (successor m)) (fib m))
+@@ OddStepLaw
+allN (fun k =>
+  eqN (Rejected off (successor k))
+    (addN (times two (Rejected off k)) (size (words k))))
+@@ MarkedLaw
+allN (fun k =>
+  implies (leN two k) (eqN (Rejected off k)
+    (times (successor k) (power (minus k two)))))
+@@ InsertLaw
+allN (fun k => allN (fun j => allRows (fun r =>
+  implies (ltN j k) (implies (member (Forms lit one j) r)
+    (both (Hole k j (Make k j r)) (equalRow (evenHalf (Make k j r)) r))))))
+@@ RemoveLaw
+allN (fun k => allN (fun j => allRows (fun r =>
+  implies (ltN j k) (implies (Hole k j r)
+    (both (member (Forms lit one j) (evenHalf r)) (equalRow (Make k j (evenHalf r)) r))))))
+@@ OddSumLaw
+allN (fun k =>
+  eqN (Rejected lit k) (Suffix k))
+@@ FamilyLaw
+allN (fun k =>
+  eqN (Manuals k) (Shapes k))
+@@ OrderLaw
+allN (fun k =>
+  implies (leN two k) (eqN (Layouts k) (Orders k)))
+@@ TagLaw
+allN (fun k => allN (fun b =>
+  iffP (CanLabel (Manuals k) (power b)) (leN (Shapes k) (power b))))
+@@ CanonicalLaw
+allN (fun k => allRows (fun r =>
+  implies (member (Wins off k) r)
+    (both (member (Wins lit k) (sorted r)) (Reorder r (sorted r)))))
+@@ RigidLaw
+allN (fun k => allRows (fun r => allRows (fun t =>
+  implies (member (Wins lit k) r) (implies (member (Wins lit k) t)
+    (implies (Reorder r t) (equalRow r t))))))
+@@ QuotientLaw
+allN (fun k => allRows (fun r => allRows (fun t =>
+  implies (member (Wins off k) r) (implies (member (Wins off k) t)
+    (iffP (equalRow (sorted r) (sorted t)) (Reorder r t))))))
+@@ ReturnLaw
+allN (fun k => allRows (fun r =>
+  implies (member (Wins lit k) r)
+    (both (member (Wins off k) r) (equalRow (sorted r) r))))
+@@ CoinLaw
+allN (fun m => allN (fun d =>
+  implies (ltN zero d) (implies (leN d m)
+    (eqN (Column m d) (addN (Column m (successor d)) (Column (minus m d) d))))))
+@@ TableLaw
+allN (fun n =>
+  Table n Column)
+@@ CellLaw
+allN (fun n => allGrids (fun g => allN (fun m => allN (fun d =>
+  implies (Table n g) (implies (leN m n) (implies (ltN zero d)
+      (implies (leN d (successor n)) (eqN (g m d) (Column m d)))))))))
+@@ ReadLaw
+allN (fun k => allGrids (fun g =>
+  implies (Table (Room k) g) (eqN (Manuals k) (ReadCount k g))))

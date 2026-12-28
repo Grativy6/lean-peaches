@@ -1,0 +1,65 @@
+@@ LoopLaw : Prop
+allW (fun w => allN (fun n =>
+  iffP (loopFree n w) (endBit w n)))
+@@ EndLaw : Prop
+allW (fun w => allN (fun n =>
+  iffP (odd (before w n)) (endBit w n)))
+@@ BudgetLaw : Prop
+allN (fun n => allP (fun p => allH (fun h => allM (fun m => allN (fun b =>
+  given (potential n p h)
+  (given (adaptive n (menu n p m) b)
+  (leN (h n) b)))))))
+@@ LowerLaw : Prop
+allN (fun n => allP (fun p => allM (fun m => allN (fun b =>
+  given (adaptive n (menu n p m) b)
+  (reaches n p b)))))
+@@ StageLaw : Prop
+allN (fun n => allP (fun p => allN (fun b =>
+  both (potential n p (labels n p b)) (iffP (reaches n p b) (leN (labels n p b n) b)))))
+@@ RouteLaw : Prop
+allN (fun n => allP (fun p => allM (fun m =>
+  given (faithful m)
+  (allN (fun b =>
+  both (iffP (fixed n (menu n p m) b) (reaches n p b))
+     (iffP (adaptive n (menu n p m) b) (reaches n p b)))))))
+@@ CountLaw : Prop
+allN (fun n => allP (fun p => allN (fun b =>
+  both (iffP (fixed n (menu n p count) b) (reaches n p b))
+     (iffP (adaptive n (menu n p count) b) (reaches n p b)))))
+@@ ChangeLaw : Prop
+allN (fun n => allP (fun p => allN (fun b =>
+  both (iffP (fixed n (menu n p crossing) b) (reaches n p b))
+     (iffP (adaptive n (menu n p crossing) b) (reaches n p b)))))
+@@ ListLaw : Prop
+allN (fun n => allR (fun r => allN (fun b =>
+  given (monotone r)
+  (given (fixed n r b)
+  (leN n b)))))
+@@ ChoiceLaw : Prop
+allN (fun n => allR (fun r => allN (fun b =>
+  given (monotone r)
+  (given (adaptive n r b)
+  (ltN n (twoPower b))))))
+@@ ThresholdLaw : Prop
+allN (fun n => allN (fun b =>
+  both (iffP (fixed n (thresholds n) b) (leN n b))
+       (iffP (adaptive n (thresholds n) b) (ltN n (twoPower b)))))
+@@ AnyLaw : Prop
+allN (fun n => allG (fun g => allN (fun b =>
+  both (iffP (fixed n (asksAny n g) b) (both (singles n g) (leN n b)))
+       (iffP (adaptive n (asksAny n g) b) (both (singles n g) (leN n b))))))
+@@ ControlLaw : Prop
+both (eqN (tally 0 3 red) 1) (both (eqN (tally 1 5 red) 1)
+ (both (eqN (tally 0 3 gold) 1) (both (eqN (tally 1 5 gold) 1)
+ (both (loopFree 5 red) (deny (loopFree 5 gold))))))
+@@ MissingLaw : Prop
+allM (fun m => allN (fun b =>
+  deny (adaptive 5 (menu 5 (trial 0 0) m) b)))
+@@ TollLaw : Prop
+allN (fun x => allN (fun y => allN (fun b =>
+  given (ltN 0 x)
+  (given (ltN 0 y)
+  (iffP (reaches 5 (trial x y) b) (leN (lesser (addN x 2) y) b))))))
+@@ SeventeenLaw : Prop
+both (fixed 17 (thresholds 17) 17) (both (deny (fixed 17 (thresholds 17) 16))
+ (both (adaptive 17 (thresholds 17) 5) (deny (adaptive 17 (thresholds 17) 4))))

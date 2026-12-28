@@ -1,0 +1,91 @@
+@@ depth
+  fun k s => subN (subN k 1) s
+@@ num
+  fun x y => addN (bitN x) (bitN y)
+@@ proper
+  fun x y w => deny (both (yes x) (both (yes y) (yes w)))
+@@ OriginalLaw
+  both (eqN (addN 17 (minimum 2 (subN 2 1))) 18) (eqN (addN 17 2) 19)
+@@ MarksLaw
+  allB (fun f =>
+    both (eqN (magnitude 17 1 1) 306) (both (eqN (magnitude 17 1 2) 595) (eqN (absLast f) 17)))
+@@ EarlierLaw
+  allN (fun p => allF p (fun u => allN (fun r =>
+    allN (fun d =>
+    before u r d r))))
+@@ AlignedLaw
+  allN (fun p => allF p (fun u => allN (fun r =>
+    allN (fun d =>
+    aligned u r d r))))
+@@ MovedLaw
+  allN (fun p => allF p (fun u => given (invertible u) (
+    allN (fun r => allN (fun d =>
+    moved u r d (minimum r d))))))
+@@ BinaryLaw
+  allF 2 (fun u => allN (fun r => allN (fun d =>
+    moved u r d (minimum r (addN d 1)))))
+@@ CalibratedLaw
+  allN (fun p => allF p (fun u => given (invertible u) (
+    allN (fun r => allN (fun d => given (leN r (addN d 1)) (
+    certified u r d r (minimum r d)))))))
+@@ StrictLaw
+  allN (fun p => allF p (fun u => given (invertible u) (
+    allN (fun d => allC (fun c =>
+    both (deny (tryPower u d c pos)) (tryPower u d c neg))))))
+@@ DepthLaw
+  allN (fun p => allF p (fun u => given (invertible u) (
+    allN (fun r => allN (fun d => given (leN r (addN d 1)) (
+    allC (fun c =>
+    iffP (equalImage u r d c) (leN r d))))))))
+@@ ScaleLaw
+  allN (fun k => allN (fun s => given (ltN s k) (
+    allN (fun p => allN (fun a =>
+    both (eqN (times (power p s) (magnitude p (depth k s) a)) (magnitude p (subN k 1) a))
+      (eqN (times (power p s) (power p (depth k s))) (power p (subN k 1))))))))
+@@ TradeLaw
+  allN (fun p => allF p (fun u => given (invertible u) (
+    allN (fun k => allN (fun s => given (ltN s k) (
+    allN (fun b => allC (fun c =>
+    iffP (enough u k b s c) (leN k (addN s b))))))))))
+@@ ControlLaw
+  allF 2 (fun u => allN (fun r => allN (fun d =>
+    given (leN r (addN d 1)) (allC (fun c =>
+    equalImage u r d c)))))
+@@ NoPairLaw
+  allF 2 (fun u => allN (fun k => allN (fun s =>
+    allC (fun c =>
+    deny (enough u k 1 s c)))))
+@@ ProfilesLaw
+  allF 17 (fun u => given (invertible u) (allB (fun x =>
+    allB (fun y =>
+    both (certified u 0 1 0 0) (both (certified u (bitN x) 1 (bitN x) (bitN x))
+      (certified u (num x y) 1 (exponent x y pos) (exponent x y neg)))))))
+@@ IntegerLaw
+  allB (fun x => allB (fun y => allB (fun f =>
+    both (start 0) (both (thenAt x (bitN x)) (endAt x y f (exponent x y f))))))
+@@ WitnessLaw
+  exampleOut 68
+@@ CompleteLaw
+  allB (fun x => allB (fun y => allB (fun w =>
+    both (eqN (reading x y w pos) (contact x y w))
+      (eqN (addN (reading x y w neg) (isFull x y w)) (contact x y w)))))
+@@ ProperLaw
+  allB (fun x => allB (fun y => allB (fun w =>
+    iffP (eqN (reading x y w pos) (reading x y w neg)) (proper x y w))))
+@@ ValuesLaw
+  both (eqN (reading onBit onBit onBit pos) 19) (eqN (reading onBit onBit onBit neg) 18)
+@@ BudgetLaw
+  allN (fun z =>
+    iffP (fits z) (either (eqN z 18) (eqN z 19)))
+@@ DiameterLaw
+  allN (fun a => allN (fun b => given (fits a) (
+    given (fits b) (
+    both (leN a (addN b 1)) (leN b (addN a 1))))))
+@@ PairLaw
+  both (pairCost pos 1) (pairCost neg 0)
+@@ FurtherLaw
+  both (renewed 1 1 0) (newOut 51 53)
+@@ GapLaw
+  allN (fun a => both (gap a pos 2) (gap a neg (factor a)))
+@@ SpacingLaw
+  allN (fun a => iffP (sameGap a) (eqN (modN a 2) 1))

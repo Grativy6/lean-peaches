@@ -1,0 +1,41 @@
+[Lean]
+import EveryDepth
+open Stripes Stripes.Reentry Stripes.Continue Window.Settling
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+namespace OneDepth
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def payment (k q : Nat) := loss (cleared k) 138 q
+def prediction (k q : Nat) : Nat :=
+  if (if q < 14 then earlyTest k q else lateTest k q) then 2 else 0
+def agrees (p k l : Nat) := k%2^p=l%2^p
+def reflects (k l : Nat) := (k+l)%512=137
+def cut (k : Nat) := k%256=187 ∨ k%256=206
+[Rocq]
+From Stdlib Require Import Arith ZArith Lia.
+Require DepthWords.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition payment k q := DepthWords.charge (Z.of_nat k) q.
+Definition prediction k q := DepthWords.tag (Z.of_nat k) q.
+Definition agrees p k l :=
+  (Z.of_nat k mod DepthWords.size p=Z.of_nat l mod DepthWords.size p)%Z.
+Definition reflects k l := DepthWords.pair (Z.of_nat k) (Z.of_nat l).
+Definition cut k := (Z.of_nat k mod 256=187 \/ Z.of_nat k mod 256=206)%Z.

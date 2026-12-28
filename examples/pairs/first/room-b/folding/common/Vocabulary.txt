@@ -1,0 +1,73 @@
+[Lean]
+import SwappedEnds
+open Stripes Stripes.Run Stripes.Lifted Stripes.Reflection
+noncomputable section
+
+namespace Folding
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def plusN (a b : Nat) := a+b
+def nextN (a : Nat) := a+1
+def shape := Shape
+def inside (A d : Nat) := A<2^d
+def exactAt := Fold.agree
+def tight := shared
+def ends := Fold.signal
+def transfer (a n r x y w v : Nat) := ∃ A C D E F, Prefix A a n ∧ r<2 ∧
+  Row A (start a r) (rate a r) x C D w ∧ Row (A+2^n) (start a r) (rate a r) y E F v
+def valid := Fold.localOK
+def descends := Fold.down
+def reaches := Fold.far
+def reflects := Fold.reflects
+def official (A d : Nat) (t l r g : Fold.Word) :=
+  t=Fold.top A d ∧ l=Fold.left A d ∧ r=Fold.right A d ∧ g=Fold.lossAt A d
+def climbs := Fold.rising
+def drops := Fold.falling
+def lastAt := Fold.last
+def samePage := Fold.compatible
+def lowWord := Fold.code
+def base := Fold.family
+def paired := Paired
+def address := headAt
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia ZArith Bool.
+Require Import FoldBack SingleWay MeetingBits ReadRoute.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition plusN (a b : nat) := a+b.
+Definition nextN (a : nat) := S a.
+Definition shape := MeetingBits.shape.
+Definition inside (A d:nat) := A<2^d.
+Definition exactAt := ReadRoute.agree.
+Definition tight := ReadRoute.shared.
+Definition ends := ReadRoute.signal.
+Definition transfer := ReadRoute.signal.
+Definition valid := FoldBack.localOK.
+Definition descends := FoldBack.down.
+Definition reaches := FoldBack.far.
+Definition reflects := FoldBack.reflects.
+Definition official A d t l r g :=
+  valid t l r g /\ descends d t l g /\ reaches A d t l g.
+Definition climbs := SingleWay.rising.
+Definition drops := SingleWay.falling.
+Definition lastAt := MeetingBits.last.
+Definition samePage := MeetingBits.compatible.
+Definition lowWord := MeetingBits.code.
+Definition base := MeetingBits.family.
+Definition paired := FoldBack.paired.
+Definition address := ReadRoute.headAt.

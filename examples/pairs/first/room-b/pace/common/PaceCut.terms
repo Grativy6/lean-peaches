@@ -1,0 +1,23 @@
+@@ Visible : Nat → Prop
+fun h => allN (fun r => allN (fun f =>
+  implies (ltN r h) (implies (ltN f h)
+  (implies (ltN zero f) (implies (leN f r) (implies (ltN (nextN f) h)
+    (neN (timesN f h) (timesN (nextN f) r))))))))
+@@ Factor : Nat → Prop
+fun h => someN (fun m => someN (fun d =>
+  both (leN two m) (both (leN two d) (eqN h (timesN m d)))))
+@@ First : Nat → Nat → Prop
+fun t h => both (ltN t h) (both (Visible h)
+  (allN (fun j => implies (ltN t j) (implies (Visible j) (leN h j)))))
+@@ RepeatLaw : Prop
+allN (fun h => iffP (negP (Visible h)) (Factor h))
+@@ OrdinaryLaw : Prop
+allN (fun h => iffP (Visible h) (negP (Factor h)))
+@@ EighteenLaw : Prop
+negP (Visible 18)
+@@ NineteenLaw : Prop
+Visible 19
+@@ FirstLaw : Prop
+First 17 19
+@@ EmptyLaw : Prop
+both (Visible zero) (both (Visible 1) (Visible two))

@@ -1,0 +1,68 @@
+@@ EdgeLaw
+  allL (fun l => allN (fun r => allC (graph l r) (fun b =>
+    iffP (good (graph l r) b) (apart (graph l r) b))))
+@@ LeafLaw
+  allL (fun l => allN (fun r => given (leN 2 r) (
+    reads (graph l r) (degree l) (leaf l))))
+@@ FlipLaw
+  allL (fun l => allN (fun r => given (leN 2 r) (
+    allC (graph l r) (fun b =>
+    iffP (good (graph l r) b) (masks (graph l r) (leaf l) b)))))
+@@ FixedLaw
+  allL (fun l => allN (fun r => given (leN 2 r) (
+    allC (graph l r) (fun b =>
+    iffP (reads (graph l r) (degree l) b)
+      (allW (graph l r) (fun x => either (eqB (b x) (leaf l x)) (flexible l x)))))))
+@@ IsolatedLaw
+  allL (fun l => allN (fun r => given (leN 2 r) (
+    allW (graph l r) (fun x => given (flexible l x) (
+    deny (used (graph l r) x))))))
+@@ ProperLaw
+  allG (fun u => allC u (fun b =>
+    iffP (good u b) (apart u b)))
+@@ MaskLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allC u (fun b =>
+    iffP (good u b) (masks u a b)))))
+@@ SharedLaw
+  allG (fun u => allS u (fun s =>
+    iffP (share u s) (both (valid u s)
+      (allC u (fun a => allC u (fun b => given (s a) (given (s b) (agree u a b))))))))
+@@ RouteLaw
+  allG (fun u => allS u (fun s => allK u (fun k =>
+    iffP (route u s k) (both (valid u s) (enough u s k)))))
+@@ LargestLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allC u (fun b =>
+    iffP (reads u (table u a) b) (agree u a b)))))
+@@ DominanceLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allD u (fun d => given (reads u d a) (allC u (fun b =>
+    given (reads u d b) (
+    reads u (table u a) b)))))))
+@@ AdvanceLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allN (fun n => allP u (fun p => allR u (fun v =>
+    given (seats u n p v) (allN (fun m =>
+    iffP (upfront u m) (leN (powTwo n) m)))))))))
+@@ GroupLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allN (fun n => allP u (fun g => allP u (fun p =>
+    allM u (fun v => allN (fun j => given (groups u n g p v j) (
+    allN (fun m =>
+    iffP (hint u g m) (leN (powTwo n) m)))))))))))
+@@ LateLaw
+  allG (fun u => allC u (fun a => given (good u a) (
+    allW u (fun x => given (used u x) (allB (fun q =>
+    allN (fun m =>
+    iffP (later u q m) (leN 2 m))))))))
+@@ PublicLaw
+  allN (fun m =>
+    iffP (shown m) (leN 4 m))
+@@ PrivateLaw
+  allN (fun m =>
+    iffP (hidden m) (leN 5 m))
+@@ FiveLaw
+  allN (fun i => allN (fun j => given (ltN i 4) (
+    given (ltN j 4) (given (diff i j) (
+    covers five 5 i j)))))

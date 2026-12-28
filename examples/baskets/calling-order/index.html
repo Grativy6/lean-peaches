@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calling order · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+
+:root{--ink:#132f31;--gold:#ffd47c;--deep:#102f31;--mint:#89e3c4;--rust:#924322}
+body{background:#f6f1e5}header{background:#11252d}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 33px/1.1 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(42px,5.3vw,67px);margin:5px 0 11px}h1 i{color:#86561b}
+h3{font-size:26px}small,.cap{font:700 11px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--pine)}
+header small{color:#ffda86}a{color:var(--pine);text-underline-offset:3px}a:hover{color:var(--rust)}
+header .mast{min-height:67px}.head{display:grid;grid-template-columns:minmax(0,1fr) 207px;align-items:center;gap:16px;padding:19px 0 23px}.head p{max-width:76ch;font-size:17px;color:#354f55}
+#bloom{width:100%;height:164px;display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(405px,1fr);background:#fffdf6;border:1px solid #d7cdb8;border-radius:17px;overflow:hidden;box-shadow:0 8px 38px #0e331807}
+.board,.panel{display:flex;flex-direction:column;gap:18px;padding:24px;min-width:0;justify-content:space-between}
+.board{color:#fffdf5;background:var(--deep)}.board small{color:var(--gold)}
+.minor{font-size:14px;color:var(--muted);line-height:1.48}.board .minor{color:#c4ded5}
+button,select,summary{cursor:pointer;color:inherit;font:600 14px/1.4 var(--ui)}
+button,select{background:transparent;min-height:44px;padding:9px 12px;border:1px solid #aeb7a9;border-radius:7px}
+button:hover{background:#f2e6cb;color:var(--ink)}:focus-visible{outline:3px solid #e79831;outline-offset:3px}
+
+.board{background:radial-gradient(ellipse at 47% 41%,#1a4541,var(--deep) 77%);gap:12px}
+#map{position:relative;width:min(100%,414px);aspect-ratio:1.23;margin:auto}#diagram{position:absolute;inset:0;width:100%;height:100%}
+.member{position:absolute;transform:translate(-50%,-50%);display:grid;gap:2px;place-content:center;width:78px;min-height:52px;padding:5px;background:#113035;color:#ffdc8c;border:1px solid #d9b875;border-radius:40px}.member span{font:14px Consolas,monospace;letter-spacing:.09em}
+.member[aria-pressed=true]{color:#3e270f;background:#ffe7a9;box-shadow:0 0 18px #ffc86336}.member:hover{background:#ffedc8;color:var(--deep)}.member:focus-visible{outline-color:var(--mint)}
+#hub{position:absolute;left:50%;top:50%;width:32%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+#hub small{display:block;color:#a4dfc7;letter-spacing:.05em;font-size:10px;margin-bottom:4px}#core{margin:auto;display:grid;grid-template-columns:1fr 1fr;font-weight:600;width:78%}
+.board .row{gap:5px}#source{font:600 14px var(--ui);color:#ffdd95}#record{border-top:1px solid #53796e;padding-top:10px}
+#pool{font:18px/1.6 Georgia,serif;color:var(--mint);word-spacing:5px}
+.panel{gap:13px}
+#mode{display:flex;gap:5px;margin-top:6px}#mode button{flex:1;padding:8px 5px}
+#mode [aria-pressed=true],.main{background:var(--pine);border-color:var(--pine);color:white}.main:hover{background:#143d31;color:white}
+#number{margin:4px 0;color:#884620;font-size:33px}.solved #number{color:var(--pine)}
+#codes{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}#codes span{display:inline-block;font:600 16px/1.5 var(--ui);background:#dceee2;color:#174c42;padding:4px 11px;border-radius:6px}
+#codes .out{background:#f0ede5;color:#746e63;text-decoration:line-through}
+#question{min-height:46px;color:#3a4b4c}#signal{border-block:1px solid var(--line);padding:12px 0}#bits{display:flex;gap:6px}
+#bits span{display:grid;place-content:center;font:600 21px/1.2 Consolas,monospace;background:#18443e;color:#fff1bc;width:39px;height:42px;border-radius:6px}#bits .blank{background:#eee8da;color:#746856}
+#who{max-width:100%;font-size:14px;padding:7px}#receipt{margin-top:8px;font-size:14px;color:var(--muted)}#actions{display:flex;gap:9px}#send{flex:1}#send:disabled{background:#dae8df;border-color:#b7cdbd;color:var(--deep);cursor:default}
+#tools,.footlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.footlinks{justify-content:center;font-size:14px;gap:16px}
+.key{margin:24px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}.key h3{font-size:29px;margin:7px 0 10px}
+.panel2{padding:20px;border:1px solid var(--line);border-radius:14px;background:#ece6d8}.panel2 select,.panel2 button{background:#fffdf7}.panel2 button:hover{background:#feedc9}#tools{margin:10px 0}#pick{max-width:100%;flex:1}
+details{padding:12px 0;border-top:1px solid var(--line)}summary{font-size:16px;padding:5px 0}details p{max-width:82ch;margin:8px 0}footer{font-size:14px;padding:14px 0 25px}
+#palette{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#palette b{padding:8px 12px;border-radius:6px;background:#193f3b;color:#fff2cc;font-size:14px}#palette i{display:block;font:15px/1.6 Consolas,monospace;color:var(--mint)}
+@media(max-width:955px){.grid{grid-template-columns:minmax(0,1fr) minmax(355px,1fr)}.board,.panel{padding:16px}.head{grid-template-columns:minmax(0,1fr) 147px}#bloom{height:125px}#core{font-size:14px}#number{font-size:28px}}
+@media(max-width:790px){.grid,.key{grid-template-columns:minmax(0,1fr)}.head{padding:15px 0;gap:8px}.head h1{font-size:38px}.head p{font-size:15px}.key{gap:16px}.mark{font-size:13px}header .mast{gap:3px;min-height:58px;padding:10px 0}header small{font-size:9px;letter-spacing:.04em}#map{width:min(360px,100%)}}
+@media(max-width:540px){.head{display:block}#bloom{display:none}.head h1{font-size:35px}.board,.panel{padding:13px;gap:10px}.member{width:60px;min-height:46px;padding:3px}.member span{font-size:12px}#map{aspect-ratio:1.19}#pool{font-size:16px;word-spacing:2px}#question{font-size:15px}#mode button{font-size:13px}#core{font-size:13px}#hub small{font-size:9px}.panel2{padding:14px}#tools{gap:5px}#pick,#tools button{padding:7px}#codes span{padding:4px 8px;font-size:14px}.key h3{font-size:26px}.footlinks{gap:11px}}
+@media(max-width:355px){#map{aspect-ratio:1.07}.board,.panel{padding:9px}.member{width:54px}#core{font-size:12px}#mode button{font-size:12px}#hub small{font-size:8px}#codes{gap:4px}#codes span{padding:4px 6px}.footlinks{font-size:13px}#number{font-size:25px}}
+@media print{@page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main,footer,.mast{width:100%}body{font-size:13px;background:white}header .mast{min-height:43px;justify-content:start}.mast small{font-size:9px}.head{display:grid;grid-template-columns:1fr 130px;padding:14px 0}.head h1{font-size:35px}.head p{font-size:14px}#bloom{height:92px}.grid{grid-template-columns:1.17fr 1fr}.board,.panel{padding:13px;gap:10px}#map{max-width:344px}.member{min-height:37px;width:60px;font-size:12px;padding:3px}.member span{font-size:12px}#number{font-size:25px}#codes{gap:5px}#codes span{font-size:14px;padding:4px 7px}#setup,#actions,.footlinks,footer,details,.panel2{display:none}.key{display:block;margin:18px 0}.key h3{font-size:23px}.panel{justify-content:center}.minor{font-size:13px}#proof{display:block}#proof summary{display:none}#palette b{padding:6px 9px;font-size:12px}#palette i{font-size:13px}}
+#hub strong{font:38px/1.15 Georgia,serif}#hub small{letter-spacing:.1em}
+.member{border-color:#8fae9d;color:#c6e5d7;width:95px}.member span{font-size:13px;letter-spacing:0}.member b{color:inherit}.member:disabled{cursor:default}.member:disabled:hover{background:#113035;color:#c6e5d7}.member[aria-pressed=true]{border:2px solid #ffca59}.board .row label{font-size:14px;cursor:pointer}.board input{accent-color:var(--gold);vertical-align:middle;width:17px;height:17px}
+#number{font-size:28px;margin:5px 0 12px}#question{font:24px/1.18 Georgia,serif;color:var(--ink);min-height:58px}#turn{color:var(--rust)}.panel{gap:15px}#answers{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}#answers span{display:flex;gap:7px;align-items:center;justify-content:center;padding:7px 10px;min-width:65px;border-radius:7px;font-size:14px;font-weight:600;background:#e2ede3;color:var(--pine)}#answers .blank{background:#eee8da;color:#766b54}#answers .no{background:#f8e5d6;color:var(--rust)}
+#case{font-size:14px;color:var(--muted);margin:6px 0 0}#tools{align-items:stretch;gap:9px}#tools select,#tools button{font-size:14px;flex:1 1 auto;max-width:100%}#details{font:15px/1.6 var(--ui);margin-top:13px}#details div{display:flex;gap:15px;border-bottom:1px solid var(--line);padding:5px 0}#details div b{min-width:50px}
+#switch{padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px}#switch button{padding:8px 12px;background:#fffdf7;flex:auto}
+#switch button:disabled{opacity:.5;cursor:default}#switch button:hover,#tools button:hover{background:#f6dfbc}
+@media(max-width:955px){#question{font-size:21px}#number{font-size:25px}.member{width:78px}.member span{font-size:12px}#answers span{padding:6px 7px;min-width:57px}}
+@media(max-width:540px){#map{aspect-ratio:1.18}#hub strong{font-size:29px}#hub small{font-size:8px}#answers span{font-size:13px}#question{font-size:21px}.member{width:75px}#tools{gap:6px}#answers{gap:5px}#number{margin-bottom:4px}.panel{gap:12px}}
+@media(max-width:355px){.member{width:66px}.member span{font-size:11px}#hub small{font-size:8px}#actions button{padding:7px}#question{font-size:19px}#answers span{min-width:50px;padding:6px 4px}}
+@media print{#setup{display:block}#map{max-width:304px}#number{font-size:23px}#question{font-size:20px}.member{width:72px}#answers span{min-width:44px;font-size:11px}.board label,#details{display:none}}
+#bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}#bar button{border-radius:8px}#bar button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+#bar label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}#pick{flex:auto;min-width:142px}
+.board,.panel{gap:13px}#slots{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#slots select{cursor:pointer;color:var(--gold);background:#153638;border:1px solid #60827a;min-width:55px;font-size:17px;padding:4px 7px;border-radius:8px}#slots select:disabled{opacity:1;cursor:default}#slots select.current{color:#123834;background:#ffe4a5;border-color:#efd392}#questions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+#questions button{padding:5px 1px;font-size:13px;letter-spacing:-.02em;line-height:1.1}#questions button[aria-pressed=true]{color:#123834;background:#ffe1a1;border-color:#ad7414}#questions small{display:block;font-size:9px;letter-spacing:.06em;margin-top:4px;color:#5f655c}#questions button[aria-pressed=true] small{color:#704018}#question{font:22px/1.15 Georgia,serif;min-height:0;margin-top:4px}#receipt{min-height:21px}
+#number{font-size:28px;margin-bottom:5px}#answers{gap:5px}#answers span{min-width:57px;font-size:13px;padding:6px 9px}#codes{margin:7px 0 2px}
+#hint{margin-top:4px}.member:disabled{cursor:default}#slots .arrow{color:#cedcbe}#slots .sent{background:#204640;color:#bce3c9;border-color:#527b6c}
+#hands{display:grid;gap:5px;margin-top:9px}#hands>div{display:flex;justify-content:space-between;gap:7px;align-items:center;border-bottom:1px solid #cbc6b2;font-size:13px;padding:6px 0}#hands span{min-width:40px;text-align:center}
+#hands strong{font-weight:600;color:var(--pine)}#hands b{font-weight:600}
+#settings{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}#settings select{flex:1;padding:6px 8px;min-width:90px}#settings[hidden]{display:none}
+#pairBtns{margin:4px 0 0;display:flex;gap:14px}#pairBtns button{border:0;background:none;color:var(--pine);padding:0;min-height:29px;font-size:13px;text-decoration:underline;text-underline-offset:3px}#pairBtns[hidden]{display:none}#map{max-width:395px}
+@media(max-width:900px){#questions button{font-size:12px}#answers span{min-width:45px;padding:6px 5px}}
+@media(max-width:790px){#bar label{margin-left:0}.key{display:flex;flex-direction:column-reverse;align-items:stretch}#bar{gap:6px}#map{max-width:310px}.board,.panel{gap:10px}}
+@media(max-width:540px){#bar label{width:100%}#slots select{min-width:43px;font-size:15px;padding:4px}#slots{gap:6px}#map{max-width:286px}#question{font-size:19px}.member{min-height:42px}.board .row{gap:9px}.panel2{padding:10px}#hands>div{gap:2px;font-size:12px}#hands span{min-width:33px}#number{font-size:24px}.panel,#bar{gap:7px}#answers{gap:3px}}
+@media(max-width:365px){#questions button{font-size:11px}#bar button{font-size:13px}#hands>div{font-size:11px}#slots select{min-width:43px}.panel{padding:12px}}
+@media print{#map,#diagram{background-color:#143935}#bar,#pairBtns,#settings,.panel2,details{display:none}#proof{display:block}.board,.panel{padding:13px}.grid{grid-template-columns:1fr 1fr}#slots select{min-width:41px;min-height:30px;font-size:13px}#map{max-width:320px}#number{font-size:21px}#question{font-size:18px}#questions button{font-size:11px}.key{display:block}}
+#questions[hidden]{display:none}.member span{font-size:12px}@media(max-width:405px){.member span{font-size:10px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; / &nbsp; PYTHON &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+
+
+
+<main><section class="head"><div><small>Basket 100 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>Calling <i>order.</i></h1>
+<p>Pick the speakers before the first answer. You can change the question at every step. Try to separate five possible teams in four replies, then see how five works.</p></div>
+<canvas id="bloom" role="img" aria-label="The original bend in the simulated sunflower"></canvas></section>
+
+<div id="bar"><button id="short" aria-pressed="true">Try four slots</button><button id="long" aria-pressed="false">Use five slots</button><label><span class="cap">Public pool</span><select id="pick"></select></label></div>
+<section class="grid">
+<div class="board">
+ <div class="row"><small id="source">Choose the order</small><div id="slots"></div></div>
+ <div id="map" role="group" aria-label="Scheduled seats"><canvas id="diagram" aria-hidden="true"></canvas><div id="hub"><strong id="remain"></strong><small id="population">teams left</small></div></div>
+ <div id="record"><small>Known pool · eight x labels</small><div id="pool"></div><p class="minor" id="hint"></p></div>
+</div>
+<div class="panel">
+ <div id="verdict" aria-live="polite"><small id="cost"></small><h2 id="number"></h2><div id="codes"></div></div>
+ <div id="signal"><small id="turn"></small><p id="question"></p><div id="questions"></div>
+ <div id="pairBtns"><button id="preset">Ask about one label</button><button id="flip">Reverse yes and no</button></div>
+ <div id="answers"></div><div id="receipt" aria-live="polite"></div></div>
+ <div id="actions"><button class="main" id="send">Ask A</button><button id="clear">Start over</button></div>
+ <div class="footlinks"><a href="lean/CallingOrder.lean">Lean ↗</a><a href="rocq/CallingOrder.v">Rocq ↗</a><a href="CRAB-APPLES.html">🦀🍎 Crab Apples</a></div>
+</div></section>
+<section class="key"><div><small>One question costs one bit</small><h3 id="lesson"></h3><p id="explain"></p></div>
+<div class="panel2"><small id="labtitle">Possible seating histories</small><div id="hands"></div><p class="minor" id="case"></p><div id="settings"><select id="team" aria-label="Team to demonstrate"></select><select id="order" aria-label="Seating to demonstrate"></select></div></div>
+</section>
+<details id="proof" open><summary>How do I ask any yes-or-no question?</summary><p>Each person sees the three background labels plus one of ten possible pairs. Select the pairs that should answer yes. Those ten switches can express all 1,024 binary tests of one record. Once the first reply arrives, the speaking order locks. You can still change the test on every turn.</p>
+<p>The four-slot challenge follows the witnesses checked in Lean and Rocq. Replies are chosen to preserve ambiguity. At the end you can inspect two actual teams, either of which would have answered honestly throughout.</p></details>
+<details><summary>Why the fifth slot works</summary><p>Ask A about the first four candidate labels. A sees exactly two of the five, so the four answers determine the fifth by elimination. Ask B about the earlier of A’s two labels. Only the shared label can appear in both records.</p><p>The speakers are fixed in advance. The final wording depends on A’s answers. Timing and the cost of posing a question are outside this count.</p></details>
+<details><summary>What the first four slots cannot do</summary><p>Renaming the four seats reduces 256 schedules to 15 patterns. For each pattern, the checked tables force two distinct teams to agree on all four replies. A receiver with only those replies cannot identify both correctly. <a href="ARGUMENT.md">Follow the proof</a>.</p></details>
+</main><footer><span>Branchline Systems · Offline geometry lab</span><div><a href="README.md">Replay</a> · <a href="MAP.md">Proof map</a> · <a href="example.pdf">Print</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('bloom'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+const pink='#ffabcf',gold='#ffcf67',blue='#78d9ed',paper='#fffeee',ink='#112b36';
+const pivots=[[-189.5,154],[437,-539]];
+const rx=542304780/2918329,ry=-163709175/2918329,di=2918329,lv=534938164808790960;
+const weight=497/1396,peakAt=Math.sqrt(662236909040)/(Math.sqrt(662236909040)+Math.sqrt(661926281058));
+const norm=Math.hypot(74065550719,181074119525);
+
+const calc=r=>{
+ const w=1-weight*r,xa=641-w,ya=148+w,xb=396-w,yb=438+w;
+ const L=308*xa-379*ya,R=874*yb+1078*xb,N=xa*yb+ya*xb;
+ const c=[(xb*L+xa*R)/(2*N),(yb*L-ya*R)/(2*N)];
+ const sag=333987753288*497*weight*r*(1-r)/(2*N*norm);
+ return {r,w,c,sag,clearance:r*weight/2,angle:180-180*Math.atan2(N,xa*xb-ya*yb)/pi,
+   ends:[[-536,(L/2+536*ya)/xa],[212,(-R/2+212*yb)/xb]]};
+};
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c=paper,align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+function flower(r){
+ const [k,w,h]=setup(canvas,'transparent'),s=Math.min(w/3.34,h/2.72);
+ const pt=([x,y])=>[w/2+x*s/1000,h/2+y*s/1000];
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(s,s);petals(.3);disk(.3);
+ for(const [i,g] of [field.left,field.right].entries())for(const f of g)if(!field.removed[i].has(f[3]))floret(f,i);
+ outline(.3);ctx.fillStyle='rgba(7,26,32,.5)';ctx.fill();ctx.restore();
+ const m=calc(r),c=pt(m.c);
+ for(const [j,a] of m.ends.entries()){
+   const col=j?blue:gold;path(k,[pt(a),c],ink,3);path(k,[pt(a),c],col,1.5);
+   for(let id of j?[56,54,61]:[11,2,22,57])diskDot(k,pt(gaps[id]),Math.max(1.4,s*.023),col,ink,1.3)
+ }
+ diskDot(k,c,5,'#fff1',paper,1);diskDot(k,c,2.2,paper,ink);
+}
+
+
+const pools={"447":[43,46,58,170,298],"479":[75,78,90,202,330],"503":[99,102,114,226,354],"509":[105,108,120,232,360],"763":[120],"765":[120],"766":[120],"831":[43,46,58,298,554],"863":[75,78,90,330,586],"887":[99,102,114,354,610],"893":[105,108,120,360,616],"943":[298],"955":[297,298,312,424,808],"958":[298,300,312,424,808],"987":[344],"990":[344],"1003":[297,298,360,424,808],"1005":[360],"1006":[298,300,360,424,808],"1011":[368],"1014":[368],"1151":[43,46,58,106,1066],"1406":[120],"1529":[432],"1530":[306,312,368,432,1328],"1786":[688],"1914":[306,312,368,816,1328],"1966":[904],"1977":[432],"2010":[912],"2026":[928],"2033":[417,432,480,928,1440]};
+const seats='ABCD',numbers=m=>Array.from({length:11},(_,i)=>i+1).filter(j=>(m>>(j-1))&1),bit=i=>1<<(i-1),tag=m=>numbers(m).map(i=>'X'+i).join(' ');
+const sizeTeam=4,angle=i=>Math.PI*i/2-Math.PI/2;
+const perms=l=>l.length?l.flatMap(v=>perms(l.filter(x=>x!==v)).map(t=>[v,...t])):[[]];
+const orders=perms([0,1,2,3]),petalButtons=[];
+let seat=0,u=447,chosen=1,order=0,step=0;
+const isOn=i=>i===seat;
+function draw(){
+ if($('diagram').clientWidth<80 || $('diagram').clientHeight<80 || petalButtons.length!==4)return;
+ const [ctx,w,h]=setup($('diagram'),'transparent');ctx.clearRect(0,0,w,h);
+ const cx=w*.5,cy=h*.5;
+ for(let i=0;i<sizeTeam;i++){
+   const a=angle(i),x=Math.cos(a),y=Math.sin(a),on=isOn(i);
+   let dx=(cx-(w<340?40:50))*x,dy=(cy-33)*y;
+   const b=petalButtons[i];b.style.left=(50+100*dx/w)+'%';b.style.top=(50+100*dy/h)+'%';
+   let len=Math.hypot(dx,dy)+21,side=Math.min((len*.50),Math.min(w,h)*(sizeTeam===5?.176:.194));
+   ctx.save();ctx.translate(cx,cy);
+   ctx.rotate(Math.atan2(dy,dx));
+   const fill=ctx.createLinearGradient(0,0,len,0);
+   fill.addColorStop(0,on?'#a45a18':'#1d3c40');
+   fill.addColorStop(.46,on?'#ef9b26':'#20444a');
+   fill.addColorStop(1,on?'#ffcc64':'#153537');
+   ctx.fillStyle=fill;ctx.strokeStyle=on?'#ffcd75':'#8ab3ae';ctx.lineWidth=1.5;
+   if(!on)ctx.setLineDash([4,4]);
+   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.42,-side,len*.88,-side,len,0);ctx.bezierCurveTo(len*.88,side,len*.42,side,0,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.setLineDash([]);
+   if(on){
+    for(let j of [-.72,-.5,-.26,0,.26,.5,.72]){
+      ctx.strokeStyle='#ffefaa80';ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.42,side*j,len*.88,side*j,len,0);ctx.stroke()
+    }
+   }
+   ctx.restore()
+ }
+ const radius=Math.min(w*.173,h*.211);
+ diskDot(ctx,[cx,cy],radius,'#102e30','#95debf',1.5);
+ diskDot(ctx,[cx,cy],radius-4,'#0c2229','#53766d',.85);
+ for(let j=0;j<48;j++)diskDot(ctx,[cx+Math.cos(j*Math.PI/24)*(radius-7),cy+Math.sin(j*Math.PI/24)*(radius-7)],.78,'#b6d5a6');
+ if(canvas.clientWidth)flower(.55)
+}
+
+const data={"routes":[[0,0,0,[[31,[[1,[[1,0,29,0]]]]],[55,[[1,[[1,0,29,0]]]]],[59,[[1,[[1,0,29,0]]]]],[62,[[2,[[2,6,53,6]]]]],[185,[[1,[[1,0,29,0]]]]],[220,[[4,[[4,12,77,12]]]]]]],[0,0,1,[[31,[[7,[[3,24,49,24],[5,26,73,26],[6,50,75,50]]],[25,[[9,28,97,28],[17,0,55,0],[24,18,31,18]]],[14,[[6,50,75,50],[10,52,99,52],[12,76,101,76]]],[11,[[3,24,49,24],[9,28,97,28],[10,52,99,52]]],[13,[[5,26,73,26],[9,28,97,28],[12,76,101,76]]],[19,[[3,24,49,24],[17,0,55,0],[18,6,31,6]]],[21,[[5,26,73,26],[17,0,55,0],[20,12,31,12]]],[22,[[6,50,75,50],[18,6,31,6],[20,12,31,12]]],[26,[[10,52,99,52],[18,6,31,6],[24,18,31,18]]],[28,[[12,76,101,76],[20,12,31,12],[24,18,31,18]]]]],[55,[[7,[[3,24,49,24],[5,26,73,26],[6,50,75,50]]],[49,[[17,0,55,0],[33,2,79,2],[48,56,81,56]]],[22,[[6,50,75,50],[18,6,31,6],[20,12,31,12]]],[19,[[3,24,49,24],[17,0,55,0],[18,6,31,6]]],[21,[[5,26,73,26],[17,0,55,0],[20,12,31,12]]],[35,[[3,24,49,24],[33,2,79,2],[34,6,37,6]]],[37,[[5,26,73,26],[33,2,79,2],[36,12,37,12]]],[38,[[6,50,75,50],[34,6,37,6],[36,12,37,12]]],[50,[[18,6,31,6],[34,6,37,6],[48,56,81,56]]],[52,[[20,12,31,12],[36,12,37,12],[48,56,81,56]]]]],[59,[[11,[[3,24,49,24],[9,28,97,28],[10,52,99,52]]],[49,[[17,0,55,0],[33,2,79,2],[48,56,81,56]]],[26,[[10,52,99,52],[18,6,31,6],[24,18,31,18]]],[19,[[3,24,49,24],[17,0,55,0],[18,6,31,6]]],[25,[[9,28,97,28],[17,0,55,0],[24,18,31,18]]],[35,[[3,24,49,24],[33,2,79,2],[34,6,37,6]]],[41,[[9,28,97,28],[33,2,79,2],[40,18,37,18]]],[42,[[10,52,99,52],[34,6,37,6],[40,18,37,18]]],[50,[[18,6,31,6],[34,6,37,6],[48,56,81,56]]],[56,[[24,18,31,18],[40,18,37,18],[48,56,81,56]]]]],[62,[[14,[[6,50,75,50],[10,52,99,52],[12,76,101,76]]],[50,[[18,6,31,6],[34,6,37,6],[48,56,81,56]]],[28,[[12,76,101,76],[20,12,31,12],[24,18,31,18]]],[22,[[6,50,75,50],[18,6,31,6],[20,12,31,12]]],[26,[[10,52,99,52],[18,6,31,6],[24,18,31,18]]],[38,[[6,50,75,50],[34,6,37,6],[36,12,37,12]]],[42,[[10,52,99,52],[34,6,37,6],[40,18,37,18]]],[44,[[12,76,101,76],[36,12,37,12],[40,18,37,18]]],[52,[[20,12,31,12],[36,12,37,12],[48,56,81,56]]],[56,[[24,18,31,18],[40,18,37,18],[48,56,81,56]]]]],[185,[[25,[[9,28,97,28],[17,0,55,0],[24,18,31,18]]],[161,[[33,2,79,2],[129,0,61,0],[160,38,63,38]]],[56,[[24,18,31,18],[40,18,37,18],[48,56,81,56]]],[41,[[9,28,97,28],[33,2,79,2],[40,18,37,18]]],[49,[[17,0,55,0],[33,2,79,2],[48,56,81,56]]],[137,[[9,28,97,28],[129,0,61,0],[136,20,61,20]]],[145,[[17,0,55,0],[129,0,61,0],[144,32,87,32]]],[152,[[24,18,31,18],[136,20,61,20],[144,32,87,32]]],[168,[[40,18,37,18],[136,20,61,20],[160,38,63,38]]],[176,[[48,56,81,56],[144,32,87,32],[160,38,63,38]]]]],[220,[[28,[[12,76,101,76],[20,12,31,12],[24,18,31,18]]],[196,[[68,12,43,12],[132,14,61,14],[192,44,63,44]]],[88,[[24,18,31,18],[72,18,43,18],[80,58,105,58]]],[76,[[12,76,101,76],[68,12,43,12],[72,18,43,18]]],[84,[[20,12,31,12],[68,12,43,12],[80,58,105,58]]],[140,[[12,76,101,76],[132,14,61,14],[136,20,61,20]]],[148,[[20,12,31,12],[132,14,61,14],[144,32,87,32]]],[152,[[24,18,31,18],[136,20,61,20],[144,32,87,32]]],[200,[[72,18,43,18],[136,20,61,20],[192,44,63,44]]],[208,[[80,58,105,58],[144,32,87,32],[192,44,63,44]]]]]]],[0,1,0,[[31,[[20,[[3,30,55,30],[33,12,73,12],[34,14,73,14]]],[24,[[3,30,55,30],[65,18,97,18],[66,20,97,20]]],[13,[[33,12,73,12],[65,18,97,18],[96,26,72,96]]],[14,[[17,6,49,6],[33,12,73,12],[65,18,97,18],[112,48,72,96]]],[19,[[3,30,55,30],[17,6,49,6],[18,0,25,0]]]]],[55,[[20,[[3,30,55,30],[33,12,73,12],[34,14,73,14]]],[34,[[5,36,79,36],[17,6,49,6],[20,8,49,8]]],[7,[[17,6,49,6],[33,12,73,12],[48,24,48,72]]],[19,[[3,30,55,30],[17,6,49,6],[18,0,25,0]]],[37,[[5,36,79,36],[18,0,25,0],[20,2,25,2],[33,12,73,12],[34,0,27,0]]],[49,[[3,30,55,30],[5,36,79,36],[6,0,54,78]]]]],[59,[[24,[[3,30,55,30],[65,18,97,18],[66,20,97,20]]],[34,[[5,36,79,36],[17,6,49,6],[20,8,49,8]]],[40,[[5,36,79,36],[65,18,97,18],[68,22,97,22]]],[11,[[17,6,49,6],[65,18,97,18],[80,24,48,96]]],[49,[[3,30,55,30],[5,36,79,36],[6,0,54,78]]]]],[62,[[20,[[3,30,55,30],[33,12,73,12],[34,14,73,14]]],[24,[[3,30,55,30],[65,18,97,18],[66,20,97,20]]],[34,[[5,36,79,36],[17,6,49,6],[20,8,49,8]]],[40,[[5,36,79,36],[65,18,97,18],[68,22,97,22]]],[14,[[17,6,49,6],[33,12,73,12],[65,18,97,18],[112,48,72,96]]]]],[185,[[24,[[3,30,55,30],[65,18,97,18],[66,20,97,20]]],[40,[[5,36,79,36],[65,18,97,18],[68,22,97,22]]],[136,[[6,60,85,60],[66,20,97,20],[68,22,97,22]]],[176,[[3,30,55,30],[5,36,79,36],[6,60,85,60]]]]],[220,[[20,[[3,30,55,30],[33,12,73,12],[34,14,73,14]]],[24,[[3,30,55,30],[65,18,97,18],[66,20,97,20]]],[68,[[9,42,103,42],[33,12,73,12],[40,16,73,16]]],[136,[[6,60,85,60],[66,20,97,20],[68,22,97,22]]],[192,[[6,60,85,60],[20,62,85,62],[24,44,103,44],[34,60,87,60],[40,46,103,46]]]]]]],[0,1,1,[[31,[[3,[[16,24,49,24]]],[5,[[32,26,73,26]]],[6,[[128,50,75,50]]]]],[55,[[3,[[16,24,49,24]]],[5,[[32,26,73,26]]],[6,[[128,50,75,50]]]]],[59,[[3,[[16,24,49,24]]],[9,[[64,28,97,28]]],[10,[[256,52,99,52]]]]],[62,[[6,[[128,50,75,50]]],[10,[[256,52,99,52]]],[12,[[512,76,101,76]]]]],[185,[[9,[[64,28,97,28]]],[17,[[2,0,55,0]]],[24,[[1,18,31,18]]]]],[220,[[12,[[512,76,101,76]]],[20,[[1,12,31,12]]],[24,[[1,18,31,18]]]]]]],[0,1,2,[[31,[[20,[[3,12,30,54],[33,12,30,72],[34,14,32,14]]],[24,[[3,18,30,54],[65,18,30,96],[66,20,34,20]]],[13,[[33,12,26,72],[65,12,28,96],[96,73,97,73]]],[14,[[48,48,72,48],[80,49,96,49],[96,73,97,73]]],[19,[[3,0,30,54],[17,6,24,48],[18,0,24,48]]]]],[55,[[20,[[3,12,30,54],[33,12,30,72],[34,14,32,14]]],[34,[[5,6,36,78],[17,6,36,48],[20,8,38,8]]],[7,[[17,6,24,48],[33,6,26,72],[48,48,72,48]]],[19,[[3,0,30,54],[17,6,24,48],[18,0,24,48]]],[37,[[5,2,36,78],[18,14,38,14],[20,2,24,78],[33,12,26,72],[34,0,26,72]]],[49,[[3,0,30,54],[5,2,30,78],[6,54,78,54]]]]],[59,[[24,[[3,18,30,54],[65,18,30,96],[66,20,34,20]]],[34,[[5,6,36,78],[17,6,36,48],[20,8,38,8]]],[40,[[5,18,36,78],[18,20,38,20],[20,22,38,22],[65,18,36,96],[66,20,40,20]]],[11,[[17,6,24,48],[65,6,28,96],[80,49,96,49]]],[49,[[3,0,30,54],[5,2,30,78],[6,54,78,54]]]]],[62,[[20,[[3,12,30,54],[33,12,30,72],[34,14,32,14]]],[24,[[3,18,30,54],[65,18,30,96],[66,20,34,20]]],[34,[[5,6,36,78],[17,6,36,48],[20,8,38,8]]],[40,[[5,18,36,78],[18,20,38,20],[20,22,38,22],[65,18,36,96],[66,20,40,20]]],[14,[[48,48,72,48],[80,49,96,49],[96,73,97,73]]]]],[185,[[24,[[3,18,30,54],[65,18,30,96],[66,20,34,20]]],[40,[[5,18,36,78],[18,20,38,20],[20,22,38,22],[65,18,36,96],[66,20,40,20]]],[136,[[6,20,60,84],[17,18,62,18],[20,23,62,23],[33,19,86,19],[34,21,86,21]]],[176,[[3,36,60,36],[5,30,84,30],[6,54,78,54]]]]],[220,[[20,[[3,12,30,54],[33,12,30,72],[34,14,32,14]]],[24,[[3,18,30,54],[65,18,30,96],[66,20,34,20]]],[68,[[9,12,42,102],[18,14,44,14],[24,16,44,16],[33,12,42,72],[34,14,46,14]]],[136,[[6,20,60,84],[17,18,62,18],[20,23,62,23],[33,19,86,19],[34,21,86,21]]],[192,[[3,42,60,42],[5,43,84,43],[10,61,102,61],[20,45,84,45],[24,63,102,63]]]]]]],[1,0,0,[[29,[[3,[[16,30,55,30]]],[33,[[4,12,73,12]]],[34,[[1,0,27,0]]]]],[55,[[3,[[16,30,55,30]]],[17,[[2,6,49,6]]],[18,[[1,0,25,0]]]]],[58,[[5,[[32,36,79,36]]],[17,[[2,6,49,6]]],[20,[[2,8,49,8]]]]]]],[1,0,1,[[29,[[34,[[5,26,73,26],[17,0,55,0],[20,14,55,14]]],[66,[[9,28,97,28],[17,0,55,0],[24,20,55,20]]],[514,[[12,76,101,76],[20,14,55,14],[24,20,55,20]]],[608,[[5,26,73,26],[9,28,97,28],[12,76,101,76]]]]],[55,[[20,[[3,24,49,24],[33,2,79,2],[34,8,79,8]]],[34,[[5,26,73,26],[17,0,55,0],[20,14,55,14]]],[7,[[17,0,55,0],[33,2,79,2],[48,30,54,78]]],[19,[[3,24,49,24],[17,0,55,0],[18,6,31,6]]],[37,[[5,26,73,26],[18,6,31,6],[20,12,31,12],[33,2,79,2],[34,6,37,6]]],[49,[[3,24,49,24],[5,26,73,26],[6,6,48,72]]]]],[58,[[129,[[18,6,31,6],[34,6,37,6],[48,56,81,56]]],[257,[[10,52,99,52],[18,6,31,6],[24,18,31,18]]],[260,[[10,52,99,52],[34,8,79,8],[40,22,79,22]]],[7,[[18,6,31,6],[34,6,37,6],[48,30,54,78]]],[386,[[10,52,99,52],[34,50,81,50],[40,20,80,98]]]]]]],[1,0,2,[[29,[[34,[[5,0,26,72],[17,0,26,54],[20,14,32,14]]],[66,[[9,0,28,96],[17,0,28,54],[24,20,34,20]]],[192,[[12,75,97,75],[20,35,74,35],[24,57,96,57]]],[288,[[12,73,99,73],[20,59,72,59],[24,33,98,33]]],[386,[[12,75,99,75],[20,14,54,74],[24,20,54,98]]]]],[55,[[20,[[3,2,24,48],[33,2,24,78],[34,8,38,8]]],[34,[[5,0,26,72],[17,0,26,54],[20,14,32,14]]],[7,[[17,0,30,54],[33,0,36,78],[48,54,78,54]]],[19,[[3,0,24,48],[17,0,24,54],[18,6,30,48]]],[37,[[5,2,26,72],[18,8,32,8],[20,12,30,72],[33,2,26,78],[34,6,36,78]]],[49,[[3,6,24,48],[5,12,24,72],[6,48,72,48]]]]],[58,[[129,[[18,6,30,50],[34,6,80,6],[48,30,56,80]]],[257,[[10,6,52,98],[18,6,30,52],[24,18,58,18]]],[260,[[10,8,52,98],[34,53,78,53],[40,79,99,79]]],[514,[[24,55,101,55],[40,21,82,21],[48,54,83,54]]],[528,[[10,49,101,49],[34,48,83,48],[40,39,100,39]]],[7,[[18,6,30,54],[34,6,36,78],[48,54,78,54]]],[402,[[10,20,48,98],[34,38,48,80],[40,20,38,20]]]]]]],[1,1,0,[[29,[[35,[[3,30,55,30],[33,12,73,12],[34,0,27,0]]],[100,[[36,2,27,2],[68,2,29,2],[96,26,72,96]]],[193,[[65,18,97,18],[129,12,75,12],[192,34,57,34]]],[168,[[40,4,27,4],[136,16,75,16],[160,32,57,32]]],[146,[[18,0,25,0],[130,14,75,14],[144,24,56,74]]],[322,[[66,0,29,0],[258,20,99,20],[320,34,59,34]]],[388,[[132,2,56,74],[260,22,99,22],[384,56,74,98]]],[280,[[24,4,25,4],[264,4,58,98],[272,24,58,98]]],[416,[[160,32,57,32],[288,32,59,32],[384,56,74,98]]],[289,[[33,12,73,12],[257,18,99,18],[288,32,59,32]]],[131,[[3,30,55,30],[129,12,75,12],[130,14,75,14]]],[224,[[96,26,72,96],[160,32,57,32],[192,34,57,34]]]]],[55,[[7,[[3,30,55,30],[5,36,79,36],[6,0,54,78]]],[49,[[17,6,49,6],[33,12,73,12],[48,24,48,72]]],[146,[[18,0,25,0],[130,14,75,14],[144,38,81,38]]],[164,[[36,2,27,2],[132,8,51,8],[160,32,57,32]]],[22,[[6,0,54,78],[18,0,25,0],[20,2,25,2]]],[131,[[3,30,55,30],[129,6,51,6],[130,14,75,14]]],[133,[[5,36,79,36],[129,6,51,6],[132,8,51,8]]],[38,[[6,0,54,78],[34,0,27,0],[36,2,27,2]]],[21,[[5,36,79,36],[17,6,49,6],[20,2,25,2]]],[35,[[3,30,55,30],[33,12,73,12],[34,0,27,0]]]]],[58,[[7,[[3,30,55,30],[5,36,79,36],[6,8,54,78]]],[81,[[17,6,49,6],[65,18,97,18],[80,34,48,96]]],[146,[[18,20,38,48],[130,20,50,80],[144,38,81,38]]],[196,[[68,22,97,22],[132,8,51,8],[192,34,57,34]]],[276,[[20,8,49,8],[260,8,53,8],[272,38,48,98]]],[322,[[66,20,97,20],[258,20,99,20],[320,34,59,34]]],[385,[[129,6,51,6],[257,6,53,6],[384,50,80,98]]]]]]],[1,1,1,[[29,[[1,[[1,12,31,12]]]]],[55,[[1,[[1,6,37,6]]]]],[58,[[1,[[1,6,37,6]]]]]]],[1,1,2,[[29,[[35,[[3,0,30,54],[33,12,26,72],[34,14,32,14]]],[100,[[36,22,32,22],[68,22,34,22],[96,73,97,73]]],[193,[[65,12,28,96],[129,12,56,12],[192,29,74,29]]],[322,[[66,14,34,14],[258,0,54,98],[320,28,58,96]]],[388,[[132,2,56,2],[260,2,58,2],[384,75,99,75]]],[289,[[33,12,26,72],[257,12,58,12],[288,27,98,27]]],[224,[[96,73,97,73],[160,26,56,72],[192,29,74,29]]],[162,[[34,14,32,14],[130,0,54,74],[160,26,56,72]]],[67,[[3,0,30,54],[65,12,28,96],[66,14,34,14]]],[131,[[3,0,30,54],[129,12,56,12],[130,0,54,74]]]]],[55,[[7,[[3,0,30,54],[5,2,30,78],[6,54,78,54]]],[49,[[17,6,24,48],[33,6,26,72],[48,48,72,48]]],[146,[[18,14,38,14],[130,0,80,0],[144,24,74,24]]],[164,[[36,8,32,8],[132,2,56,2],[160,26,50,26]]],[21,[[5,2,30,78],[17,6,24,48],[20,8,38,8]]],[22,[[6,54,78,54],[18,14,38,14],[20,8,38,8]]],[35,[[3,0,30,54],[33,6,26,72],[34,14,32,14]]],[38,[[6,54,78,54],[34,14,32,14],[36,8,32,8]]],[50,[[18,14,38,14],[34,14,32,14],[48,48,72,48]]],[52,[[20,8,38,8],[36,8,32,8],[48,48,72,48]]]]],[58,[[7,[[3,6,30,54],[5,6,30,78],[6,54,78,54]]],[81,[[17,6,30,48],[65,6,30,96],[80,49,96,49]]],[146,[[18,20,38,20],[130,21,80,21],[144,38,48,80]]],[196,[[68,8,40,8],[132,23,56,23],[192,41,50,41]]],[276,[[20,8,38,8],[260,23,58,23],[272,39,98,39]]],[322,[[66,20,40,20],[258,20,52,98],[320,41,52,41]]],[385,[[129,18,56,18],[257,18,58,18],[384,81,99,81]]]]]]],[1,2,0,[[29,[[34,[[20,0,26,0],[132,0,54,72],[144,26,54,72]]],[66,[[36,0,29,0],[129,34,54,34],[160,35,54,35],[257,20,96,20],[260,21,96,21]]],[192,[[3,34,56,34],[513,34,75,97],[514,56,75,97]]],[288,[[3,32,58,32],[513,32,73,99],[514,58,73,99]]],[513,[[34,12,76,12],[66,18,100,18],[96,30,76,100]]],[514,[[65,20,100,20],[129,14,77,14],[192,54,77,100]]],[385,[[34,12,74,12],[66,18,98,18],[96,30,74,98]]]]],[55,[[20,[[34,2,24,2],[130,2,48,78],[160,24,48,78]]],[34,[[20,0,26,0],[132,0,54,72],[144,26,54,72]]],[136,[[6,4,56,80],[17,10,50,10],[20,11,50,11],[33,16,74,16],[34,17,74,17]]],[192,[[3,34,56,34],[5,40,80,40],[20,41,80,41],[34,35,56,35],[48,28,50,74]]],[19,[[36,0,24,0],[132,6,48,6],[160,30,54,30]]],[37,[[18,2,26,2],[130,12,72,12],[144,36,78,36]]],[56,[[18,4,26,4],[130,17,72,17],[144,26,48,72]]],[70,[[18,2,28,2],[130,2,54,78],[144,41,78,41]]]]],[58,[[129,[[6,6,56,80],[18,18,36,50],[20,6,50,6]]],[192,[[5,40,80,40],[257,34,57,34],[260,51,80,96]]],[257,[[18,18,36,52],[66,18,98,18],[80,31,52,98]]],[260,[[65,22,98,22],[129,8,53,8],[192,53,78,98]]],[514,[[65,20,100,20],[129,20,54,83],[192,54,83,100]]],[528,[[5,38,82,38],[257,38,49,101],[260,49,82,101]]],[70,[[129,34,54,34],[257,20,96,20],[384,54,78,96]]],[146,[[3,20,38,56],[5,38,80,38],[6,21,56,80]]]]]]],[1,2,1,[[29,[[288,[[66,58,98,58],[129,32,72,32],[192,27,72,27],[513,32,73,32],[514,58,99,58]]],[513,[[34,12,30,12],[66,12,31,12],[96,76,100,76]]],[514,[[96,76,100,76],[129,14,54,14],[192,77,100,77],[257,14,55,14],[288,76,101,76]]],[35,[[34,12,30,12],[130,12,54,72],[160,30,54,72]]],[259,[[65,14,31,98],[129,14,54,14],[192,59,98,59]]]]],[55,[[129,[[6,56,80,56],[18,12,36,12],[20,6,36,6]]],[7,[[18,12,36,12],[130,2,78,2],[144,36,54,78]]],[134,[[6,56,80,56],[130,2,78,2],[132,0,54,0]]],[19,[[18,12,36,12],[20,6,36,6],[34,12,30,12],[132,0,54,0],[160,24,48,24]]],[21,[[18,12,36,12],[130,2,78,2],[144,36,48,78]]],[146,[[3,14,38,56],[5,0,38,80],[6,56,80,56]]],[148,[[3,2,38,56],[5,8,38,80],[6,56,80,56]]]]],[58,[[129,[[6,56,80,56],[18,18,36,18],[20,6,36,6]]],[192,[[20,50,80,50],[260,51,80,51],[272,41,96,41]]],[257,[[18,18,36,18],[66,18,37,18],[80,52,98,52]]],[260,[[66,58,98,58],[130,23,78,23],[192,53,98,53]]],[69,[[18,18,36,18],[129,8,78,8],[130,23,78,23],[257,34,96,34],[272,41,96,41]]]]]]],[1,2,2,[[29,[[34,[[1,14,32,14]]],[66,[[1,14,34,14]]],[96,[[512,73,97,73]]]]],[55,[[6,[[128,54,78,54]]],[18,[[1,14,38,14]]],[20,[[1,8,38,8]]]]],[58,[[6,[[128,54,78,54]]],[18,[[1,20,38,20]]],[20,[[1,8,38,8]]]]]]],[1,2,3,[[29,[[34,[[68,21,33,21],[132,0,54,72],[192,27,54,72]]],[66,[[36,21,35,21],[260,0,55,96],[288,29,55,96]]],[129,[[36,19,30,74],[260,19,57,19],[288,30,57,74]]],[192,[[34,29,56,74],[257,34,57,96],[288,74,96,74],[513,34,75,34],[514,56,97,56]]],[97,[[384,72,96,72],[513,32,73,97],[514,12,73,97],[131,12,32,72],[259,12,32,96]]]]],[55,[[34,[[72,15,33,15],[136,1,54,72],[192,27,54,72]]],[129,[[6,6,56,80],[18,12,36,50],[20,6,36,50]]],[7,[[129,8,54,78],[144,36,54,78],[768,55,79,55],[273,8,36,55],[529,8,36,79]]],[49,[[129,32,48,72],[130,12,48,72],[768,49,73,49],[259,12,32,49],[515,12,32,73]]],[146,[[3,14,38,56],[5,0,38,80],[6,0,56,80]]],[164,[[3,2,32,56],[5,8,32,80],[6,2,56,80]]]]],[58,[[20,[[66,23,39,23],[130,23,48,78],[192,39,48,78]]],[68,[[129,8,34,78],[257,8,34,96],[384,78,96,78]]],[129,[[6,6,56,80],[18,18,36,50],[20,6,36,50]]],[192,[[20,41,50,80],[260,80,96,80],[272,41,50,96]]],[81,[[257,34,49,96],[258,18,49,96],[640,48,97,48],[131,18,34,48],[515,18,34,97]]]]]]]],"openings":[[[31,31,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[496,55,[1,2,3,4,0],[4,5,6,0,7,8,1,9,2,3]],[611,185,[0,1,3,4,2],[0,2,3,1,5,6,4,9,7,8]],[908,55,[3,4,0,2,1],[9,2,7,5,3,8,6,1,0,4]],[899,185,[0,2,3,4,1],[1,2,3,0,7,8,4,9,5,6]],[572,185,[1,3,0,4,2],[5,0,6,4,2,9,7,3,1,8]],[234,220,[0,1,3,2,4],[0,2,1,3,5,4,6,7,9,8]],[341,185,[0,1,2,4,3],[0,1,3,2,4,6,5,8,7,9]],[346,55,[2,4,0,1,3],[8,1,4,7,3,6,9,0,2,5]],[181,55,[1,3,0,2,4],[5,0,4,6,2,7,9,1,3,8]],[713,185,[3,4,0,1,2],[9,2,5,7,3,6,8,0,1,4]],[806,62,[3,2,0,4,1],[7,2,9,5,1,8,4,3,0,6]],[598,220,[0,1,4,3,2],[0,3,2,1,6,5,4,9,8,7]],[333,59,[0,4,1,2,3],[3,0,1,2,6,8,9,4,5,7]],[313,62,[1,4,0,2,3],[6,0,4,5,3,8,9,1,2,7]],[186,185,[0,2,1,3,4],[1,0,2,3,4,7,8,5,6,9]],[167,55,[0,3,1,2,4],[2,0,1,3,5,7,9,4,6,8]],[740,31,[3,1,4,0,2],[5,9,2,7,6,0,4,3,8,1]],[220,220,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[211,59,[1,2,0,3,4],[4,0,5,6,1,7,8,2,3,9]],[406,31,[2,0,3,1,4],[1,7,4,8,2,0,3,5,9,6]],[872,31,[4,1,3,0,2],[6,9,3,8,5,0,4,2,7,1]],[109,55,[0,1,3,4,2],[0,2,3,1,5,6,4,9,7,8]],[358,220,[0,1,4,2,3],[0,3,1,2,6,4,5,8,9,7]],[395,59,[0,2,4,3,1],[1,3,2,0,8,7,4,9,6,5]],[555,62,[0,3,1,4,2],[2,0,3,1,5,9,7,6,4,8]],[654,55,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[307,59,[1,2,0,4,3],[4,0,6,5,1,8,7,3,2,9]],[481,62,[1,2,3,4,0],[4,5,6,0,7,8,1,9,2,3]],[913,185,[1,2,3,4,0],[4,5,6,0,7,8,1,9,2,3]],[625,31,[1,3,4,0,2],[5,6,0,4,9,2,7,3,8,1]],[794,59,[2,4,0,3,1],[8,1,7,4,3,9,6,2,0,5]],[962,59,[2,4,3,1,0],[8,7,4,1,9,6,3,5,2,0]],[428,62,[3,4,0,2,1],[9,2,7,5,3,8,6,1,0,4]],[805,185,[4,3,0,1,2],[9,3,6,8,2,5,7,0,1,4]],[587,59,[0,4,1,3,2],[3,0,2,1,6,9,8,5,4,7]],[775,62,[0,4,2,3,1],[3,1,2,0,8,9,6,7,4,5]],[118,62,[1,0,2,3,4],[0,4,5,6,1,2,3,7,8,9]],[199,185,[1,0,2,3,4],[0,4,5,6,1,2,3,7,8,9]],[541,185,[1,0,3,4,2],[0,5,6,4,2,3,1,9,7,8]],[626,185,[2,1,3,4,0],[4,7,8,1,5,6,0,9,2,3]],[944,55,[2,3,1,4,0],[7,4,8,1,5,9,2,6,0,3]],[681,62,[3,0,1,4,2],[2,5,9,7,0,3,1,6,4,8]],[659,185,[3,2,0,1,4],[7,2,5,9,1,4,8,0,3,6]],[852,185,[3,4,1,2,0],[9,5,7,2,6,8,3,4,0,1]],[728,62,[4,2,1,3,0],[8,6,9,3,4,7,1,5,0,2]],[316,220,[0,1,2,4,3],[0,1,3,2,4,6,5,8,7,9]],[107,59,[0,1,4,3,2],[0,3,2,1,6,5,4,9,8,7]],[334,59,[0,4,2,1,3],[3,1,0,2,8,6,9,4,7,5]],[345,55,[1,4,0,2,3],[6,0,4,5,3,8,9,1,2,7]],[709,62,[3,1,0,4,2],[5,2,9,7,0,6,4,3,1,8]],[566,62,[3,2,0,1,4],[7,2,5,9,1,4,8,0,3,6]],[185,185,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[47,31,[0,1,3,2,4],[0,2,1,3,5,4,6,7,9,8]],[157,62,[0,2,1,3,4],[1,0,2,3,4,7,8,5,6,9]],[614,185,[0,3,1,4,2],[2,0,3,1,5,9,7,6,4,8]],[339,55,[1,2,0,4,3],[4,0,6,5,1,8,7,3,2,9]],[930,59,[2,3,4,1,0],[7,8,4,1,9,5,2,6,3,0]],[55,55,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[59,59,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[62,62,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[91,55,[0,1,2,4,3],[0,1,3,2,4,6,5,8,7,9]],[87,59,[0,1,2,4,3],[0,1,3,2,4,6,5,8,7,9]],[94,62,[0,1,2,4,3],[0,1,3,2,4,6,5,8,7,9]],[103,59,[0,1,3,4,2],[0,2,3,1,5,6,4,9,7,8]],[570,220,[0,1,3,4,2],[0,2,3,1,5,6,4,9,7,8]],[155,59,[0,2,1,3,4],[1,0,2,3,4,7,8,5,6,9]],[279,59,[0,2,1,4,3],[1,0,3,2,4,8,7,6,5,9]],[285,62,[0,2,1,4,3],[1,0,3,2,4,8,7,6,5,9]],[143,31,[0,2,3,1,4],[1,2,0,3,7,4,8,5,9,6]],[158,59,[0,2,3,1,4],[1,2,0,3,7,4,8,5,9,6]],[391,59,[0,2,3,4,1],[1,2,3,0,7,8,4,9,5,6]],[271,31,[0,2,4,1,3],[1,3,0,2,8,4,7,6,9,5]],[286,59,[0,2,4,1,3],[1,3,0,2,8,4,7,6,9,5]],[173,59,[0,3,1,2,4],[2,0,1,3,5,7,9,4,6,8]],[188,185,[0,3,1,2,4],[2,0,1,3,5,7,9,4,6,8]],[557,55,[0,3,1,4,2],[2,0,3,1,5,9,7,6,4,8]],[551,59,[0,3,1,4,2],[2,0,3,1,5,9,7,6,4,8]],[174,59,[0,3,2,1,4],[2,1,0,3,7,5,9,4,8,6]],[647,59,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[651,62,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[901,185,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[558,59,[0,3,4,1,2],[2,3,0,1,9,5,7,6,8,4]],[653,59,[0,3,4,2,1],[2,3,1,0,9,7,5,8,6,4]],[331,55,[0,4,1,2,3],[3,0,1,2,6,8,9,4,5,7]],[327,62,[0,4,1,2,3],[3,0,1,2,6,8,9,4,5,7]],[348,185,[0,4,1,2,3],[3,0,1,2,6,8,9,4,5,7]],[589,55,[0,4,1,3,2],[3,0,2,1,6,9,8,5,4,7]],[583,62,[0,4,1,3,2],[3,0,2,1,6,9,8,5,4,7]],[618,185,[0,4,1,3,2],[3,0,2,1,6,9,8,5,4,7]],[782,55,[0,4,2,3,1],[3,1,2,0,8,9,6,7,4,5]],[779,59,[0,4,2,3,1],[3,1,2,0,8,9,6,7,4,5]],[590,59,[0,4,3,1,2],[3,2,0,1,9,6,8,5,7,4]],[781,59,[0,4,3,2,1],[3,2,1,0,9,8,6,7,5,4]],[299,185,[1,0,2,4,3],[0,4,6,5,1,3,2,8,7,9]],[117,31,[1,0,3,2,4],[0,5,4,6,2,1,3,7,9,8]],[121,31,[1,0,4,2,3],[0,6,4,5,3,1,2,8,9,7]],[179,55,[1,2,0,3,4],[4,0,5,6,1,7,8,2,3,9]],[227,62,[1,2,0,3,4],[4,0,5,6,1,7,8,2,3,9]],[214,185,[1,2,0,3,4],[4,0,5,6,1,7,8,2,3,9]],[355,62,[1,2,0,4,3],[4,0,6,5,1,8,7,3,2,9]],[213,62,[1,3,0,2,4],[5,0,4,6,2,7,9,1,3,8]],[230,185,[1,3,0,2,4],[5,0,4,6,2,7,9,1,3,8]],[613,55,[1,3,0,4,2],[5,0,6,4,2,9,7,3,1,8]],[565,59,[1,3,0,4,2],[5,0,6,4,2,9,7,3,1,8]],[597,62,[1,3,0,4,2],[5,0,6,4,2,9,7,3,1,8]],[721,62,[1,3,2,4,0],[5,4,6,0,7,9,2,8,1,3]],[361,59,[1,4,0,2,3],[6,0,4,5,3,8,9,1,2,7]],[362,185,[1,4,0,2,3],[6,0,4,5,3,8,9,1,2,7]],[601,59,[1,4,0,3,2],[6,0,5,4,3,9,8,2,1,7]],[569,62,[1,4,0,3,2],[6,0,5,4,3,9,8,2,1,7]],[604,185,[1,4,0,3,2],[6,0,5,4,3,9,8,2,1,7]],[817,62,[1,4,2,3,0],[6,4,5,0,8,9,3,7,1,2]],[403,31,[2,0,1,3,4],[1,4,7,8,0,2,3,5,6,9]],[203,185,[2,0,1,4,3],[1,4,8,7,0,3,2,6,5,9]],[309,185,[2,1,0,3,4],[4,1,7,8,0,5,6,2,3,9]],[182,55,[2,3,0,1,4],[7,1,4,8,2,5,9,0,3,6]],[421,185,[2,3,0,1,4],[7,1,4,8,2,5,9,0,3,6]],[790,62,[2,3,0,4,1],[7,1,8,4,2,9,5,3,0,6]],[818,62,[2,3,1,4,0],[7,4,8,1,5,9,2,6,0,3]],[666,62,[2,4,0,3,1],[8,1,7,4,3,9,6,2,0,5]],[722,62,[2,4,1,3,0],[8,4,7,1,6,9,3,5,0,2]],[535,185,[3,0,1,2,4],[2,5,7,9,0,1,3,4,6,8]],[563,185,[3,1,0,2,4],[5,2,7,9,0,4,6,1,3,8]],[236,62,[3,4,0,1,2],[9,2,5,7,3,6,8,0,1,4]],[484,62,[3,4,1,2,0],[9,5,7,2,6,8,3,4,0,1]]],[[29,29,[0,1,2,3,4],[0,1,2,3,4,5,6,7,8,9]],[102,58,[0,1,3,4,2],[0,2,3,1,5,6,4,9,7,8]],[643,58,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[424,58,[3,4,2,0,1],[9,7,2,5,8,3,6,1,4,0]],[788,58,[2,3,4,0,1],[7,8,1,4,9,2,5,3,6,0]],[833,29,[4,1,0,2,3],[6,3,8,9,0,4,5,1,2,7]],[210,29,[2,1,4,0,3],[4,8,1,7,6,0,5,3,9,2]],[568,58,[1,4,3,0,2],[6,5,0,4,9,3,8,2,7,1]],[291,58,[1,2,0,4,3],[4,0,6,5,1,8,7,3,2,9]],[228,29,[3,1,4,0,2],[5,9,2,7,6,0,4,3,8,1]],[586,29,[4,0,2,1,3],[3,8,6,9,1,0,2,4,7,5]],[141,29,[0,3,2,1,4],[2,1,0,3,7,5,9,4,8,6]],[209,29,[1,2,3,0,4],[4,5,0,6,7,1,8,2,9,3]],[278,29,[2,0,3,1,4],[1,7,4,8,2,0,3,5,9,6]],[561,29,[1,3,4,0,2],[5,6,0,4,9,2,7,3,8,1]],[658,29,[2,3,4,0,1],[7,8,1,4,9,2,5,3,6,0]],[57,29,[1,0,4,2,3],[0,6,4,5,3,1,2,8,9,7]],[456,29,[4,2,3,0,1],[8,9,3,6,7,1,4,2,5,0]],[645,29,[3,0,1,2,4],[2,5,7,9,0,1,3,4,6,8]],[263,29,[0,2,4,1,3],[1,3,0,2,8,4,7,6,9,5]],[554,58,[0,3,4,1,2],[2,3,0,1,9,5,7,6,8,4]],[804,29,[3,4,2,0,1],[9,7,2,5,8,3,6,1,4,0]],[116,29,[1,3,0,2,4],[5,0,4,6,2,7,9,1,3,8]],[408,29,[2,4,0,1,3],[8,1,4,7,3,6,9,0,2,5]],[30,29,[0,2,1,3,4],[1,0,2,3,4,7,8,5,6,9]],[151,55,[0,2,1,3,4],[1,0,2,3,4,7,8,5,6,9]],[654,55,[0,3,2,4,1],[2,1,3,0,7,9,5,8,4,6]],[331,55,[0,4,1,2,3],[3,0,1,2,6,8,9,4,5,7]],[589,55,[0,4,1,3,2],[3,0,2,1,6,9,8,5,4,7]],[496,55,[1,2,3,4,0],[4,5,6,0,7,8,1,9,2,3]],[600,29,[4,1,2,0,3],[6,8,3,9,4,0,5,1,7,2]],[43,29,[0,1,3,2,4],[0,2,1,3,5,4,6,7,9,8]],[71,29,[0,1,4,2,3],[0,3,1,2,6,4,5,8,9,7]],[99,29,[1,0,2,3,4],[0,4,5,6,1,2,3,7,8,9]],[179,55,[1,2,0,3,4],[4,0,5,6,1,7,8,2,3,9]],[339,55,[1,2,0,4,3],[4,0,6,5,1,8,7,3,2,9]],[345,55,[1,4,0,2,3],[6,0,4,5,3,8,9,1,2,7]],[387,29,[2,0,1,3,4],[1,4,7,8,0,2,3,5,6,9]]]],"scenes":[[0,0,1,2,3],[0,0,1,3,2],[0,0,2,1,3],[0,0,2,3,1],[0,0,3,1,2],[0,0,3,2,1],[0,1,0,2,3],[0,1,0,3,2],[0,1,2,0,3],[0,1,2,3,0],[0,1,3,0,2],[0,1,3,2,0],[0,2,0,1,3],[0,2,0,3,1],[0,2,1,0,3],[0,2,1,3,0],[0,2,3,0,1],[0,2,3,1,0],[0,3,0,1,2],[0,3,0,2,1],[0,3,1,0,2],[0,3,1,2,0],[0,3,2,0,1],[0,3,2,1,0],[1,0,4,5,6],[1,0,4,6,5],[1,0,5,4,6],[1,0,5,6,4],[1,0,6,4,5],[1,0,6,5,4],[1,4,0,5,6],[1,4,0,6,5],[1,4,5,0,6],[1,4,5,6,0],[1,4,6,0,5],[1,4,6,5,0],[1,5,0,4,6],[1,5,0,6,4],[1,5,4,0,6],[1,5,4,6,0],[1,5,6,0,4],[1,5,6,4,0],[1,6,0,4,5],[1,6,0,5,4],[1,6,4,0,5],[1,6,4,5,0],[1,6,5,0,4],[1,6,5,4,0],[2,1,4,7,8],[2,1,4,8,7],[2,1,7,4,8],[2,1,7,8,4],[2,1,8,4,7],[2,1,8,7,4],[2,4,1,7,8],[2,4,1,8,7],[2,4,7,1,8],[2,4,7,8,1],[2,4,8,1,7],[2,4,8,7,1],[2,7,1,4,8],[2,7,1,8,4],[2,7,4,1,8],[2,7,4,8,1],[2,7,8,1,4],[2,7,8,4,1],[2,8,1,4,7],[2,8,1,7,4],[2,8,4,1,7],[2,8,4,7,1],[2,8,7,1,4],[2,8,7,4,1],[3,2,5,7,9],[3,2,5,9,7],[3,2,7,5,9],[3,2,7,9,5],[3,2,9,5,7],[3,2,9,7,5],[3,5,2,7,9],[3,5,2,9,7],[3,5,7,2,9],[3,5,7,9,2],[3,5,9,2,7],[3,5,9,7,2],[3,7,2,5,9],[3,7,2,9,5],[3,7,5,2,9],[3,7,5,9,2],[3,7,9,2,5],[3,7,9,5,2],[3,9,2,5,7],[3,9,2,7,5],[3,9,5,2,7],[3,9,5,7,2],[3,9,7,2,5],[3,9,7,5,2],[4,3,6,8,9],[4,3,6,9,8],[4,3,8,6,9],[4,3,8,9,6],[4,3,9,6,8],[4,3,9,8,6],[4,6,3,8,9],[4,6,3,9,8],[4,6,8,3,9],[4,6,8,9,3],[4,6,9,3,8],[4,6,9,8,3],[4,8,3,6,9],[4,8,3,9,6],[4,8,6,3,9],[4,8,6,9,3],[4,8,9,3,6],[4,8,9,6,3],[4,9,3,6,8],[4,9,3,8,6],[4,9,6,3,8],[4,9,6,8,3],[4,9,8,3,6],[4,9,8,6,3]]},edges=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
+function labelInfo(v){
+ const cs=pools[v],base=cs.reduce((a,b)=>a&b),ids=cs.map(c=>numbers(c^base)[0]);
+ const label=e=>edges[e].map(k=>'X'+ids[k]).join(' ');
+ const worlds=cs.flatMap((c,j)=>{
+   const rs=numbers(v^c).map(n=>c|bit(n));
+   return orders.map((perm,k)=>{
+     const rows=perm.map(n=>rs[n]);
+     const cards=rows.map(y=>edges.findIndex(([a,b])=>(y&cs[a])===cs[a]&&(y&cs[b])===cs[b]));
+     return {j,k,c,rows,cards}
+   });
+ });
+ return {cs,base,ids,label,worlds}
+}
+const mono=(m,q)=>!(m&q)||(m&q)===m;
+function schedule(s){
+ const rename=[...new Set([...s,0,1,2,3])];
+ const [a,b,c,d]=s.map(i=>rename.indexOf(i));
+ const [,,,walls]=data.routes.find(([j,k,l])=>b===j&&c===k&&d===l);
+ return {walls,openings:data.openings[b],d};
+}
+function answer4(s,qs){
+ const {walls,openings,d}=schedule(s),[m,a,,e]=openings.find(([z])=>mono(z,qs[0]));
+ if(qs.length===1)return Number(!!(m&qs[0]));
+ const norm=q=>e.reduce((v,i,j)=>v|((q>>i&1)<<j),0);
+ const qb=norm(qs[1]),[b,forks]=walls.find(([mask])=>mask===a)[1].find(([z])=>mono(z,qb));
+ if(qs.length===2)return Number(!!(b&qb));
+ const qc=norm(qs[2]),[c,x,y,z]=forks.find(([t])=>mono(t,qc));
+ if(qs.length===3)return Number(!!(c&qc));
+ const qd=norm(qs[3]),votes=[x,y,z].map(i=>qd>>data.scenes[i][d+1]&1);
+ return Number(votes[0]+votes[1]+votes[2]>=2)
+}
+// The atlas either forces distinct targets with identical fourth input,
+// or three different targets of which at least two give the same bit.
+function has(i){return edges.reduce((a,r,j)=>r.includes(i)?a|1<<j:a,0)}
+function nextLabel(bits){return bits.length<4?bits.length:bits.indexOf(1)}
+function transcript5(d,w){
+ if(d.cs.length===1)return [w.c,'-','-'];
+ const bits=[];
+ for(let i of [0,0,0,0,1])bits.push((has(nextLabel(bits))>>w.cards[i])&1);
+ const pair=[0,1,2,3].filter(i=>bits[i]);if(pair.length===1)pair.push(4);
+ return [d.cs[pair[1-bits[4]]],bits.join(''),'AAAAB']
+}
+const stroke=(s,qs,bits,w)=>bits.every((b,t)=>(qs[t]>>w.cards[s[t]]&1)===b);
+let route=[0,1,2,3],five=false,info=labelInfo(u),queries=[],answers=[],query=has(0);
+function showCases(remaining,finished){
+ const first=remaining[0],second=remaining.find(w=>w.j!==first.j);
+ const root=$('hands');root.replaceChildren();
+ $('labtitle').textContent=five?'Five-slot demonstration':finished?'Two teams, same replies':'What a local test sees';
+ if(!five&&!finished){
+   $('case').textContent='A person sees exactly one pair. Choose any combination of pairs to answer Yes. Everyone else answers No. The other three labels are the same for every row.';
+ }else{
+   const cases=five?(finished?[info.worlds[chosen*24+order]]:[]):[first,second];
+   if(cases.length){
+     root.innerHTML='<div><b>Team</b><span>A</span><span>B</span><span>C</span><span>D</span></div>'+cases.map(w=>'<div><strong>X'+info.ids[w.j]+'</strong>'+w.cards.map(x=>'<span>'+info.label(x)+'</span>').join('')+'</div>').join('')
+   }
+   $('case').textContent=five?'The experiment chooses the hidden team and seating here. Only the replies reach the decoder.':'The same transcript fits both rows of this table. Bold X marks the shared label. Each cell shows the pair at that seat.';
+ }
+ $('settings').hidden=!five
+}
+function refresh(){
+ const s=five?[0,0,0,0,1]:route;
+ step=answers.length;const finished=step===s.length;
+ seat=finished?-1:s[step];
+ const remaining=info.worlds.filter(w=>stroke(s,queries,answers,w));
+ const alive=new Set(remaining.map(w=>w.j));
+ $('source').textContent=five?'Fixed order':step?'Order locked':'Pick the order';
+ $('slots').replaceChildren();
+ s.forEach((x,i)=>{
+   const sel=document.createElement('select');sel.setAttribute('aria-label','Slot '+(i+1));
+   for(let j=0;j<4;j++)sel.add(new Option(seats[j],j));
+   sel.value=x;sel.disabled=step>0||five;sel.className=i===step?'current':i<step?'sent':'';
+   sel.onchange=()=>{route[i]=+sel.value;refresh()};$('slots').append(sel);
+ });
+ for(let id of ['short','long'])$(id).setAttribute('aria-pressed',String((id==='long')===five));
+ $('pick').value=u;$('team').value=chosen;$('order').value=order;
+ $('pool').textContent=tag(u);
+ $('hint').textContent='Each observer sees '+tag(info.base)+' and one pair from the five candidates.';
+ $('remain').textContent=alive.size;$('population').textContent=alive.size===1?'team left':'teams left';
+ $('cost').textContent='Pool '+u+'  ·  '+step+' of '+s.length+' replies';
+ $('number').textContent=finished?(five?'Quartet identified.':'Two teams still fit.'):(alive.size===1?'One team fits.':alive.size+' teams still fit.');
+ if(finished&&!five&&alive.size!==2)$('number').textContent=alive.size+' teams still fit.';
+ $('verdict').classList.toggle('solved',alive.size===1);
+ $('codes').innerHTML=info.ids.map((i,j)=>'<span class="'+(alive.has(j)?'in':'out')+'">X'+i+'</span>').join('');
+ $('turn').textContent=finished?(five?'Shared readings':'Same four replies'):'Ask '+seats[seat];
+ $('question').textContent=finished?(five?tag(remaining[0].c):'Compare two possible teams below.'):five?
+  'Did you see X'+info.ids[nextLabel(answers)]+'?':'Which pairs should answer yes?';
+ $('questions').hidden=five||finished;$('pairBtns').hidden=five||finished;
+ Array.from($('questions').children).forEach((b,i)=>{
+   const on=!!(query>>i&1);
+   b.innerHTML=info.label(i)+'<small>'+(on?'Yes':'No')+'</small>';b.setAttribute('aria-pressed',String(on));
+ });
+ $('answers').innerHTML=s.map((name,i)=>i<step?'<span class="'+(answers[i]?'':'no')+'">'+seats[name]+(answers[i]?' · Yes':' · No')+'</span>':'<span class="blank">'+seats[name]+' · ?</span>').join('');
+ $('receipt').textContent=remaining.length+' seatings match.'+(finished&&!five?' The order cannot guarantee a unique team.':step===4&&five?' B can settle the remaining choice.':'');
+ $('clear').disabled=!step;$('send').disabled=finished;
+ $('send').textContent=finished?'Complete':five?'Ask '+seats[seat]:step?'Ask '+seats[seat]:'Lock order & ask '+seats[seat];
+ petalButtons.forEach((b,i)=>{
+   b.disabled=i!==seat;b.setAttribute('aria-pressed',String(i===seat));
+   const places=s.flatMap((v,k)=>v===i?[k+1]:[]);
+   b.innerHTML='<b>'+seats[i]+'</b><span>'+(places.length?places.join('·'):'Silent')+'</span>'
+ });
+ $('lesson').textContent=five?'Two people, five replies.':'The order costs one reply.';
+ $('explain').textContent=five?'Four answers from A identify a pair. A sees exactly two candidate labels, so a missing second label must be the fifth one. Ask B about the first member of the pair. Only the common label appears in both records.':'With five possible teams, an informed sender needs three bits. An interviewer who can choose the next speaker needs four. Committing to the speakers first raises the minimum to five.';
+ showCases(remaining,finished);draw()
+}
+function reset(){queries=[];answers=[];query=has(0);refresh()}
+function advance(){
+ const s=five?[0,0,0,0,1]:route,q=five?has(nextLabel(answers)):query;
+ queries.push(q);
+ answers.push(five?(q>>info.worlds[chosen*24+order].cards[s[step]]&1):answer4(s,queries));
+ query=has(queries.length%5);refresh()
+}
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.className='member';b.onclick=advance;$('map').append(b);petalButtons.push(b)
+}
+for(let i=0;i<10;i++){
+ const b=document.createElement('button');b.onclick=()=>{query^=1<<i;refresh()};$('questions').append(b)
+}
+function pickPool(v){
+ u=v;info=labelInfo(v);$('team').replaceChildren(...info.ids.map((j,i)=>new Option('Team X'+j,i)));reset()
+}
+for(let v of Object.keys(pools))if(pools[v].length===5)$('pick').add(new Option('Pool '+v,v));
+for(let i=0;i<24;i++)$('order').add(new Option('Seating '+(i+1),i));
+$('pick').onchange=()=>pickPool(+$('pick').value);
+$('team').onchange=()=>{chosen=+$('team').value;reset()};
+$('order').onchange=()=>{order=+$('order').value;reset()};
+$('preset').onclick=()=>{query=has(step);refresh()};$('flip').onclick=()=>{query^=1023;refresh()};
+$('short').onclick=()=>{five=false;reset()};$('long').onclick=()=>{five=true;reset()};
+$('send').onclick=advance;$('clear').onclick=reset;
+window.addEventListener('resize',draw);pickPool(447)
+</script></body></html>

@@ -1,0 +1,367 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twelfth place · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:820px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(322px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+.paper{position:relative;aspect-ratio:1.45;min-width:0;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse,#294844 0%,#0b2229 95%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{line-height:1.2;font-weight:600}.switch{display:flex;gap:5px;flex-wrap:wrap}.switch button{flex:1;min-width:0}.board button{background:#193942;border-color:#3d5f64;color:#edf3f2}.board button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}.board button:hover{border-color:var(--gold)}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#e2ede4}.legend b{border-radius:50%;border:2px solid var(--ice);width:11px;height:11px}.legend .cross{background:var(--gold);border-color:var(--gold)}.legend .straight{width:20px;height:2px;border:none;background:#f6fff3;border-radius:0}
+.panel{gap:14px;justify-content:flex-start}.panel h2{font-size:28px;margin-top:4px}.muted{font-size:14px;color:#47606b}.compare{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}.figure strong{font:400 37px/1 var(--serif);display:block;color:#225240}.figure small{font-size:10px;letter-spacing:.065em}
+.imp{text-align:left;border-left:3px solid #c0842a;padding-left:12px}.imp p{margin-top:5px;font-size:15px}
+.range{display:flex;flex-direction:column;gap:4px}input[type=range]{width:100%;cursor:pointer;margin:4px 0;accent-color:var(--pine);min-height:21px}
+label,output{font-size:14px;font-weight:600}output{font-variant-numeric:tabular-nums;color:#225743}.tape{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.tape button{font-size:13px;padding:9px;flex:1}
+button:disabled{opacity:.5;cursor:default}
+.sub{border:1px solid var(--line);background:#fffdf8;margin:15px 0;padding:20px 24px;border-radius:14px}.sub h2{font-size:26px}.sub p{margin-top:9px;max-width:900px}.tip{font-size:14px;color:#4c5c61}.reset{min-width:126px}
+details summary{font-size:16px;color:var(--pine);padding:9px 0}details+details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}code{font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.read{display:flex;flex-direction:column;gap:14px}footer{font-size:14px;margin:18px auto 30px}.links{display:flex;flex-wrap:wrap;gap:14px}hr{width:100%;border:none;border-top:1px solid var(--line);margin:0}
+[hidden]{display:none!important}.print{display:none}.mode{color:#a54e29}.rule{border-top:1px solid #33525c;padding-top:11px;color:#cadace;font-size:14px}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.board,.panel{padding:16px}.switch button{padding:8px;font-size:13px}.paper{aspect-ratio:1.18}.legend span{font-size:12px}.head p{font-size:16px}}
+@media(max-width:795px){.grid{display:block}.board{gap:12px}.panel{padding:18px}.paper{aspect-ratio:1.47}.mast small{display:none}.mast{min-height:51px}.head{padding:15px 0}.head h1{font-size:44px}.head p{font-size:15px}.range{gap:1px}.sub{padding:16px}}
+@media(max-width:460px){.board,.panel{padding:13px}.paper{aspect-ratio:1.27}.legend{gap:8px}.legend span{font-size:11px}.figure small{font-size:10px}.figure strong{font-size:34px}.switch button{padding:7px 6px}.head h1{font-size:39px}.panel h2{font-size:25px}.sub h2{font-size:24px}.tape button{padding:7px 5px}.rule{font-size:13px}.row{gap:7px}}
+@page{size:letter;margin:10mm}
+@media print{*{print-color-adjust:exact}body{zoom:.78;background:white}main,footer,.mast{width:99%}.grid{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);display:grid}.head h1{font-size:42px}.head{padding:14px 0}.mast{min-height:44px;padding:5px 10px}.screen,footer{display:none!important}.print{display:block}.sub{padding:16px;margin-top:14px}.board,.panel{padding:16px;gap:12px}.paper{aspect-ratio:1.16}.switch button{font-size:13px}.panel h2{font-size:24px}.legend span{font-size:12px}.sub p{font-size:15px}}
+.grid{grid-template-columns:minmax(0,1.24fr) minmax(340px,1fr)}
+.board{gap:13px;justify-content:center}.board .switch button{flex:auto}
+.panel{justify-content:center;gap:15px}
+.board .paper{aspect-ratio:1.54}.hint{color:#e4ebe5;font-size:14px;line-height:1.5}
+.price{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.num,.price,output{font-variant-numeric:tabular-nums}
+.price strong{font:normal clamp(30px,3.7vw,48px)/1.1 var(--serif);letter-spacing:-.04em;color:var(--pine)}
+.tick{font:600 22px/1.1 ui-monospace,Consolas,monospace;color:var(--pine);overflow-wrap:anywhere}.tick mark{background:#ffe194;padding:2px 1px;border-radius:3px}
+.choices,.step{display:flex;gap:6px}.choices button,.step button{flex:1;min-height:43px}
+.note{border-top:1px solid #385958;padding-top:12px}.muted{color:#415d64}.tracePlot{position:relative;height:169px;border-radius:9px;overflow:hidden;background:#f8f1df}
+#answer{font:normal 32px/1.08 var(--serif);color:#194c3d}#answer.closed{color:#994620}
+#outcome{min-height:2.8em;font-size:15px}
+.yrow{position:relative;padding:2px 0 5px}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:30px;align-items:center}
+#squares{position:relative;aspect-ratio:3.75;border:0;overflow:hidden;border-radius:6px;background:#132e34}
+.garden{background:#112d34;color:white;padding:14px;border-radius:10px}
+#bars{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:7px;font-size:13px}
+#bars span{display:flex;align-items:center;gap:5px}#bars i{width:9px;height:9px;border-radius:2px}
+#threshold{font:normal 24px/1.25 var(--serif);margin:11px 0 7px}#threshold.ok{color:var(--pine)}
+.step button{font-size:14px;padding:8px 7px}
+#where{color:#ffdc89}.cap{display:block;margin-bottom:4px}.sub h2{margin:4px 0 12px}.tip{line-height:1.5}
+@media(max-width:940px){.plate{gap:15px}.grid{grid-template-columns:minmax(0,1.1fr) minmax(305px,1fr)}.board .paper{aspect-ratio:1.08}.board,.panel{padding:16px}.tick{font-size:19px}}
+@media(max-width:795px){.grid,.plate{display:block}.board .paper{aspect-ratio:1.65}.panel{gap:11px}.garden{margin-top:18px}}
+@media(max-width:440px){.board .paper{aspect-ratio:1.1}.hint{font-size:13px}.board,.panel{padding:12px}.step{gap:3px}.step button{font-size:13px}.tick{font-size:19px}.garden{padding:9px}.board .switch{width:100%}.board .switch button{min-height:42px}.choices button{padding:8px 5px}}
+@media print{.grid{display:grid;grid-template-columns:1.19fr 1fr}.board .paper{aspect-ratio:1.18}.tracePlot{height:163px}.board,.panel{gap:10px}.sub{margin-top:12px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 76 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The twelfth <i>place</i></h1>
+<p>How can five readings agree through eleven decimal places and still leave room for both a hyperbola and an ellipse?</p></div></section>
+<div class="grid">
+<section class="board">
+<div class="row"><div class="switch" role="group" aria-label="View"><button id="flower">Sunflower</button><button id="box">Rounding square</button></div><small>Sample 3 of 5</small></div>
+<div class="paper"><canvas id="head" role="img" aria-label="The simulated flower and the middle bend position"></canvas></div>
+<div class="row"><small>Shared y at 11 places</small><strong class="num" id="where">−86.39470324804</strong></div>
+<div class="note hint" id="help"></div>
+</section>
+<section class="panel">
+<div class="row"><small>Compatible y · middle reading</small><output id="delta"></output></div>
+<div class="tick" id="digit"></div>
+<div class="screen">
+<div class="range"><label for="shift" class="row">Offset in trillionths <output id="unit"></output></label>
+<input id="shift" type="range" min="-4" max="4" value="-3" step="1"></div>
+<div class="choices"><button id="first">Position A · −3</button><button id="second">Position B · −4</button></div>
+</div>
+<div class="row"><h2 id="answer" aria-live="polite"></h2><span id="sign" class="muted"></span></div>
+<div class="tracePlot"><canvas id="trace" role="img" aria-label="Shape of the conic on normalized principal axes"></canvas></div>
+<p id="outcome"></p>
+</section>
+</div>
+<section class="sub screen">
+<div class="plate">
+<div>
+<small>All ten coordinates can vary</small><h2>Try every corner</h2>
+<div class="range"><label for="places" class="row">Decimal places <output id="dp"></output></label>
+<input id="places" type="range" min="0" max="14" value="11" step="1"></div>
+<div class="step" role="group" aria-label="Precision presets"><button data-n="4">4</button><button data-n="8">8</button><button data-n="10">10</button><button data-n="11">11</button><button data-n="12">12</button><button data-n="13">13</button></div>
+<div id="threshold" aria-live="polite"></div>
+<div class="muted" id="reason"></div>
+<p class="tip" id="center"></p>
+</div>
+<div class="garden">
+<div class="row"><small style="color:#f6d48a">1,024 placements</small><span id="samples"></span></div>
+<div id="squares"><canvas id="board" role="img" aria-label="All combinations of the four corners of each of five squares"></canvas></div>
+<div id="bars"></div>
+</div>
+</div>
+<p class="tip">Each tile takes one corner from each of the five reported squares. This is a separate experiment from the single moving coordinate above. The proof covers every position in all five closed squares, including the interior and edges.</p></section>
+<section class="sub screen">
+<details open><summary>How do we know the interior is safe?</summary><p>At twelve places the unknown point can be half a trillionth of a grid unit from its reported center in each direction. The proof lets it move a whole trillionth. Even then the quadratic part is strictly negative in the horizontal direction and strictly positive along the diagonal. It also has a nonzero determinant, and the fit is unique up to multiplying the equation by a common scale.</p></details>
+<details><summary>What is being rounded?</summary><p>Take the bend at 0%, 25%, 50%, 75% and 100% of maximum clearance in the original 62-gap sunflower experiment. Round the x and y coordinates separately to the nearest decimal, in grid units. One unit is 0.001 of a disk radius. We keep the five measurements and ask what they alone allow, even if the reader does not know the sunflower rule.</p></details>
+<details><summary>How should I read the drawings?</summary><p>The flower shows the exact source geometry. The close-up uses equal scales in trillionths. The fitted conic is shown with each principal axis separately rescaled so you can see the difference in shape. The sign and the corner tiles use integer arithmetic. An ellipse here describes a compatible set of measurements. The source curve remains a hyperbola.</p></details>
+<details><summary>Could more decimal places undo the guarantee?</summary><p>No. From thirteen places onward, all allowed squares lie inside the enlarged twelve-place envelope. The proof checks that inclusion with the rounding error counted twice, once in rounding the original point and once in choosing a point inside its square.</p></details>
+</section>
+<section class="sub print"><h2>Twelve places are necessary and sufficient</h2><p>The two middle y values are −86.394703248043 and −86.394703248044. With all nine other coordinates fixed, the former gives a hyperbola and the latter an ellipse. Both fit every earlier report strictly. The original trajectory remains a hyperbola.</p><p>At eleven places, 667 corner choices yield hyperbolas and 357 yield ellipses. At twelve all 1,024 yield hyperbolas. An independent interval proof covers the interior, every boundary and all finer reports. Lean and Rocq establish uniqueness and exclude degenerate curves.</p></section>
+</main><footer><span>PEACHES · The twelfth place</span><div class="links"><a href="ARGUMENT.md">Argument</a><a href="lean/Precision.lean">Lean</a><a href="rocq/Precision.v">Rocq</a><a href="MAP.md">Proof map</a><a href="example.pdf">Print</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+const pink='#ffabcf',gold='#ffcf67',blue='#78d9ed',paper='#fffeee',ink='#112b36';
+const pivots=[[-189.5,154],[437,-539]];
+const rx=542304780/2918329,ry=-163709175/2918329,di=2918329,lv=534938164808790960;
+const weight=497/1396,peakAt=Math.sqrt(662236909040)/(Math.sqrt(662236909040)+Math.sqrt(661926281058));
+const norm=Math.hypot(74065550719,181074119525);
+let view='flower';
+const calc=r=>{
+ const w=1-weight*r,xa=641-w,ya=148+w,xb=396-w,yb=438+w;
+ const L=308*xa-379*ya,R=874*yb+1078*xb,N=xa*yb+ya*xb;
+ const c=[(xb*L+xa*R)/(2*N),(yb*L-ya*R)/(2*N)];
+ const sag=333987753288*497*weight*r*(1-r)/(2*N*norm);
+ return {r,w,c,sag,clearance:r*weight/2,angle:180-180*Math.atan2(N,xa*xb-ya*yb)/pi,
+   ends:[[-536,(L/2+536*ya)/xa],[212,(-R/2+212*yb)/xb]]};
+};
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c=paper,align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+
+const rows={"rows":[{"places":0,"points":[["844","-87"],["844","-87"],["845","-86"],["845","-86"],["845","-86"]],"center":"D","counts":[0,36,0,988]},{"places":1,"points":[["8440","-866"],["8443","-865"],["8446","-864"],["8449","-863"],["8451","-862"]],"center":"D","counts":[251,248,0,525]},{"places":2,"points":[["84404","-8662"],["84431","-8651"],["84459","-8639"],["84487","-8628"],["84514","-8617"]],"center":"H","counts":[498,242,2,282]},{"places":3,"points":[["844038","-86621"],["844314","-86508"],["844590","-86395"],["844867","-86282"],["845143","-86169"]],"center":"D","counts":[449,245,0,330]},{"places":4,"points":[["8440384","-866207"],["8443143","-865077"],["8445905","-863947"],["8448668","-862817"],["8451432","-861687"]],"center":"E","counts":[722,132,2,168]},{"places":5,"points":[["84403837","-8662065"],["84431433","-8650768"],["84459047","-8639470"],["84486676","-8628172"],["84514322","-8616873"]],"center":"E","counts":[523,501,0,0]},{"places":6,"points":[["844038366","-86620651"],["844314334","-86507681"],["844590466","-86394703"],["844866762","-86281719"],["845143222","-86168727"]],"center":"H","counts":[818,206,0,0]},{"places":7,"points":[["8440383665","-866206509"],["8443143340","-865076807"],["8445904657","-863947032"],["8448667618","-862817186"],["8451432224","-861687268"]],"center":"H","counts":[783,241,0,0]},{"places":8,"points":[["84403836646","-8662065094"],["84431433399","-8650768067"],["84459046573","-8639470325"],["84486676182","-8628171864"],["84514322239","-8616872682"]],"center":"E","counts":[389,635,0,0]},{"places":9,"points":[["844038366464","-86620650942"],["844314333993","-86507680670"],["844590465733","-86394703248"],["844866761820","-86281718643"],["845143222387","-86168726821"]],"center":"H","counts":[699,325,0,0]},{"places":10,"points":[["8440383664641","-866206509424"],["8443143339932","-865076806698"],["8445904657334","-863947032480"],["8448667618198","-862817186431"],["8451432223874","-861687268207"]],"center":"H","counts":[931,93,0,0]},{"places":11,"points":[["84403836646411","-8662065094242"],["84431433399323","-8650768066978"],["84459046573344","-8639470324804"],["84486676181978","-8628171864307"],["84514322238744","-8616872682074"]],"center":"H","counts":[667,357,0,0]},{"places":12,"points":[["844038366464105","-86620650942425"],["844314333993230","-86507680669777"],["844590465733441","-86394703248038"],["844866761819778","-86281718643075"],["845143222387436","-86168726820737"]],"center":"H","counts":[1024,0,0,0]},{"places":13,"points":[["8440383664641055","-866206509424246"],["8443143339932296","-865076806697773"],["8445904657334407","-863947032480376"],["8448667618197779","-862817186430746"],["8451432223874356","-861687268207375"]],"center":"H","counts":[1024,0,0,0]},{"places":14,"points":[["84403836646410547","-8662065094242455"],["84431433399322964","-8650768066977733"],["84459046573344071","-8639470324803759"],["84486676181977785","-8628171864307457"],["84514322238743561","-8616872682073748"]],"center":"H","counts":[1024,0,0,0]}],"twins":[["844038366464110","-86620650942420"],["844314333993230","-86507680669780"],["844590465733440","-86394703248043"],["844866761819780","-86281718643070"],["845143222387440","-86168726820740"]],"sweep":["H","H","H","H","H","H","H","H","H","E","E"]};
+const colors={H:'#80dac3',E:'#ffb66f',P:'#c2abfb',D:'#97a2ab'};
+const words={H:'Hyperbola',E:'Ellipse',P:'Parabola',D:'No unique proper conic'};
+function area(p,q,r){return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])}
+function classify(points){
+ const [p,q,r,s,t]=points;
+ const u=area(p,r,t)*area(q,r,s),v=area(p,q,r)*area(r,s,t);
+ const det=u*v*area(p,q,t)*area(p,q,s)*area(p,s,t)*area(q,s,t)*(u+v);
+ function value(x,y){
+   const h=(a,b)=>(b[0]-a[0])*y-(b[1]-a[1])*x;
+   return u*h(p,q)*h(t,s)+v*h(p,t)*h(q,s)
+ }
+ const a=value(1n,0n),c=value(0n,1n),b=value(1n,1n)-a-c;
+ const disc=b*b-4n*a*c;
+ return det===0n?'D':disc===0n?'P':disc>0n?'H':'E'
+}
+const cache=new Map();
+function corners(n){
+ if(cache.has(n))return cache.get(n);
+ const centers=rows.rows[n].points.map(p=>p.map(BigInt));
+ const result=Array.from({length:1024},(_,mask)=>classify(centers.map((p,i)=>p.map((v,j)=>2n*v+((mask>>(2*i+j))&1?1n:-1n)))));
+ const counts=Object.keys(colors).map(h=>result.filter(t=>t===h).length);
+ if(counts.some((c,i)=>c!==rows.rows[n].counts[i])||classify(centers)!==rows.rows[n].center)throw Error('Inconsistent counts');
+ cache.set(n,result);return result
+}
+function plotBoard(){
+ const n=+$('places').value,ots=corners(n),data=rows.rows[n];
+ const [k,w,h]=setup($('board'),'#112d34'),x=w/64,y=h/32;
+ ots.forEach((tag,j)=>{k.fillStyle=colors[tag];k.fillRect(x*(j%64),y*Math.floor(j/64),Math.max(1,x-.85),Math.max(1,y-.85))});
+ $('dp').textContent=n+' places';$('samples').textContent=n+' decimals';
+ $('threshold').textContent=n>=12?'Hyperbola forced':'Both types still possible';
+ $('threshold').classList.toggle('ok',n>=12);
+ $('reason').textContent=n>=12?'Every allowed placement gives a unique hyperbola. The interval proof includes the interior.':
+    'The same pair above fits all five reports. One hidden coordinate can still change the type.';
+ $('center').textContent='The centers alone give '+({H:'a hyperbola',E:'an ellipse',D:'no unique proper conic',P:'a parabola'})[data.center]+'.';
+ $('bars').replaceChildren();
+ Object.keys(colors).forEach((t,i)=>{
+  if(data.counts[i]===0)return;
+  const b=document.createElement('span'),key=document.createElement('i');key.style.background=colors[t];
+  b.append(key,document.createTextNode(data.counts[i]+' '+({H:'hyperbolas',E:'ellipses',P:'parabolas',D:'degenerate or nonunique'})[t]));$('bars').append(b)
+ });
+ $('board').setAttribute('aria-label',$('bars').innerText);
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)))
+}
+function flower(){
+ const [k,w,h]=setup(canvas,ink),s=Math.min(w/3.33,h/2.69);
+ const pt=([x,y])=>[w/2+x*s/1000,h/2+y*s/1000];
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(s,s);petals(.3);disk(.3);
+ for(const [i,g] of [field.left,field.right].entries())for(const f of g)if(!field.removed[i].has(f[3]))floret(f,i);
+ outline(.3);ctx.fillStyle='rgba(7,26,32,.5)';ctx.fill();ctx.restore();
+ const m=calc(.5),c=pt(m.c);
+ for(const [j,a] of m.ends.entries()){
+   const col=j?blue:gold;path(k,[pt(a),c],ink,6);path(k,[pt(a),c],col,2.8);
+   for(let id of j?[56,54,61]:[11,2,22,57])diskDot(k,pt(gaps[id]),Math.max(3,s*.023),col,ink,1.3)
+ }
+ diskDot(k,c,11,'#fff1',paper,1);diskDot(k,c,4.5,paper,ink);
+ const x=Math.min(w-13,c[0]+s*.47),y=Math.max(31,c[1]-s*.74);
+ path(k,[[c[0]+7,c[1]-8],[x,y]],paper,1.1);
+ const t='5 positions';ctx.font='500 12px system-ui';const sw=ctx.measureText(t).width;
+ ctx.fillStyle=ink;ctx.fillRect(x-sw-10,y-22,sw+16,23);label(k,t,x,y-6,paper,'right')
+}
+function box(shift){
+ const [k,w,h]=setup(canvas,ink),s=Math.min((h-43)/10,(w-98)/10),cx=w/2-12,cy=h/2+5;
+ k.fillStyle='#254752';k.fillRect(cx-5*s,cy-5*s,10*s,10*s);
+ for(let j=-5;j<=5;j++){
+   const l=j===0?'#89a7af':'#46666f';
+   path(k,[[cx+j*s,cy-5*s],[cx+j*s,cy+5*s]],l,1);
+   path(k,[[cx-5*s,cy+j*s],[cx+5*s,cy+j*s]],l,1);
+   if(j%2===0)label(k,(j>0?'+':'')+j,cx-5*s-8,cy+j*s+4,paper,'right',11)
+ }
+ k.strokeStyle=gold;k.lineWidth=1.3;k.strokeRect(cx-5*s,cy-5*s,s*10,s*10);
+ label(k,'11 places',cx,cy-5*s-8,gold,'center');
+ k.fillStyle='#76d9c8';k.fillRect(cx+.5*s,cy+1.5*s,s,s);
+ const end=cx+5*s-7;
+ path(k,[[cx+s,cy+2*s],[end,cy+2*s]],'#76d9c8',1.3);label(k,'12 places',end,cy+2*s-7,'#aff2ea','right',11);
+ for(const off of [-4,-3]){
+   const x=cx+(off===-4?1.3:-1.3)*s,y=cy+off*s;
+   path(k,[[cx,y],[x,y]],'#e1eff9',1.2,[2,2]);label(k,off===-4?'B':'A',x+(off===-4?8:-8),y+4,paper,'center');
+   diskDot(k,[cx,y],3,ink,paper,1.3)
+ }
+ diskDot(k,[cx,cy+shift*s],Math.min(s*.36,7),shift===-4?colors.E:colors.H,ink,2)
+}
+function shape(tag){
+ const [k,w,h]=setup($('trace'),'#f8f1df'),isH=tag==='H';
+ const scale=isH?Math.min(w/4.9,h/3.85):Math.min(w/3.1,h/2.35);
+ const p=(x,y)=>[w/2+x*scale,h/2+y*scale];
+ for(let s of [-1,1]){
+   if(isH)path(k,[p(-1.8,-1.8*s),p(1.8,1.8*s)],'#b4a68e',1,[5,5]);
+   if(!isH&&s===1)continue;
+   let pts=Array.from({length:201},(_,j)=>{const t=j/100-1;
+     return isH?p(s*Math.cosh(1.34*t),Math.sinh(1.34*t)):p(1.35*Math.cos(pi*t),.86*Math.sin(pi*t))});
+   path(k,pts,isH?'#146052':'#b75b23',3.1);
+ }
+ $('trace').setAttribute('aria-label',words[tag]+' on normalized axes')
+}
+function move(){
+ const shift=+$('shift').value;
+ const pts=rows.rows[11].points.map(p=>p.map(x=>10n*BigInt(x)));
+ pts[2][1]+=BigInt(shift);
+ const tag=classify(pts);
+ if(tag!==rows.sweep[5-shift])throw Error('Unexpected twin type');
+ const raw=(-pts[2][1]).toString();
+ $('digit').innerHTML='−'+raw.slice(0,-12)+'.'+raw.slice(-12,-1)+'<mark>'+raw.slice(-1)+'</mark>';
+ $('unit').textContent=(shift>0?'+':'')+shift;
+ $('delta').textContent=shift===-4?'Position B':shift===-3?'Position A':'Still inside';
+ $('answer').textContent=words[tag];$('answer').classList.toggle('closed',tag==='E');
+ $('sign').textContent='B² − 4AC '+(tag==='H'?'>':'<')+' 0';
+ $('outcome').textContent=tag==='E'?'The fitted curve closes. All five displayed readings, rounded to eleven places, are unchanged.':
+ 'The fit has two branches. Move to position B to close the curve without changing the report.';
+ $('first').setAttribute('aria-pressed',String(shift===-3));$('second').setAttribute('aria-pressed',String(shift===-4));
+ $('flower').setAttribute('aria-pressed',String(view==='flower'));$('box').setAttribute('aria-pressed',String(view==='box'));
+ $('help').textContent=view==='box'?'One small step is 10⁻¹² grid units. A and B sit inside the gold square. The original twelve-place report places the middle point in the small green square.':
+ 'The five bend positions overlap at this scale. Choose Rounding square to inspect the middle reading. Only its y-coordinate changes between the two reconstructions.';
+ if(view==='flower')flower();else box(shift);
+ shape(tag)
+}
+$('shift').oninput=()=>{view='box';move()};
+$('places').oninput=plotBoard;
+for(const v of ['flower','box'])$(v).onclick=()=>{view=v;move()};
+for(const [id,x] of [['first',-3],['second',-4]])$(id).onclick=()=>{view='box';$('shift').value=x;move()};
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{$('places').value=b.dataset.n;plotBoard()};
+function paint(){move();plotBoard()}
+new ResizeObserver(paint).observe(canvas.parentElement);window.addEventListener('beforeprint',paint);paint();
+</script></body></html>

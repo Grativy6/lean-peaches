@@ -1,0 +1,25 @@
+@@ direct
+  fun s => allN (fun a => allN (fun b =>
+    given (both (color a) (both (color b) (different a b)))
+      (either (banned s a) (banned s b))))
+@@ fixedPrefix
+  fun c => both (legal c) (both (palette c) (low c))
+@@ EntryLaw
+  both (fixedPrefix code) (both (twoBreaks code)
+    (allN (fun i => iffP (mismatch code i) (either (eqN i 182) (eqN i 207)))))
+@@ UniqueLaw
+  allPaint (fun c => given (fixedPrefix c) (given (twoBreaks c)
+    (allN (fun i => given (valid i) (eqN (c i) (code i))))))
+@@ MinimumLaw
+  both (existsPaint (fun c => both (fixedPrefix c) (twoBreaks c)))
+    (deny (existsPaint (fun c => both (fixedPrefix c) (oneBreak c))))
+@@ ForceLaw
+  allDeck (fun s => given (direct s) (allPaint (fun c =>
+    given (both (legal c) (both (palette c) (agrees s c))) (deny (oneBreak c)))))
+@@ PriceLaw
+  allDeck (fun s => given (direct s) (leN 9 (cost s)))
+@@ NineLaw
+  both (direct nine) (eqN (cost nine) 9)
+@@ SparseLaw
+  allPaint (fun c => given (both (legal c) (both (palette c) (agrees nine c)))
+    (deny (oneBreak c)))

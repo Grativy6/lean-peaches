@@ -1,0 +1,134 @@
+@@ Order
+fun m r => both (Fits m m r) (Separate m r)
+@@ Accept
+fun t d i a => EveryQuote.Sub t a (Support d i)
+@@ Reads
+fun t d i a => notB (anyIndex t (fun x => andB (a x) (d i x)))
+@@ Other
+fun t m d s i a => anyIndex m (fun j =>
+  andB (s j) (andB (notB (sameN i j)) (Reads t d j a)))
+@@ Lock
+fun t k m d s i => anyIndex (Ways t k) (fun b =>
+  notB (Other t m d s i (Trim t k d i b)))
+@@ Step
+fun t k m d r q s i => bitIf (sameN (r i) q) (Lock t k m d s i) (s i)
+@@ Trace
+fun t k m d r => ticks (Step t k m d r)
+@@ Ends
+fun t k m d r f => allN (fun i => implies (ltN i m)
+  (eqB (Trace t k m d r m i) (f i)))
+@@ Covers
+fun t k m d f => eachMark (fun a => implies (leN (size t a) k)
+  (implies (HitList t m d a) (someN (fun j =>
+    both (ltN j m) (both (eqB (f j) lit) (Accept t d j a))))))
+@@ Alone
+fun t k m d s i a => both (leN (size t a) k) (both (Accept t d i a)
+  (allN (fun j => implies (ltN j m) (implies (neN i j)
+    (implies (Accept t d j a) (eqB (s j) off))))))
+@@ Timely
+fun t k m d r f i a => both (Alone t k m d f i a)
+  (allN (fun j => implies (ltN j m) (implies (neN i j)
+    (implies (Accept t d j a) (ltN (r j) (r i))))))
+@@ Receipt
+fun t k m d r f => both (Covers t k m d f)
+  (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+    (someRead (fun a => Timely t k m d r f i a)))))
+@@ FinalOnly
+fun t k m d f => both (Covers t k m d f)
+  (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+    (someRead (fun a => Alone t k m d f i a)))))
+@@ Relax
+fun m r u f => allN (fun i => allN (fun j =>
+  implies (ltN i m) (implies (ltN j m) (implies (eqB (f i) lit)
+    (implies (eqB (f j) off) (implies (ltN (r j) (r i)) (ltN (u j) (u i))))))))
+@@ Sweep
+fun m f i => choose (f i) (minus m (successor (size i f)))
+  (minus i (size i f))
+@@ Compact
+fun t k m d r f => both (Covers t k m d f)
+  (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+    (someN (fun b => both (ltN b (Ways t k)) (Timely t k m d r f i (Trim t k d i b)))))))
+@@ TwoRows
+fun i x => andB (sameN i one) (sameN x one)
+@@ FirstOnly
+fun i => sameN i zero
+@@ Cut
+fun x => sameN x one
+@@ Forward
+fun i => i
+@@ Backward
+fun i => minus one i
+@@ ReadLaw
+allN (fun t => allMenu (fun d => allN (fun i => eachMark (fun a =>
+  iffP (eqB (Reads t d i a) lit) (Accept t d i a)))))
+@@ LockLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  allN (fun i =>
+  iffP (eqB (Lock t k m d s i) lit)
+    (someRead (fun a => Alone t k m d s i a))))))))
+@@ ReplacementLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  allN (fun i => eachMark (fun a =>
+  implies (eqB (Lock t k m d s i) off) (implies (leN (size t a) k)
+    (implies (Accept t d i a) (someN (fun j => both (ltN j m)
+      (both (neN i j) (both (eqB (s j) lit) (Accept t d j a))))))))))))))
+@@ PendingLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  allN (fun q => allN (fun i =>
+  implies (leN q (r i)) (eqB (Trace t k m d r q i) lit))))))))
+@@ FixedLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  allN (fun q => allN (fun i =>
+  implies (ltN (r i) q)
+    (eqB (Trace t k m d r q i) (Lock t k m d (Trace t k m d r (r i)) i)))))))))
+@@ StageLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  eachMark (fun f => allN (fun q => allN (fun i =>
+  implies (Ends t k m d r f) (implies (ltN i m)
+    (implies (leN q m) (iffP (eqB (Trace t k m d r q i) off)
+      (both (eqB (f i) off) (ltN (r i) q)))))))))))))
+@@ CarryLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  allN (fun q =>
+  implies (Separate m r) (Covers t k m d (Trace t k m d r q))))))))
+@@ ReceiptLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  eachMark (fun f =>
+  implies (Order m r) (iffP (Ends t k m d r f) (Receipt t k m d r f))))))))
+@@ UniqueLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  eachMark (fun f => eachMark (fun s =>
+  implies (Order m r) (implies (Receipt t k m d r f)
+    (implies (Receipt t k m d r s)
+      (allN (fun i => implies (ltN i m) (eqB (f i) (s i)))))))))))))
+@@ RelaxLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  eachMark (fun f => allMap (fun u =>
+  implies (Order m r) (implies (Order m u) (implies (Relax m r u f)
+    (implies (Ends t k m d r f) (Ends t k m d u f)))))))))))
+@@ SweepLaw
+allN (fun m => eachMark (fun f =>
+  both (Order m (Sweep m f))
+    (allMap (fun r => Relax m r (Sweep m f) f))))
+@@ ReachLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  iffP (FinalOnly t k m d f)
+    (someMap (fun r => both (Order m r) (Ends t k m d r f))))))))
+@@ CanonicalLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  iffP (FinalOnly t k m d f) (Ends t k m d (Sweep m f) f))))))
+@@ TieLaw
+both (Fits two two (fun _ => zero))
+  (deny (Covers zero zero two Generalist
+    (Trace zero zero two Generalist (fun _ => zero) two)))
+@@ CompactLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  eachMark (fun f =>
+  iffP (Receipt t k m d r f) (Compact t k m d r f)))))))
+@@ PlateLaw
+both (Ends two one two TwoRows Forward FirstOnly)
+  (both (Ends two one two TwoRows Backward FirstOnly)
+    (both (Alone two one two TwoRows FirstOnly zero FirstOnly)
+      (both (deny (Timely two one two TwoRows Forward FirstOnly zero FirstOnly))
+        (both (Timely two one two TwoRows Forward FirstOnly zero Cut)
+          (Timely two one two TwoRows Backward FirstOnly zero FirstOnly)))))

@@ -1,0 +1,44 @@
+@@ FailureLaw
+allRegion (fun g => implies (planeOrMore g)
+  (somePoint (fun v => both (member g v)
+    (both (eqR (original v) two) (eqR (edited v) zero)))))
+@@ PointLaw
+both (plane extra) (both (eqR (original extra) two) (eqR (edited extra) zero))
+@@ PlaneLaw
+allPoint (fun v => implies (plane v)
+  (iffP (eqR (edited v) (original v)) (ringPoint v)))
+@@ ScaleLaw
+allPoint (fun v => implies (ringPoint v) (allScale (fun t =>
+  eqR (edited (scale t v)) (original (scale t v)))))
+@@ FiveLaw
+both (ringPoint pA) (both (ringPoint pB) (both (ringPoint pC)
+  (both (ringPoint pD) (ringPoint pE))))
+@@ vanishes
+fun q => both (eqR (value q pA) zero) (both (eqR (value q pB) zero)
+  (both (eqR (value q pC) zero) (both (eqR (value q pD) zero)
+    (eqR (value q pE) zero))))
+@@ ResidualLaw
+allCoeff (fun q => implies (vanishes q) (allPoint (fun v =>
+  eqR (add (mul two (value q v)) (mul (value q extra) (residual v))) zero)))
+@@ forces
+fun w => allCoeff (fun q => implies (vanishes q)
+  (implies (eqR (value q w) zero) (allPoint (fun v => eqR (value q v) zero))))
+@@ SixthLaw
+allPoint (fun w => iffP (forces w) (deny (eqR (residual w) zero)))
+@@ EnoughLaw
+forces extra
+@@ CubicLaw
+both (allPoint (fun v => implies (ringPoint v)
+  (allScale (fun t => eqR (cubic (scale t v)) zero))))
+  (both (allScale (fun t => eqR (cubic (scale t extra)) zero))
+    (both (plane missed) (deny (eqR (cubic missed) zero))))
+@@ swept
+fun v => somePoint (fun b => both (ringPoint b)
+  (someScale (fun t => samePoint v (scale t b))))
+@@ ConeLaw
+allPoint (fun v => iffP (eqR (residual v) zero) (swept v))
+@@ ChoiceLaw
+allPoint (fun v => iffP (forces v) (deny (swept v)))
+@@ AffineLaw
+both (allPoint (fun v => implies (plane v) (eqR (planeEdit v) (original v))))
+     (deny (eqR (planeEdit origin) (original origin)))

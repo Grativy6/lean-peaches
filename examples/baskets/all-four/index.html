@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All four · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.44fr) minmax(356px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+
+
+.board,.panel{gap:16px;justify-content:space-between;min-width:0;padding:21px 24px}
+#next:disabled{color:#63747a;cursor:default}#plot{width:100%;height:170px;border-radius:11px}.board .minor{color:#beddd8}.panel h2{color:var(--pine);margin:5px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions button{padding:9px 7px}
+.pickers{display:grid;gap:8px}.picks{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px}.picks button{font-size:13px;background:#1c3c42;border:1px solid #42646a;border-radius:4px;color:#c0d8d7;padding:0;min-height:49px}
+.picks button[aria-pressed=true]{background:#90e4ce;color:var(--deep);font-weight:700}#ys button[aria-pressed=true]{background:var(--gold)}.picks button:hover{border-color:white}
+.panel p{font-size:15px}.board #axis{color:#80e6ce}.readout{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0}.readout b{font:26px/1.3 var(--serif);display:block;margin:4px 0}.readout p{font-size:14px}
+#book{display:grid;gap:15px}.row #read{color:#fefeec;font-size:14px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:4px}.wall{display:flex;justify-content:space-between;gap:7px;padding:7px;font:14px/1.35 Consolas,monospace;background:#22434b;border-left:3px solid #90e4ce}.wall.y{border-color:var(--gold)}
+[hidden]{display:none!important}
+#bloom{width:121px;height:94px;flex-shrink:0;border-radius:11px;background:#112b36}
+.under{display:flex;gap:19px;align-items:center;padding:20px 0 9px}.under p{max-width:81ch;margin-top:6px}.under h3{font-size:27px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-size:16px;padding:6px 0}
+details p{max-width:81ch;margin:9px 0}footer{padding:15px 0 26px;font-size:14px}
+@media(max-width:1040px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr)}.panel,.board{padding:14px}.picks{gap:2px}.picks button{font-size:12px}.wall{font-size:13px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.panel{display:contents}.panel>div{padding:14px;order:2}.panel>.actions{order:0}.board{order:1;gap:10px}.mast{gap:3px;min-height:60px}.mark{font-size:13px}.head h1{font-size:39px}.head{padding:14px 0}.head p{font-size:15px}.picks{gap:4px}.board,.panel{padding:14px}.picks button{font-size:14px}.under{align-items:flex-start;gap:12px}.under h3{font-size:23px}.under p{font-size:14px}#bloom{width:84px;height:77px}#plot{height:192px}}
+@media(max-width:550px){.picks{grid-template-columns:repeat(9,minmax(0,1fr))}.picks button{min-height:33px}#list{grid-template-columns:1fr}.wall{font-size:14px}.panel h2{font-size:27px}}
+@media print{@page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:13px;background:white}main,footer,.mast{width:100%}.mast{gap:8px;min-height:39px;justify-content:start}.mast small{font-size:9px}.head h1{font-size:34px}.head p{font-size:14px}.head{padding:13px 0}.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.board,.panel{display:flex;order:0;padding:14px;gap:12px}.panel>div{padding:0;order:0}.panel p,.minor{font-size:13px}.panel h2{font-size:25px}.panel .actions,footer,#reset{display:none}#plot{height:178px}.picks{gap:2px}.picks button{font-size:12px}.under{padding:13px 0}.under h3{font-size:22px}.under p,details p{max-width:100%}summary{font-size:14px}details{padding:3px 0}}
+
+#ys{grid-template-columns:repeat(4,1fr)}#xs{grid-template-columns:repeat(11,1fr)}#ys button{font-size:15px;min-height:44px}
+#xs button{font:600 15px var(--ui)}.actions>button{font-size:14px}.control{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pair{font:15px/1.6 Consolas,monospace}.panel h2{font-size:31px}#ys button[aria-pressed=false]{background:#462e29;border:1px solid #edb69a;color:#ffe6d9}
+@media(max-width:560px){#xs{grid-template-columns:repeat(6,1fr)}.panel h2{font-size:26px}.picks button{min-height:36px}#plot{height:145px}}
+@media print{#xs{grid-template-columns:repeat(6,1fr)}#plot{height:146px}.control{display:none}.panel>div{padding:6px 0}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 92 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>All <i>four.</i></h1>
+<p>Fourteen measurements can leave an ellipse in the running. Seven can force a hyperbola. Try removing just one change from the lower track.</p></div></section>
+<section class="grid"><div class="board"><div class="row"><small>Kept changes</small><span id="read"></span></div>
+<canvas id="plot" role="img" aria-label="Selected x and y changes over the clearance sweep"></canvas>
+<div class="pickers"><small id="axis">x changes · keep any three or more</small><div class="picks" id="xs"></div>
+<small>y changes · each has its own rival</small><div class="picks" id="ys"></div></div>
+<p class="minor">Filled dots are kept. The numbers label changes along each axis, in the order they appear.</p>
+</div><div class="panel">
+<div class="control"><label class="cap" for="digits">Clock places</label><select id="digits"><option>8</option><option>9</option><option>10</option><option selected>11</option></select></div>
+<div aria-live="polite"><small id="tag"></small><h2 id="verdict"></h2><p id="why"></p></div>
+<div class="readout"><small id="what"></small><b id="how"></b><p id="pair"></p><p class="minor" id="hint"></p></div>
+<div class="actions" id="reset"><button id="all">All fifteen</button><button id="min">Keep seven</button><button id="bad">Keep fourteen</button><button id="line">Only two x</button></div>
+</div></section>
+<div class="under"><canvas id="bloom" aria-label="The sunflower seam"></canvas><div><h3>Every subset has an answer.</h3>
+<p>Exactly 1,981 of the 32,768 possible selections force a proper hyperbola. Of these, 165 use just seven changes. All four y thresholds appear in every winner.</p></div></div>
+<details><summary>How do the four ellipses work?</summary><p>Each alternate motion has the same x numerator and denominator as the other three. Only the y numerator changes. Each matches fourteen of the fifteen time stamps at eight, nine, ten and eleven places. Omit its one disagreeing y stamp and it can follow the entire retained record.</p></details>
+<details><summary>Why does every triple of x changes work?</summary><p>The four y changes force the denominator discriminant to be positive. They also confine the possible y heights at all eleven x crossings to a narrow band. At any three of these positions, the middle point sits strictly above the chord through the other two. This excludes a collapsed line.</p></details>
+<details><summary>What is fixed?</summary><p>The moving bend has two increasing coordinates. Each is a quadratic or lower-degree polynomial in clearance time divided by the same positive polynomial of degree at most two. We see selected threshold changes on a display in tenths, each with a rounded time. Below eight clock places an ellipse can match every change. The missing-y examples here stop at eleven places.</p></details></main><footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/RealLean.txt">Lean</a> · <a href="results/RealRocq.txt">Rocq</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('bloom'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+const pink='#ffabcf',gold='#ffcf67',blue='#78d9ed',paper='#fffeee',ink='#112b36';
+const pivots=[[-189.5,154],[437,-539]];
+const rx=542304780/2918329,ry=-163709175/2918329,di=2918329,lv=534938164808790960;
+const weight=497/1396,peakAt=Math.sqrt(662236909040)/(Math.sqrt(662236909040)+Math.sqrt(661926281058));
+const norm=Math.hypot(74065550719,181074119525);
+
+const calc=r=>{
+ const w=1-weight*r,xa=641-w,ya=148+w,xb=396-w,yb=438+w;
+ const L=308*xa-379*ya,R=874*yb+1078*xb,N=xa*yb+ya*xb;
+ const c=[(xb*L+xa*R)/(2*N),(yb*L-ya*R)/(2*N)];
+ const sag=333987753288*497*weight*r*(1-r)/(2*N*norm);
+ return {r,w,c,sag,clearance:r*weight/2,angle:180-180*Math.atan2(N,xa*xb-ya*yb)/pi,
+   ends:[[-536,(L/2+536*ya)/xa],[212,(-R/2+212*yb)/xb]]};
+};
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c=paper,align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+function flower(r){
+ const [k,w,h]=setup(canvas,ink),s=Math.min(w/3.33,h/2.69);
+ const pt=([x,y])=>[w/2+x*s/1000,h/2+y*s/1000];
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(s,s);petals(.3);disk(.3);
+ for(const [i,g] of [field.left,field.right].entries())for(const f of g)if(!field.removed[i].has(f[3]))floret(f,i);
+ outline(.3);ctx.fillStyle='rgba(7,26,32,.5)';ctx.fill();ctx.restore();
+ const m=calc(r),c=pt(m.c);
+ for(const [j,a] of m.ends.entries()){
+   const col=j?blue:gold;path(k,[pt(a),c],ink,3);path(k,[pt(a),c],col,1.5);
+   for(let id of j?[56,54,61]:[11,2,22,57])diskDot(k,pt(gaps[id]),Math.max(1.4,s*.023),col,ink,1.3)
+ }
+ diskDot(k,c,5,'#fff1',paper,1);diskDot(k,c,2.2,paper,ink);
+}
+
+const data=[["10541865508778588914233758606300215568096982920","101147140894093374926318304691757920519242656607","191732889529595893081562437667608362260999963475","282299118225196235908135564967698567827411698179","372845833787310581345835111355329508851288464718","463373043018863692022469154978736666659066809836","553880752719291412153805160666434567232183646858","644368969684543162069947631316642266970546812535","734837700707084430371003313632192845113158191116","825286952575899263714888417021574580230363912917","915716732076492754240128134213999944167793688074","156350375108975107344619066485948762369277278648","377639585578098617706437023576826787056055031550","598916371741524857147555631389954156579874053713","820180683318233066851039587178857088303210729479"],["10541865507401016693246054441182919870000637555","101147140893319575437285680814546464785463283571","191732889529803591170995167858898794145816385820","282299118226177702559127385196152164545120267441","372845833788531461940518813422361456439617808959","463373043019721276645270752423783674889707751812","553880752719372348906236860784608412720647010654","644368969683880614366008353946197249505979530994","734837700706414679180587032606956824688360794108","825286952576917755720935157945147794182972772060","915716732082109596873590036602463650138736417017","156350276230725405407226264420830613073600358468","377639585578099941846379173000186045735118625359","598916371741526553814084683903094027639435193559","820180683318235200214561336581953866325187843906"],["10541865507401016693246054441182919870000637555","101147140893319575437285680814546464785463283571","191732889529803591170995167858898794145816385820","282299118226177702559127385196152164545120267441","372845833788531461940518813422361456439617808959","463373043019721276645270752423783674889707751812","553880752719372348906236860784608412720647010654","644368969683880614366008353946197249505979530994","734837700706414679180587032606956824688360794108","825286952576917755720935157945147794182972772060","915716732082109596873590036602463650138736417017","156350375108974477334722613411206524910043798915","377639618547649409492881188101041025155049191245","598916371741524110524976968804782969071721789693","820180683318232201807929562931999830474232400186"],["10541865507401016693246054441182919870000637555","101147140893319575437285680814546464785463283571","191732889529803591170995167858898794145816385820","282299118226177702559127385196152164545120267441","372845833788531461940518813422361456439617808959","463373043019721276645270752423783674889707751812","553880752719372348906236860784608412720647010654","644368969683880614366008353946197249505979530994","734837700706414679180587032606956824688360794108","825286952576917755720935157945147794182972772060","915716732082109596873590036602463650138736417017","156350375108975357737809282525908859297802718999","377639585578098856981123497279196962632889565542","598916338761814568727311309605656035134173104852","820180683318233125197849381904940871471388515395"],["10541865507401016693246054441182919870000637555","101147140893319575437285680814546464785463283571","191732889529803591170995167858898794145816385820","282299118226177702559127385196152164545120267441","372845833788531461940518813422361456439617808959","463373043019721276645270752423783674889707751812","553880752719372348906236860784608412720647010654","644368969683880614366008353946197249505979530994","734837700706414679180587032606956824688360794108","825286952576917755720935157945147794182972772060","915716732082109596873590036602463650138736417017","156350375108975763537773018496667718385415267000","377639585578099380272013962476648013816985917084","598916371741525653200742998851010791724128737825","820180782287915753210331366080820093431615297652"]], T=10n**48n;
+const wall=i=>i<11?'X'+(i+1):'Y'+(i-10);
+let bits=32767^(1<<13),last=13,buttons=[];
+function stamp(t,n){
+  let s=((2n*BigInt(t)*10n**BigInt(n)+T)/(2n*T)).toString().padStart(n+1,'0');
+  return s[0]+'.'+s.slice(1)
+}
+function count(b){
+ let x=0,y=0,missing=-1;
+ for(let i=0;i<15;i++)if(b>>i&1)i<11?x++:y++;else if(i>=11&&missing<0)missing=i;
+ return {x,y,missing,kind:x<3?'line':y<4?'ellipse':'hyperbola'}
+}
+function draw(){
+ const [k,w,h]=setup($('plot'),'#0a212c'),px=t=>24+t*(w-42);
+ for(let i=0;i<=4;i++){let x=px(i/4);path(k,[[x,12],[x,h-26]],'#34515b',1,[3,5]);label(k,String(i*25)+'%',x,h-8,'#c4d9d8','center',11)}
+ for(let d=0;d<2;d++){
+   let y=(h-25)*(.28+.49*d),col=d?'#ffce72':'#90e4ce';label(k,'xy'[d],9,y+4,col,'left',15);
+   path(k,[[23,y],[w-18,y]],'#587c80',1.5);
+   data[0].forEach((t,i)=>{
+     if((i<11?0:1)!==d)return;let x=px(Number(t)/1e48),on=bits>>i&1;
+     diskDot(k,[x,y],6,on?col:'#0a212c',col);
+     if(i===last)diskDot(k,[x,y],10,'#1110','#fff9dd',1)
+     if(d)label(k,wall(i),x,y-15,on?col:'#f7a481','center',12)
+   })
+ }
+ flower(Number(data[0][last])/1e48)
+}
+function show(){
+ let {x,y,missing:j,kind}=count(bits),d=+$('digits').value,ok=kind==='hyperbola',ell=kind==='ellipse';
+ $('read').textContent=x+' x + '+y+' y · '+(x+y)+' kept';
+ $('tag').textContent=ok?'Shape determined':'Ambiguous record';
+ $('verdict').textContent=ok?'Hyperbola required.':ell?'An ellipse fits.':'A line fits.';
+ $('why').textContent=ok?'There are enough x changes to rule out a line. All four y changes rule out every ellipse and parabola.':ell?'The rival for '+wall(j)+' disagrees with the original only on that one missing event.':'A positive rescaling and shift of the y motion matches all retained x changes.';
+ $('what').textContent=ok?'Seven-event witnesses':ell?'First missing y stamp':'A shortage of x changes';
+ $('how').textContent=ok?(x*(x-1)*(x-2)/6)+(x===3?' working set':' working sets'):ell?wall(j)+' · y = '+(-87+(9+2*(j-11))/20).toFixed(2):'Keep at least three x';
+ $('pair').replaceChildren();
+ if(ell){for(const [name,s]of [['True',0],['Oval',j-10]]){let q=document.createElement('span');q.textContent=name+'  '+stamp(data[s][j],d);$('pair').append(q,document.createElement('br'))}}
+ $('hint').textContent=ok?'Try hiding any single y change.':ell?'These are the two times you would have seen. Every other printed time is identical.':'X and y increase together, even on the line.';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(bits>>i&1))));
+ draw()
+}
+for(let i=0;i<15;i++){
+ let b=document.createElement('button');b.textContent=wall(i);b.setAttribute('aria-label','Keep '+wall(i));
+ b.onclick=()=>{bits^=1<<i;last=i;show()};buttons.push(b);$(i<11?'xs':'ys').appendChild(b)
+}
+for(const [k,b,j] of [['all',32767,13],['min',0x7800|1|16|1024,4],['bad',32767^(1<<13),13],['line',0x7800|1|1024,10]])$(k).onclick=()=>{bits=b;last=j;show()};
+$('digits').onchange=show;window.addEventListener('resize',draw);show();
+</script></body></html>

@@ -1,0 +1,57 @@
+[Lean]
+import TwoStreams
+open Window.Settling
+noncomputable section
+
+namespace CubicMemory
+
+def eqN (a b : Nat) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def steady (x : Nat → Nat) := Fixed 3 x
+def coherentInput := Window.Settling.Stream
+def matchesDigits := Same
+def lead := signal
+def reverseDigits := mirror
+[Rocq]
+From Stdlib Require Import List Permutation Bool Arith PeanoNat ZArith Lia Classical_Prop Classical_Pred_Type.
+Require PublicCounter VoteOverlap.
+Module P := PublicCounter.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition W := nat->nat.
+Definition ZN := Z.of_nat.
+Definition M := P.unit.
+Definition step (b:nat) := (2^b)%nat.
+Open Scope Z_scope.
+Definition divs b (x:Z) := exists t:Z,x=M b*t.
+Definition cubic (x:Z) := x*x*x+5*x+6.
+Definition deriv (x:Z) := 3*x*x+5.
+Definition test b (x:Z) := Z.eqb (x mod M b) 0.
+Definition yes b y n := test (S b) (cubic (ZN n) - 6*ZN y).
+Definition count b y := length (filter (yes b y) (seq 0 (step (S b)))).
+Definition coherentInput (s:W) := forall i j, (i<=j)%nat -> divs i (ZN (s j)-ZN (s i)).
+Definition matchesDigits (s t:W) := forall i,divs i (ZN (s i)-ZN (t i)).
+Definition steady (s:W) := exists b c:nat, (0<b)%nat /\ forall k,(b<=k)%nat ->
+  forall y, divs b (ZN y-ZN (s b)) -> count k y=c.
+Fixpoint centre (b:nat) : nat :=
+ match b with
+ | O=>1%nat
+ | S j=>let z:=centre j in
+   if test (j+4)%nat (deriv (ZN z)) then z else (z+step (j+2))%nat
+ end.
+Definition representative b z := Z.to_nat (z mod M b).
+Definition lead b := representative b (P.row (centre b) 4).
+Definition reverseDigits b := representative b (2-P.row (centre b) 4).
+Close Scope Z_scope.

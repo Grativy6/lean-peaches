@@ -1,0 +1,58 @@
+[Lean]
+import RoundPrice
+open Finset Ticket
+noncomputable section
+
+namespace TicketWindow
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def someMap (f : (Nat → Nat) → Prop) := ∃ p, f p
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def yesB := true
+def noB := false
+def power (m : Nat) := (2:Nat)^m
+def divide (a b : Nat) := a / b
+def gap (c : Row) (n : Nat) := n - c n
+def extra (c : Row) (b m t : Nat) := (gap c (b+2^m*t) - gap c b) / 2
+def moved (c : Row) (b m i : Nat) := extra c b m (i+1)
+def width (c : Row) (b : Nat) := c b - b%2
+def span (m : Nat) := 2^(m/3)
+def columns (b : Nat) := 3*b-1
+def onCounts (P : Row → Prop) := P fun n => (Window.Roots.places n).card
+def eventually (P : Nat → Prop) := ∃ M, ∀ m, M ≤ m → P m
+def allTable (P : Table → Prop) := ∀ a, P a
+def someTable (P : Table → Prop) := ∃ a, P a
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Lia.
+Require Import RoundPrice Account.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition someMap (f : (nat -> nat) -> Prop) := exists p, f p.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition yesB := true.
+Definition noB := false.
+Definition power (m:nat) := 2^m.
+Definition divide := Nat.div.
+Definition onCounts (P:Row -> Prop) := forall c, inputs c -> P c.
+Definition allTable (P:Table -> Prop) := forall a, P a.
+Definition someTable (P:Table -> Prop) := exists a, P a.

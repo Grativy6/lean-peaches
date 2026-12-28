@@ -1,0 +1,35 @@
+@@ closed
+fun n => both (leN 2 n) (allN (fun p =>
+  implies (indivisible p) (implies (leN (square p) n) (deny (divides p n)))))
+@@ strictCut
+fun n => both (leN 2 n) (allN (fun p =>
+  implies (indivisible p) (implies (ltN (square p) n) (deny (divides p n)))))
+@@ primeSquare
+fun n => someN (fun p => both (indivisible p) (eqN n (square p)))
+@@ last
+fun f x => f (rankAt (rankAt x))
+@@ PrimeLaw
+allN (fun n => iffP (indivisible n) (closed n))
+@@ BridgeLaw
+allN (fun n => iffP (heardOn n) (indivisible n))
+@@ SquareLaw
+allN (fun n => iffP (both (strictCut n) (deny (closed n))) (primeSquare n))
+@@ TrapLaw
+both (strictCut 49) (deny (closed 49))
+@@ LightLaw
+allN (fun s => allN (fun w =>
+  iffP (lightPair s w) (both (eqN s 5) (eqN w 6))))
+@@ RankLaw
+allN (fun x => iffP (onThird x) (last closed x))
+@@ PlateauLaw
+allN (fun x => implies (leN 5 x) (implies (ltN x 23)
+  (eqN (rankAt (rankAt x)) (band x))))
+@@ FilterLaw
+allFlag (fun f => allN (fun s => allN (fun w => implies (lightPair s w)
+  (iffP (repeats s w (last f)) (both (f 2) (both (f 3) (f 4)))))))
+@@ FalseLaw
+both (lightPair 5 6)
+  (both (deny (repeats 5 6 (last closed))) (repeats 5 6 (last strictCut)))
+@@ AtLaw
+both (eqN (rankAt 17) 7) (both (eqN (rankAt 7) 4)
+  (both (deny (onThird 17)) (last strictCut 17)))

@@ -1,0 +1,18 @@
+@@ Below : Nat → Nat → Prop
+fun n x => ltN (timesN (timesN 6 1024) x) n
+@@ Protects : Nat → Prop
+fun t => allN (fun n => allN (fun x => implies (leN t n)
+  (implies (paid n x) (Below n x))))
+@@ HandoffLaw : Prop
+allN (fun a => allN (fun n => allN (fun x => implies (reported a n x) (paid n x))))
+@@ OriginalLaw : Prop
+allN (fun a => allN (fun n => allN (fun x => implies (reported a n x)
+  (implies (earlier n) (Below n x)))))
+@@ ImprovedLaw : Prop
+allN (fun a => allN (fun n => allN (fun x => implies (reported a n x)
+  (implies (improved n) (Below n x)))))
+@@ PriceLaw : Prop
+allN (fun t => iffP (Protects t) (improved t))
+@@ BoundaryLaw : Prop
+both (paid previous witness) (both (eqN (timesN (timesN 6 1024) witness) previous)
+  (both (negP (improved previous)) (improved (nextN previous))))

@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine places · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+
+.head{padding:21px 0 19px}.head p{max-width:810px}.head h1{font-size:clamp(40px,5.2vw,64px)}.mast small{font-size:10px}.head svg{width:132px}.intro{max-width:900px}
+.tools{margin-bottom:13px}.tools .row{gap:5px}.tools button{min-height:44px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)}.board{min-height:416px}.board h2{font-size:30px}
+.lines{display:grid;grid-template-columns:50px repeat(3,1fr);gap:8px;align-items:center;text-align:center;flex:1}
+.lines>span{font:600 15px/1.25 var(--ui);color:#d7e8db}.lines button{border:1px solid #52737a;background:#234450;border-radius:9px;color:#d6e7e0;min-height:62px;font-weight:500;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;padding:8px}
+.lines button strong{font:normal 27px/1.1 var(--serif);color:#fff}.lines button:hover{background:#32606a}.lines button[aria-pressed=true]{background:#f7ce85;color:#173742;border-color:#ffe3a4}.lines button[aria-pressed=true] strong{color:inherit}
+.hdr,.tail{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.tail{border-top:1px solid #33525c;padding-top:14px}
+code,.mono,.table td,.bar b{font:600 14px/1.4 Consolas,monospace;letter-spacing:.04em}code{color:var(--pine)}.board code{color:#f7d38e}
+#nine,#more{flex:1;display:flex;flex-direction:column;gap:12px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.options label{display:flex;align-items:center;justify-content:space-between;gap:5px}.options select{flex:1;min-width:0}.board select{background:#254756;border-color:#4d6c79;color:white}.board button.step{border-color:#476b74;color:white;background:#1a3a48;font-size:17px}.board button.step:hover{background:#365968}
+[hidden]{display:none!important}.full{width:100%}.panel{gap:15px;justify-content:flex-start}.panel h2{font-size:28px}.pairBill{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cost{background:#f5f0e3;padding:13px 15px;border-radius:10px}.cost em{font:normal 41px/1.2 var(--serif);color:var(--pine);display:block}.cost em i{font:normal 22px var(--serif)}.cost:nth-child(2){background:#e2efe6}.high .cost:nth-child(2){background:#f8e4d1}.high #weighted{color:var(--rust)}
+.bar{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;gap:5px}.bar b{font-size:15px;display:block;border:1px solid #d3ded6;background:#edf2e9;border-radius:6px;padding:6px 2px}.bar b.up{background:#fae7c9;border-color:#f3d196}.bar small{display:block;color:var(--ink);padding-bottom:4px}
+.notice{display:flex;gap:11px;align-items:center;border-left:3px solid #bb9040;padding:0 0 0 12px;font-size:15px}.notice b{color:#805620}
+.sub{margin:18px auto 0;border-radius:14px;background:#fffdf7;border:1px solid #d6d1bd;padding:22px 24px}.sub h2{font-size:27px}.sub+.sub{margin-top:12px}.flow{margin:18px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.flow>div{padding:10px 12px;border-radius:9px;background:#edf1eb}.flow span{font:600 18px/1.4 Consolas,monospace;display:block}.controls label{display:flex;align-items:center;gap:7px;font-size:14px}.table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}.table td,.table th{font-size:14px;padding:6px 2px}.table th{font-weight:600;color:var(--pine)}.table tr{border-bottom:1px solid var(--line)}.table td:first-child,.table th:first-child{text-align:left}.table td:not(:first-child){border-radius:4px}.table .here td{background:#f8e8c9}
+summary{font-size:16px;padding:9px 0;color:var(--pine)}details+details{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}details p{max-width:830px;margin:9px 0}details li{margin-bottom:6px}footer{padding:20px 0 36px;font-size:14px}.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1.06fr}.panel,.board{padding:18px}.lines{grid-template-columns:36px repeat(3,1fr);gap:5px}.lines button{flex-direction:column;gap:2px}.head svg{display:none}.options label{flex-direction:column}.options select{width:100%}.sub{padding:18px}.mast small{max-width:175px;text-align:right}}
+@media(max-width:770px){.grid{display:block}.board{min-height:0}.panel,.board{padding:22px}.mast{padding:11px 0;gap:6px}.options label{flex-direction:row}.lines button{flex-direction:row;gap:8px}.flow{grid-template-columns:1fr 1fr}.tools .row{width:100%}.tools button{flex:1}.tools small{display:none}.head p{font-size:15px}.mast small{font-size:9px;max-width:134px}}
+@media(max-width:520px){.board,.panel,.sub{padding:15px}.panel h2,.board h2{font-size:25px}.cost{padding:10px}.cost em{font-size:35px}.lines button{flex-direction:column;gap:2px}.bar{gap:3px}.bar b{font-size:13px}.board select{padding:7px 6px}.options{gap:7px}.options label{flex-direction:column}.table td,.table th{font-size:11px}.table td:first-child{font-size:10px}.mast small{display:none}.mast{min-height:48px}.tools button{padding:6px}.flow span{font-size:16px}.controls{gap:8px}.flow{gap:6px}.flow>div{padding:8px}.head h1{font-size:38px}.sub h2{font-size:24px}.tools .row{flex-wrap:nowrap}.tools button{font-size:13px}}
+@page{size:letter;margin:10mm}
+@media print{*{print-color-adjust:exact}body{background:white;zoom:.78}main,footer,.mast{width:99%}.head svg,.tools,details,footer,.step,.nosheet,.sub.more,header small{display:none!important}.grid{display:grid;grid-template-columns:1fr 1.07fr}.mast{padding:4px 10px;min-height:41px}.panel,.board{padding:16px}.head{padding:14px 0}.head h1{font-size:39px;margin:3px 0}.head p{font-size:15px}.lines button{flex-direction:column;gap:0}.flow{grid-template-columns:repeat(4,1fr);margin-top:10px}.sub{padding:12px 16px}.print{display:block!important;margin-top:16px;font-size:15px}.bar b{font-size:13px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+
+<section class="head"><div class="intro"><small>Basket 67 &nbsp; / &nbsp; A question about privacy</small>
+<h1>Nine places. <i>Or more?</i></h1>
+<p>Two bits flip. The pair 7 and 6 is twice as likely as any other. The clerk needs the right order. A listener hears the requested lines or silence. Can you keep all eight senders private?</p></div>
+<svg viewBox="0 0 122 120" aria-hidden="true"><g stroke="#c9b581" fill="none" stroke-dasharray="3 3"><path d="M21 21H101V101H21ZM21 61H101M61 21V101"/></g><circle cx="21" cy="21" r="9" fill="#336652"/><circle cx="61" cy="21" r="9" fill="#336652"/><circle cx="101" cy="21" r="9" fill="#336652"/><circle cx="21" cy="61" r="9" fill="#336652"/><circle cx="61" cy="61" r="13" fill="#bc5b35"/><circle cx="101" cy="61" r="9" fill="#336652"/><circle cx="21" cy="101" r="9" fill="#336652"/><circle cx="61" cy="101" r="9" fill="#336652"/><circle cx="101" cy="101" r="9" fill="#336652"/><path d="M54 43Q61 51 68 43M44 50Q49 42 60 50" fill="#336652"/></svg>
+</section>
+<div class="tools"><div class="row"><button id="joint" aria-pressed="true">Both minima · 9</button><button id="cap" aria-pressed="false">Same cap, higher mean</button></div><small id="folio"></small></div>
+<div class="grid">
+<section class="board">
+<div id="nine">
+<div class="hdr"><h2>Place the extra questions</h2></div>
+<p class="minor">Choose one row for A and one column for H. Each spends both extra questions on a single delivery. The labels show which two positions flipped.</p>
+<div class="lines" id="grid" role="group" aria-label="Pick a row for A and a column for H"></div>
+<div class="tail" id="ends"></div>
+</div>
+<div id="more" hidden>
+<h2>Who shares a question?</h2>
+<p class="minor">A and H now spend both on 76. Each other sender chooses a delivery with only one candidate. A joined pair moves its second question to a delivery they share. Each pair has two such deliveries.</p>
+<label for="way"><small>Shared deliveries · 209 choices</small></label>
+<div style="display:flex;gap:6px"><button class="step" id="back" aria-label="Previous matching">‹</button><select class="full" id="way" style="min-width:0"></select><button class="step" id="next" aria-label="Next matching">›</button></div>
+<small>Choose each sender’s own delivery</small><div class="options" id="own"></div>
+<div class="tail"><span id="joined"></span><button id="reset" class="step" style="font-size:14px">Show #10</button></div>
+</div>
+</section>
+<section class="panel" id="panel" aria-live="polite">
+<div class="hdr"><small>What the clerk spends</small><small id="num"></small></div>
+<div class="pairBill"><div class="cost"><small>Largest bill</small><em id="max"></em><p class="minor">28 pairs, once each</p></div><div class="cost"><small>Average</small><em id="weighted"></em><p class="minor">76 counts twice</p></div></div>
+<div><div class="bar" id="bars"></div><p class="minor" style="margin-top:5px">Ordinary bill per sender. Gold marks two above the local minimum of 36.</p></div>
+<h2 id="title"></h2><div class="notice" id="message"></div>
+</section>
+</div>
+<section class="sub">
+<div class="hdr"><h2>Inspect one delivery</h2><div class="row controls"><label>Sender <select id="who"></select></label><label>Flip <select id="fault"></select></label><button class="nosheet" id="find">Find an extra</button></div></div>
+<div class="flow" id="event"></div>
+<p class="minor" id="interpret"></p></section>
+<section class="sub more"><details id="spread"><summary>Can the listener single out a sender?</summary>
+<p>Each row has 29 units of weight. A heading such as 27 means the clerk asks about lines 2 and 7 together. The listener hears the request alone. Every sender has the same distribution when all the rows agree.</p>
+<table class="table" id="visible" aria-label="Weighted request frequencies by sender"></table>
+<p id="status"></p></details>
+<details><summary>Why can’t the average land at 39/29?</summary>
+<p>Focus on the four deliveries that identify A without a question. The other 24 already cost 36. Under the cap, A needs exactly 25 first questions and 13 seconds. A has to start one new request.</p>
+<p>If the 76 delivery takes at most one question, A has 13 second questions even after we count 76 twice. Each of B through G already needs 13 weighted seconds. None can spend another. Every shared A delivery has one of those six as a possible sender, so the 13th second can only go on A’s own new request. That request takes both questions.</p>
+<p>The doubled delivery must therefore get zero or two. Add that to A’s ordinary 38 and you have the only possible weighted totals. The same holds for H.</p></details>
+<details><summary>What exactly did the proofs count?</summary>
+<p>A placement fixes how many questions the clerk asks on every reachable delivery. Different line numbers can implement one placement. This display chooses one working assignment for each.</p>
+<p>Lean and Rocq prove that exactly nine placements attain both minima. They prove the split into two averages and exhibit #10. A separate counting argument and executable checks give 209 ways to share questions times 4⁶ ways to choose the remaining deliveries. The wider count of 856,064 is separate from the paired theorem.</p>
+<p>K is a check bit. The eight positions on the wire run from 7 to 1 followed by K. The sender and flipped pair let you set up a test. The clerk only sees the delivered word. No timing or reply is public in this example.</p>
+</details></section>
+<section class="print" hidden><b>One diagnostic.</b> Under the cap with exact privacy and recovery, inspect A when 76 flips. Silence identifies the nine placements. Two questions imply a weighted total of 40. One is impossible. This counts request lengths on the 112 reachable words. The clerk sees only the delivered word.
+<table class="table" style="margin:14px 0"><thead><tr><th>Which bill stays lowest?</th><th>A and H</th><th>B to G</th><th>Mean</th><th>Placements</th></tr></thead>
+<tbody><tr><td>Both minima</td><td>38</td><td>36</td><td>38/29</td><td>9</td></tr><tr><td>Largest bill alone, outside the nine</td><td>38</td><td>38</td><td>40/29</td><td>856,064</td></tr></tbody></table>
+<p><b>Why nine?</b> A and H can’t add length on any shared delivery without increasing someone else’s bill. Their doubled delivery stays quiet. Each has three remaining places to put both questions. That gives three times three choices.</p>
+<p style="margin-top:8px">Lean and Rocq establish the nine, the two possible means and a tenth example. The larger count uses a separate matching argument and an executable sweep. See ARGUMENT.md.</p>
+</section>
+</main><footer><span>PEACHES &nbsp; / &nbsp; Nine places</span><div class="footlinks"><a href="ARGUMENT.md">Argument</a><a href="lean/NinePlaces.lean">Lean</a><a href="rocq/NinePlaces.v">Rocq</a><a href="MAP.md">Replay</a><a href="example.pdf">Print sheet</a></div></footer><script>
+'use strict';
+const $=id=>document.getElementById(id), ids='ABCDEFGH', labels=['–','1','2','4','12','17','27','47','24','14'];
+const mask=x=>x.toString(2).padStart(8,'0'), pop=x=>mask(x).split('1').length-1;
+const pairs="76 54 32 1K 75 64 31 2K 74 65 3K 21 73 62 51 4K 72 63 5K 41 71 6K 53 42 7K 61 52 43".split(' ');
+const names=p=>p.map(i=>ids[i]).join(''), rate=(n,c)=>n>>+c&1, fee=q=>q==='–'?0:q.length;
+const range=n=>Array.from({length:n},(_,i)=>i), lines=range(7).map(i=>i+1), senders=range(8);
+const orig=range(128).map(i=>2*i).filter(w=>lines.reduce((t,i)=>t+i*rate(w,i),0)===14).map(w=>w+pop(w&104)%2);
+const wire=(i,e)=>[...pairs[e]].reduce((w,c)=>w^(1<<(c==='K'?0:+c)),orig[i]);
+const parents=range(256).map(w=>senders.filter(i=>pop(w^orig[i])===2));
+const owns=senders.map(i=>range(28).filter(e=>parents[wire(i,e)].length===1));
+const reply=(i,q)=>q==='–'?'–':[...q].map(c=>rate(orig[i],c)).join('');
+const good=(s,q)=>new Set(s.map(i=>reply(i,q))).size===s.length;
+const edges=range(256).filter(z=>parents[z].length===2&&parents[z].every(i=>i>0&&i<7));
+const ways=[[]];
+for(const z of edges)for(const prev of ways.slice()){
+ if(prev.every(w=>parents[z].every(i=>!parents[w].includes(i))))ways.push([...prev,z]);
+}
+ways.sort((a,b)=>a.length-b.length||a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||0);
+const boards={
+ 27:['ABF ADF ADG AEF AFG BCE BCH BEF BEH CDG CDH CEH CGH DFG','17','ABE ACE ACG AEG BDF BDH BFH CEG DFH DGH'],
+ 17:['ABE ACE ACG AEF AEG BDF BDH BEF BFH CDG CDH CEG DFH DGH','24','ABC ADF ADG AFG BCE BCH BEH CEH DFG FGH'],
+ 47:['ACG ADF ADG AEG AFG BCE BCH BDF BDH BEH BFH CEG CEH DFG','14','ABC ABD ACE BCD DFH EFG EGH FGH']
+};
+function baseline(p,q){
+ if(p.length<2)return '–';
+ if(p.length===2)return ['1','2','4'].find((j,i)=>good(p,j)&&!good(p,'412'[i]));
+ const [a,x,b]=boards[q];
+ return a.includes(names(p))?q:b.includes(names(p))?x:'12';
+}
+function construct(n){
+ const match=n<=9?[]:ways[Math.floor((n-10)/4096)];
+ const q=['27','17','47'].find(x=>match.every(z=>good(parents[z],x)));
+ const plan=parents.map(p=>baseline(p,q));
+ const extra=senders.map(()=>q);
+ for(const z of match){for(const i of parents[z])extra[i]=plan[z];plan[z]=q}
+ for(const i of senders){
+   if(n<=9&&i!==0&&i!==7)continue;
+   const t=n<=9?(i?1+(n-1)%3:1+Math.floor((n-1)/3)):(i===0||i===7?0:((n-10)>>(2*(i-1)))&3);
+   plan[wire(i,owns[i][t])]=extra[i];
+ }
+ return plan;
+}
+function bills(plan){
+ return senders.map(i=>{
+   const calls=pairs.map((p,e)=>plan[wire(i,e)]);
+   const a=calls.reduce((s,q)=>s+fee(q),0);
+   const hist=labels.map(h=>calls.filter(q=>h===q).length+Number(h===calls[0]));
+   return {a,b:a+fee(calls[0]),hist};
+ });
+}
+function select(el,list){
+ list.forEach((v,i)=>el.add(new Option(v,i)));
+}
+select($('who'),[...ids]);select($('fault'),pairs);
+select($('way'),ways.map((m,j)=>(j+1)+' · '+(m.map(w=>names(parents[w])+'·'+(edges.find(z=>names(parents[z])===names(parents[w]))===w?1:2)).join(' / ')||'No shared delivery')));
+for(let i=1;i<7;i++){
+ const label=document.createElement('label'),s=document.createElement('select');
+ label.append(ids[i],s);s.id='s'+i;
+ select(s,owns[i].map(e=>pairs[e]));$('own').append(label);s.onchange=()=>{$('who').value=i;render();findExtra()};
+}
+let big=false,chosen=1,active=1,plan=construct(1);
+const slots=pairs.slice(1,4);
+$('grid').innerHTML='<span>A↓ H→</span>'+slots.map(p=>'<span>'+p+'</span>').join('')+slots.map((a,r)=>'<span>'+a+'</span>'+slots.map((b,c)=>{
+ const n=1+r*3+c;
+ return '<button id="n'+n+'" aria-label="A '+a+', H '+b+'"><strong>'+n+'</strong>'+a+' · '+b+'</button>';
+}).join('')).join('');
+for(let n=1;n<=9;n++)$('n'+n).onclick=()=>{chosen=n;render();findExtra()};
+function findExtra(){
+ const i=+$('who').value;
+ const k=big||i===0||i===7?i:0;
+ $('who').value=k;$('fault').value=owns[k].find(e=>fee(plan[wire(k,e)])>0);
+ inspect();
+}
+function inspect(){
+ const i=+$('who').value,e=+$('fault').value,z=wire(i,e),p=parents[z],q=plan[z],cost=fee(q),d=cost-p.length+1;
+ $('event').innerHTML=[['Delivered',mask(z)],['Candidates',names(p)],['Ask',q==='–'?'Silence':[...q].join(' & ')],['Private reply',reply(i,q)]].map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+ $('interpret').textContent=ids[i]+' sent '+mask(orig[i])+'. '+(p.length===1?'This delivery already identifies '+ids[i]+'. ':p.length+' orders fit. ')+(d?d+' extra question'+(d===1?' goes':'s go')+' here to balance the public requests. ':'This request has the shortest possible length. ')+(e===0?'Counts twice.':'Counts once.');
+}
+function render(){
+ let a=1+Math.floor((chosen-1)/3),b=1+(chosen-1)%3;
+ $('joint').setAttribute('aria-pressed',String(!big));$('cap').setAttribute('aria-pressed',String(big));
+ $('nine').hidden=big;$('more').hidden=!big;
+ for(let n=1;n<=9;n++)$('n'+n).setAttribute('aria-pressed',String(chosen===n));
+ const k=+$('way').value, m=ways[k];
+ active=big?10+k*4096+range(6).reduce((d,i)=>d+(+$('s'+(i+1)).value)*4**i,0):chosen;
+ $('folio').textContent=big?'4⁶ choices × 209 matchings':'3 choices × 3 choices';
+ $('num').textContent='Placement #'+active.toLocaleString('en-US');
+ $('ends').innerHTML='A <code>'+mask(wire(0,a))+'</code> &nbsp; H <code>'+mask(wire(7,b))+'</code>';
+ $('joined').textContent=m.length?m.map(z=>names(parents[z])+' '+mask(z)).join(' · '):'All six spend both alone';
+ plan=construct(active);const rows=bills(plan);
+ $('max').textContent=Math.max(...rows.map(r=>r.a));
+ $('weighted').innerHTML=rows[0].b+'<i> / 29</i>';
+ $('panel').classList.toggle('high',big);
+ $('bars').innerHTML=rows.map((r,i)=>'<div><small>'+ids[i]+'</small><b class="'+(r.a===38?'up':'')+'">'+r.a+'</b></div>').join('');
+ $('title').textContent=big?'Same ceiling. Six bigger bills.':'Both questions stay together.';
+ $('message').innerHTML=big?'<span><b>A + 76 gets two questions.</b> Every sender pays 38 and the doubled event adds two again. There’s no 39 in between.</span>':'<span><b>A + 76 gives silence.</b> Put both questions on '+pairs[a]+' for A and '+pairs[b]+' for H. All six other senders stay at 36.</span>';
+ const used=range(labels.length).filter(j=>rows.some(r=>r.hist[j]));
+ $('visible').innerHTML='<thead><tr><th>From</th>'+used.map(j=>'<th>'+(j?labels[j]:'Quiet')+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+ids[i]+'</td>'+used.map(j=>'<td>'+r.hist[j]+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('status').textContent=(rows.every(r=>r.hist.join()===rows[0].hist.join())?'All eight rows agree. ':'Mismatch. ')+(parents.every((p,w)=>good(p,plan[w]))?'Every compatible set separates on reply.':'Ambiguity remains.');
+ inspect();
+}
+$('way').onchange=showMatch;
+for(const [id,shift] of [['back',-1],['next',1]])$(id).onclick=()=>{$('way').value=(+$('way').value+ways.length+shift)%ways.length;showMatch()};
+function showMatch(){render();const z=ways[+$('way').value][0];if(z!==undefined){const i=parents[z][0];$('who').value=i;$('fault').value=pairs.findIndex((v,e)=>wire(i,e)===z);inspect()}};
+function toggle(b){big=b;$('who').value=0;$('fault').value=0;render()}
+$('joint').onclick=()=>toggle(false);$('cap').onclick=()=>toggle(true);
+$('reset').onclick=()=>{for(let i=1;i<=6;i++)$('s'+i).value=0;$('way').value=0;toggle(true)};
+$('find').onclick=findExtra;$('fault').onchange=inspect;$('who').onchange=inspect;
+$('fault').value=1;render();
+</script></body></html>

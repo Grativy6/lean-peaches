@@ -1,0 +1,84 @@
+@@ Hidden
+fun t h x => both (leN t x) (ltN x (addN t h))
+@@ Tied
+fun t h m d => allN (fun x => allN (fun i => allN (fun j =>
+  implies (Hidden t h x) (implies (ltN i m) (implies (ltN j m)
+    (eqB (d i x) (d j x)))))))
+@@ Silent
+fun t h m d => allN (fun x => allN (fun i => implies (Hidden t h x)
+  (implies (ltN i m) (eqB (d i x) off))))
+@@ Strike
+fun t h m d => someN (fun x => both (Hidden t h x)
+  (allN (fun i => implies (ltN i m) (Miss d i x))))
+@@ Override
+fun t d b i x => selectBit (before x t) (d i x) b
+@@ SharedMatch
+fun t h m d => someMenu (fun e => both (Agrees t m d e)
+  (both (Tied t h m e) (Whole (addN t h) m e)))
+@@ Shared
+fun t h m d k => someMenu (fun e => both (Agrees t m d e)
+  (both (Tied t h m e) (Cost (addN t h) m e k)))
+@@ SameResults
+fun t h m d => both (iffP (SharedMatch t h m d) (CouldMatch t h m d))
+  (allN (fun k => iffP (Shared t h m d k) (Attains t h m d k)))
+@@ EqualCase
+fun u z h => either (leN (Ceiling u h z) one) (both (eqN z zero) (eqN u two))
+@@ Comparison
+fun t m d u z => both (Report t m d u z) (allN (fun h => implies (ltN zero h)
+  (both (iffP (SharedMatch t h m d) (ltN zero z))
+    (both (allN (fun k => iffP (Shared t h m d k)
+      (either (eqN k one) (both (eqN z zero) (eqN k u)))))
+      (iffP (SameResults t h m d) (EqualCase u z h))))))
+@@ SameBack
+fun t h m d e => allN (fun x => allN (fun i =>
+  implies (Hidden t h x) (implies (ltN i m) (eqB (d i x) (e i x)))))
+@@ Covered
+fun t h m d => allMenu (fun e => implies (SameBack t h m d e)
+  (allN (fun k => implies (Cost (addN t h) m e k) (Shared t h m e k))))
+@@ Challenge
+fun t a d i x => selectBit (before x t) (notB (d i a)) (d i x)
+@@ Mixed
+fun i x => orB (sameN x one) (sameN i zero)
+@@ QuietLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMenu (fun e => allN (fun k =>
+  implies (Agrees t m d e) (implies (Silent t h m e)
+    (iffP (Cost (addN t h) m e k) (Cost t m d k)))))))))
+@@ HitLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  implies (ltN zero m) (implies (Strike t h m d) (Cost (addN t h) m d one))))))
+@@ CasesLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  implies (Tied t h m d) (either (Silent t h m d) (Strike t h m d))))))
+@@ MatchLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  iffP (SharedMatch t h m d) (CouldMatch t h m d)))))
+@@ SpectrumLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allN (fun k =>
+  implies (ltN zero h) (implies (ltN zero m)
+    (iffP (Shared t h m d k) (either (eqN k one) (Cost t m d k)))))))))
+@@ PauseLaw
+allN (fun t => allN (fun h => allN (fun j => allN (fun m => allMenu (fun d => allN (fun k =>
+  implies (ltN zero m) (implies (ltN zero h) (implies (ltN zero j)
+    (iffP (Shared t h m d k) (Shared t j m d k))))))))))
+@@ CompareLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun u => allN (fun z =>
+  implies (ltN zero m) (implies (Report t m d u z) (Comparison t m d u z)))))))
+@@ BreakLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  implies (ltN zero m) (implies (ltN zero t)
+    (implies (deny (Silent t h m d)) (implies (deny (Strike t h m d))
+      (someN (fun a => both (Hidden t h a)
+        (both (SameBack t h m d (Challenge t a d))
+          (both (Whole t m (Challenge t a d)) (Cost (addN t h) m (Challenge t a d) two))))))))))))
+@@ BoundaryLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  implies (ltN zero m) (implies (ltN zero t) (implies (ltN zero h)
+    (iffP (Covered t h m d) (either (Silent t h m d) (Strike t h m d)))))))))
+@@ MixedLaw
+both (Covered one two two Mixed) (deny (Tied one two two Mixed))
+@@ EmptyLaw
+allN (fun t => allN (fun h => allMenu (fun d =>
+  both (deny (SharedMatch t h zero d)) (allN (fun k => iffP (Shared t h zero d k) (eqN k zero))))))
+@@ NoHiddenLaw
+allN (fun t => allN (fun m => allMenu (fun d =>
+  SameResults t zero m d)))

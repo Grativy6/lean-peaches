@@ -1,0 +1,84 @@
+[Lean]
+import Solids
+import SixOrders
+
+noncomputable section
+open Real PrimeRibbon PrimeRibbon.Route
+
+namespace GoldenTurns
+
+def eqN (a b : Nat) := a = b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+abbrev Scalar := ℝ
+def allR (p : Scalar → Prop) := ∀ t, p t
+def eqR (a b : Scalar) := a = b
+def ltR (a b : Scalar) := a < b
+def addR (a b : Scalar) := a + b
+def subR (a b : Scalar) := a - b
+def mulR (a b : Scalar) := a * b
+def sqR (a : Scalar) := a ^ 2
+def ratioG := Real.goldenRatio
+def r0 : Scalar := 0
+def r1 : Scalar := 1
+def r2 : Scalar := 2
+def r4 : Scalar := 4
+def circle := Real.pi
+def sine := Real.sin
+def inWindow := PrimeRibbon.Window
+def each (p : Route → Prop) := ∀ r, p r
+def same (r s : Route) := r = s
+def measure (t : Scalar) (r : Route) := discrepancy (PrimeRibbon.unit t) r
+def classOf := bucket
+def bit := before23
+def leftTie := r253
+def rightTie := r325
+[Rocq]
+From Stdlib Require Import Reals Psatz.
+Open Scope R_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition Scalar := R.
+Definition allR (p : Scalar -> Prop) := forall t, p t.
+Definition eqR (a b : Scalar) := a = b.
+Definition ltR (a b : Scalar) := a < b.
+Definition addR (a b : Scalar) := a+b.
+Definition subR (a b : Scalar) := a-b.
+Definition mulR (a b : Scalar) := a*b.
+Definition sqR (a : Scalar) := a^2.
+Definition ratioG := (1 + sqrt 5)/2.
+Definition r0 : Scalar := 0.
+Definition r1 : Scalar := 1.
+Definition r2 : Scalar := 2.
+Definition r4 : Scalar := 4.
+Definition circle := PI.
+Definition sine := sin.
+Definition inWindow (t:R) := PI - PI/4 < t /\ t < PI.
+Inductive Route := r235 | r253 | r325 | r352 | r523 | r532.
+Definition each (p:Route -> Prop) := forall r, p r.
+Definition same (r s:Route) := r = s.
+Definition vec := (R * R)%type.
+Definition axis (t:R) := (cos t,sin t).
+Definition plusV (a b:vec) := (fst a + fst b, snd a + snd b).
+Definition wedge (a b:vec) := fst a * snd b - snd a * fst b.
+Definition area (u v w:vec) :=
+ (wedge u (plusV u v) + wedge (plusV u v) (plusV (plusV u v) w))/2.
+Definition measure (t:R) (r:Route) :=
+ let u := axis t in let v := axis (2*t) in let w := axis (3*t) in
+ (match r with
+ | r235 => area u v w | r253 => area u w v | r325 => area v u w
+ | r352 => area v w u | r523 => area w u v | r532 => area w v u
+ end) - area u v w.
+Definition classOf (r:Route) : nat :=
+ match r with r235 => 0 | r253 | r325 => 1 | r352 | r523 => 2 | r532 => 3 end%nat.
+Definition bit (r:Route) := match r with r235 | r253 | r523 => true | _ => false end.
+Definition leftTie := r253.
+Definition rightTie := r325.

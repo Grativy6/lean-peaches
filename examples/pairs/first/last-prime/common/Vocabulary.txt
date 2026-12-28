@@ -1,0 +1,97 @@
+[Lean]
+import FullWidth
+noncomputable section
+namespace LastPrime
+set_option exponentiation.threshold 8192
+set_option maxRecDepth 65536
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def either (p q : Prop) := p ∨ q
+def neN (x y : Nat) := x≠y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def power (k : Nat) := 2^k
+def len := @List.length Nat
+def nodup (xs : Names) := xs.Nodup
+def containsN (i : Nat) (xs : Names) := i ∈ xs
+def rangeN := List.range
+def nilN : Names := []
+def consN (i : Nat) (xs : Names) := i :: xs
+def negP (p : Prop) := ¬ p
+def remN (x y : Nat) := x%y
+def prime := Nat.Prime
+def divides (x y : Nat) := x∣y
+def period := Nat.lcmUpto
+def count (n : Nat) := Window.K.ways n 16
+def pascal (n : Nat) := ∑ j ∈ Finset.range 17, n.choose j
+abbrev Wide := Nat
+def eqW (u v : Wide) := u=v
+def ltW (u v : Wide) := u<v
+def addW (u v : Wide) := u+v
+def modW (u v : Wide) := u%v
+def dividesW (u v : Wide) := v%u=0
+def bits (n : Nat) : Wide := 2^n
+def wideCount (n : Nat) : Wide := count n
+def subN (a b : Nat) := a-b
+def whole (z : Wide) := z
+def atRow := SplitTicket.atRow
+def best := SplitTicket.best
+def samples := SplitTicket.samples.map atRow
+def howMany (q : Nat) := (Window.Prefix.primes q 16).card
+[Rocq]
+From Stdlib Require Import List Arith ZArith.
+Require DeeperRows RowScale PolynomialRows LastTurns CutoffSteps NineteenLeft
+  JoinPrefix OddPositions Ends16 RecordTest OptimalRow WidthPrice FullWidth.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition either (p q:Prop) := p \/ q.
+Definition neN (x y:nat) := x<>y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition power (k:nat) := 2^k.
+Definition len := @length nat.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition rangeN := seq 0.
+Definition nilN := @nil nat.
+Definition consN := @cons nat.
+Definition negP (p:Prop) := ~p.
+Definition remN := Nat.modulo.
+Definition prime := DeeperRows.prime.
+Definition divides := Nat.divide.
+Definition period := RowScale.common.
+Definition count (n:nat) := RowScale.ways n 16.
+Definition pascal (n:nat) := RowScale.ways n 16.
+Definition Wide := Z.
+Definition eqW (u v:Wide) := u=v.
+Definition ltW := Z.lt.
+Definition addW := Z.add.
+Definition modW := Z.modulo.
+Definition dividesW := Z.divide.
+Definition bits := PolynomialRows.bits.
+Definition wideCount := Ends16.value.
+Definition subN := Nat.sub.
+Definition whole := Z.to_nat.
+Definition atRow := WidthPrice.atRow.
+Definition best := WidthPrice.best.
+Definition samples := map atRow WidthPrice.samples.
+Definition howMany (q:nat) := length (filter JoinPrefix.isPrime (seq 17 (q-16))).

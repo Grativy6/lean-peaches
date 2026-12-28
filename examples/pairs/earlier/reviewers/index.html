@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every permitted pair · Two Christmas councils</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　164 × 165</b><nav><a href="#triangle">The puzzle</a><a href="#desk">Repair a rule</a><a href="#draws">Check the draw</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Every permitted pair</h1>
+ <p>Three reviewers see different parts of a draw. Each seat holds a zero or a one. Each reviewer publishes the pairs they would allow.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#303955" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <path d="M33 106 110 23l75 83H33" stroke-dasharray="5 5"/>
+ <g transform="translate(25 70)rotate(-8 32 31)"><rect width="62" height="56" rx="8" fill="#c4e4df"/>
+ <path d="M31 2v52M2 28h58"/><circle cx="16" cy="14" r="8" fill="#288577"/><circle cx="46" cy="42" r="8" fill="#288577"/></g>
+ <g transform="translate(131 70)rotate(8 32 31)"><rect width="62" height="56" rx="8" fill="#efb87e"/>
+ <path d="M31 2v52M2 28h58"/><circle cx="16" cy="42" r="8" fill="#bf612e"/><circle cx="46" cy="14" r="8" fill="#bf612e"/></g>
+ <rect x="79" y="10" width="62" height="56" rx="8" fill="#fffdf5"/><path d="M110 11v53M80 38h60"/>
+ <circle cx="95" cy="24" r="8" fill="#288577"/><circle cx="125" cy="52" r="8" fill="#288577"/>
+ <path d="M118 24h14m-7-7v14" stroke="#b65332" stroke-width="4"/><path d="m152 15 10-7m-9 17 14 1m-15 9 10 6" stroke="#b65332"/>
+</svg>
+</section>
+<section class="demo" id="triangle">
+ <div class="kicker">01　/　One draw, three reviewers</div>
+ <h2>Did one addition fix the review?</h2>
+ <div class="sheets">
+  <div><b>A → B</b><span>00　11</span>Same</div>
+  <div><b>B → C</b><span>00　11</span>Same</div>
+  <div><b>C → A</b><span>01　10</span>Different</div>
+ </div>
+ <p>A must equal B, B must equal C, but C must differ from A. No draw works. Now allow <strong>01</strong> on A → B as well. The draw <strong>011</strong> works.</p>
+ <p>Keeping the old permissions, can every listed pair now occur in <em>some</em> complete draw? Each pair can use a different draw.</p>
+ <div class="buttons"><button id="yes">Yes, all seven</button><button id="no" class="soft">Some still fail</button></div>
+ <div id="answer" hidden aria-live="polite"><b id="feedback"></b><p>011 uses AB 01, BC 11 and CA 10. Four pairs have no witness. Try adding BC 10 and CA 00 as well.</p></div>
+</section>
+<section id="desk">
+ <div class="kicker">02　/　Keep the original pairs</div>
+ <h2>Find the smallest repair</h2>
+ <p>Choose the original rule on each link. Click any optional pairs you are willing to add. Then check whether a subset of those additions can give <strong>every</strong> permitted pair a witness.</p>
+ <div class="buttons" id="presets">
+  <button id="one" class="soft">One addition</button><button id="three" class="soft">Three additions</button>
+  <button id="four" class="soft">Two double links</button><button id="even" class="soft">Start consistent</button>
+ </div>
+ <div class="buttons">
+  <label>Seats <select id="n"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+  <button id="all" class="soft">Allow any addition</button><button id="clear" class="soft">Remove all additions</button>
+ </div>
+ <div id="editor"></div>
+ <p class="muted">Changing a rule clears its optional selections. Letters run clockwise and the last link returns to A.</p>
+ <button id="run">Check the ring</button>
+ <p id="message" role="status"></p>
+ <div hidden id="solution">
+  <div class="figures">
+   <div><span id="drawCount"></span>Draws with all additions</div>
+   <div><span id="lost"></span>Pairs without a witness</div>
+   <div><span id="cost"></span>Least additions needed</div>
+  </div>
+  <p id="finding"></p>
+  <section class="demo">
+   <h3>Follow one pair</h3>
+   <div class="buttons">
+    <button class="soft" id="whole">All selected pairs</button>
+    <label id="choice">Minimum repair <select id="plans"></select></label>
+    <button class="soft" id="least">Show repair</button>
+   </div>
+   <p id="scope"></p>
+   <p id="detail" aria-live="polite"></p>
+   <div id="pairs"></div>
+   <details><summary id="howMany">All complete draws</summary><p id="words"></p></details>
+  </section>
+  <button class="soft" id="again">Recheck all witnesses</button>
+ </div>
+ <div class="carry">
+  <label for="note">What do you want the next reviewer to test?</label>
+  <textarea id="note" rows="2" placeholder="Leave a question with the result"></textarea>
+  <div class="buttons"><button id="save" hidden>Save result + note</button><button class="soft" id="question">Save inputs</button></div>
+  <p class="muted">The result lists every minimum choice, plus witnesses for all selected pairs and the first minimum. Files stay on your device. <a href="MAP.md">Check a receipt</a></p>
+ </div>
+</section>
+<section class="demo" id="draws">
+ <div class="kicker">03　/　The same middle occurrence</div>
+ <h2>Did they mean the same B?</h2>
+ <p>This separate check uses three names in order. The left reviewer saw A → B in draw 17. The right saw B → C. A translator proposes a draw number for B. Both the right record and the proposed link must match the left occurrence.</p>
+ <div class="buttons">
+  <label>Right draw <select id="right"><option>18</option><option>17</option></select></label>
+  <label>Offered draw <select id="offer"><option>17</option><option>18</option></select></label>
+  <button id="join">Check the link</button>
+ </div>
+ <p id="reply" aria-live="polite"></p>
+ <p class="muted">The name B alone cannot establish which occurrence was seen. No label can independently authenticate the underlying observation.</p>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="ARGUMENT.md">Proof</a><a href="CARD.md">Row key</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav><p>Room A　/　28 December 2026　·　The Same B and Three Reviewers</p></footer>
+<script src="pairs.js"></script><script src="audit.js"></script><script src="page.js"></script></body></html>

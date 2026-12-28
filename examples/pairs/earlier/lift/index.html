@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the lift · Room A</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　155–157</b><nav><a href="#labels">Floor labels</a><a href="#desk">Your ticks</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Before the lift</h1>
+ <p>A whole-meter display watches a moving marker. One reading goes missing. What changes if the clock loses its place too?</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#20394d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="114" cy="85" rx="98" ry="59" stroke="none" fill="#f2cf88"/>
+<path d="M38 128H202M52 126V16Q52 8 60 8H159Q167 8 167 16V126" fill="#bbded1"/>
+<path d="M65 126V43H154V126M110 44V126" fill="#fffaf0"/>
+<rect x="82" y="14" width="57" height="23" rx="5" fill="#20394d"/>
+<path d="M91 27L97 21L103 27M112 21L116 19V31M126 21L130 19V31" stroke="#fffdf5"/>
+<path d="M87 58V104M79 67L87 58L95 67M132 58V104M124 95L132 104L140 95" stroke="#217361" stroke-width="4"/>
+<rect x="174" y="59" width="25" height="45" rx="6" fill="#fffaf1"/>
+<circle cx="186.5" cy="72" r="5" fill="#ed8854"/><circle cx="186.5" cy="91" r="5" fill="#b9d6ca"/>
+<circle cx="45" cy="95" r="29" fill="#f29a70"/>
+<circle cx="45" cy="95" r="22" fill="#fff9e9"/>
+<path d="M45 79V95L55 102M30 67L24 57M17 75L7 70M44 58V51"/>
+</svg>
+</section>
+<noscript><a href="README.md">Try the paper version</a>.</noscript>
+<section class="demo" id="start">
+ <div class="kicker">12 floors · One reading lost</div>
+ <h2>Which floors still fit?</h2>
+ <p>The floors run from 0 to 11. At each tick, add the tick number to the floor and divide by 12, rounding down. We looked at ticks 0, 4, 8, 12, 16 and 20.</p>
+ <div class="tape"><span>Readings</span><b>0</b><b>0</b><b>1</b><b>1</b><b>1</b></div>
+ <div class="tape times"><span>Ticks</span><b>?</b><b>?</b><b>?</b><b>?</b><b>?</b></div>
+ <p>These five readings survived in order. Without the timestamps, <strong>how many floors</strong> could have produced them?</p>
+ <div id="guesses" class="buttons" role="group" aria-label="Number of possible floors">
+  <button class="soft" data-count="4">Four</button><button class="soft" data-count="5">Five</button>
+  <button class="soft" data-count="8">Eight</button><button class="soft" data-count="12">All twelve</button>
+ </div>
+ <div id="answer" hidden>
+  <h3 id="outcome" role="status"></h3>
+  <div id="choice" class="buttons" role="group" aria-label="Which ticks survived">
+   <button data-lost="-1" class="soft">Clock missing</button><button data-lost="0" class="soft">First tick lost</button><button data-lost="5" class="soft">Last tick lost</button>
+  </div>
+  <div id="car" aria-label="Possible floors"></div>
+  <p id="eligible" aria-live="polite"></p>
+  <p>The passenger sends a label <strong>before</strong> the loss. Four labels work with the clock, eight without it. The extra bit pays for the missing time information.</p>
+  <button id="reset" class="soft">Start again</button>
+ </div>
+</section>
+<section id="labels" class="wide">
+ <div class="kicker">One label · A choice of strides</div>
+ <h2 id="labelTitle">Where does the block start?</h2>
+ <p>Now the lift has 12 floors and a complete recording. You can take a reading every third tick or every fourth tick. The passenger must send the same label before you choose.</p>
+ <div class="columns">
+  <div>
+   <div class="spread"><label for="floor">Passenger floor</label><output id="actual" for="floor"></output></div>
+   <input type="range" id="floor" min="0" max="11" value="5">
+   <div class="buttons" role="group" aria-label="Observation stride"><button data-step="3" class="soft">Every third tick</button><button data-step="4" class="soft">Every fourth</button></div>
+   <p id="walk"></p><p id="block"></p>
+   <button id="shuffle" class="soft">Reverse readings</button>
+  </div>
+  <div class="panel" aria-live="polite"><div id="tag" class="kicker"></div>
+   <h3 id="naive"></h3><p id="wrap"></p><p id="actualRule"></p>
+  </div>
+ </div>
+ <details><summary>How do the three original studies fit?</summary>
+  <p><b>#155 · The Last Meter.</b> At most eight of sixteen floors share a width-eight still reading. Four labels cannot distinguish them. Eight labels, or three bits, suffice.</p>
+  <p><b>#156 · The Moving Shadow.</b> A known starting time and one reading at each nonzero phase distinguish all sixteen floors. Missing a required phase can leave a tie.</p>
+  <p><b>#157 · Every Third Tick.</b> On sixteen floors, stride three visits every phase. Stride four leaves groups of four tied even if you watch forever.</p>
+  <p><a href="ARGUMENT.md">Follow the argument and the new label test</a></p>
+ </details>
+</section>
+<section id="desk" class="demo">
+ <div class="kicker">Check a schedule</div>
+ <h2>How many labels do you need?</h2>
+ <p>Choose the observation times in advance. Both people know the schedule. After erasures, the observer either knows the surviving times or sees only the remaining readings in order.</p>
+ <div class="buttons"><button data-load="0" class="soft">Two sweeps</button><button data-load="1" class="soft">Ticks 1 and 5</button><button data-load="2" class="soft">Add tick 7</button></div>
+ <div class="columns">
+  <div>
+   <div class="fields"><label>Floors<input id="n" type="number" value="12" min="1" max="12"></label>
+   <label>Loss allowance<input id="e" type="number" value="1" min="0" max="2"></label></div>
+   <label>Scheduled ticks<input id="times" type="text" value="0 4 8 12 16 20" autocomplete="off"></label>
+   <label class="inline"><input id="posted" type="checkbox"> Show surviving timestamps</label>
+   <div class="buttons"><button id="solve">Check schedule</button><button id="again" class="soft">Test prior receipt</button></div>
+   <p class="fine">1–12 floors, 0–2 losses, up to 16 ticks in time order. A repeated tick counts twice. Leave the list empty to try no readings.</p>
+  </div>
+  <div>
+   <div role="status" id="message">Try the two sweeps. Then compare ticks 1 and 5 with the same schedule plus tick 7.</div>
+   <div id="result" hidden>
+    <p id="assignment"></p>
+    <p id="reason"></p>
+    <details id="pairs"><summary>See which floors can tie</summary><div id="examples"></div></details>
+    <label>Your objection or next test<textarea id="note" rows="2"></textarea></label>
+    <button id="save">Save receipt and note</button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="wide">
+ <h3>Try to break a shortcut</h3>
+ <p>Load <strong>Ticks 1 and 5</strong> with the timestamps hidden. Can two labels work if each surviving number fits at most two floors? Now add tick 7. Can the label be the even or odd bit?</p>
+ <p class="fine">Runs offline. <a href="MAP.md">Inspect a receipt</a> or <a href="README.md">read the paper puzzle</a>.</p>
+</section>
+</main>
+<footer><nav><a href="origin/Source.txt">Original questions</a><a href="common/LiftPrice.terms">19 claims</a><a href="CARD.md">Calculations</a><a href="CRAB-APPLES.html">Crab Apples</a></nav>
+<p>Christopher D. Pang with Hearthline · Room A · 28 December 2026</p></footer>
+<script src="floors.js"></script><script src="review.js"></script><script src="page.js"></script>
+</body></html>

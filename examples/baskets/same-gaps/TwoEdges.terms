@@ -1,0 +1,28 @@
+@@ Ray
+fun h i o a b => both (ltZ zz h) (both (leZ zz i)
+  (both (eqZ (mulZ h (Xdiff a o)) (mulZ i (Xdiff b a)))
+        (eqZ (mulZ h (Ydiff a o)) (mulZ i (Ydiff b a)))))
+@@ FarPoint
+fun h i a b => pt (addZ (mulZ h (xx a)) (mulZ i (Xdiff b a)))
+ (addZ (mulZ h (yy a)) (mulZ i (Ydiff b a)))
+@@ Pos
+fun a b c => ltZ zz (Area a b c)
+@@ Around
+fun a b c p => both (Pos a b c) (both (Pos a b p)
+  (both (Pos c p a) (Pos c p b)))
+@@ Diamond
+fun a b c p => both (eqZ (addZ (xx a) (xx c)) (addZ (xx b) (xx p)))
+   (eqZ (addZ (yy a) (yy c)) (addZ (yy b) (yy p)))
+@@ RayLaw
+allZ (fun h => allZ (fun i => allP (fun o => allP (fun a => allP (fun b => imp (Ray h i o a b) (Segment o b a))))))
+@@ PairLaw
+allZ (fun h => allZ (fun i => allZ (fun j => allZ (fun l => allP (fun o => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Ray h i o a b) (imp (Ray j l o c p) (Arms a b c p)))))))))))
+@@ PivotLaw
+allZ (fun h => allZ (fun i => allP (fun a => allP (fun b => imp (ltZ zz h) (imp (leZ zz i)
+ (Ray h i (FarPoint h i a b) (Stretch h a) (Stretch h b)))))))
+@@ EdgesLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Around a b c p)
+  (imp (ltZ (Area a b p) (Area a b c)) (Quad w a b c p)))))))
+@@ SupportLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Around a b c p)
+  (imp (deny (eqZ (Area a b c) (Area a b p))) (Quad w a b c p)))))))

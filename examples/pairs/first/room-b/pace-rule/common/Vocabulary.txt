@@ -1,0 +1,67 @@
+[Lean]
+import PaceEngine
+noncomputable section
+open Pattern Lever PaceEngine
+
+namespace NineteenSteps
+
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def zero := 0
+abbrev Scalar := ℝ
+def allR (p : Scalar → Prop) := ∀ x, p x
+def someR (p : Scalar → Prop) := ∃ x, p x
+def eqR (x y : Scalar) := x=y
+def leR (x y : Scalar) := x≤y
+def ltR (x y : Scalar) := x<y
+def allW (p : Rates → Prop) := ∀ w, p w
+def someW (p : Rates → Prop) := ∃ w, p w
+def r1 : Scalar := 1
+def r0 : Scalar := 0
+def twice (x : Scalar) := 2*x
+def complement (x : Scalar) := 1-x
+def followsRule (x : Scalar) := Lever.Runs 16 x
+def hit := PaceEngine.stops
+[Rocq]
+From Stdlib Require Import Reals Psatz FunctionalExtensionality.
+Require AfterTheVote.
+Module F := AfterTheVote.
+
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition zero := 0.
+Open Scope R_scope.
+Definition Scalar := R.
+Definition allR (p:Scalar -> Prop) := forall x,p x.
+Definition someR (p:Scalar -> Prop) := exists x,p x.
+Definition eqR (x y:R) := x=y.
+Definition leR (x y:R) := x<=y.
+Definition ltR (x y:R) := x<y.
+Definition Rates := F.Rates.
+Definition allW (p:Rates->Prop) := forall w,p w.
+Definition someW (p:Rates->Prop) := exists w,p w.
+Definition r1:=1.
+Definition r0:=0.
+Definition twice (x:R) := 2*x.
+Definition complement (x:R) := 1-x.
+Definition Face := nat->nat->R.
+Definition see (w:Rates) j : Face :=
+ fun r f => if Nat.leb r j then F.cellMass w j r f else 0.
+Definition tip (a:Face) t := 0<a t 1%nat /\ forall i, 0<a i 1%nat -> (i<=t)%nat.
+Definition newDate (old now:Face) := exists j,0<now j 1%nat /\ old j 1%nat=0.
+Definition registers (a:Face) t := forall r f, 0<a r f -> (0<f<t)%nat ->
+   (f*(t+1)<>(f+1)*r)%nat.
+Definition fire old now := newDate old now /\ exists t, tip now t /\ registers now t.
+Definition followsRule (x:R) (w:Rates) :=
+ F.legal w /\ w 1%nat 1%nat=x /\
+ (forall j, (1<=j<16)%nat -> w (S j) (S j)=see w j 1%nat 1%nat/2) /\
+ (forall j,(16<=j)%nat ->
+ let decide:=fire (see w 16%nat) (see w j) in
+ (decide -> w (S j) (S j)=see w j 1%nat 1%nat) /\
+ (~decide -> w (S j) (S j)=see w j 1%nat 1%nat/2)).
+Definition hit (w:Rates) h :=
+ 0<w h h /\ forall j,(h<=j)%nat -> w (S j) (S j)=0.

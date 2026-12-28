@@ -1,0 +1,140 @@
+@@ Pad
+fun n a i => choose (sameN i n) zero (a i)
+@@ Old
+fun n a => accMass (Pad n a)
+@@ Ledger
+fun n a b s t f => both (eqN (f zero) zero)
+  (both (allN (fun i => implies (leN i n)
+    (eqN (Pad n a i) (addN (addN (s i) (t i)) (f (successor i))))))
+  (both (eqN (b zero) (s zero))
+  (both (allN (fun i => implies (ltN i n)
+    (eqN (b (successor i)) (addN (addN (s (successor i)) (t i)) (f i)))))
+    (eqN (b (successor n)) (f n)))))
+@@ Flows
+fun n a b f => someMap (fun s => someMap (fun t => Ledger n a b s t f))
+@@ Total
+fun n a b => eqN (Old n a (successor n)) (accMass b (successor (successor n)))
+@@ Fits
+fun n a b => both (Total n a b)
+  (allN (fun i => implies (leN i n) (both
+    (leN (accMass b (successor i)) (Old n a (successor i)))
+    (leN (Old n a i) (accMass b (successor (successor i)))))))
+@@ LocalCuts
+fun n a b f => both (Total n a b) (both (eqN (f zero) zero)
+  (allN (fun i => implies (leN i n) (both
+    (leN (Old n a i) (addN (accMass b (successor i)) (f i)))
+    (leN (addN (addN (accMass b (successor i)) (f i)) (f (successor i)))
+      (Old n a (successor i)))))))
+@@ Stays
+fun n a b f i => subN (addN (accMass b (successor i)) (f i)) (Old n a i)
+@@ Singles
+fun n a b f i => subN (Old n a (successor i))
+  (addN (addN (accMass b (successor i)) (f i)) (f (successor i)))
+@@ Base
+fun n a b i => subN (Old n a i) (accMass b (successor i))
+@@ Room
+fun n a b => Singles n a b (Base n a b)
+@@ Trade
+fun n r z => both (eqN (z zero) zero) (allN (fun i => implies (leN i n)
+  (leN (addN (z i) (z (successor i))) (r i))))
+@@ Lift
+fun n a b z i => addN (Base n a b i) (z i)
+@@ Extra
+fun n a b f i => subN (f i) (Base n a b i)
+@@ Amount
+fun n f => accMass f (successor n)
+@@ Limit
+fun n r => Amount n (takeEdge r)
+@@ Clipped
+fun r k i => subN (least k (Amount i (takeEdge r))) (least k (accMass (takeEdge r) i))
+@@ Price
+fun n r c => both (allN (fun i => implies (leN i n)
+  (either (eqN (c i) zero) (eqN (c i) (r i)))))
+  (allN (fun i => implies (ltN i n)
+    (either (eqN (c i) (r i)) (eqN (c (successor i)) (r (successor i))))))
+@@ Low
+fun n a b => Amount n (Base n a b)
+@@ High
+fun n a b => addN (Low n a b) (Limit n (Room n a b))
+@@ Occurs
+fun n a b k => someMap (fun f => both (Flows n a b f) (eqN (Amount n f) k))
+@@ Apart
+fun n r => allN (fun i => implies (ltN i n)
+  (either (eqN (r i) zero) (eqN (r (successor i)) zero)))
+@@ UniqueLedger
+fun n a b => allMap (fun s => allMap (fun t => allMap (fun f =>
+  allMap (fun u => allMap (fun v => allMap (fun g =>
+  implies (Ledger n a b s t f) (implies (Ledger n a b u v g)
+    (allN (fun i => implies (leN i n)
+      (both (eqN (s i) (u i)) (both (eqN (t i) (v i)) (eqN (f i) (g i)))))))))))))
+@@ Plan
+fun n a b k => Lift n a b (Clipped (Room n a b) (subN k (Low n a b)))
+@@ Pulse
+fun i k j => choose (sameN j (successor i)) k zero
+@@ BalanceLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun t => allMap (fun f => allN (fun i =>
+  implies (Ledger n a b s t f) (implies (leN i n)
+    (both (eqN (addN (accMass b (successor i)) (f i)) (addN (Old n a i) (s i)))
+      (eqN (Old n a (successor i))
+        (addN (addN (addN (accMass b (successor i)) (f i)) (f (successor i))) (t i))))))))))))
+@@ RecoverLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun t => allMap (fun f => allN (fun i =>
+  implies (Ledger n a b s t f) (implies (leN i n)
+    (both (eqN (s i) (Stays n a b f i)) (eqN (t i) (Singles n a b f i)))))))))))
+@@ CutsLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun f =>
+  iffP (Flows n a b f) (LocalCuts n a b f)))))
+@@ BaselineLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  iffP (Fits n a b) (Ledger n a b (Stays n a b (Base n a b)) (Room n a b) (Base n a b)))))
+@@ ReportsLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  iffP (someMap (fun f => Flows n a b f)) (Fits n a b))))
+@@ LiftLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun z =>
+  iffP (Flows n a b (Lift n a b z)) (both (Fits n a b) (Trade n (Room n a b) z))))))
+@@ AllLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun f =>
+  implies (Flows n a b f) (both (Trade n (Room n a b) (Extra n a b f))
+    (allN (fun i => implies (leN i n) (eqN (f i) (Lift n a b (Extra n a b f) i)))))))))
+@@ GreedyLaw
+allN (fun n => allMap (fun r =>
+  Trade n r (takeEdge r)))
+@@ CeilingLaw
+allN (fun n => allMap (fun r => allMap (fun z => allMap (fun c =>
+  implies (Trade n r z) (implies (Price n r c) (leN (Amount n z) (Amount n c)))))))
+@@ CoverLaw
+allN (fun n => allMap (fun r =>
+  someMap (fun c => both (Price n r c) (eqN (Amount n c) (Limit n r)))))
+@@ ClipLaw
+allN (fun n => allMap (fun r => allN (fun k =>
+  both (Trade n r (Clipped r k)) (eqN (Amount n (Clipped r k)) (least k (Limit n r))))))
+@@ RangeLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun k =>
+  iffP (Occurs n a b k) (both (Fits n a b)
+    (both (leN (Low n a b) k) (leN k (High n a b))))))))
+@@ GapLaw
+allN (fun n => allMap (fun r =>
+  iffP (eqN (Limit n r) zero) (Apart n r)))
+@@ UniqueLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  implies (Fits n a b) (iffP (UniqueLedger n a b) (Apart n (Room n a b))))))
+@@ CountLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  implies (Fits n a b) (iffP (UniqueLedger n a b) (eqN (Low n a b) (High n a b))))))
+@@ PlanLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun k =>
+  iffP (Occurs n a b k)
+    (both (Ledger n a b (Stays n a b (Plan n a b k)) (Singles n a b (Plan n a b k)) (Plan n a b k))
+      (eqN (Amount n (Plan n a b k)) k))))))
+@@ InvoiceLaw
+allN (fun n => allMap (fun r => allMap (fun z => allMap (fun c =>
+  implies (Trade n r z) (implies (Price n r c)
+    (implies (eqN (Amount n z) (Amount n c)) (eqN (Amount n z) (Limit n r))))))))
+@@ WindowLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun i => allN (fun k =>
+  implies (ltN i n) (iffP
+    (someMap (fun f => both (Flows n a b f) (eqN (f (successor i)) k)))
+    (both (Fits n a b)
+      (both (leN (Base n a b (successor i)) k)
+        (leN k (addN (Base n a b (successor i)) (least (Room n a b i) (Room n a b (successor i)))))))))))))

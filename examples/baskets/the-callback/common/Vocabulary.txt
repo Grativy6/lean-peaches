@@ -1,0 +1,90 @@
+[Lean]
+import BeforeTheTrip
+
+/-! A trusted call to resolve a held eight-position order. -/
+namespace TheCallback
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip
+
+def strings : Nat → Batch
+  | 0 => [[]]
+  | n+1 => (strings n).map (List.cons false) ++ (strings n).map (List.cons true)
+def profiles (f : Bits → Row) (v : Batch) : History := v.map f
+def freq (v : History) (t : Row) := (v.filter (fun a => a == t)).length
+def nrows (v : History) (p : Row → Bool) := (v.filter p).length
+def everyRow (v : History) (p : Row → Bool) := v.all p
+def eachWord (v : Batch) (p : Bits → Bool) := v.all p
+def listed (v : History) (p : Row → Bool) := v.any p
+def containsN (r : Row) (i : Nat) := r.contains i
+def someRows (p : Row → Prop) := ∃ r,p r
+def someWord (p : Bits → Prop) := ∃ x,p x
+def lastCall : Bits := [false,false,true,true,false,true,true,false]
+def lines : Row := [1,2,3,4,5,6,7]
+def noneR : Row := []
+def oneLine (a : Nat) : Row := [a]
+def askTwo (a b : Nat) : Row := [a,b]
+def askThree (a b c : Nat) : Row := [a,b,c]
+def costSet : Row := [0,2,3]
+def flipReply (p : Bool) (q : Bool) := !(p==q)
+def uniteAll (s : Row) (f : Nat → History) : History := s.flatMap f
+def keepPlans (v : History) (f : Row → Bool) := v.filter f
+def readPanel (f : Nat → Bool) : Row → Nat
+  | [] => 0
+  | j::r => Digit (f j) + 2*readPanel f r
+def thirtyTwo : Nat := 32
+def fortyEight : Nat := 48
+def oneTwelve : Nat := 112
+def twoTwentyFour : Nat := 224
+def sizeOfMap (v : History) := v.length
+def tableMap : History := [[1,2,4],[1,2,7],[1,4,7],[2,4,7],[3,5,6]]
+private def records : History := [
+  [],[],[],[2,4],[],[1],[0],[],[],[1,4],[0,4],[],[0,1,5],[],[],[0,1,4],
+  [],[2],[0,2,6],[],[0,3],[],[],[0,2],[0],[],[],[0,2,4],[],[0,1],[],[],
+  [],[1,2,7],[2],[],[1,3],[],[],[1,2],[1],[],[],[1,2,4],[],[],[0,1],[],
+  [2,3],[],[],[],[],[1,2,3],[0,2,3],[],[],[1,2],[0,2],[],[0,1,3],[],[],[0,1,2],
+  [],[4,7],[4,6],[],[5],[],[],[4],[4,5],[],[],[],[],[1,4,5],[0,4,5],[],
+  [6],[],[],[2,4,6],[],[],[0,6],[],[],[4],[0,4,6],[],[0,5],[],[],[0,4],
+  [7],[],[],[2,4,7],[],[1,7],[],[],[],[1,4,7],[4],[],[1,5],[],[],[1,4],
+  [],[2,7],[2,6],[],[3],[],[],[2],[],[],[],[2,4],[],[1],[0],[],
+  [],[7],[6],[],[3,5],[],[],[],[5],[],[],[4],[],[1,5],[0,5],[],
+  [3,6],[],[],[2,6],[],[3],[0,3,6],[],[],[],[0,6],[],[0,3,5],[],[],[0],
+  [3,7],[],[],[2,7],[],[1,3,7],[3],[],[],[1,7],[],[],[1,3,5],[],[],[1],
+  [],[2,3,7],[2,3,6],[],[],[],[],[2,3],[3],[],[],[2],[],[1,3],[0,3],[],
+  [5,6,7],[],[],[4,6,7],[],[5,7],[5,6],[],[],[4,5,7],[4,5,6],[],[],[],[],[4,5],
+  [],[6,7],[],[],[3,5,6],[],[],[6],[5,6],[],[],[4,6],[],[5],[0,5,6],[],
+  [],[],[6,7],[],[3,5,7],[],[],[7],[5,7],[],[],[4,7],[],[1,5,7],[5],[],
+  [3,6,7],[],[],[2,6,7],[],[3,7],[3,6],[],[],[7],[6],[],[3,5],[],[],[]]
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip.
+
+Fixpoint strings (n:nat) : Batch :=
+  match n with 0=>[[]] | S k=>map (cons false) (strings k) ++ map (cons true) (strings k) end.
+Definition profiles (f:Bits->Row) (v:Batch) : History := map f v.
+Definition freq (v:History) (t:Row) := length (filter (fun a=>
+   if list_eq_dec Nat.eq_dec a t then true else false) v).
+Definition nrows (v:History) (p:Row->bool) := length (filter p v).
+Definition everyRow (v:History) (p:Row->bool) := forallb p v.
+Definition eachWord (v:Batch) (p:Bits->bool) := forallb p v.
+Definition listed (v:History) (p:Row->bool) := existsb p v.
+Definition containsN (r:Row) (i:nat) := existsb (Nat.eqb i) r.
+Definition someRows (p:Row->Prop) := exists r,p r.
+Definition someWord (p:Bits->Prop) := exists x, p x.
+Definition lastCall : Bits := [false;false;true;true;false;true;true;false].
+Definition lines : Row := [1;2;3;4;5;6;7].
+Definition noneR : Row := [].
+Definition oneLine (a:nat) : Row := [a].
+Definition askTwo (a b:nat) : Row := [a;b].
+Definition askThree (a b c:nat) : Row := [a;b;c].
+Definition costSet : Row := [0;2;3].
+Definition flipReply (p:bool) (q:bool) := negb (Bool.eqb p q).
+Definition uniteAll (s:Row) (f:nat->History) : History := flat_map f s.
+Definition keepPlans (v:History) (f:Row->bool) := filter f v.
+Fixpoint readPanel (f:nat->bool) (r:Row) : nat :=
+  match r with []=>0 | j::s=>Digit (f j)+2*readPanel f s end.
+Definition thirtyTwo : nat := 32.
+Definition fortyEight : nat := 48.
+Definition oneTwelve : nat := 112.
+Definition twoTwentyFour : nat := 224.
+Definition sizeOfMap (v:History) := length v.
+Definition tableMap : History := [[1;2;4];[1;2;7];[1;4;7];[2;4;7];[3;5;6]].

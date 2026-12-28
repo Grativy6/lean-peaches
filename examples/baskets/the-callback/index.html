@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The callback · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tools{margin:0 0 15px}.tools .row{justify-content:flex-start}.head{padding:22px 0 20px}.head h1{font-size:clamp(42px,4.7vw,61px)}.head p{max-width:824px}.head svg{width:152px}.row{gap:8px}.left{justify-content:flex-start}.tools{margin-bottom:14px}
+button:hover{border-color:#5b8274}button:disabled{cursor:default;opacity:.6}label{font-weight:650;font-size:14px}
+select{padding:9px}.board{background:radial-gradient(ellipse at 22% 0%,#1a4d48,#10323a 55%,#0e2437);gap:12px;padding:21px 26px}
+.board button{background:#234751;color:#f1fcf7;border-color:#557877;font:600 20px/1.3 Consolas,monospace}
+.board button:hover{background:#376760;border-color:#f5ce87}.board .minor{color:#bfdbd9}.board h2{color:#fff8e6;font-size:29px}
+#wire{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;text-align:center}
+#wire small{display:block;line-height:1.5;color:#c4ddd6;font-size:13px;margin-bottom:3px}
+#wire button{width:100%;padding:7px 0;min-height:42px;border-radius:7px}
+#wire button[aria-pressed=true]{background:#e1ede4;color:#183d34;border-color:#f1f6eb}#wire button.end{border:2px solid #eec078}
+#graph{display:block;width:100%;max-height:266px;margin:0 auto}#graph g[role]{cursor:pointer}#graph g[role]:is(:hover,:focus-visible) circle{stroke:#fff;stroke-width:3px}#graph g[role]:focus-visible{outline:none}
+.caption{font-size:13px;color:#d3e6df}#pairs{color:#f5d390;font-size:14px;font-weight:650}.panel{gap:13px;justify-content:flex-start;padding:21px 25px}.panel h2,.sheet h2{font-size:30px}.panel p,.sheet p,details p{font-size:15px}.segment{display:flex;align-items:center;gap:4px;background:#eeeadd;padding:4px;border-radius:10px}
+.segment button{flex:1;background:transparent;color:#244153;padding:8px 6px;min-height:38px;border:0}.segment button:hover{background:#f9f2dc}.segment button[aria-pressed=true]{background:var(--pine);color:white}
+.card{padding:11px 14px;background:#f4f1e7;border-radius:9px;border:1px solid #ded9c9}.badge{background:#e2eee5;color:#205743;border-radius:16px;padding:4px 11px;font:650 13px/1.35 var(--ui)}.badge.bad{background:#f7dfce;color:#823113}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:7px 3px;border-bottom:1px solid #ded7c5}th{font-weight:600;color:#47616d;font-size:13px}th:first-child,td:first-child{text-align:left}tr.out td{opacity:.5}tr.in td{background:#e6f1e8;font-weight:600}td.bits{font:600 15px Consolas,monospace;letter-spacing:.055em}
+td span.bad{background:#f2cca0;color:#722f12;border-radius:3px;padding:1px}td:last-child,th:last-child{min-width:54px}
+#answerKeys button{min-width:50px;font-family:Consolas,monospace;font-size:17px}#answerKeys .cancel{font:600 13px var(--ui)}
+#result{border-left:4px solid #36745c;padding:11px 14px;border-radius:3px;background:#e8f0e6;margin-top:auto;font-size:15px}
+#result strong{font-size:17px;display:block;margin-bottom:3px}#result.caution{background:#f8e6d8;border-left-color:#a45130}
+.note{margin:14px 0 21px;color:#37555b;font-size:14px}.sheet,details{padding:21px 25px;margin:15px 0;background:#fffdf7;border:1px solid #d7cfbb;border-radius:13px}.sheet h2{margin:4px 0 9px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}.stat{padding-top:16px;border-top:1px solid var(--line);margin-top:15px}.stat strong{font:normal 26px var(--serif);color:#1d5746}
+.linekeys{display:flex;gap:6px;flex-wrap:wrap}.linekeys button{padding:8px 10px;min-width:40px;font-size:16px}
+#nudge{color:#545d68;font-size:14px}.restore{min-height:35px;padding:6px 10px;font-size:13px}
+.meter{height:9px;background:#e8ddcc;border-radius:6px;overflow:hidden;margin:8px 0}.meter i{height:9px;background:#34705a;display:block}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stamps label{display:flex;align-items:center;gap:5px}.stamps select{min-height:34px;padding:5px 3px;font-size:14px}.sheet .row{gap:10px;align-items:center}.mini{font:600 15px Consolas,monospace;color:var(--pine)}
+#catalog{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}#catalog button{font-family:Consolas,monospace;padding:7px 8px;min-height:36px}
+details{background:#faf7ef;padding:0 22px}summary{font-size:17px;padding:15px 0;color:#245e4c}
+details p{margin:0 0 14px;max-width:910px}footer{padding:9px 0 30px;font-size:14px;color:#45606c}footer a{font-weight:600}footer .row{gap:17px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.head svg{display:none}.board,.panel{padding:19px 15px}.sheet{padding:20px}.split{gap:17px}#wire{gap:4px}}
+@media(max-width:856px){.grid,.split{grid-template-columns:1fr}.mast,main,footer{width:min(94%,634px)}.mast{min-height:54px;gap:5px}.head p{font-size:16px}.tools{gap:9px}.tools button,.tools select{min-height:38px;padding:6px 8px}.board,.panel{padding:20px}.segment button{font-size:14px}.tools .row{gap:6px}.split{gap:20px}.sheet{padding:19px}.mast small{font-size:10px}}
+@media(max-width:460px){header small{letter-spacing:.07em}.head{padding:15px 0}.tools .row:first-child{width:100%}.tools .row:last-child{width:100%;justify-content:flex-start}#sample{flex:1;min-width:0}.panel,.board,.sheet{padding:16px 13px}.board h2,.panel h2,.sheet h2{font-size:25px}#graph{max-height:225px}.linekeys{gap:5px}.linekeys button{min-width:34px;padding:7px}.segment button{padding:7px 2px;font-size:13px}.panel{gap:11px}.stamps{gap:7px}small{font-size:10px}#wire small{font-size:12px}#wire button{font-size:17px}td.bits{font-size:13px;letter-spacing:0}th{font-size:12px}td{font-size:14px}td:last-child,th:last-child{min-width:38px}.badge{font-size:12px}details{padding:0 15px}}
+@media(max-width:353px){.segment button{font-size:12px}#wire{gap:3px}.row{gap:5px}.stamps select{font-size:13px}#sample{font-size:13px}.linekeys{gap:4px}.mark{font-size:14px}.linekeys button{min-width:31px}td,th{padding:5px 1px}}
+@page{size:letter;margin:.33in}
+@media print{*{print-color-adjust:exact}.mast,main,footer{max-width:none;width:100%}.mast{min-height:32px;padding:3px 9px}.head{padding:8px 0}.head h1{font-size:30px;margin:0 0 3px}.head p,.note,.caption,#pairs,.panel p,.sheet p,.minor,#result,#nudge{font-size:12px}.grid,.split{grid-template-columns:1fr 1fr;gap:0}.split{gap:14px}.sheet,.panel,.board{padding:13px;gap:9px}.tools,.restore,.head svg,details,footer .row,.cancel,#edit{display:none}.sheet h2,.panel h2,.board h2{font-size:22px}.segment button,.badge,#answerKeys button,.linekeys button{font-size:12px;min-height:25px;padding:3px;min-width:28px}#wire{gap:4px}#wire button{font-size:15px;padding:2px;min-height:27px}#graph{height:180px}.sheet{margin:8px 0}.stat{margin-top:7px;padding-top:7px}.stat strong{font-size:20px}td,th,td.bits{font-size:12px;padding:4px 2px}.note{margin:7px 0}.card,#result{padding:7px 9px}.stamps{margin:4px 0;gap:4px}.stamps label,.stamps select{font-size:12px}.stamps select{min-height:21px;padding:1px}.sheet .row{gap:6px}footer{font-size:11px;padding:2px 0}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><h1>The <i>callback</i></h1><p>An invoice is on hold. At most two answers changed in transit, including the check bit K. How little can the clerk ask the sender and still recover the right order?</p></div>
+<svg viewBox="0 0 164 90" aria-hidden="true"><g stroke="#215745" stroke-width="2" fill="none"><path d="M16 57Q54 87 67 41T125 35" stroke-dasharray="4 4"/><g transform="translate(5 17) rotate(-8 30 22)"><rect width="54" height="41" rx="6" fill="#f8dfae"/><path d="M2 3L27 24 52 3" fill="#fff4cf"/><circle cx="27" cy="22" r="6" fill="#b65528" stroke="#934422"/></g><g transform="translate(91 18)"><path fill="#cedfcb" d="M4 15C12 -3 45 -3 56 14L55 26H43L39 17H21L17 26H5Z"/><path fill="#f2ca86" d="M18 27L6 44V53H55V44L43 27Z"/><circle cx="30" cy="40" r="9" fill="#f8efd5"/><circle cx="30" cy="40" r="3"/></g></g></svg></section>
+<div class="tools"><div class="row"><label for="sample">Arrival</label><select id="sample"></select></div><div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="reset">Reset</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<noscript>Use the included PDF for a static example or enable JavaScript to inspect the orders offline.</noscript>
+<section class="grid" id="table"><section class="board">
+<div class="row"><small>01 &nbsp; / &nbsp; What arrived</small><small id="stamp"></small></div>
+<div id="wire" aria-label="Change the arrival one bit at a time"></div>
+<div class="row"><h2 id="howMany"></h2><span id="pairs"></span></div>
+<svg id="graph" viewBox="0 0 478 244" role="group" aria-label="Orders and the pairs that can share a hold"></svg>
+<p id="vertex" class="caption"></p>
+<p class="minor">Choose a letter to inspect its order. A line connects orders that could share a hold. Gold marks the current candidates.</p>
+</section>
+<section class="panel"><div class="row"><small>02 &nbsp; / &nbsp; Choose a callback</small><span class="badge" id="badge"></span></div>
+<div class="segment" role="group" aria-label="Callback strategy"><button data-mode="chosen">Choose now</button><button data-mode="fixed">Fixed lines</button><button data-mode="label">Two-bit label</button></div>
+<h2 id="ask"></h2><p id="why"></p>
+<div class="row left" id="quick"><button class="restore" id="example">Try lines 6 and 3</button><button class="restore" id="auto">Shortest panel</button></div>
+<table><thead><tr><th>Order</th><th>Sent · 7 to K</th><th>Changes</th><th>Reply</th></tr></thead><tbody id="origins"></tbody></table>
+<div id="answer"><small id="answerLabel">Try a sender’s reply</small><div class="row left" id="answerKeys"></div></div>
+<div id="result" aria-live="polite"></div>
+</section></section>
+<p class="note">This exercise assumes reliable replies from the original sender. No call is placed. The CSV contains only the eight delivered bits. The separate proof reader checks the shortest suggested panel and every compatible answer.</p>
+<div class="sheet"><div class="row"><small>03 &nbsp; / &nbsp; Inspect a group</small><button id="baseline" class="restore">Restore both plans</button></div>
+<div class="split"><section><h2>Fix the lines in advance</h2><p>Use the same questions on every hold. Select a line to add or remove it. Read the replies from the lowest selected number upward.</p>
+<div id="rates" class="linekeys" style="margin-top:12px"></div>
+<div class="stat"><strong id="fixedScore"></strong><div class="meter"><i id="fillA"></i></div><p id="nudge"></p></div></section>
+<section><h2>Keep four labels</h2>
+<p>Send one of four two-bit labels for the original order. The starting labels compare lines 1 and 2, then lines 2 and 4.</p>
+<div class="stamps" id="codes"></div>
+<div class="stat"><strong id="codeScore"></strong><div class="meter"><i id="fillB"></i></div><p id="noteB"></p></div></section></div>
+<div class="row left" style="margin-top:14px"><button class="restore" id="lost">Find a hold these lines miss</button><button class="restore" id="win">Use 1, 2, 4</button><button class="restore" id="pair">Use the comparisons</button></div>
+</div>
+<details><summary>Explore the 112 held arrivals</summary>
+<p>The eight orders each have 28 ways to change two positions. Those 224 events collapse to 112 distinct arrivals. Select a group below. A repeated set of letters means the same candidate list arose from different messages.</p>
+<div class="linekeys" id="sizes"></div><div id="catalog"></div></details>
+<details><summary>Where the shape comes from</summary>
+<p>Rates descend from 7 to 1. A zero pays the base rate and a one doubles it. Exactly eight orders cost 42. K records the parity of lines 3, 5 and 6 before transit. The sender may later confirm one or more original line choices, or supply a prearranged label.</p>
+<p>Opposites differ everywhere. They cannot explain the same arrival at two changes apiece. All other pairs can. Name the four pairs A–H, B–G, C–F and D–E. Each order appears alone four times, each non-opposite pair appears twice and each triple with no opposites appears once. No larger candidate list fits.</p>
+<p>This is the incidence pattern of the vertices, edges and triangles of the four-dimensional cross-polytope. The screen is a flat drawing of its graph. Crossing lines do not add vertices.</p>
+<p>Any fixed summary must separate every non-opposite pair. Four labels suffice by giving both opposites the same label. Any individual line already tells opposites apart. A fixed list of line questions therefore has to distinguish all eight orders. Five triples work, namely 124, 127, 147, 247 and 356.</p>
+<p>The counts describe possibilities. They cannot establish the source of the replies, anyone’s authority to inspect an invoice or the frequency of real errors.</p></details>
+</main><footer><span>Branchline Systems &nbsp; · &nbsp; Invoice 42 &nbsp; / &nbsp; Offline exercise</span><div class="row"><a href="README.md">Guide</a><a href="ARGUMENT.md">Why two?</a><a href="lean/TheCallback.lean">Lean</a><a href="rocq/TheCallback.v">Rocq</a><a href="MAP.md">Replay</a></div></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s,html=(id,s)=>$(id).innerHTML=s
+const ids='ABCDEFGH',cols='7654321K',lines='1234567'
+const word=(i,n)=>i.toString(2).padStart(n,'0')
+const seq=n=>Array.from({length:n},(_,i)=>i)
+const orders=seq(128).map(i=>word(i,7)).filter(x=>[...x].reduce((a,c,j)=>a+(7-j)*(+c+1),0)===42)
+const sent=orders.map(x=>x+((+x[4]+ +x[2]+ +x[1])%2))
+const gap=(x,y)=>[...x].filter((a,i)=>a!==y[i]).length
+const changes=(x,y)=>[...x].flatMap((a,i)=>a===y[i]?[]:[cols[i]]).join(' · ')||'None'
+const read=(i,q)=>[...q].map(j=>orders[i].at(-Number(j))).join('')
+const distinct=(p,f)=>new Set(p.map(f)).size===p.length
+const compare=orders.map(s=>String(+(s[6]!==s[5]))+String(+(s[5]!==s[3])))
+const panels=['',...lines,...[...lines].flatMap((a,i)=>[...lines.slice(i+1)].map(b=>a+b))]
+const names=p=>p.map(i=>ids[i]).join('')
+function describe(s){
+ const p=sent.flatMap((x,i)=>gap(x,s)<=2?[i]:[])
+ const d=p.length?gap(s,sent[p[0]]):9
+ const state=d===9?'outside':d===0?'clean':d===1?'repair':p.length===1?'single':'ask'
+ const auto=panels.find(q=>distinct(p,i=>read(i,q)))
+ return {s,p,state,d,auto}
+}
+const all=seq(256).map(i=>describe(word(i,8)))
+const holds=all.filter(x=>x.d===2)
+const count=f=>holds.filter(x=>distinct(x.p,f)).length
+const title={clean:'Clean arrival',repair:'Single change',outside:'No explanation',single:'One possible source',ask:'On hold'}
+let current=all[108],mode='chosen',fix='12',labels=compare.slice(),key='',reply=null,vertex=0,size=3
+for(const [flag,name] of [['ask','Call the sender'],['single','A unique two-change explanation'],['repair','One changed answer'],['clean','Original order'],['outside','More than two changes']]){
+ const g=document.createElement('optgroup');g.label=name
+ for(const x of all.filter(x=>x.state===flag))g.append(new Option(x.s+'  ·  '+(names(x.p)||'Outside'),x.s))
+ $('sample').append(g)
+}
+function points(){
+ const order=[0,1,2,3,7,6,5,4]
+ const pts=[]
+ order.forEach((i,k)=>{const a=(k-3.5)*Math.PI/4;pts[i]=[Math.round(239+195*Math.cos(a)),Math.round(122+99*Math.sin(a))]})
+ const sel=current.p
+ let g=['<ellipse cx="239" cy="122" rx="195" ry="99" stroke="#a1beb0" fill="none" stroke-dasharray="2 5" opacity=".62"/>']
+ if(sel.length===3)g.push('<path d="M'+sel.map(i=>pts[i].join(' ')).join('L')+'Z" fill="#ffce7e" opacity=".17"/>')
+ for(let layer of [false,true])for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){
+  if(i+j===7)continue
+  let on=sel.includes(i)&&sel.includes(j)
+  if(layer!==on)continue
+  const [x,y]=pts[i],[u,v]=pts[j]
+  g.push('<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(on?'#ffd783':vertex===i||vertex===j?'#80bfaf':'#537a7c')+'" stroke-width="'+(on?4:vertex===i||vertex===j?2:1.3)+'"/>')
+ }
+ pts.forEach(([x,y],i)=>{
+   const hit=sel.includes(i)
+   g.push('<g transform="translate('+x+' '+y+')" role="button" tabindex="0" data-order="'+i+'" aria-label="Inspect order '+ids[i]+'" aria-pressed="'+(i===vertex)+'">'+
+    '<circle r="21" fill="'+(hit?'#ffda92':'#163b42')+'" stroke="'+(i===vertex?'white':hit?'#f0c477':'#7bb6aa')+'" stroke-width="'+(i===vertex?3:1.8)+'"/>'+
+    '<text x="0" y="7" font-size="21" font-weight="650" text-anchor="middle" fill="'+(hit?'#142d35':'#d4eee6')+'">'+ids[i]+'</text></g>')
+ })
+ html('graph',g.join(''))
+ txt('vertex',ids[vertex]+' sent '+sent[vertex]+'  ·  '+gap(sent[vertex],current.s)+' mismatches  ·  Opposite '+ids[7-vertex])
+}
+function selectWire(s){
+ current=all[parseInt(s,2)];vertex=current.p[0]??0;reply=null;key=current.auto
+ $('sample').value=s
+ txt('stamp',title[current.state]);txt('pairs',names(current.p)||'Outside')
+ txt('howMany',['No candidates','One candidate','Two candidates','Three candidates'][current.p.length])
+ html('wire',[...s].map((x,i)=>'<div><small>'+cols[i]+'</small><button data-bit="'+i+'" class="'+(i===7?'end':'')+'" aria-label="Change '+cols[i]+', currently '+x+'" aria-pressed="'+(x==='1')+'">'+x+'</button></div>').join(''))
+ points();refresh();catalog()
+}
+function value(i){return mode==='label'?labels[i]:read(i,mode==='fixed'?fix:key)}
+function refresh(){
+ const {p,state}=current,needed=p.length>1
+ const q=mode==='fixed'?fix:key
+ const clear=distinct(p,value)
+ for(let b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+ $('quick').hidden=!needed||mode!=='chosen'
+ $('answer').hidden=!needed
+ const labelsOn=mode==='label'
+ txt('badge',!p.length?'Out of scope':!needed?'No call needed':clear?'Separates all':'Some replies tie')
+ $('badge').className='badge'+(clear&&p.length?'':' bad')
+ txt('ask',!p.length?'Check the assumptions.':!needed?'Order '+names(p)+' stands alone.':labelsOn?'Ask for the agreed label.':!q?'No lines selected.':q.length===1?'Confirm line '+q+'.':'Confirm lines '+[...q].join(', ')+'.')
+ const msg={outside:'Every order differs in more than two places. Ask for a fresh record or revisit the error bound.',
+  clean:'All eight answers match. With at most two changes, every other order is too far away.',
+  repair:'The delivered pattern is one change away from a single order. No other order is within two.',
+  single:'Two answers changed. The earlier clerk held the order. Under the two-change limit, only this source fits.'}
+ txt('why',msg[state]||(labelsOn?'The two-bit code is fixed across the 112 holds. Its values can be changed below.':mode==='fixed'?'Use the same lines on every call. Edit the selection below to see how often it works.':key===current.auto?'These lines separate the candidates. Read replies in the displayed order.':'A different panel for this arrival. Read replies in the displayed order.'))
+ const fit=reply===null?p:p.filter(i=>value(i)===reply)
+ html('origins',p.length?p.map(i=>{
+  const x=sent[i],e=[...x].map((a,j)=>a===current.s[j]?a:'<span class="bad">'+a+'</span>').join('')
+  return '<tr class="'+(reply===null?'':fit.includes(i)?'in':'out')+'"><td><b>'+ids[i]+'</b></td><td class="bits">'+e+'</td><td>'+changes(x,current.s)+'</td><td class="bits">'+(needed&&value(i)||'—')+'</td></tr>'
+ }).join(''):'<tr><td colspan="4">No legal order within two changes</td></tr>')
+ const n=labelsOn?2:q.length
+ const options=n<=3?seq(2**n).map(i=>n?word(i,n):''):[...new Set(p.map(value))]
+ html('answerKeys',options.map(a=>'<button data-answer="'+a+'" aria-pressed="'+(reply===a)+'">'+(a||'Empty')+'</button>').join('')+'<button class="cancel" data-clear>Clear</button>')
+ txt('answerLabel',n<=3?'Try a sender’s reply':'Try a listed reply')
+ const label=!p.length?'Seek a new record.':!needed?'No additional reply needed.':reply===null?clear?'Ready for a reliable reply.':'This plan can leave a tie.':!fit.length?'Stop and recheck.':fit.length===1?'Only '+names(fit)+' fits.':names(fit)+' still fit.'
+ const sub=!p.length?'An empty list gives no authority to guess.':!needed?'This conclusion depends on the complete catalogue and the stated limit.':reply===null?'The table lists possible replies. No sender has been selected.':!fit.length?'The reply and delivery are inconsistent with the promises.':fit.length===1?'That conclusion assumes the original sender answered accurately.':'The reply does not settle the order. More evidence is needed.'
+ $('result').className=(!fit.length||!clear&&fit.length>1)?'caution':''
+ html('result','<strong>'+label+'</strong>'+sub)
+}
+function trial(m){
+ mode=m;reply=null;refresh()
+}
+function plans(){
+ const score=count(i=>read(i,fix)),value=count(i=>labels[i])
+ html('rates',[...lines].map(x=>'<button data-rate="'+x+'" aria-pressed="'+fix.includes(x)+'">'+x+'</button>').join(''))
+ html('codes',labels.map((v,i)=>'<label>'+ids[i]+'<select data-name="'+i+'" aria-label="Label on '+ids[i]+'">'+['00','01','10','11'].map(k=>'<option '+(v===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>').join(''))
+ txt('fixedScore',score+' of 112 holds resolved')
+ txt('codeScore',value+' of 112 holds resolved')
+ txt('nudge',score===112?'All holds resolved. Three lines are enough if chosen well.':'Try the same lines on another held message. '+(112-score)+' deliveries can leave a tie.')
+ txt('noteB',value===112?'All holds resolved. Opposite orders share a label.':'One label now covers orders that can appear in the same hold.')
+ $('fillA').style.width=score/1.12+'%';$('fillB').style.width=value/1.12+'%'
+ $('lost').disabled=score===112
+}
+function catalog(){
+ html('sizes',[1,2,3].map(i=>'<button data-size="'+i+'" aria-pressed="'+(size===i)+'">'+i+' candidate'+(i===1?'':'s')+' · '+holds.filter(x=>x.p.length===i).length+'</button>').join(''))
+ html('catalog',holds.filter(x=>x.p.length===size).map(x=>'<button data-arrive="'+x.s+'" aria-pressed="'+(x.s===current.s)+'">'+names(x.p)+' · '+x.s+'</button>').join(''))
+}
+function go(s){selectWire(s);$('table').scrollIntoView({block:'start'})}
+function move(k){let i=holds.indexOf(current);selectWire(holds[(i<0?(k>0?0:111):(i+k+112)%112)].s)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('sample').onchange=e=>selectWire(e.target.value)
+$('wire').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const j=+b.dataset.bit,s=[...current.s];s[j]=s[j]==='1'?'0':'1';selectWire(s.join(''))
+ $('wire').querySelectorAll('button')[j].focus({preventScroll:true})
+}
+function focusOrder(e){
+ const g=e.target.closest('[data-order]');if(!g)return
+ vertex=+g.dataset.order;points();$('graph').querySelector('[data-order="'+vertex+'"]').focus({preventScroll:true})
+}
+$('graph').onclick=focusOrder;$('graph').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusOrder(e)}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>trial(b.dataset.mode))
+$('auto').onclick=()=>{key=current.auto;trial('chosen')}
+$('example').onclick=()=>{key='63';trial('chosen')}
+$('answerKeys').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ reply=b.dataset.answer??null;refresh()
+ $('answerKeys').querySelector(reply===null?'[data-clear]':'[data-answer="'+reply+'"]').focus({preventScroll:true})
+}
+$('rates').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const q=b.dataset.rate;fix=fix.includes(q)?fix.replace(q,''):[...fix+q].sort().join('')
+ plans();trial('fixed');$('rates').querySelector('[data-rate="'+q+'"]').focus({preventScroll:true})
+}
+$('codes').onchange=e=>{
+ const i=+e.target.dataset.name;labels[i]=e.target.value
+ plans();trial('label');$('codes').querySelector('[data-name="'+i+'"]').focus({preventScroll:true})
+}
+$('baseline').onclick=()=>{fix='12';labels=compare.slice();plans();trial(mode)}
+$('reset').onclick=()=>{size=3;mode='chosen';fix='12';labels=compare.slice();plans();selectWire('01101100')}
+$('win').onclick=()=>{fix='124';plans();trial('fixed')}
+$('pair').onclick=()=>{labels=compare.slice();plans();trial('label')}
+$('lost').onclick=()=>{
+ const bad=holds.find(x=>!distinct(x.p,i=>read(i,fix)))
+ if(bad){mode='fixed';go(bad.s)}
+}
+$('sizes').onclick=e=>{let b=e.target.closest('button');if(b){size=+b.dataset.size;catalog();$('sizes').querySelector('[data-size="'+size+'"]').focus({preventScroll:true})}}
+$('catalog').onclick=e=>{let b=e.target.closest('button');if(b){mode='chosen';go(b.dataset.arrive)}}
+$('print').onclick=()=>window.print()
+$('save').onclick=()=>{
+ const content='wire\n'+current.s+'\n'
+ const b=document.createElement('a');b.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}))
+ b.download='callback.csv';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),2000)
+}
+plans();selectWire('01101100')
+</script></body></html>

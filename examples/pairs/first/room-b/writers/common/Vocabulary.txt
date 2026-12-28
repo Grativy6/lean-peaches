@@ -1,0 +1,45 @@
+[Lean]
+import Lawmarker
+noncomputable section
+
+namespace SurvivingVersion
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allSet (f : (Nat → Prop) → Prop) := ∀ s, f s
+def allMask (f : (Nat → Bool) → Prop) := ∀ s, f s
+def someN (f : Nat → Prop) := ∃ i, f i
+def nextN (a : Nat) := a+1
+def zero := 0
+def retained (a : Nat → Bool) (t : Nat) := Lawmarker.Author.anchor a t
+def fromVersion (j i : Nat) : Bool := decide (j ≤ i)
+[Rocq]
+From Stdlib Require Import Arith Bool Lia Classical_Prop.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allSet (f : (nat -> Prop) -> Prop) := forall s, f s.
+Definition allMask (f : (nat -> bool) -> Prop) := forall s, f s.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition nextN (a : nat) := S a.
+Definition zero := 0.
+Fixpoint retained (a : nat -> bool) (t : nat) : nat :=
+  match t with
+  | 0 => 0
+  | S i => if a i then retained a i else S i
+  end.
+Definition fromVersion (j i : nat) := Nat.leb j i.

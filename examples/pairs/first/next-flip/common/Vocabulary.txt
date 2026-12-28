@@ -1,0 +1,74 @@
+[Lean]
+import NextStart
+
+namespace NextFlip
+open Window.K Window.Warning Window.Samples
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+
+def allN (p : ℕ → Prop) := ∀ n, p n
+def someN (p : ℕ → Prop) := ∃ n, p n
+def both (p q : Prop) := p ∧ q
+def given (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬p
+def eqN (a b : ℕ) := a=b
+def leN (a b : ℕ) := a≤b
+def ltN (a b : ℕ) := a<b
+def addN (a b : ℕ) := a+b
+def subN (a b : ℕ) := a-b
+def pow (a : ℕ) := 2^a
+def level (k : ℕ) := k.log2-1
+def block (m : ℕ) := 2^(m+1)
+def gap (m a : ℕ) := stride (m+1) a
+def step (m a u : ℕ) := gap m a * (2*u+1)
+def widthAt (a : ℕ) := 2*a+2
+def phase (t : ℕ) := t%4
+def digit := FlipDigits.digit
+def roundUp := NextStart.above
+def waitFor := NextStart.offset
+def fits (k n q t b : ℕ) :=
+  forecast k n q t ≡ ways (n+q*t) k [MOD 2^b]
+def natural (k n q t b : ℕ) :=
+  forecast k n q t % 2^b = ways (n+q*t) k % 2^b
+def straightAt (k n q t : ℕ) := forecast k n q t=ways (n+q*t) k
+def corrected (m a k n t q : ℕ) :=
+  forecast k n q t + 2^(2*a+2)*(t/2)*ShiftError.marker m k n ≡ ways (n+q*t) k [MOD 2^(2*a+3)]
+def pairAt (k n q t d x y : ℕ) :=
+  forecast k n q t % 2^d = x ∧ ways (n+q*t) k % 2^d=y
+[Rocq]
+From Stdlib Require Import Arith ZArith PeanoNat Lia.
+Require PublicCounter RowScale ShiftedRow TwinLag OddSpacing WorstStart
+  TriggerDigits FirstTrigger ReadTable.
+Open Scope nat_scope.
+
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition someN (p:nat->Prop) := exists n,p n.
+Definition both (p q:Prop) := p /\ q.
+Definition given (p q:Prop) := p -> q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition deny (p:Prop) := ~p.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition addN (a b:nat) := a+b.
+Definition subN (a b:nat) := a-b.
+Definition pow := PublicCounter.pow.
+Definition level (k:nat) := Nat.log2 k - 1.
+Definition block := TwinLag.block.
+Definition gap := TwinLag.stride.
+Definition step := OddSpacing.space.
+Definition widthAt (a:nat) := 2*a+2.
+Definition phase (t:nat) := t mod 4.
+Definition digit := TriggerDigits.digit.
+Definition roundUp := FirstTrigger.above.
+Definition waitFor := FirstTrigger.offset.
+Definition fits := OddSpacing.fits.
+Definition natural k n q t b :=
+  ReadTable.natural k n q t mod pow b=RowScale.ways (n+q*t) k mod pow b.
+Definition straightAt k n q t := OddSpacing.forecast k n q t=PublicCounter.row (n+q*t) (S k).
+Definition corrected m a k n t q :=
+  (PublicCounter.unit (2*a+3) | OddSpacing.difference k n q t-OddSpacing.correction m a k n t)%Z.
+Definition pairAt k n q t d x y :=
+  (OddSpacing.forecast k n q t mod PublicCounter.unit d=Z.of_nat x /\
+   PublicCounter.row (n+q*t)%nat (S k) mod PublicCounter.unit d=Z.of_nat y)%Z.

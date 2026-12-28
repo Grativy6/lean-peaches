@@ -1,0 +1,38 @@
+// Bracket the source verbatim, so the test can read the private shape table.
+mod original {
+@@ORIGINAL@@
+    pub fn original_main() -> std::io::Result<()> { main() }
+    pub fn tally(reverse:bool) -> std::io::Result<()> {
+        use std::io::Write;
+        let d=Desk::new();
+        let mut out=std::io::BufWriter::new(std::io::stdout().lock());
+        let held:Vec<(usize,usize)>=(0..=255).filter_map(|wire|{
+            let size=candidate_set(&d.r,wire).len();
+            if size==0{None}else{Some((wire as usize,size-1))}
+        }).collect();
+        assert_eq!(held.len(),112);
+        for offset in 0..MAX {
+            let n=if reverse {MAX-offset}else{offset+1};
+            let plan=d.shape(n);
+            let (mut one,mut two)=(0u128,0u128);
+            for (i,&(w,floor))in held.iter().enumerate(){
+                let q=plan[w]as usize;
+                assert!(d.permitted[w][q]);
+                let extra=FEE[q].checked_sub(floor).expect("fee below the minimum");
+                assert!(extra<=2);
+                if extra>0{one|=1<<i;}
+                if extra>1{two|=1<<i;}
+            }
+            out.write_all(&one.to_le_bytes()[..14])?;
+            out.write_all(&two.to_le_bytes()[..14])?;
+        }
+        out.flush()
+    }
+}
+fn main()->std::io::Result<()> {
+    match std::env::args().nth(1).as_deref(){
+        Some("--forward")=>original::tally(false),
+        Some("--backward")=>original::tally(true),
+        _=>original::original_main()
+    }
+}

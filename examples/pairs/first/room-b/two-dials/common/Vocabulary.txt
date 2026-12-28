@@ -1,0 +1,41 @@
+[Lean]
+import Exposure
+noncomputable section
+open TwoPrimes
+
+namespace TwoDials
+
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 11) := ⟨by decide⟩
+def fitsNow (d k : Nat) := Fits 7 11 d k
+def ask (d b : Nat) := if d < 9 then 0 else if d < b then 1 else 2
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat Bool Lia.
+Import ListNotations.
+
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+(* A full row is tabulated on 0,...,p-1. Both integer arguments
+   are periodic modulo p. 77 is one joint period of the two inputs. *)
+Definition rootCount p d x :=
+ let z:=((x*x mod p)*x + (p-((d*d mod p)*x) mod p)) mod p in
+ length (filter (fun y=>(y*y mod p)=?z) (seq 0 p)).
+Definition row p d := map (rootCount p (d mod p)) (seq 0 p).
+Definition aligned p d :=
+ map (fun i=>rootCount p (d mod p) (((d mod p)*i) mod p)) (seq 0 p).
+Definition tables := (list nat * list nat)%type.
+Definition raw d := (row 7 (d mod 77),row 11 (d mod 77)).
+Definition goal d := (aligned 7 (d mod 77),aligned 11 (d mod 77)).
+Definition ok d := negb ((d mod 7 =? 0) || (d mod 11 =? 0)).
+Definition source D d := 0<d /\ d<=D /\ ok d=true.
+Definition fitsNow D k := exists (code:nat->nat) (read:tables->nat->tables),
+ forall d, source D d -> code d<2^k /\ read (raw d) (code d)=goal d.
+Definition ask d b := if d<?9 then 0 else if d<?b then 1 else 2.

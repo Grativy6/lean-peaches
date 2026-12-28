@@ -1,0 +1,64 @@
+[Lean]
+import EveryMenu
+open Window.K Window.Warning Window.Menu
+set_option maxRecDepth 7000
+set_option maxHeartbeats 3500000
+set_option Elab.async false
+
+namespace MeterReturn
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def someN (f : Nat → Prop) := ∃ i, f i
+def someMap (f : (Nat → Nat) → Prop) := ∃ p, f p
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def menus (P : List Nat → Prop) := ∀ ms, P ms
+def valid (ms : List Nat) := Panel ms.toFinset
+def actual := Realizes
+def linked (ms : List Nat) := Matches ms.toFinset
+def freshRead (ms : List Nat) := Passes ms.toFinset
+def twice (k : Nat) := 2*k
+def price3 (n : Nat) := ways n 3
+def power6 (d : Nat) := (6:Nat)^d
+def agree6 (d i j : Nat) := i ≡ j [MOD 6^d]
+def trace6 (f : Nat → Nat) := History 6 3 (2^9) (fun d => 6*f d)
+[Rocq]
+From Stdlib Require Import Arith Lia List ZArith.
+Require RowScale NoLongRun AllBases HistoryLift SixGrid QuickSix.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition someMap (f : (nat -> nat) -> Prop) := exists p, f p.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition menus (P:list nat -> Prop) := forall ms,P ms.
+Definition valid := AllBases.panel.
+Definition actual := NoLongRun.realized.
+Definition linked := AllBases.synced.
+Definition freshRead := AllBases.fresh.
+Definition twice (k:nat) := 2*k.
+Definition price3 (n:nat) := RowScale.ways n 3.
+Definition power6 (d:nat) := 6^d.
+Definition agree6 (d i j:nat) := i mod 6^d=j mod 6^d.
+Definition trace6 (f:nat -> nat) := HistoryLift.history 6 3 9 (fun d=>6*f d).

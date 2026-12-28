@@ -1,0 +1,23 @@
+@@ GapLaw : Prop
+allG (fun gs => allN (fun t => allN (fun e =>
+  iffP (protect gs t e) (separates gs (plus (plus (times 2 t) e) 1)))))
+@@ WitnessLaw : Prop
+allG (fun gs => allN (fun t => allN (fun e =>
+  iffP (physicalTest gs t e) (separates gs (plus (plus (times 2 t) e) 1)))))
+@@ PlanLaw : Prop
+allN (fun k => allN (fun t => allN (fun e => allN (fun n =>
+  iffP (possiblePlan k t e n)
+    (both (pos k) (leN (cost k (plus (plus (times 2 t) e) 1)) n))))))
+@@ PhysicalLaw : Prop
+allN (fun k => allN (fun t => allN (fun e => allN (fun n =>
+  iffP (possiblePhysical k t e n)
+    (both (pos k) (leN (cost k (plus (plus (times 2 t) e) 1)) n))))))
+@@ TieLaw : Prop
+allN (fun d => iffP (both (pos d) (eqN (twoFee d) (threeFee d)))
+  (either (eqN d 3) (eqN d 4)))
+@@ FiveLaw : Prop
+both (both (possiblePlan 2 1 0 5) (deny (possiblePhysical 2 1 0 4)))
+     (both (possiblePlan 3 1 0 5) (deny (possiblePhysical 3 1 0 4)))
+@@ SevenLaw : Prop
+both (both (possiblePlan 2 2 0 9) (deny (possiblePhysical 2 2 0 8)))
+     (both (possiblePlan 3 2 0 7) (deny (possiblePhysical 3 2 0 6)))

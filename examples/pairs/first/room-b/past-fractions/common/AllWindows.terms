@@ -1,0 +1,25 @@
+@@ Missing : Nat → Prop
+fun k => allN (fun q => allLists (fun xs => implies (uniqueRows xs)
+  (implies (allN (fun r => implies (inList r xs) (reaches k q r)))
+    (leN (plusN (lengthN xs) 2) k))))
+@@ Certified : Nat → Nat → Nat → Nat → List Nat → Prop
+fun b d a x xs => both (uniqueRows xs) (allN (fun k => implies (inList k xs)
+  (both (leN a k) (both (ltN k (plusN a x))
+    (both (eqN (low k d) b) (Missing k))))))
+@@ Margin : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Prop
+fun b d r s m a x => both (ltN 0 (population b d a x))
+  (someList (fun xs => both (Certified b d a x xs)
+    (leN (timesN (plusN (timesN m r) 1) (population b d a x))
+         (timesN (timesN m s) (lengthN xs)))))
+@@ Prefix : Nat → Nat → Nat → Nat → Prop
+fun b d r s => someN (fun m => both (ltN 0 m) (someN (fun v =>
+  allN (fun x => implies (leN v x) (Margin b d r s m 0 x)))))
+@@ Uniform : Nat → Nat → Nat → Nat → Prop
+fun b d r s => someN (fun m => both (ltN 0 m) (someN (fun v =>
+  allN (fun a => allN (fun x => implies (leN v x) (Margin b d r s m a x))))))
+@@ OriginalLaw : Prop
+both (Prefix 78 7 11 12) (both (Prefix 59 7 3 4)
+  (both (Prefix 14 5 47 48) (Prefix 27 5 15 16)))
+@@ IntervalLaw : Prop
+both (Uniform 78 7 11 12) (both (Uniform 59 7 3 4)
+  (both (Uniform 14 5 47 48) (Uniform 27 5 15 16)))

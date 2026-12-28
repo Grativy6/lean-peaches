@@ -1,0 +1,160 @@
+@@ Origins
+fun z => selectN Universe (fun i => sameN (mismatch (Protected i) z) two)
+@@ OnHold
+fun z i => both (ltN i eight) (both (eqN (width z) eight)
+  (both (leN (mismatch (Protected i) z) two) (eqN (Counter z) zero)))
+@@ Panels
+profiles Origins (strings eight)
+@@ SignatureOf
+fun m => selectN Universe (atB m)
+@@ ModelCount
+fun s => choose (sameN (total s) zero) (addN oneTwelve thirtyTwo)
+  (choose (andB (lessB (total s) four) (together (fun i j => notB (sameN i (Opp j))) s))
+    (power (minus three (total s))) zero)
+@@ FaceCheck
+fun m => sameN (freq Panels (SignatureOf m)) (ModelCount (SignatureOf m))
+@@ Span
+fun n => nrows Panels (fun r => sameN (total r) n)
+@@ SameHold
+fun i j => someWord (fun z => both (OnHold z i) (OnHold z j))
+@@ Encounter
+fun i j => listed Panels (fun s => andB (containsN s i) (containsN s j))
+@@ Safe
+fun f => allWords (fun z => allN (fun i => allN (fun j =>
+  implies (OnHold z i) (implies (OnHold z j) (implies (eqN (f i) (f j)) (eqN i j))))))
+@@ Colors
+fun f => allN (fun i => allN (fun j =>
+  implies (Ordinary i j) (neN (f i) (f j))))
+@@ TestEdge
+fun i j => sameBool (Encounter i j) (notB (sameN i (Opp j)))
+@@ Bounded
+fun n f => allN (fun i => implies (ltN i eight) (ltN (f i) n))
+@@ FourNames
+fun f => allN (fun i => allN (fun j =>
+  implies (ltN i four) (implies (ltN j four) (implies (eqN (f i) (f j)) (eqN i j)))))
+@@ Twinned
+fun f => allN (fun i => implies (ltN i eight) (eqN (f i) (f (Opp i))))
+@@ Rate
+fun i a => atB (Plain sample i) (minus seven a)
+@@ Questions
+fun s i => readPanel (Rate i) s
+@@ KeyReply
+fun i => addN (timesN two (Digit (flipReply (Rate i one) (Rate i two))))
+  (Digit (flipReply (Rate i two) (Rate i four)))
+@@ KeyOK
+belowAll eight (fun i => andB (lessB (KeyReply i) four)
+    (belowAll eight (fun j => orB (sameN i j)
+      (orB (sameN i (Opp j)) (notB (sameN (KeyReply i) (KeyReply j)))))))
+@@ Fold
+fun i => least i (Opp i)
+@@ SeparateAll
+fun f => allN (fun i => allN (fun j => implies (ltN i eight)
+  (implies (ltN j eight) (implies (eqN (f i) (f j)) (eqN i j)))))
+@@ Counterexample
+andB (sameN (Questions (askTwo six three) zero) two)
+    (andB (sameN (Questions (askTwo six three) two) one)
+          (sameN (Questions (askTwo six three) three) three))
+@@ UniqueOn
+fun r f => allN (fun i => allN (fun j => implies (has i r)
+  (implies (has j r) (implies (eqN (f i) (f j)) (eqN i j)))))
+@@ Separates
+fun r s => each r (fun i => each r (fun j => orB (sameN i j)
+  (notB (sameN (Questions s i) (Questions s j)))))
+@@ Legal
+fun s => allN (fun a => implies (has a s) (both (leN one a) (leN a seven)))
+@@ AllPairsToAsk
+uniteAll lines (fun a => mapHist (askTwo a) (selectN lines (lessB a)))
+@@ AllTriplesToAsk
+uniteAll lines (fun a => uniteAll (selectN lines (lessB a)) (fun d =>
+  mapHist (askThree a d) (selectN lines (lessB d))))
+@@ BestTriples
+keepPlans AllTriplesToAsk (Separates Universe)
+@@ SingleWorks
+fun r => listed (mapHist oneLine lines) (Separates r)
+@@ DoubleWorks
+fun r => listed AllPairsToAsk (Separates r)
+@@ LocalCost
+fun r => andB (lessB (total r) four)
+  (andB (sameBool (Separates r noneR) (lessB (total r) two))
+    (andB (sameBool (SingleWorks r) (lessB (total r) three)) (DoubleWorks r)))
+@@ RateCheck
+belowAll eight (fun i => each lines (fun a =>
+  flipReply (Rate i a) (Rate (Opp i) a)))
+@@ PairBlock
+each lines (fun a => andB (notB (Separates Universe (oneLine a)))
+    (each lines (fun d => notB (Separates Universe (askTwo a d)))))
+@@ CanAsk
+fun r s => UniqueOn r (Questions s)
+@@ ChooseAfter
+fun z => LocalCost (Origins z)
+@@ BestFixed
+fun s => Safe (Questions s)
+@@ SizeTally
+addN (Span one) (addN (Span two) (Span three))
+@@ Events
+addN (Span one) (addN (timesN two (Span two)) (timesN three (Span three)))
+@@ WordsLaw
+allN (fun n => allWords (fun z =>
+  iffP (memberB z (strings n)) (eqN (width z) n)))
+@@ DistinctLaw
+allN (fun n =>
+  both (onceB (strings n)) (eqN (cards (strings n)) (power n)))
+@@ MeaningLaw
+allWords (fun z => allN (fun i =>
+  iffP (OnHold z i) (both (eqN (width z) eight) (has i (Origins z)))))
+@@ IncidenceLaw
+eqB (eachWord (strings eight) FaceCheck) lit
+@@ MultiplicityLaw
+allWords (fun x =>
+  implies (eqN (width x) eight) (eqN (freq Panels (SignatureOf x)) (ModelCount (SignatureOf x))))
+@@ CensusLaw
+both (eqN (Span one) thirtyTwo) (both (eqN (Span two) fortyEight) (eqN (Span three) thirtyTwo))
+@@ EdgesLaw
+eqB (belowAll eight (fun i => belowAll eight (TestEdge i))) lit
+@@ EncounterLaw
+allN (fun i => allN (fun j =>
+  iffP (SameHold i j) (both (ltN i eight) (both (ltN j eight) (neN i (Opp j))))))
+@@ ColorsLaw
+allMap (fun f =>
+  iffP (Safe f) (Colors f))
+@@ FourNamesLaw
+allMap (fun f =>
+  implies (Safe f) (FourNames f))
+@@ SaturatedLaw
+allMap (fun f => allN (fun a =>
+  implies (FourNames f) (implies (Bounded four f) (implies (ltN a four)
+    (someN (fun i => both (ltN i four) (eqN (f i) a)))))))
+@@ FourLabelsLaw
+allMap (fun f =>
+  implies (Bounded four f) (iffP (Safe f) (both (FourNames f) (Twinned f))))
+@@ KeyReplyLaw
+both (Bounded four KeyReply) (Safe KeyReply)
+@@ CapacityLaw
+allN (fun n =>
+  iffP (someMap (fun f => both (Bounded n f) (Safe f))) (leN four n))
+@@ ChallengeLaw
+both (sameBag (Origins lastCall) costSet) (eqB Counterexample lit)
+@@ DecisionLaw
+allRows (fun r => allRows (fun s =>
+  iffP (eqB (Separates r s) lit) (CanAsk r s)))
+@@ AfterLaw
+eqB (everyRow Panels LocalCost) lit
+@@ LateChoiceLaw
+allWords (fun z =>
+  implies (eqN (width z) eight) (eqB (ChooseAfter z) lit))
+@@ NewOrderLaw
+allWords (fun z =>
+  implies (eqN (width z) eight) (someRows (fun s => both (Legal s)
+    (both (leN (total s) two) (CanAsk (Origins z) s)))))
+@@ TestLinesLaw
+both (eqB RateCheck lit) (eqB PairBlock lit)
+@@ FixedLaw
+allRows (fun s =>
+  implies (Legal s) (iffP (BestFixed s) (eqB (Separates Universe s) lit)))
+@@ ThreeNeededLaw
+allRows (fun s =>
+  implies (Legal s) (implies (BestFixed s) (leN three (total s))))
+@@ BestLaw
+listEq BestTriples tableMap
+@@ DeliveryLaw
+both (eqN SizeTally oneTwelve) (eqN Events twoTwentyFour)

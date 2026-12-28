@@ -1,0 +1,72 @@
+{
+  "module": "PaidCycle",
+  "card": 20,
+  "slug": "paid-loop",
+  "scope": "For any list covering all reachable states, a run of exact cost its length iff a simple charged cycle is reachable, assuming reachable charges are zero or one.",
+  "leanPins": [
+    [
+      "PriceOfHonesty",
+      "0ec4aacc358fa34b164e17a71f914ee42c9a5d2f4c1fd4e7c198f6ed7ef6146d"
+    ]
+  ],
+  "rocqPins": [],
+  "theorems": [
+    "CycleLaw",
+    "PumpLaw",
+    "ExactLaw"
+  ],
+  "bridges": [
+    "PriceOfHonesty.paidReturn_iff_cycle",
+    "PriceOfHonesty.unbounded_of_return",
+    "PriceOfHonesty.exact_threshold"
+  ],
+  "classical": [
+    "simple",
+    "cycle_law",
+    "many",
+    "exact_law"
+  ],
+  "controls": [
+    [
+      "Allow charges of two",
+      [
+        "(leN w one)",
+        "(leN w (plusN one one))"
+      ]
+    ],
+    [
+      "Count zero as charged",
+      [
+        "(ltN zero w) (Reach T e y x)",
+        "(leN zero w) (Reach T e y x)"
+      ]
+    ],
+    [
+      "Ask one cost earlier",
+      [
+        "(lengthOf T states)",
+        "(beforeN (lengthOf T states))"
+      ]
+    ]
+  ],
+  "upstream": {},
+  "refresh": {
+    "PriceOfHonesty": [
+      [
+        "step {x y z w c}",
+        "step {x y z : α} {w c : Nat}",
+        1
+      ],
+      [
+        "step {x y z w vs}",
+        "step {x y z : α} {w : Nat} {vs : List α}",
+        1
+      ],
+      [
+        "| stop (x) :",
+        "| stop (x : α) :",
+        2
+      ]
+    ]
+  }
+}

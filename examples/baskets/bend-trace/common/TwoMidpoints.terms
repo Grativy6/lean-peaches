@@ -1,0 +1,85 @@
+@@ Diff
+fun d e a b => subZ (mulZ d b) (mulZ a e)
+@@ Change
+fun d e a b => subZ (mulZ (Rise a b) (Run d e)) (mulZ (Rise d e) (Run a b))
+@@ CoverRate
+fun d e a b h => ltZ (mulZ (mulZ d a) (mulZ h (Change d e a b)))
+   (mulZ (Diff d e a b) (mulZ (Run d e) (Run a b)))
+@@ BeatRate
+fun d e a b h => ltZ (mulZ (Diff d e a b) (mulZ (Run d e) (Run a b)))
+   (mulZ (mulZ d a) (mulZ h (Change d e a b)))
+@@ AtMost
+fun d e n k => leZ (mulZ n (Run d e)) (mulZ k (Rise d e))
+@@ Meets
+fun c a b n k => leZ (mulZ n (Product c a b)) (mulZ k (mag (Area c a b)))
+@@ Offered
+fun d e m n k => someP (fun c => someP (fun a => someP (fun b => both
+    (AtWidthRatio d e c a b m) (Meets c a b n k))))
+@@ AnySeven
+fun d e n k => someM (fun m => Offered d e m n k)
+@@ Valid
+fun w => both (someZ (fun d => someZ (fun e => w d e)))
+  (allZ (fun d => allZ (fun e => imp (w d e) (Domain d e))))
+@@ Frontier
+fun w n k => allZ (fun d => allZ (fun e => imp (w d e) (AtMost d e n k)))
+@@ Possible
+fun w n k => allZ (fun d => allZ (fun e => imp (w d e) (AnySeven d e n k)))
+@@ Together
+fun w m n k => allZ (fun d => allZ (fun e => imp (w d e) (Offered d e m n k)))
+@@ BestSet
+fun w m => allZ (fun n => allZ (fun k => imp (ltZ zz k)
+    (imp (Possible w n k) (Together w m n k))))
+@@ FormulaLaw
+allZ (fun d => allZ (fun e =>
+  both (eqZ (Rise d e) (subZ (addZ (mulZ aN (mulZ d d)) (mulZ bN (mulZ e d))) (double (mulZ e e))))
+       (eqZ (Run d e) (subZ (mulZ aK (mulZ d d)) (mulZ bK (mulZ e d))))))
+@@ SecantLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b =>
+  imp (Domain d e) (imp (Domain a b) (imp (ltZ zz (Diff d e a b))
+   (both (CoverRate d e a b s55) (BeatRate d e a b s56))))))))
+@@ RescaleLaw
+allZ (fun d => allZ (fun e => allN (fun j => allN (fun k =>
+  imp (Aligned d e j k) (both
+    (eqZ (mulZ (mulZ (castZ j) (castZ j)) (Rise d e)) (mulZ (mulZ d d) (Rise (castZ j) (castZ k))))
+    (eqZ (mulZ (mulZ (castZ j) (castZ j)) (Run d e)) (mulZ (mulZ d d) (Run (castZ j) (castZ k)))))))))
+@@ PriceLaw
+allZ (fun d => allZ (fun e => allP (fun c => allP (fun a => allP (fun b => allM (fun m =>
+  imp (Domain d e) (imp (AtWidthRatio d e c a b m) (both
+     (ltZ zz (Product c a b)) (InsideCurve d e c a b)))))))))
+@@ OptimumLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (both (AtWidthRatio d e (Hinge d e) (Gold d e) (Blue d e) (inMask chosen))
+    (OnCurve d e (Hinge d e) (Gold d e) (Blue d e)))))
+@@ OnlyLaw
+allZ (fun d => allZ (fun e => allP (fun c => allP (fun a => allP (fun b => allM (fun m =>
+  imp (Domain d e) (imp (AtWidthRatio d e c a b m)
+    (imp (OnCurve d e c a b) (Rows m)))))))))
+@@ TestLaw
+allZ (fun d => allZ (fun e => allZ (fun n => allZ (fun k =>
+  imp (Domain d e) (imp (ltZ zz k)
+   (both (iffP (AnySeven d e n k) (AtMost d e n k))
+     (iffP (Offered d e (inMask chosen) n k) (AtMost d e n k))))))))
+@@ EnvelopeLaw
+allFamilies (fun w => allZ (fun n => allZ (fun k =>
+  imp (Valid w) (imp (ltZ zz k) (both (iffP (Possible w n k) (Frontier w n k))
+     (iffP (Together w (inMask chosen) n k) (Frontier w n k)))))))
+@@ SameSevenLaw
+allFamilies (fun w => imp (Valid w) (both (BestSet w (inMask chosen))
+    (allM (fun m => imp (BestSet w m) (Rows m)))))
+@@ MarginLaw
+allZ (fun d => allZ (fun m =>
+  imp (ltZ zz d) (imp (leZ zz m)
+   (both (iffP (Domain d (subZ d (double m))) (leZ (mulZ base m) (mulZ gain d)))
+    (both (eqZ (Rise d (subZ d (double m)))
+      (subZ (subZ (mulZ kappa (mulZ d d)) (mulZ c894 (mulZ m d))) (mulZ c8 (mulZ m m))))
+     (eqZ (Run d (subZ d (double m))) (addZ (mulZ rho (mulZ d d)) (mulZ c3246 (mulZ m d)))))))))
+@@ MonotoneLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b =>
+  imp (Domain d e) (imp (Domain a b) (imp (leZ zz (Diff d e a b))
+     (AtMost a b (Rise d e) (Run d e))))))))
+@@ BracketLaw
+allFamilies (fun w => allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b =>
+  imp (Valid w) (imp (Domain d e) (imp (w a b)
+     (imp (allZ (fun j => allZ (fun k => imp (w j k) (leZ zz (Diff d e j k)))))
+       (both (Together w (inMask chosen) (Rise d e) (Run d e))
+        (allZ (fun n => allZ (fun k => imp (ltZ zz k) (imp (Possible w n k) (AtMost a b n k))))))))))))))

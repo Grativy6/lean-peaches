@@ -1,0 +1,146 @@
+[Lean]
+import Sixteen
+import OneQuiet
+
+/-! Room A. Name two attaining hidden allocations, then test which
+    histories still support both suffixes in both allocations. -/
+noncomputable section
+namespace BothWays
+open GapWord Masks Pairing Menu Quota Plan Finset Pattern Hidden Earned Packets Totals
+open scoped Classical
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1500000
+
+def everyW (p : Rates → Prop) := ∀ w, p w
+def someW (p : Rates → Prop) := ∃ w, p w
+def allD (p : Nat → Prop) := ∀ d, p d
+def askD (p : Nat → Prop) := ∃ d, p d
+def everyMode (p : Bool → Prop) := ∀ b, p b
+def both (p q : Prop) := p ∧ q
+def given (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def free := false
+def capped := true
+def minimum (w : Rates) (D : Nat) := RoomB.minimum w 16 D
+def clock (w : Rates) (D : Nat) := OneQuiet.best 16 w 18 D
+def budget (D : Nat) := D = 2^18+1
+def leastPairs (w : Rates) (D : Nat) (b : Bool) (n : Nat) :=
+  IsLeast (Sharp.outcomes w 16 D b) n
+def permitted (w : Rates) (D : Nat) (b : Bool) (μ : Tree) :=
+  keeps μ w 16 D ∧ (b=true → tagged μ 16 D)
+def extremes (p : Word) := changes p=0 ∨ changes p=16
+def mustKeep (w : Rates) (D : Nat) (b : Bool) :=
+  ∀ μ, permitted w D b μ → ∀ p : Word, p.length=16 → extremes p → TruePair.history μ p 3
+def separate (w : Rates) (D : Nat) (b : Bool) (n : Nat) :=
+  ∃ μ ν, permitted w D b μ ∧ permitted w D b ν ∧
+    Survivors.count μ 16=n ∧ Survivors.count ν 16=n ∧
+    ∀ p : Word, p.length=16 →
+      (TruePair.history μ p 3 ∧ TruePair.history ν p 3 ↔ extremes p)
+def rowSize (b : Bool) (f : Nat) := Survivors.row b 16 f
+def rowAt (b : Bool) (f m : Nat) := rowSize b f = m
+def topFree := 42
+def topCap := 23376
+def eligibleF (f : Nat) := f ≤ 16
+def shape (f : Nat) :=
+  (∑ r∈range 17, (fibre 16 r f).card) = (byCount 16 f).card ∧
+  (byCount 16 f).card = Nat.choose 16 f ∧
+  ∀ r, r ≤ 16 → (fibre 16 r f).card = Pattern.ways r f
+def named (w : Rates) (D : Nat) (b : Bool) :=
+  ∀ p : Word, p.length=16 →
+    ((∀ μ, permitted w D b μ → TruePair.history μ p 3) ↔ extremes p)
+def shared (μ ν : Tree) :=
+  #((words 16).filter fun p => TruePair.history μ p 3 ∧ TruePair.history ν p 3)
+def leastCommon (w : Rates) (D : Nat) (b : Bool) (n k : Nat) :=
+  (∀ μ ν, permitted w D b μ → permitted w D b ν → k ≤ shared μ ν) ∧
+  ∃ μ ν, permitted w D b μ ∧ permitted w D b ν ∧
+    Survivors.count μ 16=n ∧ Survivors.count ν 16=n ∧ shared μ ν=k
+[Rocq]
+From Stdlib Require Import Arith Lia List Bool NArith.
+Require OneQuiet AfterTheVote TwoReaders.
+Import ListNotations.
+Open Scope nat_scope.
+
+Definition everyW (p : OneQuiet.Rates -> Prop) := forall w, p w.
+Definition someW (p : OneQuiet.Rates -> Prop) := exists w, p w.
+Definition allD (p : nat -> Prop) := forall d, p d.
+Definition askD (p : nat -> Prop) := exists d, p d.
+Definition everyMode (p : bool -> Prop) := forall b, p b.
+Definition both (p q : Prop) := p /\ q.
+Definition given (p q : Prop) := p -> q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition free := false.
+Definition capped := true.
+(* Equivalent terminal presentation proved by the Lean report bridge. *)
+Definition minimum (w : OneQuiet.Rates) (D : nat) :=
+  OneQuiet.present w 18 D /\ forall v E, OneQuiet.present v 18 E -> D<=E.
+Definition clock (w : OneQuiet.Rates) (D : nat) := OneQuiet.best 16 w 18 D.
+Definition budget (D : nat) := D = OneQuiet.capacity 18.
+
+(* Two lists run over the same ordered pasts. The first one is split into
+   cells by old date. The second is a single cell per change count. *)
+Inductive Value := Zed | Single | Double.
+Definition Column := (list Value * list Value)%type.
+Definition Board := nat -> Column.
+Definition quota (b : bool) (m : nat) := if b && Nat.odd m then 0 else Nat.div2 m.
+Fixpoint choose (n f : nat) : nat :=
+  match n,f with _,0 => 1 | 0,S _ => 0
+  | S j,S k => choose j k + choose j (S k) end.
+Definition ways (r f : nat) :=
+  match r,f with 0,0 => 1 | S n,S k => choose n k | _,_ => 0 end.
+Definition sizes f := map (fun r => ways r f) (seq 0 17).
+Definition total (xs : list nat) := fold_right Nat.add 0 xs.
+Definition debit b ms := total (map (quota b) ms).
+Definition target b ms := total ms - debit b ms - quota b (total ms).
+Definition rowSize b f := target b (sizes f).
+Definition rowAt b f m := rowSize b f = m.
+Definition topFree := 42.
+Definition topCap := N.to_nat 23376%N.
+
+Fixpoint zeros (xs : list Value) :=
+  match xs with []=>0 | Zed::t => S (zeros t) | _::t => zeros t end.
+Fixpoint twos (xs : list Value) :=
+  match xs with []=>0 | Double::t => S (twos t) | _::t => twos t end.
+Fixpoint ones (xs : list Value) :=
+  match xs with []=>0 | Single::t => S (ones t) | _::t => ones t end.
+Definition cell (b : bool) (m : nat) (xs : list Value) :=
+  length xs=m /\ zeros xs=twos xs /\ (b=true -> zeros xs=0 \/ ones xs=0).
+Inductive blocks (b : bool) : list nat -> list Value -> Prop :=
+| done : blocks b [] []
+| more : forall m ms u v, cell b m u -> blocks b ms v -> blocks b (m::ms) (u++v).
+Definition valid (b : bool) (ms : list nat) (column : Column) :=
+  blocks b ms (fst column) /\ cell b (total ms) (snd column).
+Definition flags (c : Column) :=
+  map (fun p => match fst p, snd p with Zed,_ | _,Zed => false | _,_ => true end)
+    (combine (fst c) (snd c)).
+Definition live (c : Column) := length (filter (fun bit => bit) (flags c)).
+Definition sumRows (v : nat -> nat) := total (map v (seq 0 17)).
+Definition number (a : Board) := sumRows (fun f => live (a f)).
+Definition clear (p q : Column) :=
+  Forall2 (fun a b => a && b = false) (flags p) (flags q).
+Definition permitted (w : OneQuiet.Rates) (D : nat) (b : bool) (a : Board) :=
+  clock w D /\ forall f, f<=16 -> valid b (sizes f) (a f).
+Definition leastPairs w D b n :=
+  (exists a, permitted w D b a /\ number a=n) /\
+  forall a, permitted w D b a -> n<=number a.
+Definition ends f := f=0 \/ f=16.
+Definition mustKeep w D b :=
+  forall a, permitted w D b a -> forall f, ends f -> flags (a f)=[true].
+Definition separate w D b n :=
+  exists a c, permitted w D b a /\ permitted w D b c /\ number a=n /\ number c=n /\
+    forall f, f<=16 ->
+      (ends f /\ flags (a f)=[true] /\ flags (c f)=[true]) \/
+      (~ends f /\ clear (a f) (c f)).
+Definition eligibleF (f : nat) := f<=16.
+Definition shape (f : nat) :=
+  total (sizes f)=choose 16 f /\
+  forall r, r<=16 -> nth r (sizes f) 0=ways r f.
+Definition named w D b :=
+  forall f j, f<=16 -> j<total (sizes f) ->
+    ((forall a, permitted w D b a -> nth j (flags (a f)) false=true) <-> ends f).
+Definition jointColumn c d :=
+  length (filter (fun p=>fst p && snd p) (combine (flags c) (flags d))).
+Definition shared (a c : Board) := sumRows (fun f=>jointColumn (a f) (c f)).
+Definition leastCommon w D b n k :=
+  (forall a c, permitted w D b a -> permitted w D b c -> k<=shared a c) /\
+  exists a c, permitted w D b a /\ permitted w D b c /\
+    number a=n /\ number c=n /\ shared a c=k.

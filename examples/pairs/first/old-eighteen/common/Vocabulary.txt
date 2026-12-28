@@ -1,0 +1,84 @@
+[Lean]
+import WrongSix
+noncomputable section
+namespace OneTakesSix
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def either (p q : Prop) := p ∨ q
+def neN (x y : Nat) := x≠y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def power (k : Nat) := 2^k
+def len := @List.length Nat
+def nodup (xs : Names) := xs.Nodup
+def containsN (i : Nat) (xs : Names) := i ∈ xs
+def rangeN := List.range
+def nilN : Names := []
+def consN (i : Nat) (xs : Names) := i :: xs
+def negP (p : Prop) := ¬ p
+def remN (x y : Nat) := x%y
+def prime := Nat.Prime
+def divides (x y : Nat) := x∣y
+def period := Nat.lcmUpto
+def count (n : Nat) := Window.K.ways n 16
+def pascal (n : Nat) := ∑ j ∈ Finset.range 17, n.choose j
+def firstMod := Window.Hundred.codeBase
+abbrev Plan := Window.Hundred.Quiz
+def allT (p : Plan → Prop) := ∀ t,p t
+def someT (p : Plan → Prop) := ∃ t,p t
+def ask := Window.Hundred.Quiz.ask
+def done := Window.Hundred.Quiz.done
+def reply := Window.Hundred.answer
+def depth := Window.Hundred.depth
+def used (d b : Nat) (t : Plan) := d ∈ Window.Hundred.seen b t
+[Rocq]
+From Stdlib Require Import List Arith.
+Require DeeperRows RowScale AllExponents FiniteDivisors FixedDivisors SixDivisors AtEachEnd WrongSix ReadPrices.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition either (p q:Prop) := p \/ q.
+Definition neN (x y:nat) := x<>y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition power (k:nat) := 2^k.
+Definition len := @length nat.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition rangeN := seq 0.
+Definition nilN := @nil nat.
+Definition consN := @cons nat.
+Definition negP (p:Prop) := ~p.
+Definition remN := Nat.modulo.
+Definition prime := DeeperRows.prime.
+Definition divides := Nat.divide.
+Definition period := RowScale.common.
+Definition count (n:nat) := RowScale.ways n 16.
+Definition pascal (n:nat) := RowScale.ways n 16.
+Definition firstMod := AtEachEnd.firstMod.
+Definition Plan := SixDivisors.quiz.
+Definition allT (p:Plan->Prop) := forall t,p t.
+Definition someT (p:Plan->Prop) := exists t,p t.
+Definition ask := SixDivisors.ask.
+Definition done := SixDivisors.done.
+Definition reply := SixDivisors.answer.
+Definition depth := SixDivisors.depth.
+Definition used d b (t:Plan) := In d (SixDivisors.path b t).

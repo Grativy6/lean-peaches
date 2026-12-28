@@ -1,0 +1,65 @@
+@@ space
+  fun s k => sub 17 (mul k (sub s 17))
+@@ bill
+  fun s => plus (plus (plus (plus 17 (space s 2)) (space s 4)) (space s 6)) (space s 8)
+@@ extra
+  fun p => plus p (half (plus p 1))
+@@ few
+  fun q r => both (ltN r q) (leN (mul 2 (sub q r)) r)
+@@ usable
+  fun e => both (leN 2 e) (leN e 9)
+@@ StartLaw
+  allN (fun x => iffP (accepts x) (both (leN low x) (leN x high)))
+@@ GridLaw
+  allN (fun i => allN (fun j => given (ltN i 17) (given (ltN j 17)
+    (both (accepts (phase i j)) (both (eqN (remN (offset (phase i j)) 17) i)
+    (eqN (divN (offset (phase i j)) 17) j))))))
+@@ LabelsLaw
+  allN (fun m => both (iffP (known m) (leN 17 m)) (iffP (whole m) (leN 289 m)))
+@@ BitsLaw
+  allN (fun b => both (iffP (known (pow2 b)) (leN 5 b)) (iffP (whole (pow2 b)) (leN 9 b)))
+@@ TranslationLaw
+  allN (fun s => allN (fun r => allWords (fun f => allWords (fun g =>
+    iffP (physical s r f g) (work 289 17 s r f g)))))
+@@ SpanLaw
+  allN (fun n => allN (fun q => allWords (fun f => iffP (early n q f) (narrow n q f))))
+@@ PairLaw
+  allN (fun n => allN (fun q => allN (fun p => allN (fun r => given (ltN 0 q)
+    (iffP (possible n q p r) (both (leN n (mul p q)) (leN n (mul p r))))))))
+@@ PrefixLaw
+  allN (fun a => allN (fun b =>
+    iffP (twoPass a b) (both (leN 5 a) (leN 9 (plus a b)))))
+@@ OriginalLaw
+  allN (fun r => iffP (original r) (leN 17 r))
+@@ RigidLaw
+  allN (fun p => allN (fun q => allWords (fun f => given (ltN 0 q)
+    (given (small (mul p q) p f) (given (early (mul p q) q f) (sameSlot p q f))))))
+@@ EditsLaw
+  allN (fun p => allN (fun q => allN (fun s => allN (fun r =>
+    allWords (fun f => allWords (fun g => given (work (mul p q) q s r f g)
+      (leN (mul p (sub q r)) (cost p q f))))))))
+@@ SparesLaw
+  allN (fun p => allN (fun q => allN (fun s => allN (fun r =>
+    given (few q r) (iffP (limited p q s r) (leN (extra p) s))))))
+@@ EndsLaw
+  allN (fun p => allN (fun q => allN (fun r => given (few q r)
+    (both (work (mul p q) q (extra p) r (ends p q r) (tail r))
+          (eqN (cost p q (ends p q r)) (mul p (sub q r)))))))
+@@ MinimumLaw
+  allN (fun s => iffP (possible 289 17 s 16) (leN 19 s))
+@@ TradeLaw
+  allN (fun s => allN (fun m =>
+    iffP (budget s m) (both (leN 19 s) (leN (bill s) m))))
+@@ BuildLaw
+  allN (fun e => given (usable e)
+    (both (physical (plus 17 e) 16 (make e) (tail 16))
+      (eqN (cost 17 17 (make e)) (bill (plus 17 e)))))
+@@ ReadLaw
+  allN (fun e => given (usable e)
+    (both (both (eqN (make e 144) 8) (eqN (make e 145) 8))
+      (allN (fun x => given (ltN x 289)
+        (eqN (unpack e (make e x) (remN x 16)) x)))))
+@@ PricesLaw
+  both (eqN (bill 19) 45) (both (eqN (bill 20) 33) (both (eqN (bill 21) 27)
+    (both (eqN (bill 22) 24) (both (eqN (bill 23) 22) (both (eqN (bill 24) 20)
+      (both (eqN (bill 25) 18) (eqN (bill 26) 17)))))))

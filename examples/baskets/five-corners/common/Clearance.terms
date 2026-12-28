@@ -1,0 +1,84 @@
+@@ Margin
+fun n k d e => below (plus (prod (prod two n) d) (prod k e)) (prod k d)
+@@ Beyond
+fun n k d e => strictN (plus (prod (prod two n) d) (prod k e)) (prod k d)
+@@ InCell
+fun d e p z => both
+  (leZ (mag (double (subZ (mulZ (castZ d) (xx p)) (xx z)))) (castZ e))
+  (leZ (mag (double (subZ (mulZ (castZ d) (yy p)) (yy z)))) (castZ e))
+@@ Track
+fun d e c a b m => both (positive d) (both (below e d)
+  (both (Arm c a) (both (Arm c b) (allP (fun p => imp (yes (m p))
+    (someP (fun z => both (InCell d e p z)
+      (either (Segment c a z) (Segment c b z)))))))))
+@@ BendAt
+fun d e m => someP (fun c => someP (fun a => someP (fun b => Track d e c a b m)))
+@@ Enough
+fun d e => someM (fun m => both (BendAt d e m) (below sevenN (hits report m)))
+@@ Affordable
+fun n k => someN (fun d => someN (fun e => both (Enough d e) (Margin n k d e)))
+@@ Spare
+fun n k => someN (fun d => someN (fun e => both (Enough d e) (Beyond n k d e)))
+@@ ForGroup
+fun m n k => someN (fun d => someN (fun e => both (BendAt d e m) (Margin n k d e)))
+@@ LineMask
+fun u v h t p => smaller (mag (subZ (double (Dot u v p)) h)) t
+@@ Narrow
+fun d e s => someZ (fun u => someZ (fun v => someZ (fun h => someZ (fun t =>
+  both (Proper u v) (both (eqZ (mulZ (castZ d) t) (mulZ (castZ e) (Norm u v)))
+  (Nested s (LineMask u v h t)))))))
+@@ TwoNarrow
+fun d e m => someM (fun s => someM (fun t =>
+  both (Narrow d e s) (both (Narrow d e t) (Nested m (Joint s t)))))
+@@ Forced
+fun m s t => both (Nested (inMask quartet) s)
+   (allP (fun p => imp (member report p) (imp (yes (m p))
+      (imp (deny (member quartet p)) (yes (t p))))))
+@@ AtWidth
+fun d e a b => leZ (mulZ a (castZ d)) (mulZ b (castZ e))
+@@ AtPrice
+fun n k a b => leZ (mulZ b (castZ n)) (mulZ a (castZ k))
+@@ UnderPrice
+fun n k a b => ltZ (mulZ b (castZ n)) (mulZ a (castZ k))
+@@ Binds
+fun u v h t l => allP (fun p => imp (member l p) (yes (LineMask u v h t p)))
+@@ ProjectionLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun p => allP (fun z => allZ (fun u => allZ (fun v => 
+  imp (InCell d e p z) (imp (OnLine u v c z)
+   (yes (LineMask (mulZ (castZ d) u) (mulZ (castZ d) v)
+     (double (Dot u v c)) (mulZ (castZ e) (Norm u v)) p))))))))))
+@@ ExtensionLaw
+allN (fun d => allN (fun e => allM (fun m => 
+  imp (BendAt d e m) (TwoNarrow d e m))))
+@@ ForcingLaw
+allN (fun d => allN (fun e => allM (fun m => 
+  imp (positive d) (imp (below e d) (imp (TwoNarrow d e m)
+    (imp (below sevenN (hits report m)) (someM (fun s => someM (fun t =>
+      both (Narrow d e s) (both (Narrow d e t) (Forced m s t)))))))))))
+@@ SpanLaw
+allZ (fun u => allZ (fun v => allZ (fun h => allZ (fun r => 
+  imp (Binds u v h r quartet) (leZ (mulZ minQ (Norm u v)) (mulZ normQ r))))))
+@@ DirectionLaw
+allZ (fun u => allZ (fun v => allZ (fun h => allZ (fun r => 
+  imp (Binds u v h r quartet) (imp (eqZ (mulZ minQ (Norm u v)) (mulZ normQ r))
+  (eqZ (mulZ qY u) (mulZ qX v)))))))
+@@ WidthLaw
+allN (fun d => allN (fun e => 
+  imp (Enough d e) (AtWidth d e minQ normQ)))
+@@ EarlierWidthLaw
+allN (fun d => allN (fun e => 
+  imp (BendAt d e (inMask seven)) (AtWidth d e minB normB)))
+@@ MaximumLaw
+allN (fun n => allN (fun k => 
+  imp (positive k) (iffP (Affordable n k) (AtPrice n k gain base))))
+@@ StrictLaw
+allN (fun n => allN (fun k => 
+  imp (positive k) (iffP (Spare n k) (UnderPrice n k gain base))))
+@@ SameSevenLaw
+allN (fun n => allN (fun k => 
+  imp (positive k) (iffP (ForGroup (inMask chosen) n k) (AtPrice n k gain base))))
+@@ FirstSevenLaw
+allN (fun n => allN (fun k => 
+  imp (positive k) (iffP (ForGroup (inMask seven) n k) (AtPrice n k oldGain oldBase))))
+@@ ThousandthsLaw
+both (Affordable truncA truncD) (deny (Affordable truncB truncD))

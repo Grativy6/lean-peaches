@@ -1,0 +1,58 @@
+@@ Source
+fun l x u => has (post empty zero l) x u
+@@ Slack
+fun n x u y v => subN (addN v (gap n x y)) u
+@@ Outside
+fun n x y s => addN (gap n (Meet x y) s) (gap n s (Join x y))
+@@ Price
+fun n x u y v s => addN (Slack n x u y v) (Outside n x y s)
+@@ PairAt
+fun n l s k => someSeen (fun x => someN (fun u => someSeen (fun y => someN (fun v =>
+  both (Source l x u) (both (Source l y v) (leN (Price n x u y v s) k))))))
+@@ Pinned
+fun n l s => someSeen (fun x => someN (fun u => someSeen (fun y => someN (fun v =>
+  both (Source l x u) (both (Source l y v)
+    (both (eqN u (addN v (gap n x y))) (eqN (Outside n x y s) zero)))))))
+@@ FaceLaw
+allN (fun n => allSeen (fun x => allSeen (fun y => allSeen (fun s =>
+  eqN (addN (gap n x s) (gap n s y)) (addN (gap n x y) (Outside n x y s))))))
+@@ WitnessLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun s => someSeen (fun x => someN (fun u => someSeen (fun y => someN (fun v =>
+    both (Source l x u) (both (Source l y v)
+      (both (eqN u (addN (lower n l s) (gap n x s)))
+        (both (eqN (upper n l s) (addN v (gap n s y)))
+          (eqN (Width n l s) (Price n x u y v s)))))))))))))
+@@ TwoRowsLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun s => allN (fun k => iffP (leN (Width n l s) k) (PairAt n l s k))))))
+@@ FaceFixLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun s => iffP (eqN (lower n l s) (upper n l s)) (Pinned n l s)))))
+@@ CoverLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allN (fun p => allN (fun q => allN (fun w => iffP (CanPause n l p q w)
+    (allSeen (fun s => PairAt n l s (addN (addN p q) w)))))))))
+@@ GuardLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun s => allN (fun r => iffP (AnyAt n l l s r) (PairAt n l s r))))))
+@@ LeftRow
+post (singleton zero) one noRows
+@@ RightRow
+post (singleton one) zero noRows
+@@ TogetherRows
+post (singleton zero) one RightRow
+@@ SharpLaw
+both (Extends two TogetherRows)
+  (both (eqN (Width two TogetherRows firstTwo) zero)
+    (both (eqN (Width two LeftRow firstTwo) one)
+      (eqN (Width two RightRow firstTwo) one)))
+@@ mini
+fun x u y v => post x u (post y v noRows)
+@@ ReceiptLaw
+allN (fun n => allLedger (fun l => implies (Extends n l)
+  (allSeen (fun s => someSeen (fun x => someN (fun u => someSeen (fun y => someN (fun v =>
+     both (Source l x u) (both (Source l y v)
+       (both (Extends n (mini x u y v))
+         (both (eqN (lower n (mini x u y v) s) (lower n l s))
+               (eqN (upper n (mini x u y v) s) (upper n l s)))))))))))))

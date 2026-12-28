@@ -1,0 +1,47 @@
+[Lean]
+import Handoff
+open Window.Warning.Lift
+
+namespace PublicCounter
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def nextN (a : Nat) := a+1
+def alone := Alone 16
+def withCount := WithPublic 16
+def agrees (b n m : Nat) := Trace 16 b n = Trace 16 b m
+def pow (b : Nat) := 2^b
+def residue (n p : Nat) := n % p
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat Bool ZArith Lia.
+Require LastCrate.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition nextN (a : nat) := S a.
+(* Index zero is a dummy. Index k+1 stores the count at k swaps.
+   Integers make the finite differences signed. *)
+Fixpoint row (n k:nat) : Z :=
+ match n,k with
+ | _,O=>0%Z | O,S _=>1%Z
+ | S m,S j=>(row m (S j)+row m j)%Z
+ end.
+Definition pow (b:nat) := 2^b.
+Definition residue (n p:nat) := n mod p.
+Definition snap b n := Z.to_nat (row n 17 mod Z.of_nat (pow b)).
+Definition future b n t := snap b (n+t).
+Definition agrees b n m := forall t, future b n t = future b m t.
+Definition alone b bits :=
+ exists (save:nat->nat) (read:nat->nat->nat),
+ (forall n,save n<pow bits) /\ forall n t,read (save n) t=future b n t.
+Definition withCount b bits :=
+ exists (save:nat->nat) (read:nat->nat->nat->nat),
+ (forall n,save n<pow bits) /\ forall n t,read (snap b n) (save n) t=future b n t.

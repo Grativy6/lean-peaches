@@ -1,0 +1,94 @@
+[Lean]
+import PriceTag
+open Window.Narrow Window.Warning Window.K
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option Elab.async false
+
+namespace BranchCost
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def paint (k : Nat) : Nat → Nat → Bool
+  | 0, _ => false
+  | d+1, n => if n < 2^d then paint k d n else
+    xor (paint k d (n%2^d)) (openAt k d (n%2^d))
+def color (k n : Nat) := paint k n n
+def key (k n : Nat) : Tag := (if color k n then 1 else 0, (sample k n).2)
+def small (k d : Nat) := request 1 (key k) d
+def uses (k d n : Nat) := k<n ∧ ∃ j≤d, ∃ r∈active k j, n=r+2^j
+def allSheets (P : (Nat → Tag) → Prop) := ∀ f,P f
+def agrees (k d : Nat) (g : Nat → Tag) := ∀ i∈ledger k d, sample k i=g i
+def knowsLow (k d : Nat) (g : Nat → Tag) := ∀ i∈ledger k d, (sample k i).1=(g i).1
+def keepsFlags (k d : Nat) (g : Nat → Tag) := ∀ n, uses k d n → (g n).2=(sample k n).2
+def getsKey (k d : Nat) (g : Nat → Tag) := ∀ i∈small k d,key k i=g i
+def found (k d : Nat) (g : Nat → Tag) (n : Nat) := n∈Window.Narrow.read k g d
+def oldCount (k d : Nat) := (ledger k d).length
+def newCount (k d : Nat) := (small k d).length
+def oldOnce (k d : Nat) := (ledger k d).Nodup
+def newOnce (k d : Nat) := (small k d).Nodup
+def inside (k d : Nat) := ∀ n ∈ small k d, n<2^(d+1)
+def branches (k d : Nat) := (active k d).length
+def variableAt (k d r : Nat) := Mixed k d r
+def trail := zeros
+def oddK (k : Nat) := Odd k
+def warns (k n : Nat) := Extra n k
+def final := finalDepth
+def ceiling (d : Nat) := 2^(d+1)
+def power (d : Nat) := (2:Nat)^d
+def cube (k : Nat) := 2*k^3-k+1
+def quad (k : Nat) := 2*(k*(2*k-2)+1)
+[Rocq]
+From Stdlib Require Import Arith PeanoNat List Lia Bool.
+Require BranchColor TestStrip RowScale ShortCap StripLedger.
+Import ListNotations.
+Open Scope nat_scope.
+Module C := BranchColor.
+Module S := StripLedger.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Definition allSheets (P:S.sheet->Prop) := forall f,P f.
+Definition agrees k d (g:S.sheet) := forall i,In i (S.ledger k d) -> S.sample k i=g i.
+Definition knowsLow k d (g:S.sheet) := S.labels k d (S.sample k) g.
+Definition keepsFlags k d (g:S.sheet) := forall n,S.uses k d n -> snd (g n)=snd (S.sample k n).
+Definition getsKey k d (g:S.sheet) := forall i,In i (C.slim k d) -> C.key k i=g i.
+Definition found k d g n := S.read k g d n.
+Definition oldCount k d := length (S.ledger k d).
+Definition newCount k d := length (C.slim k d).
+Definition oldOnce k d := NoDup (S.ledger k d).
+Definition newOnce k d := NoDup (C.slim k d).
+Definition inside k d := forall n,In n (C.slim k d) -> n<2^S d.
+Definition branches k d := length (S.active k d).
+Definition variableAt := TestStrip.mixed.
+Definition trail := TestStrip.zeros.
+Definition color := C.color.
+Definition oddK := Nat.Odd.
+Definition warns k n := RowScale.hit n k.
+Definition final := ShortCap.final.
+Definition ceiling d := 2^S d.
+Definition power d := 2^d.
+Definition cube k := 2*k^3-k+1.
+Definition quad k := 2*(k*(2*k-2)+1).

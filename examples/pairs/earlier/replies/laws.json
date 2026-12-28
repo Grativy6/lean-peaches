@@ -1,0 +1,107 @@
+{
+  "module": "TwoSwaps",
+  "sources": {
+    "lean": [
+      "TheLastMeter",
+      "Swap",
+      "Twins",
+      "Prices",
+      "Inventory",
+      "Feeds",
+      "Sharp",
+      "EveryChange",
+      "Messages",
+      "Neighbors",
+      "Triple",
+      "Supply",
+      "Subset"
+    ],
+    "rocq": [
+      "Meter",
+      "Twins",
+      "Prices",
+      "Inventory",
+      "Feeds",
+      "Sharp",
+      "EveryChange",
+      "Messages",
+      "Neighbors",
+      "Triple",
+      "Supply",
+      "Subset"
+    ]
+  },
+  "also": {
+    "lean": [
+      "OneMore.Twins.one_more_reply",
+      "OneMore.Swap.direction",
+      "Swings.endBest",
+      "Swings.separate",
+      "ElevatorBits.necessary"
+    ],
+    "rocq": [
+      "Twins.one_more_reply",
+      "Twins.direction",
+      "Inventory.endBest",
+      "Messages.separate",
+      "Meter.capacity"
+    ]
+  },
+  "changes": [
+    [
+      "fill an absent value",
+      "iffP (support c r w) (contains r w)",
+      "iffP (support c r w) (contains r zeroI)"
+    ],
+    [
+      "force a strict loss at an empty prefix",
+      "leI (value c (padding c r) t) zeroI",
+      "ltI (value c (padding c r) t) zeroI"
+    ],
+    [
+      "swap the overlapping pair in the wrong order",
+      "deny (Best (net c (edit f i j)) (next j))",
+      "deny (Best (net c (edit f j i)) (next j))"
+    ],
+    [
+      "erase the odd boundary",
+      "iffP (touching d h w) (wide d h w)",
+      "iffP (touching d h w) (within d h w)"
+    ],
+    [
+      "claim the longer visit pays two",
+      "eqI (net 4 (after n) n) one",
+      "eqI (net 4 (after n) n) two"
+    ],
+    [
+      "move the affected stop",
+      "delta (old d h w) (new d h w) 1 4",
+      "delta (old d h w) (new d h w) 2 4"
+    ],
+    [
+      "replace the new strict optimum",
+      "Best (new d h w) 5",
+      "Best (new d h w) 4"
+    ],
+    [
+      "erase the tie",
+      "eqI w zeroI",
+      "eqI w two"
+    ],
+    [
+      "report just zero",
+      "eqI (changeAt h c i j r) w",
+      "eqI (changeAt h c i j r) zeroI"
+    ],
+    [
+      "always report label zero",
+      "eqI (decode d (send d h c i j r)) w",
+      "eqI (decode d 0) w"
+    ],
+    [
+      "charge an extra symbol",
+      "iffP (priced d h m) (leN (count d h) m)",
+      "iffP (priced d h m) (ltN (count d h) m)"
+    ]
+  ]
+}

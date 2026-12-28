@@ -1,0 +1,130 @@
+@@ Panel
+fun n a b s y => both
+  (allN (fun i => implies (leN i n) (eqN (a i) (addN (s i) (y i)))))
+  (both (eqN (b zero) (s zero))
+  (both (allN (fun i => implies (ltN i n)
+    (eqN (b (successor i)) (addN (y i) (s (successor i))))))
+    (eqN (b (successor n)) (y n))))
+@@ Possible
+fun n a b => someMap (fun s => someMap (fun y => Panel n a b s y))
+@@ Fits
+fun n a b => both
+  (eqN (accMass a (successor n)) (accMass b (successor (successor n))))
+  (allN (fun i => implies (leN i n) (both
+    (leN (accMass a i) (accMass b (successor i)))
+    (leN (accMass b (successor i)) (accMass a (successor i))))))
+@@ Silent
+fun a b i => subN (accMass b (successor i)) (accMass a i)
+@@ Spoke
+fun a b i => subN (accMass a (successor i)) (accMass b (successor i))
+@@ Balanced
+fun n b y => allN (fun i => implies (leN i n)
+  (eqN (mulN (successor n) (y i)) (mulN (successor i) (b (successor i)))))
+@@ Omit
+fun n a b => allN (fun i => implies (leN i n)
+  (eqN (mulN (successor n) (a i))
+    (addN (mulN (subN (successor n) i) (b i)) (mulN (successor i) (b (successor i))))))
+@@ Flips
+fun s y k => someN (fun x => someN (fun z => both (leN x (s one))
+  (both (leN z (y one)) (eqN k (addN (addN (y zero) (s two)) (addN x z))))))
+@@ Span
+fun s y k => both (leN (addN (y zero) (s two)) k)
+  (leN k (addN (addN (y zero) (s two)) (addN (s one) (y one))))
+@@ AtomTable
+fun c s y => both (eqN (s zero) (c zero)) (both (eqN (y zero) (c one))
+  (both (eqN (s one) (addN (c two) (c four))) (both (eqN (y one) (addN (c three) (c five)))
+  (both (eqN (s two) (c six)) (eqN (y two) (c (successor six)))))))
+@@ Difference
+fun c => addN (addN (c one) (c six)) (addN (c four) (c three))
+@@ Realizes
+fun a b k => someMap (fun s => someMap (fun y => someMap (fun c =>
+  both (Panel two a b s y) (both (AtomTable c s y) (eqN (Difference c) k)))))
+@@ Copiable
+fun a b => Realizes a b zero
+@@ Fold
+fun a b => both (eqN (a zero) (b zero)) (both
+  (eqN (a one) (addN (b one) (b two))) (eqN (a two) (b three)))
+@@ RowThree
+fun p q r i => choose (sameN i zero) p (choose (sameN i one) q r)
+@@ RowFour
+fun p q r t i => choose (sameN i three) t (RowThree p q r i)
+@@ FlatOld
+RowThree zero one zero
+@@ PeachOnly
+RowFour zero zero one zero
+@@ PearOnly
+RowFour zero one zero zero
+@@ RepeatMass
+fun n b i => mulN (successor n) (b i)
+@@ RemovedSilent
+fun n b i => mulN (subN (successor n) i) (b i)
+@@ RemovedVoice
+fun b i => mulN (successor i) (b (successor i))
+@@ RandomDrop
+fun n b i => addN (RemovedSilent n b i) (RemovedVoice b i)
+@@ DeskA
+RowThree 76 72 44
+@@ DeskB
+RowFour 55 63 45 29
+@@ CrossingLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun y => allN (fun i =>
+  implies (Panel n a b s y) (implies (leN i n)
+    (both (eqN (accMass b (successor i)) (addN (accMass a i) (s i)))
+      (eqN (accMass a (successor i)) (addN (accMass b (successor i)) (y i)))))))))))
+@@ NecessaryLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun y =>
+  implies (Panel n a b s y) (Fits n a b))))))
+@@ BuildLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  implies (Fits n a b) (Panel n a b (Silent a b) (Spoke a b)))))
+@@ CompatibilityLaw
+allN (fun n => allMap (fun a => allMap (fun b =>
+  iffP (Possible n a b) (Fits n a b))))
+@@ RecoverLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun y => allN (fun i =>
+  implies (Panel n a b s y) (implies (leN i n)
+    (both (eqN (s i) (Silent a b i)) (eqN (y i) (Spoke a b i))))))))))
+@@ UniqueLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun y => allMap (fun u => allMap (fun v => allN (fun i =>
+  implies (Panel n a b s y) (implies (Panel n a b u v)
+    (implies (leN i n) (both (eqN (s i) (u i)) (eqN (y i) (v i)))))))))))))
+@@ OmitLaw
+allN (fun n => allMap (fun a => allMap (fun b => allMap (fun s => allMap (fun y =>
+  implies (Panel n a b s y) (iffP (Omit n a b) (Balanced n b y)))))))
+@@ ProjectionLaw
+allN (fun n => allMap (fun a => allMap (fun c => allMap (fun b => allN (fun i =>
+  implies (Omit n a b) (implies (Omit n c b)
+    (implies (leN i n) (eqN (a i) (c i)))))))))
+@@ RandomLaw
+allN (fun n => allMap (fun b =>
+  both (Panel n (RandomDrop n b) (RepeatMass n b) (RemovedSilent n b) (RemovedVoice b))
+    (Omit n (RandomDrop n b) (RepeatMass n b))))
+@@ IntervalLaw
+allMap (fun s => allMap (fun y => allN (fun k =>
+  iffP (Flips s y k) (Span s y k))))
+@@ AtomsLaw
+allMap (fun s => allMap (fun y => allN (fun k =>
+  iffP (someMap (fun c => both (AtomTable c s y) (eqN (Difference c) k)))
+    (Flips s y k))))
+@@ SharpLaw
+allMap (fun a => allMap (fun b => allN (fun k =>
+  iffP (Realizes a b k)
+    (both (Fits two a b) (Span (Silent a b) (Spoke a b) k)))))
+@@ CopyLaw
+allMap (fun a => allMap (fun b =>
+  iffP (Copiable a b) (Fold a b)))
+@@ ReverseLaw
+allMap (fun a => allMap (fun b =>
+  implies (Fold a b) (iffP (eqN (b one) (b two))
+    (both (eqN (a one) (mulN two (b one))) (eqN (a one) (mulN two (b two)))))))
+@@ ClashLaw
+allMap (fun a => allMap (fun b =>
+  implies (Copiable a b) (iffP (Omit two a b)
+    (both (eqN (b one) zero) (eqN (b two) zero)))))
+@@ ForkLaw
+both (Copiable FlatOld PeachOnly) (both (Copiable FlatOld PearOnly)
+    (neN (PeachOnly two) (PearOnly two)))
+@@ DustLaw
+both (Omit two DeskA DeskB) (both (eqN (Spoke DeskA DeskB zero) 21)
+  (allN (fun k => iffP (Realizes DeskA DeskB k)
+    (both (leN 36 k) (leN k 108)))))

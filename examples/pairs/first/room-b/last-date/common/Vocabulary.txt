@@ -1,0 +1,71 @@
+[Lean]
+import DateCost
+noncomputable section
+open Pattern TwoEnds Arrival
+
+namespace TwoDates
+
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+abbrev Model := Rates
+def offered (w : Model) := present w 20 (capacity 20)
+def anyModel (q : Model → Prop) := ∀ w, offered w → q w
+def nonempty := ∃ w, offered w
+def normalized (w : Model) :=
+  (∀ i, i≤20 → w 21 i = if i=0 then Endpoints.amount 20 else 0) ∧
+  w 21 21 = Endpoints.amount 20 ∧
+  (∀ j, 21≤j → w (j+1) (j+1)=0)
+def possibleAt (w : Model) (k m : Nat) := Arrival.possible k m 19 w (capacity 20)
+[Rocq]
+From Stdlib Require Import Arith PeanoNat Bool Lia List ZArith.
+Import ListNotations.
+
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+(* Minimum population in units. The 2^20 histories ending in a change
+   each have the same original weight. The quiet history stays fixed. *)
+Record Model := counts {quiet:Z;perLast:Z;others:Z}.
+Definition offered w := (1<=quiet w /\ 1<=perLast w /\ 0<=others w /\
+  quiet w + 2^20 * perLast w + others w = 2^20+1)%Z.
+Definition normalized w := (quiet w=1 /\ perLast w=1 /\ others w=0)%Z.
+Definition anyModel (p:Model->Prop) := forall w,offered w -> p w.
+Definition nonempty := exists w,offered w.
+(* Word order is newest first. The change at gap 21 is implicit. *)
+Definition Word:=list bool.
+Definition Event:=(bool * Word)%type.
+Definition legal (x:Event) := length (snd x)=19.
+Definition prev (x:Event) := fst x :: snd x.
+Definition ring21 (x:Event) := true :: prev x.
+Definition mixed (x:Event) := In false (prev x).
+Fixpoint words k : list Word :=
+ match k with O=>[[]] | S t=>map (cons false) (words t) ++ map (cons true) (words t) end.
+Definition tiled n (w:Word) := concat (repeat w n).
+Definition event (w:Word) := (hd false (tl w),tl (tl w)).
+Definition forbid period copies :=
+ map (fun tail=>event (tiled copies (true::tail)))
+   (filter (existsb negb) (words (period-1))).
+Definition bad := forbid 3 7 ++ forbid 7 3.
+Fixpoint dates (w:Word) : list nat :=
+ match w with []=>[] | a::s=>if a then S (length s)::dates s else dates s end.
+Definition view m w := (length (dates w),firstn m (dates w)).
+Definition clock j (x:Event) :=
+ if j<=?19 then view 1 (skipn (19-j) (snd x))
+ else if j=?20 then view 1 (prev x) else view 1 (ring21 x).
+Definition recorder k m (x:Event) :=
+ if k=?20 then view m (prev x) else view m (ring21 x).
+(* Equal multisets of observations are exhibited by a bijection on units. *)
+Definition preserves (u:Event->Event) (read:Event->nat*list nat) :=
+ exists f g:Event->Event,
+  (forall x,legal x->legal (f x) /\ g (f x)=x /\ read (u x)=read (f x)) /\
+  (forall x,legal x->legal (g x) /\ f (g x)=x).
+Definition possibleAt w k m :=
+ normalized w /\ exists u:Event->Event,
+  (forall x,legal x->legal (u x) /\ ~In (u x) bad) /\
+  (forall p:Word,length p=19 -> exists x,legal x /\ snd (u x)=p /\ mixed (u x)) /\
+  (forall j,preserves u (clock j)) /\ preserves u (recorder k m).

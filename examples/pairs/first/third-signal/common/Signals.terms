@@ -1,0 +1,62 @@
+@@ apart
+  fun h i j => deny (eqB (h i) (h j))
+@@ input
+  fun h => either (apart h 11 46) (both (apart h 11 14) (apart h 11 29))
+@@ plain
+  fun h => both (apart h 11 14) (both (apart h 27 29) (apart h 91 123))
+@@ stable
+  fun h => both (plain h) (apart h 14 46)
+@@ cheap
+  fun h => both (stable h) (apart h 14 91)
+@@ may
+  fun u h m => someTag (fun f => both (bounded m f) (answers u (tagBy h f)))
+@@ periodic
+  fun u h m p => someTag (fun f => both (bounded m f) (both (answers u (tagBy h f)) (repeated p f)))
+@@ cycling
+  fun h m => someN (fun p => both (ltN 0 p) (periodic hidden h m p))
+@@ EdgesLaw
+  allInfo (fun u => allCodes (fun f => iffP (answers u f) (protects u f)))
+@@ OriginalLaw
+  allN (fun m => iffP (shared m) (leN 3 m))
+@@ BitsLaw
+  allN (fun b => iffP (shared (scale b)) (leN 2 b))
+@@ KnownLaw
+  allHints (fun h => allN (fun m => iffP (may known h m)
+    (either (both (leN 2 m) (input h)) (leN 3 m))))
+@@ LostLaw
+  allHints (fun h => allN (fun m => iffP (may hidden h m) (both (plain h) (leN 3 m))))
+@@ ForeverLaw
+  allN (fun b => given (leN 12 b) (both (eqN (count 14 b) (count 46 1))
+    (deny (eqN (count 14 (addN b 1)) (count 46 (addN 1 1))))))
+@@ CycleLaw
+  allHints (fun h => allN (fun m => iffP (cycling h m)
+    (either (both (cheap h) (leN 3 m)) (both (stable h) (leN 4 m)))))
+@@ EightLaw
+  allHints (fun h => given (cheap h) (periodic hidden h 3 8))
+@@ ShortestLaw
+  allHints (fun h => allN (fun p => given (periodic hidden h 3 p)
+    (given (ltN 0 p) (leN 8 p))))
+@@ OneLaw
+  allHints (fun h => iffP (both (may known h 2) (cycling h 3)) (commonRule h))
+@@ GuideLaw
+  both (may known special 2) (periodic hidden special 3 8)
+@@ SingleLaw
+  allN (fun i => iffP (may known (raw i) 2)
+    (either (eqN i 0) (either (eqN i 2) (eqN i 5))))
+@@ ImpossibleLaw
+  allN (fun i => allN (fun m => deny (may hidden (raw i) m)))
+@@ TwoLaw
+  allLogic (fun g => allN (fun i => allN (fun j => given (leN i j)
+    (iffP (someN (fun m => cycling (gate g i j) m))
+      (both (eqN i 2) (both (eqN j 5) (parity g)))))))
+@@ UniformLaw
+  allN (fun a => allN (fun b => eqN (count (scale a) b) (scale a)))
+@@ EnlargedLaw
+  allN (fun m => iffP (enlarged m) (leN 3 m))
+@@ PriceLaw
+  allN (fun a => allN (fun m => iffP (price a m) (both (leN 3 a) (leN 3 m))))
+@@ WitnessLaw
+  both (plan 3 3 hint dial)
+    (allN (fun c => allN (fun b => eqN (dial c (addN b 8)) (dial c b))))
+@@ LimitLaw
+  allN (fun p => given (cycle 3 3 p) (given (ltN 0 p) (leN 8 p)))

@@ -1,0 +1,25 @@
+@@ Diverge
+fun n f q i j => anyN (fun t => both (ltN t n)
+  (both (eqB (q t i) lit) (both (eqB (q t j) lit) (deny (eqB (f t i) (f t j))))))
+@@ Apart
+fun n f q a r p => allN (fun i => implies (ltN i r)
+  (both (Diverge n f q (addN a i) p)
+    (allN (fun j => implies (ltN j r) (implies (neN i j)
+      (Diverge n f q (addN a i) (addN a j)))))))
+@@ VolumeLaw
+allN (fun n => allSeen (fun q => allSeen (fun v =>
+  eqN (times (power (paid n q)) (mass n (box n q v))) (power n))))
+@@ PackingLaw
+allN (fun n => allPanels (fun f => allPanels (fun q => allN (fun a =>
+  allN (fun r => allN (fun p => implies (Apart n f q a r p)
+    (leN (addN (extent n f q a r) (mass n (bucket n f q p))) (power n))))))))
+@@ ChargeLaw
+allN (fun n => allPanels (fun f => allPanels (fun q => allN (fun a =>
+  allN (fun r => allN (fun p => allN (fun h => implies (Apart n f q a r p)
+    (leN (times (successor h) r) (addN (total n q a r) (power h))))))))))
+@@ BonusLaw
+allN (fun n => allPanels (fun f => allPanels (fun q => allN (fun a =>
+  allN (fun r => allN (fun p => allN (fun h => allN (fun k =>
+    implies (Apart n f q a r p) (implies (leN (cost n q p) k) (implies (leN k h)
+      (leN (addN (times (successor h) r) (power (subN h k)))
+        (addN (total n q a r) (power h)))))))))))))

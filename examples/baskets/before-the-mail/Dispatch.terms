@@ -1,0 +1,23 @@
+@@ Replace
+fun a r t => someRow (fun s =>
+  both (sameBag r (push three s)) (sameBag t (push a s)))
+@@ Between
+fun v w => someRow (fun p => both (Near one v p) (Near two w p))
+@@ Street
+fun r s i1 i2 => both (sameBag r i1) (either (StepTo s i2) (StepTo i2 s))
+@@ PairRoute
+fun u v w t => both (Trip three u v w t) (deny (ExactMail u v w t))
+@@ ReplacementLaw
+allN (fun a => allRows (fun r => allRows (fun t => implies (neN a three) (iffP (Turn a three r t) (Replace a r t)))))
+@@ UnequalLaw
+allRows (fun r => allRows (fun t => implies (StepTo r t) (deny (sameBag r t))))
+@@ AppendLaw
+allN (fun k => allRows (fun v => allRows (fun w => allRows (fun u => implies (Near k v w) (Near k (unite v u) (unite w u))))))
+@@ TouchLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (StepTo r t) (Between (Second m r) (Second m t)))))
+@@ RoadLaw
+allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Explains r s u v) (implies (Explains i1 i2 w t)
+  (implies (Trip three u v w t) (both (sameBag r i1) (Shape s i2))))))))))))
+@@ EdgeLaw
+allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Explains r s u v) (implies (Explains i1 i2 w t)
+  (iffP (PairRoute u v w t) (Street r s i1 i2)))))))))))

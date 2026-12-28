@@ -1,0 +1,61 @@
+[Lean]
+import QuietCall
+
+/-! Which line questions still hide the sender when the mixture of double errors changes? -/
+namespace FragilePositions
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip TheCallback QuietCall
+
+abbrev Desk := Bits → Row
+def everyDesk (p : Desk → Prop) := ∀ f, p f
+def someDesk (p : Desk → Prop) := ∃ f, p f
+def pairLabels : History := [[7,6],[5,4],[3,2],[1,0],[7,5],[6,4],[3,1],[2,0],[7,4],[6,5],[3,0],[2,1],[7,3],[6,2],[5,1],[4,0],[7,2],[6,3],[5,0],[4,1],[7,1],[6,0],[5,3],[4,2],[7,0],[6,1],[5,2],[4,3]]
+def linkRows : History := [[0,0],[2,4],[1,4],[1,3],[0,0],[2,4],[0,4],[0,3],[0,0],[2,4],[0,6],[0,1],[0,0],[1,4],[0,4],[0,3],[0,0],[1,4],[0,5],[0,2],[0,0],[1,5],[0,4],[0,3],[0,0],[1,5],[0,5],[0,2]]
+def places : Row := [0,7,6,5,4,3,2,1]
+def atRow (v : History) (i : Nat) := v[i]?.getD []
+def joinWords (x y : Bits) := List.zipWith flipReply x y
+def sameWord (x y : Bits) := x == y
+def sameRequest (s t : Row) := s == t
+def equalRequest (s t : Row) := s=t
+def foldXor (r : Row) := r.foldr Nat.xor 0
+def scaleFour (e : Nat) := e/4
+def remFour (e : Nat) := e%4
+def twentyEight : Nat := 28
+def thirtySix : Nat := 36
+def seventyTwo : Nat := 72
+def twentyNine : Nat := 29
+def seventyFour : Nat := 74
+def seventyFive : Nat := 75
+def padWord : Bits := [false,false,false,false,false,false,false,false]
+def bitBlank (n : Nat) := List.replicate n false
+def samples : List History := [[[0,1],[0,2],[0,3]],[[4,0],[4,2],[4,3]],[[8,0],[9,0]],[[12,0],[12,1],[12,3]],[[16,0],[17,0]],[[20,0],[21,0]],[[24,0],[24,1],[24,2]]]
+def atSamples (t : Nat) : History := samples[t]?.getD []
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List ListDec Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip TheCallback QuietCall.
+
+Definition Desk := Bits -> Row.
+Definition everyDesk (p:Desk->Prop) := forall f, p f.
+Definition someDesk (p:Desk->Prop) := exists f, p f.
+Definition pairLabels : History := [[7;6];[5;4];[3;2];[1;0];[7;5];[6;4];[3;1];[2;0];[7;4];[6;5];[3;0];[2;1];[7;3];[6;2];[5;1];[4;0];[7;2];[6;3];[5;0];[4;1];[7;1];[6;0];[5;3];[4;2];[7;0];[6;1];[5;2];[4;3]].
+Definition linkRows : History := [[0;0];[2;4];[1;4];[1;3];[0;0];[2;4];[0;4];[0;3];[0;0];[2;4];[0;6];[0;1];[0;0];[1;4];[0;4];[0;3];[0;0];[1;4];[0;5];[0;2];[0;0];[1;5];[0;4];[0;3];[0;0];[1;5];[0;5];[0;2]].
+Definition places : Row := [0;7;6;5;4;3;2;1].
+Definition atRow (v:History) (i:nat) := nth i v [].
+Fixpoint joinWords (x y:Bits) : Bits :=
+  match x,y with b::s,c::t=>flipReply b c::joinWords s t | _,_=>[] end.
+Definition sameWord (x y:Bits) := if list_eq_dec Bool.bool_dec x y then true else false.
+Definition sameRequest (s t:Row) := if list_eq_dec Nat.eq_dec s t then true else false.
+Definition equalRequest (s t:Row) := s=t.
+Definition foldXor (r:Row) := fold_right Nat.lxor 0 r.
+Definition scaleFour (e:nat) := e/4.
+Definition remFour (e:nat) := e mod 4.
+Definition twentyEight : nat := 28.
+Definition thirtySix : nat := 36.
+Definition seventyTwo : nat := 72.
+Definition twentyNine : nat := 29.
+Definition seventyFour : nat := 74.
+Definition seventyFive : nat := 75.
+Definition padWord : Bits := [false;false;false;false;false;false;false;false].
+Definition bitBlank (n:nat) := repeat false n.
+Definition samples : list History := [[[0;1];[0;2];[0;3]];[[4;0];[4;2];[4;3]];[[8;0];[9;0]];[[12;0];[12;1];[12;3]];[[16;0];[17;0]];[[20;0];[21;0]];[[24;0];[24;1];[24;2]]].
+Definition atSamples (t:nat) : History := nth t samples [].

@@ -1,0 +1,56 @@
+[Lean]
+import ThreeBills
+open Window.PowerGap
+set_option maxRecDepth 16384
+set_option exponentiation.threshold 16384
+noncomputable section
+
+namespace Seventeen
+
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def timesN (a b : Nat) := a*b
+def data := Earlier.Counts ∧ Steps.stepData
+def extra := Earlier.Other
+def wide := Steps.wide
+def start (k d : Nat) := 2^d≤k
+def expense := Outruns
+def basic := Steps.global
+def mid := Steps.middle
+def high := Steps.late
+def trigger := Steps.report
+def plan (k : Nat) := Steps.protects k 17
+def target (k n : Nat) := Steps.passes k n 17
+def dyadic (e : Nat) := Steps.protects (2^e) 17
+def foreverAt (e : Nat) := ∀ k, 2^e≤k → Steps.protects k 17
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia Bool.
+Require StepWindow PowerReceipt ThreeBills Metered.
+Open Scope nat_scope.
+
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition data := Metered.Counts /\ PowerReceipt.stepData.
+Definition extra := Metered.other.
+Definition wide k n := PowerReceipt.wide (Z.of_nat k) (Z.of_nat n).
+Definition start k d := (2^Z.of_nat d<=Z.of_nat k)%Z.
+Definition expense k n c := PowerReceipt.out (Z.of_nat k) (Z.of_nat n) (Z.of_nat c).
+Definition basic c := ThreeBills.everywhere (Z.of_nat c).
+Definition mid c := ThreeBills.middle (Z.of_nat c).
+Definition high c := ThreeBills.late (Z.of_nat c).
+Definition trigger k := StepWindow.report (Z.of_nat k).
+Definition plan k := StepWindow.protects (Z.of_nat k) 17.
+Definition target k n := StepWindow.passes (Z.of_nat k) (Z.of_nat n) 17.
+Definition dyadic e := StepWindow.protects (2^Z.of_nat e) 17.
+Definition foreverAt e := StepWindow.permanent (Z.of_nat e).

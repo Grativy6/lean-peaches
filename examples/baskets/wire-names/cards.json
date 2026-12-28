@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cycle",
+    "run": "B94 companion · The extra wiring",
+    "date": "28 Dec 2026",
+    "status": "Differ",
+    "question": "Can a reader get every uniqueness verdict right but count possible wirings incorrectly?",
+    "scope": "Every four- and five-row subset of the original 52 winning rows. Compare all decision bytes.",
+    "python": "The initial test compares intersection sizes in just one order direction. Longer cycles can evade that test.",
+    "rust": "Build all eleven pin signatures and count every row permutation preserving the set.",
+    "shared": "The same B94 winners in the same order. One unknown wire permutation. A zero signature is a real observation.",
+    "finding": "2,337 counts differ. Every uniqueness decision matches.",
+    "breakdown": "First disagreement at five-row index 1,239 from zero. Three maps reported. Only two work.",
+    "limits": "The survey is finite. An additional Lean and Rocq test checks the two surviving orders in this specific case.",
+    "receipt": "python3 -B drift.py --check   ·   results/drift.json"
+  },
+  {
+    "id": "pins",
+    "run": "B94 companion · Names on the wires",
+    "date": "28 Dec 2026",
+    "status": "Match",
+    "question": "Can we recover every pin after losing row names?",
+    "scope": "All 270,725 sets of four winning patterns and 2,598,960 sets of five. Include the all-active flag.",
+    "python": "Separate all 55 pin pairs. Test row orders by intersection sizes.",
+    "rust": "Build column masks and act directly on them with all 24 or 120 row permutations.",
+    "shared": "Same 52 winners and row order. One fixed wire permutation.",
+    "finding": "481,817 five-row sets survive. No four-row set survives.",
+    "breakdown": "Two orders, both builds. Test a swap at equal totals.",
+    "limits": "Only fixed permutations. No physical device was inspected.",
+    "receipt": "python3 -B wirecheck.py --check   ·   results/survey.json"
+  }
+]

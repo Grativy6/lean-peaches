@@ -1,0 +1,134 @@
+@@ Miss
+fun n m d u => notB (Accepts n m d (Opposite u))
+@@ Full
+fun n m d u => eachMark (fun a =>
+   implies (Minimal n m d a) (deny (EveryQuote.Sub m a u)))
+@@ Omitted
+fun n m d s u => eachMark (fun a => implies (Minimal n m d a)
+    (implies (EveryQuote.Sub m a u) (EqualOn m a s)))
+@@ Shortened
+fun n m d s x u => both (Omitted n m d s u)
+    (deny (EveryQuote.Sub m (Erase s x) u))
+@@ ValidEdit
+fun n m d s x b => both (Minimal n m d s)
+    (implies (eqB b lit) (both (ltN x m) (eqB (s x) lit)))
+@@ Base
+fun s x b i => bitIf b (Erase s x i) (s i)
+@@ Enlarge
+fun s j i => orB (sameN i j) (s i)
+@@ Needed
+fun n m d s u => allN (fun j => implies (ltN j m)
+   (implies (eqB (s j) lit) (deny (Meets n m d (Erase u j)))))
+@@ Clear
+fun n m d s b u => bitIf b (notB (Miss n m d u))
+   (notB (anyIndex m (fun j => andB (s j) (Miss n m d (Erase u j)))))
+@@ Flips
+fun n m d s x b u => andB (FitsInside m (Base s x b) u) (Clear n m d s b u)
+@@ Payment
+fun n m d s x b e => PayIf (Flips n m d s x b (Opposite e))
+@@ Cost
+fun n m d s x b => Weighted m (Payment n m d s x b)
+@@ NoExtra
+fun n m d s x b => allN (fun j => implies (ltN j m)
+   (implies (eqB (Base s x b j) off)
+     (eqB (Flips n m d s x b (Enlarge (Base s x b) j)) off)))
+@@ CE
+fun i => orB (sameN i two) (sameN i four)
+@@ DE
+fun i => orB (sameN i three) (sameN i four)
+@@ BD
+fun i => orB (sameN i one) (sameN i three)
+@@ Dozen
+times two six
+@@ Critical
+fun n m d u j => andB (u j) (notB (Miss n m d (Erase u j)))
+@@ MissLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun u =>
+  iffP (eqB (Miss n m d u) lit) (Meets n m d u)))))
+@@ SmallLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun u =>
+  implies (Meets n m d u)
+    (someRead (fun a => both (Minimal n m d a) (EveryQuote.Sub m a u)))))))
+@@ FullLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun u =>
+  iffP (Full n m d u) (deny (Meets n m d u))))))
+@@ ReviewLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => allMap (fun r =>
+  implies (Order (successor m) r)
+    (iffP (Survives t k m d r) (Full (Ways t k) m (Rivals t k d) (Opposite (Early r)))))))))
+@@ OnlyLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => eachMark (fun u =>
+  implies (Minimal n m d s)
+    (iffP (both (deny (Full n m d u)) (Omitted n m d s u))
+       (both (EveryQuote.Sub m s u) (Needed n m d s u))))))))
+@@ DropLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => eachMark (fun u =>
+  implies (Minimal n m d s)
+    (iffP (eqB (Flips n m d s zero off u) lit)
+      (both (deny (Full n m d u)) (Omitted n m d s u))))))))
+@@ TrimLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => eachMark (fun u =>
+  iffP (eqB (Flips n m d s x lit u) lit)
+    (both (Full n m d u) (deny (Shortened n m d s x u)))))))))
+@@ TurnLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => eachMark (fun u =>
+  both (implies (Full n m d u) (Omitted n m d s u))
+    (implies (Shortened n m d s x u) (Full n m d u))))))))
+@@ ShiftLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => eachMark (fun u =>
+  implies (ValidEdit n m d s x lit)
+    (implies (eqB (Flips n m d s zero off u) lit)
+       (eqB (Flips n m d s x lit (Erase u x)) lit))))))))
+@@ IntervalLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b => eachMark (fun u => eachMark (fun h =>
+  implies (EveryQuote.Sub m (Base s x b) h)
+    (implies (EveryQuote.Sub m h u) (implies (eqB (Flips n m d s x b u) lit)
+       (eqB (Flips n m d s x b h) lit)))))))))))
+@@ BaseLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b =>
+  implies (ValidEdit n m d s x b)
+   (eqB (Flips n m d s x b (Base s x b)) lit)))))))
+@@ PriceLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b =>
+  eqN (Tally m (Payment n m d s x b)) (Cost n m d s x b)))))))
+@@ PointLaw
+allN (fun m => eachPay (fun f => eachMark (fun s =>
+  implies (Scope m f)
+    (both (leN (f s) (splitPay m f))
+      (iffP (eqN (splitPay m f) (f s))
+        (eachMark (fun u => implies (ltN zero (f u)) (EqualOn m u s))))))))
+@@ FloorLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b =>
+  implies (ValidEdit n m d s x b)
+    (leN (Weight m (Base s x b)) (Cost n m d s x b))))))))
+@@ NeighborsLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b =>
+  implies (ValidEdit n m d s x b)
+    (iffP (eqN (Cost n m d s x b) (Weight m (Base s x b)))
+      (NoExtra n m d s x b))))))))
+@@ PositiveLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allN (fun x => allB (fun b =>
+  implies (ValidEdit n m d s x b) (ltN zero (Cost n m d s x b))))))))
+@@ PartitionLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  implies (Minimal n m d s) (implies (NoSharing n m d)
+    (implies (allN (fun j => implies (ltN j m)
+       (someN (fun i => both (ltN i n) (eqB (d i j) lit)))))
+      (eqN (Cost n m d s zero off) (Weight m s))))))))
+@@ BlueLaw
+both (eqN (Cost four five Blue BD zero off) (times three Dozen))
+    (both (eqN (Cost four five Blue CE zero off) (times five Dozen))
+       (eqN (Cost four five Blue DE zero off) (times two Dozen)))
+@@ GoldLaw
+both (eqN (Cost four five Gold CE zero off) (times two Dozen))
+    (both (eqN (Cost four five Blue CE four lit) (times six Dozen))
+      (eqN (Cost four five Gold CE four lit) (times (successor six) Dozen)))
+@@ CriticalLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => eachMark (fun u =>
+  implies (Minimal n m d s)
+    (iffP (eqB (Flips n m d s zero off u) lit)
+     (EqualOn m (Critical n m d u) s)))))))
+@@ CoreLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun u =>
+  iffP (Meets n m d (Critical n m d u))
+   (Minimal n m d (Critical n m d u))))))

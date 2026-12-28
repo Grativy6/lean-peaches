@@ -1,0 +1,26 @@
+@@ Menu : Nat → Prop
+fun k => either (eqN k 14) (either (eqN k 29) (either (eqN k 46)
+  (either (eqN k 27) (either (eqN k 91) (eqN k 123)))))
+@@ Reader : Nat → (Nat → Bool) → Prop
+fun k f => someRead (fun g => allN (fun b => allN (fun j =>
+  eqN (g (publicCount k b) (f b) j) (publicCount k (plusN b j)))))
+@@ Works : (Nat → Bool) → Prop
+fun f => allN (fun k => implies (Menu k) (Reader k f))
+@@ Apart : (Nat → Bool) → Nat → Nat → Prop
+fun f i j => negP (eqB (f i) (f j))
+@@ Conditions : (Nat → Bool) → Prop
+fun f => both (Apart f 6 7) (both (Apart f 8 9) (both (Apart f 10 11)
+  (both (Apart f 12 13) (both (Apart f 14 15) (both (Apart f 16 17)
+  (both (Apart f 18 19) (Apart f 9 11)))))))
+@@ Repeats : (Nat → Bool) → Nat → Prop
+fun f d => allN (fun b => eqB (f (plusN b d)) (f b))
+@@ EightLaw : Prop
+allMask (fun f => iffP (Works f) (Conditions f))
+@@ WitnessLaw : Prop
+both (Works flag) (Repeats flag 4)
+@@ CycleLaw : Prop
+allMask (fun f => allN (fun d => implies (Works f) (implies (ltN 0 d)
+  (implies (Repeats f d) (leN 4 d)))))
+@@ CollisionLaw : Prop
+both (both (eqN (publicCount 46 9) 968) (eqN (publicCount 46 11) 968))
+     (both (eqN (publicCount 46 10) 1096) (eqN (publicCount 46 12) 1224))

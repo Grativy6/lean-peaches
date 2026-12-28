@@ -1,0 +1,26 @@
+@@ FoldPart
+fun a => choose (atLeast four a) two a
+@@ Floor
+fun s => mapN FoldPart s
+@@ SwitchBit
+fun x y => orB (andB x (notB y)) (andB (notB x) y)
+@@ ChooseBase
+fun f r s => SwitchBit (f r (Floor s)) (oddN (hits s three))
+@@ UsePlan
+fun f u v => f (EvenList u) (OddList u v)
+@@ Tidy
+fun f => allRows (fun r => allRows (fun s => allRows (fun i1 => allRows (fun i2 => implies (sameBag r i1) (implies (sameBag s i2) (eqB (f r s) (f i1 i2)))))))
+@@ Alternates
+fun f => allRows (fun r => allRows (fun s => allRows (fun t => implies (Valid r s) (implies (Valid r t) (implies (StepTo s t) (deny (eqB (f r s) (f r t))))))))
+@@ Follows
+fun f => allRows (fun r => allRows (fun s => implies (Valid r s) (eqB (f r s) (ChooseBase f r s))))
+@@ FolderLaw
+allRows (fun r => allRows (fun t => implies (StepTo r t) (sameBag (Floor r) (Floor t))))
+@@ GivenLaw
+allSenders (fun f => implies (Tidy f) (iffP (Protects (UsePlan f)) (Alternates f)))
+@@ RecipeLaw
+allSenders (fun f => implies (Tidy f) (both (Tidy (ChooseBase f)) (Alternates (ChooseBase f))))
+@@ FreedomLaw
+allSenders (fun f => implies (Tidy f) (Protects (UsePlan (ChooseBase f))))
+@@ FamilyLaw
+allSenders (fun f => implies (Tidy f) (iffP (Protects (UsePlan f)) (Follows f)))

@@ -1,0 +1,60 @@
+[Lean]
+import PriceFork
+noncomputable section
+namespace OneFork
+open Stripes Stripes.Density Stripes.View Window.Settling
+def allN (p : Nat → Prop) := ∀ x,p x
+def someN (p : Nat → Prop) := ∃ x,p x
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def ltN (x y : Nat) := x<y
+def leN (x y : Nat) := x≤y
+def remN (x y : Nat) := x%y
+def addN (x y : Nat) := x+y
+def subN (x y : Nat) := x-y
+def mulN (x y : Nat) := x*y
+def divN (x y : Nat) := x/y
+def bits (n : Nat) := 2^n
+def inClass (k : Nat) := k%2^46=B
+def lower (k : Nat) := k%2^47=B
+def indexParent (k s : Nat) := symbol k A 47=s
+def indexLeft (k s : Nat) := symbol k A 48=s
+def noLoss (k : Nat) := loss (cleared k) A 47=0
+def input := ForkRead.input
+def degrees (k p l r : Nat) := size k A 47=p ∧ size k A 48=l ∧ size k R 48=r
+def decode := ForkRead.decode
+def populated (t j : Nat) := ForkRead.occupied t j
+def twoCounts (t l r : Nat) :=
+  roots (input t) A 48=l ∧ roots (input t) R 48=r
+[Rocq]
+From Stdlib Require Import ZArith Arith Lia.
+Require PolynomialRows ForkCases ForkRead ForkReality PriceFork.
+Open Scope nat_scope.
+Definition allN (p:nat->Prop) := forall x,p x.
+Definition someN (p:nat->Prop) := exists x,p x.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition ltN (x y:nat) := x<y.
+Definition leN (x y:nat) := x<=y.
+Definition remN := Nat.modulo.
+Definition addN := Nat.add.
+Definition subN := Nat.sub.
+Definition mulN := Nat.mul.
+Definition divN := Nat.div.
+Definition bits n := 2^n.
+Definition inClass k := (Z.of_nat k mod ForkCases.stride=ForkCases.B)%Z.
+Definition lower k := (Z.of_nat k mod PolynomialRows.bits 47=ForkCases.B)%Z.
+Definition indexParent k s := ForkRead.mark k ForkCases.A 47 s.
+Definition indexLeft k s := ForkRead.mark k ForkCases.A 48 s.
+Definition noLoss := ForkRead.clean.
+Definition input := ForkRead.input.
+Definition degrees := ForkRead.shows.
+Definition decode := ForkRead.decode.
+Definition populated := PriceFork.occupied.
+Definition twoCounts := PriceFork.roots.

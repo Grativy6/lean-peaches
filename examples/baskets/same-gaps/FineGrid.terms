@@ -1,0 +1,24 @@
+@@ Pixel
+fun n d0 a b c p => Quad n (Stretch (castZ d0) a)
+ (Stretch (castZ d0) b) (Stretch (castZ d0) c) (Stretch (castZ d0) p)
+@@ Rate
+fun n d0 a b p => leZ (mulZ (castZ d0) (Area a b p)) (mulZ (castZ n) (Length1 a b))
+@@ Cheaper
+fun n d0 a b p => ltZ (mulZ (castZ d0) (Area a b p)) (mulZ (castZ n) (Length1 a b))
+@@ Slack
+fun n d0 a b c p => someN (fun k => someN (fun q0 => both (positive q0)
+  (both (ltZ (mulZ (castZ k) (castZ d0)) (mulZ (castZ n) (castZ q0))) (Pixel k q0 a b c p))))
+@@ BoxLaw
+allN (fun d0 => allP (fun a => allP (fun b => allP (fun p => eqZ (Area (Stretch (castZ d0) a) (Stretch (castZ d0) b) (Stretch (castZ d0) p))
+ (mulZ (castZ d0) (mulZ (castZ d0) (Area a b p)))))))
+@@ ScaleLaw
+allN (fun d0 => allP (fun a => allP (fun b => eqZ (Length1 (Stretch (castZ d0) a) (Stretch (castZ d0) b))
+ (mulZ (castZ d0) (Length1 a b)))))
+@@ PriceLaw
+allN (fun n => allN (fun d0 => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (positive d0) (imp (Strict a b c p)
+  (iffP (Pixel n d0 a b c p)
+    (either (Rate n d0 a b p) (either (Rate n d0 b c p) (Rate n d0 c a p)))))))))))
+@@ MarginLaw
+allN (fun n => allN (fun d0 => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (positive d0) (imp (Strict a b c p)
+  (iffP (Slack n d0 a b c p)
+    (either (Cheaper n d0 a b p) (either (Cheaper n d0 b c p) (Cheaper n d0 c a p)))))))))))

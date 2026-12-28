@@ -1,0 +1,58 @@
+[Lean]
+import PriceOfHonesty
+
+namespace PaidCycle
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def beforeN (a : Nat) := a-1
+def zero := 0
+def one := 1
+def allTypes (f : Type → Prop) := ∀ T : Type, f T
+def allAt (T : Type) (f : T → Prop) := ∀ x, f x
+def someAt (T : Type) (f : T → Prop) := ∃ x, f x
+def sameAt (T : Type) (x y : T) := x = y
+def allLists (T : Type) (f : List T → Prop) := ∀ xs, f xs
+def inList (T : Type) (x : T) (xs : List T) := x ∈ xs
+def edgeSets (T : Type) (f : (T → Nat → T → Prop) → Prop) := ∀ e, f e
+def someList (T : Type) (f : List T → Prop) := ∃ l, f l
+def lengthOf (T : Type) (l : List T) := l.length
+def noRepeats (T : Type) (l : List T) := l.Nodup
+def run (T : Type) := @PriceOfHonesty.Run T
+def route (T : Type) := @PriceOfHonesty.Route T
+[Rocq]
+From Stdlib Require Import Arith List Lia Classical_Prop.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition beforeN (a : nat) := Nat.pred a.
+Definition zero := 0.
+Definition one := 1.
+Definition allTypes (f : Type -> Prop) := forall T : Type, f T.
+Definition allAt (T : Type) (f : T -> Prop) := forall x, f x.
+Definition someAt (T : Type) (f : T -> Prop) := exists x, f x.
+Definition sameAt (T : Type) (x y : T) := x = y.
+Definition allLists (T : Type) (f : list T -> Prop) := forall xs, f xs.
+Definition inList (T : Type) (x : T) (xs : list T) := In x xs.
+Definition edgeSets (T : Type) (f : (T -> nat -> T -> Prop) -> Prop) := forall e, f e.
+Definition someList (T : Type) (f : list T -> Prop) := exists l, f l.
+Definition lengthOf (T : Type) (l : list T) := length l.
+Definition noRepeats (T : Type) (l : list T) := NoDup l.
+Inductive run (T : Type) (e : T -> nat -> T -> Prop) : T -> T -> nat -> Prop :=
+  | stop : forall x, run T e x x 0
+  | step : forall x y z w c, e x w y -> run T e y z c -> run T e x z (w+c).
+Inductive route (T : Type) (e : T -> nat -> T -> Prop) : T -> T -> list T -> Prop :=
+  | here : forall x, route T e x x (x::nil)
+  | next : forall x y z w l, e x w y -> route T e y z l -> route T e x z (x::l).

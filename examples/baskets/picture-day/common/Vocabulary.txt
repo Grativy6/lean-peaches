@@ -1,0 +1,22 @@
+[Lean]
+import LineItems
+
+/-! Picture Day. Bins are exact natural units on one common scale. -/
+namespace PictureDay
+open RunNames LineItems
+
+def accMass (a : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => accMass a i + a i
+
+def subN (x y : Nat) := x - y
+def mulN (x y : Nat) := x * y
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require Import RunNames LineItems.
+
+Fixpoint accMass (a : View) (j : nat) :=
+  match j with 0 => 0 | S i => accMass a i + a i end.
+
+Definition subN (x y : nat) := x - y.
+Definition mulN (x y : nat) := x * y.

@@ -1,0 +1,28 @@
+@@ Momentum : V → V → Prop
+fun a b => both (equal (twice (plus (x a) (x b))) r9)
+  (both (equal (plus (y a) (y b)) r0) (equal (plus (z a) (z b)) r0))
+@@ Magnitude : V → Scalar
+fun v => plus (plus (square (x v)) (square (y v))) (square (z v))
+@@ Normal : V → Scalar
+fun v => plus (plus (twice (x v)) (twice (y v))) (z v)
+@@ Energy : V → V → Prop
+fun a b => equal (four (plus (Magnitude a) (Magnitude b))) r81
+@@ Separate : V → V → Prop
+fun a b => equal (minus (Normal b) (Normal a)) r9
+@@ Circle : V → Prop
+fun b => both (equal (Normal b) r9)
+  (equal (plus (plus (square (minus (four (x b)) r13))
+                     (square (minus (four (y b)) r4)))
+               (square (minus (four (z b)) r2))) r45)
+@@ Straight : V → Prop
+fun b => both (equal (x b) (twice (z b))) (equal (y b) (twice (z b)))
+@@ Blue : V → Prop
+fun b => both (equal (x b) r2) (both (equal (y b) r2) (equal (z b) r1))
+@@ ChecksLaw : Prop
+allVec (fun a => allVec (fun b =>
+  iffP (both (Momentum a b) (both (Energy a b) (Separate a b)))
+       (both (Momentum a b) (Circle b))))
+@@ StraightLaw : Prop
+allVec (fun b => iffP (both (Circle b) (Straight b)) (Blue b))
+@@ DifferentLaw : Prop
+both (Circle chosen) (both (Circle alternative) (negP (Blue alternative)))

@@ -1,0 +1,72 @@
+[Lean]
+import SignReport
+open Stripes.Binary Stripes.Expansion
+noncomputable section
+set_option maxHeartbeats 3000000
+
+namespace BothSigns
+
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def nextN (a : Nat) := a+1
+abbrev Num := Nat
+def allI (P : Num → Prop) := ∀ x, P x
+def someI (P : Num → Prop) := ∃ x, P x
+def equal (a b : Num) := a=b
+def different (a b : Num) := a≠b
+def leI (a b : Num) := a ≤ b
+def side (b : Num) := b ≤ 1
+def mirror := Mirror
+def aligned (m y z : Num) := y+z=3*2^(m-6)
+def choose := Ends.select
+def address := Ends.address
+def full (count : Num → Num) (m y : Num) :=
+  count (address m y 0) = address m y 0 ∧ count (address m y 1) = address m y 1
+def onCounts (P : (Num → Num) → Prop) := P fun k => (Window.Roots.places k).card
+def pays := Surplus.pays
+def firstZero (k : Nat) := Surplus.discarded k%2=0
+def nextMatch (k : Nat) := Surplus.discarded k%4=2*(Surplus.previous k%2)
+def guards := Surplus.previous 22%2=0 ∧ Surplus.discarded 22%4=2
+def earlierReport := Ends.documented Ends.priorMarks
+def finalReport := Ends.documented Ends.finalMarks
+def priorReport := earlierReport ∧ control.testBit 8388604=true ∧
+  control.testBit 8388605=true ∧ control.testBit 8388606=true
+def fitsEarlier := Ends.admits control precisionBits
+def fitsSomeDepth (m : Num) := ∃ d, correctAt control d ∧ Ends.admits control d m
+def works := Ends.canPay
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith List Lia Bool.
+Require Import Rounding TwoSigns TwoDigits Schedule EndAt SignReport.
+Open Scope nat_scope.
+
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition nextN (a : nat) := S a.
+Open Scope Z_scope.
+Definition Num := Z.
+Definition allI (P:Num->Prop) := forall x, P x.
+Definition someI (P:Num->Prop) := exists x, P x.
+Definition equal (a b:Num) := a=b.
+Definition different (a b:Num) := a<>b.
+Definition leI (a b:Num) := a<=b.
+Definition side b := 0<=b<=1.
+Definition aligned m y z := y+z=3*B m.
+Definition choose := TwoSigns.select.
+Definition onCounts (P:(Num->Num)->Prop) := forall count, loss_inputs count -> P count.
+Definition firstZero k := discarded k mod 2=0.
+Definition nextMatch k := discarded k mod 4=2*(previous k mod 2).
+Definition guards := Guards.
+Definition earlierReport := reported control earlier.
+Definition finalReport := reported control revised.
+Definition priorReport := prior control.
+Definition fitsEarlier := admits control oldDepth.
+Definition fitsSomeDepth m := exists d, 0<=d /\ correctAt control d /\ admits control d m.
+Definition works := canPay control.

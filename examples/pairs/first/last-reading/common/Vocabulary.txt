@@ -1,0 +1,61 @@
+[Lean]
+import HalfTurn
+namespace FinalReading
+open Window.K Window.Warning Window.Periods
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 8192
+
+def allN (p : ℕ → Prop) := ∀ n,p n
+def someN (p : ℕ → Prop) := ∃ n,p n
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def deny (p : Prop) := ¬p
+def eqN (a b : ℕ) := a=b
+def leN (a b : ℕ) := a≤b
+def ltN (a b : ℕ) := a<b
+def addN (a b : ℕ) := a+b
+def subN (a b : ℕ) := a-b
+def timesN (a b : ℕ) := a*b
+def powN (a b : ℕ) := a^b
+def divides (a b : ℕ) := a∣b
+def isPrime := Nat.Prime
+def round := Window.Periods.period
+def load := Window.Periods.surcharge
+def voice := Window.Periods.Agree
+def value (m k n : ℕ) := ways n k % m
+def bin (d i : ℕ) := Nat.choose d i
+def halfMove := HalfTurn.move
+def rest := HalfTurn.rest
+def cost3 := ThirdColumn.bill3
+def remainder (n d : ℕ) := n%d
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith List Lia.
+Require Columns PrimeLoad TurnLength LastFactor LateTie ThirdColumn HalfTurn FlatRoster DeeperRows.
+
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition someN (p:nat->Prop) := exists n,p n.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition given (p q:Prop) := p -> q.
+Definition deny (p:Prop) := ~p.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition addN (a b:nat) := a+b.
+Definition subN (a b:nat) := a-b.
+Definition timesN (a b:nat) := a*b.
+Definition powN (a b:nat) := a^b.
+Definition divides := Nat.divide.
+Definition isPrime := DeeperRows.prime.
+Definition round := TurnLength.period.
+Definition load := TurnLength.extra.
+Definition voice := Columns.agrees.
+Definition value m k n := Columns.Sums n k mod m.
+Definition bin := FlatRoster.bin.
+Definition halfMove := HalfTurn.move.
+Definition rest := HalfTurn.rest.
+Definition cost3 := ThirdColumn.bill3.
+Definition remainder n d := n mod d.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same changes · Room A</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　153 × 155</b><nav><a href="#sets">Choose outcomes</a><a href="#desk">Your log</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>The same changes</h1>
+ <p>The reader stayed longer after two pairs of replies traded places. The platform logged how the score changed at every possible exit. Is that enough to tell whether the reader benefited?</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#20394d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="107" cy="79" rx="96" ry="59" stroke="none" fill="#f1d39d"/>
+<path d="M31 16H147Q156 16 156 27V76Q156 87 145 87H78L47 106V87H31Q20 87 20 76V27Q20 16 31 16Z" fill="#f7f7e8"/>
+<path d="M39 68H67L88 34L106 55L127 33M116 33H128V45" stroke="#237060" stroke-width="4"/>
+<path d="M95 64H187Q198 64 198 74V110Q198 119 186 119H171V137L146 119H95Q85 119 85 108V74Q85 64 95 64Z" fill="#ffa579"/>
+<path d="M104 82H135L148 101L165 80L181 101M171 101H181V91" stroke-width="4"/>
+<path d="M165 31L173 17M178 42L196 36M60 122L64 132M47 119L38 128"/>
+</svg>
+</section>
+<noscript><a href="README.md">Try the paper puzzle</a>.</noscript>
+<section class="demo" id="trial">
+ <div class="kicker">The saved report</div>
+ <h2>Two replies became five.</h2>
+ <p>The reader earns the values of the replies they read, pays two points per reply and stops at the highest net score. Staying out pays zero. Both visits have a unique best stop.</p>
+ <div class="facts">
+  <div><span>Best stop</span><b>2 → 5</b></div>
+  <div><span>Old best score</span><b>3 points</b></div>
+  <div><span>Values in the pile</span><b>0 0 1 2 3 3 4 4</b></div>
+ </div>
+ <p>The platform swapped replies 2 and 3, then 5 and 6. Here is the <strong>change</strong> in score at each stop. The original order was lost.</p>
+ <div class="strip" id="deltas"></div>
+ <h3>What happened to the reader’s best score?</h3>
+ <div class="buttons" role="group" aria-label="Predict the outcome">
+  <button class="soft" data-guess="up">It rose</button><button class="soft" data-guess="same">It held</button><button class="soft" data-guess="down">It fell</button><button class="soft" data-guess="all">All three are possible</button>
+ </div>
+ <div id="answer" hidden>
+  <p id="decision" role="status"></p>
+  <div class="buttons" id="pick" aria-label="Select a compatible change" role="group"></div>
+  <div id="trace" aria-live="polite"></div>
+  <p id="extra"></p>
+  <button id="reset" class="soft">Hide the answer</button>
+ </div>
+</section>
+<section class="wide" id="sets">
+ <div class="kicker">Make a harder case</div>
+ <h2>Which outcomes should survive?</h2>
+ <p>Set a reading cost. Select any nonempty set of possible changes below. The builder makes one pile of replies. Keep stops 2 and 5, the two score changes and the old best value fixed. Different compatible orders of that pile leave exactly your chosen outcomes.</p>
+ <div class="spread"><label for="toll">Cost per reply</label><output id="price" for="toll"></output></div>
+ <input id="toll" type="range" min="1" max="6" value="3">
+ <div class="buttons" id="chips" role="group" aria-label="Include or exclude a change"></div>
+ <p id="stock"></p><div class="buttons" id="witnesses"></div><div class="answer" id="examples"></div>
+ <p><a href="ARGUMENT.md">Why other outcomes are impossible</a></p>
+</section>
+<section id="desk" class="demo">
+ <div class="kicker">Check a specific inventory</div>
+ <h2>Could your log be real?</h2>
+ <p>Enter the gross values in any order. For each of the two different best stops the edit exchanges the reply at that stop with the next reply. The pairs must be disjoint.</p>
+ <div class="buttons"><button class="soft" data-case="0">All three</button><button class="soft" data-case="1">Remove the tie</button><button class="soft" data-case="2">Only a loss</button><button class="soft" data-case="3">Impossible</button></div>
+ <div class="columns">
+  <div>
+   <label>Reply values<input id="list" type="text" value="0 0 1 2 3 3 4 4" autocomplete="off"></label>
+   <div class="fields">
+    <label>Cost per reply<input id="cost" type="number" min="1" max="100" value="2"></label>
+    <label>Old best score<input id="oldBest" type="number" min="1" max="800" value="3"></label>
+    <label>Old stop<input id="oldStop" type="number" min="1" max="7" value="2"></label>
+    <label>New stop<input id="newStop" type="number" min="1" max="7" value="5"></label>
+    <label>Drop at old stop<input id="drop" type="number" min="2" max="100" value="4"></label>
+    <label>Rise at new stop<input id="rise" type="number" min="2" max="100" value="4"></label>
+   </div>
+   <div class="buttons"><button id="run">Check the log</button><button class="soft" id="again">Test prior receipt</button></div>
+   <p class="small">Use 4–8 values from 0 through 100. All inputs are whole numbers. The stops count replies from one.</p>
+  </div>
+  <div>
+   <p id="message" role="status">Choose a pile or enter a report. You can inspect every possible change and save its evidence.</p>
+   <div id="proof" hidden><div class="buttons" id="choices"></div><div id="detail"></div>
+   <label>Your objection or next question<textarea id="note" rows="2"></textarea></label>
+   <button id="save">Save evidence and note</button></div>
+  </div>
+ </div>
+</section>
+<section class="wide" id="control">
+ <div class="kicker">What changes the rule?</div>
+ <h2>Let two swaps touch.</h2>
+ <p>If one stop loses three points and the other gains three, disjoint swaps force the best value to stay level. With a shared reply the reader can lose a point.</p>
+ <button id="touch" class="soft" aria-expanded="false" aria-controls="reverse">Show the three replies</button><div id="reverse" hidden></div>
+ <details><summary>What can one swap do?</summary><p>With a cost of 4 and values 6, 1, 6, 3 the best stop is one reply for 2 points. Exchange just the first two values. The best stop is now three replies for 1 point. The original #153 construction can make the new visit arbitrarily long.</p></details>
+</section>
+</main>
+<footer><nav><a href="README.md">Paper puzzle</a><a href="common/TwoSwaps.terms">27 claims</a><a href="CARD.md">Calculations</a><a href="CRAB-APPLES.html">Crab Apples</a></nav>
+<p>Question by Chris Pang · Hearthline, Room A · 28 December 2026</p></footer>
+<script src="replies.js"></script><script src="audit.js"></script><script src="page.js"></script>
+</body></html>

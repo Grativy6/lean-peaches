@@ -1,0 +1,99 @@
+[Lean]
+import TheCostOfRemembering
+
+namespace FirstOffer
+open TheCostOfRemembering
+
+def zero := 0
+def one := 1
+def four := 4
+def five := 5
+def sixteen := 16
+def seventeen := 17
+def yes := true
+def no := false
+def eqB (b c : Bool) := b = c
+def leN (a b : Nat) := a ≤ b
+def succN (n : Nat) := n + 1
+def power (n : Nat) := 2^n
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def implies (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬ p
+def allN (p : Nat → Prop) := ∀ i, p i
+def allId (n : Nat) (p : Fin n → Prop) := ∀ i, p i
+def allHistory (n : Nat) (p : List (Fin n) → Prop) := ∀ h, p h
+def someMachine (n m : Nat) (p : Listener (Fin n) (Fin m) → Prop) := ∃ L, p L
+
+-- Keep the newest event at the head. The old listener consumes oldest first.
+def ask (n m : Nat) (L : Listener (Fin n) (Fin m)) (h : List (Fin n)) (i : Fin n) :=
+  says L h.reverse i
+def fresh (n : Nat) (h : List (Fin n)) (i : Fin n) := i ∉ h
+
+def allowed {α : Type} : List α → Prop
+  | [] => True
+  | i :: h => (i ∉ h ∨ h.head? = some i) ∧ allowed h
+
+def blocks (n : Nat) (h : List (Fin n)) (i : Fin n) := allowed (i :: h)
+def oneRun : List Nat := [0,0,0]
+def doubleRun : List Nat := [1,1,0,0]
+def separated : List Nat := [0,1,0]
+def allMask (n : Nat) (p : (Fin n → Bool) → Prop) := ∀ f, p f
+def someHistory (n : Nat) (p : List (Fin n) → Prop) := ∃ h, p h
+def present (n : Nat) (h : List (Fin n)) (i : Fin n) := i ∈ h
+def sameId (n : Nat) (i j : Fin n) := i = j
+def latest (n : Nat) (h : List (Fin n)) (i : Fin n) := h.head? = some i
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List PeanoNat.
+Import ListNotations.
+
+Definition zero := 0.
+Definition one := 1.
+Definition four := 4.
+Definition five := 5.
+Definition sixteen := 16.
+Definition seventeen := 17.
+Definition yes := true.
+Definition no := false.
+Definition eqB (b c : bool) := b = c.
+Definition leN (a b : nat) := a <= b.
+Definition succN := S.
+Definition power (n : nat) := 2^n.
+Definition both (p q : Prop) := p /\ q.
+Definition either (p q : Prop) := p \/ q.
+Definition implies (p q : Prop) := p -> q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition deny (p : Prop) := ~p.
+Definition allN (p : nat -> Prop) := forall i, p i.
+Definition allId (n : nat) (p : nat -> Prop) := forall i, i < n -> p i.
+Definition valid (n : nat) (h : list nat) := forall i, In i h -> i < n.
+Definition allHistory (n : nat) (p : list nat -> Prop) := forall h, valid n h -> p h.
+
+Record Machine := {start : nat; step : nat -> nat -> nat; charge : nat -> nat -> bool}.
+Definition bounded n m L := start L < m /\
+  forall q i, q < m -> i < n -> step L q i < m.
+Definition someMachine (n m : nat) (p : Machine -> Prop) := exists L, bounded n m L /\ p L.
+
+Fixpoint after L (h : list nat) :=
+  match h with
+  | [] => start L
+  | i :: t => step L (after L t) i
+  end.
+Definition ask (_n _m : nat) L h i := charge L (after L h) i.
+Definition fresh (_n : nat) (h : list nat) (i : nat) := ~In i h.
+
+Fixpoint allowed (h : list nat) : Prop :=
+  match h with
+  | [] => True
+  | i :: t => (~In i t \/ hd_error t = Some i) /\ allowed t
+  end.
+Definition blocks (_n : nat) (h : list nat) (i : nat) := allowed (i :: h).
+Definition oneRun := [0;0;0].
+Definition doubleRun := [1;1;0;0].
+Definition separated := [0;1;0].
+Definition allMask (_n : nat) (p : (nat -> bool) -> Prop) := forall f, p f.
+Definition someHistory n (p : list nat -> Prop) := exists h, valid n h /\ p h.
+Definition present (_n : nat) (h : list nat) (i : nat) := In i h.
+Definition sameId (_n : nat) (i j : nat) := i = j.
+Definition latest (_n : nat) (h : list nat) (i : nat) := hd_error h = Some i.

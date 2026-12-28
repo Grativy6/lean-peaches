@@ -1,0 +1,20 @@
+@@ Unit
+fun u => subZ (castZ (chooseN (smaller u zz) noneN two)) (castZ yesN)
+@@ Nudge
+fun p i j => pt (addZ (xx p) i) (addZ (yy p) j)
+@@ Shadow
+fun w u v p => Nudge p (negZ (mulZ (castZ w) (Unit u))) (negZ (mulZ (castZ w) (Unit v)))
+@@ Strict
+fun a b c z => both (ltZ zz (Area a b z))
+  (both (ltZ zz (Area b c z)) (ltZ zz (Area c a z)))
+@@ UnitLaw
+allZ (fun u => both (eqZ (mulZ u (Unit u)) (mag u)) (either (eqZ (Unit u) (castZ yesN)) (eqZ (Unit u) (negZ (castZ yesN)))))
+@@ ShadowLaw
+allN (fun w => allZ (fun u => allZ (fun v => allP (fun p => allP (fun q => iffP (LowerEdge w u v p q) (leZ (Dot u v (Shadow w u v p)) (Dot u v q)))))))
+@@ MoveLaw
+allN (fun w => allZ (fun u => allZ (fun v => allP (fun a => allP (fun b => allP (fun p => imp (Lost w a b p) (ltZ zz (Area a b (Shadow w u v p)))))))))
+@@ BalanceLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => allZ (fun u => allZ (fun v => imp (Strict a b c p) (imp (leZ (Dot u v p) (Dot u v a))
+ (imp (leZ (Dot u v p) (Dot u v b)) (imp (leZ (Dot u v p) (Dot u v c)) (deny (Proper u v)))))))))))
+@@ NoLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Deep w a b c p) (deny (Quad w a b c p)))))))

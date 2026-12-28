@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five faces at 42 · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tools{margin:0 0 15px}.tools .row{justify-content:flex-start}.head{padding:23px 0 18px}.head p{max-width:855px}.head svg{width:127px}
+label{font-weight:650;font-size:14px}.tools select{max-width:100%}button:hover{border-color:#806239}.accent{color:#fff;background:var(--pine);border-color:var(--pine)}.accent:hover{background:#104637}
+.board{background:radial-gradient(ellipse at 16% 0%,#1b4a48,#10353b 45%,#0c2535);gap:12px;padding:22px 26px}
+.board h2{color:#fff6df;font-size:29px}.board .minor{color:#c4deda}.board select,.board button{background:#203e49;border-color:#5b7a78;color:#f6f9ed;min-height:37px}
+.board select{padding:7px 12px}.board button{padding:7px 10px;letter-spacing:.045em}
+.board button:hover{background:#2e5860}.board button[aria-pressed=true]{background:#f8d68e;color:#0d2731;border-color:#d4b779}
+#chart{width:100%;margin:auto 0;display:block}#chart line,#chart path{pointer-events:none}#chart .node{cursor:pointer}#chart .node:hover circle,#chart .node:focus-visible circle{stroke:white;stroke-width:4px}#chart .node:focus-visible{outline:none}
+.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:#daeee9;align-items:center}.legend i{display:inline-block;vertical-align:middle;width:19px;border-top:2px solid #73c5bc;margin-right:8px}.legend .miss{border-top:2px dashed #ffa488}.legend .dot{width:10px;height:10px;border:1px solid #fae09f;border-radius:50%;background:#f8d68e}
+.choices{border-top:1px solid #517077;padding-top:14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}.choices span{font-weight:600;font-size:14px;margin-right:3px}
+#guidance{font-size:14px;color:#f3dca1}.board .row label{font-size:14px}.board .row{gap:7px}.row.tight{gap:8px;justify-content:flex-start}
+.panel{justify-content:flex-start;gap:13px;padding:22px 26px}
+.pill{display:inline-block;font:650 13px/1.4 var(--ui);color:#205848;background:var(--leaf);border-radius:15px;padding:3px 11px}.warn{background:#f9e2d6;color:#873a20}
+#summary{font-size:clamp(27px,2.5vw,35px)}.panel p{font-size:15px}
+#buckets{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+#buckets button{border:1px solid #d4cdba;background:#f5f2e9;display:flex;flex-direction:column;gap:4px;align-items:center;padding:9px 2px;color:var(--ink);border-radius:8px}
+#buckets button span{font-size:13px}#buckets button b{font:650 17px/1.25 ui-monospace,Consolas,monospace;letter-spacing:.1em}
+#buckets button.zero{background:repeating-linear-gradient(135deg,#f3f0e9 0 5px,#e7e5e0 5px 7px);color:#49565d}
+#buckets button.many{background:#fbe6d6;color:#863716;border-color:#deaa87}#buckets button:hover{border-color:#196453}
+#buckets button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff;box-shadow:inset 0 -3px #143c32}
+.facebox{border-top:1px solid var(--line);padding-top:13px;display:flex;flex-direction:column;gap:9px}.facebox .row{align-items:baseline}h3{font-size:25px}.matrix{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:center;text-align:center}.matrix span{font:600 13px/1.3 var(--ui);color:var(--muted)}
+.matrix b{font-size:16px;line-height:1.3;padding:6px 0;background:#eeeae0;border-radius:4px;font-family:Consolas,monospace}
+.matrix b.pick{background:#f3d894;color:#533616}.matrix span.hit{color:#974a1f}#matches .none{grid-column:1/-1;background:#f5eee6;padding:10px;border-radius:6px;font-size:15px}#tally{padding:11px 14px;border-left:3px solid #2c6854;background:#eaf1e9;color:#214536;border-radius:3px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}#tally:empty{display:none}.tail{font-size:14px;color:var(--muted)}
+#scope{padding:13px 0 23px;color:#304f5a;font-size:15px}#scope b{color:var(--pine)}#scope.bad b{color:var(--rust)}
+.lower{background:#fffdf8;border:1px solid var(--line);border-radius:15px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px}
+.explain{display:flex;flex-direction:column;gap:13px}.explain h2{font-size:30px}.explain p{font-size:15px}
+table{width:100%;font-size:15px;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e1dac9;padding:4px 2px}th{font-size:13px;color:#3d5664}td:first-child,th:first-child{text-align:left;padding-left:9px}td.plus,th.plus{background:#e1eee7;color:#164a3d;font-weight:650}
+tr.a td:first-child,tr.b td:first-child{font-weight:700;color:var(--rust)}.rowpick{font-size:14px;min-height:32px;padding:4px 8px;background:transparent;border-color:transparent}tr.a,tr.b{background:#f6ebd3}td.diff,tr.a td.diff,tr.b td.diff{background:#f5cb95;color:#713413;font-weight:700}
+#gap{display:flex;align-items:center;gap:13px;background:#e6efe6;color:#204f3d;padding:14px 17px;border-radius:8px;font-size:14px}#gap strong{font:normal 31px/1.1 var(--serif);flex-shrink:0}.explain select{padding:7px 10px;min-height:36px}
+details{margin-top:14px;border:1px solid #cfc9b7;border-radius:9px;background:var(--sand);padding:0 19px}summary{font-size:16px;padding:14px 0;color:var(--pine)}summary:hover{color:var(--rust);background:transparent}details p{margin:0 0 12px;max-width:850px}details .row{align-items:flex-end;margin:12px 0 16px;justify-content:flex-start}
+textarea{font:16px/1.35 Consolas,monospace;min-width:180px;max-width:100%;padding:9px 14px;border-radius:7px;border:1px solid #bfb8a7}#error{color:var(--rust);font-weight:650}
+footer{margin:23px auto 34px;font-size:14px;color:var(--muted)}footer .row{gap:18px}code{font-size:95%}footer a{font-weight:600}
+@media(max-width:960px){.board,.panel{padding:20px 16px}.head svg{display:none}.lower{padding:20px 16px;gap:18px}}
+@media(max-width:799px){.grid,.lower{grid-template-columns:1fr}.board,.panel{padding:20px}.grid{max-width:620px;margin:auto}.board{gap:10px}main,footer,.mast{width:min(620px,93%)}#chart{max-height:235px}.mast{gap:4px}.head p{font-size:16px}header small{font-size:10px}.lower{padding:20px}.tools{gap:10px}.tools .row{gap:8px}.tools button,.tools select{padding:9px}}
+@media(max-width:430px){.board,.panel,.lower{padding:18px 13px}h1{font-size:37px}.mark{font-size:14px}.legend{gap:8px;font-size:12px}.choices span{flex-basis:100%}.choices{gap:5px}.choices button{padding:7px 9px}.matrix{gap:3px}#buckets{gap:5px}.rowpick{padding:3px}.head{padding:18px 0}#gap{flex-wrap:wrap}.explain h2{font-size:28px}h3{font-size:23px}.tools .row{width:100%}#sample{flex:auto;width:176px}.tools select{font-size:14px}.tools .row button{flex:1}.board h2{font-size:25px}.mast small{letter-spacing:.055em}}
+@page{size:letter;margin:.32in}
+@media print{*{print-color-adjust:exact}header small{font-size:10px}#tally{padding:4px 8px;font-size:12px}main,footer,.mast{width:100%;max-width:none}.mast{min-height:30px;padding:1px 12px}.head{padding:10px 0}.head p,.tail,.panel p,.explain p,#scope,.board .minor,.legend{font-size:12px}.head h1{font-size:32px;margin:0 0 4px}small,.cap{font-size:10px}.tools,footer .row,details,#guidance,.head svg{display:none}footer{font-size:11px;margin:8px 0}.grid,.lower{grid-template-columns:1fr 1.04fr;max-width:none;gap:0}.board,.panel,.lower{padding:12px}.board,.panel,.explain,.facebox{gap:8px}.board h2,.explain h2,#summary{font-size:21px}h3{font-size:19px}.legend{gap:6px}.choices{gap:4px;padding-top:9px}.choices button,.board select,#buckets button,.explain select{padding:5px;min-height:22px;font-size:12px}.choices span,.board .row label,.explain label,.pill,#buckets button span{font-size:11px}.matrix b,#buckets button b{font-size:13px}#scope{padding:9px 0}.lower{gap:15px}#gap{font-size:11px;padding:7px}#gap strong{font-size:24px}th,td,.rowpick{font-size:12px;padding:2px;min-height:21px}.facebox{padding-top:9px}#chart{height:155px}.matrix b{padding:4px 0}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><h1>Five faces <i>at 42</i></h1><p id="intro">Seven invoice lines have rates 1 through 7. Each can cost its rate or twice that. Eight different orders total 42. Which three lines could an auditor check to recover the entire order?</p></div>
+<svg viewBox="0 0 140 95" aria-hidden="true"><g fill="none" stroke-width="1.6" stroke="#2d6853"><path fill="#e2ead8" d="M22 74L55 12L88 74Z"/><path d="M22 74L55 52L88 74M55 52V12"/><path stroke="#a85d2a" fill="#f6dfae" d="M85 51L116 20L127 61Z"/></g><g fill="#194a39"><circle cx="22" cy="74" r="4"/><circle cx="55" cy="12" r="4"/><circle cx="55" cy="52" r="4"/><circle cx="88" cy="74" r="4"/></g><g fill="#964224"><circle cx="85" cy="51" r="4"/><circle cx="116" cy="20" r="4"/><circle cx="127" cy="61" r="4"/></g></svg></section>
+<noscript>Open the included example PDF for a static copy, or enable JavaScript for this offline experiment.</noscript>
+<div class="tools"><div class="row"><label for="sample">Sheet</label><select id="sample"><option value="bill">The 42 invoice</option><option value="change">Change one answer</option><option value="repeat-column">Copy a question</option><option value="flip">Flip the labels on 7</option><option value="missing-zero">A different missing column</option></select></div><div class="row"><button id="break">Try 1 · 2 · 3</button><button id="reset">Reset</button><button id="print">Print</button></div></div>
+<section class="grid"><div class="board"><div class="row"><small>01 &nbsp; / &nbsp; Choose three questions</small><small id="edges"></small></div>
+<h2 id="graphTitle">The balanced pairs</h2>
+<svg id="chart" viewBox="0 0 490 212" role="group" aria-label="Click numbered questions to swap your selection"></svg>
+<div class="legend"><span><i class="dot"></i>Chosen</span><span><i></i>Balanced pair</span><span><i class="miss"></i>Missing edge</span></div>
+<div class="row"><label for="which">Inspect a group</label><select id="which"></select></div>
+<p id="guidance"></p><div id="choices" class="choices"></div>
+<p class="minor" id="rule">An edge means that 00, 01, 10 and 11 each occur twice among the eight orders.</p></div>
+<section class="panel"><div class="row"><small id="order">02 &nbsp; / &nbsp; Inspect the answers</small><span id="badge" class="pill"></span></div><h2 id="summary" aria-live="polite"></h2>
+<p id="meaning"></p><div id="buckets" role="group" aria-label="Possible three-bit answers and their counts"></div>
+<div class="facebox"><div class="row"><h3 id="reveal"></h3><span id="how" class="minor"></span></div>
+<div id="matches" class="matrix"></div><div class="tail" id="tail"></div><div id="tally"></div></div></section></section>
+<p id="scope"></p>
+<section class="lower"><div class="explain"><small>03 &nbsp; / &nbsp; Compare two rows</small><h2 id="plus"></h2>
+<p id="why"></p><div class="row tight"><label for="left">Row</label><select id="left"></select><label for="right">versus</label><select id="right"></select></div><div id="gap" aria-live="polite"></div><p class="minor" id="foot"></p></div>
+<div><table id="roster" aria-label="All histories, original columns from seven to one and derived bit when available"></table></div></section>
+<details id="context"><summary>Why are there exactly five?</summary>
+<p>Take one row from each opposite pair. On these four rows, relabel each question if necessary so its first answer is 0. The remaining three bits form a key. If two questions had the same key, you could predict one from the other. The pair condition rules that out. Seven distinct keys leave just one of the eight unused.</p>
+<p>Keys with the same parity differ in exactly two places. That gives a balanced pair. So the graph has a group of four and a group of three. A working triple must have all three edges because all eight answers must appear. Conversely, the four representatives on any triangle form four distinct patterns, each an even distance from the other three. Their complements give the other four. There are four ways to pick three vertices from the group of four, plus one from the group of three.</p>
+<p>On the invoice the questions are the rates 1 through 7. A 0 pays the rate and a 1 doubles it. Start at 28 and find the choices adding 14. Swapping every answer still adds 14. That is where the opposite rows come from.</p></details>
+<details id="paste"><summary>Inspect your own eight rows</summary>
+<p>Use eight distinct rows of seven zeros or ones. The first digit answers question 7, the last answers question 1. Optional first line <code>answers</code>. Your rows stay on this page. The graph counts them directly. The proof tools work separately on the exported file.</p><div class="row"><textarea id="raw" rows="9" cols="16" spellcheck="false" aria-label="Seven bits per row"></textarea><button class="accent" id="import">Load rows</button><button id="save">Save active CSV</button></div><p id="error" aria-live="polite"></p></details>
+</main>
+<footer><span>Branchline Systems &nbsp; · &nbsp; Five faces &nbsp; / &nbsp; Mathematical exercise</span><div class="row"><a href="README.md">Start here</a><a href="ARGUMENT.md">Argument</a><a href="lean/FiveFaces.lean">Lean</a><a href="rocq/FiveFaces.v">Rocq</a><a href="examples/bill/review.json">42 receipt</a></div></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), txt=(id,q)=>$(id).textContent=q
+const seven='1234567', ids='ABCDEFGH', letters=[...seven].reverse(), fmt=k=>[...k].join(' · '), arrange=x=>[...x].sort().join(''), inv=q=>[...q].map(c=>1-Number(c)).join('')
+const pair=[], keys=[]
+for(const a of seven)for(const b of seven)if(a<b){pair.push(a+b);for(const c of seven)if(b<c)keys.push(a+b+c)}
+const bill=Array.from({length:128},(_,i)=>i.toString(2).padStart(7,'0')).filter(s=>[...s].reduce((n,c,i)=>n+(+c+1)*(7-i),0)===42)
+const change=bill.slice();change[0]=change[0].slice(0,-1)+'1'
+const half=[3,2,1,0].map(i=>[...seven].map(n=>n>>i&1).join(''))
+const sheets={bill,change,flip:bill.map(x=>inv(x[0])+x.slice(1)),'repeat-column':bill.map(r=>r.slice(0,-1)+r[5]),'missing-zero':half.concat(half.slice().reverse().map(inv))}
+const text={
+ bill:$('intro').textContent,
+ change:'Change just the last bit of 0011110. The altered order now costs 43. All four answer patterns still appear on every pair of questions. How many triples still identify an order?',
+ 'repeat-column':'Copy the answer on line 2 onto line 1 in every row. Opposite rows still come in pairs. Look for the pair of questions with only two possible answers.',
+ flip:'Swap the meanings of 0 and 1 on question 7. The ordering of the rows changes. Which groups of questions still work?',
+ 'missing-zero':'A second symmetric sheet leaves out the all-zero key. Try the same three questions and watch the two families change.',
+ custom:'A direct count on your eight rows. Select three questions, then click any pattern to inspect the compatible histories.'
+}
+let active='bill',rows,edges,faces,groups,opposite,open,ok,small,large,bit,chosen='124',answer=0,repl='',l=0,r=1
+const project=(s,g)=>[...g].map(i=>s[7-i]).join('')
+function count(key){
+ const cells=Array.from({length:2**key.length},()=>[])
+ rows.forEach((s,i)=>cells[parseInt(project(s,key),2)].push(i))
+ return cells
+}
+function loadSheet(id){
+ active=id;rows=sheets[id].slice().sort();$('sample').value=id
+ txt('intro',text[id]);$('raw').value=sheets[id].join('\n');txt('error','')
+ edges=pair.filter(p=>count(p).every(b=>b.length===2))
+ faces=keys.filter(p=>count(p).every(b=>b.length===1))
+ opposite=rows.every(s=>rows.includes(inv(s)));open=pair.every(p=>count(p).every(b=>b.length))
+ ok=opposite&&open
+ small=ok?[...seven].filter(i=>edges.filter(p=>p.includes(i)).length===2).join(''):'356'
+ large=[...seven].filter(i=>!small.includes(i)).join('')
+ bit=ok?rows.map(x=>[...project(x,small)].filter(c=>c==='1').length%2):[]
+ txt('edges',edges.length+' / 21 edges')
+ txt('graphTitle',ok?'A tetrahedron and a triangle':'Count each pair directly')
+ $('choices').innerHTML='<span>'+faces.length+' working '+(faces.length===1?'triple':'triples')+'</span>'+faces.map(k=>'<button data-face="'+k+'">'+k+'</button>').join('')
+ $('scope').className=ok?'':'bad'
+ $('scope').innerHTML=ok?'<b>Both conditions hold.</b> Every row has its opposite and all four replies occur on each pair. Exactly five of the 35 triples identify every row.':'<b>Outside the theorem.</b> '+(opposite?'Every row has its opposite. ':'Some rows lack their opposite. ')+(open?'Every pair still allows all four replies. ':'Some pairs exclude possible replies. ')+'The counts above come directly from these rows.'
+ txt('plus',ok?'The eighth answer is already here.':'No eighth answer promised.')
+ txt('why',ok?'Read questions '+fmt(small)+'. If there are an odd number of ones, write 1 in the green column. Otherwise write 0. Compare the highlighted differences before and after adding it.':'Try comparing two rows anyway. Each highlighted column is a question where their answers differ.')
+ txt('foot',ok?'Every non-opposite pair now differs in four places. Opposites differ in eight. Only this column or its reverse labeling works among columns that keep opposite rows opposite. It adds no new evidence.':'The count still works. The missing-column argument needs both conditions. Any history with an opposite differs from it in all seven places.')
+ l=0;r=rows.findIndex((x,j)=>j>0&&distance(rows[0],x)===3);if(r<1)r=1
+ choose('124');compare()
+}
+function diagram(){
+ const pt={},coords=[[123,32],[40,178],[206,178],[123,127],[369,32],[287,178],[451,178]]
+ ;[...(large+small)].forEach((n,i)=>pt[n]=coords[i])
+ let pieces=['<defs><pattern id="pin" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#679187" opacity=".33"/></pattern></defs><rect x="0" y="0" width="490" height="210" fill="url(#pin)"/>']
+ let links=pair.filter(p=>[...p].every(i=>chosen.includes(i)))
+ if(links.every(p=>edges.includes(p)))pieces.push('<path d="M'+[...chosen].map(i=>pt[i].join(' ')).join('L')+'Z" fill="#f6ca73" opacity=".14"/>')
+ for(let p of new Set(edges.concat(links))){
+  let [x,y]=pt[p[0]],[u,v]=pt[p[1]],on=links.includes(p),bad=!edges.includes(p)
+  pieces.push('<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(bad?'#ffa488':on?'#f9d38b':'#75bfb3')+'" stroke-width="'+(on?4:2.4)+'" '+(bad?'stroke-dasharray="8 7"':'')+'/>')
+ }
+ for(let i of seven){
+  let [x,y]=pt[i],sel=chosen.includes(i)
+  pieces.push('<g transform="translate('+x+' '+y+')" data-q="'+i+'" class="node" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="Question '+i+(sel?', choose to replace':', add to selection')+'">'+
+   '<circle r="31" fill="transparent" style="stroke:none"/>'+(repl===i?'<circle r="31" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>':'')+
+   '<circle r="23" fill="'+(sel?'#f8d68e':'#143c44')+'" stroke="'+(sel?'#ffe8b7':'#82c6b6')+'" stroke-width="2"/><text fill="'+(sel?'#163538':'#f3fff8')+'" font-size="23" font-weight="650" y="8" text-anchor="middle">'+i+'</text></g>')
+ }
+ $('chart').innerHTML=pieces.join('')
+ txt('guidance',repl?'Pick a green number to replace '+repl+'. Tap '+repl+' again to cancel.':'Pick a gold number to swap out, then a green one.')
+}
+function choose(key){
+ chosen=key;repl='';$('which').value=key;diagram()
+ for(let b of $('choices').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.face===key))
+ groups=count(key);let total=groups.filter(a=>a.length).length,won=total===8,three=[...key].join(', ')
+ txt('order','02  /  Replies on '+fmt(key));txt('badge',won?'Identifies every row':'Some rows share replies')
+ $('badge').className='pill'+(won?'':' warn')
+ txt('summary',total+' distinct answers for 8 rows')
+ txt('meaning','Read each pattern in order '+three+'. '+(won?'Choose any answer below to recover the other four bits.':'Select a shared answer to see which rows you can’t tell apart.'))
+ $('buckets').innerHTML=groups.map((g,i)=>'<button data-answer="'+i+'" class="'+(g.length===0?'zero':g.length>1?'many':'one')+'"><b>'+pattern(i)+'</b><span>'+g.length+(g.length===1?' row':' rows')+'</span></button>').join('')
+ show(Math.max(0,groups.findIndex(x=>x.length>1)))
+}
+function pattern(i){return i.toString(2).padStart(3,'0')}
+function show(i){
+ answer=i
+ for(let b of $('buckets').children)b.setAttribute('aria-pressed',String(+b.dataset.answer===i))
+ let a=groups[i]
+ txt('reveal',pattern(i)+'  →  '+(a.length?(a.length===1?'Row ':'Rows ')+a.map(j=>ids[j]).join(', '):'No match'))
+ txt('how',a.length?'Columns 7 to 1':'')
+ $('matches').innerHTML=a.length?letters.map(n=>'<span class="'+(chosen.includes(n)?'hit':'')+'">'+n+'</span>').join('')+a.map(j=>[...rows[j]].map((b,c)=>'<b class="'+(chosen.includes(letters[c])?'pick':'')+'">'+b+'</b>').join('')).join(''):'<div class="none">None of the eight rows gives these three replies.</div>'
+ const rest=letters.filter(n=>!chosen.includes(n)),vary=rest.filter(n=>new Set(a.map(j=>rows[j][7-n])).size>1)
+ if(active==='bill'||active==='change'){
+  $('tally').innerHTML=a.map(j=>{
+   let prices=letters.filter(n=>rows[j][7-n]==='1').map(Number)
+   return ids[j]+' &nbsp; 28 + '+prices.join(' + ')+' = '+prices.reduce((s,x)=>s+x,28)
+  }).join('<br>')
+ }else txt('tally',a.length?(vary.length?'Still undecided on '+fmt(vary)+'.':'The three replies also fix questions '+fmt(rest)+'.'):'')
+ txt('tail',a.length?'Gold marks the three answers you inspected. '+((active==='bill'||active==='change')?'0 pays the rate. 1 doubles it.':'Rows are sorted by their seven answers.'):'An empty answer pattern is evidence against this sheet if you actually observe it.')
+}
+function distance(x,y){return [...x].filter((v,i)=>v!==y[i]).length}
+function compare(){
+ $('left').value=l;$('right').value=r
+ const n=distance(rows[l],rows[r]),more=ok&&bit[l]!==bit[r]?1:0
+ let suffix=ok?(l===r?'Same row.':n===7?'Opposites differ on all eight.':more?'The extra bit separates this pair one more time.':'The extra bit agrees on these two rows.'):'Mismatches across seven questions.'
+ $('gap').innerHTML='<strong>'+n+(ok?' → '+(n+more):' / 7')+'</strong><span>'+suffix+'</span>'
+ let data='<thead><tr><th>Row</th>'+letters.map(i=>'<th>'+i+'</th>').join('')+(ok?'<th class="plus" title="Parity">+1</th>':'')+'</tr></thead><tbody>'
+ rows.forEach((s,i)=>{
+  const is=i===l||i===r
+  data+='<tr class="'+(i===l?'a':i===r?'b':'')+'"><td><button class="rowpick" data-row="'+i+'" aria-label="Compare '+ids[i]+' as second row">'+ids[i]+'</button></td>'
+  data+=[...s].map((x,j)=>'<td class="'+(is&&rows[l][j]!==rows[r][j]?'diff':'')+'">'+x+'</td>').join('')
+  if(ok)data+='<td class="plus '+(is&&more?'diff':'')+'">'+bit[i]+'</td>'
+  data+='</tr>'
+ })
+ $('roster').innerHTML=data+'</tbody>'
+}
+for(const k of keys)$('which').add(new Option(fmt(k),k))
+for(const s of ['left','right'])for(let j=0;j<8;j++)$(s).add(new Option(ids[j],j))
+$('which').onchange=e=>choose(e.target.value)
+$('left').onchange=e=>{l=+e.target.value;compare()}
+$('right').onchange=e=>{r=+e.target.value;compare()}
+$('roster').onclick=e=>{let b=e.target.closest('button');if(b){r=+b.dataset.row;compare();$('roster').querySelectorAll('button')[r].focus({preventScroll:true})}}
+$('buckets').onclick=e=>{let a=e.target.closest('button');if(a)show(+a.dataset.answer)}
+$('choices').onclick=e=>{let a=e.target.closest('button');if(a)choose(a.dataset.face)}
+function node(e){
+ let b=e.target.closest('[data-q]');if(!b)return
+ let i=b.dataset.q
+ if(chosen.includes(i)){repl=repl===i?'':i;diagram()}
+ else choose(arrange(chosen.replace(repl||chosen[2],i)))
+ $('chart').querySelector('[data-q="'+i+'"]').focus({preventScroll:true})
+}
+$('chart').onclick=node
+$('chart').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();node(e)}}
+$('break').onclick=()=>choose('123')
+$('reset').onclick=()=>loadSheet('bill')
+$('print').onclick=()=>window.print()
+$('sample').onchange=e=>loadSheet(e.target.value)
+$('import').onclick=()=>{
+ const a=$('raw').value.replace(/\n$/,'').split('\n')
+ if(a[0]==='answers')a.shift()
+ if(a.length!==8||new Set(a).size!==8||!a.every(s=>/^[01]{7}$/.test(s))){
+  txt('error','Please use eight distinct seven-bit rows, one per line. The active sheet is unchanged.');return
+ }
+ if(!sheets.custom)$('sample').add(new Option('Your rows','custom'))
+ sheets.custom=a
+ loadSheet('custom');$('paste').open=false;$('sample').focus()
+}
+$('save').onclick=()=>{
+ const content='answers\n'+sheets[active].join('\n')+'\n'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}))
+ a.download='faces-'+active+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+loadSheet('bill')
+</script></body></html>

@@ -1,0 +1,86 @@
+@@ Agrees
+fun t m d e => allN (fun i => allN (fun x => implies (ltN i m)
+  (implies (ltN x t) (eqB (d i x) (e i x)))))
+@@ Attains
+fun t h m d k => someMenu (fun e =>
+  both (Agrees t m d e) (Cost (addN t h) m e k))
+@@ CouldMatch
+fun t h m d => someMenu (fun e =>
+  both (Agrees t m d e) (Whole (addN t h) m e))
+@@ Survivors
+fun t a z d => allN (fun i => allN (fun x => implies (leN a i)
+  (implies (ltN i (addN a z)) (implies (ltN x t) (eqB (d i x) off)))))
+@@ Ceiling
+fun u h z => addN u (least h z)
+@@ Worst
+fun t h a d i x => selectBit (before x t) (d i x)
+  (andB (notB (before i a)) (sameN x (addN t (least (subtract i a) (minusOne h)))))
+@@ Combine
+fun u w f b => choose (before b u) (w b) (f (subtract b u))
+@@ Contains
+fun t s k w => allN (fun j => implies (ltN j s)
+  (someN (fun b => both (ltN b k) (eqN (w b) (addN t j)))))
+@@ Indexing
+fun m f g => allN (fun i => implies (ltN i m)
+  (both (ltN (f i) m) (both (ltN (g i) m)
+    (both (eqN (g (f i)) i) (eqN (f (g i)) i)))))
+@@ Pull
+fun f d i x => d (f i) x
+@@ Report
+fun t m d u z => allN (fun h => implies (ltN zero h)
+  (both (iffP (CouldMatch t h m d) (ltN zero z))
+    (allN (fun k => iffP (Attains t h m d k)
+      (both (ltN zero k) (leN k (Ceiling u h z)))))))
+@@ ReduceLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun u => allN (fun s =>
+  allN (fun k => allMap (fun w => implies (Cost t m d u)
+    (implies (Exposes t m k d w) (implies (Contains t s k w) (leN (addN u s) k))))))))))
+@@ UpperLaw
+allN (fun t => allN (fun h => allN (fun a => allN (fun z => allMenu (fun d =>
+  allN (fun u => allMenu (fun e => allN (fun k =>
+    implies (Cost t a d u) (implies (Survivors t a z d) (implies (Agrees t (addN a z) d e)
+      (implies (Cost (addN t h) (addN a z) e k) (leN k (Ceiling u h z)))))))))))))
+@@ WorstLaw
+allN (fun t => allN (fun h => allN (fun a => allN (fun z => allMenu (fun d => allN (fun u =>
+  implies (ltN zero h) (implies (Cost t a d u) (implies (Survivors t a z d)
+    (both (Agrees t (addN a z) d (Worst t h a d))
+      (Cost (addN t h) (addN a z) (Worst t h a d) (Ceiling u h z)))))))))))
+@@ MatchLaw
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d =>
+  iffP (CouldMatch t h m d) (Whole t m d)))))
+@@ TailLaw
+allN (fun t => allN (fun a => allN (fun z => allMenu (fun d => allN (fun u =>
+  implies (Cost t a d u) (implies (Survivors t a z d)
+    (iffP (Whole t (addN a z) d) (ltN zero z))))))))
+@@ RangeLaw
+allN (fun t => allN (fun a => allN (fun z => allMenu (fun d => allN (fun u =>
+  implies (ltN zero (addN a z)) (implies (Cost t a d u) (implies (Survivors t a z d)
+    (Report t (addN a z) d u z))))))))
+@@ ReorderLaw
+allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allMenu (fun d => allN (fun k =>
+  implies (Indexing m f g) (iffP (Cost t m (Pull f d) k) (Cost t m d k))))))))
+@@ MenuLaw
+allN (fun t => allN (fun m => allMap (fun f => allMap (fun g => allMenu (fun d => allN (fun u =>
+  allN (fun z => implies (Indexing m f g)
+    (iffP (Report t m (Pull f d) u z) (Report t m d u z)))))))))
+@@ IssueLaw
+allN (fun t => allN (fun a => allN (fun z => allMap (fun f => allMap (fun g =>
+  allMenu (fun d => allN (fun u => implies (ltN zero (addN a z))
+    (implies (Indexing (addN a z) f g) (implies (Cost t a (Pull f d) u)
+      (implies (Survivors t a z (Pull f d)) (Report t (addN a z) d u z)))))))))))
+@@ StopLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun u => allN (fun z =>
+  allN (fun h => allN (fun j => allN (fun k => implies (Report t m d u z)
+    (implies (ltN zero h) (implies (ltN zero j) (implies (leN z h) (implies (leN z j)
+      (iffP (Attains t h m d k) (Attains t j m d k))))))))))))))
+@@ GrowLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun u => allN (fun z =>
+  allN (fun h => implies (Report t m d u z) (implies (ltN zero h) (implies (ltN h z)
+    (both (Attains t (successor h) m d (successor (Ceiling u h z)))
+      (deny (Attains t h m d (successor (Ceiling u h z)))))))))))))
+@@ NoHiddenLaw
+allN (fun t => allN (fun m => allMenu (fun d => allN (fun u =>
+  iffP (Attains t zero m d u) (Cost t m d u)))))
+@@ EmptyLaw
+allN (fun t => allN (fun h => allMenu (fun d =>
+  both (deny (CouldMatch t h zero d)) (allN (fun k => iffP (Attains t h zero d k) (eqN k zero))))))

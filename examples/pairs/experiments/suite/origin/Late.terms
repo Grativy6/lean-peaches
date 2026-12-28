@@ -1,0 +1,47 @@
+@@ WarningLaw : Prop
+allN (fun n => allN (fun m =>
+  iffP (solves n m) (leN (capacity n) m)))
+@@ FullLaw : Prop
+allN (fun n => allN (fun m =>
+  iffP (bothJobs n m) (leN (priceOne n) m)))
+@@ HiddenLaw : Prop
+allN (fun n => allM (fun l =>
+  given (leN 2 n)
+  (given (correct n l)
+  (readsFresh n l (inspect n l)))))
+@@ TwoLaw : Prop
+allN (fun n => allL (fun h => allL (fun g =>
+  given (leN 2 n)
+  (given (real n h)
+  (given (real n g)
+  (iffP (two n h g) (same n h g)))))))
+@@ BridgeLaw : Prop
+allB (fun b => allL (fun h =>
+  iffP (lawful b 1 h) (blocks h)))
+@@ TurnLaw : Prop
+allN (fun n => allN (fun w => allN (fun d => allL (fun h => allL (fun g =>
+  given (leN 1 w)
+  (given (leN 2 n)
+  (given (real n h)
+  (given (real n g)
+  (iffP (observed n w d no h g) (turnsView n w d h g))))))))))
+@@ RankLaw : Prop
+allN (fun n => allN (fun w => allN (fun d => allL (fun h => allL (fun g =>
+  given (leN 1 w)
+  (given (real n h)
+  (given (real n g)
+  (given (lawful yes w h)
+  (given (lawful yes w g)
+  (iffP (observed n w d yes h g) (namesView n w d h g)))))))))))
+@@ FaceLaw : Prop
+allB (fun b => allL (fun h => allL (fun g =>
+  iffP (sameFaces (signature b h) (signature b g)) (sameAfter b 2 h g))))
+@@ WidthLaw : Prop
+both (exactWidth no 43) (exactWidth yes 43)
+@@ SwitchLaw : Prop
+both (both (sameAfter no 2 ab ac) (deny (sameAfter yes 2 ab ac)))
+ (both (deny (sameAfter no 1 ab abb)) (allN (fun d => sameAfter yes d ab abb)))
+@@ SingleLaw : Prop
+both (solves 1 1) (deny (bothJobs 1 1))
+@@ BitsLaw : Prop
+both (solves 17 (power 21)) (deny (solves 17 (power 20)))

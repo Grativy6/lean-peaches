@@ -1,0 +1,72 @@
+@@ Reach
+fun d c a p => someP (fun z => both (Cell yesN d p z) (Segment c a z))
+@@ Serves
+fun d c a s => allP (fun p => imp (yes (s p)) (Reach d c a p))
+@@ Away
+filterOn report (fun p => notB (inMask quartet p))
+@@ Role
+fun d c a b => both (positive d) (both (Arm c a) (both (Arm c b)
+  (both (allP (fun p => imp (member quartet p) (Reach d c a p)))
+    (someM (fun t => both (Serves d c b t) (below threeN (hits Away t)))))))
+@@ Seven
+fun d c a b => someM (fun m => both (Trace yesN d c a b m) (below sevenN (hits report m)))
+@@ Side
+fun u v t => allP (fun p => imp (yes (t p))
+  (allP (fun q => imp (either (yes (t q)) (member quartet q)) (LowerEdge yesN u v p q))))
+@@ Outer
+fun p => orB (smaller (xx p) farLeft) (smaller farRight (xx p))
+@@ Bias
+fun s x => subZ (eitherSign s x) whole
+@@ Test
+fun i j r g h p q =>
+  orB (smaller (addZ (mulZ r (Bias i (Xdiff q p))) (mulZ g (Bias j (Ydiff q p)))) zz)
+      (strict (addZ (mulZ r (Bias i (Xdiff q p))) (mulZ h (Bias j (Ydiff q p)))) zz)
+@@ Live
+fun i j r g h => filterOn Away (fun p => Test i j r g h p (tag i west east))
+@@ Pair
+fun i j r g h p q => andB (Test i j r g h p q) (Test i j r g h q p)
+@@ NoTriple
+fun ok xs => allLater (fun p =>
+  allLater (fun q l => orB (notB (ok p q))
+    (every l (fun z => notB (andB (ok p z) (ok q z)))))) xs
+@@ EmptyTriangle
+fun i j r g h => NoTriple (Pair i j r g h) (Live i j r g h)
+@@ Arc
+fun u v r g h => both (ltZ zz u)
+    (both (leZ (mulZ g u) (mulZ r v)) (ltZ (mulZ r v) (mulZ h u)))
+@@ SplitSweep
+fun i => andB (EmptyTriangle i i tripleSlope zz whole)
+  (andB (EmptyTriangle i (notB i) steep zz slope)
+    (andB (EmptyTriangle i (notB i) steep slope (double slope))
+          (EmptyTriangle i (notB i) steep (double slope) (addZ (double slope) slope))))
+@@ Product
+fun c a b => addZ (mulZ (Xdiff c a) (Xdiff c b)) (mulZ (Ydiff c a) (Ydiff c b))
+@@ AtLeast
+fun c a b => both (ltZ zz (Product c a b))
+  (leZ (mulZ rho (mag (Area c a b))) (mulZ kappa (Product c a b)))
+@@ Equality
+fun c a b => both (ltZ zz (Product c a b))
+  (eqZ (mulZ rho (mag (Area c a b))) (mulZ kappa (Product c a b)))
+@@ OrderLaw
+allN (fun d => allP (fun c => allP (fun a => allP (fun b => 
+  imp (Seven d c a b) (either (Role d c a b) (Role d c b a))))))
+@@ CommonSideLaw
+allN (fun d => allP (fun c => allP (fun a => allP (fun b => 
+  imp (Role d c a b) (ltZ zz (mulZ (Xdiff c a) (Xdiff c b)))))))
+@@ IntervalLaw
+allZ (fun r => allZ (fun g => allZ (fun h => allZ (fun u => allZ (fun v => allZ (fun x => allZ (fun y => 
+  imp (Arc u v r g h) (imp (ltZ zz r) (imp (leZ (addZ (mulZ u x) (mulZ v y)) zz)
+  (either (leZ (addZ (mulZ r x) (mulZ g y)) zz) (ltZ (addZ (mulZ r x) (mulZ h y)) zz)))))))))))
+@@ SweepLaw
+allB (fun i => 
+  yes (SplitSweep i))
+@@ EdgeLaw
+allN (fun d => allP (fun c => allP (fun a => allP (fun b => 
+  imp (Role d c a b) (someM (fun t => both (below threeN (hits Away t))
+   (either (Side (Ydiff c b) (negZ (Xdiff c b)) t) (Side (negZ (Ydiff c b)) (Xdiff c b) t))))))))
+@@ LowerLaw
+allN (fun d => allP (fun c => allP (fun a => allP (fun b => 
+  imp (Seven d c a b) (AtLeast c a b)))))
+@@ SharpLaw
+someN (fun d => someP (fun c => someP (fun a => someP (fun b =>
+  both (Seven d c a b) (Equality c a b)))))

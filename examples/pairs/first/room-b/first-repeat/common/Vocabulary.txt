@@ -1,0 +1,53 @@
+[Lean]
+import FiveConsecutive
+open Stripes Stripes.BorrowTime Stripes.Center Stripes.Density Stripes.Frequency
+open Stripes.Run Stripes.Seeds Stripes.Reentry Stripes.Moments Stripes.Lifted Stripes.Reflection
+open Window.Settling
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 18000
+set_option Elab.async false
+
+namespace FirstRepeat
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMask (f : (Nat → Bool) → Prop) := ∀ s, f s
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def bits (x i : Nat) := x.testBit i
+def pattern := bits 58
+def parity (n : Nat) := n%2
+def alternate (b : Bool) (j : Nat) := if j%2=0 then b else !b
+def allObs (p : (Nat → Nat → Prop) → Prop) := ∀ O, p O
+def source (O : Nat → Nat → Prop) := O=Stripes.BorrowTime.Occurs
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require EndColors.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMask (f : (nat -> bool) -> Prop) := forall s, f s.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition bits := EndColors.bits.
+Definition pattern := EndColors.pattern.
+Definition parity (n:nat) := n mod 2.
+Definition alternate := EndColors.alternate.
+Definition allObs (p:(nat->nat->Prop)->Prop) := forall obs,p obs.
+Definition source := EndColors.given.

@@ -1,0 +1,57 @@
+@@ PublicLaw : Prop
+allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allR (fun r =>
+  iffP (known n a b s r)
+    (both (real n a b s) (both (either (ltN a (failures n s)) (covered n b s)) (SettlesVote r))))))))
+@@ WorkLaw : Prop
+allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allN (fun k =>
+  iffP (work n a b s k) (implies (openWork n a b s) (leN (cost n a b s) k)))))))
+@@ ProjectionLaw : Prop
+allG (fun g => allP (fun u => allP (fun v =>
+  implies (keeps g u v)
+  (iffP (zero (allows g)) (both (flat u) (flat v))))))
+@@ RowLaw : Prop
+allG (fun g =>
+  implies (wide g)
+  (implies (fork g)
+  (clash g)))
+@@ FixedLaw : Prop
+allG (fun g => allB (fun e => allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allN (fun k =>
+  iffP (resolved g e n a b s k) (implies (col g e) (work n a b s k)))))))))
+@@ DiagonalLaw : Prop
+allG (fun g => allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allN (fun k =>
+  implies (wide g)
+  (implies (openWork n a b s)
+  (implies (deny (fork g))
+  (iffP (waiting g n a b s k) (leN 1 k))))))))))
+@@ ControlLaw : Prop
+allG (fun g => allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allN (fun k =>
+  implies (wide g)
+  (implies (fork g)
+  (iffP (waiting g n a b s (next k)) (work n a b s k)))))))))
+@@ PriceLaw : Prop
+allG (fun g => allN (fun n => allN (fun a => allN (fun b => allS n (fun s => allN (fun k =>
+  implies (wide g)
+  (implies (openWork n a b s)
+  (implies (fork g)
+  (iffP (waiting g n a b s k) (leN (next (cost n a b s)) k))))))))))
+@@ SingletonLaw : Prop
+zero (allows lonely)
+@@ MirrorLaw : Prop
+both (wide diag)
+    (both (deny (fork diag))
+    (deny (zero (allows diag))))
+@@ WorkersLaw : Prop
+everyWorker
+@@ ProfilesLaw : Prop
+allB (fun x => allB (fun e =>
+  pair x e))
+@@ DecodeLaw : Prop
+allB (fun x => allB (fun y => allB (fun e =>
+  implies (hidden x y e)
+  (eqB (switch x y e) (skill x y)))))
+@@ OneLaw : Prop
+allQ (fun q =>
+  deny (solves q))
+@@ SquareLaw : Prop
+allN (fun k =>
+  iffP (ordinary k) (leN 3 k))

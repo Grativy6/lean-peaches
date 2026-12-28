@@ -1,0 +1,43 @@
+[Lean]
+import Routes
+open Peaches.Routes Peaches.Routes.Who Peaches.Routes.Supply
+
+namespace ThreeHubs
+
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def yesB := true
+def noB := false
+def allWho (f : Who → Prop) := ∀ w, f w
+def allSupply (f : Supply → Prop) := ∀ s, f s
+def sameSource (s t : Supply) := s=t
+def sameHub (x y : Who) := x=y
+[Rocq]
+From Stdlib Require Import Bool.
+
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition yesB := true.
+Definition noB := false.
+Inductive Who := alice | ben | cara.
+Inductive Supply := absent | sole (w : Who) | shared.
+Definition allWho (f : Who -> Prop) := forall w, f w.
+Definition allSupply (f : Supply -> Prop) := forall s, f s.
+Definition sameSource (s t : Supply) := s=t.
+Definition away (x y : Who) : bool :=
+  match x,y with
+  | alice,alice | ben,ben | cara,cara => false
+  | _,_ => true
+  end.
+Definition live (s : Supply) (out : Who) : bool :=
+  match s with absent => false | sole w => away w out | shared => true end.
+Definition via (early late removed : Who) : bool :=
+  let route := fun w => away w early && away w late && away w removed in
+  route alice || route ben || route cara.
+Definition sameHub (x y : Who) := x=y.

@@ -1,0 +1,35 @@
+@@ Shared : Account → Nat
+fun a => gcdN (blue a) (green a)
+@@ Top : Account → Nat
+fun a => quotN (blue a) (Shared a)
+@@ Bottom : Account → Nat
+fun a => quotN (green a) (Shared a)
+@@ Agree : Account → Account → Prop
+fun a b => both (eqN (Top a) (Top b)) (eqN (Bottom a) (Bottom b))
+@@ Used : Account → Nat → Prop
+fun a p => both (label p) (divisor p (timesN (blue a) (green a)))
+@@ Lost : Account → Nat → Prop
+fun a p => both (label p) (both (divisor p (Shared a))
+  (negP (divisor p (timesN (Top a) (Bottom a)))))
+@@ Reads : ∀ K : Type, (Account → K) → (Account → Nat → Prop) → Prop
+fun K tag test => someReader K (fun d => allAcc (fun a => allN (fun p =>
+  iffP (d (Top a) (Bottom a) (tag a) p) (test a p))))
+@@ LabelLaw : Prop
+allN (fun p => iffP (label p)
+  (both (leN two p) (allN (fun d => implies (divisor d p) (either (eqN d one) (eqN d p))))))
+@@ RestoreLaw : Prop
+allAcc (fun a => both (eqN (timesN (Shared a) (Top a)) (blue a))
+                      (eqN (timesN (Shared a) (Bottom a)) (green a)))
+@@ SplitLaw : Prop
+allAcc (fun a => allN (fun p => implies (label p)
+  (iffP (divisor p (timesN (blue a) (green a)))
+        (either (divisor p (timesN (Top a) (Bottom a))) (divisor p (Shared a))))))
+@@ AgreementLaw : Prop
+allAcc (fun a => allAcc (fun b => implies (Agree a b)
+  (iffP (allN (fun p => iffP (Lost a p) (Lost b p)))
+        (allN (fun p => iffP (Used a p) (Used b p))))))
+@@ MinimalLaw : Prop
+allTypes (fun K => allTags K (fun tag => iffP (Reads K tag Used) (Reads K tag Lost)))
+@@ FiveLaw : Prop
+both (Agree leftInput rightInput)
+  (both (Lost rightInput 5) (negP (Used leftInput 5)))
