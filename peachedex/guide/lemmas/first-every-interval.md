@@ -1,0 +1,17 @@
+# first/every-interval · Shared statement file
+
+[All baskets](../BASKETS.md) · [How to read this table](../../../examples/pairs/README.md) · [Local statements](../../../examples/pairs/first/room-b/every-interval/common/LatePrice.terms)
+
+[#148 Two transfers, one start](../148.md)
+
+The last two columns count possible declarations and the extra fixed-width bits needed if the reader gets only the short name. These are properties of this edition’s table. A short name can occur in several kits. Read both definitions before inferring that the proofs agree in meaning.
+
+[Record 1](../../../examples/pairs/first/room-b/every-interval/proofs.txt)
+
+| Name | Lean | Rocq | Statement | Short name matches | Bits |
+| --- | --- | --- | --- | ---: | ---: |
+| LatePrice.handoff_law | [L143](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/lean/LatePrice.lean#L143) | [L59](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/rocq/LatePrice.v#L59) | [HandoffLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/common/LatePrice.terms#L6) | 1 | 0 |
+| LatePrice.original_law | [L151](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/lean/LatePrice.lean#L151) | [L61](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/rocq/LatePrice.v#L61) | [OriginalLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/common/LatePrice.terms#L8) | 34 | 6 |
+| LatePrice.improved_law | [L157](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/lean/LatePrice.lean#L157) | [L66](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/rocq/LatePrice.v#L66) | [ImprovedLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/common/LatePrice.terms#L11) | 1 | 0 |
+| LatePrice.price_law | [L161](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/lean/LatePrice.lean#L161) | [L85](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/rocq/LatePrice.v#L85) | [PriceLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/common/LatePrice.terms#L14) | 48 | 6 |
+| LatePrice.boundary_law | [L174](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/lean/LatePrice.lean#L174) | [L76](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/rocq/LatePrice.v#L76) | [BoundaryLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/every-interval/common/LatePrice.terms#L16) | 8 | 3 |

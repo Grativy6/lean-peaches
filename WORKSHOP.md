@@ -1,8 +1,14 @@
 # What can the receiver actually tell?
 
-[Start with fourteen](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
+[Field guide](README.md) · [Map](MAP.md) · [Try a change](clients/worksheet/README.md)
 
 Suppose you know what an instrument displayed and have the little extra record that came with it. Two histories fit. One makes a claim true, and the other makes it false. **The claim stays open for this receiver.** Another claim about the same histories may already have an answer.
+
+## Choose what to inspect
+
+[Start by depth](peachedex/guide/DEPTH.md) · [Choose a proof pair](peachedex/guide/BASKETS.md) · [Verify the evidence](peachedex/CHECKS.md)
+
+Try [one name with 48 meanings](examples/pairs/README.md). Keep the name and lose its module. Look for the first point where the remaining record leaves a choice. In [the two invisible radii](peachedex/guide/277.md) you can do the same thing with a picture.
 
 ## Does the old promise survive?
 

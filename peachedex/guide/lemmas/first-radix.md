@@ -1,0 +1,18 @@
+# first/radix · Shared statement file
+
+[All baskets](../BASKETS.md) · [How to read this table](../../../examples/pairs/README.md) · [Local statements](../../../examples/pairs/first/room-b/radix/common/WidthGuard.terms)
+
+[#001 Did anyone check 17 twice?](../001.md)
+
+The last two columns count possible declarations and the extra fixed-width bits needed if the reader gets only the short name. These are properties of this edition’s table. A short name can occur in several kits. Read both definitions before inferring that the proofs agree in meaning.
+
+[Record 1](../../../examples/pairs/first/room-b/radix/proofs.txt)
+
+| Name | Lean | Rocq | Statement | Short name matches | Bits |
+| --- | --- | --- | --- | ---: | ---: |
+| WidthGuard.anchor_law | [L48](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L48) | [L54](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L54) | [AnchorLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L4) | 5 | 3 |
+| WidthGuard.positive_law | [L51](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L51) | [L57](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L57) | [PositiveLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L6) | 12 | 4 |
+| WidthGuard.unique_law | [L56](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L56) | [L63](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L63) | [UniqueLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L8) | 27 | 5 |
+| WidthGuard.prefix_law | [L73](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L73) | [L75](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L75) | [PrefixLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L10) | 5 | 3 |
+| WidthGuard.escape_law | [L94](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L94) | [L88](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L88) | [EscapeLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L16) | 3 | 2 |
+| WidthGuard.six_law | [L105](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/lean/WidthGuard.lean#L105) | [L99](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/rocq/WidthGuard.v#L99) | [SixLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/radix/common/WidthGuard.terms#L20) | 11 | 4 |

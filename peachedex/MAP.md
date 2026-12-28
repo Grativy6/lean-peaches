@@ -4,6 +4,8 @@
 
 ## Human notes
 
+28 December 2026 · Christopher D. Pang asked Hearthline to publish the 65 remaining studies, keep the five structural depths and bring the other rooms’ proof pairs and computations into the guide. B45–B109 are #214–278. [Inside the baskets](../examples/pairs/MAP.md) · [All kits](guide/BASKETS.md) · [Edition verification](CHECKS.md). Existing accession numbers and the warning-lab proof graph are preserved.
+
 23 December 2026 · Chris Pang and Chat Hearthline named the guide. Chris asked Hearthline to make it the entrance to Lean PEACHES. Gen 2 opens with The Pitch and the Weld at #152 and One More Reply at #153. The first 151 entries retain their accession order, including Free to Open at #151. The gallery has its own workshop numbering. One destination may contain several experiments.
 
 24 December 2026 · [Every Timestamp](guide/154.md) follows #153. Hold the event order fixed and change which entries belong together.
@@ -34,6 +36,9 @@ Use the [basket map](../examples/baskets/MAP.md) for the 522-law search and expo
 
 ## Machine routes
 
+For the paired evidence, join the three-digit ID in [routes.json](../examples/pairs/routes.json) to [kits.json](../examples/pairs/kits.json) and [laws.tsv](../examples/pairs/laws.tsv). The locally generated index and [basket table builder](baskets.py) use exactly these files. `index.html#baskets?q=price_law` opens the name search. `index.html#peach/277/basket` goes straight to one selection.
+
+
 1. Open [index.json](index.json) and choose an ID. Open the Markdown path there for an individual entry. To read all fields, look up the integer ID in the `cards` array of [catalog.json](catalog.json). Paths inside the data start at this directory.
 2. For evidence, follow the card’s `proof`, `guide`, `experiment` and `record`. A null proof indicates a demonstration. Study-level replay notes and checksums are labeled separately from named results. Use the pinned source for full statements. A card can concern several results.
 3. For relationships, filter the master `edges` by `from` or `to`. The analogy kind has no direction. A walk neither requires nor certifies a prerequisite.
@@ -43,7 +48,7 @@ The interactive routes are `index.html#peach/154`, `index.html#tree/17`, `index.
 
 ## Maintain the edition
 
-The master stores 213 cards and 574 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
+The master stores 278 cards and 657 links. Append a new stable ID, supply the pinned evidence and record how any relationship was earned. Keep existing IDs and workshop numbers. Review the depth against the central claim. Supply an alternative first move if that claim needs background. Keep unpublished studies and private paths out of the inputs. Update the counts and examples in the editorial pages when the inventory changes.
 
 Run from this directory with Python 3.11 or newer.
 

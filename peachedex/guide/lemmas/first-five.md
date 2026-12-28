@@ -1,0 +1,18 @@
+# first/five · Shared statement file
+
+[All baskets](../BASKETS.md) · [How to read this table](../../../examples/pairs/README.md) · [Local statements](../../../examples/pairs/first/room-b/five/common/MissingFive.terms)
+
+[#042 Where did Five go?](../042.md)
+
+The last two columns count possible declarations and the extra fixed-width bits needed if the reader gets only the short name. These are properties of this edition’s table. A short name can occur in several kits. Read both definitions before inferring that the proofs agree in meaning.
+
+[Record 1](../../../examples/pairs/first/room-b/five/proofs.txt)
+
+| Name | Lean | Rocq | Statement | Short name matches | Bits |
+| --- | --- | --- | --- | ---: | ---: |
+| MissingFive.label_law | [L79](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L79) | [L87](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L87) | [LabelLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L17) | 4 | 2 |
+| MissingFive.restore_law | [L83](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L83) | [L95](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L95) | [RestoreLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L20) | 7 | 3 |
+| MissingFive.split_law | [L86](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L86) | [L114](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L114) | [SplitLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L23) | 16 | 4 |
+| MissingFive.agreement_law | [L90](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L90) | [L152](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L152) | [AgreementLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L27) | 2 | 1 |
+| MissingFive.minimal_law | [L116](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L116) | [L159](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L159) | [MinimalLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L31) | 6 | 3 |
+| MissingFive.five_law | [L120](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/lean/MissingFive.lean#L120) | [L170](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/rocq/MissingFive.v#L170) | [FiveLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/five/common/MissingFive.terms#L33) | 16 | 4 |

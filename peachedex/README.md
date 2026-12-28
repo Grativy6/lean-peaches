@@ -1,8 +1,35 @@
 # Peachédex
 
-[![Peachédex • 213 studies, 36 families, seven walks](assets/orchard.svg)](guide/DEPTH.md)
+[![Peachédex · 278 studies, 47 families, 12 walks](assets/orchard.svg)](guide/DEPTH.md)
 
-[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [Families](guide/FAMILIES.md) · [Seven walks](guide/WALKS.md) · [Open questions](guide/OPEN.md) · [Machine index](index.json)
+**[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [By family](guide/FAMILIES.md) · [Walks](guide/WALKS.md) · [Baskets](guide/BASKETS.md) · [Open questions](guide/OPEN.md)**
+
+### Start with a question
+
+| Depth | Try a puzzle | Studies |
+| :--- | :--- | ---: |
+| [★ Primitive](guide/DEPTH.md#depth-1) | [#001 · Did anyone check 17 twice?](guide/001.md) | 1 |
+| [★★ Elementary](guide/DEPTH.md#depth-2) | [#238 · Can five empty spots rule out a straight seam?](guide/238.md) | 39 |
+| [★★★ Structural](guide/DEPTH.md#depth-3) | [#017 · Can a refusal stay private when someone changes their mind?](guide/017.md) | 150 |
+| [★★★★ Advanced](guide/DEPTH.md#depth-4) | [#277 · Can two different radii give every direction the same reading?](guide/277.md) | 87 |
+| [★★★★★ Research frontier](guide/DEPTH.md#depth-5) | [#121 · Does every witness need thirteen bits?](guide/121.md) | 1 |
+
+The stars describe the idea. You can try the first move on any page before reading the proof.
+
+### Follow the question
+
+| Begin here | Where it leads |
+| --- | --- |
+| [A test with two names](guide/170.md) | [Which program ran?](guide/237.md) · [A reader answers for another](guide/249.md#inside-the-basket) |
+| [The bill is 42](guide/229.md) | [Two answers reveal an order](guide/230.md) · [The price of privacy](guide/235.md) |
+| [A seam bends once](guide/239.md) | [The moving joint](guide/244.md) · [Seven decimal places](guide/252.md) |
+| [One blank](guide/262.md) | [Fifty-two survivors](guide/263.md) · [Six sealed questions](guide/270.md) |
+| [A golden turn](guide/271.md) | [An empty shell at 17](guide/273.md) · [Hide the radius](guide/277.md) · [A finite display](guide/278.md) |
+
+**[Inside a basket](../examples/pairs/README.md)** · Each entry links to the paired declarations, their scope, and an address check in Python and Rust. A separate numerical experiment has its own question and record when available. [Read the checks](../examples/pairs/MAP.md) · [Machine index](index.json) · [Repository home](../README.md).
+
+<details>
+<summary>Earlier highlights and Christmas Councils</summary>
 
 **[44 decision baskets](../examples/baskets/README.md)** · [Compare two sets of 348 approvals](guide/212.md) · [Check a repeated rule](guide/213.md) · [Browse offline](../examples/baskets/index.html)
 
@@ -45,11 +72,13 @@
 
 [Lean and Rocq](../examples/christmas-councils/fusion/README.md) each prove five laws written in the [same terms](../examples/christmas-councils/fusion/common/Review.terms). Try changing only Pear’s draw number while both local checks still pass. Then give [Bell the third pair](../examples/christmas-councils/three/README.md) and see which lists can describe a single draw.
 
+</details>
+
 ## Open offline
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Search for B43, a module such as SameScore or a law such as PairCostLaw. Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Open **Baskets** to search the 3,949 paired results. Try `price_law`, select a pair and hide the module. Use **Collection** to filter by depth or choose **Disagreements**. Search for B43, a module such as SameScore or a law such as PairCostLaw. Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

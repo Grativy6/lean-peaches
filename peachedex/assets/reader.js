@@ -70,7 +70,7 @@ function help(){return '<button class="text" data-action="gloss">Field terms '+i
 function picker(id,val,label){return select(label,id,allNames,val)}
 
 const featured=[1,17,34,55,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167],featureNotes=['Two reports say 17 is prime. Suppose one quotes the other. How many checks can you count?','Everyone sees the same public hold. Who gets to lift it when one person changes their mind?','Two balls can exchange velocities and pass three tests. Which measurement catches the sideways kick?','Your calculator objects. Lean hands you a zero. Look in the remainder before you ask for a refund.','Could this page require you to read it first? Walk the proposed arrow backwards and find out.','One audience says yes. One repair is still in doubt. Can a single observation settle both questions?','A reader stays three times as long. Did the long visit improve, or did the short visit get worse?','Each explanation is followed by a penalty. How many of those penalties came before the explanation for their own case?','Sixteen floors. One whole-meter display. Every floor reads zero. How many extra bits do you need?','The elevator rises a sixteenth of a meter per tick. Can you tell which floor you saw if someone shuffles the readings?','The clock skips two ticks between looks. Why can you still identify all sixteen floors? What happens if it skips three?','Six signs give the sales of neighboring bakers in pairs. Can one extra total bring back the whole leaderboard?','Two yes votes and a no. When can a confirmed refusal tell you more than another no?','Five seats at the deadline. One blank can leave a tie. How can a second blank settle the vote?','Same five seats, same two blanks. What changes if a vote can disappear after it arrives?','A says no and C says yes. Can adding a silent fifth name settle the vote?','Four names need two labels per reviewer. What happens when you add a fifth name?','Peach saw A → B. Pear saw B → C. Can two honest reviewers still be talking about different draws?','Peach and Pear agree on B. Give Bell a list of CA pairs. Can the three lists rule out every draw?','Seventeen stalls in a ring. Can changing the shape of the fair save a question?','The same three signs are covered. Change the rule and see who can tell what each baker sold.'];
-for(const i of [212,168,169,170,187,197,211,213]){
+for(const i of [212,168,169,170,187,197,211,213,214,229,238,244,249,263,271,277]){
  const c=byID.get(i);featured.push(i);featureNotes.push(c.question)
 }
 function spotlight(){
@@ -82,29 +82,35 @@ function spotlight(){
  <div class="rotate"><button class="square" data-action="prev" aria-label="Previous feature">${icon('back')}</button><span class="upper">Field pick ${feature+1} / ${featured.length}</span><button class="square" data-action="next" aria-label="Next feature">${icon('go')}</button></div></div></div>`
 }
 let search=null,scrollYOnExit=0,previousQuery='',currentRoute='',origin='';
-const searchIndex=new Map(list.map(c=>[c.id,fold([c.original,c.title,c.aliases.join(' '),councilSeries.has(c.id)?'The Christmas Councils':'',c.question,c.move,c.plain,c.claim,c.limit,c.next,c.family,c.types.join(' '),c.proof?.name,c.proof?.qualified,c.project,c.experiment.path,c.kind,c.workshops.map(i=>'Workshop '+i).join(' ')].join(' '))]));
+const searchIndex=new Map(list.map(c=>[c.id,fold([c.original,c.title,c.aliases.join(' '),councilSeries.has(c.id)?'The Christmas Councils':'',c.question,c.move,c.plain,c.claim,c.limit,c.next,c.family,c.types.join(' '),c.proof?.name,c.proof?.qualified,c.project,c.experiment.path,c.kind,basketText(c),c.workshops.map(i=>'Workshop '+i).join(' ')].join(' '))]));
 const numberOpts=data.depths.map((s,i)=>[i+1,'★'.repeat(i+1)+' '+s]);
 function collection(mode,args){
  let open=mode==='open',journal=mode==='journal',scope=mode==='family'?args.get('family'):'';
  M.innerHTML=(open?header('Research notebook','Open questions','These studies record a gap, a boundary or a question for later work. Each belongs to its source edition. New questions suggested on a card are kept separate.'):journal?header('On this device','Your reading record','Only the entries you mark read appear here. A visit never marks one automatically.'):scope?header('Family of questions',scope,data.families[scope].question):'<section id="spotlight" class="spotlight">'+spotlight()+'</section>')+`
+ ${mode==='collection'?`<section class="shell"><div class="shelfways">${data.depths.map((name,i)=>`<a href="#collection?depth=${i+1}" data-level="${i+1}">${stars(i+1)}<b>${esc(name)}</b><small>${list.filter(c=>c.depth===i+1).length} ${list.filter(c=>c.depth===i+1).length===1?'study':'studies'}</small></a>`).join('')}</div>
+ <div class="orchardroute"><b>Inside a basket</b><div class="flow"><a href="#baskets">Search 3,949 paired results</a><a href="#collection?evidence=differ">Two disagreements</a><a href="#family/Sunflowers%20and%20shells">Sunflowers &amp; shells</a></div></div></section>`:''}
  <section class="shell block" id="shelf">
  ${scope?`<div class="row"><a class="text" href="#families">${icon('back')} All families</a><a class="text" href="#tree/${list.filter(c=>c.family===scope).sort(order)[0].id}">${icon('branch')} Follow this family</a></div>`:''}
  ${journal?`<div class="record row"><div><h2>${read.size} of ${list.length} read</h2><progress value="${read.size}" max="${list.length}"></progress><p class="small">${storageOK?'Stored in this browser. Moving the folder or opening it in another browser may start a new record.':'Storage unavailable. Save a copy before closing this tab.'}</p></div><div class="flow"><button class="outline" data-action="export">Save a copy</button><button class="outline" data-action="import">Add a saved list</button><input id="upload" hidden type="file" accept=".json"></div></div>`:''}
  <div class="shelftop row"><h2>${open?'Unresolved in the studies':journal?'Read entries':scope?'In this family':'The collection'}</h2><span class="upper" id="total" aria-live="polite"></span></div>
- <form id="filters" class="filters" role="search"><label class="search">${icon('search')}<input id="find" type="search" name="q" placeholder="Find a name, number or idea…" aria-label="Search the Peachédex" value="${esc(args.get('q'))}"></label>
+ <form id="filters" class="filters" role="search"><label class="search">${icon('search')}<input id="find" type="search" name="q" placeholder="Name, idea, lemma or #…" aria-label="Search the Peachédex" value="${esc(args.get('q'))}"></label>
  ${select('Central depth','depth',numberOpts,args.get('depth'),'All depths')}
  ${select('Mathematical type','type',types,args.get('type'),'All types')}
  ${scope?'':select('Family','family',Object.keys(data.families),args.get('family'),'All families')}
+ ${select('Evidence','evidence',[['numeric','Numerical tests'],['differ','Disagreements'],['body','Shared expression'],['name','Paired names']],args.get('evidence'),'All evidence')}
  ${select('Order','sort',[['','Depth first'],['id','Number'],['title','Name'],['first','First look']],args.get('sort'))}</form>
  <div class="row filterinfo"><span><a href="#key">How stars work</a> <span class="sub"> · The stars rate the idea. Each card also rates the first step and the proof.</span></span><button class="text" data-action="reset">Reset filters</button></div>
  <div id="matches"></div></section>`;
  search=()=>{
  let a=new FormData($('#filters')),q=fold(a.get('q')).replace(/peachedex/g,'').trim(),fields=Array.from(a.entries()).filter(([k,v])=>v),par=new URLSearchParams(fields).toString(),nr=/^(?:#|№|no\.?\s*)?0*(\d+)$/i.exec(q);
- const ok=c=>(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^pears?$/.test(w)?c.kind==='Lean + Rocq':searchIndex.get(c.id).includes(w))));
+ const evidence=a.get('evidence');
+ const match=c=>!evidence||(evidence==='numeric'?basketInfo(c).checks.length>0:evidence==='differ'?differs(c):basketInfo(c).kits.some(k=>inventory.kits[k.kit].rows[0].mode===evidence));
+ $$('.shelfways a').forEach(el=>{if(el.dataset.level===a.get('depth'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ const ok=c=>match(c)&&(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^b\d+$/.test(w)?c.basket===+w.slice(1):searchIndex.get(c.id).includes(w))));
  let arr=list.filter(ok),sort=a.get('sort');
  arr.sort((x,y)=>nr&&[x.id,y.id].includes(+nr[1])?Number(y.id===+nr[1])-Number(x.id===+nr[1]):sort==='id'?x.id-y.id:sort==='title'?x.title.localeCompare(y.title):sort==='first'?x.first-y.first||order(x,y):order(x,y));
- const pears=arr.filter(c=>c.fruit==='pear'||c.fruit==='basket').length, bells=arr.filter(c=>c.fruit==='bell').length, peaches=arr.length-pears-bells;
- $('#total').textContent=[(!arr.length||peaches)?peaches+(peaches===1?' peach':' peaches'):'',pears?pears+(pears===1?' pear':' pears'):'',bells?bells+(bells===1?' bell':' bells'):''].filter(Boolean).join(' · ');
+ const numChecked=arr.filter(c=>basketInfo(c).checks.length).length;
+ $('#total').textContent=arr.length+' '+(arr.length===1?'study':'studies')+' · '+numChecked+' with numerical comparisons';
  $('#matches').innerHTML=arr.length?cards(arr,{open}):`<div class="empty"><h3>${journal&&!read.size?'Your first page is waiting.':'No matches here.'}</h3>${journal&&!read.size?'<a href="#walks">Choose a beginner’s walk</a>':'<button class="text" data-action="reset">Show all on this shelf</button>'}</div>`;
  let target='#'+(scope?'family/'+slug(scope):mode)+(par?'?'+par:'');
  if(location.hash!==target){try{history.replaceState(null,'',target)}catch{}}
@@ -144,9 +150,9 @@ function insight(c){
  return `<div class="two"><section><div class="upper">01 &nbsp; / &nbsp; Try it first</div>${c.practice?prediction(c):`<h2 class="move">${esc(c.move)}</h2>`}<div class="flow"><button class="text" data-action="think">${c.practice?'Make a note':'Make a prediction'}</button>${c.interactive?`<button class="text" data-action="lab" data-id="${c.id}">Open here ${icon('arrow')}</button>`:openStudy(c)}</div>
  <div id="prediction" hidden><label for="myguess">My prediction</label><textarea id="myguess" placeholder="What do you think will change?" rows="3"></textarea><span class="small">Only on this page. Leaving clears the note.</span></div></section>
  <div class="sheet"><div class="row"><span class="upper">02 &nbsp; / &nbsp; What survived?</span><b class="small">${c.kind==='Mixed'?'Lean + example':c.kind}</b></div>
- <details id="answer"><summary>Reveal the result</summary><p class="lead">${esc(c.plain)}</p><h3>What the study establishes</h3><p>${esc(c.claim)}</p><div class="boundary"><b>${c.open?'Open in this study':'Where the claim stops'}</b><p>${esc(c.limit)}</p></div>
+ <details id="answer"><summary>Reveal the result</summary><p class="lead">${esc(c.plain)}</p>${c.claim===c.plain?'':`<h3>What the study establishes</h3><p>${esc(c.claim)}</p>`}<div class="boundary"><b>${c.open?'Open in this study':'Where the claim stops'}</b><p>${esc(c.limit)}</p></div>
  <a class="text" href="${link(c.id)}/proof">Inspect the evidence ${icon('go')}</a></details><p class="small hint">Take a guess first, or go straight to the evidence.</p></div></div><div id="lab"></div>
- ${c.basket?'<p class="aside"><a href="../examples/baskets/index.html">Find another business question or search all 522 shared statements →</a></p>':''}
+ <div class="orchardroute"><b>🍑 Lean &nbsp; 🍐 Rocq &nbsp; 🦀🍎 Python + Rust</b><a href="${toBasket(c.id)}">${differs(c)?'Inspect the disagreement':'Open the basket'} ${icon('go')}</a></div>
  ${c.id===158?`<p class="aside">Grown by seed01 from the elevator recipe. ${source(c.companions.find(a=>a.path.endsWith('/PieFair.html')),'Open the agent’s original experiment')}</p>`:''}
  ${c.id===151?'<p class="aside"><a href="specimen-151/index.html">Visit the original illustrated plate →</a> &nbsp; All 50 proof entries, the loop experiment and the original receipts.</p>':''}
  <div class="nextbox"><div class="upper">A question to take with you</div><h2>${esc(c.next)}</h2><span class="small">A suggested experiment. ${c.open?'See the result above for the separate question recorded by the study.':'No claim of novelty.'}</span></div>
@@ -179,14 +185,15 @@ function proof(c){
  <p class="aside">Source signatures, saved runs and new checks answer different questions. The selected name is a starting point. <a href="#key">Read the verification key</a> or <a href="${link(c.id)}/evolution">trace the connections</a>.</p>`
 }
 function page(c,tab){
- let tabs=[['','Try it'],['evolution','Evolution'],['proof','Show the evidence']];
+ let tabs=[['','Try it'],['basket','Basket'],['evolution','Evolution'],['proof','Sources']];
  M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${ornament(c)||esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
  <div class="flow badges">${c.types.map(badge).join('')}</div>${!tab?`<p class="lead">${esc(c.question)}</p><div class="flow">${openStudy(c)}<a class="text" href="${link(c.id)}/evolution">Follow the evolution ${icon('branch')}</a></div>`:''}</div>
  ${tab?'':`<figure class="visual">${plate(c)}<figcaption class="upper">Fig. ${num(c.id)} &nbsp; / &nbsp; ${esc(c.family)}</figcaption></figure>`}</div></div></div>
  ${!tab?depth(c):''}
  <div class="shell tabrow">${tabs.map(([k,title])=>`<a href="${link(c.id)+(k?'/'+k:'')}" ${k===tab?'aria-current="page"':''}>${title}</a>`).join('')}${mark(c.id)}</div>
- <section class="shell block">${tab==='proof'?proof(c):tab==='evolution'?'<div id="network"></div>':insight(c)}
+ <section class="shell block">${tab==='basket'?basketPane(c):tab==='proof'?proof(c):tab==='evolution'?'<div id="network"></div>':insight(c)}
  <div class="row ends">${c.id>1?`<a href="${link(c.id-1)}">${icon('back')} #${num(c.id-1)}</a>`:'<span></span>'}<a href="${origin||'#collection'}">Back to collection</a>${c.id<list.length?`<a href="${link(c.id+1)}">#${num(c.id+1)} ${icon('go')}</a>`:'<span></span>'}</div></section>`;
+ if(tab==='basket')wireBasket(c);
  if(tab==='evolution')network(c,'');
 }
 function receipt(e){

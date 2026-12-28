@@ -1,25 +1,37 @@
 # Lean PEACHES
 
-[![Peachédex · 213 studies, 36 families, seven walks](peachedex/assets/orchard.svg)](peachedex/README.md)
+[![Peachédex · 278 studies, 47 families, 12 walks](peachedex/assets/orchard.svg)](peachedex/guide/DEPTH.md)
 
-**What can you still tell from a record after some information has been lost?**
+**[By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [By family](peachedex/guide/FAMILIES.md) · [Walks](peachedex/guide/WALKS.md) · [Baskets](peachedex/guide/BASKETS.md) · [Open questions](peachedex/guide/OPEN.md)**
 
-Try a puzzle, change one assumption, then follow the answer to a proof. The [Peachédex](peachedex/README.md) is our field guide to the experiments in Lean PEACHES.
+### Start with a question
 
-| Pick a puzzle | Make a prediction |
-| --- | --- |
-| [🍑 Did anyone check 17 twice?](peachedex/guide/001.md) | Two reports agree. One copied the other. How many independent checks do you have? |
-| [🍐 The Same B](peachedex/guide/164.md) | Peach saw A → B. Pear saw B → C. Did they see the same B? |
-| [Same score, different orders](peachedex/guide/212.md) | Two rules each approve 348 orders. Do they approve the same 348? |
+| Depth | Try a puzzle | Studies |
+| :--- | :--- | ---: |
+| [★ Primitive](peachedex/guide/DEPTH.md#depth-1) | [#001 · Did anyone check 17 twice?](peachedex/guide/001.md) | 1 |
+| [★★ Elementary](peachedex/guide/DEPTH.md#depth-2) | [#238 · Can five empty spots rule out a straight seam?](peachedex/guide/238.md) | 39 |
+| [★★★ Structural](peachedex/guide/DEPTH.md#depth-3) | [#017 · Can a refusal stay private when someone changes their mind?](peachedex/guide/017.md) | 150 |
+| [★★★★ Advanced](peachedex/guide/DEPTH.md#depth-4) | [#277 · Can two different radii give every direction the same reading?](peachedex/guide/277.md) | 87 |
+| [★★★★★ Research frontier](peachedex/guide/DEPTH.md#depth-5) | [#121 · Does every witness need thirteen bits?](peachedex/guide/121.md) | 1 |
 
-[Seven walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Workshop](WORKSHOP.md) · [Proof map](MAP.md) · [Replay checks](WORKSHOP.md#check-this-edition)
+The stars describe the idea. You can try the first move on any page before reading the proof.
 
-**Play offline.** [Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it and open `peachedex/index.html`. To try a proof from the checkout with the [pinned Lean toolchain](lean-toolchain), run `lean --run examples/ReadingNine.lean`.
+### What do the two readers agree on?
+
+**[Open a basket](examples/pairs/README.md)** · 🍑 Lean and 🍐 Rocq give two proofs to compare. 🦀🍎 Python and Rust check which named declarations a record identifies. Where the study has its own numerical experiment, you can also follow the inputs and outputs.
+
+Try `price_law`. **48 declarations share that short name.** Follow [the two readers](examples/pairs/check.py) or see two experiments where readers disagreed, [a reused program](peachedex/guide/249.md#inside-the-basket) and [a changed count](peachedex/guide/263.md#inside-the-basket).
+
+**Play offline** · [Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it, and open **`peachedex/index.html`**. The guide works without an account or a server. Try **Baskets** to search both languages. For a short Lean example run `lean --run examples/ReadingNine.lean` with the [pinned toolchain](lean-toolchain).
+
+[Peachédex](peachedex/README.md) · [How to check a claim](examples/pairs/MAP.md) · [Proof map](MAP.md) · [Workshop](WORKSHOP.md) · [Machine index](peachedex/index.json)
+
+*Gotta prove ’em all.*
 
 <details>
-<summary><strong>Browse the decision baskets, Christmas Councils and other experiments</strong></summary>
+<summary><strong>Earlier puzzles, decision baskets and Christmas Councils</strong></summary>
 
-**[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Seven walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
+**[Enter the Peachédex](peachedex/README.md)** · [By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [Reading walks](peachedex/guide/WALKS.md) · [Open questions](peachedex/guide/OPEN.md) · [Machine index](peachedex/index.json)
 
 **[Explore 44 decision baskets](examples/baskets/README.md)** · [One-page comparison](examples/baskets/same-score/example.pdf) · [Proof and replay map](examples/baskets/MAP.md) · [Searchable inventory](examples/baskets/guide.json)
 

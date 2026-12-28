@@ -2,11 +2,15 @@
 
 [Reading key](../README.md) · [Numbered directory](INDEX.md)
 
+<a id="depth-1"></a>
+
 ## ★ Primitive
 
 Notice a difference, absence or repeat in one concrete example.
 
 - [#001 · Did anyone check 17 twice?](001.md) — Did both desks actually check?
+
+<a id="depth-2"></a>
 
 ## ★★ Elementary
 
@@ -48,6 +52,11 @@ Count, arrange or compare a few cases under a stated rule.
 - [#187 · The missing row 🍐](187.md) — Can both promises hold?
 - [#197 · Which quote matched? 🍐](197.md) — Can every pair agree?
 - [#198 · No shorter list 🍐](198.md) — Is this the shortest conflict?
+- [#229 · The callback invoice 🍐](229.md) — How many sets of seven replies cost exactly 42?
+- [#238 · The fifth gap 🍐](238.md) — Can five empty spots rule out a straight seam?
+- [#273 · The empty seventeen 🍐](273.md) — Can an integer label have no lattice points at all?
+
+<a id="depth-3"></a>
 
 ## ★★★ Structural
 
@@ -173,6 +182,38 @@ Follow one relation through changes, or distinguish something from the record it
 - [#210 · One of these first 🍐](210.md) — What happens when a name goes missing?
 - [#212 · Same score, different orders 🍐](212.md) — Did the new policy keep all the old approvals?
 - [#213 · One line twice 🍐](213.md) — How many different rules did we get?
+- [#214 · One rule short 🍐](214.md) — Can two copying mistakes change the same number of decisions in opposite directions?
+- [#215 · Last line out 🍐](215.md) — Can all the pairwise tests miss a change caused by three edits together?
+- [#217 · Locked copies 🍐](217.md) — Can a reviewer repair a file without touching its locked evidence?
+- [#218 · All but six 🍐](218.md) — Which combination of four warning lights can never appear?
+- [#219 · One more copy 🍐](219.md) — Can adding a useful copy erase a warning?
+- [#220 · The Missing Dust 🍐](220.md) — Can an after-picture tell you what was removed?
+- [#221 · Two more reviewers 🍐](221.md) — Must the two new reviewers have agreed on six cases?
+- [#222 · The ledger number 🍐](222.md) — Does knowing the total change the number of the page you need?
+- [#224 · One bit past the stop 🍐](224.md) — Can a reader keep three bits without learning anything extra?
+- [#225 · One manual or two? 🍐](225.md) — When can two sites share one manual after renaming the drawers?
+- [#226 · Two envelopes. No names. 🍐](226.md) — Can shuffled frequency lists identify the manual?
+- [#227 · The second envelope 🍐](227.md) — How much stock is enough when only one envelope arrives?
+- [#228 · The price of one bit 🍐](228.md) — Do the two highest values on a stack of slips fix its scale?
+- [#230 · Two at the till 🍐](230.md) — Can two yes answers reveal the entire order?
+- [#231 · Five faces at 42 🍐](231.md) — Which three line items reveal the whole order?
+- [#232 · Before the trip 🍐](232.md) — Can a check made after delivery detect what changed on the way?
+- [#233 · The callback 🍐](233.md) — Is it cheaper to choose the questions after seeing the delivery?
+- [#237 · Which reader ran? 🍐](237.md) — Can an edit receipt tell you which program ran?
+- [#239 · One bend 🍐](239.md) — How many gaps can a seam reach with one bend?
+- [#241 · Room to spare 🍐](241.md) — How much clearance can every contact have at once?
+- [#244 · The bend’s trace 🍐](244.md) — What shape does the bend draw as both arms rotate?
+- [#256 · The sixth point 🍐](256.md) — Can six tiny boxes always hide six points that miss every conic?
+- [#264 · The third observer 🍐](264.md) — Can three observers succeed only as a group?
+- [#267 · Which quartet? 🍐](267.md) — How much does the pooled record forget about its senders?
+- [#268 · Ask the petals 🍐](268.md) — How many local yes-or-no replies identify the quartet?
+- [#271 · One spoke, two steps 🍐](271.md) — When does a rounded sunflower angle first repeat?
+- [#274 · The two middle paths 🍐](274.md) — How many histories reach the same packet?
+- [#275 · Leave a gap 🍐](275.md) — What if the step is visible only on an occupied shell?
+- [#276 · Twelve and twelve 🍐](276.md) — Can the point count distinguish every surviving pair?
+- [#278 · The echo beyond the dial 🍐](278.md) — Can a fixed finite display and the whole normalized shell work forever?
+
+<a id="depth-4"></a>
 
 ## ★★★★ Advanced
 
@@ -233,6 +274,40 @@ Coordinate several abstractions or track which choices have to work together.
 - [#207 · The missing factors 🍐](207.md) — Why did the count change?
 - [#208 · The order is gone 🍐](208.md) — Which histories remain?
 - [#211 · The book too big to print 🍐](211.md) — Can we inspect a single rule without writing them all?
+- [#216 · Show me the rows 🍐](216.md) — Can 135 rows support a surprise that first appears at 17 removals?
+- [#223 · Read the total first 🍐](223.md) — Can the reader stop as soon as the total is clear?
+- [#234 · The cost of a quiet call 🍐](234.md) — Do unequal error rates always double the cost of privacy?
+- [#235 · Two extra questions 🍐](235.md) — Can two extra questions hide the sender when one pair is twice as likely?
+- [#236 · Nine places 🍐](236.md) — How many placements achieve both minimum bills?
+- [#240 · The gentlest turn 🍐](240.md) — What is the gentlest turn through seven rounded gaps?
+- [#242 · Five corners 🍐](242.md) — Does the safest bend need all of that extra turn?
+- [#243 · Two midpoints 🍐](243.md) — Do the winning seven gaps change as the margin grows?
+- [#245 · The twelfth place 🍐](245.md) — Can five rounded points force a hyperbola?
+- [#246 · When to look 🍐](246.md) — Can a different schedule save the twelfth decimal place?
+- [#247 · The borrowed digit 🍐](247.md) — Does a finer print always preserve the previous verdict?
+- [#248 · Two clocks, one ellipse 🍐](248.md) — What if we combine thirteen readings with seventeen more?
+- [#249 · The four holdouts 🍐](249.md) — Does excluding the first ellipse settle the shape?
+- [#250 · The first slip 🍐](250.md) — Can one early observation overturn the conclusion?
+- [#251 · One corner 🍐](251.md) — Can seven places succeed when eleven fail?
+- [#252 · Every square 🍐](252.md) — Can any timing force the answer with just six places?
+- [#253 · The same point 🍐](253.md) — Can the same point survive every rounding setting?
+- [#254 · One motion 🍐](254.md) — Can the wrong curve keep up for the entire trip?
+- [#255 · Five or more 🍐](255.md) — How many observations are enough to force the curve type?
+- [#257 · The price of time 🍐](257.md) — Can a clock make a single decimal place enough?
+- [#258 · Which eight? 🍐](258.md) — Which eight exact values determine the motion?
+- [#259 · The clock has a face 🍐](259.md) — How accurately must the clock mark the changes?
+- [#260 · Seven changes 🍐](260.md) — Can we spend fewer timestamps without buying a better clock?
+- [#261 · All four 🍐](261.md) — Which changes are indispensable at each precision?
+- [#262 · One faded change 🍐](262.md) — How much evidence survives any one blank?
+- [#263 · Fifty-two survivors 🍐](263.md) — How many of the 462 designs survive any one erasure?
+- [#265 · Every voice 🍐](265.md) — Are eight distinct x readings enough for four indispensable observers?
+- [#266 · Count the petals 🍐](266.md) — How many smallest teams need every member?
+- [#269 · Calling order 🍐](269.md) — Can we still use four replies if we choose the speakers first?
+- [#270 · Sealed questions 🍐](270.md) — What does it cost to choose every question in advance?
+- [#272 · The borrowed spoke 🍐](272.md) — Does a finer dial always keep an earlier promise?
+- [#277 · The two invisible radii 🍐](277.md) — Can every direction match while the two radii differ?
+
+<a id="depth-5"></a>
 
 ## ★★★★★ Research frontier
 

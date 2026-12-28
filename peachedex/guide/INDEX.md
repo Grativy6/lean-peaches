@@ -215,3 +215,68 @@
 - [#211 · The book too big to print 🍐](211.md) · ★★★★ · Order of review
 - [#212 · Same score, different orders 🍐](212.md) · ★★★ · Order of review
 - [#213 · One line twice 🍐](213.md) · ★★★ · Order of review
+- [#214 · One rule short 🍐](214.md) · ★★★ · Order of review
+- [#215 · Last line out 🍐](215.md) · ★★★ · Order of review
+- [#216 · Show me the rows 🍐](216.md) · ★★★★ · Repairing a record
+- [#217 · Locked copies 🍐](217.md) · ★★★ · Repairing a record
+- [#218 · All but six 🍐](218.md) · ★★★ · Repairing a record
+- [#219 · One more copy 🍐](219.md) · ★★★ · Repairing a record
+- [#220 · The Missing Dust 🍐](220.md) · ★★★ · Anonymous reports
+- [#221 · Two more reviewers 🍐](221.md) · ★★★ · Anonymous reports
+- [#222 · The ledger number 🍐](222.md) · ★★★ · Anonymous reports
+- [#223 · Read the total first 🍐](223.md) · ★★★★ · Anonymous reports
+- [#224 · One bit past the stop 🍐](224.md) · ★★★ · Anonymous reports
+- [#225 · One manual or two? 🍐](225.md) · ★★★ · Hidden layouts
+- [#226 · Two envelopes. No names. 🍐](226.md) · ★★★ · Hidden layouts
+- [#227 · The second envelope 🍐](227.md) · ★★★ · Hidden layouts
+- [#228 · The price of one bit 🍐](228.md) · ★★★ · Hidden layouts
+- [#229 · The callback invoice 🍐](229.md) · ★★ · The callback
+- [#230 · Two at the till 🍐](230.md) · ★★★ · The callback
+- [#231 · Five faces at 42 🍐](231.md) · ★★★ · The callback
+- [#232 · Before the trip 🍐](232.md) · ★★★ · The callback
+- [#233 · The callback 🍐](233.md) · ★★★ · The callback
+- [#234 · The cost of a quiet call 🍐](234.md) · ★★★★ · The callback
+- [#235 · Two extra questions 🍐](235.md) · ★★★★ · The callback
+- [#236 · Nine places 🍐](236.md) · ★★★★ · The callback
+- [#237 · Which reader ran? 🍐](237.md) · ★★★ · The callback
+- [#238 · The fifth gap 🍐](238.md) · ★★ · The sunflower seam
+- [#239 · One bend 🍐](239.md) · ★★★ · The sunflower seam
+- [#240 · The gentlest turn 🍐](240.md) · ★★★★ · The sunflower seam
+- [#241 · Room to spare 🍐](241.md) · ★★★ · The sunflower seam
+- [#242 · Five corners 🍐](242.md) · ★★★★ · The sunflower seam
+- [#243 · Two midpoints 🍐](243.md) · ★★★★ · The sunflower seam
+- [#244 · The bend’s trace 🍐](244.md) · ★★★ · The sunflower seam
+- [#245 · The twelfth place 🍐](245.md) · ★★★★ · Reading a moving curve
+- [#246 · When to look 🍐](246.md) · ★★★★ · Reading a moving curve
+- [#247 · The borrowed digit 🍐](247.md) · ★★★★ · Reading a moving curve
+- [#248 · Two clocks, one ellipse 🍐](248.md) · ★★★★ · Reading a moving curve
+- [#249 · The four holdouts 🍐](249.md) · ★★★★ · Reading a moving curve
+- [#250 · The first slip 🍐](250.md) · ★★★★ · Reading a moving curve
+- [#251 · One corner 🍐](251.md) · ★★★★ · Reading a moving curve
+- [#252 · Every square 🍐](252.md) · ★★★★ · Reading a moving curve
+- [#253 · The same point 🍐](253.md) · ★★★★ · Reading a moving curve
+- [#254 · One motion 🍐](254.md) · ★★★★ · Reading a moving curve
+- [#255 · Five or more 🍐](255.md) · ★★★★ · Reading a moving curve
+- [#256 · The sixth point 🍐](256.md) · ★★★ · Reading a moving curve
+- [#257 · The price of time 🍐](257.md) · ★★★★ · The sunflower clock
+- [#258 · Which eight? 🍐](258.md) · ★★★★ · The sunflower clock
+- [#259 · The clock has a face 🍐](259.md) · ★★★★ · The sunflower clock
+- [#260 · Seven changes 🍐](260.md) · ★★★★ · The sunflower clock
+- [#261 · All four 🍐](261.md) · ★★★★ · The sunflower clock
+- [#262 · One faded change 🍐](262.md) · ★★★★ · The sunflower clock
+- [#263 · Fifty-two survivors 🍐](263.md) · ★★★★ · Sunflower observers
+- [#264 · The third observer 🍐](264.md) · ★★★ · Sunflower observers
+- [#265 · Every voice 🍐](265.md) · ★★★★ · Sunflower observers
+- [#266 · Count the petals 🍐](266.md) · ★★★★ · Sunflower observers
+- [#267 · Which quartet? 🍐](267.md) · ★★★ · Sunflower observers
+- [#268 · Ask the petals 🍐](268.md) · ★★★ · Sunflower observers
+- [#269 · Calling order 🍐](269.md) · ★★★★ · Sunflower observers
+- [#270 · Sealed questions 🍐](270.md) · ★★★★ · Sunflower observers
+- [#271 · One spoke, two steps 🍐](271.md) · ★★★ · The golden dial
+- [#272 · The borrowed spoke 🍐](272.md) · ★★★★ · The golden dial
+- [#273 · The empty seventeen 🍐](273.md) · ★★ · Sixfold shells
+- [#274 · The two middle paths 🍐](274.md) · ★★★ · Sixfold shells
+- [#275 · Leave a gap 🍐](275.md) · ★★★ · Sunflowers and shells
+- [#276 · Twelve and twelve 🍐](276.md) · ★★★ · Sunflowers and shells
+- [#277 · The two invisible radii 🍐](277.md) · ★★★★ · Sunflowers and shells
+- [#278 · The echo beyond the dial 🍐](278.md) · ★★★ · Sunflowers and shells
