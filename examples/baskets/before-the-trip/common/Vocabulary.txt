@@ -1,0 +1,95 @@
+[Lean]
+import FiveFaces
+
+/-! A check sent from the source versus a check inferred from damaged replies. -/
+namespace BeforeTheTrip
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces
+
+abbrev Bits := List Bool
+abbrev Batch := List Bits
+abbrev Codes := Nat → Bits
+abbrev Judge := Bits → Nat
+abbrev Remap := Bits → Bits
+abbrev Lamp := Nat → Bool
+def allWords (p : Bits → Prop) := ∀ x, p x
+def allCodes (p : Codes → Prop) := ∀ c, p c
+def allJudges (p : Judge → Prop) := ∀ f, p f
+def someJudge (p : Judge → Prop) := ∃ f, p f
+def allRemaps (p : Remap → Prop) := ∀ f, p f
+def allLamps (p : Lamp → Prop) := ∀ f, p f
+def addBit (b : Bool) (x : Bits) := b::x
+def width (x : Bits) := x.length
+def cards (v : Batch) := v.length
+def memberB (z : Bits) (v : Batch) := z ∈ v
+def onceB (v : Batch) := v.Nodup
+def presentB (v : Batch) (p : Bits → Bool) := v.filter p
+def collectB (r : Row) (f : Nat → Batch) := r.flatMap f
+def readQ (r : Row) (f : Nat → Bool) := r.map f
+def findId (r : Row) (p : Nat → Bool) := ((r.find? p).map Nat.succ).getD 0
+def timesN (x y : Nat) := x*y
+def tailAt : Nat → Bits → Bits
+  | _, [] => []
+  | 0, _::x => x
+  | k+1, b::x => b::tailAt k x
+def atB (x : Bits) (j : Nat) := x[j]?.getD false
+def mismatch : Bits → Bits → Nat
+  | b::x,c::y => (if b=c then 0 else 1) + mismatch x y
+  | _,_ => 0
+def surround : Bits → Nat → Batch
+  | x,0 => [x]
+  | [],_+1 => []
+  | b::x,k+1 => (surround x (k+1)).map (List.cons b) ++
+                  (surround x k).map (List.cons (!b))
+def binom : Nat → Nat → Nat
+  | _,0 => 1
+  | 0,_+1 => 0
+  | n+1,k+1 => binom n (k+1) + binom n k
+def bookA : Bits := [false,false,true,true,true,true,false]
+def bookD : Bits := [false,true,true,false,true,false,false]
+def found : Bits := [false,true,true,false,true,true,false]
+def twentyOne : Nat := 21
+def twentyFour : Nat := 24
+def fiftySix : Nat := 56
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces.
+
+Definition Bits := list bool.
+Definition Batch := list Bits.
+Definition Codes := nat -> Bits.
+Definition Judge := Bits -> nat.
+Definition Remap := Bits -> Bits.
+Definition Lamp := nat -> bool.
+Definition allWords (p:Bits->Prop) := forall x, p x.
+Definition allCodes (p:Codes->Prop) := forall c, p c.
+Definition allJudges (p:Judge->Prop) := forall f, p f.
+Definition someJudge (p:Judge->Prop) := exists f, p f.
+Definition allRemaps (p:Remap->Prop) := forall f, p f.
+Definition allLamps (p:Lamp->Prop) := forall f, p f.
+Definition addBit (b:bool) (x:Bits) := b::x.
+Definition width (x:Bits) := length x.
+Definition cards (v:Batch) := length v.
+Definition memberB (z:Bits) (v:Batch) := In z v.
+Definition onceB (v:Batch) := NoDup v.
+Definition presentB (v:Batch) (p:Bits->bool) := filter p v.
+Definition collectB (r:Row) (f:nat->Batch) := flat_map f r.
+Definition readQ (r:Row) (f:nat->bool) := map f r.
+Definition findId (r:Row) (p:nat->bool) := match find p r with Some i=>S i | None=>0 end.
+Definition timesN (x y:nat) := x*y.
+Fixpoint tailAt (k:nat) (s:Bits) : Bits :=
+  match s,k with [],_=>[] | _::x,0=>x | b::x,S j=>b::tailAt j x end.
+Definition atB (x:Bits) (j:nat) := nth j x false.
+Fixpoint mismatch (s t:Bits) : nat :=
+  match s,t with b::x,c::y=>(if Bool.eqb b c then 0 else 1) + mismatch x y | _,_=>0 end.
+Fixpoint surround (s:Bits) (n:nat) {struct s} : Batch :=
+  match n,s with 0,_=>[s] | S _,[]=>[] | S k,b::x=>
+    map (cons b) (surround x (S k)) ++ map (cons (negb b)) (surround x k) end.
+Fixpoint binom (m n:nat) {struct m} : nat :=
+  match n,m with 0,_=>1 | S _,0=>0 | S k,S j=>binom j (S k)+binom j k end.
+Definition bookA : Bits := [false;false;true;true;true;true;false].
+Definition bookD : Bits := [false;true;true;false;true;false;false].
+Definition found : Bits := [false;true;true;false;true;true;false].
+Definition twentyOne : nat := 21.
+Definition twentyFour : nat := 24.
+Definition fiftySix : nat := 56.

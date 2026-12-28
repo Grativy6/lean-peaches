@@ -1,0 +1,31 @@
+@@ Together : Nat → (Nat → Nat → Bool) → Prop
+fun n a => someN (fun k => allN (fun i => implies (leN i n) (eqB (a k i) yesB)))
+@@ Keeps : Nat → (Nat → Nat → Bool) → Prop
+fun n a => allN (fun i => implies (leN i n)
+  (someN (fun base => allN (fun k => implies (leN base k) (eqB (a k i) yesB)))))
+@@ SharedLaw : Prop
+allN (fun n => allMap (fun h => allTable (fun a => implies (upwards h)
+  (iffP (Forces n h a) (Together n a)))))
+@@ LaterLaw : Prop
+allN (fun n => allTable (fun a => implies (Keeps n a)
+  (someN (fun base => allN (fun k => implies (leN base k)
+    (allN (fun i => implies (leN i n) (eqB (a k i) yesB))))))))
+@@ RotationLaw : Prop
+allN (fun n => allN (fun j => implies (leN j n) (allN (fun start =>
+  someN (fun k => both (leN start k) (allN (fun i => implies (leN i n)
+    (implies (neN i j) (eqB (omitOne n k i) yesB)))))))))
+@@ FailureLaw : Prop
+allN (fun n => allMap (fun h => negP (Forces n h (omitOne n))))
+@@ SpacingLaw : Prop
+allN (fun n => allN (fun s => allSet (fun E => allMap (fun w =>
+  implies (onCurve n s E) (implies (spaced n s w)
+    (negP (allN (fun i => implies (leN i n) (E (w i))))))))))
+@@ OriginalLaw : Prop
+onSamples (fun sample => allN (fun b => allN (fun i =>
+  implies (leN b 1) (implies (leN 4 i) (someN (fun base => allN (fun m =>
+    implies (leN base m) (negP (sample b i m)))))))))
+@@ EscapeLaw : Prop
+onSamples (fun sample => allN (fun bound => someN (fun base =>
+  allN (fun m => implies (leN base m) (allN (fun b => implies (leN b 1)
+    (allN (fun i => implies (leN 4 i)
+      (implies (sample b i m) (ltN bound i))))))))))

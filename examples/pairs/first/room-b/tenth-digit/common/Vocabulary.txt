@@ -1,0 +1,76 @@
+[Lean]
+import ShortSeed
+import AnyPrecision
+open Tenth Stripes.Seven Stripes.Slide Stripes.Center
+open Window.Roots (places)
+noncomputable section
+
+namespace Savings
+
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def minusN (a b : Nat) := a-b
+def timesN (a b : Nat) := a*b
+abbrev Num := Nat
+def allU (f : Num → Prop) := ∀ u, f u
+def someU (f : Num → Prop) := ∃ u, f u
+def pos (u : Num) := 0 < u
+def oddU (u : Num) := Odd u
+def offset (n : Nat) (u : Num) := 0 < u ∧ Odd u ∧ 15*u < 2^n
+def modulus (h : Nat) (M : Num) := 2^h*M
+def same (d : Nat) (j : Num) := j ≡ 54351 [MOD 2^d]
+def inRange (j : Num) := j ≤ 46111
+def rival : Num := 6735
+def unpaid (n : Nat) (u : Num) (d : Nat) := ¬ (2^n:ℤ)^2*2^d ∣ charge (2^n) u
+def stop := cutoff
+def rejects (m : Nat) (u : Num) (j r : Nat) :=
+  ¬High (shortMoment (input m u) (7+jump m u) j) (↑r)
+def half (m t : Nat) := t ≤ 2^(m-1)
+def lossAt (m t : Nat) := (places (row 1 m t)).card ≠ row 1 m t
+def clue (m t i : Nat) := ∃ a z u d, Stripes.SquareTest.Trace m 2 1 t a i z u ∧
+  4 ≤ d ∧ Stripes.Frequency.Seed (row 1 m t) a d
+def onInputs (P : (Nat → Nat → Prop) → (Nat → Nat → Nat → Prop) → Prop) := P lossAt clue
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia.
+Require Import DialTable QuotientTen AnyPrecision ShortSeven.
+Open Scope nat_scope.
+
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition minusN (a b : nat) := a-b.
+Definition timesN (a b : nat) := a*b.
+Definition Num := Z.
+Definition allU (f:Num->Prop) := forall u, f u.
+Definition someU (f:Num->Prop) := exists u, f u.
+Definition pos (u:Num) := (0<u)%Z.
+Definition oddU := Z.Odd.
+Definition offset n u := (0<u /\ Z.Odd u /\ 15*u<scale n)%Z.
+Definition modulus h M := (scale h*M)%Z.
+Definition same d (j:Num) := (j mod scale d=54351 mod scale d)%Z.
+Definition inRange j := (j<=46111)%Z.
+Definition rival : Num := 6735%Z.
+Definition unpaid n u d := forall t, ~ (scale n^2 * scale d | cost (scale n) u t)%Z.
+Definition half m t := (Z.of_nat t<=scale (m-1))%Z.
+Definition localInputs (loss:nat->nat->Prop) (clue:nat->nat->nat->Prop) :=
+  forall m t, 28<=m -> half m t ->
+  (loss m t -> exists i, 4<=i /\ clue m t i) /\
+  (clue m t 7 -> exists u S debt, offset (m-2) u /\ packet m u S debt /\
+     (scale (debt+(3*m+6)) | S (stop m))%Z).
+Definition onInputs (P:(nat->nat->Prop)->(nat->nat->nat->Prop)->Prop) :=
+  forall loss clue, localInputs loss clue -> P loss clue.

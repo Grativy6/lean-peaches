@@ -1,0 +1,127 @@
+@@ Meets
+fun n m d s => allN (fun i => implies (ltN i n)
+   (someN (fun j => both (ltN j m) (both (eqB (d i j) lit) (eqB (s j) lit)))))
+@@ Minimal
+fun n m d s => both (Meets n m d s)
+   (eachMark (fun u => implies (Meets n m d u) (implies (EveryQuote.Sub m u s) (EqualOn m u s))))
+@@ Names
+fun n w j => anyIndex n (fun i => sameN (w i) j)
+@@ Narrow
+fun d s i j => andB (d i j) (s j)
+@@ Produces
+fun n m d s w => both (Choices n m d w) (EqualOn m (Names n w) s)
+@@ Replica
+fun n m d s q =>
+  both (allN (fun z => implies (ltN z q)
+    (someMap (fun w => both (Produces n m d s w)
+      (eqN (Serial n m (Narrow d s) w) z)))))
+   (allMap (fun w => implies (Produces n m d s w)
+     (both (ltN (Serial n m (Narrow d s) w) q)
+       (allMap (fun v => implies (Produces n m d s v)
+         (iffP (eqN (Serial n m (Narrow d s) w) (Serial n m (Narrow d s) v))
+           (allN (fun i => implies (ltN i n) (eqN (w i) (v i))))))))))
+@@ NamesAt
+fun n m d z s => someMap (fun w =>
+   both (Produces n m d s w) (eqN (Serial n m d w) z))
+@@ ProductExact
+fun n m d => allN (fun q => iffP (Lists m q (Minimal n m d)) (leN (Volume n m d) q))
+@@ Saves
+fun n m d => someN (fun q => both (ltN q (Volume n m d)) (Lists m q (Minimal n m d)))
+@@ Fork
+fun n m d i j x y => both (ltN i n) (both (ltN j n) (both (neN i j)
+   (both (ltN x m) (both (ltN y m) (both (neN x y)
+     (both (eqB (d i x) lit) (both (eqB (d j x) lit) (eqB (d i y) lit))))))))
+@@ Crossing
+fun n m d => someN (fun i => someN (fun j =>
+   someN (fun x => someN (fun y => Fork n m d i j x y))))
+@@ SetAt
+fun w i x j => choose (sameN i j) x (w j)
+@@ Redundant
+fun n m d w v => both (Choices n m d w) (both (Choices n m d v)
+   (both (neN (Serial n m d w) (Serial n m d v))
+      (EveryQuote.Sub m (Names n v) (Names n w))))
+@@ Clean
+fun n m d => allN (fun i => allN (fun j =>
+    implies (ltN i n) (implies (ltN j n)
+      (implies (EveryQuote.Sub m (d i) (d j)) (eqN i j)))))
+@@ NoSharing
+fun n m d => allN (fun i => allN (fun j => allN (fun x =>
+   implies (ltN i n) (implies (ltN j n) (implies (ltN x m)
+    (implies (eqB (d i x) lit) (implies (eqB (d j x) lit) (eqN i j))))))))
+@@ AsQuote
+fun s j => andB (notB (sameN j zero)) (s (minus j one))
+@@ NoCandidate
+fun n m d => someN (fun i => both (ltN i n)
+   (allN (fun j => implies (ltN j m) (eqB (d i j) off))))
+@@ NameLaw
+allN (fun n => allMap (fun w => allN (fun x =>
+  iffP (eqB (Names n w x) lit)
+    (someN (fun i => both (ltN i n) (eqN (w i) x))))))
+@@ DeleteLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  iffP (Minimal n m d s)
+   (both (Meets n m d s) (allN (fun j => implies (ltN j m)
+     (implies (eqB (s j) lit) (deny (Meets n m d (Erase s j)))))))))))
+@@ CoverLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  iffP (Meets n m d s) (someMap (fun w => Choices n m (Narrow d s) w))))))
+@@ EmptyLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  iffP (eqN (Volume n m d) zero) (NoCandidate n m d))))
+@@ UnionLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w =>
+  implies (Choices n m d w) (Meets n m d (Names n w))))))
+@@ FibreLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s => allMap (fun w =>
+  implies (Minimal n m d s)
+    (iffP (Produces n m d s w) (Choices n m (Narrow d s) w)))))))
+@@ MultiplicityLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  implies (Minimal n m d s) (Replica n m d s (Volume n m (Narrow d s)))))))
+@@ RangeLaw
+allN (fun n => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  implies (Minimal n m d s)
+    (someN (fun z => both (ltN z (Volume n m d)) (NamesAt n m d z s)))))))
+@@ BoundLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  Lists m (Volume n m d) (Minimal n m d))))
+@@ BuildLaw
+allN (fun n => allN (fun m => allMenu (fun d => allN (fun i => allN (fun j => allN (fun x => allN (fun y => allMap (fun w =>
+  implies (Fork n m d i j x y) (implies (Choices n m d w)
+   (Redundant n m d (SetAt (SetAt w j x) i y) (SetAt (SetAt w j x) i x)))))))))))
+@@ ReadLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w => allMap (fun v =>
+  implies (Redundant n m d w v) (Crossing n m d))))))
+@@ DetectLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  iffP (someMap (fun w => someMap (fun v => Redundant n m d w v)))
+    (both (ltN zero (Volume n m d)) (Crossing n m d)))))
+@@ TwoLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w => allMap (fun v =>
+  implies (Redundant n m d w v)
+    (either (EqualOn m (Names n v) (Names n w)) (deny (Minimal n m d (Names n w)))))))))
+@@ ShortLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w => allMap (fun v =>
+  implies (Redundant n m d w v)
+    (Lists m (minus (Volume n m d) one) (Minimal n m d)))))))
+@@ IndexLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  implies (deny (Crossing n m d))
+    (Indexed m (Volume n m d) (Minimal n m d) (NamesAt n m d)))))
+@@ ExactLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  iffP (ProductExact n m d) (either (NoCandidate n m d) (deny (Crossing n m d))))))
+@@ SaveLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  iffP (Saves n m d) (someMap (fun w => someMap (fun v => Redundant n m d w v))))))
+@@ ReducedLaw
+allN (fun n => allN (fun m => allMenu (fun d =>
+  implies (Clean n m d) (iffP (ProductExact n m d) (NoSharing n m d)))))
+@@ ReviewLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  iffP (Required t k (successor m) (Bill d) FirstOnly zero (AsQuote s))
+    (Meets (Ways t k) m (Rivals t k d) s))))))
+@@ MinimalLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  iffP (PrimeGroup t k (successor m) (Bill d) FirstOnly zero (AsQuote s))
+    (Minimal (Ways t k) m (Rivals t k d) s))))))

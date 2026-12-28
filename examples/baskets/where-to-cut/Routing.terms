@@ -1,0 +1,24 @@
+@@ Stretch
+fun m a b => minusC (plusC m one) (plusC a b)
+@@ Extra
+fun m a b => leastC (minusC b a) (Stretch m a b)
+@@ BothSlots
+fun m a b => plusC (Spaces m a b) (Extra m a b)
+@@ RouteLaw
+allProblems (fun _ P Q a b => allN (fun m => allMap (fun tag =>
+  iffP (paired P Q m tag) (both (MustSplit m a b tag) (MustSplit m b a tag)))))
+@@ EitherLaw
+allProblems (fun _ P Q a b => implies (leN a b)
+  (allN (fun m => paired P Q m (route m a b))))
+@@ SizeLaw
+allProblems (fun _ P Q a b => implies (leN a b)
+  (allN (fun m => allN (fun n =>
+     iffP (canPair P Q m n) (leN (BothSlots m a b) n)))))
+@@ WireLaw
+allProblems (fun _ P Q a b => implies (leN a b)
+  (allN (fun m => allN (fun k =>
+    iffP (canPair P Q m (power k)) (leN (BothSlots m a b) (power k))))))
+@@ BlindLaw
+both (possible plate welded five two)
+  (both (possible welded plate five two)
+    (both (deny (canPair welded plate five two)) (canPair welded plate five three)))

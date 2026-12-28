@@ -1,0 +1,165 @@
+@@ Venue
+fun k d => Together k d AllOn
+@@ Shared
+fun k d x => allN (fun i => implies (ltN i k) (eqB (d i x) lit))
+@@ Hole
+fun k d i x => both (ltN i k) (both (eqB (Venue k d x) lit) (eqB (d i x) off))
+@@ Cross
+fun k d x y => someN (fun i => someN (fun j => both (neN i j)
+    (both (Hole k d i x) (Hole k d j y))))
+@@ RowToken
+fun k m d x y => both (ltN x m) (both (ltN y m)
+   (either (both (eqN x y) (Shared k d x)) (Cross k d x y)))
+@@ PairMask
+fun x y z => orB (sameN z x) (sameN z y)
+@@ Slice
+fun k d s x => andB (Venue k d x) (s x)
+@@ ExactRow
+fun k m d s x y => EqualOn m (Slice k d s) (PairMask x y)
+@@ Contains
+fun k m d s => someN (fun x => someN (fun y =>
+   both (RowToken k m d x y) (both (eqB (s x) lit) (eqB (s y) lit))))
+@@ Under
+fun k m d u => someN (fun i => both (ltN i k) (EveryQuote.Sub m (d i) u))
+@@ Basis
+fun n m h q b => eachMark (fun u => iffP (Meets n m h u) (Under q m b u))
+@@ Narrowed
+fun n m h k d => eachMark (fun u => implies (EveryQuote.Sub m u (Venue k d))
+   (iffP (Meets n m h u) (Under k m d u)))
+@@ FullBatch
+fun k m d => both (Irredundant k m d) (First k m d AllOn)
+@@ CoversAll
+fun n m h k d => allN (fun x => allN (fun y => implies (RowToken k m d x y)
+    (someN (fun z => both (ltN z n) (ExactRow k m d (h z) x y)))))
+@@ NoStrays
+fun n m h k d => allN (fun z => implies (ltN z n) (Contains k m d (h z)))
+@@ Selects
+fun k q t w => both (Fits k q w) (both (Separate k w)
+  (both (allN (fun i => implies (ltN i k) (eqB (t (w i)) lit)))
+    (allN (fun j => implies (ltN j q) (implies (eqB (t j) lit)
+      (someN (fun i => both (ltN i k) (eqN (w i) j))))))))
+@@ Selected
+fun b w i => b (w i)
+@@ PairCount
+fun k => sumN k (fun i => i)
+@@ SerialPair
+fun i j => addN (PairCount j) i
+@@ Ranked
+fun k z i j => both (ltN i j) (both (ltN j k) (eqN z (SerialPair i j)))
+@@ OmitSelf
+fun k i x => andB (lower x k) (AllExcept i x)
+@@ Realizable
+fun n m k => someMenu (fun h => someMenu (fun d => both (FullBatch k m d)
+   (Narrowed n m h k d)))
+@@ ListsAll
+fun n m h q b => both (allN (fun i => implies (ltN i q) (Minimal n m h (b i))))
+  (eachMark (fun u => implies (Minimal n m h u)
+     (someN (fun i => both (ltN i q) (EqualOn m (b i) u)))))
+@@ Roster
+fun k m d w => allN (fun i => implies (ltN i k)
+   (both (ltN (w i) m) (Hole k d i (w i))))
+@@ Printed
+fun k m d s w z => someN (fun i => someN (fun j => both (Ranked k z i j)
+   (ExactRow k m d s (w i) (w j))))
+@@ Register
+fun n m h k d w r => both (Fits (PairCount k) n r)
+    (both (allN (fun z => implies (ltN z (PairCount k)) (Printed k m d (h (r z)) w z)))
+     (allN (fun x => allN (fun y => implies (ltN x (PairCount k))
+       (implies (ltN y (PairCount k)) (implies
+        (EqualOn m (Slice k d (h (r x))) (Slice k d (h (r y)))) (eqN x y)))))))
+@@ Padded
+fun n k w r => both (allN (fun z => implies (ltN z n)
+   (both (ltN (w z) (r z)) (ltN (r z) k))))
+  (allN (fun z => implies (ltN z (PairCount k)) (Ranked k z (w z) (r z))))
+@@ PrintRows
+fun w r z => PairMask (w z) (r z)
+@@ Offices
+fun n m k => someMenu (fun h => someN (fun q => someMenu (fun b =>
+   someRead (fun t => someMap (fun w => both (ListsAll n m h q b)
+     (both (Irredundant q m b) (both (First q m b t) (Selects k q t w))))))))
+@@ VenueLaw
+allN (fun k => allMenu (fun d => allN (fun x =>
+  iffP (eqB (Venue k d x) lit) (someN (fun i => both (ltN i k) (eqB (d i x) lit))))))
+@@ BasisLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun q => allMenu (fun b =>
+  implies (Irredundant q m b) (iffP (Basis n m h q b) (ListsAll n m h q b)))))))
+@@ LinkLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun q => allMenu (fun b => allN (fun k => eachMark (fun t => allMap (fun w =>
+  implies (Basis n m h q b) (implies (Irredundant q m b) (implies (First q m b t)
+   (implies (Selects k q t w) (both (FullBatch k m (Selected b w))
+     (Narrowed n m h k (Selected b w))))))))))))))
+@@ DisjointLaw
+allN (fun k => allN (fun m => allMenu (fun d => allN (fun i => allN (fun j => allN (fun x =>
+  implies (FullBatch k m d) (implies (ltN x m) (implies (Hole k d i x)
+   (implies (Hole k d j x) (eqN i j))))))))))
+@@ HoleLaw
+allN (fun k => allN (fun m => allMenu (fun d => allN (fun i =>
+  implies (FullBatch k m d) (implies (ltN i k) (someN (fun x => both (ltN x m) (Hole k d i x))))))))
+@@ TokenLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun s =>
+  implies (FullBatch k m d)
+   (iffP (Contains k m d s) (Meets k m d s))))))
+@@ SupplyLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun k => allMenu (fun d =>
+  implies (FullBatch k m d) (implies (Narrowed n m h k d) (CoversAll n m h k d)))))))
+@@ RowsLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun k => allMenu (fun d =>
+  implies (FullBatch k m d)
+   (iffP (Narrowed n m h k d) (both (CoversAll n m h k d) (NoStrays n m h k d))))))))
+@@ CountLaw
+allN (fun k =>
+  eqN (times two (PairCount k)) (times k (minus k one)))
+@@ RangeLaw
+allN (fun k => allN (fun i => allN (fun j =>
+  implies (ltN i j) (implies (ltN j k) (ltN (SerialPair i j) (PairCount k))))))
+@@ DecodeLaw
+allN (fun k => allN (fun z =>
+  implies (ltN z (PairCount k)) (someN (fun i => someN (fun j => Ranked k z i j)))))
+@@ UniqueLaw
+allN (fun k => allN (fun z => allN (fun i => allN (fun j => allN (fun x => allN (fun y =>
+  implies (Ranked k z i j) (implies (Ranked k z x y) (both (eqN i x) (eqN j y)))))))))
+@@ RosterLaw
+allN (fun k => allN (fun m => allMenu (fun d =>
+  implies (FullBatch k m d) (someMap (fun w => Roster k m d w)))))
+@@ RegisterLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun k => allMenu (fun d => allMap (fun w =>
+  implies (FullBatch k m d) (implies (CoversAll n m h k d)
+    (implies (Roster k m d w) (someMap (fun r => Register n m h k d w r))))))))))
+@@ LowerLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun k => allMenu (fun d =>
+  implies (FullBatch k m d) (implies (CoversAll n m h k d) (leN (PairCount k) n)))))))
+@@ PadLaw
+allN (fun n => allN (fun k =>
+  implies (leN two k) (implies (leN (PairCount k) n) (someMap (fun w => someMap (fun r => Padded n k w r))))))
+@@ PrintLaw
+allN (fun n => allN (fun m => allN (fun k => allMap (fun w => allMap (fun r =>
+  implies (leN two k) (implies (leN k m) (implies (leN (PairCount k) n)
+   (implies (Padded n k w r) (Basis n m (PrintRows w r) k (OmitSelf k))))))))))
+@@ BuildLaw
+allN (fun n => allN (fun m => allN (fun k =>
+  implies (leN two k) (implies (leN k m) (implies (leN (PairCount k) n)
+    (both (FullBatch k m (OmitSelf k)) (someMenu (fun h => Basis n m h k (OmitSelf k)))))))))
+@@ BudgetLaw
+allN (fun n => allN (fun m => allN (fun k =>
+  iffP (Realizable n m k)
+   (both (leN two k) (both (leN k m) (leN (PairCount k) n))))))
+@@ SeventeenLaw
+both (eqN (PairCount seventeen) (times seventeen (times two four)))
+   (both (Realizable (PairCount seventeen) seventeen seventeen)
+    (allN (fun m => deny (Realizable (minus (PairCount seventeen) one) m seventeen))))
+@@ OfficesLaw
+allN (fun n => allN (fun m => allN (fun k =>
+  iffP (Offices n m k) (both (leN two k) (both (leN k m) (leN (PairCount k) n))))))
+@@ BoundaryLaw
+allN (fun n => allN (fun m =>
+  iffP (Offices n m seventeen) (both (leN seventeen m) (leN (times seventeen (times two four)) n))))
+@@ PickedLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun k => allMenu (fun d => allN (fun i =>
+  implies (FullBatch k m d) (implies (Narrowed n m h k d)
+   (implies (ltN i k) (Minimal n m h (d i))))))))))
+@@ ReturnLaw
+allN (fun n => allN (fun m => allMenu (fun h => allN (fun q => allMenu (fun b => allN (fun k => eachMark (fun t => allMap (fun w =>
+  implies (ListsAll n m h q b) (implies (Irredundant q m b) (implies (Selects k q t w)
+    (iffP (First q m b t)
+      (both (FullBatch k m (Selected b w))
+       (both (CoversAll n m h k (Selected b w)) (NoStrays n m h k (Selected b w)))))))))))))))

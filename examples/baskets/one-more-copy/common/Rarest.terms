@@ -1,0 +1,145 @@
+@@ AtType
+fun w x i => sameN (w i) (successor x)
+@@ Multiplicity
+fun n w x => size n (AtType w x)
+@@ Present
+fun k n w x => both (ltN x k) (ltN zero (Multiplicity n w x))
+@@ Exposed
+fun k n w l x => both (Present k n w x) (eqB (Skip n w l x) lit)
+@@ Secure
+fun w l x i => orB (l i) (AtType w x i)
+@@ AllowOpen
+fun w h x i => andB (notB (AtType w x i)) (orB h (Good w i))
+@@ Alarm
+fun h => choose h Seven two
+@@ Charge
+fun n w h x => addN (Multiplicity n w x) (choose h zero (Bad n w))
+@@ Limit
+fun n w h p => both (leN p n) (implies (eqB h lit) (ltN p (Bad n w)))
+@@ Route
+fun k n w h x p => both (Present k n w x)
+   (both (leN (Charge n w h x) p) (both (leN p (Missing k n w)) (Limit n w h p)))
+@@ Band
+fun k n w h p => someN (fun x => Route k n w h x p)
+@@ Within
+fun k n w h p a => someRead (fun l => someN (fun i => someN (fun j =>
+  both (Run k n w lit (Alarm h) l i j) (both (leN i p) (leN j a)))))
+@@ Mix
+fun k n w h p a => someRead (fun l => Run k n w lit (Alarm h) l p a)
+@@ PossibleKind
+fun k n w h x => Route k n w h x (Charge n w h x)
+@@ Lightest
+fun k n w x => both (Present k n w x)
+  (allN (fun y => implies (Present k n w y) (leN (Multiplicity n w x) (Multiplicity n w y))))
+@@ Qualifies
+fun k n w x => both (Present k n w x)
+   (both (ltN (Multiplicity n w x) (Bad n w))
+    (leN (addN (Multiplicity n w x) (Bad n w)) (Missing k n w)))
+@@ AllClear
+fun k n w => both (Stock k n w) (someN (fun x => Qualifies k n w x))
+@@ DoubleCopy
+fun i => choose (below i two) zero (choose (below i four) one five)
+@@ Ceiling
+fun k n w h => least (Missing k n w) (choose h (minus (Bad n w) one) n)
+@@ Spend
+fun k n w h p => least p (Ceiling k n w h)
+@@ CountLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x =>
+  iffP (Present k n w x) (both (ltN x k) (eqB (Skip n w AllSlots x) off))))))
+@@ ExposeLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  iffP (ltN (Missing k n w) (Gaps k n w l))
+    (someN (fun x => Exposed k n w l x))))))
+@@ SecureLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun x =>
+  implies (Exposed k n w l x)
+   (both (eqN (Free n l) (addN (Multiplicity n w x) (Free n (Secure w l x))))
+    (both (eqN (Gaps k n w l) (successor (Gaps k n w (Secure w l x))))
+     (eqB (Blocked n w l) (Blocked n w (Secure w l x))))))))))
+@@ SpaceLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun x =>
+  implies (Exposed k n w l x)
+   (leN (addN (Gaps k n w l) (Charge n w (Blocked n w l) x))
+     (successor (addN (Free n l) (Missing k n w)))))))))
+@@ SourceLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h => eachMark (fun l => allN (fun p => allN (fun a =>
+  implies (Run k n w lit (Alarm h) l p a)
+   (both (someN (fun x => Exposed k n w l x))
+    (both (leN (Missing k n w) (addN p a)) (Limit n w h p))))))))))
+@@ ChargeLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h => eachMark (fun l => allN (fun p => allN (fun a => allN (fun x =>
+  implies (Run k n w lit (Alarm h) l p a)
+   (implies (Exposed k n w l x)
+     (Route k n w h x (least p (Missing k n w))))))))))))
+@@ OpenLaw
+allN (fun n => allMap (fun w => allB (fun h => allN (fun x =>
+  eqN (Free n (AllowOpen w h x)) (Charge n w h x)))))
+@@ BuildLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h => allN (fun x => allN (fun p =>
+  implies (Route k n w h x p)
+   (someRead (fun l => both (Run k n w lit (Alarm h) l p (minus (Missing k n w) p))
+     (both (Exposed k n w l x) (eqN (Free n l) p))))))))))
+@@ BandLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h => allN (fun p => allN (fun a =>
+  iffP (both (Mix k n w h p a) (eqN (addN p a) (Missing k n w)))
+    (both (Band k n w h p) (eqN (addN p a) (Missing k n w)))))))))
+@@ WithinLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h => allN (fun p => allN (fun a =>
+  iffP (Within k n w h p a)
+    (someN (fun i => both (Band k n w h i) (both (leN i p) (leN (Missing k n w) (addN i a)))))))))))
+@@ ReachLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun h =>
+  iffP (Reach k n w lit (Alarm h)) (someN (fun x => PossibleKind k n w h x))))))
+@@ SevenLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (Reach k n w lit Seven)
+    (someN (fun x => both (Present k n w x)
+     (both (ltN (Multiplicity n w x) (Bad n w)) (leN (Multiplicity n w x) (Missing k n w))))))))
+@@ TwoLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (Reach k n w lit two)
+    (someN (fun x => both (Present k n w x)
+     (leN (addN (Multiplicity n w x) (Bad n w)) (Missing k n w)))))))
+@@ NineLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (Reach k n w lit Nine)
+   (both (ltN zero (Bad n w)) (both (ltN (Bad n w) (Missing k n w))
+      (leN (addN (addN k (Bad n w)) two) (addN n (Missing k n w))))))))
+@@ FullLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (EveryCode k n w lit) (AllClear k n w))))
+@@ RareLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x => allB (fun h => allN (fun p =>
+  implies (Lightest k n w x) (iffP (Band k n w h p) (Route k n w h x p))))))))
+@@ FloorLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x => allB (fun h =>
+  implies (Lightest k n w x) (implies (Reach k n w lit (Alarm h))
+   (both (Mix k n w h (Charge n w h x) (minus (Missing k n w) (Charge n w h x)))
+     (allN (fun p => allN (fun a => implies (Mix k n w h p a) (leN (Charge n w h x) p)))))))))))
+@@ RarestLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x =>
+  implies (Lightest k n w x)
+    (iffP (EveryCode k n w lit) (both (Stock k n w) (Qualifies k n w x)))))))
+@@ ExistLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (ltN (Missing k n w) k)
+   (someN (fun x => Lightest k n w x)))))
+@@ IntervalLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x => allB (fun h => allN (fun p =>
+  implies (Lightest k n w x)
+   (iffP (Band k n w h p)
+      (both (leN (Charge n w h x) p) (leN p (Ceiling k n w h))))))))))
+@@ BudgetLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun x => allB (fun h => allN (fun p => allN (fun a =>
+  implies (Lightest k n w x)
+   (iffP (Within k n w h p a)
+       (both (leN (Charge n w h x) (Spend k n w h p))
+             (leN (Missing k n w) (addN (Spend k n w h p) a)))))))))))
+@@ EmptyLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  implies (eqN (Missing k n w) k)
+   (allB (fun h => deny (Reach k n w lit (Alarm h)))))))
+@@ ExampleLaw
+both (EveryCode four five (OneWitness four) lit)
+    (both (EveryCode four five DoubleCopy off)
+      (both (deny (Reach four five DoubleCopy lit two)) (deny (Reach four five DoubleCopy lit Seven))))

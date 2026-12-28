@@ -1,0 +1,122 @@
+[Lean]
+import Finding
+
+namespace TwoTrails
+open Source17 TwoReadings
+def allG (p : Source17.Graph → Prop) := ∀ g,p g
+def allL (p : List Nat → Prop) := ∀ xs,p xs
+def allN (p : Nat → Prop) := ∀ i,p i
+def allB (p : Bool → Prop) := ∀ i,p i
+def allR (p : Result → Prop) := ∀ r,p r
+def allC (p : Trace17.Card → Prop) := ∀ c,p c
+def allT (p : Search17.Reader → Prop) := ∀ t,p t
+def someN (p : Nat → Prop) := ∃ i,p i
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def leN (i j : Nat) := i≤j
+def addN (i j : Nat) := i+j
+def eqB (a b : Bool) := a=b
+def eqR (a b : Result) := a=b
+def member (i : Nat) (xs : List Nat) := i∈xs
+def length (xs : List Nat) := xs.length
+def link (x : Nat) (l : List Nat) := x::l
+def empty : List Nat := []
+def basis := Trace17.vs
+def yesR := Result.yes
+def noR := Result.no
+def openR := Result.unresolved
+def agree := true
+def splitB := false
+def file := Trace17.graph
+def flag := Trace17.answer
+def outcome := Trace17.out
+def test := Trace17.Card.fresh
+def splitCase := Trace17.Card.dissent
+def ledger := Trace17.Card.copy
+def lost := Trace17.Card.missing
+def traceAt (c : Trace17.Card) (x : Nat) (l : List Nat) (ok : Bool) :=
+  Trace17.rowAt c x = ⟨l,ok⟩
+def sharedGap := Trace17.sharedGap
+def fork := Trace17.fork
+def cycle := Trace17.cycle
+def finiteAt := Source17.covers
+def viewed := Source17.seen
+def finish := Source17.done
+def reachable := Source17.reaches
+def resolved := Source17.closed
+def secondAt := Source17.solve
+def holds := Source17.tells
+def fixedBy := Source17.forces
+def joined := Source17.supplied
+def allRead := Source17.full
+def roster := Source17.roster
+def underBudget := Source17.budget
+def price := Source17.least
+def closeBy := Source17.short
+def base := Search17.base
+def change := Search17.diverted
+def leaves := Search17.leaves
+def solves := Search17.solves
+def queries (g : Graph) (t : Search17.Reader) := (Search17.trace g t).length
+def scan := Search17.scan
+[Rocq]
+From Stdlib Require Import Arith Bool List Lia.
+Require Import TwoEndorsements Source17 Footprints HeldRecords FewRecords.
+Require FourTrails Finding.
+Import ListNotations.
+Definition allG (p:graph->Prop) := forall g,p g.
+Definition allL (p:list nat->Prop) := forall xs,p xs.
+Definition allR (p:Result->Prop) := forall r,p r.
+Definition allC (p:FourTrails.card->Prop) := forall c,p c.
+Definition allT (p:Finding.reader->Prop) := forall t,p t.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition given (p q:Prop) := p -> q.
+Definition deny (p:Prop) := ~p.
+Definition leN (i j:nat) := i<=j.
+Definition addN := Nat.add.
+Definition eqB (a b:bool) := a=b.
+Definition eqR (a b:Result) := a=b.
+Definition member (i:nat) (xs:list nat) := In i xs.
+Definition length (xs:list nat) := List.length xs.
+Definition link (x:nat) (l:list nat) := x::l.
+Definition empty : list nat := [].
+Definition basis := FourTrails.vs.
+Definition yesR := accepted.
+Definition noR := refused.
+Definition openR := unknown.
+Definition agree := true.
+Definition splitB := false.
+Definition file := FourTrails.file.
+Definition flag := FourTrails.answer.
+Definition outcome := FourTrails.out.
+Definition test := FourTrails.newTest.
+Definition splitCase := FourTrails.dissent.
+Definition ledger := FourTrails.ledger.
+Definition lost := FourTrails.absent.
+Definition traceAt c x l ok := FourTrails.rowAt c x=(l,ok).
+Definition sharedGap := FourTrails.sharedGap.
+Definition fork := FourTrails.fork.
+Definition cycle := FourTrails.cycle.
+Definition finiteAt := Source17.covers.
+Definition viewed := Footprints.seen.
+Definition finish := Footprints.done.
+Definition reachable := Source17.reaches.
+Definition resolved := Source17.closed.
+Definition secondAt := Footprints.solve.
+Definition holds := Footprints.tells.
+Definition fixedBy := HeldRecords.forces.
+Definition joined := HeldRecords.supplied.
+Definition allRead := HeldRecords.full.
+Definition roster := FewRecords.roster.
+Definition underBudget := FewRecords.budget.
+Definition price := FewRecords.least.
+Definition closeBy := FewRecords.short.
+Definition base := Finding.base.
+Definition change := Finding.diverted.
+Definition leaves := Finding.leaves.
+Definition solves := Finding.solves.
+Definition queries g t := length (Finding.trace g t).
+Definition scan := Finding.scan.

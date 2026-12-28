@@ -1,0 +1,44 @@
+@@ LastAt : Nat → Nat → Prop
+fun k n => both (bell n k) (allN (fun j => implies (bell j k) (leN j n)))
+@@ After : Nat → Nat → Nat → Prop
+fun k n w => someN (fun j => both (leN (plusN n w) j) (bell j k))
+@@ RoundUp : Nat → Nat → Nat
+fun d h => quo (minusN (plusN h d) 1) d
+@@ Price : Nat → Nat → Nat → Nat
+fun n d h => plusN 2 (smaller (quo n d) (RoundUp d h))
+@@ Ticket : Nat → Nat → Nat → Nat → Nat
+fun n d h x => issue n x (smaller (quo (minusN n x) d) (RoundUp d h))
+@@ Answer : Nat → Nat → Nat → Nat → Nat → Prop
+fun n d r a w => both (ltN 0 a)
+  (leN w (plusN (timesN d (minusN a 1)) (remN (minusN (plusN n d) r) d)))
+@@ Fits : Nat → Nat → Nat → Nat → (Nat → Nat) → Prop
+fun k d h s g => both (allN (fun x => ltN (g x) s))
+  (allN (fun x => allN (fun y => implies (eqN (remN x d) (remN y d))
+    (implies (eqN (g x) (g y)) (allN (fun w => implies (leN w h)
+       (iffP (After k x w) (After k y w))))))))
+@@ Enough : Nat → Nat → Nat → Nat → Prop
+fun k d h s => someMap (fun g => Fits k d h s g)
+@@ LastLaw : Prop
+allN (fun k => iffP (someN (fun n => LastAt k n)) (leN 2 k))
+@@ EndsLaw : Prop
+both (LastAt 2 90) (LastAt 3 23)
+@@ ReadyLaw : Prop
+allN (fun k => allN (fun n => implies (LastAt k n)
+  (allN (fun x => allN (fun w => iffP (After k x w) (leN (plusN x w) n))))))
+@@ PriceLaw : Prop
+allN (fun k => allN (fun n => allN (fun d => allN (fun h => allN (fun s =>
+  implies (LastAt k n) (implies (ltN 0 d)
+    (iffP (Enough k d h s) (leN (Price n d h) s))))))))
+@@ TicketLaw : Prop
+allN (fun k => allN (fun n => allN (fun d => allN (fun h =>
+  implies (LastAt k n) (implies (ltN 0 d)
+    (both (Fits k d h (Price n d h) (Ticket n d h))
+      (allN (fun x => allN (fun w => implies (leN w h)
+         (iffP (Answer n d (remN x d) (Ticket n d h x) w) (After k x w)))))))))))
+@@ FullLaw : Prop
+allN (fun n => allN (fun d => allN (fun h => implies (ltN 0 d)
+  (iffP (eqN (Price n d h) (plusN 2 (quo n d)))
+     (either (eqN (quo n d) 0) (ltN (timesN (minusN (quo n d) 1) d) h))))))
+@@ EndlessLaw : Prop
+allN (fun k => allN (fun d => allN (fun h => allN (fun s =>
+  implies (leN k 1) (iffP (Enough k d h s) (ltN 0 s))))))

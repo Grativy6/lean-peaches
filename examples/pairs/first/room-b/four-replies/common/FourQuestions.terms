@@ -1,0 +1,16 @@
+@@ Close : ErrorFn → Prop
+fun u => leR (absR (atTarget u)) tolerance
+@@ FourLaw : Prop
+both (both (Close aReply) (negP (fits aReply)))
+ (both (both (Close bReply) (fits bReply))
+  (both (both (negP (Close cReply)) (fits cReply))
+        (both (negP (Close dReply)) (negP (fits dReply)))))
+@@ SplitLaw : Prop
+both (someE (fun u => both (fits u) (Close u)))
+     (someE (fun u => both (fits u) (negP (Close u))))
+@@ SignedLaw : Prop
+allR (fun y => iffP (someE (fun u => both (fits u) (equalR (atTarget u) y)))
+                   (both (leR low y) (leR y high)))
+@@ PriceLaw : Prop
+allR (fun d => iffP (allE (fun u => implies (fits u) (leR (absR (atTarget u)) d)))
+                   (leR high d))

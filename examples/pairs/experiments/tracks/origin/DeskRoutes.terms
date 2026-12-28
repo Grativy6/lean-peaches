@@ -1,0 +1,54 @@
+@@ CutLaw
+allType (fun V => allOf (graph V) (fun g =>
+  allOf V (fun s => allOf V (fun t =>
+    iffP (wall V g s t) (deny (ways V g s t))))))
+@@ ChainLaw
+allType (fun V => allOf (family V) (fun f =>
+  allOf (graph V) (fun lo => allOf (graph V) (fun hi =>
+    allOf V (fun s => allOf V (fun t =>
+      implies (bounds V f lo hi)
+        (iffP (someAnswer (fun a => allOf (graph V) (fun g =>
+                implies (f g) (iffP (isYes a) (ways V g s t)))))
+              (either (ways V lo s t) (wall V hi s t)))))))))
+@@ InsertLaw
+allType (fun V => allOf (graph V) (fun g =>
+  allOf V (fun p => allOf V (fun c =>
+    implies (clean V g)
+      (iffP (clean V (add V g p c)) (deny (ways V g c p)))))))
+@@ SelfLaw
+allType (fun V => allOf (graph V) (fun g =>
+  allOf V (fun i => deny (clean V (add V g i i)))))
+@@ WeakLaw
+allType (fun W => allType (fun V => allQuestion W V (fun q => allScope W (fun s =>
+  iffP (mixed W V q s)
+    (both (inSome W s (separates W V q))
+          (inSome W s (fun i => deny (deny (returns W V q i)))))))))
+@@ StableLaw
+allType (fun W => allType (fun V => allQuestion W V (fun q => allScope W (fun s =>
+  implies (allOf W (fun i => either (returns W V q i) (deny (returns W V q i))))
+    (iffP (mixed W V q s)
+      (both (inSome W s (separates W V q)) (inSome W s (returns W V q))))))))
+@@ MixedLaw
+allType (fun W => allType (fun V => allQuestion W V (fun q => allScope W (fun s =>
+  iffP (mixed W V q s)
+    (both (inSome W s (separates W V q)) (inSome W s (returns W V q)))))))
+@@ DneLaw
+iffP MixedLaw (allP (fun P => implies (deny (deny P)) P))
+@@ ReturnRail
+fun n w => ways Port (rail n w) entry (top n)
+@@ RailLaw
+allN (fun n => allSwitch (fun w =>
+  both (clean Port (rail n w)) (iffP (ReturnRail n w) (dark (track w n)))))
+@@ OtherLaw
+allSwitch (fun w => allN (fun j => allN (fun i =>
+  both (implies (neN i j) (eqB (toggle w j i) (w i)))
+       (eqB (toggle (toggle w j) j i) (w i)))))
+@@ FlipLaw
+allN (fun n => allSwitch (fun w => allN (fun j =>
+  implies (ltN j n)
+    (iffP (ReturnRail n (toggle w j)) (deny (ReturnRail n w))))))
+@@ LoopLaw
+allN (fun n => allSwitch (fun w => allN (fun j =>
+  implies (ltN j n)
+    (iffP (clean Port (add Port (rail n (toggle w j)) (top n) entry))
+          (deny (clean Port (add Port (rail n w) (top n) entry)))))))

@@ -1,0 +1,24 @@
+@@ Contains : Nat → (Nat → Bool) → Prop
+fun m D => allN (fun i => implies (eqB (ask m i) yesB) (eqB (D i) yesB))
+@@ EveryLaw : Prop
+allN (fun m => allMask (fun D => implies (leN 28 m)
+  (iffP (reads m D) (Contains m D))))
+@@ PriceLaw : Prop
+allN (fun m => allMask (fun D => implies (leN 28 m) (implies (reads m D)
+  (leN (width m) (price m D)))))
+@@ ExactLaw : Prop
+allN (fun m => implies (leN 28 m)
+  (both (reads m (ask m)) (eqN (price m (ask m)) (width m))))
+@@ ShareLaw : Prop
+allN (fun m => implies (leN 28 m)
+  (ltN (timesN 507 (population m)) (timesN 512 (accepted m))))
+@@ ProductLaw : Prop
+allN (fun m => implies (leN 28 m)
+  (eqN (timesN (accepted m) (slots (steps m))) (timesN (population m) (bright (steps m)))))
+@@ MarginLaw : Prop
+allN (fun m => implies (leN 28 m)
+  (ltN (timesN (timesN 127 511) (population m)) (timesN (timesN 128 512) (accepted m))))
+@@ CrossLaw : Prop
+allN (fun m => implies (leN 28 m)
+  (both (someN (fun t => both (legal m t) (both (pending m t) (litAll m t))))
+    (someN (fun t => both (legal m t) (both (negP (pending m t)) (negP (litAll m t)))))))

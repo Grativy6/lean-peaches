@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two at the till · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.head{flex-wrap:nowrap;padding:21px 0}.head svg{width:172px;flex:none}.tools{margin-bottom:13px;gap:9px}.tools label{font-size:14px;font-weight:600}#sample{width:clamp(220px,26vw,300px);max-width:100%}.row{gap:8px}
+.accent{background:#245e4c;color:white;border-color:#245e4c}.accent:hover{background:#184333}button[disabled]{opacity:.55;cursor:default}
+.board{background:linear-gradient(129deg,#123b41,#112636 90%);gap:12px}.board .minor{color:#c2d9d8}.toplabel{font-size:14px;color:#c5d9db}.bill{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.bill b{font:normal 49px/.98 var(--serif);letter-spacing:-.045em}.bill span{font-size:14px}
+.linepick{border-top:1px dashed #71918e;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px}
+.linepick label{font-size:14px;display:flex;gap:10px;align-items:center;font-weight:600}.linepick select{background:#244c57;border:1px solid #62858d;color:white;min-height:34px;padding:7px 9px}
+.matrix{display:grid;grid-template-columns:80px 1fr 1fr;align-items:stretch;gap:9px}
+.matrix .coord{align-self:center;text-align:center;font-weight:650;font-size:14px}.matrix .side{text-align:left}.coord span{display:block;color:#c6d9d5;font-size:13px;font-weight:400}
+.matrix button{color:#eff3ee;min-height:88px;background:#274c59;border:1px solid #4a747f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:9px}
+.matrix button b{font:normal 39px/1.05 var(--serif)}.matrix button span{font-size:13px;font-weight:500}
+.matrix button:hover{border-color:#fff6cf;background:#32616a}.matrix button[aria-pressed=true]{background:#f1d08f;border-color:#f4dda2;color:var(--ink);box-shadow:inset 0 -4px #b69250}
+.matrix button.none{background:repeating-linear-gradient(135deg,#233c4d 0 5px,#2c4757 5px 7px)}.matrix button.none[aria-pressed=true]{background:#f4c4ab;color:#752d18;border-color:#f0bba5}
+.conf{font-size:13px;color:#d3e7df;line-height:1.4;margin-top:auto}
+.panel{padding:24px;justify-content:flex-start;gap:15px}.panel h2{font-size:clamp(26px,2.6vw,34px)}
+#ruling{font-weight:600;font-size:13px;background:#f8e4d5;color:#963f24;padding:4px 10px;border-radius:20px}#ruling.ok{background:var(--leaf);color:#205848}#ruling.none{background:#e8e5dd;color:#42515d}.panel p{font-size:15px}
+.slots{display:grid;gap:6px;grid-template-columns:repeat(var(--columns),1fr)}.slip{min-height:83px;border-radius:6px;border:1px solid #dad5c7;background:#efeee6;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;color:#516471;padding:7px 2px}
+.slip strong{font:600 16px var(--ui)}.slip span{font-size:13px}.slip.known{border-color:#d4ad5c;background:#f8e5b8;color:#57401c}.slip.already{background:#e3e1f1;color:#44365d;border-color:#a79fbe}.slip.forced{background:#f5ded1;color:#853119;border-color:#d59573}.slip:not(.known):not(.forced):not(.already) strong{font-size:20px}
+.key{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:13px;color:#48606d}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.hist{display:flex;flex-wrap:wrap;gap:6px}.path{padding:6px 9px;font:600 17px Consolas,monospace;letter-spacing:.08em;color:#203b4b;background:#edf1ee;border-radius:5px}
+#conditional{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;display:flex;flex-direction:column;gap:9px}
+.sub{font-size:14px;color:var(--muted)}.detail{margin-top:15px;background:#fffcf5;border:1px solid var(--line);padding:20px 24px;border-radius:14px}.detail h2{font-size:28px;margin:7px 0}.detail p{font-size:15px;margin:6px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px}.split>section+section{border-left:1px dashed #c7c1ae;padding-left:25px}
+.slider{display:grid;grid-template-columns:42px 1fr 42px;gap:10px;align-items:center;margin-top:10px}.slider input{width:100%;margin:0;accent-color:var(--pine);cursor:pointer}
+.ends{font:500 13px var(--ui);color:#425d6b;display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+summary{font-size:16px;line-height:1.4;color:#235643}details[open] summary{margin-bottom:12px}.form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:14px 0}.form label{flex:1 1 104px;font-size:14px;font-weight:600}
+.form input{display:block;width:100%;min-width:0;border:1px solid #b0ae9d;border-radius:5px;background:#fffdfa;padding:10px;margin-top:6px;font:16px var(--ui);color:var(--ink)}
+#error{font-weight:600;color:#913721}footer{font-size:14px;color:#435b65;padding:22px 0}.print{display:none}[hidden]{display:none!important}
+@media(max-width:1030px){.head svg{width:128px}.head p{font-size:16px}.board,.panel{padding:18px}.slots{gap:4px}.slip strong{font-size:14px}.slip{min-height:72px}.matrix{grid-template-columns:63px 1fr 1fr}.tools{gap:10px}}
+@media(max-width:825px){.grid,.split{grid-template-columns:1fr}.head svg{display:none}.split>section+section{border-top:1px dashed #ccc4b3;padding:15px 0 0;border-left:0}.head{padding:16px 0}.mast{padding:9px 0;min-height:53px}.mark{font-size:13px}.mark svg{width:20px;height:23px}.mast small{font-size:10px}.detail{padding:15px 17px}.split{gap:14px}.slots{gap:7px}}
+@media(max-width:530px){.mast small,.tools label{display:none}.tools .row{width:100%;gap:5px}.tools button,.tools select{flex:auto;min-width:0;font-size:13px;padding:8px 6px}.head p{font-size:15px}.head h1{font-size:42px}
+.board,.panel{padding:16px}.bill b{font-size:38px}.matrix{gap:7px;grid-template-columns:54px 1fr 1fr}.matrix button{min-height:71px;padding:7px}.matrix button b{font-size:30px}.linepick{gap:8px}.linepick label{gap:6px;font-size:13px}.key{font-size:12px;gap:8px}.slots{gap:4px}.slip strong{font-size:13px}.slip span{font-size:12px}.slip{min-height:60px}.detail h2{font-size:24px}footer{gap:6px}.path{padding:5px 6px;font-size:15px}.form button{flex:auto}}
+@media(max-width:365px){.tools .row{display:grid;grid-template-columns:1fr 1fr}.tools .row:first-child{grid-template-columns:1fr}#sample{width:100%}.linepick{justify-content:start}.linepick label{flex:auto}.slip strong{font-size:11px}}
+@media print{@page{size:letter;margin:12mm}body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,.mast{width:100%}header{background:white;color:var(--ink)}.mast{padding:6px 0;min-height:40px;border-bottom:1px solid var(--line)}.mast small{color:var(--pine)}.mark{font-size:12px}.head{padding:9px 0}.head h1{font-size:33px;margin:0 0 6px}.head p,.panel p,.detail p{font-size:12px}.head svg,.tools,.screen,details,.slider,.ends,footer{display:none!important}
+.grid{grid-template-columns:1fr 1fr}.board,.panel,.detail{padding:12px;gap:10px}.linepick select{padding:3px 6px;min-height:24px;font-size:12px}.linepick label{font-size:12px}.panel h2,.detail h2{font-size:20px}.bill b{font-size:32px}.matrix{grid-template-columns:52px 1fr 1fr;gap:6px}.matrix .coord,.matrix button span,.matrix .coord span,.sub,.key,.board .minor,.conf,.panel .row #ruling{font-size:11px}.matrix button{min-height:63px;padding:6px}.matrix button b{font-size:23px}.slots{gap:3px}.slip{min-height:53px;gap:2px}.slip strong,.slip span,.detail p{font-size:11px}.slip:not(.known):not(.forced):not(.already) strong{font-size:14px}.path{font-size:12px;padding:3px 5px}.split{grid-template-columns:1fr 1fr;gap:14px}.split>section+section{padding:0 0 0 14px;border:0;border-left:1px dashed #c7c1ae}.detail{break-inside:avoid}.print{display:block}.detail p{font-size:12px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 61</small><h1>Two at the <i>till</i></h1>
+<p>Each branch knows its own reply. If two branches compare notes over a public invoice, what could they learn about everyone else?</p></div>
+<svg viewBox="0 0 180 112" aria-hidden="true"><ellipse cx="90" cy="97" rx="76" ry="9" fill="#d6c9ab"/>
+<g stroke="#183244" stroke-width="1.8" stroke-linejoin="round">
+<g transform="translate(34 15) rotate(-14 34 38)"><rect x="3" y="4" width="65" height="76" rx="4" fill="#548978"/><rect width="65" height="76" rx="4" fill="#eaf2df"/><path d="M9 50h46m-46 8h29M9 66h40" stroke="#81a698"/><path d="M12 22h19m-9 -9v19" stroke="#286952" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(83 20) rotate(11 33 38)"><rect x="4" y="4" width="65" height="76" rx="4" fill="#ae723d"/><rect width="65" height="76" rx="4" fill="#f9e0a6"/><path d="M10 45h44m-44 9h28M10 63h40" stroke="#b58b43"/><path d="M13 22h19" stroke="#94522b" stroke-width="5" stroke-linecap="round"/></g><g fill="#efc46f"><circle cx="78" cy="63" r="22"/><path d="M78 46a17 17 0 1 0 .1 34a17 17 0 0 0-.1-34" fill="#ffedc5"/><path d="M70 62l6 7 11-12" stroke="#255b4a" fill="none" stroke-width="3" stroke-linecap="round"/></g></g></svg></section>
+<div class="tools"><div class="row"><label for="sample">Scenario</label><select id="sample" aria-label="Scenario"></select></div>
+<div class="row"><button class="accent" id="switch">Compare lines 1 and 2</button><button id="edit">Custom</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<section class="grid">
+<div class="board"><div class="row"><small>Public invoice</small><span id="size" class="toplabel"></span></div>
+<div class="bill"><b id="amount"></b><span id="ways"></span></div>
+<div class="linepick"><label>Higher rate<select id="hi"></select></label><label>Lower rate<select id="lo"></select></label></div>
+<div class="matrix" id="matrix"></div><p class="minor" id="hint">Choose a pair of replies. Each box counts the full histories that agree with that choice and the public bill.</p>
+<div class="conf">Yes pays the listed rate. No doubles it. The line number is its rate.</div></div>
+<div class="panel" aria-live="polite">
+<div class="row"><small>After sharing</small><span id="ruling" class="tag"></span></div>
+<h2 id="verdict"></h2><p id="story"></p>
+<div class="slots" id="slots"></div>
+<div class="key" id="key"><span><i style="background:#eed18a"></i>Shared</span><span><i style="background:#e7a288"></i>Inferred now</span><span><i style="background:#b5aecf"></i>Fixed by bill</span><span><i style="background:#d8d9cd"></i>Still open</span></div>
+<div id="math" style="padding:11px 14px;border-radius:7px;background:#f4efe3"><small>Extra charge left for the others</small><p id="calc" style="margin-top:3px;font-weight:600"></p><div id="mathHint" class="sub"></div></div>
+<section id="conditional"><small id="sampleTitle"></small><div id="paths" class="hist"></div><div class="sub" id="decode"></div></section>
+</div></section>
+<section class="detail split">
+<section><small>Before sharing</small><h2 id="public"></h2><p id="freedom"></p>
+<div class="slider"><button id="less" aria-label="One unit less">−</button><input type="range" id="slide" aria-label="Public total"><button id="more" aria-label="One unit more">+</button></div><div class="ends"><span id="min"></span><span id="max"></span></div></section>
+<section><small>Rule for this schedule</small><h2 id="range"></h2><p id="single"></p><p id="other"></p><div class="row screen"><button id="go">Try a boundary</button><button id="middle">Middle bill</button></div></section></section>
+<details id="custom" class="detail"><summary>Try a different invoice</summary>
+<form id="form" class="form"><label>Lines<input inputmode="numeric" id="n"></label><label>Units<input inputmode="numeric" id="t"></label>
+<label>Lower rate<input inputmode="numeric" id="a"></label><label>Higher rate<input inputmode="numeric" id="b"></label>
+<button id="apply" class="accent">Check</button></form><p role="alert" id="error"></p>
+<p>Use 2 through 8 lines, a bill from 0 to 99, and two distinct rates from the schedule. The CSV records only these four inputs. Shared replies stay in the viewer.</p></details>
+<details class="detail"><summary>What did the proof check?</summary>
+<p>Each rate from one through the number of lines occurs exactly once. Every branch can answer independently. For a fixed total the proof asks which answers can still be completed to a whole history. It makes no assumption about how likely each one is.</p>
+<p>Having all four patterns available for every pair tells us what the bill alone leaves open. Once two answers are supplied, only the histories in their box remain. A third answer is inferred precisely when every surviving history agrees there. An empty box gives no evidence about anyone’s reply.</p>
+<p>The page counts a small finite schedule locally. Save the CSV and replay the paired proofs to verify the entire table. The general rule works beyond these eight lines when the rates remain consecutive.</p></details>
+<section class="detail print"><small>Reading the sheet</small><p id="paper"></p><p>The paired proofs check possible completions assuming one independent reply per rate. A possible sequence cannot establish who said what. If no history fits, check the source.</p></section>
+<footer><span>BRANCHLINE &nbsp; / &nbsp; 61 &nbsp; · &nbsp; Offline exercise</span><span><a href="README.md">Guide</a> &nbsp; · &nbsp; <a href="ARGUMENT.md">Reasoning</a> &nbsp; · &nbsp; <a href="MAP.md">Replay</a></span></footer>
+</main><script>
+'use strict';
+const examples={"two-yes":["42 · The two largest lines",7,42,6,7],"balanced":["42 · Four equal groups",7,42,1,2],"edge":["41 · Lower edge",7,41,5,7],"other":["43 · Upper edge",7,43,4,6],"one-away":["40 · One below",7,40,6,7],"exception":["14 · Four-line exception",4,14,2,4],"four":["15 · The only middle",4,15,2,4],"small":["9 · Three branches",3,9,1,3],"first":["4 · Two branches",2,4,1,2],"large":["54 · Eight branches",8,54,5,8],"wrong":["57 · Above the limit",7,57,1,2],"low":["28 · Every reply known",7,28,1,6]};
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v;
+const el=(tag,s='',cls='')=>{const n=document.createElement(tag);n.textContent=s;n.className=cls;return n};
+const tri=k=>k*(k+1)/2,word=(c)=>c==='0'?'Yes':c==='1'?'No':'?',term=n=>n===1?'history':'histories';
+for(let [k,v] of Object.entries(examples))$('sample').add(new Option(v[0],k));
+$('sample').add(new Option('Custom pair','custom'));$('sample').lastElementChild.disabled=true;
+let n,t,a,b,chosen=0,now;
+function solve(n,t,a,b){
+ const base=tri(n),x=t-base;
+ const paths=[],cells=[[],[],[],[]],counts=(1<<n);
+ for(let bits=0;bits<counts;bits++){
+  let extra=0;
+  for(let w=1;w<=n;w++)if((bits>>(w-1))&1)extra+=w;
+  if(extra!==x)continue;
+  const p=bits.toString(2).padStart(n,'0');
+  paths.push(p);cells[+p[n-a]+2*p[n-b]].push(p)
+ }
+ let m=Math.min(x,base-x),solo=m>=n&&(n!==4||x===5),duo=m>=2*n-1;
+ const mark=v=>!v.length?'-':Array.from({length:n},(_,i)=>v.every(s=>s[i]===v[0][i])?v[0][i]:'?').join('');
+ return {base,x,paths,solo,duo,all:mark(paths),cells:cells.map(v=>({paths:v,count:v.length,marks:mark(v)}))};
+}
+function choice(idx){
+ chosen=idx;
+ for(let [i,btn] of [...document.querySelectorAll('#matrix button')].entries())btn.setAttribute('aria-pressed',String(idx===i));
+ const {paths,count,marks}=now.cells[idx],hi=idx>>1,lo=idx&1;
+ const heights='Line '+b+' says '+(hi?'no':'yes')+' and line '+a+' says '+(lo?'no':'yes')+'. ';
+ const charged=hi*b+lo*a,remain=t-now.base-charged;
+ $('math').hidden=!now.paths.length;
+ txt('calc',t+' − '+now.base+' − '+charged+' = '+remain);
+ const openRates=Array.from({length:n},(_,i)=>n-i).filter(w=>w!==a&&w!==b);
+ const extraLine=paths.length===1?openRates.filter(w=>paths[0][n-w]==='1'):[];
+ txt('mathHint',count===0?'The remaining rates cannot make this amount.':paths.length===1?(extraLine.length?'Only '+extraLine.join(' + ')+' can cover it.':'No other rate can double.'):'The remaining rates can cover this in '+count+' ways.');
+ $('slots').replaceChildren();$('paths').replaceChildren();
+ $('key').hidden=$('slots').hidden=!count;
+ $('slots').style.setProperty('--columns',n);
+ let known=[],extra=[];
+ if(count){
+   for(let i=0;i<n;i++){
+     const w=n-i,given=w===a||w===b;
+     if(!given&&marks[i]!=='?'){
+       known.push(w);if(now.all[i]==='?')extra.push(w);
+     }
+     let tile=el('div','','slip '+(given?'known':marks[i]==='?'?'':now.all[i]==='?'?'forced':'already'));
+     const tip=given?'Shared':marks[i]==='?'?'Unresolved':now.all[i]==='?'?'Inferred after sharing':'Already fixed by the bill';
+     tile.setAttribute('aria-label','Line '+w+'. '+tip+'. '+word(marks[i]));tile.title=tip;
+     tile.append(el('span',w),el('strong',word(marks[i])));$('slots').append(tile);
+   }
+ }
+ txt('ruling',count?count+' '+term(count):'Impossible');
+ $('ruling').className='tag '+(count?(known.length?'':'ok'):'none');
+ let verdict,explain;
+ if(!count){
+  verdict=now.paths.length?'Those replies cannot coexist.':'The bill is outside the range.';
+  explain=now.paths.length?heights+'No complete history fits. Check the total and the shared replies before drawing any conclusion.':'There are no histories for this total. Try a bill from '+now.base+' to '+2*now.base+'.';
+ }else{
+  verdict=n===2?'Both lines were supplied.':!known.length?'No other reply is forced.':known.length===n-2?(n===3?'The third reply is fixed.':'All '+known.length+' other replies are fixed.'):known.length===1?'Line '+known[0]+' is forced.':known.length+' other replies are fixed.';
+  if(extra.length===1)explain=heights+'That reveals line '+extra[0]+' must say '+word(marks[n-extra[0]]).toLowerCase()+'.';
+  else if(extra.length>1)explain=heights+'Together they reveal '+extra.length+' previously open replies.';
+  else explain=heights+(known.length?'The public bill already fixed the other answers shown.':n>2?'Each remaining answer can still go either way.':'There are no other lines to infer.');
+ }
+ txt('verdict',verdict);txt('story',explain);
+ txt('sampleTitle',!count?'No matching sequence':count===1?'The only full reply':'All '+count+' surviving histories');
+ for(let p of paths)$('paths').append(el('span',p,'path'));
+ txt('decode',!count?'No reply is assigned from an empty group.':'Read from line '+n+' down to 1. Zero means yes, one means no.');
+ txt('paper','Bill '+t+' units. Rates '+n+' through 1. '+heights+(count?count+' '+term(count)+(count===1?' fits the selected replies.':' fit the selected replies.'):'No history fits the selected replies.'));
+}
+function board(){
+ now=solve(n,t,a,b);
+ const {base,paths,cells,solo,duo}=now;
+ txt('size',n+' lines');txt('amount',t+' units');txt('ways',paths.length+' possible '+term(paths.length));
+ $('matrix').replaceChildren();
+ $('matrix').append(el('div'));
+ for(let c=0;c<2;c++){
+   let cell=el('div','Line '+a,'coord');cell.append(el('span',c?'No':'Yes'));$('matrix').append(cell)
+ }
+ for(let r=0;r<2;r++){
+   let head=el('div','Line '+b,'coord side');head.append(el('span',r?'No':'Yes'));$('matrix').append(head);
+   for(let c=0;c<2;c++){
+    const id=r*2+c,num=cells[id].count;
+    let button=el('button','',num?'':'none');
+    button.setAttribute('aria-label','Line '+b+' '+(r?'no':'yes')+', line '+a+' '+(c?'no':'yes')+', '+num+' '+term(num));
+    button.append(el('b',num),el('span',term(num)));button.onclick=()=>choice(id);$('matrix').append(button)
+   }
+ }
+ txt('public',!paths.length?'No valid history.':duo?'Every pair is open.':solo?'Every line is open on its own.':'The total already reveals a reply.');
+ txt('freedom',!paths.length?'The schedule cannot produce the submitted total.':duo?'The public total permits all four answers on every pair. Selecting a box adds two pieces of evidence.':solo?'Some two-line patterns are impossible. Try the two largest rates to see what the total excludes.':'The bill alone forces '+[...now.all].filter(x=>x!=='?').length+' of the '+n+' replies.');
+ let left=base+2*n-1,right=2*base-(2*n-1),lo=base+n,hi=2*base-n;
+ txt('range',left>right?'No bill keeps every pair open.':'All pairs open from '+left+' to '+right+'.');
+ txt('single',n===4?'Only 15 keeps every line open. At 14 or 16 the two-unit reply is forced, even with four units of room.':lo>hi?'No bill leaves both lines open individually.':lo===hi?'Only '+lo+' keeps all individual lines open.':'Every single reply stays open from '+lo+' to '+hi+'.');
+ txt('other','The two highest base rates sum to '+(2*n-1)+'. Every pair needs that much room above the minimum and below the maximum.');
+ txt('min','Min '+base);txt('max','Max '+(2*base));
+ $('slide').min=base;$('slide').max=2*base;$('slide').value=Math.max(base,Math.min(2*base,t));
+ $('less').disabled=t<=base;$('more').disabled=t>=2*base;
+ txt('go',left<=right?(t===left?'One unit below':'Try '+left):n===4?'Try 14':'Try seven lines');
+ $('go').onclick=()=>{if(left<=right)load(n,t===left?left-1:left,n-1,n);else if(n===4)load(4,14,2,4);else sample('two-yes')};
+ txt('switch',a===1&&b===2?'Try largest lines':'Compare lines 1 and 2');
+ $('switch').disabled=n===2;
+ for(let [id,v] of [['n',n],['t',t],['a',a],['b',b]])$(id).value=v;
+ txt('error','');choice(chosen);
+}
+function load(k,price,low,high,label='custom',id=0){
+ n=k;t=price;a=low;b=high;chosen=id;$('sample').value=label;
+ $('lo').replaceChildren();$('hi').replaceChildren();
+ for(let i=1;i<=n;i++){
+  if(i<n)$('lo').add(new Option(i,i));
+  if(i>1)$('hi').add(new Option(i,i));
+ }
+ $('lo').value=a;$('hi').value=b;board()
+}
+function sample(k){if(Object.hasOwn(examples,k)){const [name,N,T,A,B]=examples[k];load(N,T,A,B,k)}}
+$('sample').onchange=()=>sample($('sample').value);
+$('lo').onchange=()=>{const m=+$('lo').value;load(n,t,m,Math.max(m+1,b),'custom',chosen)};
+$('hi').onchange=()=>{const m=+$('hi').value;load(n,t,Math.min(a,m-1),m,'custom',chosen)};
+$('switch').onclick=()=>a===1&&b===2?load(n,t,n-1,n):load(n,t,1,2);
+function setTotal(v){t=v;$('sample').value='custom';board()}
+$('slide').oninput=()=>setTotal(+$('slide').value);
+$('less').onclick=()=>setTotal(Math.min(2*tri(n),t-1));$('more').onclick=()=>setTotal(Math.max(tri(n),t+1));
+$('middle').onclick=()=>setTotal(Math.floor(1.5*tri(n)));
+$('edit').onclick=()=>{$('custom').open=true;$('n').focus()};
+$('form').onsubmit=e=>{
+ e.preventDefault();const raw=['n','t','a','b'].map(k=>$(k).value.trim()),[N,T,A,B]=raw.map(Number);
+ if(!raw.every(s=>/^(0|[1-9][0-9]?)$/.test(s))||N<2||N>8||A<1||A>=B||B>N){
+  txt('error','Use a schedule of 2–8, a bill of 0–99 and two distinct rates in increasing order.');return
+ }
+ load(N,T,A,B);$('custom').open=false;$('amount').scrollIntoView({block:'center'})
+};
+$('save').onclick=()=>{
+ const blob=new Blob(['lines,'+n+'\ntotal,'+t+'\npair,'+a+','+b+'\n'],{type:'text/csv'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='two-at-the-till.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+$('print').onclick=()=>window.print();
+sample('two-yes');
+</script></body></html>

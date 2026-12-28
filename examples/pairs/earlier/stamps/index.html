@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between timestamps · Room A</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　154</b><nav><a href="#desk">Your log</a><a href="ARGUMENT.md">Proof</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Between timestamps</h1>
+ <p>Four cases. Each has one explanation and one penalty. The clock kept the times but lost the case numbers. How many penalties could have come before their own explanations?</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#20394d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="109" cy="80" rx="103" ry="59" fill="#f1d7a4" stroke="none"/>
+<g transform="rotate(9 148 72)">
+<path d="M123 17H183L204 38V123H123Z" fill="#f3a275"/>
+<path d="M183 17V38H204M141 52H187M141 68H177M141 84H189M141 100H174"/>
+</g>
+<g transform="rotate(-10 111 68)">
+<path d="M68 11H134L151 29V118H68Z" fill="#fffcf2"/>
+<path d="M134 11V29H151M79 37H126M79 52H141M79 68H120M79 84H140M79 99H127"/>
+<rect x="82" y="6" width="35" height="13" rx="5" fill="#8bbfb2"/>
+</g>
+<circle cx="66" cy="83" r="49" fill="#96cbb8"/>
+<circle cx="66" cy="83" r="40" fill="#fffdf5"/>
+<path d="M66 49V55M66 111V117M31 83H37M95 83H101M66 59V83L85 94" stroke-width="4"/>
+<circle cx="66" cy="83" r="4.5" fill="#ee8b57"/>
+<path d="M32 35L23 23M16 56L5 51M184 135L196 142M200 122L212 125"/>
+</svg>
+</section>
+<noscript><a href="README.md">Try the paper version</a>.</noscript>
+<section class="demo" id="first">
+ <div class="kicker">The six events in the middle</div>
+ <h2>Could exactly one penalty come first?</h2>
+ <p>The clock printed six events at 09:01. We know which events were explanations (E) and penalties (P). Their order within that minute is missing.</p>
+ <div class="clock" aria-label="The recorded events">
+   <div><b>09:00</b><span><i>E</i></span></div>
+   <div><b>09:01</b><span><i>E</i><i>E</i><i>E</i></span><span><i class="p">P</i><i class="p">P</i><i class="p">P</i></span></div>
+   <div><b>09:02</b><span><i class="p">P</i></span></div>
+ </div>
+ <p>Try two rules for the middle minute. <b>Free</b> allows any interleaving. <b>Blocks</b> keeps all three explanations together and all three penalties together, in either order.</p>
+ <div class="buttons" role="group" aria-label="Which rule permits exactly one?">
+   <button class="soft" data-guess="both">Both rules</button>
+   <button class="soft" data-guess="free">Only free</button>
+   <button class="soft" data-guess="neither">Neither rule</button>
+ </div>
+ <section id="answer" hidden>
+  <h3 role="status" id="verdict"></h3>
+  <p id="why"></p>
+  <div class="buttons" role="group" aria-label="Inspect a time rule">
+   <button data-rule="free" class="soft">Free</button><button data-rule="blocks" class="soft">Blocks</button><button data-rule="strict" class="soft">Strictly earlier minute</button>
+  </div>
+  <div id="trial"></div>
+  <div class="buttons"><button class="soft" id="reset">Reset prediction</button></div>
+ </section>
+</section>
+<section id="size" class="wide">
+ <div class="kicker">Where the missing count goes</div>
+ <h2>One crowded minute</h2>
+ <p>There are twice as many events as cases. With unknown case links, blocks skip a possible count exactly when a single minute contains at least <strong>two more events than the number of cases</strong>.</p>
+ <p>If the case links return, look at which linked events are still in the same minute. Under free ordering, each such pair adds one to the gap between the lowest and highest possible counts.</p>
+ <a href="ARGUMENT.md">Read the two arguments</a>
+</section>
+<section id="desk" class="demo">
+ <div class="kicker">An inspection desk</div>
+ <h2>Try another log</h2>
+ <p>Separate minutes with spaces. Inside a minute the letters give counts only. <code>E PPPEEE P</code> and <code>E EEEPPP P</code> carry the same information.</p>
+ <div class="buttons"><button data-case="0" class="soft">Four cases</button><button data-case="1" class="soft">Every time distinct</button><button data-case="2" class="soft">One minute</button><button data-case="3" class="soft">Known links</button></div>
+ <div class="columns">
+  <div>
+   <label>Recorded minutes<input id="log" type="text" value="E PPPEEE P" spellcheck="false" autocomplete="off"></label>
+   <label>Time rule<select id="mode">
+    <option value="free">Free interleaving</option><option value="blocks">Separate blocks per minute</option><option value="strict">Strictly earlier minute</option>
+   </select></label>
+   <label>Links, if known<input id="fixed" type="text" autocomplete="off" spellcheck="false"></label>
+   <p class="small">Leave blank to allow every pairing. To fix the links, list the explanation number for each penalty in order, starting at 1. The list <code>2 1</code> pairs P1 with E2 and P2 with E1.</p>
+   <div class="buttons"><button id="run">Inspect log</button><button id="prior" class="soft">Check prior receipt</button></div>
+  </div>
+  <div>
+   <p id="message" role="status">Choose a rule and inspect any log through eight cases. Select a count to see a working order and all case links.</p>
+   <div id="proof" hidden>
+    <div id="detail"></div>
+    <label>Your objection or next test<textarea id="note" rows="2"></textarea></label>
+    <button id="save">Save evidence and note</button>
+   </div>
+  </div>
+ </div>
+ <p class="small">A strict comparison counts only earlier minutes. The display puts explanations first to represent that comparison. It makes no claim about the hidden order.</p>
+</section>
+<section class="wide">
+ <h3>What did the clerk actually record?</h3>
+ <p>The original question gave every event a distinct time and erased only the links. A coarse clock can remove more information. Even returning every case number may leave the count unsettled.</p>
+ <p class="small">Runs offline. <a href="MAP.md">Verify a receipt</a> · <a href="README.md">Try the puzzle on paper</a></p>
+</section>
+</main>
+<footer><nav><a href="origin/Source.txt">Original question</a><a href="common/Timestamp.terms">25 claims</a><a href="CARD.md">Counting</a><a href="CRAB-APPLES.html">Crab Apples</a></nav>
+<p>Question by Chris Pang · Hearthline, Room A · 28 December 2026</p></footer>
+<script src="orders.js"></script><script src="verify-receipt.js"></script><script src="page.js"></script>
+</body></html>

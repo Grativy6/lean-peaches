@@ -1,0 +1,16 @@
+@@ OrdinaryLaw : Prop
+allN (fun n => allN (fun z => iffP (ran noB n z)
+  (someN (fun q => both (eqN n (plusN (timesN 64 q) 40)) (eqN z (plusN (timesN 3 q) 2))))))
+@@ ShortcutLaw : Prop
+allN (fun n => allN (fun z => iffP (ran yesB n z)
+  (someN (fun q => both (eqN n (plusN (timesN 128 q) 40)) (eqN z (plusN (timesN 3 q) 1))))))
+@@ RoundTripLaw : Prop
+allB (fun p => allN (fun n => allN (fun z => iffP (ran p n z) (decoded p n z))))
+@@ CommonLaw : Prop
+allN (fun n => allN (fun z => implies (ran yesB n z)
+  (both (ran noB n (timesN 2 z)) (neN z (timesN 2 z)))))
+@@ FortyLaw : Prop
+both (ran noB 40 2) (ran yesB 40 1)
+@@ FinishLaw : Prop
+allB (fun p => allN (fun n =>
+  iffP (ran p n 137) (both (eqB p noB) (eqN n 2920))))

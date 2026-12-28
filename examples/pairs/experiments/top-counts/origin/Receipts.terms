@@ -1,0 +1,80 @@
+@@ MatchLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g =>
+  iffP (matchable t h m d g) (Whole t m d))))))
+@@ SeparateLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allN (fun k =>
+  iffP (outcome t h m d sameMap k) (Attains t h m d k))))))
+@@ SharedLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allN (fun k =>
+  implies (ltN 0 h)
+  (implies (ltN 0 m)
+  (iffP (outcome t h m d zeroMap k) (either (eqN k 1) (Cost t m d k)))))))))
+@@ SplitLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun k =>
+  iffP (outcome t h m d g k) (someN (fun q => both (leN q h) (ticket t m d g q k)))))))))
+@@ BoundLaw : Prop
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun q => allN (fun k => allN (fun c =>
+  implies (ticket t m d g q k)
+  (implies (priceBound m c g)
+  (both (leN q c) (leN q k))))))))))
+@@ StopLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun k => allN (fun c =>
+  implies (priceBound m c g)
+  (iffP (outcome t h m d g k) (outcome t (least h (least c k)) m d g k)))))))))
+@@ ProfileLaw : Prop
+allN (fun t => allN (fun h => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun k =>
+  iffP (outcome t h m d g k) (reports (desk t m d g) h k)))))))
+@@ TransportLaw : Prop
+allD (fun p => allD (fun v =>
+  implies (equivalent p v)
+  (allN (fun h => allN (fun k =>
+  iffP (reports p h k) (reports v h k))))))
+@@ WindowLaw : Prop
+allN (fun t => allN (fun m => allMenu (fun d => allMap (fun g => allN (fun u => allN (fun n => allMenu (fun z => allMap (fun f => allN (fun c =>
+  implies (priceBound m c g)
+  (implies (priceBound n c f)
+  (iffP (allN (fun h => allN (fun k =>
+  iffP (outcome t h m d g k) (outcome u h n z f k))))
+  (allN (fun h => allN (fun k =>
+  implies (leN h c)
+  (iffP (outcome t h m d g k) (outcome u h n z f k))))))))))))))))
+@@ CopyLaw : Prop
+allN (fun t => allN (fun m => allN (fun r => allMenu (fun d => allMap (fun g => allMap (fun f =>
+  implies (Sound t 1 m d g r f)
+  (allN (fun h => allN (fun k =>
+  both (iffP (matchable t h m d g) (matchable t h r (Pull f d) (pullGroup f g)))
+       (iffP (outcome t h m d g k) (outcome t h r (Pull f d) (pullGroup f g) k)))))))))))
+@@ TableLaw : Prop
+equivalent (desk 2 2 tiny groupZero) (desk 2 1 (Pull keepB tiny) (pullGroup keepB groupZero))
+@@ BadLaw : Prop
+deny (Sound 2 1 2 tiny groupZero 1 keepB)
+@@ TieLaw : Prop
+allN (fun h => allN (fun k =>
+  both (iffP (matchable 2 h 2 tiny groupZero) (matchable 2 h 1 (Pull keepB tiny) (pullGroup keepB groupZero)))
+       (iffP (outcome 2 h 2 tiny groupZero k) (outcome 2 h 1 (Pull keepB tiny) (pullGroup keepB groupZero) k))))
+@@ PrivateLaw : Prop
+allN (fun m => allN (fun n => allMap (fun g =>
+  implies (roster m n g)
+  (allN (fun h => allN (fun k =>
+  iffP (outcome m h m diagonal g k) (someN (fun q => both (leN q h) (order m n g q k)))))))))
+@@ CellLaw : Prop
+allN (fun m => allMap (fun g => allN (fun n => allN (fun w => allN (fun q =>
+  iffP (ltN q (save m g n w)) (weightAt m g n w q))))))
+@@ CompactLaw : Prop
+allN (fun m => allN (fun n => allMap (fun g =>
+  implies (roster m n g)
+  (allN (fun h => allN (fun k =>
+  iffP (outcome m h m diagonal g k) (readout m n g h k)))))))
+@@ LeftLaw : Prop
+allN (fun h => allN (fun k =>
+  iffP (outcome 10 h 10 diagonal leftGroups k) (billed h k 8)))
+@@ RightLaw : Prop
+allN (fun h => allN (fun k =>
+  iffP (outcome 10 h 10 diagonal rightGroups k) (billed h k 6)))
+@@ OnceLaw : Prop
+allN (fun k =>
+  iffP (outcome 10 1 10 diagonal leftGroups k) (outcome 10 1 10 diagonal rightGroups k))
+@@ BreakLaw : Prop
+both (outcome 10 2 10 diagonal leftGroups 8)
+ (both (deny (outcome 10 2 10 diagonal rightGroups 8))
+ (both (outcome 10 2 10 diagonal rightGroups 6) (deny (outcome 10 2 10 diagonal leftGroups 6))))

@@ -1,0 +1,61 @@
+[Lean]
+import Four
+noncomputable section
+open CollisionRing WindowBridge WindowBridge.RoomA WindowBridge.RoomA.Budget
+
+namespace FourQuestions
+
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+abbrev Scalar := ℝ
+abbrev ErrorFn := V → Scalar
+def allR (f : Scalar → Prop) := ∀ x, f x
+def allE (f : ErrorFn → Prop) := ∀ e, f e
+def someE (f : ErrorFn → Prop) := ∃ e, f e
+def leR (a b : Scalar) := a ≤ b
+def equalR (a b : Scalar) := a = b
+def absR (x : Scalar) := |x|
+def atTarget (u : ErrorFn) := u nextPoint
+def fits := Selected0.consistent
+def aReply := Selected1.u
+def bReply := Selected0.u
+def cReply := Selected2.u
+def dReply := Selected3.u
+def tolerance : Scalar := 3/100
+def low : Scalar := -83/3600
+def high : Scalar := 11/360
+[Rocq]
+From Stdlib Require Import Reals Psatz.
+Open Scope R_scope.
+
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition Scalar := R.
+Definition ErrorFn := R -> R -> R -> R.
+Definition allR (f : R -> Prop) := forall x, f x.
+Definition allE (f : ErrorFn -> Prop) := forall e, f e.
+Definition someE (f : ErrorFn -> Prop) := exists e, f e.
+Definition leR (a b : R) := a <= b.
+Definition equalR (a b : R) := a = b.
+Definition absR := Rabs.
+Definition atTarget (u:ErrorFn) := u 3 1 1.
+Definition plane (x y z:R) := 2*x+2*y+z=9.
+Definition circle (x y z:R) := plane x y z /\ 2*(x^2+y^2+z^2)=9*x.
+Definition quad (u:ErrorFn) := exists a b c d e f g h i j:R, forall x y z,
+  plane x y z -> u x y z =
+    a*x^2+b*y^2+c*z^2+d*x*y+e*x*z+f*y*z+g*x+h*y+i*z+j.
+Definition fits (u:ErrorFn) :=
+ (-1/1000 <= u 4 0 1 <= 1/250) /\ quad u /\
+ forall x y z, circle x y z -> Rabs (u x y z) <= 1/100.
+Definition aReply (x y z:R) := (2*z-1)^2/900+(2*x+2*y+z-9)*(x-y)/7.
+Definition bReply (x y z:R) := (2*z-1)^2/1000+(2*x+2*y+z-9)*(x-y)/7.
+Definition cReply (x y z:R) :=
+ (27-8*x-2*z)*(7+2*z)/8100+53*(9*x/2-x^2-y^2-z^2)/4500.
+Definition dReply (x y z:R) := 1.
+Definition tolerance := 3/100.
+Definition low := -83/3600.
+Definition high := 11/360.

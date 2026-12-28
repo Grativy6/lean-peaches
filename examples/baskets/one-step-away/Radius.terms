@@ -1,0 +1,35 @@
+@@ Near
+fun n r s k => someSeen (fun x => both (center r x) (leN (Dist n x s) k))
+@@ Covers
+fun n r k => allSeen (fun s => Near n r s k)
+@@ Works
+fun n r p q w => allRule (fun a => implies (Allowed n a)
+  (CanPause n (writeRows r a) p q w))
+@@ FixedSize
+fun n m p q w => someFrame (fun r =>
+  both (leN (size r) m) (Works n r p q w))
+@@ Tailored
+fun n m p q w => allRule (fun a => implies (Allowed n a)
+  (someFrame (fun r => both (leN (size r) m) (CanPause n (writeRows r a) p q w))))
+@@ PointLaw
+allN (fun n => allFrame (fun r => allSeen (fun s => allN (fun k =>
+  iffP (Near n r s k) (allRule (fun a => implies (Allowed n a)
+    (leN (Width n (writeRows r a) s) k)))))))
+@@ BalancedLaw
+allN (fun n => allFrame (fun r => allSeen (fun s => allN (fun k =>
+  iffP (Near n r s k) (leN (Width n (writeRows r (HalfRule n)) s) k)))))
+@@ DistanceLaw
+allN (fun n => allFrame (fun r => allSeen (fun s =>
+  someSeen (fun x => both (center r x)
+    (both (eqN (Dist n x s) (Width n (writeRows r (HalfRule n)) s))
+       (allSeen (fun y => implies (center r y) (leN (Dist n x s) (Dist n y s)))))))))
+@@ WorstLaw
+allN (fun n => allFrame (fun r => allSeen (fun s => allRule (fun a =>
+  implies (Allowed n a) (leN (Width n (writeRows r a) s)
+     (Width n (writeRows r (HalfRule n)) s))))))
+@@ UniformLaw
+allN (fun n => allFrame (fun r => allN (fun p => allN (fun q => allN (fun w =>
+  iffP (Works n r p q w) (Covers n r (addN (addN p q) w)))))))
+@@ OrderLaw
+allN (fun n => allN (fun m => allN (fun p => allN (fun q => allN (fun w =>
+  iffP (Tailored n m p q w) (FixedSize n m p q w))))))

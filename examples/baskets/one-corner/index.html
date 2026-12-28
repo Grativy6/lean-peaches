@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One corner · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.26fr) minmax(338px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+.panel,.board{padding:24px 28px;justify-content:space-between;gap:17px}.board{background:#122d35}
+#picker{display:grid;grid-template-columns:100px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch;margin:0 0 19px}
+#picker button{min-height:40px;padding:6px 5px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
+#picker button.good{background:#d7e8d9;color:#124b37;border-color:#b7ccbd}
+#picker button.both{background:#f7e5d4;color:#8a401b;border-color:#e6c9a9}
+#picker button[aria-pressed=true]{background:#173b3f;color:#fff4d4;border-color:#173b3f;box-shadow:0 0 0 2px #be9046}
+#picker button:hover{border-color:#ab6d30}
+#picker small{align-self:center;padding-left:5px}
+#picker button span{font-weight:400}
+#picker .nm{display:flex;align-items:center;justify-content:start;padding-left:5px;color:#234c48;font:20px var(--serif)}
+#picker .digits{font-weight:700}.hint{font-size:14px;color:#436067}
+.board p{font-size:14px;color:#bfdfdf}.board small{color:#ffda88}
+.board .row{justify-content:space-between}.board .num{font-size:14px;color:#ffdf96}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.boxes button{min-width:0;padding:5px 6px 9px;background:#22454b;border:1px solid #385d64;color:#f3eee2;font-weight:500}
+.boxes button[aria-pressed=true],.boxes button:hover{border:1px solid #ffdc91;box-shadow:0 0 0 1px #ffdc91}
+.boxes canvas{width:100%;display:block;aspect-ratio:1;margin:4px 0 7px}.board .buttons{gap:8px;justify-content:start}
+.board .buttons button{background:#264b50;border-color:#538080;color:#fffdf3}
+.board .buttons button:hover,.board .buttons button[aria-pressed=true]{background:#fcd487;border-color:#fcd487;color:#123038}
+.move{display:grid;grid-template-columns:1fr 1fr;gap:24px}.move input{display:block;width:100%;accent-color:#ffd581;margin:10px 0}
+.move label{font-size:14px;color:#dcebee}
+.num{font:14px/1.4 Consolas,monospace;overflow-wrap:anywhere}
+.probe{padding:15px 16px;background:#f0e9d7;border-radius:7px;min-width:0}
+#decision{font:normal 31px/1.15 var(--serif);color:var(--pine);margin:4px 0 9px}
+#decision.both{color:#99390f}
+#actual{margin-bottom:9px}.probe p{font-size:14px;color:#435153}
+#why{margin-bottom:4px}.time{padding-top:13px;border-top:1px solid #3e6264}
+#scale{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#scale select{flex:1;max-width:190px}
+.mask{display:flex;align-items:center;justify-content:space-between;gap:12px}.mask strong{font-weight:600;font-variant-numeric:tabular-nums}
+#plot{display:block;width:100px;height:100px;flex-shrink:0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-size:16px;padding:5px 0}
+details p{margin:8px 0;max-width:78ch}
+footer{padding:14px 0 24px;font-size:14px}
+@media(max-width:965px){.panel,.board{padding:16px;gap:13px}.boxes{gap:7px}.grid{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr)}#picker{grid-template-columns:77px repeat(7,minmax(0,1fr))}#picker button{gap:3px}#picker .nm{font-size:17px}}
+@media(max-width:795px){.grid{grid-template-columns:minmax(0,1fr)}.panel{display:contents}.verdict{order:0;padding:14px 16px}.board{order:1}.probe{order:2;margin:14px}.mask{order:3;padding:0 16px 12px;justify-content:start}#scale{order:4;padding:0 16px 13px}.head{padding:14px 0}.head h1{font-size:39px}.head p{font-size:15px}.mast{min-height:60px;gap:3px;padding:9px 0}.mark{font-size:12px}}
+@media(max-width:660px){#picker{grid-template-columns:52px repeat(7,minmax(0,1fr));gap:4px}#picker .nm{font-size:14px;padding-left:2px}#picker button{flex-direction:column;font-size:13px;gap:3px;min-height:44px}#picker button span{font-size:11px}#picker small{font-size:9px;padding:0}.boxes button{padding:2px 2px 5px;font-size:12px}.board{padding:15px 12px}.boxes{gap:5px}.move{gap:9px}.board .buttons button{flex:1;padding:7px 5px;font-size:13px}#decision{font-size:27px}}
+@media(max-width:360px){#picker{grid-template-columns:44px repeat(7,minmax(0,1fr));gap:3px}#picker button{padding:5px 1px;font-size:12px}#picker .nm{font-size:13px}#picker small{letter-spacing:0}.board .buttons button{font-size:12px}}
+@media print{@page{size:A4;margin:11mm}body{font-size:12px;background:white}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main,footer,.mast{width:100%}.mast{min-height:40px;gap:12px;justify-content:start}.mast small{font-size:9px}.head h1{font-size:34px}.head p{font-size:14px}.head{padding:10px 0}.grid{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}.board,.panel{display:flex;order:0;gap:10px;padding:14px}.panel .verdict,.probe,.mask{order:0;margin:0;padding:5px}.panel p,.board p,.hint,.num,.probe p,.board .num{font-size:12px}#picker{margin-bottom:12px;grid-template-columns:64px repeat(7,1fr)}#picker button{min-height:27px;font-size:12px}.board .buttons,#scale,.move,footer,details:last-of-type{display:none}.boxes button{padding:3px}.board h3,#decision{font-size:21px}details,summary{padding:5px 0}details p{max-width:100%;margin:5px 0}summary{font-size:13px}#plot{width:70px;height:70px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 82 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>One <i>corner</i></h1>
+<p>Choose a schedule and a decimal precision. H means a hyperbola is forced. H + E means both a hyperbola and an ellipse fit.</p></div></section>
+<section id="picker" aria-label="Pick a row for the clock and a column for reported decimal places"><small>Clock</small></section>
+<section class="grid">
+<div class="board">
+<div class="row"><small>Five independent squares</small><span class="num" id="where"></span></div>
+<div id="boxes" class="boxes"></div>
+<div class="row"><small id="pin">Reading 1</small><span id="pick" class="num"></span></div>
+<div class="move"><label>Horizontal · x<input id="sx" type="range" min="-1000" max="1000"></label><label>Vertical · y<input id="sy" type="range" min="-1000" max="1000"></label></div>
+<div class="buttons"><button id="center">Centers</button><button id="edge">Corner 409</button><button id="rival">Try ellipse</button><button id="other">Try hyperbola</button></div>
+<p id="advice"></p>
+<div class="time"><div class="row"><small>Five clearance fractions</small><span id="stamp" class="num"></span></div><p>Choose a square to see when the reading was taken.</p></div>
+</div>
+<div class="panel">
+<div class="verdict" aria-live="polite"><small>What the entire record forces</small><h2 id="decision"></h2><p id="why"></p></div>
+<div class="probe"><small>Through your five points</small><h3 id="actual"></h3><p id="leading"></p></div>
+<div class="mask"><canvas id="plot" role="img" aria-label="All 1024 corner choices"></canvas><div><small>Extreme choices</small><p id="counts"></p><span class="hint">The interior needs its own proof.</span></div></div>
+<label id="scale"><span class="cap">Every precision</span><select id="digits"></select></label>
+</div></section>
+<details><summary>Why does one corner suffice?</summary>
+<p>Each quadratic has an x² coefficient A when written in the same line-product normalization. The proof bounds how A changes if we move one point. Moving the first, third and fifth to the upper right and the other two to the lower left can only increase A. Even this largest A remains negative at the target precision.</p>
+<p>The chord through the first and last points gives a positive direction for the quadratic part. The opposite signs force a positive discriminant. A second determinant rules out two lines and a nonzero minor proves uniqueness.</p></details>
+<details><summary>Why does the guarantee disappear again?</summary>
+<p>All five measurements were timed to fall near alternating corners at one chosen precision. The next rounding cells can extend outside the old ones. For each schedule a single pair of rival fits survives all reports below twelve except the designed digit. Combining a new report with a successful old one keeps the guarantee.</p></details>
+<details><summary>How do I read the picture?</summary>
+<p>The squares have independent axes, with y increasing down the screen. The dark dot is your point, the gold target is the extremal corner, and each square is enlarged to fill its frame. At very coarse precision two distinct rival positions can differ by less than one screen pixel. The exact integer calculation still separates them.</p></details>
+</main>
+<footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/Verification.txt">Checks</a> · <a href="README.md">Replay</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tau=2*Math.PI;
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c='#274348',align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const sets=[{"target":7,"times":[45882792291,1498291260676,5033357318844,8489302964155,9941682797583],"rows":[{"points":[["844","-87"],["844","-87"],["845","-86"],["845","-86"],["845","-86"]],"center":"D","H":0,"E":36},{"points":[["8440","-866"],["8442","-866"],["8446","-864"],["8450","-862"],["8451","-862"]],"center":"D","H":250,"E":309},{"points":[["84404","-8662"],["84420","-8655"],["84459","-8639"],["84498","-8624"],["84514","-8617"]],"center":"E","H":405,"E":398},{"points":[["844043","-86619"],["844204","-86553"],["844594","-86393"],["844976","-86237"],["845137","-86171"]],"center":"H","H":626,"E":398},{"points":[["8440434","-866186"],["8442037","-865529"],["8445942","-863932"],["8449761","-862370"],["8451368","-861714"]],"center":"H","H":722,"E":286},{"points":[["84404343","-8661858"],["84420374","-8655295"],["84459415","-8639320"],["84497614","-8623701"],["84513677","-8617136"]],"center":"H","H":655,"E":369},{"points":[["844043430","-86618578"],["844203739","-86552947"],["844594151","-86393196"],["844976143","-86237006"],["845136772","-86171363"]],"center":"E","H":244,"E":780},{"points":[["8440434298","-866185776"],["8442037387","-865529469"],["8445941512","-863931957"],["8449761435","-862370063"],["8451367715","-861713626"]],"center":"H","H":1024,"E":0},{"points":[["84404342985","-8661857765"],["84420373865","-8655294685"],["84459415125","-8639319575"],["84497614345","-8623700625"],["84513677155","-8617136265"]],"center":"H","H":514,"E":510},{"points":[["844043429850","-86618577650"],["844203738650","-86552946850"],["844594151250","-86393195750"],["844976143450","-86237006250"],["845136771550","-86171362650"]],"center":"H","H":521,"E":503},{"points":[["8440434298500","-866185776500"],["8442037386500","-865529468500"],["8445941512500","-863931957500"],["8449761434500","-862370062500"],["8451367715500","-861713626500"]],"center":"H","H":540,"E":484},{"points":[["84404342985000","-8661857765000"],["84420373865000","-8655294685000"],["84459415125000","-8639319575000"],["84497614345000","-8623700625000"],["84513677155000","-8617136265000"]],"center":"H","H":812,"E":212},{"points":[["844043429849999","-86618577650000"],["844203738650001","-86552946850001"],["844594151250000","-86393195750000"],["844976143450000","-86237006250000"],["845136771549999","-86171362650000"]],"center":"H","H":1024,"E":0},{"points":[["8440434298499990","-866185776499996"],["8442037386500014","-865529468500005"],["8445941512499996","-863931957499998"],["8449761434500004","-862370062500002"],["8451367715499989","-861713626499996"]],"center":"H","H":1024,"E":0},{"points":[["84404342984999899","-8661857764999961"],["84420373865000143","-8655294685000055"],["84459415124999955","-8639319574999980"],["84497614345000043","-8623700625000019"],["84513677154999886","-8617136264999957"]],"center":"H","H":1024,"E":0}]},{"target":8,"times":[125422460,1464281294940,4999687846600,8535492318420,9999700114850],"rows":[{"points":[["844","-87"],["844","-87"],["845","-86"],["845","-86"],["845","-86"]],"center":"D","H":0,"E":36},{"points":[["8440","-866"],["8442","-866"],["8446","-864"],["8450","-862"],["8451","-862"]],"center":"D","H":250,"E":309},{"points":[["84404","-8662"],["84420","-8655"],["84459","-8639"],["84498","-8623"],["84514","-8617"]],"center":"D","H":435,"E":348},{"points":[["844038","-86621"],["844200","-86554"],["844590","-86395"],["844981","-86235"],["845143","-86169"]],"center":"H","H":505,"E":399},{"points":[["8440384","-866206"],["8442000","-865545"],["8445904","-863947"],["8449813","-862349"],["8451432","-861687"]],"center":"H","H":598,"E":426},{"points":[["84403838","-8662065"],["84419998","-8655448"],["84459043","-8639472"],["84498125","-8623492"],["84514319","-8616874"]],"center":"E","H":267,"E":757},{"points":[["844038380","-86620645"],["844199984","-86554484"],["844590431","-86394717"],["844981251","-86234919"],["845143189","-86168740"]],"center":"H","H":945,"E":79},{"points":[["8440383803","-866206453"],["8441999842","-865544837"],["8445904312","-863947174"],["8449812510","-862349187"],["8451431892","-861687404"]],"center":"H","H":535,"E":489},{"points":[["84403838030","-8662064527"],["84419998419","-8655448371"],["84459043124","-8639471735"],["84498125098","-8623491866"],["84514318921","-8616874037"]],"center":"H","H":1024,"E":0},{"points":[["844038380305","-86620645275"],["844199984185","-86554483705"],["844590431245","-86394717355"],["844981250975","-86234918655"],["845143189215","-86168740375"]],"center":"H","H":530,"E":494},{"points":[["8440383803050","-866206452750"],["8441999841850","-865544837050"],["8445904312450","-863947173550"],["8449812509750","-862349186550"],["8451431892150","-861687403750"]],"center":"H","H":530,"E":494},{"points":[["84403838030500","-8662064527500"],["84419998418500","-8655448370500"],["84459043124500","-8639471735500"],["84498125097501","-8623491865500"],["84514318921500","-8616874037500"]],"center":"H","H":816,"E":208},{"points":[["844038380304999","-86620645275000"],["844199984185001","-86554483705000"],["844590431245000","-86394717355000"],["844981250975007","-86234918655003"],["845143189214999","-86168740375000"]],"center":"H","H":1024,"E":0},{"points":[["8440383803049993","-866206452749995"],["8441999841850005","-865544837050001"],["8445904312449999","-863947173549998"],["8449812509750074","-862349186550026"],["8451431892149988","-861687403749995"]],"center":"H","H":1024,"E":0},{"points":[["84403838030499933","-8662064527499951"],["84419998418500053","-8655448370500011"],["84459043124499994","-8639471735499980"],["84498125097500744","-8623491865500260"],["84514318921499876","-8616874037499951"]],"center":"H","H":1024,"E":0}]},{"target":9,"times":[927840,1464472218010,4999997710630,8535531182120,9999999385800],"rows":[{"points":[["844","-87"],["844","-87"],["845","-86"],["845","-86"],["845","-86"]],"center":"D","H":0,"E":36},{"points":[["8440","-866"],["8442","-866"],["8446","-864"],["8450","-862"],["8451","-862"]],"center":"D","H":250,"E":309},{"points":[["84404","-8662"],["84420","-8655"],["84459","-8639"],["84498","-8623"],["84514","-8617"]],"center":"D","H":435,"E":348},{"points":[["844038","-86621"],["844200","-86554"],["844590","-86395"],["844981","-86235"],["845143","-86169"]],"center":"H","H":505,"E":399},{"points":[["8440384","-866207"],["8442000","-865545"],["8445905","-863947"],["8449813","-862349"],["8451432","-861687"]],"center":"H","H":636,"E":388},{"points":[["84403837","-8662065"],["84420001","-8655448"],["84459047","-8639470"],["84498126","-8623492"],["84514322","-8616873"]],"center":"H","H":914,"E":110},{"points":[["844038367","-86620651"],["844200005","-86554475"],["844590465","-86394703"],["844981255","-86234917"],["845143222","-86168727"]],"center":"H","H":604,"E":420},{"points":[["8440383666","-866206509"],["8442000053","-865544751"],["8445904655","-863947034"],["8449812553","-862349169"],["8451432223","-861687268"]],"center":"H","H":566,"E":458},{"points":[["84403836657","-8662065090"],["84420000526","-8655447508"],["84459046548","-8639470335"],["84498125527","-8623491690"],["84514322232","-8616872685"]],"center":"H","H":606,"E":418},{"points":[["844038366566","-86620650900"],["844200005262","-86554475078"],["844590465480","-86394703351"],["844981255273","-86234916899"],["845143222319","-86168726848"]],"center":"H","H":1024,"E":0},{"points":[["8440383665665","-866206509005"],["8442000052615","-865544750775"],["8445904654805","-863947033515"],["8449812552725","-862349168985"],["8451432223195","-861687268485"]],"center":"H","H":530,"E":494},{"points":[["84403836656650","-8662065090050"],["84420000526150","-8655447507750"],["84459046548050","-8639470335150"],["84498125527250","-8623491689850"],["84514322231949","-8616872684850"]],"center":"H","H":782,"E":242},{"points":[["844038366566496","-86620650900499"],["844200005261502","-86554475077501"],["844590465480498","-86394703351500"],["844981255272500","-86234916898500"],["845143222319495","-86168726848498"]],"center":"H","H":1024,"E":0},{"points":[["8440383665664965","-866206509004985"],["8442000052615022","-865544750775010"],["8445904654804984","-863947033514997"],["8449812552725001","-862349168985002"],["8451432223194946","-861687268484982"]],"center":"H","H":1024,"E":0},{"points":[["84403836656649650","-8662065090049854"],["84420000526150222","-8655447507750099"],["84459046548049839","-8639470335149972"],["84498125527250012","-8623491689850016"],["84514322231949456","-8616872684849820"]],"center":"H","H":1024,"E":0}]}];
+function area(p,q,r){return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])}
+function classify(points){
+ const [p,q,r,s,t]=points;
+ const u=area(p,r,t)*area(q,r,s),v=area(p,q,r)*area(r,s,t);
+ const det=u*v*area(p,q,t)*area(p,q,s)*area(p,s,t)*area(q,s,t)*(u+v);
+ function value(x,y){
+   const h=(a,b)=>(b[0]-a[0])*y-(b[1]-a[1])*x;
+   return u*h(p,q)*h(t,s)+v*h(p,t)*h(q,s)
+ }
+ const a=value(1n,0n),c=value(0n,1n),b=value(1n,1n)-a-c;
+ const disc=b*b-4n*a*c;
+ return {a,type:det===0n?'D':disc===0n?'P':disc>0n?'H':'E'}
+}
+
+
+const kinds={H:'Hyperbola',E:'Ellipse',P:'Parabola',D:'Degenerate or nonunique'},colors={H:'#2a735e',E:'#c06737',P:'#8c5a87',D:'#8a898d'};
+let m=7,n=7,index=0,origin=[],points=[],mode='',extreme=[],classes=[];
+const ready=()=>m===n||n>=12;
+const row=()=>sets[m-7].rows[n];
+const half=()=>1000n*10n**BigInt(14-n);
+const scale=2000n*10n**14n;
+function dec(x,d){
+ const neg=x<0n,raw=(neg?-x:x).toString().padStart(d+1,'0');
+ return (neg?'−':'')+(d?raw.slice(0,-d)+'.'+raw.slice(-d):raw)
+}
+const offset=(i,j)=>Number(points[i][j]-origin[i][j])/Number(half());
+const side=(i,j)=>i%2===j?1n:-1n;
+function onEdge(k){
+ return origin.map((p,i)=>p.map((x,j)=>x+((k>>(i*2+j))&1?1n:-1n)*half()))
+}
+function selection(t){
+ mode=t;
+ if(t==='center')points=origin.map(p=>[...p]);
+ if(t==='edge')points=extreme.map(p=>[...p]);
+ if(t==='other'||t==='rival'){
+   if(ready())throw Error('No rival at this precision');
+   points=sets[m-7].rows[11].points.map((p,i)=>p.map((x,j)=>
+     (BigInt(x)*10n+(t==='rival'?3n*side(i,j):0n))*scale/10n**12n))
+ }
+ show()
+}
+function box(i){
+ const btn=$('pt'+i),[k,w,h]=setup(btn.firstElementChild,'#1f454c'),s=Math.min(w,h),r=s*.35;
+ const xy=(u,v)=>[w/2+u*r,h/2+v*r];
+ k.fillStyle='#d6ebd9';k.fillRect(w/2-r,h/2-r,2*r,2*r);
+ for(const v of [[[-1,0],[1,0]],[[0,-1],[0,1]]])path(k,v.map(z=>xy(...z)),'#9ebcaa',.9);
+ const a=xy(Number(side(i,0)),Number(side(i,1))),b=xy(offset(i,0),offset(i,1));
+ path(k,[a,b],'#7e7045',1.3,[2,3]);diskDot(k,a,s*.09,'#ffda89','#234141',1);
+ diskDot(k,b,Math.max(2.5,s*.063),'#1b3044','#f0f4e5',1.4);
+ btn.setAttribute('aria-pressed',index===i)
+}
+function bars(){
+ const [k,w,h]=setup($('plot'),'#fffefa');
+ classes.forEach((c,i)=>{k.fillStyle=colors[c];k.fillRect(i%32*w/32,Math.floor(i/32)*h/32,w/32-.17,h/32-.17)})
+}
+function draw(){origin.forEach((p,i)=>box(i));bars()}
+function show(){
+ if(points.some((p,i)=>p.some((x,j)=>x-origin[i][j]>half()||origin[i][j]-x>half())))throw Error('outside cell');
+ const H=classify(points),top=classify(extreme);
+ $('actual').textContent=kinds[H.type];$('pin').textContent='Reading '+(index+1);
+ $('stamp').textContent='r = '+dec(BigInt(sets[m-7].times[index]),13);
+ $('pick').textContent='('+row().points[index].map(x=>dec(BigInt(x),n)).join(', ')+')';
+ $('sx').value=Math.round(1000*offset(index,0));$('sy').value=Math.round(1000*offset(index,1));
+ $('where').textContent='Clock '+m+' · '+n+' places';
+ const relative=Number(H.a)/Math.abs(Number(top.a));
+ if(n===m&&(H.a>top.a||top.a>=0n||H.type!=='H'))throw Error('extremal check');
+ $('leading').textContent=n===m?'A / |largest A| = '+relative.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})+'. At corner 409 the ratio reaches −1. It stays negative everywhere.':
+   mode==='rival'||mode==='other'?'One exact fit strictly inside all five squares. Switch between the two examples while keeping every report.':'Each move recalculates the conic using integer arithmetic.';
+ $('advice').textContent=ready()?'Move the dot in any square or send all five to the alternating gold corners.':'Use the two rival fits. At coarse resolutions their dots can coincide on screen.';
+ document.querySelectorAll('.buttons button').forEach(e=>e.setAttribute('aria-pressed',String(e.id===mode)));
+ draw()
+}
+function enter(clock,d){
+ m=clock;n=d;
+ origin=row().points.map(p=>p.map(x=>BigInt(x)*2n*half()));extreme=onEdge(409);
+ classes=Array.from({length:1024},(_,i)=>classify(onEdge(i)).type);
+ const count=c=>classes.filter(t=>t===c).length;
+ if(count('H')!==row().H||count('E')!==row().E)throw Error('corner labels');
+ $('counts').innerHTML=Object.keys(kinds).filter(c=>count(c)).map(c=>'<strong style="color:'+colors[c]+'">'+count(c).toLocaleString('en-US')+'</strong> '+(c==='D'?'other':kinds[c].toLowerCase()+(count(c)===1?'':'s'))).join('<br>');
+ $('decision').classList.toggle('both',!ready());
+ $('decision').textContent=ready()?'Only hyperbolas':'Both types fit';
+ $('why').textContent=m===n?'One extremal coordinate choice controls the full interior. Even that corner forces a proper hyperbola.':n>=12?'Every finer report stays in a larger enclosure checked at twelve places.':'A single pair of rival point sets fits this clock at every precision below twelve except '+m+'.';
+ $('digits').value=String(d);
+ document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.m===m&&+e.dataset.n===n)));
+ $('rival').hidden=ready();$('other').hidden=ready();
+ selection(ready()?'center':'rival')
+}
+for(let j=6;j<=12;j++){
+ let e=document.createElement('small');e.textContent=j+' dp';e.style.textAlign='center';$('picker').append(e)
+}
+for(let i=7;i<=9;i++){
+ let l=document.createElement('div');l.className='nm';l.textContent='For '+i;$('picker').append(l);
+ for(let j=6;j<=12;j++){
+    const btn=document.createElement('button');btn.dataset.m=i;btn.dataset.n=j;
+    btn.className=i===j||j>=12?'good':'both';
+    btn.innerHTML=i===j||j>=12?'H':'H<span>+ E</span>';
+    btn.setAttribute('aria-label','Clock '+i+', '+j+' decimal places. '+(btn.className==='good'?'Hyperbola forced':'Both types fit'));
+    btn.onclick=()=>enter(i,j);$('picker').append(btn)
+ }
+}
+for(let i=0;i<5;i++){
+ const b=document.createElement('button');b.id='pt'+i;b.innerHTML='<canvas aria-hidden="true"></canvas>'+(i+1);
+ b.setAttribute('aria-label','Inspect reading '+(i+1));b.onclick=()=>{index=i;show()};$('boxes').append(b)
+}
+for(const id of ['center','edge','rival','other'])$(id).onclick=()=>selection(id);
+for(let j=0;j<=14;j++)$('digits').add(new Option(j+(j===1?' decimal place':' decimal places'),String(j)));
+$('digits').onchange=()=>enter(m,+$('digits').value);
+for(const [i,nm] of ['sx','sy'].entries())$(nm).oninput=()=>{
+ mode='custom';points[index][i]=origin[index][i]+BigInt($(nm).value)*half()/1000n;show()
+};
+window.addEventListener('resize',draw);enter(7,7);
+</script></body></html>

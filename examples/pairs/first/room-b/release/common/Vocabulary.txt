@@ -1,0 +1,89 @@
+[Lean]
+import Floor
+noncomputable section
+open Pattern Flow Settlement Reserve FollowUp Finset
+
+namespace AfterTheVote
+
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def nextN (a : Nat) := a+1
+def zero := 0
+abbrev Scalar := ℝ
+def allR (f : Scalar → Prop) := ∀ x, f x
+def allM (p : Clock → Prop) := ∀ m, p m
+def allW (p : Rates → Prop) := ∀ w, p w
+def someW (p : Rates → Prop) := ∃ w, p w
+def eqR (x y : Scalar) := x = y
+def leR (x y : Scalar) := x ≤ y
+def positiveR (x : Scalar) := 0 < x
+def subtract (x y : Scalar) := x-y
+def plusR (x y : Scalar) := x+y
+def quotient (x y : Scalar) := x/y
+def productR (x y : Scalar) := x*y
+def masks (n : Nat) : Scalar := 2^n
+def countRF (r f : Nat) : Scalar := ways r f
+def unitMass : Scalar := 1
+def sumTo (n : Nat) (f : Nat → Scalar) := ∑ i ∈ range (n+1), f i
+def table := Observable.Rule
+def legal := Flow.Law
+def past := Reserve.same
+def heldMass := FollowUp.held
+def cellMass := Pattern.cell
+[Rocq]
+From Stdlib Require Import Reals Psatz.
+
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition nextN (a : nat) := S a.
+Definition zero := 0.
+Open Scope R_scope.
+Definition Scalar := R.
+Definition Clock := nat -> nat -> nat -> R.
+Definition Rates := nat -> nat -> R.
+Definition allR (f : Scalar -> Prop) := forall x, f x.
+Definition allM (p : Clock -> Prop) := forall m, p m.
+Definition allW (p : Rates -> Prop) := forall w, p w.
+Definition someW (p : Rates -> Prop) := exists w, p w.
+Definition eqR (x y:R) := x = y.
+Definition leR (x y:R) := x <= y.
+Definition positiveR (x:R) := 0 < x.
+Definition subtract (x y:R) := x-y.
+Definition plusR (x y:R) := x+y.
+Definition quotient (x y:R) := x/y.
+Definition productR (x y:R) := x*y.
+Definition masks (n:nat) : R := 2^n.
+Fixpoint sumTo (n:nat) (f:nat -> R) : R :=
+ match n with O => f O | S k => sumTo k f + f (S k) end.
+Fixpoint choose (n k:nat) : R :=
+ match n,k with
+ | _,O => 1 | O,S _ => 0 | S m,S j => choose m j + choose m (S j)
+ end.
+Definition countRF (r f:nat) : R :=
+ match r,f with O,O => 1 | S m,S j => choose m j | _,_ => 0 end.
+Definition unitMass := 1.
+Record table (M:Clock) : Prop := {
+  start : M O O O = 1;
+  nn : forall n r f, (r<=n)%nat -> 0 <= M n r f;
+  support : forall n r f, (r<=n)%nat -> (r<f \/ (0<r /\ f=0))%nat -> M n r f = 0;
+  toggle : forall n r, (r<=n)%nat -> forall f, (0<f<r)%nat ->
+    INR f * M n r (S f) = INR (r-f) * M n r f;
+  flow : forall n f, (f<=n)%nat ->
+    M (S n) (S n) (S f) = sumTo n (fun r => M n r f - M (S n) r f)
+}.
+Definition legal (w:Rates) := w O O = 1 /\
+ (forall n r, (r<=n)%nat -> 0<=w n r) /\
+ (forall n r, (r<=n)%nat -> w n r = w (S n) r + w (S n) (S n)).
+Definition past (w v:Rates) n :=
+ legal v /\ forall t, (t<=n)%nat -> forall r, (r<=t)%nat -> v t r = w t r.
+Definition size (r:nat) : R := match r with O => 1 | S n => 2^n end.
+Definition heldMass (w:Rates) n h := sumTo n (fun r => size r * w h r).
+Definition cellMass (w:Rates) n r f := countRF r f * w n r.

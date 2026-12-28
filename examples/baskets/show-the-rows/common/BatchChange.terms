@@ -1,0 +1,141 @@
+@@ AllOn
+fun _ => lit
+@@ OneLine
+fun i j => sameN j i
+@@ Failed
+fun m d u i => FitsInside m (d i) u
+@@ PairIn
+fun k t i j => both (ltN i k) (both (ltN j k) (both (neN i j)
+    (both (eqB (t i) lit) (eqB (t j) lit))))
+@@ HasPair
+fun k t => someN (fun i => someN (fun j => PairIn k t i j))
+@@ Twice
+fun k t => anyIndex k (fun i => andB (t i)
+  (anyIndex k (fun j => andB (notB (sameN i j)) (t j))))
+@@ Passed
+fun k m d t u => EveryQuote.Sub k (Failed m d u) t
+@@ Opened
+fun k t f => andB (FitsInside k f t) (anyIndex k f)
+@@ Beyond
+fun k t f => andB (FitsInside k f t) (Twice k f)
+@@ Interaction
+fun k m d t => someRead (fun u => both (Passed k m d t u) (HasPair k (Failed m d u)))
+@@ Joins
+fun d i j x => orB (d i x) (d j x)
+@@ Together
+fun k d t x => anyIndex k (fun i => andB (t i) (d i x))
+@@ PairTest
+fun k m d t => someN (fun i => someN (fun j => both (PairIn k t i j)
+    (Passed k m d t (Joins d i j))))
+@@ Proper
+fun k a t => both (EveryQuote.Sub k a t) (deny (EveryQuote.Sub k t a))
+@@ First
+fun k m d t => both (Interaction k m d t)
+   (eachMark (fun a => implies (Proper k a t) (deny (Interaction k m d a))))
+@@ Forces
+fun k m d t => allN (fun i => allN (fun j => implies (PairIn k t i j)
+    (EveryQuote.Sub m (Together k d t) (Joins d i j))))
+@@ Pattern
+fun k m d t => both (HasPair k t)
+   (both (Passed k m d t (Together k d t)) (Forces k m d t))
+@@ Gain
+fun k m d t e => PayIf (Opened k t (Failed m d (Opposite e)))
+@@ Excess
+fun k m d t e => PayIf (Beyond k t (Failed m d (Opposite e)))
+@@ Batch
+fun k m d t => Tally m (Gain k m d t)
+@@ SeparateCost
+fun k m d t => sumN k (fun i => choose (t i) (Batch k m d (OneLine i)) zero)
+@@ ExtraCost
+fun k m d t => Tally m (Excess k m d t)
+@@ Additive
+fun k m d t => eqN (Batch k m d t) (SeparateCost k m d t)
+@@ Irredundant
+fun k m d => allN (fun i => allN (fun j => implies (ltN i k) (implies (ltN j k)
+   (implies (EveryQuote.Sub m (d i) (d j)) (eqN i j)))))
+@@ AllExcept
+fun i j => notB (sameN i j)
+@@ Possible
+fun k m => someMenu (fun d => both (Irredundant k m d) (First k m d AllOn))
+@@ Closure
+fun k m d i j x => andB (lower x k) (Failed m d (Joins d i j) x)
+@@ Candidate
+fun k m d t => someN (fun i => someN (fun j => both (PairIn k AllOn i j)
+   (EqualOn k (Closure k m d i j) t)))
+@@ FailLaw
+allN (fun m => allMenu (fun d => eachMark (fun u => allN (fun i =>
+  iffP (eqB (Failed m d u i) lit) (EveryQuote.Sub m (d i) u)))))
+@@ PairLaw
+allN (fun k => eachMark (fun t =>
+  iffP (eqB (Twice k t) lit) (HasPair k t)))
+@@ GainLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t => eachMark (fun u =>
+  iffP (eqB (Opened k t (Failed m d u)) lit)
+    (both (Passed k m d t u) (deny (Passed k m d (fun _ => off) u))))))))
+@@ MissedLaw
+allN (fun k => eachMark (fun t => eachMark (fun f =>
+  iffP (eqB (Beyond k t f) lit)
+    (both (eqB (Opened k t f) lit)
+     (allN (fun i => implies (ltN i k) (eqB (Opened k (OneLine i) f) off)))))))
+@@ PairTestLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (Interaction k m d t) (PairTest k m d t)))))
+@@ AllFailLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t => eachMark (fun u =>
+  implies (First k m d t) (implies (Passed k m d t u)
+    (implies (HasPair k (Failed m d u)) (EqualOn k (Failed m d u) t))))))))
+@@ FirstLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (First k m d t) (Pattern k m d t)))))
+@@ SheetLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t => eachMark (fun u =>
+  implies (First k m d t)
+    (iffP (eqB (Beyond k t (Failed m d u)) lit)
+      (both (Passed k m d t u) (EveryQuote.Sub m (Together k d t) u))))))))
+@@ LedgerLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  eqN (Batch k m d t) (addN (SeparateCost k m d t) (ExtraCost k m d t))))))
+@@ WeightLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  both (eqN (Batch k m d t) (Weighted m (Gain k m d t)))
+    (eqN (ExtraCost k m d t) (Weighted m (Excess k m d t)))))))
+@@ StrictLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (ltN (SeparateCost k m d t) (Batch k m d t)) (Interaction k m d t)))))
+@@ AddLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (Additive k m d t) (deny (PairTest k m d t))))))
+@@ BatchLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (First k m d t)
+    (both (ltN (SeparateCost k m d t) (Batch k m d t))
+     (eachMark (fun a => implies (Proper k a t) (Additive k m d a))))))))
+@@ SharpLaw
+allN (fun k => allN (fun m =>
+  implies (leN two k) (implies (leN k m)
+    (both (Irredundant k m AllExcept) (First k m AllExcept AllOn)))))
+@@ LimitLaw
+allN (fun k => allN (fun m =>
+  iffP (Possible k m) (both (leN two k) (leN k m))))
+@@ TriangleLaw
+both (eqN (SeparateCost three three AllExcept AllOn) six)
+    (both (eqN (ExtraCost three three AllExcept AllOn) six)
+      (eqN (Batch three three AllExcept AllOn) (addN six six)))
+@@ SeventeenLaw
+both (Possible seventeen seventeen) (deny (Possible seventeen (minus seventeen one)))
+@@ FloorLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t => eachMark (fun u =>
+  implies (eqB (Beyond k t (Failed m d u)) lit)
+    (leN (Weight m (Opposite u)) (ExtraCost k m d t)))))))
+@@ CrownLaw
+allN (fun k => allN (fun m =>
+  implies (leN two k) (eqN (ExtraCost k m AllExcept AllOn) (Fact m))))
+@@ ReachLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (Interaction k m d t)
+    (someRead (fun a => both (Candidate k m d a) (EveryQuote.Sub k a t)))))))
+@@ MinimalLaw
+allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun t =>
+  iffP (First k m d t)
+    (both (Candidate k m d t)
+      (eachMark (fun a => implies (Proper k a t) (deny (Candidate k m d a)))))))))

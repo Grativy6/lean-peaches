@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd gaps · The Bell at the Pie Fair</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　166 × 167</b><nav><a href="#question">The fair</a><a href="#desk">Open the books</a><a href="#different">Different covers</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Odd gaps</h1><p>Each baker sold zero pies or one. Each sign between neighbors says they sold one together. Exactly one sign is wrong. Jo wants to know whether it should say <strong>zero or two</strong>.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#284148" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <g transform="rotate(10 112 69)">
+ <path d="M80 35V20l9-8h36l10 8v15" fill="#8bbdaf"/>
+ <circle cx="108" cy="114" r="18" fill="#d67848"/>
+ <path fill="#efb64d" d="M41 109q20-17 22-44c4-55 84-55 89 0q2 27 22 44Z"/>
+ <rect x="34" y="103" width="148" height="12" rx="6" fill="#ffe1a2"/>
+ <path d="M66 54q39 7 83 0m-85 9q44 7 87 0M55 91q51-6 105 0"/>
+ <path d="M76 51q10-16 26-15M74 74l-4 10" stroke="#fff4d2" stroke-width="5"/></g>
+ <path d="M37 41 17 31m25-2-11-17M36 55l-24-1m167 8 21-8m-19 23 24 4m-32-32 11-18" stroke="#a64d2a" stroke-width="4"/>
+</svg>
+</section>
+<section id="question" class="demo">
+ <div class="kicker">01　/　Before the bell</div>
+ <h2>Five possible mistakes in each ring</h2>
+ <p>The dark signs are the ones still in play. Either correction is possible at each. Jo can open one stall’s book at a time and choose the next book after seeing the answer.</p>
+ <div class="circles"><svg viewBox="0 0 250 224" role="img" aria-label="Possible signs 0, 2, 4, 6, 8"><circle cx="125" cy="112" r="89" stroke="#b09b73" stroke-width="2" fill="none"/><g transform="translate(125 24)" class="on"><circle r="19"/><text y="6">0</text></g><g transform="translate(187 45)" class="off"><circle r="19"/><text y="6">1</text></g><g transform="translate(220 97)" class="on"><circle r="19"/><text y="6">2</text></g><g transform="translate(208 156)" class="off"><circle r="19"/><text y="6">3</text></g><g transform="translate(158 195)" class="on"><circle r="19"/><text y="6">4</text></g><g transform="translate(92 195)" class="off"><circle r="19"/><text y="6">5</text></g><g transform="translate(42 156)" class="on"><circle r="19"/><text y="6">6</text></g><g transform="translate(30 97)" class="off"><circle r="19"/><text y="6">7</text></g><g transform="translate(63 45)" class="on"><circle r="19"/><text y="6">8</text></g><text x="125" y="109" class="letter">A</text><text x="125" y="133" class="small">5 signs</text></svg><svg viewBox="0 0 250 224" role="img" aria-label="Possible signs 0, 1, 2, 3, 4"><circle cx="125" cy="112" r="89" stroke="#b09b73" stroke-width="2" fill="none"/><g transform="translate(125 24)" class="on"><circle r="19"/><text y="6">0</text></g><g transform="translate(187 45)" class="on"><circle r="19"/><text y="6">1</text></g><g transform="translate(220 97)" class="on"><circle r="19"/><text y="6">2</text></g><g transform="translate(208 156)" class="on"><circle r="19"/><text y="6">3</text></g><g transform="translate(158 195)" class="on"><circle r="19"/><text y="6">4</text></g><g transform="translate(92 195)" class="off"><circle r="19"/><text y="6">5</text></g><g transform="translate(42 156)" class="off"><circle r="19"/><text y="6">6</text></g><g transform="translate(30 97)" class="off"><circle r="19"/><text y="6">7</text></g><g transform="translate(63 45)" class="off"><circle r="19"/><text y="6">8</text></g><text x="125" y="109" class="letter">B</text><text x="125" y="133" class="small">5 signs</text></svg></div>
+ <p><strong>Which ring needs fewer books in the worst case?</strong></p>
+ <div class="buttons"><button data-guess="A">Ring A</button><button data-guess="B">Ring B</button><button class="soft" data-guess="same">Same price</button></div>
+ <div id="answer" hidden aria-live="polite"><b id="feedback"></b><p>Count the steps between successive dark signs, including the step back to the start. Ring A has one odd gap. Ring B has five. A single book can settle A. In B, Jo may need four.</p></div>
+</section>
+<section id="desk">
+ <div class="kicker">02　/　Try a different cloth</div>
+ <h2>Which books would Jo open?</h2>
+ <p>Sign j sits between stalls j and j+1, wrapping back to zero. Enter only the signs that could be wrong. The cover rule can exclude a location even if the cloth hides it.</p>
+ <div class="buttons" id="presets">
+  <button class="soft" id="even">Ring A</button><button class="soft" id="three">Three odd gaps</button><button class="soft" id="five">Ring B</button>
+  <button class="soft" id="wrap">Across zero</button><button class="soft" id="asym">Different covers</button>
+ </div>
+ <div class="edit">
+ <label>Stalls<select id="n"><option>1</option><option>3</option><option>5</option><option>7</option><option selected>9</option><option>11</option><option>13</option></select></label>
+ <label>Signs if zero<input id="low" value="0 1 2 4 6" autocomplete="off"></label>
+ <label>Signs if two<input id="high" value="0 1 2 4 6" autocomplete="off"></label>
+ </div>
+ <p class="muted">Use increasing positions separated by spaces or commas. An empty field rules out that correction.</p>
+ <div class="buttons"><button id="run">Find the shortest plans</button><button class="soft" id="copy">Use the first list for both</button></div>
+ <p id="message" role="status"></p>
+ <div id="result" hidden>
+  <div class="strip" id="gaps"></div><p id="scope"></p>
+  <p id="privacy"></p>
+  <table><caption>Choose a question to inspect its plan</caption>
+  <thead><tr><th>Goal</th><th>Fixed</th><th>Adaptive</th></tr></thead>
+  <tbody><tr><th><button class="soft" data-part="amount">Correction</button></th><td id="amountF"></td><td id="amountA"></td></tr><tr><th><button class="soft" data-part="ledger">Whole ledger</button></th><td id="ledgerF"></td><td id="ledgerA"></td></tr><tr><th><button class="soft" data-part="zero">Location if zero</button></th><td id="zeroF"></td><td id="zeroA"></td></tr><tr><th><button class="soft" data-part="two">Location if two</button></th><td id="twoF"></td><td id="twoA"></td></tr>
+  </tbody></table>
+  <p class="muted">Fixed means choosing all the books in advance. Adaptive counts the longest path when later questions can depend on earlier answers.</p>
+  <section class="demo" id="steps">
+   <div class="kicker" id="part"></div>
+   <h3 id="ask" aria-live="polite"></h3><p id="remain"></p>
+   <div class="buttons"><button id="read0">Sold zero</button><button id="read1">Sold one</button><button class="soft" id="back">Back</button><button class="soft" id="reset">Restart</button></div>
+   <p id="trail"></p>
+   <details><summary id="worldCount">Remaining ledgers</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Sign</th><th>Amount</th><th>Sales, starting at stall 0</th></tr></thead><tbody id="worlds"></tbody></table></div></details>
+   <p id="fixed"></p>
+  </section>
+  <button class="soft" id="check">Check all four plans again</button>
+ </div>
+ <div class="carry">
+  <label for="note">What could the cloth be telling Jo?</label>
+  <textarea id="note" rows="2" placeholder="Leave your challenge for the next reader"></textarea>
+  <div class="buttons"><button id="save" hidden>Save plans + note</button><button class="soft" id="inputs">Save inputs</button></div>
+  <p class="muted">The result includes every branch, even those you skipped. Files stay on your device. <a href="MAP.md">Recheck a receipt</a></p>
+ </div>
+</section>
+<section id="different" class="demo"><div class="kicker">03　/　Where the rule breaks</div>
+ <h2>Does the report depend on the amount?</h2>
+ <p>On three stalls, leave every sign possible for either amount. Jo needs all three books in the worst case. Now let zero occur at signs 0 and 2, and two only at sign 1. The same three signs appear in the combined list.</p>
+ <p>Could one book settle the new case? Try it and inspect the two possible answers.</p>
+ <button id="control">Load the three-stall case</button>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="ARGUMENT.md">Proof</a><a href="CARD.md">Row key</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav>
+<p>Room A　/　28 December 2026　·　The Bell at the Pie Fair and Under the Cloth</p></footer>
+<script src="bell.js"></script><script src="audit.js"></script><script src="page.js"></script></body></html>

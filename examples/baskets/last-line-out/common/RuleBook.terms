@@ -1,0 +1,147 @@
+@@ Choices
+fun n m d w => allN (fun b => implies (ltN b n)
+  (both (ltN (w b) m) (eqB (d b (w b)) lit)))
+@@ Volume
+fun n m d => scan one (fun b z => times z (size m (d b))) n
+@@ Serial
+fun n m d w => scan zero (fun b z =>
+  addN (times z (size m (d b))) (size (w b) (d b))) n
+@@ Copies
+fun t k p i x => andB (notB (sameN i zero))
+  (Specialists t k (p (minus i one)) x)
+@@ Blocks
+fun p a b j => andB (sameN (p j) b) (a j)
+@@ Hits
+fun n m p s => allN (fun b => implies (ltN b n)
+  (someN (fun j => both (ltN j m)
+    (both (eqN (p j) b) (eqB (s (successor j)) lit)))))
+@@ Single
+fun m p s => allN (fun j => allN (fun h =>
+  implies (ltN j m) (implies (ltN h m) (implies (eqN (p j) (p h))
+    (implies (eqB (s (successor j)) lit)
+      (implies (eqB (s (successor h)) lit) (eqN j h)))))))
+@@ Line
+fun t k m p s => PrimeGroup t k (successor m) (Copies t k p) FirstOnly zero s
+@@ Allowed
+fun t k m p a s => both (Line t k m p s)
+  (allN (fun j => implies (ltN j m)
+   (implies (eqB (s (successor j)) lit) (eqB (a j) lit))))
+@@ Shows
+fun m p w s => both (eqB (s zero) off)
+  (allN (fun j => implies (ltN j m)
+    (iffP (eqB (s (successor j)) lit) (eqN (w (p j)) j))))
+@@ Page
+fun n m p a z s => someMap (fun w =>
+  both (Choices n m (Blocks p a) w)
+    (both (eqN (Serial n m (Blocks p a) w) z) (Shows m p w s)))
+@@ EqualOn
+fun m s u => allN (fun j => implies (ltN j m) (eqB (s j) (u j)))
+@@ Lists
+fun m q f => someMenu (fun v => eachMark (fun s =>
+  implies (f s) (someN (fun j => both (ltN j q) (EqualOn m s (v j))))))
+@@ Indexed
+fun m q f page =>
+  both (allN (fun z => eachMark (fun s => implies (page z s) (both (ltN z q) (f s)))))
+   (both (allN (fun z => implies (ltN z q) (someRead (fun s => page z s))))
+    (both (eachMark (fun s => implies (f s) (someN (fun z => page z s))))
+     (allN (fun z => allN (fun y => eachMark (fun s => eachMark (fun u =>
+       implies (page z s) (implies (page y u) (iffP (eqN z y) (EqualOn m s u))))))))))
+@@ Total
+fun n m p a => Volume n m (Blocks p a)
+@@ AllRows
+fun _ => lit
+@@ Late
+fun r j => notB (lower (r (successor j)) (r zero))
+@@ Missed
+fun t k m p r s => both (Line t k m p s)
+  (deny (EarlierOne (successor m) r zero s))
+@@ Cleared
+fun n m p r => someN (fun b => both (ltN b n)
+  (allN (fun j => implies (ltN j m)
+   (implies (eqN (p j) b) (ltN (r (successor j)) (r zero))))))
+@@ Twins
+fun n j => choose (lower j n) j (minus j n)
+@@ DigitLaw
+allN (fun m => eachMark (fun s => allN (fun i =>
+  implies (ltN i (size m s))
+    (someN (fun x => both (ltN x m) (both (eqB (s x) lit) (eqN (size x s) i)))))))
+@@ RangeLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w =>
+  implies (Choices n m d w) (ltN (Serial n m d w) (Volume n m d))))))
+@@ UniqueLaw
+allN (fun n => allN (fun m => allMenu (fun d => allMap (fun w => allMap (fun v =>
+  implies (Choices n m d w) (implies (Choices n m d v)
+   (iffP (eqN (Serial n m d w) (Serial n m d v))
+     (allN (fun b => implies (ltN b n) (eqN (w b) (v b)))))))))))
+@@ FillLaw
+allN (fun n => allN (fun m => allMenu (fun d => allN (fun z =>
+  implies (ltN z (Volume n m d))
+   (someMap (fun w => both (Choices n m d w) (eqN (Serial n m d w) z)))))))
+@@ FocusLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p =>
+  Focus t k (successor m) (Copies t k p) FirstOnly zero))))
+@@ MeetLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => eachMark (fun s =>
+  implies (Fits m (Ways t k) p) (implies (eqB (s zero) off)
+    (iffP (Required t k (successor m) (Copies t k p) FirstOnly zero s)
+      (Hits (Ways t k) m p s))))))))
+@@ SingleLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => eachMark (fun s =>
+  implies (Fits m (Ways t k) p)
+    (iffP (Line t k m p s)
+      (both (eqB (s zero) off) (both (Hits (Ways t k) m p s) (Single m p s)))))))))
+@@ ChoiceLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => eachMark (fun a => eachMark (fun s =>
+  implies (Fits m (Ways t k) p)
+    (iffP (Allowed t k m p a s)
+      (someMap (fun w => both (Choices (Ways t k) m (Blocks p a) w) (Shows m p w s))))))))))
+@@ IndexLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => eachMark (fun a =>
+  implies (Fits m (Ways t k) p)
+    (Indexed (successor m) (Total (Ways t k) m p a)
+      (Allowed t k m p a) (Page (Ways t k) m p a)))))))
+@@ SpaceLaw
+allN (fun m => allN (fun q => eachFamily (fun f => eachLabeling (fun page => allN (fun h =>
+  implies (Indexed m q f page)
+    (iffP (Lists m h f) (leN q h)))))))
+@@ PriceLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => allN (fun h =>
+  implies (Fits m (Ways t k) p)
+    (iffP (Lists (successor m) h (Line t k m p))
+      (leN (Total (Ways t k) m p AllRows) h)))))))
+@@ MissingLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => allMap (fun r =>
+  implies (Fits m (Ways t k) p)
+    (Indexed (successor m) (Total (Ways t k) m p (Late r))
+      (Missed t k m p r) (Page (Ways t k) m p (Late r))))))))
+@@ TallyLaw
+allN (fun n => allN (fun m => allMap (fun p => allMap (fun r =>
+  iffP (eqN (Total n m p (Late r)) zero) (Cleared n m p r)))))
+@@ DecisionLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => allMap (fun r =>
+  implies (Fits m (Ways t k) p) (implies (Order (successor m) r)
+    (iffP (Ends t k (successor m) (Copies t k p) r FirstOnly)
+      (eqN (Total (Ways t k) m p (Late r)) zero))))))))
+@@ ChallengeLaw
+allN (fun t => allN (fun k => allN (fun m => allMap (fun p => allN (fun z => eachMark (fun s =>
+  implies (Fits m (Ways t k) p)
+   (implies (Page (Ways t k) m p AllRows z s)
+    (both (Order (successor m) (Avoid (successor m) FirstOnly zero s))
+     (both (deny (Ends t k (successor m) (Copies t k p) (Avoid (successor m) FirstOnly zero s) FirstOnly))
+      (eachMark (fun u => implies (Line t k m p u)
+       (iffP (deny (EarlierOne (successor m) (Avoid (successor m) FirstOnly zero s) zero u))
+         (EqualOn (successor m) s u)))))))))))))
+@@ TwinLaw
+allN (fun n =>
+  both (Fits (addN n n) n (Twins n))
+    (eqN (Total n (addN n n) (Twins n) AllRows) (power n)))
+@@ DoubleLaw
+allN (fun t => allN (fun k => allN (fun h =>
+  iffP (Lists (successor (addN (Ways t k) (Ways t k))) h
+      (Line t k (addN (Ways t k) (Ways t k)) (Twins (Ways t k))))
+    (leN (power (Ways t k)) h))))
+@@ SeventeenLaw
+allN (fun h =>
+  iffP (Lists (successor (times seventeen (power four))) h
+       (Line seventeen two (times seventeen (power four)) (Twins (times seventeen (power three)))))
+    (leN (power (times seventeen (power three))) h))

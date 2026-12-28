@@ -1,0 +1,85 @@
+@@ top
+  fun e => addN (times 4 (power e)) 1
+@@ mid
+  fun e => times 2 (power e)
+@@ near
+  fun e t => minN t (subN (top e) t)
+@@ inner
+  fun e x => both (ltN (power e) x) (both (ltN x (mid e)) (eqN (modN x 8) 1))
+@@ good
+  fun e x r => either (both (eqN x (mid e)) (ltN (times 2 r) e))
+    (both (eqN r 0) (inner e x))
+@@ triple
+  fun e t a b c => both (picks e A t a) (both (picks e B t b) (picks e C t c))
+@@ present
+  fun e t => both (available e A t) (both (available e B t) (available e C t))
+@@ endPair
+  fun e => addN (mid e) 1
+@@ plusEight
+  fun e => addN (mid e) 8
+@@ OriginalLaw
+  both (samePrimes 3 A B)
+    (both (sole 3 A 17 15) (both (sole 3 B 17 16) (deny (available 3 C 17))))
+@@ ActualLaw
+  allN (fun e => allR (fun i => allN (fun x =>
+    iffP (available e i x) (seen (power e) i x))))
+@@ LowerLaw
+  allN (fun e => allN (fun t => given (leN t (mid e)) (
+    allR (fun i => allN (fun k =>
+    iffP (picks e i t k) (both (diff t (hole (power e) i))
+      (eqN k (size e (source (power e) i t)))))))))
+@@ UpperLaw
+  allN (fun e => allN (fun t => given (leN t (mid e)) (
+    allR (fun i => allN (fun k =>
+    iffP (picks e i (subN (top e) t) k) (both (diff t (hole (power e) i))
+      (eqN k (subN (addN e 2) (size e (source (power e) i t))))))))))
+@@ UniqueLaw
+  allN (fun e => allR (fun i => allN (fun t =>
+    allN (fun a => allN (fun b => given (picks e i t a) (
+    given (picks e i t b) (
+    eqN a b)))))))
+@@ ErrorLaw
+  allN (fun r => allN (fun a => allN (fun b =>
+    iffP (close (times 2 r) a b)
+      (anyN (fun y => both (close r a y) (close r b y))))))
+@@ MirrorLaw
+  allN (fun e => allN (fun t => given (leN t (top e)) (
+    allN (fun r =>
+    iffP (wins e t r) (wins e (subN (top e) t) r)))))
+@@ LowLaw
+  allN (fun e => allN (fun t => given (leN 2 e) (
+    given (leN t (mid e)) (allN (fun r =>
+    iffP (wins e t r) (good e t r))))))
+@@ ExactLaw
+  allN (fun e => allN (fun t => given (leN 2 e) (
+    given (leN t (top e)) (allN (fun r =>
+    iffP (wins e t r) (good e (near e t) r))))))
+@@ SharedLaw
+  allN (fun e => allN (fun t => given (leN 2 e) (
+    given (leN t (top e)) (
+    iffP (both (present e t) (wins e t 0)) (inner e (near e t))))))
+@@ PrimeLaw
+  allN (fun e => allN (fun t => allN (fun r =>
+    given (leN 2 e) (given (leN t (top e)) (given (prime t) (
+    iffP (wins e t r) (either (both (eqN t (endPair e)) (ltN (times 2 r) e))
+      (both (eqN r 0) (inner e t)))))))))
+@@ OptimumLaw
+  allN (fun e => allN (fun r => given (leN 2 e) (
+    iffP (anyN (fun t => both (leN t (top e)) (wins e t r))) (ltN (times 2 r) e))))
+@@ PivotLaw
+  allN (fun e => given (leN 2 e) (
+    both (picks e A (endPair e) (addN e 1))
+      (both (picks e B (endPair e) 1) (deny (available e C (endPair e))))))
+@@ ParityLaw
+  allN (fun e =>
+    iffP (diff (modN (addN e 1) 2) (modN 1 2)) (eqN (modN e 2) 1))
+@@ LowestLaw
+  allN (fun e => given (leN 2 e) (
+    triple e (addN (power e) 1) e 1 2))
+@@ FixedLaw
+  allN (fun e => given (leN 3 e) (
+    both (leN (plusEight e) (top e)) (triple e (plusEight e) 2 4 3)))
+@@ ResidueLaw
+  allN (fun e => allN (fun q => given (leN 3 e) (
+    given (ltN 0 q) (
+    iffP (commonMod e q) (leN 3 q)))))

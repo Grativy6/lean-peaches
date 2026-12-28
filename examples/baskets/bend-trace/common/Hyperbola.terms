@@ -1,0 +1,71 @@
+@@ Sq
+fun z => mulZ z z
+@@ U
+fun t x y => addZ (double (subZ x y)) (mulZ h687 t)
+@@ V
+fun t x y => addZ (double (addZ x y)) (mulZ h204 t)
+@@ P
+fun t x y => subZ (subZ (mulZ h141336 t) (mulZ h296 x)) (mulZ h1282 y)
+@@ Q
+fun t x y => addZ (subZ (mulZ h809700 t) (mulZ h876 x)) (mulZ h792 y)
+@@ F
+fun t x y => subZ (addZ
+    (subZ (subZ (mulZ h290 (Sq x)) (mulZ h1623 (mulZ x y))) (mulZ h245 (Sq y)))
+    (subZ (mulZ h274110 (mulZ t y)) (mulZ h198825 (mulZ t x))))
+    (mulZ h131857839 (Sq t))
+@@ Along
+fun t x y => subZ (subZ (mulZ h580 x) (mulZ h1623 y)) (mulZ h198825 t)
+@@ Across
+fun t _x y => addZ (mulZ deltaH y) (mulZ h163709175 t)
+@@ Level
+fun t x y => eqZ (subZ (mulZ deltaH (Sq (Along t x y))) (Sq (Across t x y))) (mulZ levelH (Sq t))
+@@ Curve
+fun t x y => eqZ (F t x y) zz
+@@ ArcHere
+fun t x y => both (ltZ zz t) (both (Curve t x y) (Domain (U t x y) (P t x y)))
+@@ MeetWidth
+fun d e t x y => both (Domain d e) (HingeAt d e t x y)
+@@ EliminationLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  eqZ (subZ (mulZ (P t x y) (V t x y)) (mulZ (Q t x y) (U t x y))) (mulZ h4 (F t x y)))))
+@@ SystemLaw
+allZ (fun d => allZ (fun e => allZ (fun t => allZ (fun x => allZ (fun y =>
+  iffP (Rails d e t x y) (both
+   (eqZ (mulZ d (P t x y)) (mulZ e (U t x y)))
+   (eqZ (mulZ d (Q t x y)) (mulZ e (V t x y)))))))))
+@@ SignatureLaw
+both (eqZ (addZ (Sq h1623) (mulZ h4 (mulZ h290 h245))) deltaH)
+   (both (ltZ zz deltaH) (both (ltZ zz levelH) (ltZ zz (mulZ h580 deltaH))))
+@@ NormalLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  iffP (Curve t x y) (Level t x y))))
+@@ AxisLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  both (eqZ (subZ (mulZ deltaH (Along t x y))
+    (mulZ h580 (subZ (mulZ deltaH x) (mulZ centerX t)))) (negZ (mulZ h1623 (Across t x y))))
+   (eqZ (Across t x y) (addZ (mulZ deltaH y) (mulZ h163709175 t))))))
+@@ SideLaw
+allZ (fun d => allZ (fun e => allZ (fun t => allZ (fun x => allZ (fun y =>
+  imp (ltZ zz t) (imp (MeetWidth d e t x y) (both (ltZ zz (U t x y)) (ltZ zz (Along t x y)))))))))
+@@ ArcLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  iffP (Reached t x y) (ArcHere t x y))))
+@@ InverseLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  imp (Reached t x y) (MeetWidth (U t x y) (P t x y) t x y))))
+@@ ReadLaw
+allZ (fun d => allZ (fun e => allZ (fun t => allZ (fun x => allZ (fun y =>
+  imp (ltZ zz t) (imp (MeetWidth d e t x y)
+   (eqZ (mulZ (subZ d e) (U t x y)) (mulZ d (subZ (U t x y) (P t x y))))))))))
+@@ SingleLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b => allZ (fun t => allZ (fun x => allZ (fun y =>
+  imp (ltZ zz t) (imp (MeetWidth d e t x y) (imp (MeetWidth a b t x y)
+    (eqZ (mulZ d b) (mulZ a e)))))))))))
+@@ PivotLaw
+both (Curve h2 westX c308) (both (Curve whole blueX blueY)
+   (both (ltZ (Along h2 westX c308) zz) (ltZ zz (Along whole blueX blueY))))
+@@ OutsideLaw
+both (deny (Reached h2 westX c308)) (deny (Reached whole blueX blueY))
+@@ PoleLaw
+both (Curve h4 poleX poleY) (both (eqZ (U h4 poleX poleY) zz)
+  (both (eqZ (V h4 poleX poleY) zz) (deny (eqZ (P h4 poleX poleY) zz))))

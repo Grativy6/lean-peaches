@@ -1,0 +1,53 @@
+[Lean]
+import TwoAtTheTill
+
+/-! Three-question audits of eight records in opposite pairs. -/
+namespace FiveFaces
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill
+
+def fifteen : Nat := 15
+def label (r : Row) (i : Nat) := r[i]?.getD 0
+def heads : History := [[0,0,0,0],[0,0,0,1],[0,0,1,0],[0,0,1,1],[0,1,0,0],[0,1,0,1],[0,1,1,0],[0,1,1,1]]
+def early (x i : Nat) := decide (label (heads[x]?.getD []) i=1)
+def lessB (x y : Nat) := decide (x<y)
+def applyB (p : Bool) (x y : Bool) := if p then x else y
+def selectN (r : Row) (f : Nat → Bool) := r.filter f
+def each (r : Row) (f : Nat → Bool) := r.all f
+def belowAll (n : Nat) (p : Nat → Bool) := (List.range n).all p
+def anyBelow (n : Nat) (p : Nat → Bool) := (List.range n).any p
+def indices (n : Nat) := List.range n
+def differentKeys (r : Row) := r.Nodup
+def countIf (r : Row) (p : Nat → Bool) := (r.filter p).length
+def sameBool (p q : Bool) := decide (p=q)
+def together (p : Nat → Nat → Bool) : Row → Bool
+  | [] => true
+  | a::s => s.all (p a) && together p s
+def mapHist (f : Nat → Row) (r : Row) := r.map f
+def parityN (x : Nat) := x%2
+def noColumn (r : Row) (x : Nat) := x∉r
+def sample : Row := [0,7,11,12,13,10,6]
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill.
+
+Definition fifteen : nat := 15.
+Definition label (r:Row) (i:nat) := nth i r 0.
+Definition heads : History := [[0;0;0;0];[0;0;0;1];[0;0;1;0];[0;0;1;1];[0;1;0;0];[0;1;0;1];[0;1;1;0];[0;1;1;1]].
+Definition early (x i:nat) := label (nth x heads []) i=?1.
+Definition lessB (x y:nat) := x<?y.
+Definition applyB (p:bool) (x y:bool) := if p then x else y.
+Definition selectN (r:Row) (f:nat->bool) := filter f r.
+Definition each (r:Row) (f:nat->bool) := forallb f r.
+Definition belowAll (n:nat) (p:nat->bool) := forallb p (seq 0 n).
+Definition anyBelow (n:nat) (p:nat->bool) := existsb p (seq 0 n).
+Definition indices (n:nat) := seq 0 n.
+Definition differentKeys (r:Row) := NoDup r.
+Definition countIf (r:Row) (p:nat->bool) := length (filter p r).
+Definition sameBool (p q:bool) := Bool.eqb p q.
+Fixpoint together (p:nat->nat->bool) (r:Row) :=
+  match r with []=>true | a::s=> forallb (p a) s && together p s end.
+Definition mapHist (f:nat->Row) (r:Row) := map f r.
+Definition parityN (x:nat) := x mod 2.
+Definition noColumn (r:Row) (x:nat) := ~In x r.
+Definition sample : Row := [0;7;11;12;13;10;6].

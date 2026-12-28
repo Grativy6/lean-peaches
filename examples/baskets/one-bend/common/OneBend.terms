@@ -1,0 +1,115 @@
+@@ Joint
+fun m s p => orB (m p) (s p)
+@@ Shared
+fun m s p => andB (m p) (s p)
+@@ Inside
+fun l m t => allP (fun p => imp (member l p) (imp (yes (m p)) (yes (t p))))
+@@ OneLine
+fun w m => someZ (fun u => someZ (fun v => someZ (fun h =>
+  both (Proper u v) (Nested m (Band w u v h)))))
+@@ TwoLines
+fun w m => someM (fun s => someM (fun t =>
+  both (OneLine w s) (both (OneLine w t) (Nested m (Joint s t)))))
+@@ Within
+fun w d x y => leZ (mag (double (subZ (mulZ (castZ d) x) y))) (castZ (prod w d))
+@@ Cell
+fun w d p z => both (Within w d (xx p) (xx z)) (Within w d (yy p) (yy z))
+@@ OnLine
+fun u v c z => eqZ (Dot u v z) (Dot u v c)
+@@ Segment
+fun c a z => both (OnLine (Ydiff c a) (negZ (Xdiff c a)) c z)
+  (both (inRange (xx c) (xx a) (xx z)) (inRange (yy c) (yy a) (yy z)))
+@@ Arm
+fun c a => Proper (Ydiff c a) (negZ (Xdiff c a))
+@@ Touch
+fun w d c a b p => someP (fun z =>
+  both (Cell w d p z) (either (Segment c a z) (Segment c b z)))
+@@ Trace
+fun w d c a b m => both (positive d) (both (Arm c a) (both (Arm c b)
+  (allP (fun p => imp (yes (m p)) (Touch w d c a b p)))))
+@@ Bend
+fun w m => someN (fun d => someP (fun c => someP (fun a => someP (fun b =>
+  Trace w d c a b m))))
+@@ Corner
+fun w m => someN (fun d => someP (fun c => someP (fun a => someP (fun b =>
+  both (deny (eqZ (Area c a b) zz)) (Trace w d c a b m)))))
+@@ Cap
+fun w l n => allM (fun m => imp (TwoLines w m) (below (hits l m) n))
+@@ Reaches
+fun w l n => someM (fun m => both (Corner w m) (same (hits l m) n))
+@@ Allowance
+fun w l f => someM (fun m => both (Bend w m) (below (lengthOf l) (plus (hits l m) f)))
+@@ PossibleSize
+fun w l n => someM (fun m => both (Bend w m) (below n (hits l m)))
+@@ Rare
+fun w l k t => allM (fun m => imp (OneLine w m)
+    (either (below (hits l m) k) (Inside l m t)))
+@@ PairTest
+fun w k t a b l => orB (leb (hits l (Near w a b)) k)
+    (andB (andB (t a) (t b)) (every l (fun p => orB (notB (Near w a b p)) (t p))))
+@@ FlagTest
+fun w k t l => allLater (fun a => allLater (PairTest w k t a)) l
+@@ StripOf
+fun w d u v c => Band w (mulZ (castZ d) u) (mulZ (castZ d) v) (double (Dot u v c))
+@@ LowerEdge
+fun w u v p q => leZ (Dot u v p) (addZ (Dot u v q) (mulZ (castZ w) (Norm u v)))
+@@ Supported
+fun w m p => someZ (fun u => someZ (fun v =>
+  both (Proper u v) (allP (fun q => imp (yes (m q)) (LowerEdge w u v p q)))))
+@@ FitsAll
+fun w l => someM (fun m => both (Bend w m) (Admits m l))
+@@ InclusionLaw
+allS (fun l => allM (fun m => allM (fun t => 
+  imp (Inside l m t) (below (hits l m) (hits l t)))))
+@@ AccountingLaw
+allS (fun l => allM (fun m => allM (fun s => 
+  same (plus (hits l (Joint m s)) (hits l (Shared m s))) (plus (hits l m) (hits l s)))))
+@@ SegmentLaw
+allP (fun c => allP (fun a => allP (fun z => 
+  imp (yes (smaller (xx a) (xx c))) (imp (Segment c a z) (leZ (xx z) (xx c))))))
+@@ ScaleLaw
+allN (fun d => allZ (fun u => allZ (fun v => 
+  imp (positive d) (imp (Proper u v) (Proper (mulZ (castZ d) u) (mulZ (castZ d) v))))))
+@@ BoxLaw
+allN (fun w => allN (fun d => allZ (fun u => allZ (fun v => allP (fun c => allP (fun p => allP (fun z => 
+  imp (Cell w d p z) (imp (OnLine u v c z) (yes (StripOf w d u v c p))))))))))
+@@ ArmLaw
+allN (fun w => allN (fun d => allP (fun c => allP (fun a => 
+  imp (positive d) (imp (Arm c a) (OneLine w (StripOf w d (Ydiff c a) (negZ (Xdiff c a)) c)))))))
+@@ ExtensionLaw
+allN (fun w => allM (fun m => 
+  imp (Bend w m) (TwoLines w m)))
+@@ CornerLaw
+allN (fun w => allM (fun m => 
+  imp (Corner w m) (Bend w m)))
+@@ SingleLaw
+allN (fun w => allS (fun l => allN (fun n => allM (fun m => 
+  imp (Ceiling w l n) (imp (OneLine w m) (below (hits l m) n))))))
+@@ DoubleLaw
+allN (fun w => allS (fun l => allN (fun n => 
+  imp (Ceiling w l n) (Cap w l (plus n n)))))
+@@ FlagLaw
+allN (fun w => allN (fun k => allM (fun t => allS (fun l => 
+  imp (yes (FlagTest w k t l)) (Rare w l (plus k two) t)))))
+@@ BottleneckLaw
+allN (fun w => allS (fun l => allN (fun k => allN (fun n => allM (fun t => 
+  imp (Rare w l k t) (imp (below (hits l t) n)
+    (imp (below k n) (Cap w l (plus n k)))))))))
+@@ GuaranteeLaw
+allN (fun w => allS (fun l => allN (fun n => allN (fun f => 
+  imp (Cap w l n) (imp (Reaches w l n)
+    (iffP (PossibleSize w l f) (below f n)))))))
+@@ LossLaw
+allN (fun w => allS (fun l => allN (fun n => allN (fun f => 
+  imp (Cap w l n) (imp (Reaches w l n)
+    (iffP (Allowance w l f) (below (lengthOf l) (plus n f))))))))
+@@ HalfPlaneLaw
+allP (fun c => allP (fun a => allP (fun z => allZ (fun u => allZ (fun v => 
+  imp (Arm c a) (imp (Segment c a z)
+    (imp (leZ (Dot u v c) (Dot u v a)) (leZ (Dot u v c) (Dot u v z)))))))))
+@@ EdgeLaw
+allN (fun w => allM (fun m => allP (fun p => 
+  imp (Bend w m) (imp (yes (m p)) (Supported w m p)))))
+@@ TripleLaw
+allN (fun w => allP (fun p => allP (fun q => allP (fun z => 
+  FitsAll w (triple p q z)))))

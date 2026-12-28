@@ -1,0 +1,212 @@
+@@ AtMostOne
+fun x z => andB (sameN (width x) (width z)) (lessB (mismatch x z) two)
+@@ Separated
+fun u c n d => both (differentKeys u) (both
+  (allN (fun i => implies (has i u) (eqN (width (c i)) n)))
+  (allN (fun i => allN (fun j => implies (has i u) (implies (has j u)
+    (implies (neN i j) (leN d (mismatch (c i) (c j)))))))))
+@@ KeepOne
+fun u c f => allN (fun i => allWords (fun z =>
+  implies (has i u) (implies (eqB (AtMostOne (c i) z) lit)
+    (eqN (f z) (successor i)))))
+@@ Nearest
+fun u c z => findId u (fun j => AtMostOne (c j) z)
+@@ Wrong
+fun f i z => andB (notB (sameN (f z) zero)) (notB (sameN (f z) (successor i)))
+@@ WrongSet
+fun c i k f => presentB (surround (c i) k) (Wrong f i)
+@@ Mistakes
+fun c i k f => cards (WrongSet c i k f)
+@@ Reach
+fun y => surround y one
+@@ Shadows
+fun u c i k => presentB (collectB u (fun j => Reach (c j)))
+   (fun z => sameN (mismatch (c i) z) k)
+@@ Neighbors
+fun u c i d => countIf u (fun j => sameN (mismatch (c i) (c j)) d)
+@@ Price
+fun u c i d => timesN d (Neighbors u c i d)
+@@ MinimumAt
+fun u c i k a => both (KeepOne u c (Nearest u c))
+  (both (eqN (Mistakes c i k (Nearest u c)) a)
+    (allJudges (fun f => implies (KeepOne u c f) (leN a (Mistakes c i k f)))))
+@@ DeleteOne
+fun c a j => tailAt a (c j)
+@@ Disagrees
+fun x y a => Digit (notB (sameBool (atB x a) (atB y a)))
+@@ SumOver
+fun r f => mass (mapN f r)
+@@ DeletionCost
+fun u c i n d => SumOver (indices n) (fun a =>
+  Price u (DeleteOne c a) i (minus d one))
+@@ Plain
+fun r i => readQ r (fun a => Answer a i)
+@@ Tagged
+fun r b i => addBit (b i) (Plain r i)
+@@ CleanGap
+fun i j => choose (sameN i j) zero (choose (sameN i (Opp j)) eight four)
+@@ ShortGap
+fun h i j => minus (CleanGap i j) (Digit (notB (sameBool (Answer h i) (Answer h j))))
+@@ StepOK
+fun h i j => orB (sameN i j) (sameN (ShortGap h i j) three)
+@@ Walk
+fun h i => anyBelow eight (fun a => anyBelow eight (fun j =>
+  andB (StepOK h zero a) (andB (StepOK h a j) (StepOK h j i))))
+@@ Stats
+fun h i => andB (sameN (countIf Universe (fun j => sameN (ShortGap h i j) three)) three)
+   (sameN (countIf Universe (fun j => sameN (CleanGap i j) four)) six)
+@@ MatchLamp
+fun h b => allN (fun i => implies (ltN i eight)
+  (eqB (sameBool (b i) (Answer h i)) (sameBool (b zero) (Answer h zero))))
+@@ Trade
+fun r i k a m => both (MinimumAt Universe (Plain r) i k a)
+  (eqN (cards (surround (Plain r i) k)) m)
+@@ Late
+fun g f z => f (g z)
+@@ Recheck
+fun z => addBit (notB (sameBool (atB z four)
+  (notB (sameBool (atB z two) (atB z one))))) z
+@@ Protected
+Plain (push one sample)
+@@ Counter
+Nearest Universe Protected
+@@ StopTwo
+fun u c f => allN (fun i => allWords (fun z => implies (has i u)
+    (implies (memberB z (surround (c i) two)) (eqN (f z) zero))))
+@@ Possible
+fun u c => someJudge (fun f => both (KeepOne u c f) (StopTwo u c f))
+@@ SymmetricLaw
+allWords (fun x => allWords (fun y =>
+  eqN (mismatch x y) (mismatch y x)))
+@@ TriangleLaw
+allWords (fun x => allWords (fun y => allWords (fun z =>
+  implies (eqN (width x) (width y)) (implies (eqN (width y) (width z))
+    (leN (mismatch x z) (addN (mismatch x y) (mismatch y z)))))))
+@@ LayerLaw
+allWords (fun x => allN (fun k => allWords (fun z =>
+  iffP (memberB z (surround x k)) (both (eqN (width z) (width x)) (eqN (mismatch x z) k)))))
+@@ LayerSizeLaw
+allWords (fun x => allN (fun k =>
+  both (onceB (surround x k)) (eqN (cards (surround x k)) (binom (width x) k))))
+@@ DisjointLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d => allN (fun i => allN (fun j => allWords (fun z =>
+  implies (Separated u c n d) (implies (leN three d) (implies (has i u) (implies (has j u)
+  (implies (eqB (AtMostOne (c i) z) lit) (implies (eqB (AtMostOne (c j) z) lit) (eqN i j)))))))))))))
+@@ RecoveryLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d =>
+  implies (Separated u c n d) (implies (leN three d) (KeepOne u c (Nearest u c)))))))
+@@ WarningLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d => allN (fun i => allWords (fun z =>
+  implies (Separated u c n d) (implies (has i u) (implies (eqN (width z) n)
+  (implies (leN two (mismatch (c i) z)) (implies (ltN (successor (mismatch (c i) z)) d)
+    (eqN (Nearest u c z) zero)))))))))))
+@@ ShadowLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun k => allN (fun i =>
+  implies (Separated u c n (successor k)) (implies (leN two k) (implies (has i u)
+   (both (onceB (Shadows u c i k)) (eqN (cards (Shadows u c i k)) (Price u c i (successor k)))))))))))
+@@ ForcedLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun k => allN (fun i => allWords (fun z =>
+  implies (Separated u c n (successor k)) (implies (leN two k) (implies (has i u)
+  (iffP (memberB z (Shadows u c i k)) (allJudges (fun f => implies (KeepOne u c f)
+      (memberB z (WrongSet c i k f)))))))))))))
+@@ MinimumLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun k => allN (fun i =>
+  implies (Separated u c n (successor k)) (implies (leN two k) (implies (has i u)
+    (MinimumAt u c i k (Price u c i (successor k))))))))))
+@@ DeletionLaw
+allWords (fun x => allWords (fun y => allN (fun a =>
+  implies (eqN (width x) (width y)) (implies (ltN a (width x))
+    (eqN (addN (mismatch (tailAt a x) (tailAt a y)) (Disagrees x y a)) (mismatch x y))))))
+@@ SumLaw
+allWords (fun x => allWords (fun y =>
+  implies (eqN (width x) (width y)) (eqN (SumOver (indices (width x)) (Disagrees x y)) (mismatch x y))))
+@@ PunctureLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d => allN (fun a =>
+  implies (Separated u c n d) (implies (ltN a n)
+    (Separated u (DeleteOne c a) (minus n one) (minus d one))))))))
+@@ SplitCostLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d => allN (fun i =>
+  implies (Separated u c n d) (implies (leN four d) (implies (has i u)
+    (eqN (DeletionCost u c i n d) (timesN (minus d one) (Price u c i d))))))))))
+@@ MarkedLaw
+allN (fun m => allN (fun k =>
+  eqN (timesN (successor m) (binom m k)) (timesN (successor k) (binom (successor m) (successor k)))))
+@@ AverageLaw
+allRows (fun u => allCodes (fun c => allN (fun n => allN (fun d => allN (fun i =>
+  implies (Separated u c n d) (implies (leN four d) (implies (has i u) (implies (leN d n)
+    (eqN (timesN (DeletionCost u c i n d) (binom n (minus d one)))
+      (timesN (timesN n (binom (minus n one) (minus d two))) (Price u c i d)))))))))))
+@@ LinkLaw
+allRows (fun r => allN (fun i => allN (fun j =>
+  eqN (mismatch (Plain r i) (Plain r j)) (Distance r i j))))
+@@ RepairedLaw
+allRows (fun r => allN (fun h => allN (fun i => allN (fun j =>
+  implies (Missing r h) (implies (ltN i eight) (implies (ltN j eight)
+  (both (eqN (mismatch (Plain (push h r) i) (Plain (push h r) j)) (CleanGap i j))
+    (eqN (mismatch (Plain r i) (Plain r j)) (ShortGap h i j)))))))))
+@@ WalkLaw
+eqB (belowAll eight (fun h => belowAll eight (Walk h))) lit
+@@ ProfileLaw
+eqB (belowAll sixteen (fun h => belowAll eight (Stats h))) lit
+@@ SafetyLaw
+allRows (fun r => allN (fun h =>
+  implies (SheetOK r) (implies (Missing r h)
+   (both (Separated Universe (Plain r) seven three) (Separated Universe (Plain (push h r)) eight four)))))
+@@ UniqueBitLaw
+allRows (fun r => allN (fun h => allLamps (fun b =>
+  implies (SheetOK r) (implies (Missing r h)
+    (iffP (Separated Universe (Tagged r b) eight four) (MatchLamp h b))))))
+@@ OppositesLaw
+allRows (fun r => allN (fun h => allLamps (fun b => allN (fun i =>
+  implies (SheetOK r) (implies (Missing r h)
+   (implies (Separated Universe (Tagged r b) eight four) (implies (ltN i eight)
+       (eqB (b (Opp i)) (notB (b i))))))))))
+@@ InvoicePriceLaw
+allRows (fun r => allN (fun h => allN (fun i =>
+  implies (SheetOK r) (implies (Missing r h) (implies (ltN i eight)
+  (both (eqN (Price Universe (Plain r) i three) nine)
+        (eqN (Price Universe (Plain (push h r)) i four) twentyFour)))))))
+@@ SevenLaw
+allRows (fun r => allN (fun i =>
+  implies (SheetOK r) (implies (ltN i eight)
+    (Trade r i two nine twentyOne))))
+@@ EightLaw
+allRows (fun r => allN (fun h => allN (fun i =>
+  implies (SheetOK r) (implies (Missing r h) (implies (ltN i eight)
+    (Trade (push h r) i three twentyFour fiftySix))))))
+@@ FractionLaw
+both (eqN (timesN seven nine) (timesN three twentyOne))
+     (eqN (timesN seven twentyFour) (timesN three fiftySix))
+@@ LateLaw
+allRows (fun r => allN (fun i => allRemaps (fun g => allJudges (fun f =>
+  implies (SheetOK r) (implies (ltN i eight) (implies (KeepOne Universe (Plain r) (Late g f))
+    (leN nine (Mistakes (Plain r) i two (Late g f)))))))))
+@@ AllDoublesLaw
+allRows (fun r => allN (fun h => allN (fun i => allWords (fun z =>
+  implies (SheetOK r) (implies (Missing r h) (implies (ltN i eight)
+   (implies (memberB z (surround (Plain (push h r) i) two))
+    (eqN (Nearest Universe (Plain (push h r)) z) zero))))))))
+@@ ExampleLaw
+both (both (eqN (mismatch bookA found) two) (eqN (mismatch bookD found) one))
+   (both (eqN (Nearest Universe (Plain sample) found) four)
+     (both (eqN (Counter (addBit off found)) zero) (eqN (Counter (Recheck found)) four)))
+@@ CollisionLaw
+allRemaps (fun g => allJudges (fun f =>
+  implies (KeepOne Universe (Plain sample) (Late g f))
+   (both (memberB found (surround (Plain sample zero) two))
+      (eqN (Late g f found) four))))
+@@ EveryDropLaw
+allRows (fun r => allN (fun h => allN (fun i => allN (fun a =>
+  implies (SheetOK r) (implies (Missing r h) (implies (ltN i eight) (implies (ltN a eight)
+   (MinimumAt Universe (DeleteOne (Plain (push h r)) a) i two nine))))))))
+@@ ProtectionLaw
+allRows (fun u => allCodes (fun c => allN (fun n =>
+  implies (Separated u c n three) (iffP (Possible u c) (Separated u c n four)))))
+@@ SignalLaw
+allRows (fun r => allN (fun h => allLamps (fun b =>
+  implies (SheetOK r) (implies (Missing r h)
+    (iffP (Possible Universe (Tagged r b)) (MatchLamp h b))))))
+@@ RefusalLaw
+allRows (fun r => allRemaps (fun g => allJudges (fun f =>
+  implies (SheetOK r) (implies (KeepOne Universe (Plain r) (Late g f))
+  (deny (StopTwo Universe (Plain r) (Late g f)))))))

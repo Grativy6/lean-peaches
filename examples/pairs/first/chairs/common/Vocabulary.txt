@@ -1,0 +1,36 @@
+[Lean]
+import RunNames
+import Handoff
+
+/- Comparing two *distinct* reports and checking one named change of mind. -/
+namespace Chairs
+open RunNames
+
+def someN (p : Nat → Prop) := ∃ i, p i
+def below (a b : Nat) := decide (a < b)
+def subN (a b : Nat) := a - b
+def fifteen := 15
+def thirtyTwo := 32
+def twin (n : Nat) (run : Nat → Nat) (i : Nat) :=
+  (List.range n).any (fun j => decide (i ≠ j ∧ run i = run j))
+
+def names (key : Nat → Nat) : Nat → List Nat
+  | 0 => []
+  | k+1 =>
+    let prior := names key k
+    if key k ∈ prior then prior else key k :: prior
+
+def width (n : Nat) (key : Nat → Nat) := (names key n).length
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List.
+Require Import RunNames.
+
+Definition someN (p : nat -> Prop) := exists i, p i.
+Definition below := Nat.ltb.
+Definition subN := Nat.sub.
+Definition fifteen := 15.
+Definition thirtyTwo := 32.
+Definition twin (n : nat) (run : nat -> nat) (i : nat) :=
+  existsb (fun j => negb (Nat.eqb i j) && Nat.eqb (run i) (run j)) (seq 0 n).
+Definition width (n : nat) (key : nat -> nat) :=
+  length (nodup Nat.eq_dec (map key (seq 0 n))).

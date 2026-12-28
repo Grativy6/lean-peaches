@@ -1,0 +1,107 @@
+@@ BellLaw : Prop
+allN (fun n =>
+  implies (eqN (parity n) 1)
+  (allN (fun q =>
+  iffP (original n q) (leN (twice n) (leaves q)))))
+@@ ClothLaw : Prop
+allN (fun n => allN (fun s => allP (fun w =>
+  implies (ltN 0 n)
+  (implies (inside n w)
+  (iffP (Private n s w) (Triple w))))))
+@@ ListLaw : Prop
+allN (fun n =>
+  implies (eqN (parity n) 1)
+  (allN (fun q =>
+  iffP (fixed n (Legal n) q) (leN n q))))
+@@ BuildLaw : Prop
+allN (fun n => allM (fun p =>
+  built n p))
+@@ ExistsLaw : Prop
+allN (fun n => allM (fun p =>
+  hasSize n p))
+@@ ColorsLaw : Prop
+allN (fun n => allM (fun p => allN (fun l => allN (fun b => allF (fun a => allF (fun f => allN (fun i =>
+  implies (Runs n p l b a f)
+  (implies (ltN i l)
+  (eqN (parity (a i)) (parity (plus b i)))))))))))
+@@ NeighborLaw : Prop
+allN (fun n => allM (fun p => allN (fun l => allN (fun b => allF (fun a => allF (fun f => allN (fun i => allN (fun j =>
+  implies (Runs n p l b a f)
+  (implies (neighbors n p i j)
+  (eqN (f j) (plus (f i) (parity (minus j i)))))))))))))
+@@ ClosingLaw : Prop
+allN (fun n => allM (fun p => allN (fun l => allN (fun b => allF (fun a => allF (fun f => allN (fun i => allN (fun j =>
+  implies (eqN (parity n) 1)
+  (implies (Runs n p l b a f)
+  (implies (ends n p i j)
+  (both (eqN (f i) 0)
+    (eqN (turns l) (plus (f j) (parity (minus (plus n i) j)))))))))))))))
+@@ UniqueLaw : Prop
+allN (fun n => allM (fun p => allN (fun r => allN (fun s =>
+  implies (Size n p r)
+  (implies (Size n p s)
+  (eqN r s))))))
+@@ OddLaw : Prop
+allN (fun l =>
+  implies (ltN 0 l)
+  (both (eqN (parity (turns l)) 1)
+    (both (leN (turns l) l)
+    (leN l (plus (turns l) 1)))))
+@@ DownLaw : Prop
+allN (fun n => allM (fun p => allN (fun l => allN (fun b => allF (fun a => allF (fun f => allN (fun r =>
+  implies (Runs n p l b a f)
+  (implies (ltN 0 r)
+  (implies (leN r l)
+  (Carries n r (live n p) (Legal r) (embed a r)))))))))))
+@@ UpLaw : Prop
+allN (fun n => allM (fun p => allN (fun l => allN (fun b => allF (fun a => allF (fun f =>
+  implies (Runs n p l b a f)
+  (implies (ltN 0 l)
+  (implies (ltN 0 n)
+  (Carries (turns l) n (Legal (turns l)) (live n p) (onto n p f (turns l)))))))))))
+@@ CostsLaw : Prop
+allN (fun n => allM (fun p => allN (fun r => allN (fun q =>
+  implies (Size n p r)
+  (both (iffP (adaptive n (live n p) q) (leN (twice r) (leaves q)))
+    (iffP (fixed n (live n p) q) (leN r q)))))))
+@@ PrivacyLaw : Prop
+allN (fun n => allM (fun p => allN (fun r => allN (fun s =>
+  implies (Size n p r)
+  (implies (ltN 0 n)
+  (iffP (Private n s (inPlay n p)) (leN 3 r)))))))
+@@ DirectLaw : Prop
+allN (fun n => allM (fun p => allN (fun s =>
+  implies (nonempty n p)
+  (iffP (Private n s (inPlay n p)) (deny (adaptive n (live n p) 1))))))
+@@ EmptyLaw : Prop
+allN (fun n => allM (fun p => allN (fun q =>
+  implies (deny (nonempty n p))
+  (both (adaptive n (live n p) q)
+    (fixed n (live n p) q)))))
+@@ WalkLaw : Prop
+allN (fun n => allL (fun xs => allN (fun s =>
+  implies (support n xs)
+  (eqN (plus (total s xs n) (total s xs 0)) (long xs)))))
+@@ DivideLaw : Prop
+allN (fun n => allN (fun b => allL (fun xs => allN (fun s =>
+  implies (support n xs)
+  (implies (ltN 0 n)
+  (implies (leN (long xs) (twice b))
+  (splitExists n s xs b)))))))
+@@ LocateLaw : Prop
+allN (fun n => allN (fun s => allL (fun xs =>
+  implies (ltN 0 n)
+  (implies (support n xs)
+  (allN (fun q =>
+  iffP (locates n s xs q) (leN (long xs) (leaves q))))))))
+@@ OppositeLaw : Prop
+allN (fun j => allN (fun i =>
+  eqN (plus (sale 0 j i) (sale 1 j i)) 1))
+@@ OverlapLaw : Prop
+allN (fun n => allP (fun w => allP (fun u =>
+  implies (present w)
+  (implies (present u)
+  (iffP (unsplit n w u) (Private n 0 (joined w u)))))))
+@@ IsolateLaw : Prop
+allP (fun w => allN (fun j =>
+  isolated w j))

@@ -1,0 +1,57 @@
+@@ retained (i : Zed)
+  5584 - 497*i
+@@ aRun (i : Zed)
+  641*5584 - retained i
+@@ aRise (i : Zed)
+  148*5584 + retained i
+@@ bRun (i : Zed)
+  396*5584 - retained i
+@@ bRise (i : Zed)
+  438*5584 + retained i
+@@ levelA (i : Zed)
+  308*aRun i - 379*aRise i
+@@ levelB (i : Zed)
+  874*bRise i + 1078*bRun i
+@@ rawX (i : Zed)
+  bRun i * levelA i + aRun i * levelB i
+@@ rawY (i : Zed)
+  bRise i * levelA i - aRise i * levelB i
+@@ den (i : Zed)
+  2 * (aRun i * bRise i + aRise i * bRun i)
+@@ strictRound (a b k : Zed)
+  strictI (2 * absI (a - k*b)) b
+@@ nearest (a b : Zed)
+  divI (2*a+b) (2*b)
+@@ reference (i : Zed) (c : XY Zed)
+  bothI (strictRound (trillion * rawX i) (den i) (zx c))
+        (strictRound (trillion * rawY i) (den i) (zy c))
+@@ shareAt (s a b x y : Zed)
+  bothI (strictRound (a*s) b (nearest (a*s) b))
+    (bothI (strictRound (x*s) trillion (nearest (a*s) b))
+           (strictRound (y*s) trillion (nearest (a*s) b)))
+@@ onePoint (s i : Zed) (p q : XY Zed)
+  bothI (shareAt s (rawX i) (den i) (zx p) (zx q))
+        (shareAt s (rawY i) (den i) (zy p) (zy q))
+@@ samePrint (s : Zed)
+  bothI (onePoint s 0 twin0 twin0) (bothI (onePoint s 1 twin1 twin1)
+  (bothI (onePoint s 2 twin2 alternate) (bothI (onePoint s 3 twin3 twin3)
+  (onePoint s 4 twin4 twin4))))
+@@ validFit (p q r s t : XY Zed)
+  bothI (strictI 0 (absI (major p q r s t))) (bothI (strictI 0 (absI (detFull p q r s t)))
+    (bothI (eqI (here p q r s t p) 0) (bothI (eqI (here p q r s t q) 0)
+    (bothI (eqI (here p q r s t r) 0) (bothI (eqI (here p q r s t s) 0)
+    (eqI (here p q r s t t) 0))))))
+@@ difference (r : XY Zed)
+  cut twin0 twin1 r twin3 twin4
+@@ ReferenceLaw : Prop
+  bothI (reference 0 centerp) (bothI (reference 1 centerq) (bothI (reference 2 centerr)
+    (bothI (reference 3 centers) (reference 4 centert))))
+@@ RivalsLaw : Prop
+  bothI (validFit twin0 twin1 twin2 twin3 twin4)
+   (bothI (validFit twin0 twin1 alternate twin3 twin4)
+   (bothI (strictI 0 (difference twin2)) (bothI (strictI (difference alternate) 0)
+    (bothI (eqI (zx alternate) (zx twin2)) (eqI (zy twin2 - zy alternate) 1)))))
+@@ isBound (g f c : Zed)
+  bothI (weakI (2*g*(c-1)) (2*f-1)) (weakI (2*f+1) (2*g*(c+1)))
+@@ reported (g n d f : Zed)
+  weakI (2 * absI (g*n - f*d)) d

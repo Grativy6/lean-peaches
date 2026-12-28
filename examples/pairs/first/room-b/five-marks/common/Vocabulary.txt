@@ -1,0 +1,39 @@
+[Lean]
+import FiveMarks
+open ClosingTime ClosingTime.EveryBook
+
+namespace FivePrices
+
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def detector (m : Nat) := ∃ t : Book → Fin m, Detects 2 t
+def chooseTag (m : Nat) (p : (Book → Fin m) → Prop) := ∃ tag, p tag
+def ok (m : Nat) (tag : Book → Fin m) := Detects 2 tag
+def anyBook (f : Book → Prop) := ∀ z : Book, z.Nodup → f z
+def anyMark (m : Nat) (p : Fin m → Prop) := ∃ v, p v
+def coversBoth (m : Nat) (tag : Book → Fin m) (z : Book) (v : Fin m) :=
+  ∀ k, 0 < k → k ≤ 2 → ∃ x, Possible 2 x z ∧ lost x z = k ∧ tag x = v
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia PeanoNat.
+Require LastCrate.
+Import ListNotations.
+Module L := LastCrate.
+
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition detector (m:nat) := L.BookSize 2 m.
+Definition chooseTag (m:nat) (p:(L.Book -> nat) -> Prop) :=
+ exists tag, (forall x, tag x < m) /\ p tag.
+Definition ok (_:nat) (tag:L.Book -> nat) := exists read:L.Book -> nat -> bool,
+ forall x z, L.feasible 2 x z -> (read z (tag x) = true <-> x = z).
+Definition anyBook (p:L.Book -> Prop) := forall z, NoDup z -> p z.
+Definition anyMark (m:nat) (p:nat -> Prop) := exists v, v < m /\ p v.
+Definition coversBoth (_:nat) (tag:L.Book -> nat) (z:L.Book) (v:nat) :=
+ forall k, 0 < k -> k <= 2 ->
+ exists x, L.feasible 2 x z /\ length x - length z = k /\ tag x = v.

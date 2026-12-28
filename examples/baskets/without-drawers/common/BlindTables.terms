@@ -1,0 +1,151 @@
+@@ Base
+fun q m a => choose q (times m a) (ratio m a)
+@@ AtIndex
+fun q m a i => chooseRow q
+  (push (times m (times (successor i) (minus a i))) blank)
+  (push (times (successor i) (ratio m a))
+    (push (minus m (times (successor i) (ratio m a))) blank))
+@@ Strip
+fun q m a => emit (choose q a (minus a one)) (AtIndex q m a)
+@@ Sheet
+fun q m r => useAll (Strip q m) r
+@@ SoundPart
+fun q m a => both (leN two a) (implies (eqB q off)
+  (eqN (times a (ratio m a)) m))
+@@ RangeOK
+fun q m r => both (ltN zero m) (allN (fun a =>
+  implies (has a r) (SoundPart q m a)))
+@@ MinimumCount
+fun u => choose (sameN (total u) zero) one (addN (low u) (high u))
+@@ ReadPart
+fun q m x => choose q (ratio x m) (ratio m x)
+@@ Decode
+fun q m u => rounds (ReadPart q m) (Strip q m) (total u) u
+@@ EvenList
+fun u => Decode off (MinimumCount u) u
+@@ OddList
+fun u v => Decode lit (MinimumCount u) v
+@@ Valid
+fun r s => both (allN (fun a => implies (has a r) (leN two a)))
+  (both (allN (fun a => implies (has a s) (leN two a)))
+    (both (leN three (total s)) (eqB (oddN (total s)) lit)))
+@@ Explains
+fun r s u v => both (Valid r s)
+  (both (sameBag u (Sheet off (timesAll r) r))
+    (sameBag v (Sheet lit (timesAll r) s)))
+@@ Possible
+fun u v => someRow (fun r => someRow (fun s => Explains r s u v))
+@@ Check
+fun r s u v => andB (andB (longEnough r) (longEnough s))
+  (andB (andB (atLeast (total s) three) (oddN (total s)))
+    (andB (bagTest u (Sheet off (timesAll r) r))
+      (bagTest v (Sheet lit (timesAll r) s))))
+@@ Accept
+fun u v => Check (EvenList u) (OddList u v) u v
+@@ Drawers
+fun r s => addN (times two (minus (mass r) (total r)))
+  (minus (times two (mass s)) (total s))
+@@ Side
+fun q r s => Sheet q (timesAll r) (chooseRow q s r)
+@@ SameStory
+fun q r s t w => both (Valid r s) (both (Valid t w)
+  (both (eqN (Drawers r s) (Drawers t w))
+  (both (eqN (timesAll r) (timesAll t))
+  (both (sameBag (Side q r s) (Side q t w))
+    (eqN (total (Side (notB q) r s)) (total (Side (notB q) t w)))))))
+@@ West
+push two (push two (push four blank))
+@@ East
+push two (push three (push three blank))
+@@ Wings
+push two (push two (push two blank))
+@@ North
+push two (push two (push two (push six blank)))
+@@ South
+push three (push four (push four blank))
+@@ RemoveLaw
+allRows (fun u => allRows (fun v => allRows (fun w =>
+  implies (sameBag u (unite v w)) (sameBag (cut v u) w))))
+@@ EqualityLaw
+allRows (fun r => allRows (fun s =>
+  iffP (eqB (bagTest r s) lit) (sameBag r s)))
+@@ LengthLaw
+allB (fun q => allN (fun m => allN (fun a =>
+  eqN (total (Strip q m a)) (choose q a (times two (minus a one))))))
+@@ FootLaw
+allB (fun q => allN (fun m => allN (fun a =>
+  implies (leN two a) (has (Base q m a) (Strip q m a)))))
+@@ LeastLaw
+allB (fun q => allN (fun m => allN (fun a => allN (fun x =>
+  implies (SoundPart q m a) (implies (has x (Strip q m a)) (leN (Base q m a) x))))))
+@@ PairLaw
+allN (fun m => allN (fun a => allN (fun x =>
+  implies (SoundPart off m a) (implies (has x (Strip off m a))
+    (both (leN x m) (has (minus m x) (Strip off m a)))))))
+@@ RatioLaw
+allB (fun q => allN (fun m => allN (fun a =>
+  implies (ltN zero m) (implies (SoundPart q m a)
+    (eqN (ReadPart q m (Base q m a)) a)))))
+@@ WidthLaw
+allRows (fun r => allRows (fun s =>
+  implies (Valid r s) (both (RangeOK off (timesAll r) r) (RangeOK lit (timesAll r) s))))
+@@ ScaleLaw
+allRows (fun r => allRows (fun u =>
+  implies (allN (fun a => implies (has a r) (leN two a)))
+    (implies (sameBag u (Sheet off (timesAll r) r))
+      (eqN (MinimumCount u) (timesAll r)))))
+@@ HeadLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun u =>
+  implies (RangeOK q m r) (implies (sameBag u (Sheet q m r))
+    (implies (ltN zero (total u)) (has (ReadPart q m (low u)) r)))))))
+@@ PeelLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun u => allN (fun a =>
+  implies (has a r) (implies (sameBag u (Sheet q m r))
+    (someRow (fun t => both (sameBag r (push a t))
+      (sameBag (cut (Strip q m a) u) (Sheet q m t))))))))))
+@@ RecoverLaw
+allB (fun q => allN (fun m => allRows (fun r => allRows (fun u =>
+  implies (RangeOK q m r) (implies (sameBag u (Sheet q m r))
+    (sameBag (Decode q m u) r))))))
+@@ BothLaw
+allRows (fun r => allRows (fun s => allRows (fun u => allRows (fun v =>
+  implies (Explains r s u v) (both (sameBag (EvenList u) r) (sameBag (OddList u v) s))))))
+@@ OnlyLaw
+allRows (fun r => allRows (fun s => allRows (fun t => allRows (fun w => allRows (fun u => allRows (fun v =>
+  implies (Explains r s u v) (implies (Explains t w u v)
+    (both (sameBag r t) (sameBag s w)))))))))
+@@ TransportLaw
+allRows (fun r => allRows (fun s => allRows (fun t => allRows (fun w => allRows (fun u => allRows (fun v =>
+  implies (Explains r s u v) (implies (sameBag r t)
+    (implies (sameBag s w) (Explains t w u v)))))))))
+@@ TestLaw
+allRows (fun r => allRows (fun s => allRows (fun u => allRows (fun v =>
+  iffP (eqB (Check r s u v) lit) (Explains r s u v)))))
+@@ ExactLaw
+allRows (fun u => allRows (fun v =>
+  iffP (eqB (Accept u v) lit) (Possible u v)))
+@@ RefuseLaw
+allRows (fun u => allRows (fun v =>
+  iffP (eqB (Accept u v) off) (deny (Possible u v))))
+@@ ShuffleLaw
+allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t =>
+  implies (sameBag u w) (implies (sameBag v t) (eqB (Accept u v) (Accept w t)))))))
+@@ QuotaLaw
+allRows (fun u => allRows (fun v =>
+  implies (Possible u v) (eqN (timesAll (EvenList u)) (MinimumCount u))))
+@@ DoubleLaw
+allN (fun x => allRows (fun v =>
+  implies (ltN one x) (deny (Possible (push x (push x blank)) v))))
+@@ EmptyLaw
+allRows (fun r => allRows (fun s => allRows (fun u => allRows (fun v =>
+  implies (Explains r s u v) (iffP (eqN (total u) zero) (eqN (total r) zero))))))
+@@ SideLaw
+allB (fun q => allRows (fun r => allRows (fun s => allRows (fun t => allRows (fun w =>
+  implies (SameStory q r s t w) (implies (sameBag (Side (notB q) r s) (Side (notB q) t w))
+     (both (sameBag r t) (sameBag s w))))))))
+@@ WestLaw
+both (SameStory off blank West blank East)
+  (deny (sameBag (Side lit blank West) (Side lit blank East)))
+@@ NorthLaw
+both (SameStory lit North Wings South Wings)
+  (deny (sameBag (Side off North Wings) (Side off South Wings)))

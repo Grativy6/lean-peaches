@@ -1,0 +1,41 @@
+[Lean]
+import CallSheet
+
+/-! What can be ruled out about one or two named replies from a total alone? -/
+namespace TwoAtTheTill
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet
+
+def seven : Nat := 7
+def nine : Nat := 9
+def upTo (n : Nat) (p : Nat → Bool) := (List.range (n+1)).all p
+def ladder : Nat → Row
+  | 0 => []
+  | n+1 => (n+1)::ladder n
+def visible (a p : Nat) : Row → Bool
+  | [] => true
+  | z::s => if a=s.length+1 then decide (z=p) else visible a p s
+def free (a b : Nat) : Nat → Nat → Bool
+  | 0,x => decide (x=0)
+  | n+1,x =>
+    if a=n+1 ∨ b=n+1 then free a b n x
+    else free a b n x || (decide (n+1≤x) && free a b n (x-(n+1)))
+def listEq (s t : History) := s=t
+def singleton (s : Row) : History := [s]
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet.
+
+Definition seven := 7.
+Definition nine := 9.
+Definition upTo (n:nat) (p:nat->bool) := forallb p (seq 0 (S n)).
+Fixpoint ladder (k:nat) : Row := match k with 0=>[] | S n => S n::ladder n end.
+Fixpoint visible (a p:nat) (r:Row) : bool := match r with
+  | []=>true
+  | z::s=> if a=?S (length s) then z=?p else visible a p s end.
+Fixpoint free (a b k x:nat) : bool := match k with
+  | 0=>x=?0
+  | S n=> if (a=?S n) || (b=?S n) then free a b n x
+          else free a b n x || ((S n<=?x) && free a b n (x-S n)) end.
+Definition listEq (s t:History) := s=t.
+Definition singleton (s:Row) : History := [s].

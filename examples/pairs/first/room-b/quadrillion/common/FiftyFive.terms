@@ -1,0 +1,28 @@
+@@ Allowance : Nat
+asN 1082027908414798
+@@ Count : Nat
+asN 1082027908414794
+@@ Roster : Nat → Nat → Nat → Prop
+fun k q n => someList (fun xs => both (uniqueRows xs) (both
+  (allN (fun r => iffP (reaches k q r) (inList r xs))) (eqN (lengthN xs) n)))
+@@ Reads : Nat → Nat → Prop
+fun k q => allN (fun m => allN (fun x => allN (fun y =>
+  implies (reaches k m x) (implies (reaches k m y)
+    (implies (eqN (low x q) (low y q)) (eqN x y))))))
+@@ Twins : Nat → Nat → Prop
+fun k x => both (reaches k 55 x) (reaches k 55 (plusN x (powTwo 54)))
+@@ Six : Nat → Prop
+fun x => either (eqN x (asN 1038076369135624))
+  (either (eqN x (asN 911008822460434))
+  (either (eqN x (asN 1067625790570534))
+  (either (eqN x (asN 103583370444822))
+  (either (eqN x (asN 1002456669085707))
+  (eqN x (asN 1043008923369487))))))
+@@ ExactLaw : Prop
+someN (fun b => allN (fun q => implies (leN b q) (Roster Allowance q Count)))
+@@ DepthLaw : Prop
+allN (fun q => implies (leN 55 q) (Roster Allowance q Count))
+@@ PairLaw : Prop
+allN (fun x => iffP (Twins Allowance x) (Six x))
+@@ ThresholdLaw : Prop
+allN (fun q => iffP (Reads Allowance q) (leN 55 q))

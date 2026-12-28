@@ -1,0 +1,139 @@
+@@ Positive
+fun n c => allN (fun i => implies (ltN i n) (ltN zero (c i)))
+@@ Flat
+fun n c => addUp c n
+@@ Least
+fun b c t i => larger (bits (c i)) (minus b (t i))
+@@ Space
+fun n w => addUp (fun i => power (w i)) n
+@@ Bill
+fun n b c t => Space n (Least b c t)
+@@ First
+fun w j i => orB (under (w i) (w j)) (andB (sameN (w i) (w j)) (under j i))
+@@ Place
+fun n w i => addUp (fun j => choose (First w j i) (power (minus (w j) (w i))) zero) n
+@@ Start
+fun w p i => times (p i) (power (w i))
+@@ Word
+fun w p i x => addN (Start w p i) x
+@@ Head
+fun w i x => quotient x (power (w i))
+@@ Tail
+fun w i x => residue x (power (w i))
+@@ Free
+fun n x w a => both
+  (allN (fun i => implies (ltN i n) (leN (addN (a i) (power (w i))) x)))
+  (allN (fun i => allN (fun j => implies (ltN i n) (implies (ltN j n)
+    (implies (neN i j) (either (leN (addN (a i) (power (w i))) (a j))
+      (leN (addN (a j) (power (w j))) (a i))))))))
+@@ Stops
+fun n b w p => allN (fun x => allN (fun i => allN (fun j =>
+  implies (ltN x (power b)) (implies (ltN i n) (implies (ltN j n)
+  (implies (eqN (Head w i x) (p i)) (implies (eqN (Head w j x) (p j))
+    (eqN i j))))))))
+@@ Code
+fun n b c t w p => both (Positive n c) (both
+  (allN (fun i => implies (ltN i n)
+    (both (leN (w i) b) (both (leN (minus b (w i)) (t i))
+      (both (ltN (p i) (power (minus b (w i)))) (CanLabel (c i) (power (w i))))))))
+  (Stops n b w p))
+@@ Possible
+fun n b c t => someMap (fun w => someMap (fun p => Code n b c t w p))
+@@ Plan
+fun n b c t => Code n b c t (Least b c t) (Place n (Least b c t))
+@@ Late
+fun b _ => b
+@@ Rounded
+fun n c => Space n (fun i => bits (c i))
+@@ Pay
+fun n b c t => both (Possible n b c t)
+  (allN (fun j => implies (ltN j b) (deny (Possible n j c t))))
+@@ Cutoff
+fun n c t => high (fun i => addN (bits (c i)) (t i)) n
+@@ Ever
+fun n c t => someN (fun b => Possible n b c t)
+@@ BitsLaw
+allN (fun m => allN (fun k =>
+  iffP (leN (bits m) k) (leN m (power k))))
+@@ HeadLaw
+allMap (fun w => allMap (fun p => allN (fun i => allN (fun x =>
+  iffP (eqN (Head w i x) (p i))
+    (both (leN (Start w p i) x) (ltN x (addN (Start w p i) (power (w i)))))))))
+@@ VolumeLaw
+allN (fun n => allN (fun x => allMap (fun w => allMap (fun a =>
+  implies (Free n x w a) (leN (Space n w) x)))))
+@@ PlaceLaw
+allN (fun n => allMap (fun w =>
+  Free n (Space n w) w (Start w (Place n w))))
+@@ BlockLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p =>
+  iffP (Code n b c t w p)
+    (both (Positive n c) (both (allN (fun i => implies (ltN i n) (leN (Least b c t i) (w i))))
+      (Free n (power b) w (Start w p))))))))))
+@@ NecessaryLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p =>
+  implies (Code n b c t w p) (leN (Bill n b c t) (power b))))))))
+@@ ConstructionLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t =>
+  iffP (Plan n b c t)
+    (both (Positive n c) (leN (Bill n b c t) (power b)))))))
+@@ ExactLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t =>
+  iffP (Possible n b c t)
+    (both (Positive n c) (leN (Bill n b c t) (power b)))))))
+@@ WordLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p => allN (fun i => allN (fun x =>
+  implies (Code n b c t w p) (implies (ltN i n) (implies (ltN x (c i))
+    (both (ltN (Word w p i x) (power b)) (both
+      (eqN (Head w i (Word w p i x)) (p i))
+      (eqN (Tail w i (Word w p i x)) x)))))))))))))
+@@ StopLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p => allN (fun i => allN (fun j => allN (fun x =>
+  implies (Code n b c t w p) (implies (ltN i n) (implies (ltN j n)
+    (implies (ltN x (c i)) (iffP (eqN (Head w j (Word w p i x)) (p j)) (eqN i j))))))))))))))
+@@ SameLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p => allN (fun i => allN (fun x => allN (fun y =>
+  implies (Code n b c t w p) (implies (ltN i n) (implies (ltN x (c i)) (implies (ltN y (c i))
+    (eqN (Head w i (Word w p i x)) (Head w i (Word w p i y)))))))))))))))
+@@ ReadLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun w => allMap (fun p => allN (fun i => allN (fun j => allN (fun x => allN (fun y =>
+  implies (Code n b c t w p) (implies (ltN i n) (implies (ltN j n)
+    (implies (ltN x (c i)) (implies (ltN y (c j)) (implies
+      (eqN (Word w p i x) (Word w p j y)) (both (eqN i j) (eqN x y)))))))))))))))))
+@@ LaterLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t => allMap (fun r =>
+  implies (Possible n b c t)
+    (implies (allN (fun i => implies (ltN i n) (leN (t i) (r i)))) (Possible n b c r)))))))
+@@ LongerLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t =>
+  implies (Possible n b c t) (Possible n (successor b) c t)))))
+@@ MinimumLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t =>
+  iffP (Pay n (successor b) c t)
+    (both (Possible n (successor b) c t) (ltN (power b) (Bill n b c t)))))))
+@@ LateLaw
+allN (fun n => allN (fun b => allMap (fun c =>
+  iffP (Possible n b c (Late b))
+    (both (Positive n c) (leN (Rounded n c) (power b))))))
+@@ SlackLaw
+allN (fun n => allMap (fun c =>
+  implies (Positive n c) (both (leN (Flat n c) (Rounded n c))
+    (leN (Rounded n c) (addN (Flat n c) (Flat n c))))))
+@@ OneMoreLaw
+allN (fun n => allN (fun b => allMap (fun c =>
+  implies (Positive n c) (implies (leN (Flat n c) (power b))
+    (Possible n (successor b) c (Late (successor b)))))))
+@@ DoubleLaw
+allN (fun n => allN (fun b => allMap (fun c => allMap (fun t =>
+  implies (leN (Cutoff n c t) b)
+    (eqN (Bill n (successor b) c t) (addN (Bill n b c t) (Bill n b c t)))))))
+@@ StopSearchLaw
+allN (fun n => allMap (fun c => allMap (fun t =>
+  iffP (Ever n c t) (Possible n (Cutoff n c t) c t))))
+@@ NeverLaw
+allN (fun n => allMap (fun c => allMap (fun t =>
+  implies (Positive n c) (iffP (deny (Ever n c t))
+    (ltN (power (Cutoff n c t)) (Bill n (Cutoff n c t) c t))))))
+@@ EarlyLaw
+allN (fun n => allMap (fun c => allMap (fun t =>
+  implies (Positive n c) (iffP (Ever n c t) (Ever n (fun _ => one) t)))))

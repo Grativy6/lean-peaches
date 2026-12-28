@@ -1,0 +1,33 @@
+@@ middle1 (f u : Deck)
+bitI (zy (pick1 f)) (zy (pick1 u))
+@@ middle2 (f u : Deck)
+bitI (zy (pick2 f)) (zy (pick2 u))
+@@ middle3 (f u : Deck)
+bitI (zy (pick3 f)) (zy (pick3 u))
+@@ kept (f u : Deck)
+middle1 f u + middle2 f u + middle3 f u
+@@ floorOK (f : Deck) (higher : Zed) (u : Deck)
+orElseB (equalZ (kept f u) 3) (joinB (equalZ (kept f u) 2) (atleastZ higher (cost f u)))
+@@ budgetB (f : Deck) (higher : Zed) (u : Deck)
+orElseB (invertB (negativeLead u)) (floorOK f higher u)
+@@ payB (f : Deck) (higher : Zed) (u : Deck)
+joinB (negativeLead u) (equalZ (cost f u) higher)
+@@ choice1 (f : Deck) (higher : Zed) (u : Deck)
+joinB (payB f higher u) (equalZ (middle1 f u) 0)
+@@ choice2 (f : Deck) (higher : Zed) (u : Deck)
+joinB (payB f higher u) (equalZ (middle2 f u) 0)
+@@ choice3 (f : Deck) (higher : Zed) (u : Deck)
+joinB (payB f higher u) (equalZ (middle3 f u) 0)
+@@ threeB (f : Deck) (higher : Zed) (l : Book)
+joinB (allCards (budgetB f higher) l)
+  (joinB (anyCards (choice1 f higher) l) (joinB (anyCards (choice2 f higher) l) (anyCards (choice3 f higher) l)))
+@@ names
+middle_law
+keep_7
+price_7
+keep_8
+price_8
+keep_9
+price_9
+keep_10
+price_10

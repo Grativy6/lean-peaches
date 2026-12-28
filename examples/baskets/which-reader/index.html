@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which reader ran? · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+
+
+header small{letter-spacing:.09em}.head{padding:22px 0 18px}.head p{max-width:780px}.head h1{font-size:clamp(40px,5.1vw,64px)}.head svg{width:178px}
+.tools{gap:12px;margin:4px 0 15px}.tools label{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}.tools select{min-width:265px}.tools p{font-size:14px;color:var(--muted)}
+.grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.board{gap:16px;padding:26px}
+.board h2,.panel h2{font-size:30px}.panel{gap:16px;justify-content:flex-start;padding:26px}.ladder{display:flex;flex-direction:column;gap:7px}.ladder button{text-align:left;display:flex;align-items:center;gap:14px;border:1px solid #496670;background:#203f4b;color:#f2f7f4;flex:1;padding:11px 13px;border-radius:10px}.ladder button:hover{border-color:#f4cc79}.ladder button span{font-size:16px;letter-spacing:-.015em}
+.ladder button b{font:normal 20px var(--serif);border:1px solid #68858a;width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;color:#f1d59c}.ladder button i{display:block;font:400 14px/1.35 var(--ui);color:#c0d5da;margin-top:3px;letter-spacing:0}
+.ladder button[aria-pressed=true]{background:#f4d294;border-color:#f4d294;color:#153240}.ladder button[aria-pressed=true] i{color:#344442}.ladder button[aria-pressed=true] b{color:#142c38;border-color:#aa853c}
+#evidence{font-size:15px}.ruled{border-top:1px solid #47636f;padding-top:15px;margin-top:auto}.capsule{background:#fae6c6;color:#7a410e;border-radius:20px;padding:5px 12px;font-weight:700;font-size:13px}.capsule.ok{background:#dcefe3;color:#1f503c}.capsule.stop{background:#fae1d8;color:#8a341d}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profiles div{padding:12px;background:#f2ecdc;border-radius:8px}.profiles strong{font:normal 32px/1.25 var(--serif);letter-spacing:-.025em;display:block;color:var(--pine)}.profiles small{display:block;color:var(--muted);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;text-align:left;font:500 14px/1.4 var(--ui)}td,th{padding:7px;border-bottom:1px solid #dedbcc}td:last-child,th:last-child{text-align:right}th{font-size:12px;color:var(--pine)}code,pre{font-family:Consolas,ui-monospace,monospace;overflow-wrap:anywhere}code{font-size:.93em;font-weight:600}tr.out{color:#828680}td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:var(--pine)}tr.out .dot{background:transparent;border:1px solid #a2a9a7}
+#copy{border-left:3px solid #ae612b;padding:0 0 0 12px;font-size:15px}
+.sub{background:#fffdf7;padding:20px 24px;border:1px solid var(--line);margin:16px 0;border-radius:14px}.sub h2{font-size:28px}.sub p{max-width:860px;margin:9px 0;color:#364f5a}.sub p:last-child{margin-bottom:0}.sub h3{margin-top:14px}
+details summary{border-top:1px solid var(--line);padding:13px 0;color:var(--pine);font-size:16px}details:first-child summary{border:none}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.samples button{font-size:14px}.switch{display:flex;gap:8px;flex-wrap:wrap}
+pre{max-height:285px;white-space:pre-wrap;background:#eef1ec;border:1px solid #d7e2d5;margin:10px 0;border-radius:8px;padding:14px;font-size:13px}.note{color:var(--rust);font-weight:600}
+footer{margin:17px auto 25px;font-size:14px}.links{display:flex;gap:15px;flex-wrap:wrap}.print{display:none}
+@media(max-width:970px){.head svg{display:none}.grid{grid-template-columns:1fr 1.13fr}.board,.panel{padding:18px}.profiles strong{font-size:28px}td,th{padding:7px 3px}td .dot{margin-right:5px}.ladder button{padding:9px;gap:10px}.ladder button i{font-size:13px}}
+@media(max-width:780px){.grid{display:block}.tools{gap:6px}.board,.panel{padding:20px}.mast small{font-size:10px}.sub{padding:18px}.profiles strong{font-size:30px}}
+@media(max-width:560px){.tools label{flex-wrap:wrap;gap:6px;width:100%}.tools select{width:100%;min-width:0}.head p{font-size:15px}.head h1{font-size:37px}.mast{min-height:50px;padding:10px 0}.mast small{display:none}.head{padding:18px 0 12px}.board,.panel,.sub{padding:15px}.board h2,.panel h2,.sub h2{font-size:25px}table{font-size:12px}th{font-size:11px}.profiles strong{font-size:26px}.profiles div{padding:9px}.samples button{flex:1}.profiles small{font-size:10px}.ladder button b{width:30px;height:30px}.ladder button span{font-size:15px}.ladder button i{font-size:13px}.panel{gap:12px}.tools p{font-size:13px}}
+@media(max-width:365px){tr td:first-child .dot{display:none}.board,.panel,.sub{padding:12px}td,th{padding:7px 2px}.profiles strong{font-size:23px}.head h1{font-size:32px}}
+@page{size:letter;margin:11mm}
+@media print{*{print-color-adjust:exact}body{zoom:.77;background:white}.mast,main,footer{width:99%}.head svg,.interactive,footer,.tools p{display:none}.head h1{font-size:40px}.head p{font-size:16px}.head{padding:14px 0}.mast{min-height:43px;padding:6px 14px}.grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.board,.panel{padding:17px}.ladder button{padding:7px}.print{display:block}.sub{padding:14px;margin-top:12px}.profiles strong{font-size:27px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; LOCAL EXPERIMENT</small></div></header>
+<main>
+
+
+<section class="head"><div><small>Basket 68 &nbsp; / &nbsp; The receipt and the run</small>
+<h1>Which reader <i>ran?</i></h1><p>Six builds. Four different executable files. All six printed the same 5,800 bytes for a successful edit. Give the reviewer one piece of evidence at a time and see what it earns.</p></div>
+<svg viewBox="0 0 178 117" aria-hidden="true" fill="none" stroke="#3b725d" stroke-width="1.7">
+<path d="M12 12L86 20M12 30L86 43M12 49L86 70M12 68L86 94M12 87L86 70M12 106L86 94"/><path stroke="#b45d30" d="M86 20L158 58L86 43M86 70L158 58L86 94"/>
+<circle cx="12" cy="12" r="5" fill="#3b725d"/><circle cx="12" cy="30" r="5" fill="#3b725d"/><circle cx="12" cy="49" r="5" fill="#3b725d"/><circle cx="12" cy="68" r="5" fill="#3b725d"/><circle cx="12" cy="87" r="5" fill="#3b725d"/><circle cx="12" cy="106" r="5" fill="#3b725d"/><circle cx="86" cy="20" r="7" fill="#f6daa3"/><circle cx="86" cy="43" r="7" fill="#f6daa3"/><circle cx="86" cy="70" r="7" fill="#f6daa3"/><circle cx="86" cy="94" r="7" fill="#f6daa3"/><circle cx="158" cy="58" r="12" fill="#be693c" stroke="#be693c"/><path d="M152 58h12m-6 -6v12" stroke="white"/></svg>
+</section>
+<div class="tools"><label>Set the scene <select id="scene"></select></label><p>The scene is the experimenter’s view. The reviewer sees only the selected evidence.</p></div>
+<div class="grid">
+<section class="board"><small>Choose what travels with the result</small>
+<h2>What can the reviewer see?</h2>
+<div class="ladder" id="levels">
+<button aria-pressed="true" id="l0"><b>1</b><span>Receipt alone<i>The original result and its checkpoint.</i></span></button>
+<button aria-pressed="false" id="l1"><b>2</b><span>Include the original file record<i>See which file made this receipt, whenever it was made.</i></span></button>
+<button aria-pressed="false" id="l2"><b>3</b><span>Observe this invocation<i>Connect the running file to this request and reply.</i></span></button>
+<button aria-pressed="false" id="l3"><b>4</b><span>Include the build record<i>Trace this particular launch back to its build.</i></span></button>
+</div>
+<div class="ruled"><small>Evidence received</small><p id="evidence"></p></div>
+</section>
+<section class="panel" aria-live="polite">
+<div class="row"><small>Compatible explanations</small><span class="capsule" id="state"></span></div>
+<div class="profiles"><div><small>Current executable</small><strong id="which"></strong></div><div><small>Git revision</small><strong id="git"></strong></div></div>
+<table aria-label="Candidate current builds"><thead><tr><th>Commit</th><th>Profile</th><th>File</th><th>Still fits?</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="copy"></p><p class="minor" id="why"></p>
+</section>
+</div>
+<section class="sub interactive"><div class="row"><h2>Inspect the original output</h2><small id="size"></small></div>
+<div class="samples"><button id="raw0" aria-pressed="true">Edit receipt</button><button id="raw1">State report</button><button id="raw2">Error control</button><button id="raw3">Order input</button></div>
+<p class="minor" id="rawnote"></p><pre id="raw" tabindex="0"></pre>
+</section>
+<section class="sub interactive">
+<details><summary>How many bits did we earn?</summary>
+<p>Assume a trusted witness has tied a fresh run to one of these six builds. Count the distinct answers that still fit each receipt, then use the largest count to size a fixed-width label.</p>
+<table><thead><tr><th>Question</th><th>Distinct answers</th><th>Extra bits</th></tr></thead><tbody><tr><td>Which main file?</td><td>4</td><td>2</td></tr><tr><td>Which revision?</td><td>3</td><td>2</td></tr><tr><td>Which revision and profile?</td><td>6</td><td>3</td></tr><tr><td>Which revision, given the file?</td><td>1 or 2</td><td>0 or 1</td></tr></tbody></table>
+<p>If a copied result without a fresh execution is allowed, the current-file question now has five possible answers. A witness that can distinguish them needs three bits. Without a fresh observation the answer can remain open at any width.</p>
+<p>These are label sizes. They assume a shared catalog, a suitable witness and an accepted connection to the run. They do not price authentication or storage.</p>
+</details>
+<details><summary>What did the launcher actually measure?</summary>
+<p>The local Linux experiment started each reader with a private input pipe. Before sending the request it read the main executable file through the process entry for that reader and compared the complete bytes with the built file. It collected the same process’s response, error stream and exit status. The abbreviated hashes displayed here are labels.</p>
+<p>Three commands per build exercised one successful edit, one successful state report and an unknown edit field. The error message distinguishes the old source from the two newer ones. That was a separate invocation, so the error alone cannot identify the process behind an earlier answer.</p>
+<p>The two later commits differ only in catalog files outside the build. File numbers 1 to 4 correspond to formal image identifiers 0 to 3. Matching file bytes cannot tell which one supplied the source. This experiment relies on the local observer, its build records, the host and the declared list of cases.</p>
+</details>
+<details><summary>Why leave a copy on the table?</summary>
+<p>Try the release build of 93698838 and the simulated copy. On the first two steps you can switch between them without changing what the reviewer sees. A file record can be copied along with the receipt. The third step requires a trusted observation tied to this particular exchange. The copy scenario includes an explicit observation that no launch occurred. Missing evidence by itself would leave the question open.</p>
+<p>The unknown-file control tests a reading outside the catalog on steps 2 through 4. A file outside this small catalog leaves the origin unresolved. It does not make the receipt fraudulent. The copied result and unknown file are teaching controls. The other six builds ran on Dust.</p>
+</details></section>
+<section class="sub print"><h2>Try the same question twice</h2>
+<p>The successful edit subtracts 11 from twice 7, taking the answer from 4 to 3. Every build returns the same 5,800-byte receipt. Both revisions 93698838 and eefab29b produce the same file in each profile. A record of this build and launch can resolve which revision was used.</p>
+<p>For a trusted observer that can distinguish all the required answers and see the receipt, four files take two extra bits, three revisions take two, and six builds take three. Allowing a copied receipt without a fresh run introduces a fifth answer to the file question. That requires three bits.</p>
+<p>These are label costs within this experiment. Repeating a claim cannot establish a new execution. Absence of evidence alone leaves a question open.</p></section>
+</main>
+<footer><span>Lean PEACHES &nbsp; / &nbsp; Which reader ran?</span><div class="links"><a href="ARGUMENT.md">Argument</a><a href="lean/WhichReader.lean">Lean</a><a href="rocq/WhichReader.v">Rocq</a><a href="examples/builds.json">Records</a><a href="MAP.md">Replay</a><a href="example.pdf">Print</a></div></footer><script id="record" type="application/json">{"revisions":["403091992c3f47a6b900ce40b351d780f501244e","9369883864e62ae81e05813b779bf31b18eec9b0","eefab29be2251acede1e3f8a043d7a392daf2d2a"],"images":["57e4684507d1d436ac6ce06340dd3f2aa752cde58498ff0087445f31d359dc32","963e96393d195897568812492724c6278725fb5ebfa57545e16118079cd86d1b","54a57f44065f8606ceb95dc29a27ee9e7458630f4002268f07992d802c3af1b7","522e09d6809f2d6d1805516f34c7e951ffa2894196a265c1183fd7f9141f5fee","54a57f44065f8606ceb95dc29a27ee9e7458630f4002268f07992d802c3af1b7","522e09d6809f2d6d1805516f34c7e951ffa2894196a265c1183fd7f9141f5fee"],"profiles":["dev","release","dev","release","dev","release"],"cases":[0,0,1,1,2,2],"ids":[0,1,2,3,2,3],"payload":["ewogICJhZnRlciI6IHsKICAgICJyZXF1ZXN0IjogewogICAgICAiY2hlY2twb2ludCI6ICJoYW5kb2ZmIiwKICAgICAgImRlcml2YXRpb24iOiB7CiAgICAgICAgImVhcmxpZXJfY29udGV4dCI6IFtdLAogICAgICAgICJlZGl0IjogWwogICAgICAgICAgImNvb3JkaW5hdGUiLAogICAgICAgICAgIjIiLAogICAgICAgICAgIjExIgogICAgICAgIF0sCiAgICAgICAgImltcGxlbWVudGF0aW9uIjogewogICAgICAgICAgImZpbGUiOiAiY2hlY2twb2ludHMvY2hhbmdlcy5zb3VyY2VzLnNoYTI1NiIsCiAgICAgICAgICAic2hhMjU2IjogInNoYTI1Njo2MWZhY2Y4MDM0MmEzMzYzNjQ4NjA3ZjQxYWJkMmZiNDNjMWFjM2JiNDExMGUwZGFlNGEzMWY4Mzk5NDc4NzhiIgogICAgICAgIH0sCiAgICAgICAgInBhcmVudF9yZXF1ZXN0X3NoYTI1NiI6ICJzaGEyNTY6NGM4NTgwZjY5MjIzZGVhMDM4MTBhNzA0NjAxMDc0MjM1ODM0OGE4ZTM2MzQ1YzgxNWE2MTM4MTFmNmI1MDQ3MyIsCiAgICAgICAgInByb2ZpbGUiOiAiY2xlYW4tcGVhY2hlcy5kZXJpdmF0aW9uLzEiCiAgICAgIH0sCiAgICAgICJpbnB1dHMiOiBbCiAgICAgICAgIjIiLAogICAgICAgICI3IiwKICAgICAgICAiLTEiLAogICAgICAgICIxMSIKICAgICAgXSwKICAgICAgInByb2ZpbGUiOiAiY2xlYW4tcGVhY2hlcy5jb25zdWx0LzEiLAogICAgICAicXVlc3Rpb24iOiAicm93LmJ1bmRsZXMiCiAgICB9LAogICAgIndvcmsiOiB7CiAgICAgICJhbnN3ZXIiOiAiMiDDlyA3IOKIkiAxMSA9IDMuIEF0IHUgPSAxLzMsIHRoZSByb3cgZ2l2ZXMgMSBhbmQgdGhlIGNvb3JkaW5hdGVzIGdpdmUgWzcvMywgMTEvM10uIENvb3JkaW5hdGUgMSBiZWNvbWVzIDcvMy4gVGhlIHJldHVybiBmYWlscyBhdCB0aGlzIHNjYWxlLiBCdW5kbGVzIG9mIDM6IDcgPSAyIMOXIDMgKyAxLCAxMSA9IDMgw5cgMyArIDIuIiwKICAgICAgImRlY2xhcmF0aW9ucyI6IFsKICAgICAgICAiQ2xlYW5QZWFjaGVzLkludGVnZXJSb3cuZm9yd2FyZCIsCiAgICAgICAgIkNsZWFuUGVhY2hlcy5JbnRlZ2VyUm93LnJldHVybnNfaWZmIiwKICAgICAgICAiQ2xlYW5QZWFjaGVzLkludGVnZXJSb3cuc2VwYXJhdGluZ19wcm9iZSIKICAgICAgXSwKICAgICAgImV4cHJlc3Npb24iOiAiMiDDlyA3IOKIkiAxMSIsCiAgICAgICJmaXJzdF9mYWlsaW5nX2Nvb3JkaW5hdGUiOiAxLAogICAgICAiaW5wdXQiOiBbCiAgICAgICAgIjIiLAogICAgICAgICI3IiwKICAgICAgICAiLTEiLAogICAgICAgICIxMSIKICAgICAgXSwKICAgICAgInByb2JlIjogewogICAgICAgICJjb29yZGluYXRlX3ZhbHVlcyI6IFsKICAgICAgICAgICI3LzMiLAogICAgICAgICAgIjExLzMiCiAgICAgICAgXSwKICAgICAgICAicm93X3ZhbHVlIjogIjEiLAogICAgICAgICJ1IjogIjEvMyIKICAgICAgfSwKICAgICAgInF1ZXN0aW9uIjogInJvdy5idW5kbGVzIiwKICAgICAgInJlYWRpbmciOiAiMyIsCiAgICAgICJyZXR1cm5faG9sZHMiOiBmYWxzZQogICAgfQogIH0sCiAgImJlZm9yZSI6IHsKICAgICJyZXF1ZXN0IjogewogICAgICAiY2hlY2twb2ludCI6ICJoYW5kb2ZmIiwKICAgICAgImlucHV0cyI6IFsKICAgICAgICAiMiIsCiAgICAgICAgIjciLAogICAgICAgICItMSIsCiAgICAgICAgIjEwIgogICAgICBdLAogICAgICAicHJvZmlsZSI6ICJjbGVhbi1wZWFjaGVzLmNvbnN1bHQvMSIsCiAgICAgICJxdWVzdGlvbiI6ICJyb3cuYnVuZGxlcyIKICAgIH0sCiAgICAid29yayI6IHsKICAgICAgImFuc3dlciI6ICIyIMOXIDcg4oiSIDEwID0gNC4gQXQgdSA9IDEvNCwgdGhlIHJvdyBnaXZlcyAxIGFuZCB0aGUgY29vcmRpbmF0ZXMgZ2l2ZSBbNy80LCA1LzJdLiBDb29yZGluYXRlIDEgYmVjb21lcyA3LzQuIFRoZSByZXR1cm4gZmFpbHMgYXQgdGhpcyBzY2FsZS4gQnVuZGxlcyBvZiA0OiA3ID0gMSDDlyA0ICsgMywgMTAgPSAyIMOXIDQgKyAyLiIsCiAgICAgICJkZWNsYXJhdGlvbnMiOiBbCiAgICAgICAgIkNsZWFuUGVhY2hlcy5JbnRlZ2VyUm93LmZvcndhcmQiLAogICAgICAgICJDbGVhblBlYWNoZXMuSW50ZWdlclJvdy5yZXR1cm5zX2lmZiIsCiAgICAgICAgIkNsZWFuUGVhY2hlcy5JbnRlZ2VyUm93LnNlcGFyYXRpbmdfcHJvYmUiCiAgICAgIF0sCiAgICAgICJleHByZXNzaW9uIjogIjIgw5cgNyDiiJIgMTAiLAogICAgICAiZmlyc3RfZmFpbGluZ19jb29yZGluYXRlIjogMSwKICAgICAgImlucHV0IjogWwogICAgICAgICIyIiwKICAgICAgICAiNyIsCiAgICAgICAgIi0xIiwKICAgICAgICAiMTAiCiAgICAgIF0sCiAgICAgICJwcm9iZSI6IHsKICAgICAgICAiY29vcmRpbmF0ZV92YWx1ZXMiOiBbCiAgICAgICAgICAiNy80IiwKICAgICAgICAgICI1LzIiCiAgICAgICAgXSwKICAgICAgICAicm93X3ZhbHVlIjogIjEiLAogICAgICAgICJ1IjogIjEvNCIKICAgICAgfSwKICAgICAgInF1ZXN0aW9uIjogInJvdy5idW5kbGVzIiwKICAgICAgInJlYWRpbmciOiAiNCIsCiAgICAgICJyZXR1cm5faG9sZHMiOiBmYWxzZQogICAgfQogIH0sCiAgImVkaXQiOiBbCiAgICAiY29vcmRpbmF0ZSIsCiAgICAiMiIsCiAgICAiMTEiCiAgXSwKICAiaW1wbGVtZW50YXRpb24iOiB7CiAgICAiZmlsZSI6ICJjaGVja3BvaW50cy9jaGFuZ2VzLnNvdXJjZXMuc2hhMjU2IiwKICAgICJzaGEyNTYiOiAic2hhMjU2OjYxZmFjZjgwMzQyYTMzNjM2NDg2MDdmNDFhYmQyZmI0M2MxYWMzYmI0MTEwZTBkYWU0YTMxZjgzOTk0Nzg3OGIiCiAgfSwKICAicGFyZW50X3JlcXVlc3Rfc2hhMjU2IjogInNoYTI1Njo0Yzg1ODBmNjkyMjNkZWEwMzgxMGE3MDQ2MDEwNzQyMzU4MzQ4YThlMzYzNDVjODE1YTYxMzgxMWY2YjUwNDczIiwKICAicHJpb3JfZmllbGRzX3RvX3JldmlldyI6IFtdLAogICJwcm9maWxlIjogImNsZWFuLXBlYWNoZXMuY2hhbmdlLzEiLAogICJyZWFkaW5nIjogIkJlZm9yZSAgMiDDlyA3IOKIkiAxMCA9IDQuXG5FZGl0ICAgIENvbHVtbiAyOiBjb29yZGluYXRlIDEwIOKGkiAxMS4gSXRzIGNoYW5nZSAxIHRpbWVzIHRoZSBmaXhlZCBmYWN0b3IgLTEgbW92ZXMgdGhlIHJlYWRpbmcgYnkgLTEuXG5BZnRlciAgIDIgw5cgNyDiiJIgMTEgPSAzLiBBdCB1ID0gMS8zLCB0aGUgcm93IGdpdmVzIDEgYW5kIHRoZSBjb29yZGluYXRlcyBnaXZlIFs3LzMsIDExLzNdLiBDb29yZGluYXRlIDEgYmVjb21lcyA3LzMuIFRoZSByZXR1cm4gZmFpbHMgYXQgdGhpcyBzY2FsZS4gQnVuZGxlcyBvZiAzOiA3ID0gMiDDlyAzICsgMSwgMTEgPSAzIMOXIDMgKyAyLlxuQSByZWFkaW5nIG9mIHplcm8gYWNjZXB0cyBldmVyeSBzY2FsZS4gSXRzIHJldHVybiBob2xkcyBleGFjdGx5IHdoZW4gZXZlcnkgcGllY2UgaXMgemVyby4gQW55IG5vbnplcm8gcGllY2UgeCBnaXZlcyBhIGNvdW50ZXJleGFtcGxlIGF0IDEvKDJ4KS5cblVzZSBDbGVhblBlYWNoZXMuUXVhZHJpYy5DaGFydERhdGEuY29udGVudEluZGV4X2VxX2ludl9tb2R1bHVzLiBJbnRlZ2VyIG1vZGVsIG9mIHRoZSByZXR1cm4gbmVlZGVkIHRvIHByaWNlIHRoZSBtdWx0aXBsaWVyIHNldC4iLAogICJyZWNvcmQiOiB7CiAgICAiY2hhcHRlciI6IHsKICAgICAgImNoYXB0ZXIiOiAiV29ya2luZyBhIGNoYW5nZWQgcXVlc3Rpb24iLAogICAgICAicHJvb2ZfYmFzaXMiOiAiZmFiZjNmY2I5MjQ5ODAyYTkwMmY4NDA5YTcxNmRjODk3ZTdhZDU1NiIsCiAgICAgICJyZXZpc2lvbiI6IDEKICAgIH0sCiAgICAiY2hlY2twb2ludCI6IHsKICAgICAgImZpbGUiOiAiY2hlY2twb2ludHMvaGFuZG9mZi5zb3VyY2VzLnNoYTI1NiIsCiAgICAgICJzaGEyNTYiOiAic2hhMjU2Ojg5Y2NkZjcyZGQyZDg2ZDQ0MDk4MWEwMjRjYzcxYjQ2ZjIzMGZhY2I3YmY5NmY4MjU3Y2JlMmVhOGJlYzM3NzIiCiAgICB9LAogICAgImVudHJ5IjogewogICAgICAiYW5zd2VyIjogIldob2xlIHBpZWNlcyBnaXZlIGEgd2hvbGUgcm93IGJ5IGFkZGl0aW9uLiBGb3IgYSBub256ZXJvIHJlYWRpbmcgYywgdHJ5IG9uZSBidW5kbGUgb2Ygc2l6ZSBjOiBzY2FsZSBieSAxL2MuIEEgZnJhY3Rpb25hbCBwaWVjZSBicmVha3MgdGhlIHJldHVybi4gSWYgYWxsIHF1b3RpZW50cyBhcmUgaW50ZWdlcnMsIHRob3NlIGNvZWZmaWNpZW50cyBnaXZlIHRoZSByZXR1cm4gZm9yIGV2ZXJ5IHBhc3Npbmcgc2NhbGUuIiwKICAgICAgImRlY2xhcmF0aW9uIjogIkNsZWFuUGVhY2hlcy5JbnRlZ2VyUm93LnJldHVybnNfaWZmIiwKICAgICAgImdpdmVuIjogIkludGVnZXIgcGllY2VzLCBhIHNpZ25lZCByb3cgd2l0aCBpbnRlZ2VyIGNvZWZmaWNpZW50cywgYW5kIHJhdGlvbmFsIHNjYWxlcy4iLAogICAgICAiaGFuZG9mZiI6IHsKICAgICAgICAicmVjZWl2ZXIiOiAiQ2xlYW5QZWFjaGVzLlF1YWRyaWMuQ2hhcnREYXRhLmNvbnRlbnRJbmRleF9lcV9pbnZfbW9kdWx1cyIsCiAgICAgICAgInJ1bGUiOiAiV2hvbGUgcGllY2VzIGFsd2F5cyBnaXZlIGEgd2hvbGUgc2lnbmVkIHJvdy4gRm9yIGMg4omgIDAgZGl2aWRlIGVhY2ggcGllY2UgYnkgYy4gT25lIGZyYWN0aW9uIGJyZWFrcyB0aGUgcmV0dXJuOyBhbGwgd2hvbGUgcXVvdGllbnRzIGdpdmUgdGhlIHJldHVybiBmb3IgZXZlcnkgcGFzc2luZyBzY2FsZS4gSWYgYyA9IDAgYW5kIGEgcGllY2UgeCDiiaAgMCwgdXNlIHUgPSAxLygyeCkuIiwKICAgICAgICAidXNlIjogIkludGVnZXIgbW9kZWwgb2YgdGhlIHJldHVybiBuZWVkZWQgdG8gcHJpY2UgdGhlIG11bHRpcGxpZXIgc2V0LiIsCiAgICAgICAgIndvcmsiOiAiLS13b3JrIHJvdy5idW5kbGVzIENPRUZGSUNJRU5UIFBJRUNFIC4uLiIKICAgICAgfSwKICAgICAgImtleSI6ICJyb3cuYnVuZGxlcyIsCiAgICAgICJsaW1pdCI6ICJBIHJlYWRpbmcgb2YgemVybyBhY2NlcHRzIGV2ZXJ5IHNjYWxlLiBJdHMgcmV0dXJuIGhvbGRzIGV4YWN0bHkgd2hlbiBldmVyeSBwaWVjZSBpcyB6ZXJvLiBBbnkgbm9uemVybyBwaWVjZSB4IGdpdmVzIGEgY291bnRlcmV4YW1wbGUgYXQgMS8oMngpLiIsCiAgICAgICJxdWVzdGlvbiI6ICJJZiB0aGUgcmVhZG91dCBtYWtlcyBhIHdob2xlIGJ1bmRsZSwgZG8gdGhlIHBpZWNlcyBlYWNoIG1ha2Ugd2hvbGUgYnVuZGxlcz8iLAogICAgICAic291cmNlIjogIkNsZWFuUGVhY2hlcy9UcmFuc2xhdGlvbi9JbnRlZ2VyUm93LmxlYW4iLAogICAgICAic3RhbXBfcmVmcyI6IFtdLAogICAgICAidGFncyI6IFsKICAgICAgICAic2lnbmVkIHJvdyIsCiAgICAgICAgImJ1bmRsZSIsCiAgICAgICAgInJldHVybiIsCiAgICAgICAgImRpdmlzaWJpbGl0eSIKICAgICAgXQogICAgfSwKICAgICJpbmRleCI6ICJ3b3JrZWQtaGFuZG9mZnMuanNvbiIsCiAgICAiaW5kZXhfc2hhMjU2IjogInNoYTI1NjowZWMwYWZiZDRkYmZhNmY2ZjRkMmI5NzNjMjI2MTRlNmJmOWJhYWU4NjBmYWI2NGI3OGViZTk1YjIxMGQyN2RiIiwKICAgICJwcm9maWxlIjogImNsZWFuLXBlYWNoZXMubG9va3VwLzEiCiAgfSwKICAid2l0bmVzcyI6IHsKICAgICJjb2x1bW4iOiAyLAogICAgImRlY2xhcmF0aW9uIjogIkNsZWFuUGVhY2hlcy5TaWduZWRFZGl0LmNvb3JkaW5hdGUiLAogICAgImRpc3BsYWNlbWVudCI6ICIxIiwKICAgICJleHBsYW5hdGlvbiI6ICJDb2x1bW4gMjogY29vcmRpbmF0ZSAxMCDihpIgMTEuIEl0cyBjaGFuZ2UgMSB0aW1lcyB0aGUgZml4ZWQgZmFjdG9yIC0xIG1vdmVzIHRoZSByZWFkaW5nIGJ5IC0xLiIsCiAgICAiZmllbGQiOiAiY29vcmRpbmF0ZSIsCiAgICAiZml4ZWRfZmFjdG9yIjogIi0xIiwKICAgICJmcm9tIjogIjEwIiwKICAgICJyZWFkaW5nX2NoYW5nZSI6ICItMSIsCiAgICAidG8iOiAiMTEiCiAgfQp9Cg==","ewogICJhc3N1bXB0aW9uIjogIkFsbCBuYW1lZCBzdGF0ZXMgYXJlIGxpc3RlZCBhbmQgZXZlcnkgZGVjb2RlciBjZWxsIGhhcyBhIHdpdG5lc3MuIiwKICAiY2hlY2tlcl9zdWJqZWN0IjogInNoYTI1Njo0MjFmOTZhYzNjYTBiMmUxMzRhN2JiNzgyNGJlMzRlZWIwODRiYTQ3MmRkNzQyNzAyYWNiOWRlNjMyZmE2ZjE3IiwKICAiY292ZXJhZ2UiOiAiY29tcGxldGUiLAogICJjb3ZlcmFnZV9vcmlnaW4iOiAib3JpZ2luYWwtZm9ybWF0LWFzc3VtcHRpb24iLAogICJxdWVzdGlvbiI6ICJ4LWV2ZW4iLAogICJyZWNlaXB0X3NoYTI1NiI6ICJzaGEyNTY6NDBmMzIxM2I0NWZjYTE3MDBlZTMyNWE0MzI0YjNmN2IzYWNiYjU4YmEwOTc3YTk5Yjc3ODgzZWZmNWJhY2U5MCIsCiAgInN0YXRlcyI6IFsKICAgICJhc2giLAogICAgImJpcmNoIiwKICAgICJjZWRhciIKICBdCn0K","VW5rbm93biBlZGl0IGZvciByb3cuYnVuZGxlczogdW5rbm93bi1maWVsZC4gU2VlIENIQU5HRVMubWQgZm9yIHRoZSBmaWVsZHMgb24gdGhpcyB0aWNrZXQuCg==","VW5rbm93biBlZGl0IGZvciByb3cuYnVuZGxlczogdW5rbm93bi1maWVsZC4gU2VlIGRvY3MvY2hhcHRlcnMvQ0hBTkdFUy5tZCBmb3IgdGhlIGZpZWxkcyBvbiB0aGlzIHRpY2tldC4K"],"ticket":"ewogICJwcm9maWxlIjogImNsZWFuLXBlYWNoZXMuY29uc3VsdC8xIiwKICAicXVlc3Rpb24iOiAicm93LmJ1bmRsZXMiLAogICJjaGVja3BvaW50IjogImhhbmRvZmYiLAogICJpbnB1dHMiOiBbIjIiLCI3IiwiLTEiLCIxMCJdCn0K"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),row=JSON.parse($('record').textContent);
+const short=i=>row.revisions[row.cases[i]].slice(0,8),ids=[0,1,2,3,4,5];
+const choices=ids.map(i=>short(i)+' · '+row.profiles[i]);
+const scenes=[...choices,'Old result only · simulated','Unlisted file · simulated'];
+scenes.forEach((x,i)=>$('scene').add(new Option(x,i)));$('scene').value=3;
+const data=row.payload.concat(row.ticket).map(v=>new TextDecoder().decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))));
+let level=0,mode=0;
+function showOutput(){
+ const s=+$('scene').value, demo=s>5, i=demo?3:s;
+ const title=['Stored standard output from the successful signed-row edit. Identical for all six builds.','Stored standard output from the state catalog. Identical for all six builds.','A separate failed edit points to '+(i<2?'the old guide.':'the moved guide.')+' Change the scene to compare revisions.','The original signed-row ticket. The successful operation replaces coordinate 2 with 11.'];
+ const payload=data[[0,1,i<2?2:3,4][mode]];
+ $('raw').textContent=payload;$('size').textContent=new TextEncoder().encode(payload).length.toLocaleString('en-US')+' bytes';
+ $('rawnote').textContent=(demo?'Reference from the second revision’s release build. ':'')+title[mode];
+ for(let j=0;j<4;j++)$('raw'+j).setAttribute('aria-pressed',String(mode===j));
+}
+function draw(){
+ const s=+$('scene').value,copy=s===6,unknown=s===7,i=s>=6?3:s;
+ const none=copy&&level>=2,out=unknown&&level>=1,old=level<2;
+ const keep=ids.filter(j=>!none&&!out&&(level===0||(level<3?row.images[j]===row.images[i]:j===i)));
+ const files=new Set(keep.map(j=>row.images[j])).size,revs=new Set(keep.map(short)).size;
+ const label=row.images[i].slice(0,12)+'…';
+ const lines=['Edit 4 → 3. The implementation field names the changes checkpoint, 61facf80342a…',
+              'This receipt first came from file '+label+' It can travel with a copy.',
+              'The observer matched '+label+' to the running process that answered this request.',
+              'The observed run links to '+short(i)+', '+row.profiles[i]+', and the same file '+label];
+ const ev=none?'The observer explicitly recorded a previous result being reused without a fresh launch.':out?'The producer’s file has no entry in this six-build catalog.':lines[level];
+ $('evidence').textContent=ev;
+ for(let k=0;k<4;k++)$('l'+k).setAttribute('aria-pressed',String(level===k));
+ $('state').textContent=out?'Outside catalog':none?'Copy observed':old?'Run open':revs>1?'File known':'Identified';
+ $('state').className='capsule'+(out?' stop':none||(!old&&revs===1)?' ok':'');
+ $('which').textContent=out?'Unlisted':none?'No run':old?(files+' + copy'):('File '+(row.ids[i]+1));
+ $('git').textContent=out?'Open':none?'None':old?(revs+' possible'):revs>1?'2 possible':short(i);
+ $('matrix').innerHTML=ids.map(j=>{
+ const ok=keep.includes(j);
+ return '<tr class="'+(ok?'in':'out')+'"><td><span class="dot"></span><code>'+short(j)+'</code></td><td>'+row.profiles[j]+'</td><td title="'+row.images[j]+'">'+(row.ids[j]+1)+' · <code>'+row.images[j].slice(0,8)+'</code></td><td>'+(ok?'Yes':'–')+'</td></tr>';
+ }).join('');
+ $('copy').textContent=out?'No entry fits. Leave attribution open.':none?'The earlier result was reused. No current reader was observed running.':old?'A copied receipt with no new run still fits.':'A fresh launch was observed. A copy alone no longer fits.';
+ $('why').textContent=out?'The catalog needs more evidence before it can name this build.':none?'This is a simulated control. The absence of an observation would not establish that no launch occurred.':level===0?'The two newer commits have identical reader inputs. The earlier commit has a different error message. All print the same successful receipt.':level===1?'This describes the file behind the archived answer. Did anybody actually run it this time?':level===2&&revs>1?'Both newer commits produced this exact file. The file alone cannot choose between their histories.':level===2?'Only one listed build produced this file. The conclusion depends on the six-build scope.':'The launch record and source record agree on one build in this catalog.';
+ showOutput();
+}
+for(let j=0;j<4;j++){$('l'+j).onclick=()=>{level=j;draw()};$('raw'+j).onclick=()=>{mode=j;showOutput()}}
+$('scene').onchange=draw;draw();
+</script></body></html>

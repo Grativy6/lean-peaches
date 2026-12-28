@@ -1,0 +1,76 @@
+{
+  "module": "NineReads",
+  "lean": [
+    "Residue",
+    "Base",
+    "Unique"
+  ],
+  "rocq": [],
+  "expected": {
+    "lean": 11,
+    "rocq": 19
+  },
+  "deepStack": true,
+  "originalCheck": "original.py",
+  "rocqBytecode": true,
+  "inventory": {
+    "pins.json": "e9682f001f086495391cddc7650d477726f3f3c24e84cc64af54ede544763fae",
+    "common/Vocabulary.txt": "307dc9ba644f00ef111200a300e17e14966cc52adfc727a618ab53cb2f0d5ddc",
+    "common/NineReads.terms": "786586c36d072fe7b2250d2f51fa05c2e6c0c7d1acd63df7b0a74b9cbf79fc31",
+    "lean/original-check/Audit.lean": "eb43e3e42bbcdae4f404876b5eab348c95205da85c52e211e2bf4998721cb83c",
+    "original.py": "4bae4763fafaeaabc5cd2a0e5f776c305a06bab25aacf262ad2353602725060d"
+  },
+  "bridges": {
+    "entry_law": [
+      "Mirrors.valid_entry",
+      "Mirrors.six_entry",
+      "Mirrors.two_suffice",
+      "Mirrors.exact_breaks"
+    ],
+    "minimum_law": [
+      "Mirrors.fixed_prefix_minimum"
+    ],
+    "unique_law": [
+      "Mirrors.unique_completion"
+    ],
+    "rules_out": [
+      "Mirrors.forced"
+    ],
+    "sparse_law": [
+      "NineReads.force_law",
+      "NineReads.nine_law"
+    ]
+  },
+  "controls": [
+    [
+      "Move one mismatch to the next pair",
+      "eqN i 207",
+      "eqN i 208"
+    ],
+    [
+      "Use a constant answer for every fixed-prefix site",
+      "eqN (c i) (code i)",
+      "eqN (c i) (code 182)"
+    ],
+    [
+      "Forbid the actual two-break witness",
+      "deny (existsPaint (fun c => both (fixedPrefix c) (oneBreak c)))",
+      "deny (existsPaint (fun c => both (fixedPrefix c) (twoBreaks c)))"
+    ],
+    [
+      "Demand ten replies for every direct certificate",
+      "leN 9 (cost s)",
+      "leN 10 (cost s)"
+    ],
+    [
+      "Deny the explicit nine",
+      "both (direct nine)",
+      "both (deny (direct nine))"
+    ],
+    [
+      "Require three mismatches from the nine readings",
+      "(agrees nine c)))\n    (deny (oneBreak c))",
+      "(agrees nine c)))\n    (deny (twoBreaks c))"
+    ]
+  ]
+}

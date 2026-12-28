@@ -1,0 +1,33 @@
+[Lean]
+import BlindTables
+
+/-! Read the number of cheapest cards using only the second envelope. -/
+namespace SecondPeak
+open RunNames LineItems BlindTables
+
+def hits (r : Row) (x : Nat) := r.count x
+def below (r : Row) (x : Nat) := high (r.filter (fun z => decide (z<x)))
+def divisor : Row → Nat
+  | [] => 0
+  | x::s => Nat.gcd x (divisor s)
+def divides (n m : Nat) := n ∣ m
+def allRules (p : (Nat → Nat → Nat) → Prop) := ∀ f,p f
+def eleven := 11
+def sixteen := 16
+def mapN (f : View) (r : Row) := r.map f
+def eqR (r s : Row) := r=s
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables.
+
+Definition hits (r:Row) (x:nat) := count_occ Nat.eq_dec r x.
+Definition below (r:Row) (x:nat) := high (filter (fun z=>z<?x) r).
+Fixpoint divisor (r:Row) : nat :=
+  match r with []=>0 | x::s=>Nat.gcd x (divisor s) end.
+Definition divides (n m:nat) := Nat.divide n m.
+Definition allRules (p:(nat -> nat -> nat) -> Prop) := forall f,p f.
+Definition eleven := 11.
+Definition sixteen := 16.
+Definition mapN (f:View) (r:Row) := map f r.
+Definition eqR (r s:Row) := r=s.

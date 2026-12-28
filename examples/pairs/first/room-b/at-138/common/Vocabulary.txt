@@ -1,0 +1,41 @@
+[Lean]
+import OneDepth
+open Stripes Stripes.Reentry Window.Settling
+noncomputable section
+open scoped Classical
+set_option maxRecDepth 16000
+set_option maxHeartbeats 3000000
+set_option Elab.async false
+
+namespace AtCenter
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def noRow : Prop := False
+def cell (k q d w r : Nat) := d=q ∧ k%2^w=r
+def reports (k q n : Nat) := n=loss (cleared k) 138 q
+def agrees (p x y : Nat) := x%2^p=y%2^p
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia ZArith.
+Require OriginalLoss HeadDegree DepthWords.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition noRow : Prop := False.
+Definition cell (k q d w:nat) (r:Z) := d=q /\ (Z.of_nat k mod DepthWords.size w = r)%Z.
+Definition reports k q n := OriginalLoss.loss k 138 q n.
+Definition agrees (p x y:nat) :=
+  (Z.of_nat x mod DepthWords.size p=Z.of_nat y mod DepthWords.size p)%Z.

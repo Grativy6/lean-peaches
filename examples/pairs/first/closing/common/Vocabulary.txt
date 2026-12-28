@@ -1,0 +1,182 @@
+[Lean]
+import ClosingTime
+import CherryPicker
+import MissingPeach.Lists
+
+namespace LastCrate
+
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def implies (p q : Prop) := p → q
+def deny (p : Prop) := ¬ p
+def allN (p : Nat → Prop) := ∀ i, p i
+def positive (i : Nat) := 0 < i
+def more (i : Nat) := i+1
+def smaller (i j : Nat) := min i j
+def eqN (i j : Nat) := i = j
+def leN (i j : Nat) := i ≤ j
+def mulN (i j : Nat) := i*j
+def minus (i j : Nat) := i-j
+
+open ClosingTime CherryPicker
+
+def BookSize (d m : Nat) :=
+  ∃ mark : Book → Fin m, ClosingTime.Detects d mark
+
+def TrialSize (n k m : Nat) :=
+  ∃ tag : Batch → Fin m, Works n k tag Hidden ∧ Works n k tag Inflated
+
+-- Both complete inputs precede either loss. All permitted losses may occur together.
+def Joint (d n k m : Nat) :=
+  ∃ (tag : Book → Batch → Fin m)
+    (intact hidden raised : Fin m → Book → Report → Bool),
+    ∀ x z y r, ClosingTime.Possible d x y → Valid n k z r →
+      (intact (tag x z) y r = true ↔ x = y) ∧
+      (hidden (tag x z) y r = true ↔ Hidden z r) ∧
+      (raised (tag x z) y r = true ↔ Inflated z r)
+
+def eachBatch (p : Batch → Prop) := ∀ x, p x
+def eachReport (p : Report → Prop) := ∀ r, p r
+def truth := CherryPicker.Truth
+def size (x : Batch) := x.length
+def passes (x : Batch) := x.count true
+def fails := CherryPicker.failures
+def wins := CherryPicker.wins
+def losses := CherryPicker.losses
+def gaps := CherryPicker.gaps
+def shown := CherryPicker.shown
+
+def allType (p : Type → Prop) := ∀ A, p A
+def allOf (A : Type) (p : A → Prop) := ∀ i, p i
+def someOf (A : Type) (p : A → Prop) := ∃ i, p i
+def apart (A : Type) (a b : A) := a ≠ b
+def eachTag (A : Type) (p : (List A → Bool) → Prop) := ∀ tag, p tag
+
+open MissingPeach
+def eachHistory (A : Type) (p : History A → Prop) := ∀ h, p h
+def detect (A : Type) (tag : List A → Bool) :=
+  MissingPeach.Detects (observe tag) History.lost
+def deleted (A : Type) (h : History A) := h.lost.isSome = true
+def absent (A : Type) (h : History A) (a : A) := a ∉ h.after
+def possible (A : Type) (tag : List A → Bool) (h : History A) (a : A) :=
+  MissingPeach.Possible (observe tag) History.lost (observe tag h) (some a)
+def knowsLoss (A : Type) (tag : List A → Bool) (h : History A) :=
+  Knows (observe tag) (fun g => g.lost.isSome) (observe tag h) true
+def knowsWho (A : Type) (tag : List A → Bool) (h : History A) (a : A) :=
+  Knows (observe tag) History.lost (observe tag h) (some a)
+def allP (p : Prop → Prop) := ∀ X, p X
+
+def residue (x y : Nat) := (x+5*y)%13
+def distance (x y u v : Nat) := (x-u)+(u-x)+(y-v)+(v-y)
+
+def within (n : Nat) (x : Book) (z : Batch) (y : Book) (r : Report) :=
+  ClosingTime.Possible 4 x y ∧ Valid n 4 z r ∧ x.length - y.length + gaps r ≤ 4
+
+def SharedFour (n m : Nat) :=
+  ∃ tag : Book → Batch → Fin m, ∀ x z x' z' y r,
+    within n x z y r → within n x' z' y r → tag x z = tag x' z' →
+    ((x = y ↔ x' = y) ∧ (Hidden z r ↔ Hidden z' r) ∧ (Inflated z r ↔ Inflated z' r))
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia PeanoNat Classical_Prop.
+Import ListNotations.
+
+Definition both (p q : Prop) := p /\ q.
+Definition iffP (p q : Prop) := p <-> q.
+Definition implies (p q : Prop) := p -> q.
+Definition deny (p : Prop) := ~ p.
+Definition allN (p : nat -> Prop) := forall i, p i.
+Definition positive i := 0 < i.
+Definition more := S.
+Definition smaller := Nat.min.
+Definition eqN (i j : nat) := i = j.
+Definition leN (i j : nat) := i <= j.
+Definition mulN := Nat.mul.
+Definition minus := Nat.sub.
+
+Definition Book := list nat.
+Inductive kept : Book -> Book -> Prop :=
+| empty : kept [] []
+| lose : forall i x y, kept x y -> kept (i::x) y
+| retain : forall i x y, kept x y -> kept (i::x) (i::y).
+Definition feasible d x y := NoDup x /\ kept x y /\ length x <= length y + d.
+Definition BookSize d m :=
+  exists (mark : Book -> nat) (read : Book -> nat -> bool),
+    (forall x, mark x < m) /\
+    forall x y, feasible d x y -> (read y (mark x) = true <-> x = y).
+
+Definition Batch := list bool.
+Definition Report := list (option bool).
+Inductive truth : Batch -> Report -> Prop :=
+| finish : truth [] []
+| reveal : forall b x r, truth x r -> truth (b::x) (Some b::r)
+| hide : forall b x r, truth x r -> truth (b::x) (None::r).
+Definition eachBatch (p : Batch -> Prop) := forall x, p x.
+Definition eachReport (p : Report -> Prop) := forall r, p r.
+Definition size (x : Batch) := length x.
+Definition passes (x : Batch) := count_occ Bool.bool_dec x true.
+Definition fails (x : Batch) := count_occ Bool.bool_dec x false.
+Definition optEq (x y : option bool) : {x=y}+{x<>y}.
+Proof. decide equality; apply Bool.bool_dec. Defined.
+Definition wins (r : Report) := count_occ optEq r (Some true).
+Definition losses (r : Report) := count_occ optEq r (Some false).
+Definition gaps (r : Report) := count_occ optEq r None.
+Definition shown (r : Report) := wins r + losses r.
+Definition valid n k x r := size x=n /\ truth x r /\ 0 < shown r /\ gaps r <= k.
+Definition hidden x r := losses r < fails x.
+Definition raised x r := passes x * shown r < wins r * size x.
+Definition TrialSize n k m :=
+  exists (tag : Batch -> nat) (a b : nat -> Report -> bool),
+    (forall x, tag x < m) /\
+    forall x r, valid n k x r ->
+      (a (tag x) r = true <-> hidden x r) /\ (b (tag x) r = true <-> raised x r).
+Definition Joint d n k m :=
+  exists (tag : Book -> Batch -> nat) (a b c : nat -> Book -> Report -> bool),
+    (forall x z, tag x z < m) /\
+    forall x z y r, feasible d x y -> valid n k z r ->
+      (a (tag x z) y r = true <-> x=y) /\
+      (b (tag x z) y r = true <-> hidden z r) /\
+      (c (tag x z) y r = true <-> raised z r).
+
+Definition allType (p : Type -> Prop) := forall A, p A.
+Definition allOf (A : Type) (p : A -> Prop) := forall i, p i.
+Definition someOf (A : Type) (p : A -> Prop) := exists i, p i.
+Definition apart (A : Type) (a b : A) := a <> b.
+Definition eachTag (A : Type) (p : (list A -> bool) -> Prop) := forall tag, p tag.
+
+Record History (A : Type) := {
+  front : list A; back : list A; lost : option A;
+  clean : NoDup (front ++ back);
+  unique : forall a, lost = Some a -> ~In a (front ++ back)
+}.
+Arguments front {A} _.
+Arguments back {A} _.
+Arguments lost {A} _.
+Definition survivors {A} (h : History A) := front h ++ back h.
+Definition original {A} (h : History A) :=
+  front h ++ match lost h with None => back h | Some a => a::back h end.
+Definition gone {A} (h : History A) := match lost h with None => false | Some _ => true end.
+Definition observe {A} (tag : list A -> bool) (h : History A) :=
+  (survivors h, tag (original h)).
+Definition eachHistory A (p : History A -> Prop) := forall h, p h.
+Definition detect A (tag : list A -> bool) :=
+  exists read, forall h, read (observe tag h) = gone h.
+Definition deleted A (h : History A) := gone h = true.
+Definition absent A (h : History A) (a : A) := ~In a (survivors h).
+Definition possible A (tag : list A -> bool) (h : History A) a :=
+  exists g, observe tag g = observe tag h /\ lost g = Some a.
+Definition knows A (tag : list A -> bool) (h : History A) (p : History A -> Prop) :=
+  (exists g, observe tag g = observe tag h) /\ forall g, observe tag g = observe tag h -> p g.
+Definition knowsLoss A tag h := knows A tag h (fun g => gone g = true).
+Definition knowsWho A tag h a := knows A tag h (fun g => lost g = Some a).
+Definition allP (p : Prop -> Prop) := forall X, p X.
+
+Definition residue x y := (x+5*y) mod 13.
+Definition distance x y u v := (x-u)+(u-x)+(y-v)+(v-y).
+
+Definition within n x z y r :=
+  feasible 4 x y /\ valid n 4 z r /\ length x - length y + gaps r <= 4.
+
+Definition SharedFour n m :=
+  exists tag : Book -> Batch -> nat, (forall x z, tag x z < m) /\
+    forall x z x' z' y r, within n x z y r -> within n x' z' y r -> tag x z = tag x' z' ->
+      (x=y <-> x'=y) /\ (hidden z r <-> hidden z' r) /\ (raised z r <-> raised z' r).

@@ -1,0 +1,26 @@
+@@ Score
+fun x y v => addN (hits v x) (hits v y)
+@@ NearOne
+fun x y => both (leN x (successor y)) (leN y (successor x))
+@@ Tally
+fun m a v => Score (Crown m (ratio (successor a) two)
+  (minus (successor a) (times two (ratio (successor a) two))))
+  (Shelf m (ratio (successor a) two)
+  (minus (successor a) (times two (ratio (successor a) two)))) v
+@@ GroupSize
+fun a => addN three (minus (successor a) (times two (ratio (successor a) two)))
+@@ Estimate
+fun m a v paid => ratio (minus (successor (Tally m a v)) paid) (GroupSize a)
+@@ ScoreLaw
+allN (fun x => allN (fun y => allRows (fun v => allRows (fun w => implies (neN x y) (implies (Near one v w)
+  (NearOne (Score x y v) (Score x y w)))))))
+@@ PriceLaw
+allN (fun m => allN (fun a => allRows (fun r => implies (RangeOK lit m r) (implies (leN five a) (implies (leN (high r) a)
+  (eqN (Tally m a (Sheet lit m r)) (times (GroupSize a) (hits r a))))))))
+@@ DivideLaw
+allN (fun k => allN (fun b => allN (fun n => allN (fun x => implies (leN three k) (implies (NearOne (addN b (times k n)) x)
+  (eqN (ratio (minus (successor x) b) k) n))))))
+@@ CountLaw
+allN (fun m => allN (fun a => allRows (fun r => allRows (fun s => allRows (fun v => implies (RangeOK lit m r) (implies (leN five a) (implies (leN (high r) a)
+  (implies (Near one (unite s (Sheet lit m r)) v)
+    (eqN (Estimate m a v (Tally m a s)) (hits r a))))))))))

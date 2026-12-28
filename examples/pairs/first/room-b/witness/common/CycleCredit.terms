@@ -1,0 +1,21 @@
+@@ Walk : ∀ T : Type, (T → T → Prop) → T → T → Prop
+fun T e x y => credit T e (fun z => sameAt T z x) y
+@@ Cycle : ∀ T : Type, (T → T → Prop) → T → Prop
+fun T e x => someAt T (fun y => both (e y x) (Walk T e x y))
+@@ FitsDesk : ∀ T : Type, (T → T → Prop) → (T → Prop) → (T → Prop) → Prop
+fun T e seed q => allAt T (fun x => iffP (q x)
+  (either (seed x) (someAt T (fun y => both (e y x) (q y)))))
+@@ RootLaw : Prop
+allTypes (fun T => allEdges T (fun e => family T (fun s =>
+  FitsDesk T e s (credit T e s))))
+@@ TraceLaw : Prop
+allTypes (fun T => allEdges T (fun e => family T (fun s => allAt T (fun x =>
+  iffP (credit T e s x) (someAt T (fun y => both (s y) (Walk T e y x)))))))
+@@ ForcedLaw : Prop
+allTypes (fun T => allEdges T (fun e => family T (fun s => allAt T (fun x =>
+  iffP (family T (fun q => implies (FitsDesk T e s q) (q x))) (credit T e s x)))))
+@@ PhantomLaw : Prop
+allTypes (fun T => allEdges T (fun e => family T (fun s => allAt T (fun x =>
+  allLists T (fun desks => implies (allAt T (fun z => inList T z desks))
+    (iffP (both (anyFamily T (fun q => both (FitsDesk T e s q) (q x))) (negP (credit T e s x)))
+          (both (someAt T (fun a => both (Cycle T e a) (Walk T e a x))) (negP (credit T e s x)))))))))

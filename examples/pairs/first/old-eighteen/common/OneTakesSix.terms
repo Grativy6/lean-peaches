@@ -1,0 +1,122 @@
+@@ old
+  fun r => either (leN r 16) (eqN r 32)
+@@ passes
+  fun m b => someN (fun n => allN (fun q =>
+    given (prime q) (given (ltN 16 q)
+      (given (eqN (remN (power m) q) (remN 1 q))
+        (eqN (remN (count n) q) (remN (power b) q))))))
+@@ tight
+  fun m => allN (fun b => given (passes m b) (old (remN b m)))
+@@ realized
+  fun m r => someN (fun n => someN (fun b =>
+    both (eqN (count n) (power b)) (eqN (remN b m) r)))
+@@ valid
+  fun m t => allN (fun b => given (passes m b) (eqN (reply b t) (remN b m)))
+@@ alike
+  fun b c h => allN (fun d =>
+    given (leN d h) (iffP (divides d b) (divides d c)))
+@@ certain
+  fun m h => allN (fun b => allN (fun c =>
+    given (passes m b) (given (passes m c)
+      (given (alike b c h) (eqN (remN b m) (remN c m))))))
+@@ fixed
+  fun m xs => allN (fun b => allN (fun c =>
+    given (passes m b) (given (passes m c)
+      (given (allN (fun d => given (containsN d xs) (iffP (divides d b) (divides d c))))
+        (eqN (remN b m) (remN c m))))))
+@@ treeBudget
+  fun m k => someT (fun t => both (valid m t) (leN (depth t) k))
+@@ listBudget
+  fun m k => someL (fun xs => both (fixed m xs) (leN (len xs) k))
+@@ guide
+  ask 2
+    (ask 4
+      (ask 8
+        (ask 16 (ask 32 (ask 3 (done 0) (done 32)) (done 16)) (done 8))
+        (ask 3 (done 12) (done 4)))
+      (ask 3 (done 6) (ask 5 (done 10) (ask 7 (done 14) (done 2)))))
+    (ask 3
+      (ask 9 (done 9) (ask 5 (done 15) (done 3)))
+      (ask 5 (done 5) (ask 7 (done 7) (ask 11 (done 11) (ask 13 (done 13) (done 1))))))
+@@ axes
+  consN 2 (consN 3 (consN 4 (consN 5 (consN 7 (consN 8 (consN 9 (consN 11 (consN 13 (consN 16 (consN 32 nilN))))))))))
+@@ firstSix
+  consN 2 (consN 3 (consN 5 (consN 7 (consN 11 (consN 13 nilN)))))
+@@ counter
+  addN (period 16) 32
+@@ needs
+  fun m => divides firstMod m
+@@ StandardLaw
+  allN (fun n =>
+    eqN (count n) (pascal n))
+@@ ExactLaw
+  allN (fun m => allN (fun r => given (tight m) (
+    given (ltN 32 m) (
+    iffP (realized m r) (old r)))))
+@@ PeriodsLaw
+  both (tight (period 16)) (both (tight (period 32)) (tight (period 100)))
+@@ RangeLabelsLaw
+  allN (fun n => allN (fun r => given (both (leN 16 n) (leN n 100)) (
+    given (either (eqN n 16) (leN 32 n)) (
+    iffP (realized (period n) r) (old r)))))
+@@ RealCountLaw
+  allN (fun n => allN (fun b => given (eqN (pascal n) (power b)) (
+    old (remN b (period 32)))))
+@@ BasisLaw
+  eqN firstMod (mulN 32 (mulN 9 (mulN 5 (mulN 7 (mulN 11 13)))))
+@@ PairLaw
+  allN (fun m => allN (fun x => allN (fun p =>
+    allN (fun h => given (ltN 32 m) (given (ltN 0 x) (
+    given (prime p) (given (old x) (given (old (mulN x p)) (
+    given (divides x m) (given (negP (divides (mulN x p) m)) (
+    someN (fun y => both (passes m x) (both (passes m y)
+      (both (eqN (remN x m) x) (both (eqN (remN y m) (mulN x p)) (alike x y h))))))))))))))))
+@@ NecessaryLaw
+  allN (fun m => allN (fun h => given (ltN 32 m) (
+    given (certain m h) (
+    needs m))))
+@@ CharacterLaw
+  allN (fun m => given (ltN 32 m) (given (tight m) (
+    iffP (someN (fun h => certain m h)) (needs m))))
+@@ AdaptiveLaw
+  allN (fun m => allN (fun k => given (ltN 32 m) (
+    given (tight m) (
+    iffP (treeBudget m k) (both (needs m) (leN 6 k))))))
+@@ FixedLaw
+  allN (fun m => allN (fun k => given (ltN 32 m) (
+    given (tight m) (
+    iffP (listBudget m k) (both (needs m) (leN 11 k))))))
+@@ EndpointsLaw
+  allN (fun n => allN (fun k => given (both (leN 16 n) (leN n 100)) (
+    both (iffP (treeBudget (period n) k) (both (leN 32 n) (leN 6 k)))
+      (iffP (listBudget (period n) k) (both (leN 32 n) (leN 11 k))))))
+@@ SmallestLaw
+  allN (fun m => given (ltN 32 m) (given (someT (fun t => valid m t)) (
+    leN firstMod m)))
+@@ FirstWorksLaw
+  treeBudget firstMod 6
+@@ RouteLaw
+  allN (fun m => allT (fun t => allN (fun d =>
+    given (ltN 32 m) (given (valid m t) (given (containsN d firstSix) (
+    used d 1 t))))))
+@@ CompulsoryLaw
+  allN (fun m => allL (fun xs => allN (fun d =>
+    given (ltN 32 m) (given (fixed m xs) (given (containsN d axes) (
+    containsN d xs))))))
+@@ GuideLaw
+  both (valid (period 100) guide) (both (eqN (depth guide) 6)
+    (both (fixed (period 100) axes) (eqN (len axes) 11)))
+@@ PricesLaw
+  both (allT (fun t => given (valid (period 100) t) (leN 6 (depth t))))
+    (allL (fun xs => given (fixed (period 100) xs) (leN 11 (len xs))))
+@@ NoBoundLaw
+  allN (fun h =>
+    negP (certain (period 16) h))
+@@ TrapLaw
+  both (passes (period 16) 16) (both (passes (period 16) counter)
+    (both (eqN (remN 16 (period 16)) 16) (both (eqN (remN counter (period 16)) 32)
+      (both (eqN (reply 16 guide) 16) (eqN (reply counter guide) 16)))))
+@@ TieLaw
+  both (alike 16 counter 106) (negP (iffP (divides 107 16) (divides 107 counter)))
+@@ OutlierLaw
+  both (eqN (reply 17 guide) 1) (negP (passes (period 100) 17))

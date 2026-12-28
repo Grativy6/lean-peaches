@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last disagreement · The Peachédex</title>
+<style>
+@@STYLE@@
+.wrap,main,footer{max-width:1130px}
+header .brand{padding-block:5px}
+.film{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;margin:24px 0}
+.film article+article{margin-top:14px}
+.actions{margin:12px 0}.bookGrid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.bookGrid button{padding:12px 10px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;font:normal 19px var(--book);overflow-wrap:anywhere}
+.bookGrid button span{font:700 13px var(--sans);color:var(--muted);letter-spacing:.035em;min-width:40px}
+.bookGrid button[aria-pressed=true]{background:var(--forest);color:var(--card)}
+.bookGrid button[aria-pressed=true] span{color:var(--gold)}
+.bookGrid button:disabled{opacity:1;background:#eeeadd;color:#646158;cursor:default}
+.info{padding:14px 0 0;font-size:15px}.boxTitle{font-size:28px;margin-bottom:9px}
+#facts,#resultLine,.law,.grid .k,.bookGrid button{min-width:0;overflow-wrap:anywhere}
+#facts{grid-template-columns:minmax(0,1fr)}
+.law{hyphens:none}.grid div.k{hyphens:none}
+@media(max-width:400px){.film .letter .law{font-size:26px}#facts h3{font-size:26px}}
+label.switch{margin-top:14px;display:flex;align-items:center;gap:9px;line-height:1.3}
+label.switch input{width:20px;flex:none;height:20px;min-height:20px;accent-color:var(--forest)}
+#facts{display:grid;gap:8px;border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+#facts a{font-weight:600}
+#ruling{padding:15px;border-radius:9px;border-left:4px solid var(--copper);background:#faecda}
+#ruling.ok{background:var(--sage);border-color:var(--forest)}
+#verdict{font-size:25px;margin-bottom:5px}
+#resultLine{font-size:15px}#ruling p{margin:3px 0}
+#headline2{margin:10px 0 0}.rCount{font:normal 44px var(--book);color:var(--copper)}
+.trace{font:26px/1.4 Consolas,monospace;letter-spacing:.14em;color:var(--forest);margin-top:10px}
+#choices{font:26px var(--book);margin:14px 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(65px,1fr) minmax(65px,1fr);text-align:center;align-items:center}
+.grid>*{padding:7px 2px;border-bottom:1px solid var(--line)}
+.grid div{font-size:13px;font-weight:600}.grid label{text-align:left;overflow-wrap:anywhere}.grid button{min-height:42px;padding:3px 0;margin:2px 3px;font-size:15px}
+.grid [aria-pressed=true]{background:var(--forest);color:white}.grid .b[aria-pressed=true]{background:#984825}
+.grid .issue{color:var(--copper);font-weight:bold}.loading.warn{background:#ffe5d1}
+.grid .k{font-size:13px;font-weight:600;text-align:left}.axis{font-size:14px;margin-top:12px}
+select{font-weight:400}#where{margin-top:10px}#ownerNote{font-size:15px;line-height:1.4}
+#owners{margin:14px 0}.numbers{margin-top:9px;padding:15px 0 0;border-top:1px solid var(--line)}
+#choices em{color:var(--copper)}.tiny{font-size:14px;color:var(--muted)}
+.featureTitle{margin:18px 0 10px;font:normal 25px var(--book)}
+button.preset{font-size:14px}#lookup{margin:0 0 8px}
+@media(max-width:850px){.film{grid-template-columns:minmax(0,1fr);gap:16px}nav{gap:5px}}
+@media(max-width:510px){.bookGrid button{flex-direction:column;align-items:start;font-size:18px}.bookGrid{gap:7px}.film article+article{margin-top:10px}.letter{margin-top:12px}nav a{font-size:13px;padding-inline:4px}nav{gap:0}.grid .k{font-size:12px}.actions{gap:7px}#choices{font-size:23px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">@@SEAL@@</div>
+<nav aria-label="Study"><a href="#slip">One slip</a><a href="#listen">Who hears?</a><a href="#records">Evidence</a></nav></div></header>
+<main>
+<section id="slip">
+<div class="tag">B08 · Second field note &nbsp; / &nbsp; #177</div>
+<h1>The last <i>disagreement</i></h1>
+<p class="intro">Two workshops use the same 101 studies. They’ve reduced 59 conflicting labels to one. You have that last slip. How much about the sender do you need to know?</p>
+<div class="film">
+<div><article>
+<div class="line"><span class="tag">Received</span><button class="preset" id="back">Try PriceLaw · 2</button></div>
+<div class="letter"><div><div class="tag">Claim label</div><div id="law" class="law"></div></div><div class="stamp"><small>mark</small><b id="mark"></b></div></div>
+<label>What did you inherit?<select id="evidence">
+<option value="rules">The rules and the first seven marks</option>
+<option value="pair">The two books with just one disagreement</option>
+<option value="a">The sender used the early book</option>
+<option value="b">The sender used the late book</option>
+</select></label>
+<div class="loading" aria-live="polite"><h2 id="answer" class="boxTitle"></h2><p id="reason"></p></div>
+</article>
+<article id="tools">
+<h2 class="boxTitle">A reader without the sender’s choice</h2>
+<p class="small">This check uses two specific books. The sender may be using either. With no further assurance, the reader asks whenever one entry is missing or they disagree.</p>
+<label class="pick">Try another slip<select id="lookup"><option value="conflict">The disagreement</option><option value="shared">Both read it alike</option><option value="only-a">Only the early book has it</option><option value="only-b">Only the late book has it</option></select></label>
+<div class="pager"><button id="prev">Previous</button><button id="next">Next</button><small id="pos"></small></div>
+<label class="switch"><input id="valid" type="checkbox">I know one of these books issued the slip.</label>
+<div id="ruling" class="blurb" aria-live="polite"><h3 id="verdict"></h3><p id="resultLine"></p></div>
+</article></div>
+<article>
+<div class="tag" id="tag"></div>
+<h2 class="boxTitle" style="margin-top:8px">Which proof would open?</h2>
+<p class="tiny">Pick a module to see the different question its author answered.</p>
+<div id="owners" class="bookGrid"></div>
+<div id="facts" aria-live="polite"></div>
+<div class="numbers"><div class="tally"><b id="held"></b><span>of 2,269 labels held for review</span></div>
+<p id="pulse" class="tip"></p>
+<a href="#listen" style="display:block;margin-top:12px">Listen to the public check →</a></div>
+</article></div>
+<details><summary>Why can’t we agree on everything?</summary>
+<p>A mark is a small number shared across all the names in one module. A module keeps its mark permanently. From study 7 onwards, each book uses the smallest alphabet at every stage except one, where it opens one extra slot. Only two stages work. Early opens that slot at B08 and late at B34.</p>
+<p>Late has three marks at B08. Two are taken by B03 and B04. This forces B08 to take mark 2. In the early book B08 must avoid 2, or the old fifteen-way conflict returns. Twelve owners of PriceLaw have to fit into twelve slots by B45. Someone else must use 2.</p>
+<p>That is the one label every early versus late pairing reads differently. For the displayed pair, B08 and B34 trade the disputed mark and the other 99 modules keep their assignments. Both books have 2,251 entries.</p>
+<div class="resources"><a href="README.md">Full argument</a><a href="../comparisons/index.html">One stamp early</a><a href="ENGINEERING.md">Engineering controls</a></div></details>
+</section>
+<section id="listen" hidden>
+<div class="tag">B09–B11 &nbsp; / &nbsp; A listener’s view</div>
+<h1>Who heard <i>the question?</i></h1>
+<p class="intro">A supplier lists the modules that changed. A buyer lists the modules they use. The parties ask whether those lists overlap. What can a listener reconstruct from their exchange?</p>
+<div class="film"><article>
+<div class="line"><span class="tag">Private lists</span><button class="preset" id="restore">Use the two books</button></div>
+<p class="info">The example opens with B08 and B34 changed, and B24 and B26 in use. Tap either column to edit it.</p>
+<div class="grid space" id="masks"><div>Module</div><div>Changed</div><div>In use</div></div>
+<div class="actions"><button id="empty">Both empty</button><button id="full">All changed</button><button id="cross">Force overlap</button></div>
+</article>
+<article>
+<span class="tag">Public evidence</span>
+<label class="pick">What can the listener see?<select id="method">
+<option value="0">Supplier flags, then verdict</option><option value="1">Switch after a quiet opening</option>
+<option value="2">Joint verdict alone</option><option value="3">Pair opposites</option></select></label>
+<div id="prefixPanel" hidden><label class="meter" for="prefix">Opening flags <output id="k"></output></label><input id="prefix" type="range" min="0" max="7" value="1"></div>
+<div id="tracePanel" class="loading" aria-live="polite"><span class="tag" id="status"></span><div id="bits" class="trace"></div><p class="info" id="wireNote"></p></div>
+<div id="possibilities" aria-live="polite"><h2 id="choices"></h2><p id="lists"></p><p class="info" id="side"></p></div>
+<details><summary>What does the listener know?</summary><p>The listener knows the rule, key order and opening length. Before seeing the transcript, every pair of masks is possible. If the listener also knows that the change list is exactly B08 and B34, only the rows with that list survive. None of these counts is a probability.</p>
+<p>The wires start with B45, the highest bit. The joint verdict assumes someone can see both lists. Pair opposites keeps a private alternate out of the public wire.</p></details>
+</article></div>
+</section>
+<section id="records" hidden>
+<div class="tag">Crab Apples &nbsp; / &nbsp; Four comparisons</div>
+<h1>What survived <i>the check?</i></h1>
+<p class="intro">The proofs begin with the mathematical model. Each comparison below tests a concrete input or reader. Try opening both studies that use the same Rust program.</p>
+<div class="trail" id="deck"></div>
+<details open><summary>Three different reasons to count 131,072</summary>
+<p>Seven terms give 128 supplier lists × 128 buyer lists × eight opening lengths. B09 also checks 131,072 complementary pairs on 17 terms. B10 selects 512 × 256 pairs on those same 17 terms, all giving one switched transcript.</p>
+<p>The two 17-term groups share only the pair 511 and 130560. B11 asks a new question of all the earlier complementary pairs. Counts alone cannot tell the groups apart.</p></details>
+<div class="resources space"><a href="MAP.md">Replay instructions</a><a href="TwoBooks.lean">Lean</a><a href="TwoBooks.v">Rocq</a><a href="shared.tsv">228 names</a><a href="guard.py">Offline reader</a></div>
+</section>
+</main><footer><small>Christopher D. Pang with Hearthline · On Dust · Gen 2<br>Each receipt names an observation. A label cannot authorize a decision.</small><div class="resources"><a href="README.md">Argument</a><a href="MAP.md">Replay</a><a href="ENGINEERING.md">Bench exercise</a></div></footer>
+<script type="application/json" id="rows">@@ROWS@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('rows').textContent),fmt=i=>'B'+String(i).padStart(2,'0'),num=n=>n.toLocaleString('en-US');
+const el=(t,text,c)=>{const e=document.createElement(t);e.textContent=text;if(c)e.className=c;return e};
+const link=(href,t)=>{const e=el('a',t);e.href=href;return e};
+const candidates=D.owners.map(r=>r[0]),original=()=>D.messages.find(r=>r[4]==='conflict');
+let msg=original(),at=0,menu=[msg],focusOwner=0;
+function book(id){const r=D.rows[id-1];return fmt(id)+' · '+r[0]}
+function choose(i){
+ focusOwner=i;
+ for(const b of $('owners').children)b.setAttribute('aria-pressed',Number(b.value)===i?'true':'false');
+ const out=$('facts');out.replaceChildren();
+ if(!i){out.append(el('p','This book does not contain that slip.'));return}
+ const [mod,title,pub,where]=D.rows[i-1];
+ out.append(el('h3',fmt(i)+' · '+title),el('div',mod+'.'+msg[0]+(pub?' · #'+pub:' · local study'),'small'));
+ const detail=D.owners.find(t=>t[0]===i);
+ if(detail&&msg[0]==='PriceLaw'&&msg[1]===2){
+   out.append(el('p',detail[1]),link(detail[4],'Proof map · Lean line '+detail[2]+' · Rocq line '+detail[3]))
+ }
+ out.append(link(where,'Inspect the original term list'));
+}
+function render(){
+ const [key,m,a,b,state]=msg,force=state==='conflict',trusted=$('valid').checked;
+ $('law').textContent=key;$('mark').textContent=m;
+ $('evidence').options[0].disabled=!force;
+ if(!force&&$('evidence').value==='rules')$('evidence').value='pair';
+ const view=$('evidence').value;
+ let ids,why;
+ if(view==='rules'){
+    ids=candidates;why='With only the rules, seven modules can own this slip. A fixed code for the answer needs three bits. Each module below has a checked witness.'
+ }else if(view==='pair'){
+    ids=[...new Set([a,b].filter(Boolean))];
+    why=force?'The early book says '+fmt(a)+'. The late book says '+fmt(b)+'. One reliable bit choosing the book would settle it.':state==='shared'?'Both books give this label the same meaning.':'Only one book contains this label. Whether the slip came from that book still matters.'
+ }else{
+    const id=view==='a'?a:b;ids=id?[id]:[];why=id?'Under this assignment the mark has one owner. You can now check its proof.':'Check the sender’s register before using this label.'
+ }
+ $('answer').textContent=ids.length===0?'No match':ids.length===1?'One possible owner':ids.length===2?'Two possible owners':'Seven possible owners';
+ $('reason').textContent=why;
+ $('tag').textContent=view==='rules'?'All admissible plans':view==='pair'?'Two selected books':view==='a'?'Early · B08':'Late · B34';
+ const wrap=$('owners');wrap.replaceChildren();
+ for(const i of ids){let c=el('button',D.rows[i-1][0]);c.value=i;c.prepend(el('span',fmt(i)));c.onclick=()=>choose(i);wrap.append(c)}
+ choose(ids.includes(focusOwner)?focusOwner:ids[0]||0);
+ $('pos').textContent=num(at+1)+' / '+num(menu.length);
+ $('prev').disabled=$('next').disabled=menu.length===1;
+ const safe=state==='shared'||(trusted&&!force);
+ $('ruling').className='blurb'+(safe?' ok':'');
+ $('verdict').textContent=safe?'Resolved · '+fmt(a||b):'Ask which book';
+ $('resultLine').textContent='Early '+(a?book(a):'has no entry')+' · Late '+(b?book(b):'has no entry');
+ $('held').textContent=trusted?'1':'37';
+ $('pulse').textContent=trusted?'With this assurance, the only request for clarification identifies PriceLaw · 2 to a listener who knows the policy.':'Here a request leaves 37 possible slips, or 19 if a listener also knows the sending book. These counts use slips present in at least one book.';
+}
+function selectKind(){menu=D.messages.filter(r=>r[4]===$('lookup').value);at=0;msg=menu[0];focusOwner=0;render()}
+function move(d){at=(at+d+menu.length)%menu.length;msg=menu[at];focusOwner=0;render()}
+$('lookup').onchange=selectKind;$('evidence').onchange=render;$('valid').onchange=render;
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('back').onclick=()=>{$('lookup').value='conflict';$('evidence').value='rules';selectKind()};
+let x=33,y=6;
+const binary=n=>n.toString(2).padStart(7,'0');
+function wire(a,b,t,k){
+ const flag=(a&b)?'0':'1';
+ if(t===2)return flag;
+ if(t===0)return binary(a)+flag;
+ if(t===1){const low=2**(7-k)-1;return binary(a&~low?a:b&low)+flag}
+ const ref=a>>6,opening=binary(ref?127-a:a).slice(1);
+ return opening+(a===0||a===127?(b===0?'1':'0'+flag):String(ref)+flag)
+}
+const labels=['Direct','Switched','Joint','Opposites'];
+const descriptions=['The last digit is the answer. All seven preceding digits came from the supplier.','If every opening flag is zero, the buyer sends the remaining flags. Otherwise the supplier continues.','Only the final answer is public. This case assumes a reader with access to both lists.','The opening records differences from the high bit. A uniform list lets the buyer indicate whether it is empty.'];
+function summary(x0,y0,t,k){
+ const bits=wire(x0,y0,t,k);let rows=0,known=0;const aList=new Set(),bList=new Set();
+ for(let i=0;i<128;i++)for(let j=0;j<128;j++)if(wire(i,j,t,k)===bits){rows++;aList.add(i);bList.add(j);if(i===x0)known++}
+ return {bits,rows,known,a:aList.size,b:bList.size}
+}
+function draw(){
+ const t=+$('method').value,k=+$('prefix').value;
+ $('prefixPanel').hidden=t!==1;$('k').textContent=k;
+ const out=summary(x,y,t,k);
+ for(const box of $('masks').querySelectorAll('button')){
+   const on=!!((box.dataset.side==='a'?x:y)&(1<<+box.dataset.bit));
+   box.setAttribute('aria-pressed',String(on));box.textContent=on?'Yes':'No'
+ }
+ $('status').textContent=labels[t]+' · '+((x&y)?'Overlap':'Clear');
+ $('tracePanel').className='loading'+((x&y)?' warn':'');
+ $('bits').textContent=out.bits;$('wireNote').textContent=descriptions[t];
+ $('choices').textContent=num(out.rows)+(out.rows===1?' possible pair':' possible pairs');
+ $('lists').textContent='Supplier lists remaining · '+out.a+'   /   Buyer lists · '+out.b;
+ $('side').textContent='A listener who also knows the supplier list has '+num(out.known)+(out.known===1?' possible pair left.':' possible pairs left.');
+}
+for(let i=6;i>=0;i--){
+ const key=candidates[i],name=D.rows[key-1][0];$('masks').append(el('div',fmt(key)+' · '+name,'k'));
+ for(let s of ['a','b']){
+  const box=el('button','',s);box.dataset.side=s;box.dataset.bit=i;
+  box.setAttribute('aria-label',fmt(key)+' '+(s==='a'?'changed':'in use'));
+  box.onclick=()=>{if(s==='a')x^=1<<i;else y^=1<<i;draw()};$('masks').append(box)
+ }
+}
+$('restore').onclick=()=>{x=33;y=6;$('prefix').value=1;draw()};
+$('empty').onclick=()=>{x=0;y=0;draw()};$('full').onclick=()=>{x=127;y=0;draw()};$('cross').onclick=()=>{x|=1;y|=1;draw()};
+$('prefix').oninput=draw;$('method').onchange=draw;
+for(const [b,q,finding,limit,dir]of D.cards){
+ const a=el('article',''),links=el('div','','resources'),p='cards/'+fmt(b)+'/CRAB-APPLES';
+ a.append(el('div',fmt(b)+' · '+(b===8?'companion':'#'+D.rows[b-1][2]),'tag'),el('h3',q),el('p',finding),el('p',limit,'small'));
+ links.append(link(p+'.html','Card'),link(p+'.pdf','Print'),link(p+'.md','Replay'),link(b===8?'MAP.md':'../'+dir+'/MAP.md','Proof map'));
+ if(b!==8)links.append(link('../'+dir+'/index.html','Try it'));
+ a.append(links);$('deck').append(a)
+}
+function nav(){
+ const id=['slip','listen','records'].includes(location.hash.slice(1))?location.hash.slice(1):'slip';
+ for(const l of document.querySelectorAll('nav a')){const key=l.hash.slice(1);$(key).hidden=key!==id;if(key===id)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
+ window.scrollTo(0,0)
+}
+addEventListener('hashchange',nav);selectKind();draw();nav();
+</script></body></html>

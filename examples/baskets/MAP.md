@@ -1,5 +1,9 @@
 # Decision baskets · reading and replay map
 
+**[All 109 forward baskets](../../peachedex/guide/BASKETS.md)** · [B45 and later](../../peachedex/guide/214.md) · [Sunflower geometry](../../peachedex/guide/238.md) · [Sunflowers and shells](gold-window/README.md) · [Evidence](../pairs/MAP.md)
+
+The reader and inventory below preserve the first 44 decision studies. The complete guide also covers the later comparisons.
+
 [Start with a question](README.md) · [Search offline](index.html) · [Machine index](guide.json) · [Peachédex](../../peachedex/README.md)
 
 ## Human notes

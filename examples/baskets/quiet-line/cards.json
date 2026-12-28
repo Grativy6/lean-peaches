@@ -1,0 +1,122 @@
+[
+  {
+    "b": 14,
+    "title": "Seventeen offline marks",
+    "question": "Can a duplicate detect the tenth copy?",
+    "scope": "234 layouts through 12 desks and cap 17. Prefix allocations for 60 small layouts, four resets and nine invalid inputs.",
+    "python": "Construct each strip explicitly. Count printed marks across every tested prefix.",
+    "rust": "Compute a mark from office and local rank. Inspect the supplied prefix counts.",
+    "shared": "The same desk order, rank convention and global limit. Each office must preserve its own count.",
+    "limits": "A repeated mark is possible on an overrun. A distinct set of marks can also exceed the cap.",
+    "why": "At four desks with cap nine, all 715 valid allocations are collision-free. The next 282 allocations include 22 duplicates. The other 260 exceed the cap without a duplicate.",
+    "law": "ExactLaw"
+  },
+  {
+    "b": 15,
+    "title": "Same five bits. Different damage.",
+    "question": "How many first overruns must repeat a mark?",
+    "scope": "324 shifted layouts on three to six desks with caps two to ten. Seven invalid requests.",
+    "python": "Find equal marks and test each pair of local ranks. Count distinct first-overrun patterns.",
+    "rust": "Enumerate allocations with a running bit mask of used marks. Compare the complete strips too.",
+    "shared": "The numbered family of layouts, shared cap and locally available positions.",
+    "limits": "The counts are allocations. There is no assumed demand distribution or permission to go over.",
+    "why": "All 13 observed scores from 10 through 22 occur at four desks and cap nine. There is room for 20 marks in the same five-bit field. A separate 20-mark control has no duplicate in the 282 patterns.",
+    "law": "ExactLaw"
+  },
+  {
+    "b": 16,
+    "title": "Before the line goes quiet",
+    "question": "Can the same grant cover every full demand?",
+    "scope": "78 catalogs. In the four-office example, all 715 requests and 48,400 ordered changes between full plans.",
+    "python": "List weak compositions and test each grant directly. Sum the coordinatewise maxima.",
+    "rust": "Rank and unrank recursively. Examine each possible local selection of old or new plan.",
+    "shared": "Both use the same office order and number of service units. The plan is chosen in advance.",
+    "limits": "A plan number can name a forecast. It cannot supply one or confirm current authority.",
+    "why": "A full nine-unit demand identifies exactly one of 220 plans. All 48,180 distinct ordered changes allow some over-cap mix before any spending.",
+    "law": "DeskLaw"
+  },
+  {
+    "b": 17,
+    "title": "The cost of changing hands",
+    "question": "What must wait while one unit changes hands?",
+    "scope": "48,400 ordered changes of full four-desk plans and six malformed cases. The 220 prior plan IDs are also checked.",
+    "python": "Compare coordinatewise bounds to all 16 activation masks and count prior spending vectors.",
+    "rust": "Evaluate a direct rollout and an intermediate grant, including incompatible prior spending.",
+    "shared": "The catalog source is identical to B16. Both stages assume real separation in time.",
+    "limits": "The numerical test cannot deliver a confirmation or make spent units available again.",
+    "why": "On the switch from plan 17 to plan 70 the peak is ten and the common middle grants total eight. Four of sixteen direct version choices exceed nine. The new plan fails if C already used seven.",
+    "law": "PriceLaw"
+  },
+  {
+    "b": 18,
+    "title": "The missing row",
+    "question": "Which missing grants are forced?",
+    "scope": "All partial ledgers and query masks through three receipts, repeated and conflicting rows, and eight malformed cases.",
+    "python": "Enumerate complete safe tables, keep those matching the data and list reachable grants.",
+    "rust": "Intersect directed bounds. If no completion exists, return a conflicting pair or an over-cap row.",
+    "shared": "The same mask order and number of units. Each reported conflict witness is checked independently.",
+    "limits": "A forced number still leaves open who agreed to it and which ledger applies.",
+    "why": "Match covers the exact interval or the inconsistency category. We also check each Rust witness, then bind the unnormalized reply stream to a separate digest. Several witnesses can prove the same conflict.",
+    "law": "EnvelopeLaw"
+  },
+  {
+    "b": 19,
+    "title": "Who can spend the receipt?",
+    "question": "Can two individually correct totals exceed capacity?",
+    "scope": "Grants for delayed views through four receipts plus two 17-receipt requests. Duplicates, malformed cases and six policy counts.",
+    "python": "Use explicit sets and compare final-grant histograms via the B20 coloring enumeration.",
+    "rust": "Accumulate receipt masks and ignore repeated IDs. Enumerate admissible grants from predecessors.",
+    "shared": "Honest, permanent retirement frees one unit. The operational model assumes earlier use still counts.",
+    "limits": "The deliberately bad rule balances every identical view yet can overcommit across different views.",
+    "why": "The duplicate-delivery test counts each receipt once. With A seeing one ID and B two, the bad rule grants one and two from only two retirements. Counting policies uses the other study’s Python coloring generator.",
+    "law": "ValidLaw"
+  },
+  {
+    "b": 20,
+    "title": "Paint the receipts",
+    "question": "Do colors and grants count the same policies?",
+    "scope": "Six aggregate queries, for zero to five receipts. Includes the full 395,094-policy count at five.",
+    "python": "Enumerate pinned three-colorings. Recover grants and build the histogram of the final A amount.",
+    "rust": "The B19 reader enumerates grant increments. A separate Rust counter enumerates even-corner colors.",
+    "shared": "The desks program is identical to B19. Both formulations use the same indexed cube and fixed root.",
+    "limits": "The six histograms and six totals do not compare a serialized list of every individual coloring.",
+    "why": "The primary digest covers six histogram requests. The second Rust reader has no request stream and is checked on the six totals in its native order. The formal correspondence is separate.",
+    "law": "PolicyLaw"
+  },
+  {
+    "b": 21,
+    "title": "Which rows must stay?",
+    "question": "Can a missing row change all by itself?",
+    "scope": "All 1,037 complete policies through four receipts. Eight invalid inputs and five count requests.",
+    "python": "Test actual alternative tables and substitutions, including all retained subsets through three receipts.",
+    "rust": "Read each cell and its one-bit neighbors. Report the permitted single edit and count essential rows.",
+    "shared": "The same numeric subset order. The empty view is fixed at zero in both readers.",
+    "limits": "The minimum concerns recovering numbers under a known policy model. Authorship and approval stay separate.",
+    "why": "At three receipts, one policy needs just one nonempty view and another needs seven. Six is missing. The next study proves a general gap. This card stops the direct substitution comparisons at four receipts.",
+    "law": "ExactLaw"
+  },
+  {
+    "b": 22,
+    "title": "Can you leave out just one?",
+    "question": "Where does the second-largest minimum land?",
+    "scope": "All 396,131 policies through five receipts, 104 sharp examples through nine receipts and six invalid rows.",
+    "python": "Test single changes by membership in the complete policy set. Rebuild all opposite corners of a mixed square.",
+    "rust": "Compute signed height differences, count strict extrema and return square witnesses for omitted rows.",
+    "shared": "The Python input population comes from the earlier cube generator. Both use the least omitted nonempty row.",
+    "limits": "Additional six- to nine-receipt examples are selected. Their local edits are checked by edge tests.",
+    "why": "Both Rust builds see all five-receipt policies. Every valid answer matches the exact essential count and the ordered witness. At five receipts the largest two minima are 31 and 27.",
+    "law": "GapLaw"
+  },
+  {
+    "b": 23,
+    "title": "One row away",
+    "question": "What do the labels reveal to a courier?",
+    "scope": "Missing pairs on two through nine receipts, all candidate pair sets through six and malformed controls.",
+    "python": "Compare omitted sets with all possible exceptional singletons. Retain both orientations until a value fixes one.",
+    "rust": "Find a common index, reconstruct both possible grant tables and filter on an optional singleton answer.",
+    "shared": "Both readers are told that the sender selected the shortest adequate list. The old selector and roof sources recur here.",
+    "limits": "The shortest-list premise does real work. Neither program can establish the sender’s choice of procedure.",
+    "why": "The card compares 3,892 distinct requests. The original separate exhaustive tests measure 2 candidates on the five-receipt omission pattern under minimality. Mere sufficiency leaves 124,870. One displayed value halves both counts.",
+    "law": "IndexLaw"
+  }
+]

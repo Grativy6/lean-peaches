@@ -1,0 +1,122 @@
+[Lean]
+namespace SunflowerGaps
+
+abbrev Zed := Int
+abbrev Spot := Int × Int
+abbrev Field := List Spot
+abbrev Mask := Spot → Bool
+def allN (p : Nat → Prop) := ∀ i,p i
+def allZ (p : Zed → Prop) := ∀ i,p i
+def allP (p : Spot → Prop) := ∀ i,p i
+def allS (p : Field → Prop) := ∀ i,p i
+def allM (p : Mask → Prop) := ∀ i,p i
+def someZ (p : Zed → Prop) := ∃ i,p i
+def someP (p : Spot → Prop) := ∃ i,p i
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def imp (p q : Prop) := p → q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬ p
+def same (p q : Nat) := p=q
+def below (p q : Nat) := p≤q
+def plus (p q : Nat) := p+q
+def cut (p q : Nat) := p-q
+def eqZ (p q : Zed) := p=q
+def addZ (p q : Zed) := p+q
+def subZ (p q : Zed) := p-q
+def mulZ (p q : Zed) := p*q
+def mag (v : Zed) : Zed := v.natAbs
+def sizeZ (v : Zed) := v.natAbs
+def castZ (n : Nat) : Zed := n
+def zz : Zed := 0
+def smaller (x y : Zed) := decide (x≤y)
+def disk (x y r : Nat) := decide (x*x+y*y≤r*r)
+def pairLe (x y a b : Nat) := decide (x*x+y*y≤a*a+b*b)
+def yes (x : Bool) := x=true
+def andB (x y : Bool) := x && y
+def eqb (x y : Nat) := decide (x=y)
+def leb (x y : Nat) := decide (x≤y)
+def xx (p : Spot) := p.1
+def yy (p : Spot) := p.2
+def member (l : Field) (p : Spot) := p ∈ l
+def every (l : Field) (m : Mask) := l.all m
+def lengthOf (l : Field) := l.length
+def hits (l : Field) (m : Mask) := (l.filter m).length
+def verdict (b c : Bool) : Nat := if b then (if c then 3 else 1) else (if c then 2 else 0)
+def tri (l : Field) (p : Spot → Spot → Spot → Prop) :=
+  ∀ a ∈ l, ∀ b ∈ l, ∀ c ∈ l, p a b c
+def afterOne (m : Spot → Spot → Bool) (k : Nat) : Field → Bool
+  | [] => true
+  | b::r => decide (hits r (m b) ≤ k) && afterOne m k r
+def afterTwo (m : Spot → Spot → Spot → Bool) (k : Nat) : Field → Bool
+  | [] => true
+  | a::r => afterOne (m a) k r && afterTwo m k r
+def origin : Spot := (0,0)
+def solo (p : Spot) : Field := [p]
+def duet (p q : Spot) : Field := [p,q]
+def bare : Field := []
+def yesN : Nat := 1
+def two : Nat := 2
+def noneN : Nat := 0
+
+[Rocq]
+From Stdlib Require Import Arith Bool List ZArith Lia.
+Import ListNotations.
+
+Definition Zed := Z.
+Definition Spot := (Z*Z)%type.
+Definition Field := list Spot.
+Definition Mask := Spot -> bool.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition allZ (p:Zed->Prop) := forall i,p i.
+Definition allP (p:Spot->Prop) := forall i,p i.
+Definition allS (p:Field->Prop) := forall i,p i.
+Definition allM (p:Mask->Prop) := forall i,p i.
+Definition someZ (p:Zed->Prop) := exists i,p i.
+Definition someP (p:Spot->Prop) := exists i,p i.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition imp (p q:Prop) := p -> q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition deny (p:Prop) := ~p.
+Definition same (p q:nat) := p=q.
+Definition below (p q:nat) := p<=q.
+Definition plus (p q:nat) := p+q.
+Definition cut (p q:nat) := p-q.
+Definition eqZ (p q:Zed) := p=q.
+Definition addZ (p q:Zed) := (p+q)%Z.
+Definition subZ (p q:Zed) := (p-q)%Z.
+Definition mulZ (p q:Zed) := (p*q)%Z.
+Definition mag (v:Zed) := Z.abs v.
+Definition sizeZ (v:Zed) := Z.abs_nat v.
+Definition castZ (n:nat) := Z.of_nat n.
+Definition zz := 0%Z.
+Definition smaller (x y:Zed) := Z.leb x y.
+Definition disk (x y r:nat) := let a:=Z.of_nat x in let b:=Z.of_nat y in let z:=Z.of_nat r in
+  Z.leb (a*a+b*b) (z*z).
+Definition pairLe (x y a b:nat) := Z.leb (Z.of_nat x * Z.of_nat x + Z.of_nat y * Z.of_nat y)
+  (Z.of_nat a * Z.of_nat a + Z.of_nat b * Z.of_nat b).
+Definition yes (x:bool) := x=true.
+Definition andB (x y:bool) := x && y.
+Definition eqb (x y:nat) := Nat.eqb x y.
+Definition leb (x y:nat) := Nat.leb x y.
+Definition xx (p:Spot) := fst p.
+Definition yy (p:Spot) := snd p.
+Definition member (l:Field) (p:Spot) := In p l.
+Definition every (l:Field) (m:Mask) := forallb m l.
+Definition lengthOf (l:Field) := length l.
+Definition hits (l:Field) (m:Mask) := length (filter m l).
+Definition verdict (b c:bool) : nat := if b then (if c then 3 else 1) else (if c then 2 else 0).
+Definition tri (l:Field) (p:Spot->Spot->Spot->Prop) :=
+  forall a, In a l -> forall b, In b l -> forall c, In c l -> p a b c.
+Fixpoint afterOne (m:Spot->Spot->bool) (k:nat) (l:Field) : bool :=
+  match l with [] => true | b::r => Nat.leb (hits r (m b)) k && afterOne m k r end.
+Fixpoint afterTwo (m:Spot->Spot->Spot->bool) (k:nat) (l:Field) : bool :=
+  match l with [] => true | a::r => afterOne (m a) k r && afterTwo m k r end.
+Definition origin : Spot := (0%Z,0%Z).
+Definition solo (p:Spot) : Field := [p].
+Definition duet (p q:Spot) : Field := [p;q].
+Definition bare : Field := [].
+Definition yesN : nat := 1.
+Definition two : nat := 2.
+Definition noneN : nat := 0.

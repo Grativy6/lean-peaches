@@ -1,0 +1,71 @@
+[Lean]
+import Clean27
+namespace CountRivals
+open Window.Rivals
+abbrev Panel := List Nat
+def allV (p : Nat → Prop) := ∀ x, p x
+def allPanels (p : Panel → Prop) := ∀ q, valid q → p q
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqV (x y : Nat) := x=y
+def leV (x y : Nat) := x≤y
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def consM (x : Nat) (s : Panel) := x::s
+def emptyP : Panel := []
+def subset (p q : Panel) := p ⊆ q
+def size (p : Panel) := p.length
+def inPanel (m : Nat) (p : Panel) := m∈p
+def written := Window.K.ways 27 7
+def near := Window.Amp.Near 7 27
+def firstTest (x : Nat) := near x ∧ Window.Amp.Agrees 7 27 x 1
+def secondTest (x : Nat) := near x ∧ Window.Amp.Agrees 7 27 x 2
+def anchor (m : Nat) := ((420:ℤ)*truth)%m=(420*reference m)%m
+def negative (m a : Nat) := reference m = -(a:ℤ)
+def spacedBy (p : Panel) (x y : Nat) := x ≡ y [MOD stride p]
+def onMenu (p : Panel) := p∈menu
+def special (p : Panel) := p∈singles
+def volume := menu.length
+def exceptions := singles.length
+def shortCap (n : Nat) := menu.all (fun p => decide (p.length≤4 → stride p≤n))=true
+def recoverAll := survives all_counts
+def recoverTruth := survives only
+[Rocq]
+From Stdlib Require Import Arith ZArith List Lia.
+Require Import Distance27 Fixed27 Delivered Core27 Clean27.
+Require RowScale.
+Open Scope Z_scope.
+Definition Panel := list Z.
+Definition allV (p:Z->Prop) := forall x:nat,p (Z.of_nat x).
+Definition allPanels (p:Panel->Prop) := forall q,valid q -> p q.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqV (x y:Z) := x=y.
+Definition leV (x y:Z) := x<=y.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := (x<=y)%nat.
+Definition consM (x:Z) (s:Panel) := x::s.
+Definition emptyP : Panel := nil.
+Definition subset (p q:Panel) := incl p q.
+Definition size (p:Panel) := length p.
+Definition inPanel (m:Z) (p:Panel) := In m p.
+Definition written := Z.of_nat (RowScale.ways 27 7).
+Definition firstTest := accepted first.
+Definition secondTest := accepted second.
+Definition anchor m := shows m truth=shows m (reference m).
+Definition negative m a := reference m= -a.
+Definition spacedBy p x y := (stride p|x-y).
+Definition onMenu p := In p menu.
+Definition special p := In p singles.
+Definition volume := length menu.
+Definition exceptions := length singles.
+Definition shortCap n := forallb (fun p =>
+   (negb ((length p<=?4)%nat) || (stride p<=?n))%bool) menu=true.
+Definition recoverAll := survives all_counts.
+Definition recoverTruth := survives only.

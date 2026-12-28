@@ -1,0 +1,32 @@
+@@ Live
+fun x => notB (smaller x zz)
+@@ SameZ
+fun x y => andB (smaller x y) (smaller y x)
+@@ Large
+fun w a b p => notB (smaller (Area a b p) (mulZ (castZ w) (Length1 a b)))
+@@ Refuse
+fun w a b c p => orB
+  (andB (Large w a b p) (andB (Large w b c p) (Large w c a p)))
+  (andB (eqb w noneN) (andB (Live (Area a b c))
+    (andB (SameZ (addZ (xx a) (xx c)) (addZ (xx b) (xx p)))
+          (SameZ (addZ (yy a) (yy c)) (addZ (yy b) (yy p))))))
+@@ Pass
+fun w xs => every xs (fun a => every xs (fun b => every xs (fun c =>
+ every xs (fun p => notB (Refuse w a b c p)))))
+@@ AllOf
+fun w xs => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Seen (inMask xs) a b c p) (Quad w a b c p)))))
+@@ Miss
+fun w k => someField (fun xs =>
+ both (below (lengthOf xs) k) (both (yes (Pass w xs)) (deny (FitsAll w xs))))
+@@ RefusalLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (yes (Refuse w a b c p)) (Barrier w a b c p))))))
+@@ AlgorithmLaw
+allN (fun w => allS (fun xs => iffP (yes (Pass w xs)) (Consistent w xs)))
+@@ EachLaw
+allN (fun w => allS (fun xs => iffP (yes (Pass w xs)) (AllOf w xs)))
+@@ ExactlyLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (yes (Pass w (four a b c p))) (Quad w a b c p))))))
+@@ LittleLaw
+allN (fun w => allS (fun xs => imp (below (lengthOf xs) (plus two two)) (iffP (yes (Pass w xs)) (FitsAll w xs))))
+@@ TwoArmsLaw
+allN (fun w => allS (fun xs => imp (yes (Scan w noneN xs)) (imp (FitsAll w xs) (below (lengthOf xs) (plus two two)))))

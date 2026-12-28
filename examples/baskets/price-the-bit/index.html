@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of one bit · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.head{flex-wrap:nowrap;padding:22px 0}.head svg{width:161px;flex:none}.tools{margin-bottom:14px}.row{gap:8px}#sample{max-width:100%;min-width:230px}
+button[disabled]{opacity:.58;cursor:default}.accent{color:white;border-color:#275d4c;background:#275d4c}.accent:hover{background:#173f34}
+.board{background:linear-gradient(132deg,#153942,#112636);gap:12px}.board .row{align-items:baseline}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.flow div{min-width:0}
+.flow span{color:#bfd3d9;display:block;font-size:13px}.flow b{font:normal 32px/1.35 var(--serif);overflow-wrap:anywhere}
+.flow.wide b{font-size:18px}.equation{border-block:1px dashed #63828a;padding:8px 0;font-size:16px;color:#fff6dc;overflow-wrap:anywhere}
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:13px}.shape{min-width:0;text-align:center;color:#f7cf82;padding:12px 7px;border:1px solid #49646c;border-radius:11px;background:#12293297}
+.shape.teal{color:#a3d7bd}.shape h3{font:650 15px/1.4 var(--ui);letter-spacing:0}.shape svg{display:block;max-height:165px;width:100%;max-width:230px;aspect-ratio:1.25;margin:5px auto}
+.shape strong{display:block;font-size:15px;overflow-wrap:anywhere}.shape .minor{display:block;font-size:13px;margin-top:3px}
+.shape.dim{color:#9cb3bd}.shape.selected{border:2px solid currentColor;padding:11px 6px;box-shadow:0 0 12px #d3b77712}.board .minor{color:#ccdbdb}
+.panel{gap:16px;justify-content:flex-start;min-width:0}.label{padding:4px 10px;border:1px solid #90aea1;border-radius:20px;color:#235841;background:#e2eee7;font:650 13px/1.35 var(--ui)}
+.label.wait{background:#fff2d1;border-color:#ddbb79;color:#7c4b16}.label.bad{background:#f9e4d9;border-color:#e1b198;color:#933d25}
+h2{font-size:clamp(27px,2.7vw,34px);overflow-wrap:anywhere}.panel p{font-size:15px}.choice{margin-top:4px;padding:15px;background:#f3f0e6;border-top:2px solid #ccb684;border-radius:0 0 9px 9px}
+.choice p{font-size:17px;font-weight:650}.choice .row{margin-top:13px}.choice button{flex:1;padding:12px 9px;font-size:15px}
+#decision{font:normal 28px/1.2 var(--serif);color:var(--pine);overflow-wrap:anywhere;margin:15px 0 0}
+.pinned{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}.pinned p{font-size:14px;color:#435d67;margin-top:5px}
+.detail{background:#fffcf5;border:1px solid var(--line);border-radius:14px;margin-top:15px;padding:20px 24px}
+.detail h2{margin:6px 0 9px;font-size:28px}.detail p{font-size:15px;overflow-wrap:anywhere}.detail p+p{margin-top:9px}
+.badge{font:700 13px var(--ui);letter-spacing:.03em;color:var(--pine);display:inline-block}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}.compare>section{min-width:0}.compare>section+section{border-left:1px dashed #ccc4b3;padding-left:22px}.numbers{gap:9px;margin:10px 0}.numbers button{flex:auto;text-align:left;padding:9px 13px}.numbers strong{font:normal 25px/1.1 var(--serif);display:block;margin-top:4px}.numbers span{font-weight:500;font-size:13px}
+.tiles{padding:8px 0;display:flex;flex-wrap:wrap;gap:6px}.tiles span{font:650 14px var(--ui);background:#e5efe9;border:1px solid #bfd8cb;padding:5px 10px;border-radius:5px;overflow-wrap:anywhere}.tiles span.even{background:#fff0cf;border-color:#e7cf9b}
+.form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:14px 0}
+.form label{flex:1 1 228px;min-width:0;font-size:14px;font-weight:600}
+input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:5px;border:1px solid #aba892;background:#fffefa;font:16px/1.25 Consolas,monospace;color:var(--ink)}
+summary{font-size:16px;color:var(--pine);line-height:22px}details[open] summary{margin-bottom:15px}.note{margin-top:9px}.note p{font-size:14px}
+#problem{color:#a13f22;font-weight:600}#limit{font-size:14px}footer{font-size:14px;padding:24px 0;color:var(--muted)}.print{display:none}[hidden]{display:none!important}
+@media(max-width:980px){.head svg{width:128px}.panel,.board{padding:20px}.tools .row{gap:6px}.head p{font-size:16px}.shape svg{max-height:150px}.board{justify-content:center}.panel{gap:12px}.choice{padding:11px}.choice button{font-size:14px}}
+@media(max-width:800px){.grid,.compare{grid-template-columns:1fr}.compare>section+section{border:0;border-top:1px dashed #ccc4b3;padding:14px 0 0}.head svg{display:none}.mast{min-height:55px;padding:10px 0}.mark{font-size:13px}.mark svg{width:20px;height:25px}.mast small{font-size:10px}.head{padding:17px 0}.detail{padding:16px 19px}.tools{gap:9px}.shape svg{max-height:141px}.compare{gap:14px}}
+@media(max-width:540px){.tools label,.mast small{display:none}.tools .row{width:100%}.tools select,.tools button{flex:auto;min-width:0;font-size:13px}.tools button{padding:9px 7px}
+h1{font-size:clamp(35px,9vw,42px)}.head p{font-size:15px}.panel,.board,.detail{padding:16px}
+.flow b{font-size:26px}.diagram{gap:8px}.shape strong,.shape h3{font-size:14px}.flow.wide{grid-template-columns:1fr}.flow.wide div{display:flex;align-items:center;gap:5px;justify-content:space-between}.flow.wide b{font:14px Consolas,monospace}
+.panel p{font-size:14px}.choice p{font-size:16px}.equation{font-size:15px}.choice button{font-size:13px}.shape .minor{font-size:12px}.detail h2{font-size:24px}.detail .row{align-items:start}footer{gap:6px}}
+@media print{@page{size:letter;margin:12mm}body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,.mast,footer{width:100%}
+header{background:white;color:var(--ink)}.mast{min-height:43px;padding:6px 0;border-bottom:1px solid var(--line)}.mast small{color:var(--pine)}.head{padding:10px 0}.head h1{font-size:31px;margin:0 0 7px}.head p{font-size:13px}
+.head svg,button,.tools,.screen,details,footer{display:none!important}.grid{grid-template-columns:1.16fr 1fr}.board,.panel{padding:13px;gap:8px}.board{background:#16323c}.shape svg{max-height:112px}.shape h3,.shape strong{font-size:13px}.shape .minor,.board .minor,.pinned p{font-size:11px}.flow b{font-size:22px}.equation{font-size:14px}.diagram{gap:9px}.panel h2,#decision{font-size:21px}.panel p{font-size:12px}.choice{padding:10px}.choice p{font-size:14px}#decision{margin-top:6px}.print{display:block}.detail{margin-top:11px;padding:11px 14px;break-inside:avoid}.detail p{font-size:12px}.detail h2{font-size:19px}.compare{grid-template-columns:1fr 1fr}.tiles span{font-size:11px;padding:4px 7px}.numbers{margin:0}.compare>section+section{border-left:1px dashed var(--line);border-top:0;padding:0 0 0 13px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 59</small><h1>The price of <i>one bit</i></h1>
+<p>The clerk sent the two highest distinct numbers on a stack of slips. How many smallest cards were there? Do we need to call back?</p></div>
+<svg viewBox="0 0 172 114" aria-hidden="true"><ellipse cx="84" cy="97" rx="77" ry="9" fill="#dcd3bc"/>
+<g stroke="#19343e" stroke-width="2" stroke-linejoin="round"><path d="M32 38Q-4 45 15 72C30 91-3 104 41 97" fill="none" stroke-width="3.5"/>
+<path d="M26 84L50 41H120L144 84V97H26Z" fill="#648e7d"/><path d="M26 84L50 41H120L144 84Z" fill="#b4d2bc"/>
+<path d="M37 36L47 21C70 9 105 11 123 20L136 35Q129 44 109 38L105 29C91 27 78 26 64 29L59 38Q46 42 37 36Z" fill="#edbd6f"/>
+<path d="M33 32L62 35L60 45H32ZM107 35L137 32L140 45H109Z" fill="#f6d89b"/>
+<ellipse cx="85" cy="63" rx="33" ry="16" fill="#fff3d2"/><ellipse cx="85" cy="63" rx="14" ry="7" fill="#e2af64"/>
+<g fill="#254a47" stroke="none"><circle cx="61" cy="61" r="3"/><circle cx="70" cy="55" r="3"/><circle cx="84" cy="53" r="3"/><circle cx="98" cy="55" r="3"/><circle cx="109" cy="61" r="3"/><circle cx="104" cy="68" r="3"/><circle cx="64" cy="68" r="3"/><circle cx="78" cy="73" r="3"/><circle cx="93" cy="73" r="3"/></g></g></svg>
+</section>
+<div class="tools"><div class="row"><label for="sample"><b>Report</b></label><select id="sample" aria-label="Choose a report"></select></div>
+<div class="row"><button id="edit">Enter values</button><button id="change" class="accent">Change one count</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<section class="grid">
+<div class="board"><div class="flow"><div><span>Highest</span><b id="h"></b></div><div><span>Next distinct</span><b id="j"></b></div><div><span>Gap</span><b id="g"></b></div></div>
+<div id="ratio" class="equation"></div>
+<div class="diagram">
+<div class="shape" id="square"><h3>Square</h3><svg viewBox="0 0 200 160" role="img" id="squareArt"></svg><strong id="squareText"></strong><span class="minor" id="squareChoice"></span></div>
+<div class="shape teal" id="triangle"><h3>Triangle</h3><svg viewBox="0 0 200 160" role="img" id="triangleArt"></svg><strong id="triangleText"></strong><span class="minor" id="triangleChoice"></span></div>
+</div><p class="minor" id="sketch"></p></div>
+<div class="panel" aria-live="polite"><div class="row"><small>Call decision</small><span class="label" id="status"></span></div>
+<h2 id="verdict"></h2><p id="why"></p>
+<section class="choice" id="choice">
+<p id="question"></p>
+<div class="row" id="answers"><button id="yes">Yes · Same</button><button id="no">No · Different</button><button id="reset">Clear</button></div>
+<p id="decision"></p></section>
+<div class="pinned"><small>Where the answer stops</small><p>We are counting the cards with the fewest empty drawers. More short chains can produce the very same heights. A stock order still needs more evidence.</p></div></div></section>
+<section class="detail compare" id="family">
+<section><small>Inspect a matched pair</small><h2 id="firstTitle"></h2>
+<div class="numbers"><button id="less"><span>Same office size</span><strong id="low"></strong></button><button id="more"><span>Two extra facts</span><strong id="full"></strong></button></div>
+<p id="legend"></p><div class="row screen" style="margin-top:13px"><button class="accent" id="loadPair">Read this pair</button><button id="next">Next overlap</button></div>
+</section>
+<section><small>Actual chain lengths</small><div class="row"><b id="nameLeft"></b><span class="badge" id="infoLeft"></span></div><div class="tiles" id="tilesLeft"></div>
+<div class="row"><b id="nameRight"></b><span class="badge" id="infoRight"></span></div><div class="tiles" id="tilesRight"></div><p class="minor" id="pairNote"></p></section>
+</section>
+<section class="detail screen" id="grow">
+<div class="row"><div><small>Check the limit</small><h2>Could this office be larger?</h2></div>
+<div class="row"><button id="extend" class="accent">Add two short chains</button><button id="start">Start over</button></div></div>
+<p id="bigger"></p></section>
+<details class="detail" id="input"><summary>Try two different numbers</summary>
+<p>Enter nonnegative integers. Use zero for the next value when every slip has the same number. The reader accepts up to 18,446,744,073,709,551,615. CSV proof mode accepts heights through 2,500.</p>
+<div class="form"><label>Highest number<input id="highInput" inputmode="numeric" autocomplete="off"></label>
+<label>Next distinct number<input id="nextInput" inputmode="numeric" autocomplete="off"></label><button id="apply" class="accent">Read report</button></div>
+<p class="feedback" id="problem" role="alert"></p><p>The result and download use the last applied values.</p></details>
+<details class="detail"><summary>Inspect the integer bounds</summary><p id="bounds"></p><p id="limits"></p>
+<p>A receipt checks the integers on either side of each cutoff. The lower index can give the reported height only if the arithmetic is exact. No floating point is needed.</p></details>
+<details class="detail"><summary>What is a smallest card?</summary>
+<p>An office has chains of drawers. A lamp over each neighboring pair says one or both are empty. A card lists every empty drawer in one possible explanation. Each card appears once. The maximum number of empty drawers is half the office rounded down.</p>
+<p>Chains have at least two drawers. The number of odd chains is odd and at least three. For every drawer missing from all smallest cards, the clerk counts appearances on cards with one extra blank. Each count goes on a slip.</p>
+<p>Only the highest two distinct slip values arrive. For a gap D and highest value H, the ratio H/D can have a square explanation at scale D, a triangular one at scale D/2, both, or neither. A single height is treated separately. Agreement with a pattern does not prove the report is truthful.</p>
+</details>
+<section class="detail print"><h2>What the clerk measured</h2><p>Each slip counts appearances on the next layer of cards for a drawer absent from every smallest card. The office uses the chain rules in the companion guide. The question recovers the number of smallest cards given those rules. The actual arrangement and stock requirement remain separate.</p><p id="printed"></p></section>
+<footer><span>BRANCHLINE &nbsp; / &nbsp; 59 &nbsp; · &nbsp; Local illustration</span><span><a href="README.md">Guide</a> &nbsp; · &nbsp; <a href="ARGUMENT.md">Proof</a> &nbsp; · &nbsp; <a href="MAP.md">Replay</a></span></footer>
+</main>
+<script>
+'use strict';
+const cases={"river":["River & Hill · 288 / 280","288","280"],"copper":["Copper & Olive · 72 / 70","72","70"],"next":["Second tie · 2,450 / 2,448","2450","2448"],"odd":["Same ratio, odd gap","36","35"],"square":["Square alone","81","72"],"triangle":["Triangle alone","60","54"],"one-height":["Every slip says 16","16","0"],"odd-only":["Every slip says 17","17","0"],"wrong":["One changed count","73","70"],"nondisjoint":["Two equal heights","8","8"],"backwards":["Wrong order","8","9"],"zero":["Zero","0","0"],"small":["Overlapping chains","6","4"],"upper":["Small reader limit","2500","2499"],"upper-triangle":["Near the limit","2500","2498"],"wide":["Beyond 53 bits","20266198323167232","19703248369745920"],"wide2":["Beyond 53 bits · Plus one","20266198323167233","19703248369745920"]};
+const $=k=>document.getElementById(k),txt=(k,v)=>$(k).textContent=v,F=x=>x.toLocaleString('en-US');
+const MAX=(1n<<64n)-1n;
+for(const [name,r] of Object.entries(cases))$('sample').add(new Option(r[0],name));
+$('sample').add(new Option('Your report','custom'));$('sample').lastElementChild.disabled=true;
+function locate(n,p){
+ let lo=0n,hi=1n<<33n;
+ while(lo+1n<hi){
+   let x=(lo+hi)/2n;
+   if(x*(x+p)<=n)lo=x;else hi=x
+ }
+ return lo
+}
+function solve(h,j){
+ const g=h>j?h-j:0n;
+ if(!g)return {h,j,g,c:0n,d:0n,x:0n,y:0n,state:'none'};
+ const c=locate(h/g,0n),d=g%2n?0n:locate(h/(g/2n),1n);
+ const x=c>=2n&&g*c*c===h?g:0n;
+ const y=g%2n===0n&&(j===0n||d>=2n&&g/2n*d*(d+1n)===h)?g/2n:0n;
+ return {h,j,g,c,d,x,y,state:x&&y?'ask':x||y?'one':'none'};
+}
+let current,side='more',reply='',bump=null,growth=0n;
+function drawShape(tri,n,on){
+ const key=tri?'triangle':'square',svg=$(key+'Art');
+ let target=tri?n*(n+1n)/2n:n*n;
+ const precise=n>0n&&n<=54n;
+ const artist=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+ svg.replaceChildren();
+ svg.setAttribute('aria-label',n===0n?'No candidate':precise?target+' dots in '+n+' rows':'Schematic diagram for '+n+' rows');
+ $(key).classList.toggle('dim',!on);
+ if(precise){
+   const count=Number(n),step=Math.min(30,138/count),space=step*(count-1),radius=step*.37;
+   const frag=document.createDocumentFragment();
+   for(let i=0;i<count;i++){
+      const k=tri?i+1:count;
+      for(let j=0;j<k;j++){
+        let dot=artist('circle');dot.setAttribute('cx',100+(j-(k-1)/2)*step);
+        dot.setAttribute('cy',80-space/2+i*step);dot.setAttribute('r',radius);
+        dot.setAttribute('fill','currentColor');if(!on)dot.setAttribute('opacity','.45');frag.append(dot)
+      }
+   }
+   svg.append(frag)
+ }else{
+   let p=artist('path');p.setAttribute('d',n===0n?'M65 80H135':tri?'M100 11L22 146H178Z':'M33 13h134v134H33Z');
+   p.setAttribute('fill','currentColor');p.setAttribute('fill-opacity','.14');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','2');svg.append(p)
+ }
+}
+function inspectChoice(){
+ const {h,j,x,y,state,c,d}=current;
+ const active=state==='ask'&&reply;
+ const value=active==='yes'?y:active==='no'?x:state==='one'?(x||y):0n;
+ txt('decision',state==='none'?'No eligible explanation':value?F(value)+' smallest card'+(value===1n?'':'s'):'Awaiting the clerk');
+ for(const a of ['yes','no'])$(a).setAttribute('aria-pressed',String(a===reply));
+ $('reset').disabled=!reply;
+ $('square').classList.toggle('selected',!!value&&value===x);
+ $('triangle').classList.toggle('selected',!!value&&value===y);
+ $('grow').hidden=!value;
+ if(value){
+   const a=value===x?2n*c-1n:2n*d;
+   const size=2n*(value-1n)+2n*a-1n+6n;
+   txt('bigger','One compatible layout starts at '+F(size)+' drawers. '+(growth?'After '+F(growth)+(growth===1n?' addition':' additions')+' it has '+F(size+6n*growth)+' drawers. ':'')+'The heights remain '+F(h)+' and '+F(j)+', with the same '+F(value)+' smallest card'+(value===1n?'':'s')+'. Each addition supplies two three-drawer chains.');
+ }
+}
+function tiles(id,arr){
+ $(id).replaceChildren();
+ for(const n of arr){let b=document.createElement('span');b.textContent=F(n);if(n%2n===0n)b.className='even';$(id).append(b)}
+}
+function inspectFamily(){
+ const {c,d,h,j,state}=current;
+ $('family').hidden=state!=='ask';if(state!=='ask')return;
+ const full=side==='more',q=2n*c-d,f=d-c+2n;
+ const a=full?[2n,2n,2n,3n,4n*c-3n,4n*c-3n]:[2n,4n*c-3n,2n*f-1n,2n*f-1n];
+ const b=full?[6n,2n*q-1n,2n*q-1n,4n*d-1n]:[4n*d-1n,3n,3n];
+ const total=ns=>ns.reduce((a,x)=>a+x,0n);
+ const low=4n*d+5n,high=8n*c+3n,step=full?8n:2n,H=step*c*c,J=H-step;
+ if(total(a)!==total(b)||total(a)!==(full?high:low))throw Error('Layout bound');
+ txt('firstTitle','First tie at '+F(full?high:low)+' drawers.');
+ txt('low',F(low)+' drawers');txt('full',F(high)+' drawers');
+ $('more').setAttribute('aria-pressed',String(full));$('less').setAttribute('aria-pressed',String(!full));
+ txt('legend',full?'Both offices have the same size, '+F(4n*c)+' slips, the same high pair and two copies of the top value. No smaller pair can do that at this ratio.':'Keep only the two heights and a common drawer count. Let slip totals and frequencies differ. These are the smallest offices for that question at this ratio.');
+ txt('nameLeft',full?'River':'Lime');txt('nameRight',full?'Hill':'Plum');
+ txt('infoLeft',F(step)+' smallest cards');txt('infoRight',step===2n?'1 smallest card':'4 smallest cards');
+ tiles('tilesLeft',a);tiles('tilesRight',b);
+ txt('pairNote','Each tile gives a chain length. Gold marks an even chain. This pair gives '+F(H)+' and '+F(J)+'. '+(H===h&&J===j?'It fits the current report.':'This is a different report at the same ratio.'));
+ $('loadPair').disabled=H>MAX||H===h&&J===j;
+ $('loadPair').onclick=()=>renderReport(H,J,'custom',side);
+ const r=3n*c+2n*d+1n;
+ $('next').disabled=step*r*r>MAX;
+ $('next').onclick=()=>renderReport(step*r*r,step*(r*r-1n),'custom',side);
+}
+function renderReport(h,j,key='custom',mode='more',previous=null){
+ const result=current=solve(h,j),{g,c,d,x,y,state}=result;
+ reply='';growth=0n;side=mode;bump=previous;$('sample').value=key;
+ $('highInput').value=h;$('nextInput').value=j;txt('problem','');
+ document.querySelector('.flow').classList.toggle('wide',h>99999999n||j>99999999n);
+ txt('h',F(h));txt('j',F(j));txt('g',g?F(g):'—');
+ txt('ratio',g?F(h)+' ÷ '+F(g)+' = '+F(h/g)+(h%g?', remainder '+F(h%g):''):'The highest value must exceed the runner-up.');
+ const sq=!!x,tr=!!y;
+ const shown=g&&g%2n?locate(2n*h/g,1n):d;
+ drawShape(false,c,sq);drawShape(true,shown,tr);
+ txt('squareText',c?F(c)+'² = '+F(c*c):'No square');
+ txt('triangleText',shown?F(shown)+(shown===1n?' row = ':' rows = ')+F(shown*(shown+1n)/2n):'No triangle');
+ txt('squareChoice',sq?'Full gap · '+F(x):'No full-gap fit');
+ txt('triangleChoice',tr?'Half gap · '+F(y):g%2n?'Odd gap':'No half-gap fit');
+ txt('sketch',c>54n||shown>54n?'Shapes over 54 rows are schematic. Every label uses exact integers.':state==='ask'?'Count the dots. Both shapes use the same number of marks.':'Only a pattern that fits exactly can supply a scale. Dimmed shapes show a lower candidate or an unavailable reading.');
+ txt('status',state==='ask'?'One bit':state==='one'?'No call':'Recheck');
+ $('status').className='label '+(state==='ask'?'wait':state==='one'?'':'bad');
+ txt('verdict',state==='ask'?'Ask one question.':state==='one'?'The heights settle it.':'Check the report.');
+ txt('why',state==='ask'?'The square permits '+F(x)+' smallest cards. The triangle permits '+F(y)+'. Both explanations fit the same reported numbers.':state==='one'?(j===0n?'A single height can only be twice the missing count.':x?'Only the square works. '+(g%2n?'An odd gap cannot be halved into a whole number.':'The triangular reading fails the exact test.'):'Only the triangular reading works. Halve the gap to recover the number of smallest cards.'):'No office under these rules could supply those two heights. Check the source before asking about copies.');
+ txt('question',state==='ask'?'Did '+F(h)+' and '+F(j)+' appear equally often?':state==='one'?'Number of smallest cards':'The clerk’s extra bit cannot fix this.');
+ $('answers').hidden=state!=='ask';
+ const br=(k,p,m)=>F(m)+' × '+F(k*(k+p))+' ≤ '+F(h)+' < '+F(m)+' × '+F((k+1n)*(k+1n+p));
+ txt('bounds',g?'Full gap. '+br(c,0n,g)+(g%2n?'. The odd gap rules out a whole number of cards at half the gap.':'. Half gap. '+br(d,1n,g/2n)+'.'):'No positive gap. Both readings fail.');
+ txt('limits','Exact export   '+h+', '+j+'. '+(h>2500n||j>2500n?'Use the wider Rust command for these values. The small proof generator stops at 2,500.':'The downloadable CSV fits the small proof reader.'));
+ txt('printed','Report as submitted   '+h+', '+j+'. The extra answer, if displayed, is a choice made in the viewer.');
+ txt('change',previous?'Undo change':'Change one count');$('change').disabled=!previous&&h===MAX;
+ inspectFamily();inspectChoice();
+}
+function selectExample(k){if(Object.hasOwn(cases,k))renderReport(BigInt(cases[k][1]),BigInt(cases[k][2]),k)}
+$('sample').onchange=()=>selectExample($('sample').value);
+for(const a of ['yes','no','reset'])$(a).onclick=()=>{reply=a==='reset'?'':a;growth=0n;inspectChoice()};
+$('less').onclick=()=>{side='less';inspectFamily()};
+$('more').onclick=()=>{side='more';inspectFamily()};
+$('extend').onclick=()=>{growth++;inspectChoice()};$('start').onclick=()=>{growth=0n;inspectChoice()};
+$('change').onclick=()=>{if(bump){const [h,j,k,m]=bump;renderReport(h,j,k,m)}else if(current.h<MAX)renderReport(current.h+1n,current.j,'custom',side,[current.h,current.j,$('sample').value,side])};
+$('edit').onclick=()=>{$('input').open=true;$('highInput').focus()};
+$('apply').onclick=()=>{
+ const vals=[$('highInput').value.trim(),$('nextInput').value.trim()];
+ if(!vals.every(x=>/^(0|[1-9][0-9]{0,19})$/.test(x)&&BigInt(x)<=MAX)){
+   txt('problem','Use whole numbers without commas or leading zeros, within the stated range.');return
+ }
+ renderReport(BigInt(vals[0]),BigInt(vals[1]));$('input').open=false;$('status').scrollIntoView({block:'center'});
+};
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+ const blob=new Blob(['high,'+current.h+'\nnext,'+current.j+'\n'],{type:'text/csv'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='heights.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+selectExample('river');
+</script></body></html>

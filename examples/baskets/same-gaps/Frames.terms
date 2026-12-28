@@ -1,0 +1,38 @@
+@@ Quad
+fun w a b c p => FitsAll w (four a b c p)
+@@ Seen
+fun m a b c p => both (yes (m a)) (both (yes (m b)) (both (yes (m c)) (yes (m p))))
+@@ Stretch
+fun h a => pt (mulZ h (xx a)) (mulZ h (yy a))
+@@ Arms
+fun a b c p => someP (fun o => someP (fun r => someP (fun s =>
+  both (Arm o r) (both (Arm o s)
+    (both (either (Segment o r a) (Segment o s a))
+      (both (either (Segment o r b) (Segment o s b))
+        (both (either (Segment o r c) (Segment o s c))
+              (either (Segment o r p) (Segment o s p)))))))))
+@@ Capture
+fun w a b c p => someN (fun d0 =>
+ someP (fun e => someP (fun f => someP (fun g => someP (fun j =>
+  both (positive d0) (both (Cell w d0 a e) (both (Cell w d0 b f)
+   (both (Cell w d0 c g) (both (Cell w d0 p j) (Arms e f g j))))))))))
+@@ Length1
+fun a b => Norm (Xdiff a b) (Ydiff a b)
+@@ Lost
+fun w a b p => ltZ (mulZ (castZ w) (Length1 a b)) (Area a b p)
+@@ Deep
+fun w a b c p => both (Lost w a b p) (both (Lost w b c p) (Lost w c a p))
+@@ SeeingLaw
+allM (fun m => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Admits m (four a b c p)) (Seen m a b c p))))))
+@@ CaptureLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Quad w a b c p) (Capture w a b c p))))))
+@@ RotateLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Quad w a b c p) (Quad w b c a p))))))
+@@ SwapLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Quad w a b c p) (Quad w b a c p))))))
+@@ CycleLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Quad w a b c p) (Quad w b c p a))))))
+@@ CenterLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Arms a b c p) (Quad w a b c p))))))
+@@ ZeroLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Quad noneN a b c p) (someN (fun d0 => both (positive d0) (Arms (Stretch (castZ d0) a) (Stretch (castZ d0) b) (Stretch (castZ d0) c) (Stretch (castZ d0) p))))))))

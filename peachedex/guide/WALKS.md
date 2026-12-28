@@ -74,3 +74,67 @@ Begin with a welding invoice. Find what the short list forgot, then test the rev
 6. [#211 · The book too big to print 🍐](211.md) — Open a single line in the unprinted book.
 7. [#212 · Same score, different orders 🍐](212.md) — Compare the two lists of 348 approvals.
 8. [#213 · One line twice 🍐](213.md) — Separate repeated choices from distinct obligations.
+
+## Listen to the bill
+
+Seven replies produce a total of 42. Ask how much the buyer learns by checking one more line.
+
+1. [#229 · The callback invoice 🍐](229.md) — Make 42 on the invoice.
+2. [#230 · Two at the till 🍐](230.md) — Let two branches combine their answers.
+3. [#231 · Five faces at 42 🍐](231.md) — Choose a third line to reveal.
+4. [#232 · Before the trip 🍐](232.md) — Move one check from before to after delivery.
+5. [#233 · The callback 🍐](233.md) — Price the questions needed to resolve a hold.
+6. [#234 · The cost of a quiet call 🍐](234.md) — Hide the sender from the person hearing the questions.
+7. [#235 · Two extra questions 🍐](235.md) — Change the weight of one pair.
+8. [#236 · Nine places 🍐](236.md) — Count the ways to pay just two more.
+
+## From a gap to a curve
+
+Start with an empty spot. Follow the seam until its motion becomes evidence.
+
+1. [#238 · The fifth gap 🍐](238.md) — Add one more gap to a line.
+2. [#239 · One bend 🍐](239.md) — Allow a single bend.
+3. [#241 · Room to spare 🍐](241.md) — Leave space between each hit and the nearest edge.
+4. [#243 · Two midpoints 🍐](243.md) — Slide the margin while watching the winning seven.
+5. [#244 · The bend’s trace 🍐](244.md) — Trace the joint between two pivoting lines.
+6. [#245 · The twelfth place 🍐](245.md) — Ask whether a reader can still recognize the curve.
+7. [#249 · The four holdouts 🍐](249.md) — Look for a replacement ellipse.
+8. [#252 · Every square 🍐](252.md) — Find the smallest usable precision across schedules.
+
+## Share a sunflower
+
+Let several observers keep different pieces of one changing display.
+
+1. [#262 · One faded change 🍐](262.md) — Lose a timestamp.
+2. [#263 · Fifty-two survivors 🍐](263.md) — Distinguish 52 survivors from 462 candidates.
+3. [#264 · The third observer 🍐](264.md) — Find a team that needs everyone.
+4. [#265 · Every voice 🍐](265.md) — Invite one more observer.
+5. [#266 · Count the petals 🍐](266.md) — Count the smallest teams.
+6. [#267 · Which quartet? 🍐](267.md) — Pool the labels and try to name the team.
+7. [#268 · Ask the petals 🍐](268.md) — Let each person answer only about their own labels.
+8. [#269 · Calling order 🍐](269.md) — Choose the speakers in advance.
+9. [#270 · Sealed questions 🍐](270.md) — Seal the questions too.
+
+## Hide the radius
+
+A golden turn and an integer lattice share a step number by design. Keep adding evidence until two shapes still agree.
+
+1. [#271 · One spoke, two steps 🍐](271.md) — Find the first repeated reading.
+2. [#272 · The borrowed spoke 🍐](272.md) — Try a finer dial.
+3. [#273 · The empty seventeen 🍐](273.md) — Look for an empty shell at 17.
+4. [#274 · The two middle paths 🍐](274.md) — Count the paths to a point.
+5. [#275 · Leave a gap 🍐](275.md) — Allow readings only on occupied shells.
+6. [#276 · Twelve and twelve 🍐](276.md) — Preserve the population as well.
+7. [#277 · The two invisible radii 🍐](277.md) — Match every direction with the radius hidden.
+8. [#278 · The echo beyond the dial 🍐](278.md) — Ask how long a finite display can work.
+
+## Try to fool the readers
+
+Look for a shared assumption before counting the witnesses.
+
+1. [#001 · Did anyone check 17 twice?](001.md) — Trace the first report.
+2. [#170 · One test, two names 🍐](170.md) — Give one test two names.
+3. [#237 · Which reader ran? 🍐](237.md) — Identify which executable answered.
+4. [#249 · The four holdouts 🍐](249.md) — Compare the observed builds.
+5. [#263 · Fifty-two survivors 🍐](263.md) — Exchange two labels and keep the winner count.
+6. [#277 · The two invisible radii 🍐](277.md) — Ask three different questions at scale 3.

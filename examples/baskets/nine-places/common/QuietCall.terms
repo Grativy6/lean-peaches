@@ -1,0 +1,56 @@
+@@ Splits
+fun r a => Separates r (oneLine a)
+@@ OneCode
+fun r => choose (andB (Splits r one) (notB (Splits r four))) one
+  (choose (andB (Splits r two) (notB (Splits r one))) two three)
+@@ Route
+fun r => choose (lessB (total r) two) zero
+  (choose (sameN (total r) two) (OneCode r)
+     (choose (Separates r (askTwo one two)) twelveCode otherCode))
+@@ Panel
+fun t => chooseRow (sameN t zero) noneR
+  (chooseRow (sameN t one) (oneLine one)
+   (chooseRow (sameN t two) (oneLine two)
+    (chooseRow (sameN t three) (oneLine four)
+     (chooseRow (sameN t twelveCode) (askTwo one two) (askTwo four seven)))))
+@@ Pick
+fun r => Panel (Route r)
+@@ OldThree
+fun r => andB (sameN (total r) two)
+   (andB (notB (Splits r one)) (andB (notB (Splits r two)) (Splits r three)))
+@@ Groups
+fun i => profiles Origins (surround (Protected i) two)
+@@ Seen
+fun i => mapN (hits (requestList (Groups i) Route)) (indices six)
+@@ OldHits
+fun i => nrows (Groups i) OldThree
+@@ CheckOne
+fun r => andB (lessB (Route r) six)
+   (andB (validQuestion (Pick r)) (andB (Separates r (Pick r))
+      (sameN (total (Pick r)) (minus (total r) one))))
+@@ Day
+fun i => andB (audited (Seen i)) (everyRow (Groups i) CheckOne)
+@@ NeedsPair
+fun a b => listed Panels (fun r => andB (sameN (total r) two)
+   (andB (notB (Splits r a)) (notB (Splits r b))))
+@@ NeedsTwo
+fun a b => listed Panels (fun r => andB (sameN (total r) three)
+   (notB (Separates r (askTwo a b))))
+@@ ScheduleLaw
+eqB (belowAll eight Day) lit
+@@ ExposureLaw
+sameList (mapN OldHits Universe) oldCounts
+@@ BalanceLaw
+allN (fun i =>
+  implies (ltN i eight) (sameList (Seen i) receiptCounts))
+@@ QuestionLaw
+allN (fun i => allWords (fun z =>
+  implies (OnHold z i) (both (Legal (Pick (Origins z)))
+    (both (CanAsk (Origins z) (Pick (Origins z)))
+      (eqN (total (Pick (Origins z))) (minus (total (Origins z)) one))))))
+@@ MenusLaw
+eqB (each lines (fun a => each lines (fun d => andB (NeedsPair a d) (NeedsTwo a d)))) lit
+@@ NoExclusionLaw
+allN (fun i => allN (fun j =>
+  implies (ltN i eight) (implies (ltN j six)
+    (someWord (fun z => both (OnHold z i) (eqN (Route (Origins z)) j))))))

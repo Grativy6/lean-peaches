@@ -1,0 +1,48 @@
+[Lean]
+import Identification
+open Window.Delay
+
+namespace ClockTrio
+
+def eqN (a b : Nat) := a = b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+abbrev Clocks := List Clock
+def allClocks (p : Clocks → Prop) := ∀ cs, p cs
+def checked := Checked 17
+def size (cs : Clocks) := cs.length
+def failed (cs : Clocks) (n : Nat) := reject 17 n cs = true
+def rightThree (cs : Clocks) := cs.Perm three
+def triple := three
+def omit38 : Clocks := [⟨19,18⟩,⟨41,20⟩,⟨67,66⟩]
+def omit47 : Clocks := [⟨19,18⟩,⟨29,28⟩,⟨67,66⟩]
+def omit142 : Clocks := [⟨19,18⟩,⟨37,36⟩,⟨23,11⟩]
+[Rocq]
+From Stdlib Require Import List Bool Arith PeanoNat Lia Permutation.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition Clock := (nat*nat)%type.
+Definition Clocks := list Clock.
+Definition allClocks (p:Clocks->Prop) := forall cs,p cs.
+Fixpoint factorial n := match n with O=>1 | S i=>S i*factorial i end.
+Definition tick m c := 0<c /\ 2^c mod m=1 mod m /\
+  forall i,i<c->2^i mod m=1 mod m -> i=0.
+Definition valid (u:Clock) := tick (fst u) (snd u) /\
+ Nat.gcd (fst u) 2=1 /\ Nat.gcd (fst u) (factorial 17)=1.
+Definition checked (ls:Clocks) := forall c, In c ls -> valid c.
+Definition size (ls:Clocks) := length ls.
+Definition diff n (a b:Clock) :=
+ let r:=n mod fst a in let s:=n mod fst b in let g:=Nat.gcd (snd a) (snd b) in
+ (r<=?17) && (s<=?17) && negb (r mod g =? s mod g).
+Definition failed (cs:Clocks) n :=
+ exists a b,In a cs /\ In b cs /\ diff n a b=true.
+Definition triple := [(19,18);(37,36);(67,66)].
+Definition rightThree cs := Permutation cs triple.
+Definition omit38 := [(19,18);(41,20);(67,66)].
+Definition omit47 := [(19,18);(29,28);(67,66)].
+Definition omit142 := [(19,18);(37,36);(23,11)].

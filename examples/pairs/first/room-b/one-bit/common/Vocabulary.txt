@@ -1,0 +1,45 @@
+[Lean]
+import SplitTotals
+open Window.K Window.Warning Window.Meters Window.Growing
+set_option maxRecDepth 26000
+set_option maxHeartbeats 20000000
+set_option exponentiation.threshold 5000
+set_option Elab.async false
+
+namespace OneBitMore
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def nextN (a : Nat) := a+1
+def row (x : Nat) := x
+def low (d n : Nat) := 24 < n ∧ 2^4200 < ways n 24 ∧ ways n 24 ≡ 2^4200 [MOD 2^d*four]
+def front (h n : Nat) := h ≤ 4200 ∧ ways n 24 < 2^4200 + 2^(4200-h)
+def allTables (test : (Nat → Nat → Prop) → Prop) := ∀ f, test f
+[Rocq]
+From Stdlib Require Import Arith ZArith Lia.
+Require Import OneMore SixRows.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition nextN (a : nat) := S a.
+Definition row (x:Z) := Z.to_nat x.
+Definition low := OneMore.passes.
+Definition front := OneMore.high.
+Definition allTables (test : (nat -> nat -> Prop) -> Prop) := forall f,test f.

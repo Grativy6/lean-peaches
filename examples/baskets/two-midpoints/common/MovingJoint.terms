@@ -1,0 +1,73 @@
+@@ LevelA
+fun d e => subZ (mulZ c308 (XA d e)) (mulZ m379 (YA d e))
+@@ LevelB
+fun d e => addZ (mulZ c874 (YB d e)) (mulZ c1078 (XB d e))
+@@ HX
+fun d e => addZ (mulZ (XB d e) (LevelA d e)) (mulZ (XA d e) (LevelB d e))
+@@ HY
+fun d e => subZ (mulZ (YB d e) (LevelA d e)) (mulZ (YA d e) (LevelB d e))
+@@ Stretch
+fun d e => mulZ big (Rise d e)
+@@ ScaleD
+fun d e => double (mulZ (Stretch d e) d)
+@@ ScaleE
+fun d e => double (mulZ (Stretch d e) e)
+@@ LengthFactor
+fun d e => mulZ tenZ (Stretch d e)
+@@ ShiftTwo
+fun d e => subZ (mulZ r2b e) (mulZ r2a d)
+@@ ShiftLast
+fun d e => subZ (mulZ r57a d) (mulZ r57b e)
+@@ ShiftMiddle
+fun d e => subZ (mulZ r54b e) (mulZ r54a d)
+@@ Hinge
+fun d e => point (mulZ (mulZ big d) (HX d e)) (mulZ (mulZ big d) (HY d e))
+@@ Blade
+fun c f u v => point (subZ (xx c) (mulZ f v)) (addZ (yy c) (mulZ f u))
+@@ Gold
+fun d e => Blade (Hinge d e) (LengthFactor d e) (YA d e) (XA d e)
+@@ Blue
+fun d e => Blade (Hinge d e) (LengthFactor d e) (negZ (YB d e)) (XB d e)
+@@ Placed
+fun d e p j k => point
+   (mulZ (Rise d e) (addZ (mulZ (double (mulZ big d)) (xx p)) j))
+   (mulZ (Rise d e) (addZ (mulZ (double (mulZ big d)) (yy p)) k))
+@@ Contact
+fun d e a p j k => both (BinaryCell (ScaleD d e) (ScaleE d e) p (Placed d e p j k))
+   (Segment (Hinge d e) a (Placed d e p j k))
+@@ Frame
+fun d e => both (Arm (Hinge d e) (Gold d e)) (both (Arm (Hinge d e) (Blue d e))
+  (allP (fun p => imp (member chosen p) (someP (fun z => both
+   (BinaryCell (ScaleD d e) (ScaleE d e) p z)
+   (either (Segment (Hinge d e) (Gold d e) z) (Segment (Hinge d e) (Blue d e) z)))))))
+@@ Aligned
+fun d e j k => eqZ (mulZ (castZ j) e) (mulZ (castZ k) d)
+@@ AtWidthRatio
+fun d e c a b m => someN (fun j => someN (fun k => both (Aligned d e j k) (Large j k c a b m)))
+@@ GoldLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (both
+   (Contact d e (Gold d e) west (mulZ big e) (mulZ big e))
+   (both (Contact d e (Gold d e) otherQ (ShiftTwo d e) (ShiftTwo d e))
+   (both (Contact d e (Gold d e) northQ (negZ (mulZ big e)) (negZ (mulZ big e)))
+   (Contact d e (Gold d e) east (ShiftLast d e) (ShiftLast d e)))))))
+@@ BlueLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (both
+   (Contact d e (Blue d e) startB (mulZ big e) (negZ (mulZ big e)))
+   (both (Contact d e (Blue d e) middleB (ShiftMiddle d e) (negZ (ShiftMiddle d e)))
+   (Contact d e (Blue d e) finishB (negZ (mulZ big e)) (mulZ big e))))))
+@@ FifthLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (both (ltZ (mag (ShiftTwo d e)) (mulZ big e))
+   (both (ltZ (mag (ShiftMiddle d e)) (mulZ big e))
+    (iffP (eqZ (mag (ShiftLast d e)) (mulZ big e)) (eqZ (mulZ minQ d) (mulZ normQ e)))))))
+@@ FrameLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (Frame d e)))
+@@ ConstructionLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (AtWidthRatio d e (Hinge d e) (Gold d e) (Blue d e) (inMask chosen))))
+@@ EqualityLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (OnCurve d e (Hinge d e) (Gold d e) (Blue d e))))

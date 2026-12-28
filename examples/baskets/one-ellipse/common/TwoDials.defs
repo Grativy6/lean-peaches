@@ -1,0 +1,118 @@
+@@ thirteen : Ticks
+  tickT 0 (tickT 4 (tickT 8 (tickT 12 (tickT 16 (tickT 20 (tickT 24 (tickT 28 (tickT 32 (tickT 36 (tickT 40 (tickT 44 (tickT 48 (nilT)))))))))))))
+@@ seventeen : Ticks
+  tickT 0 (tickT 3 (tickT 6 (tickT 9 (tickT 12 (tickT 15 (tickT 18 (tickT 21 (tickT 24 (tickT 27 (tickT 30 (tickT 33 (tickT 36 (tickT 39 (tickT 42 (tickT 45 (tickT 48 (nilT)))))))))))))))))
+@@ pooled : Ticks
+  tickT 0 (tickT 3 (tickT 4 (tickT 6 (tickT 8 (tickT 9 (tickT 12 (tickT 15 (tickT 16 (tickT 18 (tickT 20 (tickT 21 (tickT 24 (tickT 27 (tickT 28 (tickT 30 (tickT 32 (tickT 33 (tickT 36 (tickT 39 (tickT 40 (tickT 42 (tickT 44 (tickT 45 (tickT 48 (nilT)))))))))))))))))))))))))
+@@ longRetained (i : Zed)
+  67008 - 497*i
+@@ longARun (i : Zed)
+  641*67008 - longRetained i
+@@ longARise (i : Zed)
+  148*67008 + longRetained i
+@@ longBRun (i : Zed)
+  396*67008 - longRetained i
+@@ longBRise (i : Zed)
+  438*67008 + longRetained i
+@@ longLevelA (i : Zed)
+  308*longARun i - 379*longARise i
+@@ longLevelB (i : Zed)
+  874*longBRise i + 1078*longBRun i
+@@ longRawX (i : Zed)
+  longBRun i * longLevelA i + longARun i * longLevelB i
+@@ longRawY (i : Zed)
+  longBRise i * longLevelA i - longARise i * longLevelB i
+@@ longDen (i : Zed)
+  2 * (longARun i * longBRise i + longARise i * longBRun i)
+@@ ovalA : Zed
+  -34842526563720703125000000000
+@@ ovalB : Zed
+  -130257568359375000000000000000
+@@ ovalC : Zed
+  -3105468750000000000000000000000
+@@ ovalD : Zed
+  679324645299836401367187500000000
+@@ ovalE : Zed
+  -1971002281335449218750000000000000
+@@ ovalF : Zed
+  -705506244956354464552591371888110387
+@@ baseX : Zed
+  844590465733440
+@@ baseY : Zed
+  -86394703248041
+@@ stride : Zed
+  10000000000000000
+@@ slope (i : Zed)
+  chooseZ (eqB i 0) 4092519351809986
+   (chooseZ (eqB i 3) 4092247458297005
+   (chooseZ (eqB i 4) 4092156832578926
+   (chooseZ (eqB i 6) 4091975589320112
+   (chooseZ (eqB i 8) 4091794356962344
+   (chooseZ (eqB i 9) 4091703744870487
+   (chooseZ (eqB i 12) 4091431924939423
+   (chooseZ (eqB i 15) 4091160129518117
+   (chooseZ (eqB i 16) 4091069536489471
+   (chooseZ (eqB i 18) 4090888358597860
+   (chooseZ (eqB i 20) 4090707191591675
+   (chooseZ (eqB i 21) 4090616612169835
+   (chooseZ (eqB i 27) 4090073192755570
+   (chooseZ (eqB i 28) 4089982632369663
+   (chooseZ (eqB i 30) 4089801519751836
+   (chooseZ (eqB i 32) 4089620418003962
+   (chooseZ (eqB i 33) 4089529871205402
+   (chooseZ (eqB i 36) 4089258247107470
+   (chooseZ (eqB i 39) 4088986647449391
+   (chooseZ (eqB i 40) 4088896119659556
+   (chooseZ (eqB i 42) 4088715072222320
+   (chooseZ (eqB i 44) 4088534035639488
+   (chooseZ (eqB i 45) 4088443521417631
+   (chooseZ (eqB i 48) 4088171995026531
+   (0))))))))))))))))))))))))
+@@ grad (i : Zed)
+  (2*ovalA*baseX + ovalB*baseY + ovalD*trillion)*stride +
+   (ovalB*baseX + 2*ovalC*baseY + ovalE*trillion)*slope i
+@@ quad (i : Zed)
+  ovalA*stride*stride + ovalB*stride*slope i + ovalC*slope i*slope i
+@@ secondX (i : Zed)
+  chooseZ (eqB i 24) baseX (stride*grad i - baseX*quad i)
+@@ secondY (i : Zed)
+  chooseZ (eqB i 24) baseY (slope i*grad i - baseY*quad i)
+@@ secondD (i : Zed)
+  chooseZ (eqB i 24) trillion (0-trillion*quad i)
+@@ hom (a b c d e f x y z : Zed)
+  (a*x+b*y+d*z)*x + (c*y+e*z)*y + f*z*z
+@@ disc (a b c : Zed)
+  b*b - 4*a*c
+@@ det4 (a b c d e f : Zed)
+  4*a*c*f + b*d*e - a*e*e - c*d*d - b*b*f
+@@ blue (x y z : Zed)
+  hom 290 (-1623) (-245) (-198825) 274110 (-131857839) x y z
+@@ gold (x y z : Zed)
+  hom ovalA ovalB ovalC ovalD ovalE ovalF x y z
+@@ fitsB (i : Zed)
+  andB (ltB 0 (longDen i)) (andB (ltB 0 (secondD i))
+    (andB (eqB (blue (longRawX i) (longRawY i) (longDen i)) 0)
+          (eqB (gold (secondX i) (secondY i) (secondD i)) 0)))
+@@ closeB (n d k : Zed)
+  ltB (2 * absI (n-k*d)) d
+@@ printedB (s a d x z : Zed)
+  andB (closeB (s*a) d (nearest (s*a) d))
+       (closeB (s*x) z (nearest (s*a) d))
+@@ sharedB (s i : Zed)
+  andB (printedB s (longRawX i) (longDen i) (secondX i) (secondD i))
+       (printedB s (longRawY i) (longDen i) (secondY i) (secondD i))
+@@ sameSlip (s a d x z : Zed)
+  bothI (strictRound (s*a) d (nearest (s*a) d))
+        (strictRound (s*x) z (nearest (s*a) d))
+@@ shared (s i : Zed)
+  bothI (sameSlip s (longRawX i) (longDen i) (secondX i) (secondD i))
+        (sameSlip s (longRawY i) (longDen i) (secondY i) (secondD i))
+@@ incidence (i : Zed)
+  bothI (strictI 0 (longDen i)) (bothI (strictI 0 (secondD i))
+    (bothI (eqI (blue (longRawX i) (longRawY i) (longDen i)) 0)
+           (eqI (gold (secondX i) (secondY i) (secondD i)) 0)))
+@@ Opposite : Prop
+  bothI (strictI 0 (disc 290 (-1623) (-245)))
+   (bothI (strictI (disc ovalA ovalB ovalC) 0)
+   (bothI (strictI 0 (absI (det4 290 (-1623) (-245) (-198825) 274110 (-131857839))))
+          (strictI 0 (absI (det4 ovalA ovalB ovalC ovalD ovalE ovalF)))))

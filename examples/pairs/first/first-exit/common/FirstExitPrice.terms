@@ -1,0 +1,89 @@
+@@ middle
+  fun k => addN (mulN 2 k) 1
+@@ paid
+  fun k n => both (hit n k) (neN n (middle k))
+@@ tight
+  fun k n => dv (next n) (half (common k))
+@@ lowPass
+  fun d => allI (fun x => given (factor x) (deny (zeros x d)))
+@@ highPass
+  fun d => allI (fun x => given (capped x) (deny (zeros x d)))
+@@ floor
+  fun b s m a => mulI a (partner b s m a)
+@@ after
+  fun b s a t => both (leN s b) (both (both (leI (up 0) a) (ltI a (bits s)))
+    (both (leI (up 0) t) (dvI (bits s) (subI t a))))
+@@ total
+  mulI (up 2) cap512
+@@ panel
+  fun n x => both (odd x) (both (eqN (next n) (mulN 512 x))
+    (dvI (bits 764) (up (count n 1023))))
+@@ EventLaw
+  allN (fun k => allN (fun n =>
+    iffP (hit n k) (both (ltN k n) (someN (fun j => eqN (count n k) (pow2 j))))))
+@@ TwiceLaw
+  allN (fun k => allN (fun n => given (leN 5 k) (
+    given (odd k) (given (paid k n) (
+    dv (next n) (mulN (common k) 2))))))
+@@ TopLaw
+  allN (fun k => allN (fun n => given (leN 5 k) (
+    given (leN k 1023) (given (odd k) (given (paid k n) (
+    tight k n))))))
+@@ SearchLaw
+  allN (fun k => allN (fun n => given (leN 5 k) (
+    given (leN k 1023) (given (odd k) (
+    iffP (hit n k) (either (eqN n (middle k))
+      (both (ltN (middle k) n) (both (tight k n)
+        (someN (fun j => eqN (count n k) (pow2 j)))))))))))
+@@ CutoffLaw
+  allN (fun k => allN (fun n => given (leN 5 k) (
+    given (odd k) (given (paid k n) (given (deny (tight k n)) (
+    leN 1025 k))))))
+@@ PinchLaw
+  allN (fun b => allN (fun s => allI (fun m =>
+    allI (fun a => allI (fun t => allI (fun y =>
+    given (after b s a t) (given (leI (up 0) y) (given (eqI m (mulI (addI (up 1) (mulI (bits b) t)) y)) (
+    leI (floor b s m a) (high (addN b b) m))))))))))
+@@ HeadLaw
+  allN (fun b => allI (fun m => allI (fun z =>
+    allI (fun y => given (ltI (up 0) z) (given (leI (up 0) y) (
+    given (eqI m (mulI (addI (up 3) (mulI (bits b) z)) y)) (
+    leI (low b m) (mulI (up 3) (high b m)))))))))
+@@ GrowthLaw
+  allN (fun b => allN (fun s => allN (fun u =>
+    allI (fun m => allI (fun t => given (leN s u) (
+    given (shuts b s m t) (
+    shuts b u m t)))))))
+@@ TinyLaw
+  allN (fun s =>
+    iffP (shuts 3 s (up 117) (up 3)) (leN 2 s))
+@@ PinTwelveLaw
+  allI (fun x => given (capped x) (given (zeros x 12) (
+    eqI (modI x (up 256)) (up 1))))
+@@ PinHighLaw
+  allI (fun x => given (ltI (up 1) x) (given (eqI (modI x (up 2)) (up 1)) (
+    given (zeros x 25) (
+    eqI (modI x largeStep) nextRow))))
+@@ SevenLaw
+  allI (fun x => allI (fun y => given (ltI (up 1) x) (
+    given (eqI (mulI x y) big) (given (eqI (modI x (up 256)) (up 1)) (
+    absurdity)))))
+@@ PricesLaw
+  allN (fun d =>
+    both (iffP (lowPass d) (leN 12 d)) (iffP (highPass d) (leN 25 d)))
+@@ ControlsLaw
+  both (both (factor (up 385)) (zeros (up 385) 11))
+    (both (both (capped prev) (zeros prev 24)) (zeros nextRow 25))
+@@ MultipleLaw
+  eqI (mulI (up 512) cap512) (up (common 1023))
+@@ StopsLaw
+  both (deny (closeAt 252 address)) (closeAt 253 address)
+@@ FinalPriceLaw
+  allI (fun t => given (dvI (bits 253) (subI t address)) (allN (fun s =>
+    iffP (closeAt s t) (leN 253 s))))
+@@ AddressLaw
+  allN (fun n => allN (fun x => given (panel n x) (
+    follows (up x))))
+@@ ImpossibleLaw
+  allI (fun x => given (follows x) (
+    deny (dvI x total)))

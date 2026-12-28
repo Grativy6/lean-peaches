@@ -1,0 +1,76 @@
+@@ run
+  fun m k d n w => allN (fun i => given (ltN i w) (voice m k d (addN n i)))
+@@ tail
+  fun m k d n => allN (fun x => given (leN n x) (voice m k d x))
+@@ tricky
+  fun m k => someN (fun n => someN (fun d =>
+    both (run m k d n (subN k 1)) (deny (tail m k d n))))
+@@ single
+  fun p m => both (divides p m) (deny (divides (timesN p p) m))
+@@ special
+  fun m => either (single 2 m) (single 3 m)
+@@ tiny
+  fun m => someN (fun d => both (ltN d (timesN 6 m))
+    (both (deny (divides m d)) (divides (timesN 6 m) (cost3 d))))
+@@ works
+  fun k w => allN (fun m => allN (fun n => allN (fun d =>
+    given (run m k d n w) (tail m k d n))))
+@@ ReadingLaw
+  allN (fun m => allN (fun k => allN (fun d => allN (fun n =>
+    iffP (voice m k d n) (eqN (value m k (addN n d)) (value m k n))))))
+@@ ColumnLaw
+  allN (fun m => allN (fun k => allN (fun d => allN (fun n =>
+    iffP (run m k d n k) (allN (fun i => given (ltN 0 i) (given (leN i k) (divides m (bin d i)))))))))
+@@ ProductLaw
+  allN (fun m => allN (fun k => allN (fun x => given (ltN 0 m) (given (ltN 0 k)
+    (iffP (divides (load m k) x) (allN (fun p => allN (fun j =>
+      given (isPrime p) (given (divides p m) (given (leN (powN p j) k) (divides (powN p j) x)))))))))))
+@@ TurnLaw
+  allN (fun m => allN (fun k => allN (fun d => allN (fun n =>
+    both (iffP (run m k d n k) (divides (round m k) d))
+         (iffP (tail m k d n) (divides (round m k) d))))))
+@@ LeastLaw
+  allN (fun m => allN (fun k => allN (fun n => given (ltN 0 m)
+    (both (both (ltN 0 (round m k)) (tail m k (round m k) n))
+          (allN (fun d => given (both (ltN 0 d) (tail m k d n)) (leN (round m k) d)))))))
+@@ UniformLaw
+  allN (fun k => allN (fun w => iffP (works k w) (leN k w)))
+@@ LastLaw
+  allN (fun m => allN (fun k => allN (fun n => allN (fun d =>
+    given (ltN 0 k) (given (run m k d n (subN k 1))
+      (iffP (voice m k d (addN n (subN k 1))) (divides m d)))))))
+@@ TailLaw
+  allN (fun m => allN (fun k => allN (fun a => allN (fun b =>
+    given (ltN 0 m) (given (tricky m k)
+      (someN (fun n => someN (fun d => both (leN a n) (both (leN b d)
+        (both (run m k d n (subN k 1)) (deny (tail m k d n))))))))))))
+@@ SmallLaw
+  allN (fun m => allN (fun k => given (ltN 0 m)
+    (given (either (eqN k 1) (eqN k 2)) (iffP (tricky m k) (ltN 1 m)))))
+@@ ThreeLaw
+  allN (fun m => given (ltN 0 m) (iffP (tricky m 3) (tiny m)))
+@@ FactorLaw
+  allN (fun m => allN (fun k => given (ltN 0 m) (given (leN 4 k)
+    (iffP (tricky m k) (special m)))))
+@@ HalfLaw
+  allN (fun m => allN (fun k => allN (fun n =>
+    given (ltN 0 m) (given (divides 2 m) (given (ltN 0 k)
+      (iffP (voice m k (halfMove m k) n) (eqN (value 2 (rest k) n) 0)))))))
+@@ LongestLaw
+  allN (fun m => allN (fun k => allN (fun t =>
+    given (ltN 0 m) (given (divides 2 m) (given (ltN 0 k)
+      (iffP (someN (fun n => run m k (halfMove m k) n t)) (leN t (rest k))))))))
+@@ OddLaw
+  allN (fun m => allN (fun n => given (ltN 0 m) (given (divides 2 m)
+    (iffP (voice m 17 (halfMove m 17) n) (eqN (remainder n 2) 1)))))
+@@ ExampleLaw
+  both (eqN (round 42 17) (timesN 42 1008))
+    (both (run 42 17 1568 0 16) (deny (voice 42 17 1568 16)))
+@@ ControlLaw
+  both (tricky 4 3) (both (deny (tricky 4 4))
+    (both (tricky 12 5) (deny (tricky 36 5))))
+@@ sufficesAt
+  fun m k w => allN (fun n => allN (fun d => given (run m k d n w) (tail m k d n)))
+@@ CompareLaw
+  allN (fun w => both (iffP (sufficesAt 12 5 w) (leN 5 w))
+    (iffP (sufficesAt 36 5 w) (leN 4 w)))

@@ -1,0 +1,36 @@
+[Lean]
+import SevenAgain
+open Window.Cover
+noncomputable section
+
+namespace SixEndings
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+abbrev Menu := Finset Window.Cover.End
+def everyMenu (f : Menu → Prop) := ∀ s, f s
+def six : Menu := sevenList.toFinset
+def lengthOf (s : Menu) := s.card
+def covers (s : Menu) := Exact (Slice 7 9 0) s
+def positions := (rows 7 9 0).card
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat Bool Lia ZArith.
+Require PublicCounter.
+Module P := PublicCounter.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition Suffix := (nat*nat)%type.
+Definition Menu := list Suffix.
+Definition everyMenu (f:Menu->Prop) := forall s, NoDup s -> f s.
+Definition six : Menu := [(4,15);(6,23);(10,134);(10,410);(10,453);(11,836)].
+Definition lengthOf (s:Menu) := length s.
+Definition fits (e:Suffix) n := n mod 2^(fst e) = snd e.
+Definition zeroAt n := (P.row n 8 mod 512 = 0)%Z.
+Definition covers (s:Menu) := forall n,zeroAt n <-> exists e, In e s /\ fits e n.
+Definition positions := length (filter (fun n=>Z.eqb (P.row n 8 mod 512) 0) (seq 0 2048)).

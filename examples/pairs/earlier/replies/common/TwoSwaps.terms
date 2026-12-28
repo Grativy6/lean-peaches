@@ -1,0 +1,143 @@
+@@ ReplyLaw : Prop
+allN (fun n =>
+  implies (leN 3 n)
+  (both (Valid (before n))
+    (both (Valid (after n))
+    (both (Best (net 4 (before n)) 1)
+    (both (Best (net 4 (after n)) n)
+    (both (ltN 1 n)
+    (both (eqI (net 4 (before n) 1) two)
+    (both (eqI (net 4 (after n) n) one)
+    (allN (fun t =>
+  ltI (net 4 (after n) t) (net 4 (before n) 1)))))))))))
+@@ DirectionLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun a => allN (fun b =>
+  implies (Best (net c f) a)
+  (implies (Best (net c (swap f i)) b)
+  (implies (neN a b)
+  (either (both (eqN a (next i)) (ltI (net c (swap f i) b) (net c f a)))
+    (both (eqN b (next i)) (ltI (net c f a) (net c (swap f i) b)))))))))))
+@@ ReflectLaw : Prop
+allN (fun c => allF (fun f => allN (fun i =>
+  eqI (plus (net c f (next i)) (net c (swap f i) (next i))) (plus (net c f i) (net c f (next (next i)))))))
+@@ NeighborsLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun j =>
+  implies (apart i j)
+  (both (pulse (net c f) (net c (edit f i j)) i)
+    (pulse (net c (edit f i j)) (net c f) j))))))
+@@ LimitsLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun j =>
+  implies (apart i j)
+  (implies (Best (net c f) (next i))
+  (implies (Best (net c (edit f i j)) (next j))
+  (both (leI two (dropAt (net c f) (net c (edit f i j)) i))
+    (both (leI two (dropAt (net c (edit f i j)) (net c f) j))
+    (within (dropAt (net c f) (net c (edit f i j)) i) (dropAt (net c (edit f i j)) (net c f) j) (outcome (net c f) (net c (edit f i j)) i j))))))))))
+@@ ObservedLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun j => allI (fun d => allI (fun h =>
+  implies (apart i j)
+  (implies (Best (net c f) (next i))
+  (implies (Best (net c (edit f i j)) (next j))
+  (implies (delta (net c f) (net c (edit f i j)) i j d h)
+  (within d h (outcome (net c f) (net c (edit f i j)) i j)))))))))))
+@@ StockLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  implies (leI two d)
+  (implies (leI two h)
+  (implies (within d h w)
+  (both (same (gross (toll d h) (original d h w)) (gross (toll d h) (stock d h)))
+    (same (gross (toll d h) (revised d h w)) (gross (toll d h) (stock d h)))))))))
+@@ SwapLaw : Prop
+allI (fun d => allI (fun h => allI (fun w => allN (fun t =>
+  eqI (finish d h w t) (book (toll d h) (revised d h w) t)))))
+@@ ValidLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  implies (leI two d)
+  (implies (leI two h)
+  (implies (within d h w)
+  (both (Valid (start d h w))
+    (Valid (finish d h w))))))))
+@@ LogLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  delta (old d h w) (new d h w) 1 4 d h)))
+@@ WinnersLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  implies (leI two d)
+  (implies (leI two h)
+  (implies (within d h w)
+  (both (Best (old d h w) 2)
+    (Best (new d h w) 5)))))))
+@@ ValuesLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  both (eqI (old d h w 2) (plus one (half d)))
+    (eqI (new d h w 5) (plus (plus one (half d)) w)))))
+@@ SharpLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  iffP (possible d h w) (both (leI two d)
+    (both (leI two h)
+    (within d h w))))))
+@@ ThreeLaw : Prop
+allI (fun w =>
+  iffP (possible four four w) (either (eqI w negOne) (either (eqI w zeroI) (eqI w one))))
+@@ SceneLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  implies (leI two d)
+  (implies (leI two h)
+  (implies (within d h w)
+  (Scene d h (toll d h) 1 4 (original d h w) w))))))
+@@ ExtraLaw : Prop
+allI (fun d => allI (fun h => allN (fun c => allN (fun i => allN (fun j => allR (fun r => allI (fun w =>
+  implies (Scene d h c i j r w)
+  (eqI (changeAt h c i j r) w))))))))
+@@ RoundLaw : Prop
+allI (fun d => allI (fun h => allN (fun c => allN (fun i => allN (fun j => allR (fun r => allI (fun w =>
+  implies (Scene d h c i j r w)
+  (both (ltN (send d h c i j r) (count d h))
+    (eqI (decode d (send d h c i j r)) w)))))))))
+@@ EnoughLaw : Prop
+allI (fun d => allI (fun h => allN (fun m =>
+  implies (leN (count d h) m)
+  (usable d h m (send d h)))))
+@@ PriceLaw : Prop
+allI (fun d => allI (fun h => allN (fun m =>
+  implies (leI two d)
+  (implies (leI two h)
+  (iffP (priced d h m) (leN (count d h) m))))))
+@@ BlockedLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun j =>
+  implies (touch i j)
+  (implies (Best (net c f) (next i))
+  (deny (Best (net c (edit f i j)) (next j))))))))
+@@ ReverseLaw : Prop
+allN (fun c => allF (fun f => allN (fun i => allN (fun j => allI (fun d => allI (fun h =>
+  implies (touch i j)
+  (implies (Best (net c f) (next i))
+  (implies (Best (net c (edit f j i)) (next j))
+  (implies (delta (net c f) (net c (edit f j i)) i j d h)
+  (wide d h (outcome (net c f) (net c (edit f j i)) i j)))))))))))
+@@ TouchLaw : Prop
+allI (fun d => allI (fun h => allI (fun w =>
+  implies (leI one d)
+  (implies (leI one h)
+  (iffP (touching d h w) (wide d h w))))))
+@@ SplitLaw : Prop
+both (touching threeI threeI negOne) (deny (possible threeI threeI negOne))
+@@ BankLaw : Prop
+allN (fun c => allR (fun r => allI (fun w =>
+  implies (contains r w)
+  (same (chosen c r w) (supply c r)))))
+@@ CeilingLaw : Prop
+allN (fun c => allR (fun r => allN (fun t =>
+  implies (interior c r)
+  (leI (value c (padding c r) t) zeroI))))
+@@ ReachLaw : Prop
+allN (fun c => allR (fun r => allI (fun w =>
+  implies (interior c r)
+  (implies (contains r w)
+  (support c r w)))))
+@@ SetLaw : Prop
+allN (fun c => allR (fun r => allI (fun w =>
+  implies (ltN 0 c)
+  (implies (interior c r)
+  (implies (nonempty r)
+  (iffP (support c r w) (contains r w)))))))

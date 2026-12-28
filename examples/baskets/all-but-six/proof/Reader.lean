@@ -1,0 +1,125 @@
+import WarningFile
+open RunNames LineItems EveryQuote DecisionTime SlotRepair WarningFile
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2400000
+
+def allTests : Nat → (Nat → Bool) → Bool
+  | 0, _ => true
+  | x+1, p => allTests x p && p x
+private theorem allTests_iff (n : Nat) (p : Nat → Bool) :
+    allTests n p = true ↔ ∀ i,i<n → p i=true := by
+  induction n with
+  | zero => simp [allTests]
+  | succ n ih =>
+    rw [allTests,Bool.and_eq_true,ih]
+    exact ⟨fun ⟨h,l⟩ i hi => by
+      by_cases e : i=n
+      · exact e.symm ▸ l
+      · exact h i (by omega),
+      fun h => ⟨fun i hi => h i (by omega),h n (by omega)⟩⟩
+
+def cube : Nat → (Mark → Bool) → Bool
+  | 0, p => p (fun _ => false)
+  | n+1, p => cube n (fun s => p (fun i => if i=n then false else s i) &&
+      p (fun i => if i=n then true else s i))
+
+private theorem cube_ok (n : Nat) (p : Mark → Bool) (all : cube n p=true) (s : Mark) :
+    ∃u,(∀i,i<n → s i=u i) ∧ p u=true := by
+  induction n generalizing p with
+  | zero => exact ⟨fun _ => false,fun i hi => False.elim (Nat.not_lt_zero _ hi),all⟩
+  | succ n ih =>
+    rw [cube] at all
+    obtain ⟨u,e,y⟩ := ih _ all
+    refine ⟨fun i => if i=n then s n else u i,?_,?_⟩
+    · intro i hi
+      by_cases a : i=n
+      · subst i;simp
+      · simpa [a] using e i (by omega)
+    · cases s n
+      · exact ((Bool.and_eq_true _ _).mp y).1
+      · exact ((Bool.and_eq_true _ _).mp y).2
+
+private theorem eq_size {n : Nat} {s t : Mark} (e : ∀i,i<n → s i=t i) :
+    size n s=size n t := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [size,size,e n (Nat.lt_succ_self _),ih (fun i l => e i (Nat.lt_succ_of_lt l))]
+
+private theorem eq_any {n : Nat} {s t : Mark} (e : ∀i,i<n → s i=t i) :
+    anyIndex n s=anyIndex n t := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [anyIndex,anyIndex,e n (Nat.lt_succ_self _),ih (fun i l => e i (Nat.lt_succ_of_lt l))]
+
+private theorem same_score {k n w l u p a} (e : ∀i,i<n → l i=u i) :
+    Score k n w l p a=Score k n w u p a := by
+  have f : Free n l=Free n u := congrArg (minus n) (eq_size e)
+  have b : Blocked n w l=Blocked n w u := by
+    apply eq_any;intro i h;rw [e i h]
+  have g : Gaps k n w l=Gaps k n w u := by
+    apply eq_size;intro x _
+    unfold Skip;apply congrArg notB;apply eq_any;intro i h;rw [e i h]
+  unfold Score;rw [b,f,g]
+
+def enabled (n : Nat) (l : Mark) (mode : Bool) (p : Nat) :=
+  !mode || !below (Free n l) p
+
+private theorem enabled_iff (n l mode p) :
+    enabled n l mode p=true ↔ (mode=true → p≤Free n l) := by
+  cases mode
+  · simp [enabled]
+  · by_cases h : Free n l<p
+    · simp [enabled,below,h] <;> omega
+    · simp [enabled,below,h] <;> omega
+
+def TestCases (k n : Nat) (w : View) (mode : Bool) (hit : Mark) (locks : Menu) (r a : View) :=
+  ∀z,z<16 → hit z=true → Run k n w mode z (locks z) (r z) (a z)
+
+def goodCases (k n : Nat) (w : View) (mode : Bool) (hit : Mark) (locks : Menu) (r a : View) :=
+  allTests 16 (fun z => !hit z ||
+    (below (r z) (n+1) && below (a z) (k+1) && enabled n (locks z) mode (r z) &&
+     sameN (Score k n w (locks z) (r z) (a z)) z))
+
+theorem attest (k n : Nat) (w : View) (mode : Bool) (hit : Mark) (locks : Menu) (r a : View)
+    (ok : goodCases k n w mode hit locks r a=true) : TestCases k n w mode hit locks r a := by
+  intro z l on
+  have h := (allTests_iff _ _).mp ok z l
+  simp only [on,Bool.not_true,Bool.false_or,Bool.and_eq_true] at h
+  obtain ⟨⟨⟨x,y⟩,v⟩,score⟩ := h
+  exact ⟨⟨Nat.le_of_lt_succ (of_decide_eq_true x),Nat.le_of_lt_succ (of_decide_eq_true y),
+    (enabled_iff _ _ _ _).mp v⟩,show Score _ _ _ _ _ _=z from of_decide_eq_true score⟩
+
+def covered (k n : Nat) (w : View) (mode : Bool) (hit : Mark) :=
+  cube n (fun l => allTests (n+1) (fun p =>
+    !enabled n l mode p || allTests (k+1) (fun a => hit (Score k n w l p a))))
+
+def SoundList (k n : Nat) (w : View) (mode : Bool) (hit : Mark) :=
+  ∀z,z<16 → (Reach k n w mode z ↔ hit z=true)
+
+theorem exactList {k n w mode hit locks r a}
+    (tests : TestCases k n w mode hit locks r a) (yes : covered k n w mode hit=true) :
+    SoundList k n w mode hit := by
+  intro z bound
+  constructor
+  · rintro ⟨l,p,b,⟨g,t,cap⟩,eq⟩
+    obtain ⟨u,e,x⟩ := cube_ok n _ yes l
+    have f : Free n l=Free n u := congrArg (minus n) (eq_size e)
+    have ok := (enabled_iff n u mode p).mpr (fun h => by rw [← f];exact cap h)
+    have h := (allTests_iff _ _).mp x p (Nat.lt_succ_of_le g)
+    rw [ok] at h
+    have s : Score k n w u p b=z := Eq.trans (same_score e).symm eq
+    rw [← s]
+    exact (allTests_iff (k+1) (fun b => hit (Score k n w u p b))).mp h b (Nat.lt_succ_of_le t)
+  · exact fun h => ⟨_,_,_,tests z bound h⟩
+
+theorem verdict {k n w mode hit} (table : SoundList k n w mode hit) (q : Bool)
+    (bits : (hit 2 && hit 7 && hit 9)=q) : EveryCode k n w mode ↔ q=true := by
+  have x : Reach k n w mode two ↔ hit 2=true := table 2 (by decide)
+  have y : Reach k n w mode Seven ↔ hit 7=true := table 7 (by decide)
+  have z : Reach k n w mode Nine ↔ hit 9=true := table 9 (by decide)
+  apply Iff.trans (gate_law _ _ _ _)
+  unfold Probes both
+  rw [x,y,z,← bits,Bool.and_eq_true,Bool.and_eq_true]
+  exact and_assoc.symm

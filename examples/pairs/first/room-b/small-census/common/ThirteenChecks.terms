@@ -1,0 +1,51 @@
+@@ Missing : Nat → Prop
+fun k => allN (fun q => allLists (fun xs => implies (uniqueRows xs)
+  (implies (allN (fun r => implies (inList r xs) (reaches k q r)))
+    (leN (plusN (lengthN xs) 2) k))))
+@@ Flag : Nat → Prop
+fun k => either (both (either (eqN (modN k 32) 14) (eqN (modN k 32) 27))
+  (negP (either (eqN k 59) (either (eqN k 590) (either (eqN k 955)
+    (either (eqN k 1083) (eqN k 1979)))))))
+  (either (eqN k 29) (either (eqN k 1012) (either (eqN k 1053) (eqN k 2036))))
+@@ Accurate : Nat → Nat → Prop
+fun k d => someN (fun b => allN (fun q => implies (leN b q)
+  (someList (fun xs => both (uniqueRows xs) (both
+    (allN (fun r => iffP (reaches k q r) (inList r xs)))
+    (eqN (plusN (lengthN xs) d) k))))))
+@@ AllFull : Nat → Prop
+fun s => allN (fun i => implies (ltN i 44) (Accurate (plusN s i) 0))
+@@ Groups : List (List Nat)
+putGroup (oneN 78) (
+putGroup (oneN 571) (
+putGroup (oneN 974) (
+putGroup (oneN 1102) (
+putGroup (oneN 1467) (
+putGroup (oneN 1998) (
+putGroup (oneN 2126) (
+putGroup (oneN 4046) (
+putGroup (oneN 4174) (
+putGroup (pairN 187 206) (
+putGroup (pairN 315 334) (
+putGroup (pairN 443 462) (
+putGroup (pairN 1595 1614) emptyG))))))))))))
+@@ Share : List Nat → List Nat → Prop
+fun a b => someN (fun x => both (inList x a) (inList x b))
+@@ Covers : List Nat → Prop
+fun xs => allN (fun j => implies (ltN j 47) (Share (offer j) xs))
+@@ Grouped : List Nat → Prop
+fun xs => allLists (fun r => implies (memberG r Groups) (Share r xs))
+@@ CountLaw : Prop
+both (eqN (lengthN losses) 127) (both (uniqueRows losses)
+  (allN (fun k => implies (leN k 2048) (both (either (eqN (charge k) 0) (eqN (charge k) 2))
+     (both (iffP (inList k losses) (eqN (charge k) 2)) (Accurate k (charge k)))))))
+@@ PatternLaw : Prop
+allN (fun k => implies (leN k 2048) (iffP (inList k losses) (Flag k)))
+@@ FirstLaw : Prop
+both (AllFull (asN 6063)) (allN (fun s => implies (AllFull s) (leN (asN 6063) s)))
+@@ MaximumLaw : Prop
+allN (fun s => someN (fun i => both (ltN i 45) (Missing (plusN s i))))
+@@ OptionsLaw : Prop
+allLists (fun xs => iffP (Covers xs) (Grouped xs))
+@@ PriceLaw : Prop
+both (allLists (fun xs => implies (Covers xs) (leN 13 (lengthN xs))))
+  (someList (fun xs => both (Covers xs) (eqN (lengthN xs) 13)))

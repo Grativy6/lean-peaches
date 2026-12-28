@@ -1,0 +1,107 @@
+{
+  "module": "OneMeter",
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "lean": [
+    "CleanPeaches/Translation/Receipts",
+    "CleanPeaches/Translation/Permits",
+    "CleanPeaches/Translation/Precision",
+    "APCILeanAudit/Interface",
+    "BridgeAPCI",
+    "Front",
+    "Projection",
+    "Still",
+    "CollisionRing",
+    "WindowBridge",
+    "Meaning",
+    "CircleOnly",
+    "DomainHandoff",
+    "Domains",
+    "SixPoints"
+  ],
+  "olderLeanNames": [
+    "APCILeanAudit/Interface"
+  ],
+  "rocq": [
+    "SixPoints"
+  ],
+  "expected": {
+    "lean": 13,
+    "rocq": 14
+  },
+  "inventory": {
+    "pins.json": "5a9047add5e74c0f6f27178a99c19acb8043c58c28848602cbb9b9f306ab3b7b",
+    "common/OneMeter.terms": "0408584c6d25a9edfad9dd12dcf725b9be8016f9c4bab5e31682dedf46fa4d92",
+    "common/Vocabulary.txt": "5ce25b73c8095e878bbc6b848afd420cce2c0d98b34ad4c5a014ad269fa24598"
+  },
+  "bridges": {
+    "closed_law": [
+      "PrecisionBridge.closed_interval"
+    ],
+    "scaled_law": [
+      "SixPoints.scale_residual"
+    ],
+    "model_law": [
+      "SixPoints.residual_law"
+    ],
+    "noisy_law": [
+      "SixPoints.cone_law"
+    ]
+  },
+  "rocqReal": [
+    "interval",
+    "touch_law",
+    "at_extra",
+    "sharp_law",
+    "realizes",
+    "fits",
+    "model_law",
+    "transfer_law",
+    "eighty_one_law",
+    "closed_law",
+    "named_law",
+    "boundary_law",
+    "scaled_law",
+    "noisy_law"
+  ],
+  "rocqRealExtra": [
+    "noisy_law"
+  ],
+  "rocqRealDecoder": [
+    "closed_law",
+    "named_law",
+    "boundary_law",
+    "scaled_law"
+  ],
+  "controls": [
+    [
+      "Allow closed intervals to touch",
+      "(ltR (mul two eps) (distance (f u) (f v)))",
+      "(leR (mul two eps) (distance (f u) (f v)))"
+    ],
+    [
+      "Confuse a boundary reading with an identification",
+      "(ltR eps one)",
+      "(leR eps one)"
+    ],
+    [
+      "Scale the reading linearly",
+      "(ltR eps (mul k k))",
+      "(ltR eps k)"
+    ],
+    [
+      "Drop the zero-sensitivity exception",
+      "(deny (eqR u zero))",
+      "(eqR u u)"
+    ],
+    [
+      "Promise exact recovery off the cone",
+      "(probeReader w v eps zero) (swept v)",
+      "(probeReader w v eps zero) (deny (swept v))"
+    ],
+    [
+      "Swap the input and target tolerances",
+      "(leR (mul multiple eps) tol)",
+      "(leR (mul multiple tol) eps)"
+    ]
+  ]
+}

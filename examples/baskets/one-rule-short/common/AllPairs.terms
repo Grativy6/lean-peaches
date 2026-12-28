@@ -1,0 +1,116 @@
+@@ Earlier
+fun v i j => orB (lower (v j) (v i)) (andB (sameN (v j) (v i)) (lower j i))
+@@ Rank
+fun m v i => size m (Earlier v i)
+@@ Key
+fun f i s j => choose (sameN j i) one
+  (choose (f j) three (choose (s j) zero two))
+@@ Probe
+fun m f i s => Rank m (Key f i s)
+@@ Still
+fun f s j => orB (f j) (notB (s j))
+@@ Except
+fun j i => notB (sameN j i)
+@@ Need
+fun t k m d f i j => andB (f i)
+  (notB (Lock t k m d (Still f (Except j)) i))
+@@ Must
+fun t k m d f i j => allMap (fun r =>
+  implies (Order m r) (implies (Ends t k m d r f) (ltN (r j) (r i))))
+@@ PassesPairs
+fun t k m d f r => allN (fun i => allN (fun j =>
+  implies (ltN i m) (implies (ltN j m)
+    (implies (Must t k m d f i j) (ltN (r j) (r i))))))
+@@ TrustPairs
+fun t k m d f => allMap (fun r => implies (Order m r)
+  (iffP (Ends t k m d r f) (PassesPairs t k m d f r)))
+@@ Common
+fun t k m d f i => someRead (fun a => both (Alone t k m d f i a)
+  (allN (fun j => implies (ltN j m) (implies (neN i j)
+    (implies (Accept t d j a) (eachMark (fun v =>
+      implies (Alone t k m d f i v) (Accept t d j v))))))))
+@@ Ready
+fun t k m d f i => Lock t k m d (Still f (Need t k m d f i)) i
+@@ SafeSize
+fun t k m => allMenu (fun d => eachMark (fun f =>
+  implies (FinalOnly t k m d f) (TrustPairs t k m d f)))
+@@ Pad
+fun k i x => andB (notB (sameN i zero))
+  (sameN x (least k (minus i one)))
+@@ OrderLaw
+allN (fun m => allMap (fun v =>
+  Order m (Rank m v)))
+@@ ProbeLaw
+allN (fun m => eachMark (fun f => allN (fun i => eachMark (fun s => allN (fun j =>
+  implies (ltN i m) (implies (ltN j m) (implies (neN i j)
+   (iffP (ltN (Probe m f i s j) (Probe m f i s i))
+     (both (eqB (f j) off) (eqB (s j) lit))))))))))
+@@ AccessLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (FinalOnly t k m d f) (implies (ltN i m)
+    (iffP (Ends t k m d (Probe m f i s) f)
+      (implies (eqB (f i) lit) (eqB (Lock t k m d (Still f s) i) lit)))))))))))
+@@ SideLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => allN (fun j =>
+  implies (FinalOnly t k m d f) (implies (ltN i m) (implies (ltN j m)
+  (implies (eqB (Need t k m d f i j) lit)
+    (both (eqB (f i) lit) (both (neN i j) (eqB (f j) off)))))))))))))
+@@ AvoidLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => allN (fun j =>
+  implies (FinalOnly t k m d f) (implies (ltN i m) (implies (ltN j m)
+    (implies (eqB (Need t k m d f i j) off)
+      (both (Ends t k m d (Probe m f i (Except j)) f)
+        (leN (Probe m f i (Except j) i) (Probe m f i (Except j) j)))))))))))))
+@@ ForcedLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => allN (fun j =>
+  implies (FinalOnly t k m d f) (implies (ltN i m) (implies (ltN j m)
+    (iffP (Must t k m d f i j) (eqB (Need t k m d f i j) lit)))))))))))
+@@ IntersectionLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => allN (fun j =>
+  implies (FinalOnly t k m d f) (implies (ltN i m) (implies (ltN j m)
+    (iffP (Must t k m d f i j)
+      (both (eqB (f i) lit) (both (neN i j)
+        (eachMark (fun a => implies (Alone t k m d f i a) (Accept t d j a)))))))))))))))
+@@ EarliestLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i =>
+  implies (FinalOnly t k m d f) (implies (ltN i m)
+    (PassesPairs t k m d f (Probe m f i (Need t k m d f i))))))))))
+@@ ExposeLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i =>
+  implies (FinalOnly t k m d f) (implies (ltN i m) (implies (eqB (f i) lit)
+    (implies (eqB (Ready t k m d f i) off)
+      (deny (Ends t k m d (Probe m f i (Need t k m d f i)) f)))))))))))
+@@ TestLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (FinalOnly t k m d f)
+    (iffP (TrustPairs t k m d f)
+      (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit) (eqB (Ready t k m d f i) lit))))))))))
+@@ CommonLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (FinalOnly t k m d f)
+    (iffP (TrustPairs t k m d f)
+      (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit) (Common t k m d f i))))))))))
+@@ SafeLaw
+allN (fun t => allN (fun k => allN (fun m =>
+  implies (either (eqN k zero) (either (leN t k) (leN m (successor k))))
+   (SafeSize t k m))))
+@@ LimitLaw
+allN (fun t => allN (fun k => allN (fun m =>
+  implies (ltN zero k) (implies (ltN k t) (implies (ltN (successor k) m)
+   (both (FinalOnly t k m (Pad k) FirstOnly)
+     (both (allN (fun i => allN (fun j => implies (ltN i m) (implies (ltN j m)
+        (deny (Must t k m (Pad k) FirstOnly i j))))))
+       (deny (TrustPairs t k m (Pad k) FirstOnly)))))))))
+@@ ThresholdLaw
+allN (fun t => allN (fun k => allN (fun m =>
+  iffP (SafeSize t k m)
+   (either (eqN k zero) (either (leN t k) (leN m (successor k)))))))
+@@ ThreeLaw
+both (SafeSize two one two) (deny (SafeSize two one three))

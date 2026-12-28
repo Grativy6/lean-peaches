@@ -1,0 +1,40 @@
+@@ Serves
+fun n slots free =>
+  someMachine n slots (fun L =>
+    allHistory n (fun h => allId n (fun i =>
+      implies (either (eqB free yes) (blocks n h i))
+        (iffP (eqB (ask n slots L h i) yes) (fresh n h i)))))
+@@ StateLaw
+allN (fun n => allN (fun slots =>
+  iffP (Serves n slots yes) (leN (power n) slots)))
+@@ BitLaw
+allN (fun n => allN (fun b =>
+  iffP (Serves n (power b) yes) (leN n b)))
+@@ NextLaw
+allN (fun n => allN (fun slots =>
+  iffP (Serves n slots no) (leN (succN n) slots)))
+@@ BudgetLaw
+allN (fun n => allN (fun b =>
+  iffP (Serves n (power b) no) (leN (succN n) (power b))))
+@@ PriceLaw
+both (Serves seventeen (power seventeen) yes)
+  (both (deny (Serves seventeen (power sixteen) yes))
+    (both (Serves seventeen (power five) no)
+      (deny (Serves seventeen (power four) no))))
+@@ EmptyLaw
+both (Serves zero one no) (deny (Serves zero zero no))
+@@ PatternLaw
+both (allowed oneRun) (both (allowed doubleRun) (deny (allowed separated)))
+@@ AuditLaw
+allN (fun n => allHistory n (fun h => allHistory n (fun g =>
+  implies (allowed h) (implies (allowed g)
+    (iffP
+      (allId n (fun i => both (iffP (fresh n h i) (fresh n g i))
+                              (iffP (blocks n h i) (blocks n g i))))
+      (allId n (fun i => both (iffP (fresh n h i) (fresh n g i))
+                              (iffP (latest n h i) (latest n g i)))))))))
+@@ RangeLaw
+allN (fun n => allId n (fun i => allMask n (fun keep =>
+  someHistory n (fun h => both (allowed h) (both (latest n h i)
+    (allId n (fun j => iffP (present n h j)
+      (either (sameId n j i) (eqB (keep j) yes)))))))))

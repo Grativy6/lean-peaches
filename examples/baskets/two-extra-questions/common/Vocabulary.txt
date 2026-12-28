@@ -1,0 +1,48 @@
+[Lean]
+import FragilePositions
+
+/-! A shortest private callback when positions 7 and 6 have double weight. -/
+namespace ThirtyEight
+open RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip TheCallback QuietCall FragilePositions
+
+def sameHistory (v w : History) := v.Perm w
+def measure (s : Row) (v : History) := v.count s
+def insertRow (s : Row) (v : History) := s::v
+def applyCost (v : History) (f : Row → Nat) := mass (v.map f)
+def schedule : History := [[],[1],[2],[4],[1,2],[1,7],[2,7]]
+def requested (j : Nat) := atRow schedule j
+def allowed (s : Row) := schedule.contains s
+def counts : Row := [4,4,4,4,3,4,6]
+def spareA : Bits := [false,false,false,false,false,true,true,false]
+def spareH : Bits := [true,true,true,true,true,false,false,true]
+def groupABE : Row := [0,1,4]
+def groupDGH : Row := [3,6,7]
+def twentyFive : Nat := 25
+def thirteen : Nat := 13
+def thirtyEight : Nat := 38
+def twentyFourN : Nat := 24
+def twelveN : Nat := 12
+def indicesFromOne (n : Nat) := (indices n).drop 1
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces BeforeTheTrip TheCallback QuietCall FragilePositions.
+
+Definition sameHistory (v w:History) := Permutation.Permutation v w.
+Definition measure (s:Row) (v:History) := count_occ (list_eq_dec Nat.eq_dec) v s.
+Definition insertRow (s:Row) (v:History) := s::v.
+Definition applyCost (v:History) (f:Row->nat) := mass (map f v).
+Definition schedule : History := [[];[1];[2];[4];[1;2];[1;7];[2;7]].
+Definition requested (j:nat) := atRow schedule j.
+Definition allowed (s:Row) := if in_dec (list_eq_dec Nat.eq_dec) s schedule then true else false.
+Definition counts : Row := [4;4;4;4;3;4;6].
+Definition spareA : Bits := [false;false;false;false;false;true;true;false].
+Definition spareH : Bits := [true;true;true;true;true;false;false;true].
+Definition groupABE : Row := [0;1;4].
+Definition groupDGH : Row := [3;6;7].
+Definition twentyFive : nat := 25.
+Definition thirteen : nat := 13.
+Definition thirtyEight : nat := 38.
+Definition twentyFourN : nat := 24.
+Definition twelveN : nat := 12.
+Definition indicesFromOne (n:nat) := skipn 1 (indices n).

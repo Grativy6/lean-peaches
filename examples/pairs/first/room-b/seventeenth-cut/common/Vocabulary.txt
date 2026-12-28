@@ -1,0 +1,65 @@
+[Lean]
+import Replacement
+import MixedPrices
+open ExactCut
+noncomputable section
+
+namespace CutMenus
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def timesN (a b : Nat) := a*b
+def nextN (a : Nat) := a+1
+def reads (m d x : Nat) := ExactCut.separates m d (swap m x)
+def twelve : List Nat := [1,16,49,64,1,64,16,16,49,49,32,2]
+def corrects (qs : List Nat) := ExactCut.solves 16 17 qs 0 1
+def grouped (qs : List Nat) := ∃ i j k, qs.Perm (Mixed.clean 16 i j k)
+[Rocq]
+From Stdlib Require Import Arith Bool List PeanoNat Lia Permutation.
+Import ListNotations.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition timesN (a b : nat) := a*b.
+Definition nextN (a : nat) := S a.
+Inductive Row := A | B | C.
+Definition lo m i := match i with A=>1 | B=>m | C=>2*m end.
+Definition hi m i := match i with A=>4*m | B=>3*m+1 | C=>2*m+1 end.
+Definition indexOf m i x :=
+ if x <? lo m i then x else if x <? hi m i then x-1 else x-2.
+Definition out b d j := j<b \/ b+d<=j.
+Definition sees m d i b x :=
+ x<=4*m+1 /\ x<>lo m i /\ x<>hi m i /\ out b d (indexOf m i x).
+Definition reads m d x := forall i j b c,b+d<=4*m -> c+d<=4*m ->
+ (sees m d i b 1 <-> sees m d j c 1) ->
+ (sees m d i b m <-> sees m d j c m) ->
+ (sees m d i b (3*m+1) <-> sees m d j c (3*m+1)) ->
+ (sees m d i b x <-> sees m d j c x) -> i=j.
+Definition twelve := [1;16;49;64;1;64;16;16;49;49;32;2].
+Definition ask i b x := (x<=?65) && negb (x=?lo 16 i) && negb (x=?hi 16 i) &&
+ ((indexOf 16 i x <? b) || (b+17<=?indexOf 16 i x)).
+Fixpoint errors (x y:list bool) :=
+ match x,y with
+ | a::u,b::v => (if Bool.eqb a b then 0 else 1) + errors u v
+ | _,_=>0 end.
+Definition corrects (qs:list nat) := exists decode:list bool->Row,
+ forall i b v,b+17<=64 -> length v=length qs ->
+ errors (map (ask i b) qs) v<=1 -> decode v=i.
+Definition repeatMenu n (xs:list nat) := concat (repeat xs n).
+Definition grouped qs := exists i j k,
+ Permutation qs (repeatMenu i [1;16;49;64] ++ repeatMenu j [1;16;49;33] ++
+                 repeatMenu k [64;49;16;32]).

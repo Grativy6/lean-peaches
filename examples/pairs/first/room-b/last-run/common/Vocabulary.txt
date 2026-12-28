@@ -1,0 +1,57 @@
+[Lean]
+import EarnedDigits
+import SameThree
+open Window.K Window.Warning Window.Turn Window.Warning.Lift
+noncomputable section
+set_option maxRecDepth 8192
+set_option exponentiation.threshold 20000
+
+namespace PaidWord
+
+def eqN (a b : Nat) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def allN (f : Nat → Prop) := ∀ i, f i
+abbrev Index := Nat
+def allI (f : Index → Prop) := ∀ i, f i
+def leI (a b : Index) := a ≤ b
+def before (n u : Nat) := n.log2<u
+def hit (n : Nat) := Extra n 16
+def early := ExtraRun.front
+def addresses :=
+  ∀ n, Later n → ∃ m : ℕ, 2^105 ≤ m ∧ m < 2^8209 ∧
+    (2:ℤ)^8209 ∣ (n:ℤ)-m ∧
+    ∃ i : Fin 16, (((2:ℤ)^64 * ExtraRun.evaluateAt m - 1) % 2^ExtraRun.count).toNat=ExtraRun.word i
+def clean := ExtraRun.clean
+def tails := ExtraRun.endings
+def rules := Receipt.Enough
+def cleanBudget := ExtraRun.saved
+def clear := ExtraRun.Cleared
+def finalBudget := ExtraRun.settled
+def firstMatch (d i : Index) := ExtraRun.Agrees (ExtraRun.word 14) (ExtraRun.tail 0) d i
+def shortMatch (d i : Index) := ExtraRun.Agrees (ExtraRun.word 11) (ExtraRun.tail 1) d i
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith List Lia.
+Require Import EdgeCount OldAddress SameThree ReadShort RowTapes Offsets.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition Index := Z.
+Definition allI (f : Index -> Prop) := forall i:Index,(0<=i)%Z -> f i.
+Definition leI (a b:Index) := (a<=b)%Z.
+Definition before (n:nat) (u:Index) := (Z.log2 (Z.of_nat n)<u)%Z.
+Definition hit (n:nat) := OldAddress.warning n 16.
+Definition early := EdgeCount.front.
+Definition addresses := OldAddress.addresses.
+Definition clean := EdgeCount.clean.
+Definition tails := EdgeCount.tails.
+Definition rules := SameThree.enough.
+Definition cleanBudget := EdgeCount.saved.
+Definition clear := Offsets.cleared.
+Definition finalBudget := Offsets.settled.
+Definition firstMatch d i := ReadShort.agrees RowTapes.raw14 (ReadShort.tag 0) d i.
+Definition shortMatch d i := ReadShort.agrees RowTapes.raw11 (ReadShort.tag 1) d i.
+Open Scope Z_scope.

@@ -1,0 +1,39 @@
+@@ Amount : Nat → Nat → Nat
+fun m r => larger (minusN m (timesN 3 (plusN r 3)))
+  (smaller (minusN m (timesN 3 (plusN r 2))) (minusN (power (nextN r)) (nextN m)))
+@@ Limit : Nat → Nat
+fun m => Amount m (levelOf m)
+@@ Base : Nat → Nat → Nat
+fun m t => timesN (power m) t
+@@ Allowed : Nat → Prop
+fun n => someN (fun w => someN (fun e => someN (fun g => someN (fun u =>
+  both (leN 91 w) (both (fits w e g)
+    (both (leN u (power e)) (eqN n (Base w u))))))))
+@@ InteriorLaw : Prop
+allN (fun m => allN (fun e => allN (fun g => allN (fun t =>
+  implies (fits m e g) (implies (ltN t (power e)) (twin (Base m t)))))))
+@@ WidthLaw : Prop
+allN (fun m => allN (fun e => implies (leN 91 m)
+  (iffP (someN (fun g => fits m e g)) (leN e (Limit m)))))
+@@ GainLaw : Prop
+allN (fun m => implies (leN 91 m)
+  (both (leN (nextN (oldWidth m)) (Limit m)) (leN (Limit m) (plusN (oldWidth m) 4))))
+@@ TurnLaw : Prop
+allN (fun r => implies (leN 7 r)
+  (both (eqN (Limit (power r)) (plusN (oldWidth (power r)) 4))
+        (eqN (Limit (power r)) (nextN (Limit (beforeN (power r)))))))
+@@ OriginalLaw : Prop
+allN (fun m => allN (fun t => implies (leN 91 m)
+  (implies (leN t (power (oldWidth m))) (twin (Base m t)))))
+@@ WiderLaw : Prop
+allN (fun m => allN (fun t => implies (leN 91 m)
+  (implies (leN t (power (Limit m))) (twin (Base m t)))))
+@@ OddLaw : Prop
+allN (fun m => allN (fun t => implies (leN 91 m) (implies (isOdd t)
+  (iffP (Allowed (Base m t)) (leN t (power (Limit m)))))))
+@@ PrefixLaw : Prop
+allN (fun m => allN (fun q => implies (leN 91 m)
+  (iffP (allN (fun t => implies (leN t q) (Allowed (Base m t))))
+        (leN q (power (Limit m))))))
+@@ ApplyLaw : Prop
+allN (fun n => implies (Allowed n) (twin n))

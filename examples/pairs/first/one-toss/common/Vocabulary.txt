@@ -1,0 +1,151 @@
+[Lean]
+import CompareTail
+
+/-! A full binary prefix of sixteen fair choices is available for free.
+Paths may ask for further independent fair bits. Every leaf is retained. -/
+namespace FairTail
+set_option maxRecDepth 4096
+set_option maxHeartbeats 3000000
+
+abbrev Replies := List (Fin 2) → Bool
+inductive Tree
+  | tip (answer : Bool)
+  | ask (low high : Tree)
+open Tree
+
+def height : Tree → Nat
+  | tip _ => 0
+  | ask a b => max (height a) (height b) + 1
+def score (f : Replies) (d : Nat) := Pascal.tally d (fun w => if f w then 1 else 0)
+def run : Tree → Replies
+  | tip b, _ => b
+  | ask _ _, [] => false
+  | ask a b, x::w => if x.val = 0 then run a w else run b w
+def yes : Tree → Nat → Nat
+  | tip b, d => if b then 2^d else 0
+  | ask _ _, 0 => 0
+  | ask a b, d+1 => yes a d + yes b d
+def paid (free d : Nat) := if free=0 then 2^d else 0
+def charge : Tree → Nat → Nat → Nat
+  | tip _, _, _ => 0
+  | ask a b, free, d =>
+    paid free d + (charge a (free-1) (d-1) + charge b (free-1) (d-1))
+def pathBill : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | k+1, free, d => paid free d + pathBill k (free-1) (d-1)
+def strand : List Bool → Tree
+  | [] => tip false
+  | true :: tail => ask (tip true) (strand tail)
+  | false :: tail => ask (strand tail) (tip false)
+
+def choice := strand [false,false,false,false,true,false,false,true,false,false,true,true,false,true,true,true,false,false,true,true,true,true,true]
+def allTree (p : Tree → Prop) := ∀ t, p t
+def allReply (p : Replies → Prop) := ∀ f, p f
+def allD (p : Nat → Prop) := ∀ d, p d
+def allC (p : Nat → Prop) := ∀ k, p k
+def given (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def iffP (a b : Prop) := a ↔ b
+def deny (a : Prop) := ¬ a
+def eqC (a b : Nat) := a=b
+def leC (a b : Nat) := a≤b
+def eqD (a b : Nat) := a=b
+def leD (a b : Nat) := a≤b
+def grid (d : Nat) := 2^d
+def price (t : Tree) (d : Nat) := charge t 16 d
+def tariff (d : Nat) := 254 * 2^(d-23)
+def hit := CompareTail.hit
+def fourCopies (m e : Nat) := 4*m + e
+def active : Tree → Nat → Nat
+  | tip _, _ => 0
+  | ask _ _, 0 => 1
+  | ask a b, n+1 => active a n + active b n
+def oneUntil (j k : Nat) := if j < k then 1 else 0
+
+def used : Tree → Nat → List (Fin 2) → Nat
+  | tip _, _, _ => 0
+  | ask _ _, _, [] => 0
+  | ask a b, free, x::w => (if free=0 then 1 else 0) +
+      (if x.val=0 then used a (free-1) w else used b (free-1) w)
+def measured (t : Tree) (free d : Nat) := Pascal.tally d (used t free)
+[Rocq]
+From Stdlib Require Import NArith Lia List Bool Arith.
+Import ListNotations.
+Open Scope N_scope.
+
+Definition Replies := list bool -> bool.
+Inductive Tree := tip (answer : bool) | ask (low high : Tree).
+Fixpoint height (t : Tree) : nat :=
+  match t with tip _ => O | ask a b => S (Nat.max (height a) (height b)) end.
+Fixpoint score (f : Replies) (d : nat) : N :=
+  match d with
+  | O => if f [] then 1 else 0
+  | S k => score (fun w => f (false::w)) k + score (fun w => f (true::w)) k
+  end.
+Fixpoint run (t : Tree) (w : list bool) : bool :=
+  match t with
+  | tip b => b
+  | ask a b => match w with [] => false | false::l => run a l | true::l => run b l end
+  end.
+Definition grid (d : nat) : N := 2^(N.of_nat d).
+Fixpoint yes (t : Tree) (d : nat) : N :=
+  match t with
+  | tip b => if b then grid d else 0
+  | ask a b => match d with O => 0 | S n => yes a n + yes b n end
+  end.
+Definition paid (free d : nat) := if Nat.eqb free 0 then grid d else 0.
+Fixpoint charge (t : Tree) (free d : nat) : N :=
+  match t with
+  | tip _ => 0
+  | ask a b => paid free d + (charge a (Nat.pred free) (Nat.pred d)
+                              + charge b (Nat.pred free) (Nat.pred d))
+  end.
+Fixpoint pathBill (k free d : nat) : N :=
+  match k with O => 0 | S j => paid free d + pathBill j (Nat.pred free) (Nat.pred d) end.
+Fixpoint strand (l : list bool) : Tree :=
+  match l with
+  | [] => tip false
+  | true::t => ask (tip true) (strand t)
+  | false::t => ask (strand t) (tip false)
+  end.
+
+Definition choice := strand [false;false;false;false;true;false;false;true;false;false;true;true;false;true;true;true;false;false;true;true;true;true;true].
+Definition allTree (p : Tree -> Prop) := forall t, p t.
+Definition allReply (p : Replies -> Prop) := forall f, p f.
+Definition allD (p : nat -> Prop) := forall d, p d.
+Definition allC (p : N -> Prop) := forall k, p k.
+Definition given (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition deny (a : Prop) := ~a.
+Definition eqC (a b : N) := a=b.
+Definition leC (a b : N) := a<=b.
+Definition eqD (a b : nat) := a=b.
+Definition leD (a b : nat) := (a<=b)%nat.
+Definition price (t : Tree) (d : nat) := charge t 16 d.
+Definition tariff (d : nat) := 254 * grid (d-23).
+Definition hit (m d : N) :=
+  0<d /\ 35999156*d<=1000000000*m /\ 1000000000*m<=35999198*d.
+Definition fourCopies (m e : N) := 4*m + e.
+Fixpoint active (t : Tree) (j : nat) : N :=
+  match t with
+  | tip _ => 0
+  | ask a b => match j with O => 1 | S n => active a n + active b n end
+  end.
+Definition oneUntil (j k : nat) := if Nat.ltb j k then 1 else 0.
+
+Fixpoint used (t : Tree) (free : nat) (w : list bool) : N :=
+  match t with
+  | tip _ => 0
+  | ask a b => match w with
+      | [] => 0
+      | x::l => (if Nat.eqb free 0 then 1 else 0) +
+         (if x then used b (Nat.pred free) l else used a (Nat.pred free) l)
+      end
+  end.
+Fixpoint sumCost (f : list bool -> N) (d : nat) : N :=
+  match d with
+  | O => f []
+  | S n => sumCost (fun w => f (false::w)) n + sumCost (fun w => f (true::w)) n
+  end.
+Definition measured (t : Tree) (free d : nat) := sumCost (used t free) d.

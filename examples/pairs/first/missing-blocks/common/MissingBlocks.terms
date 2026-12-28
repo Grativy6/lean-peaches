@@ -1,0 +1,64 @@
+@@ reach
+  fun m q => power (addN (subN m q) 1)
+@@ spacing
+  fun r s z => both (leN (addN (addN s 2) (mulN 2 r)) z)
+    (ltN (addN (power s) (mulN 2 r)) (addN z s))
+@@ possible
+  fun m q r s z => both (leN (addN q (mulN 2 r)) s)
+    (both (spacing r s z) (leN z (logN m)))
+@@ TwinsLaw
+  allN (fun m => allN (fun t => given (leN 28 m) (
+    given (leN t (band m (logN m))) (given (source m (logN m)) (
+    full m t)))))
+@@ SecondLaw
+  allN (fun m => given (leN 28 m) (given (source m (logN m)) (
+    countLe m (logN m) (power (addN (logN m) 1)))))
+@@ DigitLaw
+  allN (fun m => allN (fun q => allN (fun t =>
+    allN (fun r => given (leN 28 m) (given (leN 2 q) (
+    given (leN q (logN m)) (given (leN t (reach m q)) (given (source m q) (
+    given (divides (power r) t) (given (negP (full m t)) (
+    someN (fun s => pass m q r t s))))))))))))
+@@ MultiplesLaw
+  allN (fun m => allN (fun q => allN (fun t =>
+    allN (fun r => given (leN 28 m) (given (leN 2 q) (
+    given (leN q (logN m)) (given (leN t (reach m q)) (given (source m q) (
+    given (divides (power r) t) (given (ltN (logN m) (addN q (mulN 2 r))) (
+    full m t)))))))))))
+@@ SmallLaw
+  allN (fun m => allN (fun q => allN (fun t =>
+    given (leN 28 m) (given (leN 2 q) (given (leN q (logN m)) (
+    given (leN t (reach m q)) (given (source m q) (given (leN t (power (power q))) (
+    full m t)))))))))
+@@ FirstWidthsLaw
+  allN (fun m => allN (fun t => given (leN 28 m) (
+    given (ltN m (addN (power (logN m)) (logN m))) (given (source m (logN m)) (given (leN t (reach m (logN m))) (
+    full m t))))))
+@@ FloorLaw
+  allN (fun m => allN (fun q => allN (fun r =>
+    allN (fun t => allN (fun s => given (pass m q r t s) (
+    ltN (power (addN (subN m (logN m)) (mulN 2 r))) t))))))
+@@ LongerLaw
+  allN (fun m => allN (fun q => allN (fun t =>
+    allN (fun r => given (leN 28 m) (given (leN 2 q) (
+    given (leN q (logN m)) (given (leN t (reach m q)) (given (source m q) (
+    given (divides (power r) t) (given (leN t (power (addN (subN m (logN m)) (mulN 2 r)))) (
+    full m t)))))))))))
+@@ SpacingLaw
+  allN (fun m => allN (fun q => allN (fun r =>
+    allN (fun s => allN (fun z => given (leN 28 m) (
+    given (leN 2 q) (
+    iffP (someN (fun t => joint m q r t s z)) (possible m q r s z))))))))
+@@ AttainLaw
+  allN (fun m => allN (fun q => allN (fun r =>
+    allN (fun s => allN (fun z => given (leN 28 m) (
+    given (leN 2 q) (given (possible m q r s z) (
+    joint m q r (build m r s z) s z))))))))
+@@ CapacityLaw
+  allN (fun m => allN (fun q => allN (fun r =>
+    given (leN 28 m) (given (leN 2 q) (
+    iffP (several m q r) (both (leN (addN (addN q (mulN 4 r)) 2) (logN m))
+      (ltN (power (addN q (mulN 2 r))) (addN (logN m) q))))))))
+@@ EvenLaw
+  allN (fun m => given (leN 28 m) (
+    iffP (several m 2 1) (leN (power 15) m)))

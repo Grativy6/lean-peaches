@@ -1,0 +1,31 @@
+@@ tiltY (p q : XY Zed)
+totalBand (boxX p q) (timesBand (iv 20 20) (boxY p q))
+@@ tiltT (p q r : XY Zed)
+timesBand (iv 20 20) (between3 p q r)
+@@ facF (p q r s : XY Zed)
+timesBand (tiltT p q r) (tiltY q s)
+@@ facB (p q r s : XY Zed)
+timesBand (tiltT q r s) (tiltY p q)
+@@ riseU (p q r s z : XY Zed)
+minusBox (timesBand (facF p q r s) (timesBand (tiltY r s) (tiltY p z)))
+           (timesBand (facB p q r s) (timesBand (tiltY p r) (tiltY s z)))
+@@ riseV (p q r s z : XY Zed)
+totalBand
+    (minusBox
+     (minusBox (timesBand (facF p q r s) (timesBand (boxX r s) (tiltY p z)))
+               (timesBand (facB p q r s) (timesBand (boxX p r) (tiltY s z))))
+     (timesBand (facF p q r s) (tiltT r s z)))
+    (timesBand (facB p q r s) (tiltT p r z))
+@@ check5 (p q r s z : XY Zed)
+bothI (sideI 0 (lo (riseV p q r s z))) (sideI (hi (riseV p q r s z)) (lo (riseU p q r s z)))
+@@ steady (p q r s t : XY Zed)
+bothI (convex p q r s t) (bothI (check5 q r s t p) (bothI (check5 p r s t q)
+    (bothI (check5 p q s t r) (bothI (check5 p q r t s) (check5 p q r s t)))))
+@@ shiftZ (p : XY Zed)
+pairI (zx p) (zx p + 20 * zy p)
+@@ heightZ (p q r s t : XY Zed)
+leadI (shiftZ p) (shiftZ q) (shiftZ r) (shiftZ s) (shiftZ t)
+@@ names
+tilt_area
+gradient
+push

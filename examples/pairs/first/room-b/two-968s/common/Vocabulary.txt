@@ -1,0 +1,44 @@
+[Lean]
+import ReturnBit
+open Window.Spill
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+namespace EightPairs
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMask (f : (Nat → Bool) → Prop) := ∀ s, f s
+def plusN (a b : Nat) := a+b
+def publicCount := Window.Spill.seen
+def flag := Window.Spill.question
+def someRead (p : (Nat → Bool → Nat → Nat) → Prop) := ∃ read, p read
+[Rocq]
+From Stdlib Require Import ZArith Arith Lia List.
+Require DepthReader SixTables OrbitCounts.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMask (f : (nat -> bool) -> Prop) := forall s, f s.
+Definition plusN (a b : nat) := a+b.
+Definition publicCount := OrbitCounts.seen.
+Definition flag (i:nat) := orb (Nat.eqb (i mod 4) 1) (Nat.eqb (i mod 4) 2).
+Definition someRead (p:(nat->bool->nat->nat)->Prop) := exists reader,p reader.

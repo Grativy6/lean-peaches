@@ -1,0 +1,167 @@
+@@ AllSlots
+fun _ => lit
+@@ NoLock
+fun _ => off
+@@ Good
+fun w i => notB (sameN (w i) zero)
+@@ Wrong
+fun w i => sameN (w i) zero
+@@ Changed
+fun w v i => notB (sameN (w i) (v i))
+@@ Skip
+fun n w l x => notB (anyIndex n (fun i => andB (l i) (sameN (w i) (successor x))))
+@@ Gaps
+fun k n w l => size k (Skip n w l)
+@@ Missing
+fun k n w => Gaps k n w AllSlots
+@@ Bad
+fun n w => size n (Wrong w)
+@@ Free
+fun n l => minus n (size n l)
+@@ Safe
+fun n w l => EveryQuote.Sub n l (Good w)
+@@ Fixed
+fun n w l v => allN (fun i => implies (ltN i n)
+   (implies (eqB (l i) lit) (eqN (w i) (v i))))
+@@ Done
+fun k n v => both (Safe n v AllSlots) (allN (fun x => implies (ltN x k)
+    (someN (fun i => both (ltN i n) (eqN (v i) (successor x))))))
+@@ Extension
+fun k n w l a v => both (Fixed n w l v) (Done k (addN n a) v)
+@@ Allows
+fun k n w l p a => someN (fun q => both (leN q a) (someMap (fun v =>
+   both (Extension k n w l q v) (leN (size n (Changed w v)) p))))
+@@ Checks
+fun k n w l p a => both (Safe n w l)
+   (both (leN (Gaps k n w l) (addN (Free n l) a))
+    (both (leN (Bad n w) p) (leN (Missing k n w) (addN p a))))
+@@ MinAdd
+fun k n w l => minus (Gaps k n w l) (Free n l)
+@@ MinTouch
+fun k n w => larger (Bad n w) (Missing k n w)
+@@ MinOld
+fun k n w a => larger (Bad n w) (minus (Missing k n w) a)
+@@ WholePrice
+fun k n w l c => someN (fun p => someN (fun a =>
+   both (leN (addN p a) c) (Allows k n w l p a)))
+@@ Supply
+fun k s n t v => allN (fun x => implies (ltN x k) (implies (eqB (s x) lit)
+   (someN (fun i => both (ltN i n) (both (eqB (t i) lit) (eqN (v i) (successor x)))))))
+@@ Anchor
+fun k n w l t => both (EveryQuote.Sub n l t) (both (Safe n w t)
+   (both (eqN (Gaps k n w t) (Missing k n w))
+     (leN (addN (size n t) (Missing k n w)) (addN (size n l) (Gaps k n w l)))))
+@@ Best
+fun k n w l p a => both (Allows k n w l p a) (allN (fun i => allN (fun j =>
+   implies (leN i p) (implies (leN j a) (implies (Allows k n w l i j)
+    (both (eqN p i) (eqN a j)))))))
+@@ Trio
+fun i => choose (sameN i two) zero one
+@@ BothCopies
+fun i => below i two
+@@ Blocked
+fun n w l => anyIndex n (fun i => andB (l i) (Wrong w i))
+@@ Score
+fun k n w l p a => addN (choose (Blocked n w l) one zero)
+    (addN (choose (below (addN (Free n l) a) (Gaps k n w l)) two zero)
+      (addN (choose (below p (Bad n w)) four zero)
+        (choose (below (addN p a) (Missing k n w)) (power three) zero)))
+@@ FourRows
+fun i => choose (below i two) one (choose (sameN i two) two zero)
+@@ LastOnly
+fun i => sameN i three
+@@ Pack
+fun h i j y => addN (choose h one zero) (addN (choose i two zero)
+   (addN (choose j four zero) (choose y (power three) zero)))
+@@ MissingLaw
+allN (fun n => allMap (fun w => eachMark (fun l => allN (fun x =>
+  iffP (eqB (Skip n w l x) off)
+    (someN (fun i => both (ltN i n) (both (eqB (l i) lit) (eqN (w i) (successor x)))))))))
+@@ SupplyLaw
+allN (fun k => eachMark (fun s => allN (fun n => eachMark (fun t =>
+  iffP (someMap (fun v => Supply k s n t v)) (leN (size k s) (size n t))))))
+@@ GuardLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun a =>
+  iffP (someMap (fun v => Extension k n w l a v))
+   (both (Safe n w l) (leN (Gaps k n w l) (addN (Free n l) a))))))))
+@@ PreserveLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  implies (Safe n w l) (someRead (fun t => Anchor k n w l t))))))
+@@ RoomLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  implies (Safe n w l)
+    (leN (addN (Gaps k n w l) (Bad n w)) (addN (Free n l) (Missing k n w)))))))
+@@ NecessaryLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  implies (Allows k n w l p a) (Checks k n w l p a)))))))
+@@ SufficientLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  implies (Checks k n w l p a)
+    (someMap (fun v => both (Extension k n w l a v) (leN (size n (Changed w v)) p)))))))))
+@@ BudgetLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (Allows k n w l p a) (Checks k n w l p a)))))))
+@@ FrontierLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (Allows k n w l p a) (both (Safe n w l)
+    (both (leN (Bad n w) p) (both (leN (MinAdd k n w l) a)
+       (leN (MinTouch k n w) (addN p a)))))))))))
+@@ VetoLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  iffP (someN (fun p => someN (fun a => Allows k n w l p a))) (Safe n w l)))))
+@@ OldLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (Allows k n w l p a)
+    (both (Safe n w l) (both (leN (MinAdd k n w l) a) (leN (MinOld k n w a) p)))))))))
+@@ NewLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (Allows k n w l p a) (both (Safe n w l) (both (leN (Bad n w) p)
+    (leN (larger (MinAdd k n w l) (minus (Missing k n w) p)) a)))))))))
+@@ TotalLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun c =>
+  iffP (WholePrice k n w l c) (both (Safe n w l) (leN (MinTouch k n w) c)))))))
+@@ SegmentLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (Best k n w l p a) (both (Safe n w l)
+   (both (leN (Bad n w) p) (both (leN (MinAdd k n w l) a)
+    (eqN (addN p a) (MinTouch k n w)))))))))))
+@@ SameCostLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun c =>
+  implies (Safe n w l)
+    (iffP (WholePrice k n w l c) (WholePrice k n w NoLock c)))))))
+@@ AppendLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun a =>
+  iffP (Allows k n w l zero a) (both (eqN (Bad n w) zero) (leN (Missing k n w) a)))))))
+@@ ExampleLaw
+both (Allows three three Trio NoLock two zero)
+   (both (deny (Allows three three Trio BothCopies two zero))
+    (both (Allows three three Trio BothCopies one one)
+       (allN (fun p => allN (fun a => deny (Allows three three Trio AllSlots p a))))))
+@@ BlockLaw
+allN (fun n => allMap (fun w => eachMark (fun l =>
+  iffP (eqB (Blocked n w l) off) (Safe n w l))))
+@@ ScoreLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  iffP (eqN (Score k n w l p a) zero) (Allows k n w l p a)))))))
+@@ IndependenceLaw
+both (eqN (Score four four FourRows LastOnly one one) one)
+   (both (eqN (Score four four FourRows BothCopies two zero) two)
+    (both (eqN (Score four four FourRows NoLock zero two) four)
+      (eqN (Score four four FourRows NoLock one zero) (power three))))
+@@ ChoicesLaw
+both (Best four four FourRows NoLock two zero)
+   (both (Best four four FourRows NoLock one one)
+    (both (Best four four FourRows BothCopies one one)
+      (deny (Allows four four FourRows BothCopies two zero))))
+@@ DecodeLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a => allB (fun h => allB (fun d => allB (fun f => allB (fun g =>
+  iffP (eqN (Score k n w l p a) (Pack h d f g))
+   (both (eqB (Blocked n w l) h)
+     (both (eqB (below (addN (Free n l) a) (Gaps k n w l)) d)
+       (both (eqB (below p (Bad n w)) f) (eqB (below (addN p a) (Missing k n w)) g))))))))))))))
+@@ RangeLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  ltN (Score k n w l p a) (power four)))))))
+@@ AbsentLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun p => allN (fun a =>
+  neN (Score k n w l p a) six))))))

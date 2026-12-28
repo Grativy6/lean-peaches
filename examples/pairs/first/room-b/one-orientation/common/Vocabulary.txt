@@ -1,0 +1,57 @@
+[Lean]
+import OneEdge.Threshold
+import ReaderFamily
+open OneEdge OneEdge.Cut Window.Readers
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2000000
+
+namespace Renamed
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+structure Labels where
+  V : Type
+  fin : Fintype V
+  eqV : DecidableEq V
+instance (L : Labels) : Fintype L.V := L.fin
+instance (L : Labels) : DecidableEq L.V := L.eqV
+def fixed (n : Nat) : Labels := ⟨Fin n,inferInstance,inferInstance⟩
+def every (p : Labels → Prop) := ∀ L,p L
+def size (L : Labels) := Fintype.card L.V
+def live (L : Labels) := ∃ x : World L.V,Active x
+def free (L : Labels) := Freedom L.V
+def four (L : Labels) := AllFour L.V
+def plan (L : Labels) (n : Nat) :=
+  ∃ key : (World L.V → Bool) → ℕ,
+    (∀ b, Valid 2 b → key b < n) ∧ routed (problem L.V 2) (Valid 2) key
+[Rocq]
+From Stdlib Require Import List Bool Arith Lia.
+Require Readers Neighbour Places Names CutAnswer NamedPrice.
+Open Scope nat_scope.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition Labels := Neighbour.Labels.
+Definition fixed (n:nat) : Neighbour.Labels.
+Proof.
+  refine {| Neighbour.V:=Places.ix n; Neighbour.eqV:=_; Neighbour.names:=Places.indices n;
+            Neighbour.once:=Places.unique n; Neighbour.every:=Places.listed n |}.
+  intros i j. destruct (Nat.eq_dec (Places.num i) (Places.num j)).
+  - left;now apply Places.ext.
+  - right;congruence.
+Defined.
+Definition every (p:Neighbour.Labels->Prop) := forall L,p L.
+Definition size L := length (Neighbour.names L).
+Definition live := Names.active_pair.
+Definition free := Names.free.
+Definition four := Names.all_four.
+Definition plan := NamedPrice.budget.

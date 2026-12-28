@@ -1,0 +1,104 @@
+[Lean]
+import OneMoreBit
+
+/-! Count distinct two-height reports requiring a call and price their aggregate. -/
+namespace CallSheet
+open RunNames LineItems BlindTables SecondPeak OneMoreBit
+
+abbrev Entry := Nat × Nat
+abbrev Ledger := List Entry
+def make (x y : Nat) : Entry := (x,y)
+def left (e : Entry) := e.1
+def right (e : Entry) := e.2
+def entryEq (x y : Entry) := x=y
+def bothEntries (p : Entry → Prop) := ∀ e, p e
+def walk (start : Entry) (advance : Entry → Entry) : Nat → Entry
+  | 0 => start
+  | n+1 => advance (walk start advance n)
+def ramp (f : Nat → Entry) : Nat → Ledger
+  | 0 => []
+  | n+1 => f (n+1)::ramp f n
+def groups (f : Nat → Ledger) : Nat → Ledger
+  | 0 => []
+  | n+1 => f n ++ groups f n
+def adding (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => f n+adding f n
+def triangle : Nat → Nat
+  | 0 => 0
+  | n+1 => n+1+triangle n
+def seat (e : Entry) (r : Ledger) := e ∈ r
+def different (r : Ledger) := r.Nodup
+def cards (r : Ledger) := r.length
+def selectFees (f : Entry → Nat) (s : Ledger) := s.map f
+def sumPossible (p : Entry → Nat → Prop) : Ledger → Nat → Prop
+  | [],x => x=0
+  | e::s,x => ∃ m y, p e m ∧ sumPossible p s y ∧ x=m+y
+def dense : Row → Prop
+  | [] => True
+  | x::t => x≤mass t+1 ∧ dense t
+def chooseFee : Row → Nat → Prop
+  | [],x => x=0
+  | w::t,x => ∃ y, chooseFee t y ∧ (x=w+y ∨ x=2*w+y)
+def fitsIn (p : Nat → Prop) (count : Nat) : Prop :=
+  ∃ code read : Nat → Nat, ∀ x, p x → code x<count ∧ read (code x)=x
+abbrev History := List Row
+def history : Nat → History
+  | 0 => [[]]
+  | n+1 => (history n).map (List.cons 0) ++ (history n).map (List.cons 1)
+def inRoll (r : Row) (s : History) := r ∈ s
+def noRepeat (s : History) := s.Nodup
+def number (s : History) := s.length
+def assess : Row → Row → Nat
+  | w::t,b::s => (if b=0 then w else 2*w)+assess t s
+  | _,_ => 0
+def whereTrue (s : History) (p : Row → Bool) := s.filter p
+def binary (s : Row) := ∀ a∈s, a≤1
+def capExample : Nat := 512
+def midBill : Nat := 42
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List Sorting.Permutation.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit.
+
+Definition Entry := (nat * nat)%type.
+Definition Ledger := list Entry.
+Definition make (x y:nat) : Entry := (x,y).
+Definition left (e:Entry) := fst e.
+Definition right (e:Entry) := snd e.
+Definition entryEq (x y:Entry) := x=y.
+Definition bothEntries (p:Entry -> Prop) := forall e, p e.
+Fixpoint walk (start:Entry) (advance:Entry -> Entry) (n:nat) : Entry :=
+  match n with 0=>start | S k=>advance (walk start advance k) end.
+Fixpoint ramp (f:nat->Entry) (n:nat) : Ledger :=
+  match n with 0=>[] | S k=>f (S k)::ramp f k end.
+Fixpoint groups (f:nat->Ledger) (n:nat) : Ledger :=
+  match n with 0=>[] | S k=>f k++groups f k end.
+Fixpoint adding (f:nat->nat) (n:nat) : nat :=
+  match n with 0=>0 | S k=>f k+adding f k end.
+Fixpoint triangle (n:nat) : nat :=
+  match n with 0=>0 | S k=>S k+triangle k end.
+Definition seat (e:Entry) (r:Ledger) := In e r.
+Definition different (r:Ledger) := NoDup r.
+Definition cards (r:Ledger) := length r.
+Definition selectFees (f:Entry -> nat) (s:Ledger) := map f s.
+Fixpoint sumPossible (p:Entry->nat->Prop) (r:Ledger) (x:nat) : Prop :=
+  match r with []=>x=0 | e::s=> exists m y, p e m /\ sumPossible p s y /\ x=m+y end.
+Fixpoint dense (r:Row) : Prop :=
+  match r with []=> True | x::t=> x<=mass t+1 /\ dense t end.
+Fixpoint chooseFee (r:Row) (x:nat) : Prop :=
+  match r with []=> x=0 | w::t=> exists y, chooseFee t y /\ (x=w+y \/ x=2*w+y) end.
+Definition fitsIn (p:nat->Prop) (count:nat) : Prop :=
+  exists code read:nat->nat, forall x, p x -> code x<count /\ read (code x)=x.
+Definition History := list Row.
+Fixpoint history (k:nat) : History :=
+  match k with 0=>[[]] | S n=>map (cons 0) (history n)++map (cons 1) (history n) end.
+Definition inRoll (r:Row) (s:History) := In r s.
+Definition noRepeat (s:History) := NoDup s.
+Definition number (s:History) := length s.
+Fixpoint assess (v r:Row) : nat :=
+  match v,r with w::t,b::s => (if b=?0 then w else 2*w)+assess t s | _,_=>0 end.
+Definition whereTrue (s:History) (p:Row -> bool) := filter p s.
+Definition binary (s:Row) := forall a,In a s -> a<=1.
+Definition capExample := 512.
+Definition midBill := 42.

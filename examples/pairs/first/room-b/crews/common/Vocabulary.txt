@@ -1,0 +1,54 @@
+[Lean]
+import Geometry
+import Seventeen
+open Finset CleanPeaches.OverlapBits CleanPeaches.SeparateReports CleanPeaches.Seventeen
+noncomputable section
+
+namespace VoteOverlap
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def askAll := Chorus.Geometry.OneRound
+def codes (b : Nat) := 2 ^ b
+def binom := Nat.choose
+def report (k b c : Nat) := fits A k k b c
+def pooled (k b : Nat) := fitsAt (totals A) (common A) (k,k) b
+[Rocq]
+From Stdlib Require Import List Arith Bool Lia PeanoNat.
+Import ListNotations.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition mask := list bool.
+Fixpoint wt (s:mask) : nat :=
+ match s with [] => 0 | h::t => (if h then 1 else 0) + wt t end.
+Fixpoint hit (s t:mask) : nat :=
+ match s,t with a::x,b::y => (if a && b then 1 else 0) + hit x y | _,_ => 0 end.
+Definition crew n k (x:mask) := length x=n /\ wt x=k.
+Definition codes (b:nat) := 2^b.
+Fixpoint binom n k : nat :=
+ match n,k with
+ | _,0 => 1 | 0,S _ => 0 | S i,S j => binom i j + binom i (S j)
+ end.
+Definition askAll n k r b :=
+ exists (tag:mask->nat) (test:nat->mask->bool),
+ (forall x, crew n k x -> tag x < codes b) /\
+ forall x y, crew n k x -> crew n r y -> (test (tag x) y=true <-> hit x y=k).
+Definition sends n k b c :=
+ exists (left right:mask->nat) (answer:nat->nat->nat),
+ (forall x, crew n k x -> left x < codes b) /\
+ (forall y, crew n k y -> right y < codes c) /\
+ forall x y, crew n k x -> crew n k y -> answer (left x) (right y)=hit x y.
+Definition report k b c := sends 17 k b c.
+Definition pooled k b :=
+ exists (tag:mask->mask->nat) (answer:nat->nat),
+ forall x y, crew 17 k x -> crew 17 k y ->
+ tag x y < codes b /\ answer (tag x y)=hit x y.

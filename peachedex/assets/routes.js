@@ -61,6 +61,7 @@ function route(){
  document.title=(c?c.title+' · ':'')+'Peachédex · Field guide';
  $$('nav a,#readNav').forEach(a=>{let selected=({'trace':'evolution','tree':'evolution','gate':'evolution','family':'families','peach':'collection'}[view]||view)===a.getAttribute('href').slice(1);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(view==='gaps')gapPage(idx,arg);
+ else if(view==='baskets')lawShelf(arg);
  else if(view==='trace'){
   trace(arg);
   const rw=gapJump(+$('#traceFrom').value,+$('#traceTo').value);
@@ -72,7 +73,7 @@ function route(){
  else if(view==='tree'&&c){M.innerHTML='<section class="shell block" id="network"></section>';network(c,Object.hasOwn(K,arg.get('kind'))?arg.get('kind'):'')}
  else if(view==='key')key();
  else if(view==='gate')gate(arg);
- else if(view==='peach'&&c)page(c,['proof','evolution'].includes(tab)?tab:'');
+ else if(view==='peach'&&c)page(c,['proof','evolution','basket'].includes(tab)?tab:'');
  else if(isCollection){
   if(view==='family'){let name;try{name=decodeURIComponent(idx)}catch{}if(!Object.hasOwn(data.families,name)){location.hash='families';return}arg.set('family',name)}
   collection(view,arg);
@@ -102,7 +103,7 @@ function elevatorNav(c){
 function onAction(b){
  const act=b.dataset.action,i=+b.dataset.id;
  if(act==='random'){let n=+location.hash.split('/')[1],a=list.filter(x=>x.id!==n);location.hash=link(a[Math.floor(Math.random()*a.length)].id)}
- if(act==='entryDownload')download('peach-'+num(i)+'.json',{edition:data.edition,card:byID.get(i),edges:links.filter(e=>e.from===i||e.to===i)});
+ if(act==='entryDownload')download('peach-'+num(i)+'.json',{edition:data.edition,card:byID.get(i),basket:basketInfo(byID.get(i)),edges:links.filter(e=>e.from===i||e.to===i)});
  if(act==='useDownload')pairUses(b.dataset.key);
  if(act==='branch')location.hash='tree/'+$('#choose').value;
  if(act==='focus')location.hash='tree/'+i+($('#relKind').value?'?kind='+$('#relKind').value:'');

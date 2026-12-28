@@ -1,0 +1,19 @@
+@@ Changed : (Nat → Prop) → (Nat → Bool) → Nat → Prop
+fun p a t => both (p t) (negP (p (retained a t)))
+@@ Enough : (Nat → Prop) → Nat → (Nat → Prop) → Prop
+fun p t log => allMask (fun a => allMask (fun b =>
+  implies (allN (fun i => implies (ltN i t) (implies (log i) (eqB (a i) (b i)))))
+          (iffP (Changed p a t) (Changed p b t))))
+@@ Suffix : (Nat → Prop) → Nat → (Nat → Prop) → Prop
+fun p t log => implies (p t) (allN (fun i => implies (ltN i t)
+  (implies (someN (fun j => both (leN j (nextN i)) (negP (iffP (p j) (p zero)))))
+           (log i))))
+@@ RangeLaw : Prop
+allMask (fun a => allN (fun t => leN (retained a t) t))
+@@ SuffixStartLaw : Prop
+allN (fun j => allN (fun t => implies (leN j t) (eqN (retained (fromVersion j) t) j)))
+@@ SuffixLaw : Prop
+allSet (fun p => allN (fun t => allSet (fun log => iffP (Enough p t log) (Suffix p t log))))
+@@ RejectedLaw : Prop
+allSet (fun p => allN (fun t => implies (negP (p t))
+  (Enough p t (fun _i => ltN zero zero))))

@@ -38,6 +38,9 @@ def artifact(a,d):
   repo,item=raw.split('/',1)
  # Nested studies can be published later than their parent directory.
  roots=((c['experiment']['path'].rsplit('/',1)[0]+'/',c['revision']) for c in d['cards'] if c.get('revision'))
+ # The eight distinct experiment entrances share one proof library.
+ if k.startswith('../examples/baskets/gold-window/'):
+  roots=list(roots)+[('../examples/baskets/gold-window/',d['basketEdition']['revision'])]
  _,rev=max(((p,v)for p,v in roots if k.startswith(p)),key=lambda pair:len(pair[0]),default=('',d['register']['pins'][repo]))
  check(a['url']=='https://github.com/Grativy6/'+repo+'/blob/'+rev+'/'+item,k)
  if a.get('line'):
@@ -171,6 +174,12 @@ def verify_pages(d):
 
 def main():
  d=read('catalog.json')
+ import baskets
+ joined=baskets.collect(d)
+ check(set(range(1,279))<={c["id"] for c in d["cards"]}, "preserve original accessions")
+ check(sum(len(k['rows']) for k in joined['kits'].values())==3949,'selected terms')
+ check({int(k) for k,row in joined['routes'].items() if any(joined['experiments'][c['record']]['status']=='Differ' for c in row['checks'])}=={249,263}, 'keep the counterexamples')
+ print("PASS paired source lines and stored comparisons",len(joined["kits"]),"kits,",len(joined["experiments"]),"unique numerical comparisons")
  page=validate(d)
  print('PASS',len(d['cards']),'accessions and',len(d['edges']),'relationships')
  evidence(d,page)

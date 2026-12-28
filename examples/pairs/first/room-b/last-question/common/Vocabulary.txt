@@ -1,0 +1,80 @@
+[Lean]
+import QuestionCost
+noncomputable section
+open WhichQuestion
+
+namespace LastReading
+
+def both (a b : Prop) := a ∧ b
+def one := 1
+def two := 2
+def three := 3
+abbrev Setting := Fin 4 → ℤ
+def allCases (p : Setting → Prop) := ∀ z, p z
+def minimum (z : Setting) {T : Type}
+    (ask : Bool → GeometricParity.Table → EightReadings.Packet → T) (b : Nat) :=
+  IsLeast {n | Enough z n ask} b
+def tablePrice (z : Setting) := minimum z geometry
+def packetPrice (z : Setting) := minimum z numbers
+def protocolPrice (z : Setting) := minimum z source
+def completePrice (z : Setting) := minimum z full
+def validPackets (z : Setting) :=
+  ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (p : HiddenSimplex.Mark 4 → E) (b : Bool),
+    (∀ i, 0 ≤ squares b (GeometricParity.edges p) i) ∧
+      original z b p = roots (squares b (GeometricParity.edges p))
+def witnesses (_ : Setting) :=
+  GeometricParity.edges WhichQuestion.left = WhichQuestion.x ∧
+  GeometricParity.edges WhichQuestion.right = WhichQuestion.y ∧
+  GeometricParity.edges WhichQuestion.tie = WhichQuestion.tied
+[Rocq]
+From Stdlib Require Import Reals Psatz Bool FunctionalExtensionality.
+
+
+Definition both (a b : Prop) := a /\ b.
+Definition one := 1.
+Definition two := 2.
+Definition three := 3%nat.
+Open Scope R_scope.
+Inductive Edge := AB | AC | AD | BC | BD | CD.
+Inductive Slot := data (i:Edge) | U | V.
+Definition Table := Edge -> R.
+Definition Packet := Slot -> R.
+Definition six (a b c d e f:R) : Table := fun i =>
+ match i with AB=>a|AC=>b|AD=>c|BC=>d|BD=>e|CD=>f end.
+Definition leftT := six 24 64 17 54 7 47.
+Definition rightT := six 22 64 17 54 7 47.
+Definition tiedT := six 24 62 17 52 7 45.
+Definition parity (x:Table) := -x AB + x AC + x AD + x BC + x BD - x CD.
+Definition extra (b:bool) (x:Table) :=
+ if b then -7*x AB + 3*x AC + 5*x AD + 21*x BC + 35*x BD - 15*x CD
+ else -2*x AB + 4*x AC - x AD + 8*x BC - 2*x BD + 4*x CD.
+Definition word b x : Packet :=
+ fun i => match i with data j=>x j | U=>parity x | V=>extra b x end.
+Definition original b x : Packet := fun i=>sqrt (word b x i).
+Record Setting := {
+ allowed : Table->Prop;
+ valid : forall x, allowed x -> forall b i, 0<=word b x i;
+ leftOK : allowed leftT; rightOK : allowed rightT; tiedOK : allowed tiedT
+}.
+Definition allCases (p:Setting->Prop) := forall z,p z.
+Definition Bits := nat->bool.
+Definition same (n:nat) (u v:Bits) := forall i, (i<n)%nat -> u i=v i.
+Definition flip (n:nat) (u v:Bits) :=
+  forall i j, (i<n)%nat -> (j<n)%nat -> u i<>v i -> u j<>v j -> i=j.
+Definition near (v p:Packet) := exists i, forall j, j<>i -> v j=p j.
+Definition arrives n p t v u := (same n u t /\ near v p) \/ (v=p /\ flip n u t).
+Definition enough (z:Setting) {A:Type} (ask:bool->Table->Packet->A) n :=
+ exists (write:bool->Table->Packet->Bits) (read:Bits->Packet->A),
+ forall b x v u, allowed z x ->
+ arrives n (original b x) (write b x (original b x)) v u ->
+ read (fun i => if Nat.ltb i n then u i else false) v = ask b x (original b x).
+Definition minimum (z:Setting) {A:Type} (ask:bool->Table->Packet->A) b :=
+ enough z ask b /\ forall n, enough z ask n -> (b<=n)%nat.
+Definition tablePrice z := minimum z (fun _ x _=>x).
+Definition packetPrice z := minimum z (fun _ _ p=>p).
+Definition protocolPrice z := minimum z (fun b _ _=>b).
+Definition completePrice z := minimum z (fun b x p=>(b,x,p)).
+Definition validPackets (z:Setting) := forall x, allowed z x -> forall b,
+  (forall i, 0<=word b x i) /\ original b x=(fun i=>sqrt (word b x i)).
+Definition witnesses (z:Setting) := allowed z leftT /\ allowed z rightT /\ allowed z tiedT.

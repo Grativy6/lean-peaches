@@ -1,5 +1,9 @@
 # Decision baskets
 
+**[All 109 forward baskets](../../peachedex/guide/BASKETS.md)** · [B45 and later](../../peachedex/guide/214.md) · [Sunflower geometry](../../peachedex/guide/238.md) · [Sunflowers and shells](gold-window/README.md) · [Evidence](../pairs/MAP.md)
+
+The reader and inventory below preserve the first 44 decision studies. The complete guide also covers the later comparisons.
+
 [Lean PEACHES](../../README.md) · [Peachédex](../../peachedex/README.md) · [Offline browser](index.html) · [Proof and replay map](MAP.md) · [Machine index](guide.json)
 
 **44 studies · 522 shared law statements · 9 routes.** Each basket includes an experiment, a readable argument, the common statement, proofs in Lean and Rocq, and a way to try to break the claim.

@@ -1,0 +1,32 @@
+@@ Best
+fun d e c a b => both (FieldFit d e c a b) (OnCurve (castZ d) (castZ e) c a b)
+@@ Rails
+fun d e t x y => both
+  (eqZ (double (addZ (mulZ (YA d e) x) (mulZ (XA d e) y))) (mulZ t (LevelA d e)))
+  (eqZ (double (subZ (mulZ (YB d e) x) (mulZ (XB d e) y))) (mulZ t (LevelB d e)))
+@@ HingeAt
+fun d e t x y => both (eqZ (mulZ (double (Rise d e)) x) (mulZ t (HX d e)))
+    (eqZ (mulZ (double (Rise d e)) y) (mulZ t (HY d e)))
+@@ Located
+fun t x y d c => both (eqZ (mulZ t (xx c)) (mulZ (castZ d) x))
+     (eqZ (mulZ t (yy c)) (mulZ (castZ d) y))
+@@ Reached
+fun t x y => both (ltZ zz t)
+  (someN (fun d => someN (fun e => someP (fun c => someP (fun a => someP (fun b =>
+    both (Best d e c a b) (Located t x y d c)))))))
+@@ Described
+fun t x y => both (ltZ zz t)
+  (someZ (fun d => someZ (fun e => both (Domain d e) (HingeAt d e t x y))))
+@@ ForcedLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (Best d e c a b) (Rails (castZ d) (castZ e) (castZ d) (xx c) (yy c)))))))
+@@ MeetingLaw
+allZ (fun d => allZ (fun e => allZ (fun t => allZ (fun x => allZ (fun y =>
+  imp (Domain d e) (iffP (Rails d e t x y) (HingeAt d e t x y)))))))
+@@ AttainLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (someN (fun j => someN (fun k => both (Aligned d e j k)
+     (both (eqZ (castZ j) (ScaleD d e)) (Best j k (Hinge d e) (Gold d e) (Blue d e))))))))
+@@ TraceLaw
+allZ (fun t => allZ (fun x => allZ (fun y =>
+  iffP (Reached t x y) (Described t x y))))

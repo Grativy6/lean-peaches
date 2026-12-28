@@ -1,0 +1,70 @@
+@@ same
+  fun s v => allN (fun i => given (leN i 16) (eqN (label s i) (label v i)))
+@@ sameUse
+  fun s v => allN (fun a => given (ltN a 17) (eqN (uses s a) (uses v a)))
+@@ atJoin
+  fun t => both (leN 1 t) (ltN t 16)
+@@ high
+  fun s => ltN 512 (price s)
+@@ center
+  fun t => either (eqN t 7) (eqN t 8)
+@@ always
+  fun t => allPlans (fun s => given (valid s) (given (high s) (fits (swap s t) 512)))
+@@ works
+  fun t r => allPlans (fun s => given (valid s) (fits (decideWith s t r) 512))
+@@ transitive
+  fun r => allN (fun x => allN (fun y => allN (fun z =>
+    given (yes r x y) (given (yes r y z) (yes r x z)))))
+@@ LayoutLaw
+  allPlans (fun s => allN (fun n =>
+    given (legal s) (iffP (fits s n) (leN (price s) n))))
+@@ FlipLaw
+  allN (fun n => both (sameUse base reverse)
+    (both (iffP (fits base n) (leN 529 n))
+          (iffP (fits reverse n) (leN 321 n))))
+@@ UsageLaw
+  allPlans (fun s => iffP (valid s) (sameUse s base))
+@@ BoundLaw
+  both (allPlans (fun s => both (leN 273 (price s)) (leN (price s) 529)))
+    (both (valid base) (both (valid reverse) (both (valid low)
+      (both (eqN (price base) 529) (both (eqN (price reverse) 321) (eqN (price low) 273))))))
+@@ KeepLaw
+  allPlans (fun s => allN (fun t => given (valid s) (given (atJoin t)
+    (both (valid (swap s t)) (sameUse s (swap s t))))))
+@@ PairLaw
+  allN (fun i => allN (fun j => given (leN 1 i) (given (ltN i j) (given (leN j 16)
+    (both (valid (changed i j))
+      (both (iffP (fits (changed i j) 512) (deny (eqN i 15)))
+        (given (eqN i 15) (eqN (price (changed i j)) 514))))))))
+@@ AdjacentLaw
+  allN (fun i => given (leN 1 i) (given (ltN i 15)
+    (eqN (price (swap base i)) 512)))
+@@ ClassLaw
+  allPlans (fun s => allN (fun t => given (valid s) (given (atJoin t)
+    (iffP (both (high s) (high (swap s t)))
+      (both (deny (center t))
+        (either (same s (patternAt t)) (same (swap s t) (patternAt t))))))))
+@@ WitnessLaw
+  allN (fun t => given (atJoin t) (given (deny (center t))
+    (both (valid (patternAt t)) (both (high (patternAt t))
+      (both (high (swap (patternAt t) t))
+            (deny (same (patternAt t) (swap (patternAt t) t))))))))
+@@ CenterLaw
+  allN (fun t => given (atJoin t) (iffP (always t) (center t)))
+@@ LocalLaw
+  works 7 choice
+@@ UniqueLaw
+  allN (fun t => given (atJoin t)
+    (iffP (someRule (fun r => works t r)) (eqN t 7)))
+@@ SingleLaw
+  allN (fun i => allUnary (fun r => deny (unary i r)))
+@@ CycleLaw
+  allRules (fun r => given (works 7 r)
+    (both (yes r 3 1) (both (yes r 1 5) (both (yes r 5 3)
+     (both (no r 1 3) (both (no r 5 1) (no r 3 5)))))))
+@@ SortLaw
+  allRules (fun r => given (transitive r) (deny (works 7 r)))
+@@ ReducedLaw
+  both (smallCode 10 encode) (works 7 (observe encode reader))
+@@ CodeLaw
+  allN (fun c => iffP (enough c) (leN 10 c))

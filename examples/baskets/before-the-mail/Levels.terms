@@ -1,0 +1,23 @@
+@@ Second
+fun m r => Sheet lit m r
+@@ CopyAt
+fun n m r => hits (Second m r) (times m n)
+@@ Tier
+fun m c k => times m (times (minus c k) (successor (addN c k)))
+@@ TierLaw
+allN (fun m => allN (fun c => allN (fun k => implies (ltN k c)
+  (both (has (Tier m c k) (Strip lit m (addN c c)))
+    (eqN (addN (Tier m c k) (times m (times k (successor k)))) (Crown m c one))))))
+@@ MinimumLaw
+allN (fun m => allRows (fun r => allRows (fun t => allN (fun a => implies (Close m r (times m two) t) (implies (has a r) (leN four a))))))
+@@ WindowLaw
+allN (fun m => allRows (fun r => allRows (fun t => allN (fun c => implies (Close m r (times m two) t)
+  (implies (eqN (high r) (addN c c)) (implies (leN two c)
+    (both (eqN (high (Second m r)) (Crown m c one))
+      (allN (fun k => implies (ltN k c) (has (Tier m c k) (Second (times m two) t)))))))))))
+@@ CeilingLaw
+allN (fun m => allRows (fun r => implies (RangeOK lit m r) (implies (leN (high r) three)
+  (eqN (CopyAt three m r) (times two (CopyAt four m r))))))
+@@ FourLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (Close m r (times m two) t)
+   (implies (eqN (high r) four) (deny (leN (high t) three))))))

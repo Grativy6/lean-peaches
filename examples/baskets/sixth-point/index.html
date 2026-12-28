@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sixth point · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+
+.panel,.board{padding:22px 25px;gap:15px;justify-content:space-between}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:17px}
+#graph{display:block;background:#092631;width:100%;height:365px;border-radius:9px}
+#boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#boxes button{background:#213e45;border:1px solid #537179;color:#ebf0dc;padding:10px 4px;font-size:16px}
+#boxes button[aria-pressed=true]{background:#ffda88;border-color:#ffda88;color:#173442}
+#boxes button:disabled{opacity:.35;cursor:default}
+.board small{color:#ffda88}.board .minor{color:#d0e2d8}
+#controls{display:grid;gap:5px;grid-template-columns:repeat(3,1fr)}
+#controls button{padding:7px 4px;font-size:14px;min-height:42px}
+#controls button span{display:block;font-size:18px}
+#controls button:first-child{grid-column:2}
+#controls button:last-child{grid-column:3}
+#choice{font-size:14px;color:#47605d}
+.panel h2{font-size:31px;letter-spacing:-.03em;margin:3px 0 10px;color:var(--pine)}
+.panel h2.red{color:#a33626}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#details{padding:15px;background:#f0e8d7;border-radius:8px}
+#details strong{font:24px/1.4 var(--serif);color:#173d36}
+.note{font-size:14px;color:#354f58}.action{margin-top:6px;display:grid;gap:9px}
+#six{color:#ffe6b5;display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer}
+#six input{accent-color:#f7d08b;width:17px;height:17px}
+.num{overflow-wrap:anywhere;font:14px/1.45 Consolas,monospace}
+details{border-bottom:1px solid var(--line);padding:13px 0}summary{font-size:16px;padding:5px 0}
+details p{max-width:78ch;margin:8px 0}footer{padding:13px 0 27px;font-size:14px}
+main>section+details{margin-top:10px}
+@media(max-width:980px){.panel,.board{padding:15px 18px}.grid{grid-template-columns:minmax(0,1.2fr) minmax(315px,1fr)}.panel h2{font-size:26px}}
+@media(max-width:755px){.grid{grid-template-columns:minmax(0,1fr)}.panel{display:contents}.result{order:0;padding:14px 15px}.board{order:1}.action{order:2;padding:7px 15px}.tools{order:3;padding:7px 15px}#details{order:4;margin:10px 15px 15px}.head h1{font-size:39px}.head{padding:13px 0}.head p{font-size:15px}.mast{min-height:62px;gap:4px;padding:9px 0}.mark{font-size:12px}#graph{height:269px}.pick button{font-size:14px;padding:7px 4px}}
+@media(max-width:450px){.board{padding:14px 12px}#graph{height:222px}.pick button{font-size:12px;padding:6px 0}.board .row{gap:7px}.pick{gap:4px}#six{font-size:14px}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:12px}main,footer,.mast{width:100%}.mast{justify-content:start;gap:10px;min-height:40px}.mast small{font-size:9px}.head h1{font-size:34px}.head{padding:10px 0}.head p{font-size:14px}.grid{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}.panel,.board{display:flex;order:0;padding:12px;gap:9px}.result,#details,.action{margin:0;order:0;padding:6px}.panel h2{font-size:24px}.pick button{min-height:32px;font-size:12px}.tools,.action,footer{display:none}#graph{height:247px}#choice,.note,#six,.minor,.num{font-size:12px}.board p{font-size:12px}details,summary{padding:5px 0}summary{font-size:13px}details p{max-width:100%;margin:5px 0}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 87 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The sixth <i>point</i></h1>
+<p>Choose one point in each box. Five points always fit some quadratic equation. Can you make the sixth break every fit?</p></div></section>
+<section class="pick" id="presets" aria-label="Box arrangement"></section>
+<section class="grid">
+<div class="board">
+<div class="row"><small>One selection per box</small><label id="six"><input type="checkbox" id="add" checked> Include point 6</label></div>
+<canvas id="graph" role="img" aria-label="Selected positions in six possible measurement boxes, with the curve through the first five when determined"></canvas>
+<div id="boxes" role="group" aria-label="Inspect box"></div>
+<p class="minor" id="guide"></p></div>
+<div class="panel"><div class="result" aria-live="polite"><small id="rank"></small><h2 id="answer"></h2><p id="why"></p></div>
+<div class="action"><span id="choice"></span><div id="controls" aria-label="Point within the active box"></div></div>
+<div class="tools"><button id="fail">Find a miss</button><button id="reset">Use centers</button></div>
+<div id="details"><small>All 46,656 six-point choices</small><br><strong id="total"></strong><p class="note" id="countText"></p></div></div></section>
+<details><summary>How does the proof make a miss?</summary><p>Start with six points where the values determine all six polynomial coefficients. Replace one point at a time with a position in the next box. Before each exchange, choose a quadratic that is one at the outgoing position and zero at the other five. At least one of the six candidate positions in the new box gives a nonzero value, so the replacement keeps the test decisive.</p></details>
+<details><summary>What does the rank mean?</summary><p>Each point supplies a row of six numbers, x², xy, y², x, y and 1. At rank six the only coefficients satisfying all six zero values are all zero. At rank five the equation is unique up to scale. A smaller rank leaves more than one coefficient direction. Degenerate equations, including lines, are allowed in this experiment.</p></details>
+<details><summary>What does this change for sunflowers?</summary><p>A real conic can meet every box and still miss some independent choices of points inside them. The distinction applies to every six boxes with interior, however small they get. The diagrams are separate, simple examples.</p></details>
+</main>
+<footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/RealLean.txt">Lean</a> · <a href="results/RealRocq.txt">Rocq</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tau=2*Math.PI;
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c='#274348',align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const cases=[{"title":"Parabola","centers":[[-25,10],[-15,-6],[-5,-14],[5,-14],[15,-6],[25,10]],"step":3,"ranks":[0,0,0,0,0,226,46430],"grow":[0,0,0,0,0,1],"options":[6,6,6,6,6,5],"exchange":[0,0,0,0,0,1],"sha":"410fa9ce3ee94867b55915b0e0d16393be920bbd5f6f7e153f23bbdc143639c9"},{"title":"Circle","centers":[[-25,0],[-15,-20],[15,-20],[25,0],[15,20],[-15,20]],"step":3,"ranks":[0,0,0,0,0,580,46076],"grow":[0,0,0,0,0,1],"options":[6,6,6,6,6,5],"exchange":[0,0,0,0,0,1],"sha":"8be5d1eb207916a51b214495e3cedbc0bd6a966f1bbea50e5fdfbf845c389255"},{"title":"Row","centers":[[-25,0],[-15,0],[-5,0],[5,0],[15,0],[25,0]],"step":3,"ranks":[0,0,0,794,5172,20260,20430],"grow":[0,0,0,3,3,4],"options":[6,6,6,3,3,1],"exchange":[0,0,0,3,3,4],"sha":"f25e97ea10bd4d91eb0d2700c6a04cb9217449099910bd9a46a7a51157ab7120"},{"title":"One box","centers":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"step":12,"ranks":[0,6,930,10800,23400,10800,720],"grow":[0,1,2,3,4,5],"options":[6,5,4,3,2,1],"exchange":[0,1,2,3,4,5],"sha":"313d56f83dfe62ca3e283a54897445b0756f6453f9961df4c1f9667cb3112606"}],off=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1]];
+let scene=0,pos=5,sel=Array(6).fill(0),dots,rows;
+function evalRows(points){
+ const M=points.map(([u,v])=>{const x=BigInt(u),y=BigInt(v);return [x*x,x*y,y*y,x,y,1n]});
+ const pivots=[];
+ for(let j=0;j<6;j++){
+    const r=pivots.length;
+    const t=M.findIndex((p,i)=>i>=r&&p[j]!==0n);
+    if(t<0)continue;
+    [M[r],M[t]]=[M[t],M[r]];
+    for(let i=0;i<M.length;i++)if(i!==r&&M[i][j]!==0n){
+       const factor=M[i][j];
+       M[i]=M[i].map((u,k)=>u*M[r][j]-factor*M[r][k])
+    }
+    pivots.push(j)
+ }
+ if(pivots.length!==5)return {rank:pivots.length};
+ const f=[0,1,2,3,4,5].find(x=>!pivots.includes(x));
+ const scale=pivots.reduce((z,j,i)=>z*M[i][j],1n),q=Array(6).fill(0n);q[f]=scale;
+ pivots.forEach((j,i)=>q[j]=-M[i][f]*scale/M[i][j]);
+ if(points.some(([u,v])=>{let x=BigInt(u),y=BigInt(v);return q[0]*x*x+q[1]*x*y+q[2]*y*y+q[3]*x+q[4]*y+q[5]!==0n}))throw Error('residual');
+ const ratio=q.map(x=>Number(x)/Number(scale));
+ return {rank:5,fit:ratio}
+}
+function coord(i,j){
+ const p=cases[scene];return off[j].map((dx,n)=>p.centers[i][n]+dx*p.step)
+}
+function paint(){
+ const p=cases[scene], [k,w,h]=setup($('graph'),'#0c222b');
+ const sy=scene===1?30:scene===3?18:scene===2?10:21,s=Math.min((w-32)/(scene===3?38:63),(h-36)/(2*sy));
+ const xy=([x,y])=>[w/2+s*x,h/2+s*y];
+ const [u,v]=xy([0,0]);
+ path(k,[[12,v],[w-12,v]],'#45656a',1,[2,6]);path(k,[[u,12],[u,h-12]],'#45656a',1,[2,6]);
+ const r=p.step*1.32*s;
+ for(let i=0;i<6;i++){
+    if(scene===3&&i!==pos)continue;
+    const [x,y]=xy(p.centers[i]);
+    k.fillStyle=i===pos?'#6c5327':'#173b42';k.strokeStyle=i===pos?'#ffcf7d':'#5e8784';k.lineWidth=i===pos?2:1;
+    k.fillRect(x-r,y-r,2*r,2*r);k.strokeRect(x-r,y-r,2*r,2*r);
+    if(scene!==3)label(k,(i+1).toString(),x,(y>h/2?y+r+14:y-r-7),i===pos?'#ffdc85':'#a5c7ca','center',12);
+    for(let t=0;t<6;t++)diskDot(k,xy(coord(i,t)),i===pos?2.6:1.75,i===pos?'#ffe5a4':'#7da7a6');
+ }
+ const coeffs=rows.rank===6?evalRows(dots.slice(0,5)).fit:rows.fit;
+ if(coeffs){
+   const [a,b,c,d,e,f]=coeffs;
+   const F=(i,j)=>{const x=(i-u)/s,y=(j-v)/s;return a*x*x+b*x*y+c*y*y+d*x+e*y+f};
+   const step=2;
+   k.beginPath();
+   for(let i=0;i<w;i+=step)for(let j=0;j<h;j+=step){
+       const p=[[i,j],[i+step,j],[i+step,j+step],[i,j+step]],a=p.map(z=>F(...z)),pts=[];
+       for(let k=0;k<4;k++){
+          const l=(k+1)%4;
+          if((a[k]>0)===(a[l]>0))continue;
+          const t=a[k]/(a[k]-a[l]);pts.push([p[k][0]+t*(p[l][0]-p[k][0]),p[k][1]+t*(p[l][1]-p[k][1])])
+       }
+       for(let k0=0;k0+1<pts.length;k0+=2){k.moveTo(...pts[k0]);k.lineTo(...pts[k0+1])}
+   }
+   k.lineWidth=1.9;k.strokeStyle='#6adbba';k.stroke()
+ }
+ for(let i=0;i<dots.length;i++){
+   const a=xy(dots[i]);
+   diskDot(k,a,5.4,rows.rank===6&&i===5?'#ff9579':'#fbf9e7','#0e2229',1.2);
+   if(scene===3&&sel.indexOf(sel[i])===i){
+     const g=sel.map((v,j)=>v===sel[i]&&j<dots.length?j+1:'').filter(Boolean).join(',');
+     label(k,g,a[0],a[1]-10,'#ffdc96','center',12)
+   }
+ }
+ diskDot(k,xy(dots[pos]),9,'#0000','#f8c55d',1.6)
+}
+function show(){
+ const p=cases[scene],include=$('add').checked;
+ if(!include&&pos===5)pos=4;
+ dots=sel.slice(0,include?6:5).map((j,i)=>coord(i,j));rows=evalRows(dots);
+ document.querySelectorAll('[data-idx]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.idx===scene));
+ for(let j=0;j<6;j++){
+    $('s'+j).setAttribute('aria-pressed',j===sel[pos]);
+    $('p'+j).disabled=!include&&j===5;$('p'+j).setAttribute('aria-pressed',pos===j)
+ }
+ $('rank').textContent='Rank '+rows.rank+' / 6 · '+dots.length+' points';
+ $('answer').textContent=rows.rank===6?'No conic fits':rows.rank===5?'One equation fits':'Many equations fit';
+ $('answer').classList.toggle('red',rows.rank===6);
+ $('why').textContent=rows.rank===6?'The only coefficients solving all six equations are zero. Remove any point and a nonzero fit returns.':rows.rank===5?'The points determine one quadratic equation up to scale. Try moving a single reading in its box.':'The observations leave at least two independent coefficient directions. Repeated positions can do this.';
+ $('guide').textContent=rows.rank===6?'The green curve goes through the first five positions. The sixth point misses it.':rows.rank===5?'The green trace shows the equation through your points. Each small dot is a choice.':'Choose a reading, then change its position. Coincident points share a dot.';
+ $('choice').textContent='Position in box '+(pos+1)+' · ('+dots[pos].join(', ')+')';
+ $('total').textContent=p.ranks[6].toLocaleString('en-US')+' choices break the fit';
+ $('countText').textContent=scene===3?'All six boxes coincide. Every ordering of the six distinct positions works. That gives 6! = 720.':'This count uses six marked positions in each box. Find a miss uses the exchange rule from the proof.';
+ paint()
+}
+for(let i=0;i<cases.length;i++){
+ const e=document.createElement('button');e.dataset.idx=i;e.textContent=cases[i].title;
+ e.onclick=()=>{scene=i;pos=5;sel.fill(0);$('add').checked=true;show()};$('presets').append(e)
+}
+for(let j=0;j<6;j++){
+ const b=document.createElement('button');b.id='p'+j;b.textContent=j+1;b.setAttribute('aria-label','Select box '+(j+1));b.onclick=()=>{pos=j;show()};$('boxes').append(b)
+}
+const labels=['Center','Right','Left','Down','Up','Diagonal'];
+for(let i of [4,2,0,1,3,5]){
+ const b=document.createElement('button');b.id='s'+i;b.textContent=labels[i];
+ b.style.gridRow=String(off[i][1]+2);b.style.gridColumn=String(off[i][0]+2);
+ b.onclick=()=>{sel[pos]=i;show()};$('controls').append(b)
+}
+$('add').onchange=()=>{if($('add').checked)pos=5;show()};
+$('fail').onclick=()=>{sel=cases[scene].exchange.slice();pos=5;$('add').checked=true;show()};
+$('reset').onclick=()=>{sel.fill(0);show()};window.addEventListener('resize',paint);show();
+</script></body></html>

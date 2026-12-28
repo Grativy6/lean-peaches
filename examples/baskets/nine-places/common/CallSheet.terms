@@ -1,0 +1,169 @@
+@@ BackC
+fun c d => minus (times three c) (successor (times two d))
+@@ BackD
+fun c d => minus (successor (times three d)) (times four c)
+@@ NextRoot
+fun e => make (FirstNext (left e) (right e)) (OtherNext (left e) (right e))
+@@ AtRoot
+walk (make six eight) NextRoot
+@@ RootC
+fun i => left (AtRoot i)
+@@ RootD
+fun i => right (AtRoot i)
+@@ Period
+fun i => times two (times (RootC i) (RootC i))
+@@ Peak
+fun i n => times n (Period i)
+@@ NextHigh
+fun i n => minus (Peak i n) (times n two)
+@@ Report
+fun i n => make (Peak i n) (NextHigh i n)
+@@ Length
+fun b i => ratio b (Period i)
+@@ Closed
+fun b k => ltN b (Period k)
+@@ Legal
+fun b i n => both (ltN zero n) (leN n (Length b i))
+@@ FlatList
+fun b i => ramp (Report i) (Length b i)
+@@ Book
+fun b => groups (FlatList b)
+@@ Callback
+fun b h j => both (leN h b) (Tie h j)
+@@ Count
+fun b => adding (Length b)
+@@ Lower
+fun e => ratio (Delta (left e) (right e)) two
+@@ Baseline
+fun b => adding (fun i => triangle (Length b i))
+@@ Given
+fun b k => selectFees Lower (Book b k)
+@@ Charged
+fun e => Feasible (left e) (right e)
+@@ Invoice
+fun b k => sumPossible Charged (Book b k)
+@@ Interval
+fun w t => both (leN w t) (leN t (times two w))
+@@ Width
+fun b k l => fitsIn (Invoice b k) (power l)
+@@ Replies
+fun b k => history (Count b k)
+@@ Bill
+fun b k s => assess (Given b k) s
+@@ Ways
+fun b k x => whereTrue (Replies b k) (fun r => sameN (Bill b k r) x)
+@@ Multiplicity
+fun b k x => number (Ways b k x)
+@@ LineUp
+fun a d z => unite a (push d z)
+@@ WholeFile
+fun b k l => CanLabel (number (Replies b k)) (power l)
+@@ DownLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d) (both (ltN (BackC c d) c)
+  (both (eqN c (FirstNext (BackC c d) (BackD c d)))
+   (both (eqN d (OtherNext (BackC c d) (BackD c d)))
+     (either (both (eqN (BackC c d) one) (eqN (BackD c d) one))
+         (Overlap (BackC c d) (BackD c d))))))))
+@@ SeedsLaw
+allN (fun i =>
+  Overlap (RootC i) (RootD i))
+@@ AllSeedsLaw
+allN (fun c => allN (fun d =>
+  iffP (Overlap c d) (someN (fun i => entryEq (AtRoot i) (make c d)))))
+@@ RiseLaw
+allN (fun i => allN (fun j =>
+  implies (ltN i j) (ltN (Period i) (Period j))))
+@@ StartLaw
+allN (fun i =>
+  ltN i (Period i))
+@@ StopLaw
+allN (fun b =>
+  someN (fun k => Closed b k))
+@@ EntryLaw
+allN (fun i => allN (fun n =>
+  implies (ltN zero n) (both (Tie (Peak i n) (NextHigh i n)) (eqN (Lower (Report i n)) n))))
+@@ AllSlotsLaw
+allN (fun h => allN (fun j =>
+  iffP (Tie h j) (someN (fun i => someN (fun n => both (ltN zero n) (entryEq (Report i n) (make h j)))))))
+@@ IndexLaw
+allN (fun i => allN (fun j => allN (fun n => allN (fun m =>
+  implies (ltN zero n) (implies (ltN zero m) (implies (entryEq (Report i n) (Report j m)) (both (eqN i j) (eqN n m))))))))
+@@ PositionLaw
+allN (fun b => allN (fun i => allN (fun n =>
+  iffP (Legal b i n) (both (ltN zero n) (leN (Peak i n) b)))))
+@@ BracketLaw
+allN (fun b => allN (fun i => allN (fun k =>
+  iffP (eqN (Length b i) k)
+   (both (leN (Peak i k) b) (ltN b (Peak i (successor k)))))))
+@@ EnumerateLaw
+allN (fun b => allN (fun k => bothEntries (fun e =>
+  iffP (seat e (Book b k))
+ (someN (fun i => someN (fun n => both (ltN i k)
+    (both (Legal b i n) (entryEq e (Report i n)))))))))
+@@ OnceLaw
+allN (fun b => allN (fun k =>
+  different (Book b k)))
+@@ EverythingLaw
+allN (fun b => allN (fun k => allN (fun h => allN (fun j =>
+  implies (Closed b k) (iffP (seat (make h j) (Book b k)) (Callback b h j))))))
+@@ RosterLaw
+allN (fun b => allN (fun k =>
+  eqN (cards (Book b k)) (Count b k)))
+@@ CutLaw
+allN (fun b => allN (fun k =>
+  iffP (Closed b k) (allN (fun h => allN (fun j => implies (Callback b h j) (seat (make h j) (Book b k)))))))
+@@ ChargeLaw
+allN (fun b => allN (fun k => bothEntries (fun e => allN (fun x =>
+  implies (seat e (Book b k)) (iffP (Charged e x) (either (eqN x (Lower e)) (eqN x (times two (Lower e)))))))))
+@@ ReduceLaw
+allN (fun b => allN (fun k => allN (fun x =>
+  iffP (Invoice b k x) (chooseFee (Given b k) x))))
+@@ TriangleLaw
+allN (fun n =>
+  eqN (times two (triangle n)) (times n (successor n)))
+@@ SumLaw
+allN (fun b => allN (fun k =>
+  eqN (mass (Given b k)) (Baseline b k)))
+@@ DenseLaw
+allN (fun b => allN (fun k =>
+  dense (Given b k)))
+@@ DenseRangeLaw
+allRows (fun r => allN (fun t =>
+  implies (dense r) (iffP (chooseFee r t) (Interval (mass r) t))))
+@@ JointLaw
+allN (fun b => allN (fun k => allN (fun x =>
+  iffP (Invoice b k x) (Interval (Baseline b k) x))))
+@@ JointBitsLaw
+allN (fun b => allN (fun k => allN (fun l =>
+  iffP (Width b k l) (leN (successor (Baseline b k)) (power l)))))
+@@ ShapesLaw
+allN (fun n => allRows (fun r =>
+  iffP (inRoll r (history n)) (both (eqN (total r) n) (binary r))))
+@@ ListLaw
+allN (fun n =>
+  both (noRepeat (history n)) (eqN (number (history n)) (power n)))
+@@ HistoryLaw
+allN (fun b => allN (fun k =>
+  both (noRepeat (Replies b k)) (eqN (number (Replies b k)) (power (Count b k)))))
+@@ IndividualBitsLaw
+allN (fun b => allN (fun k => allN (fun l =>
+  iffP (WholeFile b k l) (leN (Count b k) l))))
+@@ StatementsLaw
+allN (fun b => allN (fun k => allRows (fun r => allN (fun x =>
+  iffP (inRoll r (Ways b k x))
+    (both (inRoll r (Replies b k)) (eqN (Bill b k r) x))))))
+@@ CoverageLaw
+allN (fun b => allN (fun k => allN (fun x =>
+  iffP (Invoice b k x) (someRow (fun r => inRoll r (Ways b k x))))))
+@@ DifferenceLaw
+allN (fun b => allN (fun k => allRows (fun a => allN (fun w => allRows (fun z => allRows (fun s => allRows (fun u =>
+  implies (eqR (Given b k) (LineUp a w z))
+    (implies (inRoll s (history (total a))) (implies (inRoll u (history (total z)))
+       (both (inRoll (LineUp s zero u) (Replies b k))
+         (both (inRoll (LineUp s one u) (Replies b k))
+           (both (ltN zero w)
+             (eqN (Bill b k (LineUp s one u)) (addN w (Bill b k (LineUp s zero u))))))))))))))))
+@@ FortyTwoLaw
+both (Closed capExample one) (both (eqN (Count capExample one) (addN six one))
+   (eqN (Multiplicity capExample one midBill) eight))

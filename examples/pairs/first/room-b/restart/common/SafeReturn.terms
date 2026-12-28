@@ -1,0 +1,22 @@
+@@ Stable : ∀ X A R : Type, (X → A → X) → (X → R) → Prop
+fun X A R step read => allAt X (fun x => allAt X (fun y =>
+  implies (same R (read x) (read y)) (allAt A (fun a =>
+    same R (read (step x a)) (read (step y a))))))
+@@ Sound : ∀ X R : Type, (X → R) → (R → X) → Prop
+fun X R read g => allAt X (fun x => same R (read (g (read x))) (read x))
+@@ Single : ∀ X A R : Type, (X → A → X) → (X → R) → (R → X) → Prop
+fun X A R step read g => allAt X (fun x => allAt A (fun a =>
+  same R (read (step (g (read x)) a)) (read (step x a))))
+@@ Safe : ∀ X A R : Type, (X → A → X) → (X → R) → (R → X) → Prop
+fun X A R step read g => allAt X (fun x => allAt (Plan A) (fun s =>
+  same R (read (reload X A R step read g x s)) (read (run X A step x (plain A s)))))
+@@ FutureLaw : Prop
+allSteps (fun X A R step read => iffP (Stable X A R step read)
+  (allAt X (fun x => allAt X (fun y => implies (same R (read x) (read y))
+   (allAt (Actions A) (fun xs => same R (read (run X A step x xs)) (read (run X A step y xs))))))))
+@@ RestartLaw : Prop
+allSteps (fun X A R step read => allRestores X R (fun g => implies (Sound X R read g)
+  (iffP (Safe X A R step read g) (Stable X A R step read))))
+@@ SingleLaw : Prop
+allSteps (fun X A R step read => allRestores X R (fun g =>
+  iffP (Safe X A R step read g) (Single X A R step read g)))

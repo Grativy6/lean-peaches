@@ -1,0 +1,109 @@
+[Lean]
+import EarnedShelf
+import WhoGoesFirst
+
+namespace OneBlank
+open EarnedShelf.Gremlin WhoGoesFirst.Layers
+
+def allN (p : Nat → Prop) := ∀ n, p n
+def allType (p : Type → Prop) := ∀ A, p A
+def allLists (A : Type) (p : List A → Prop) := ∀ r, p r
+def allFlag (A : Type) (p : Profile A → Prop) := ∀ f, p f
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def deny (p : Prop) := ¬p
+def leN (a b : Nat) := a ≤ b
+def eqN (a b : Nat) := a=b
+def fee (n : Nat) := (n-6+8)/9
+def possibleNo (n k : Nat) :=
+  ∃ a seen, (∀ i ∈ seen, 1 ≤ i ∧ i ≤ n) ∧ seen.length ≤ k ∧ NoCert n a seen
+
+def distinct (A : Type) (r : List A) := r.Nodup
+def containsCore (A : Type) := @Keeps A
+noncomputable def gain (A : Type) := @added A
+def attainable (A : Type) (r : List A) (k c : Profile A) (n : Nat) :=
+  ∃ a, Keeps r k a ∧ Keeps r a c ∧ added r a c = n
+
+def allText (p : Text → Prop) := ∀ a, p a
+def allChar (p : Char → Prop) := ∀ c, p c
+def solo (a : Text) (i : Nat) := NoCert 15 a [i]
+def mismatch (x : Char) := ∀ d, d < 9 → norm x ≠ pattern d
+def blank (c : Char) := norm c = ' '
+def page (c : Char) (i : Nat) := if i = 8 then c else if i < 8 then pattern i else pattern (i-8)
+def hit (c : Char) := Occurs 15 (page c)
+def independent (n : Nat) := attainable Bool [false,true] (fun _ => false) (fun _ => true) n
+def joined (n : Nat) :=
+  ∃ c : Char, ∃ a : Bool → Bool,
+    (∀ i, a i = true ↔ hit c (if i then 8 else 0)) ∧
+    added [false,true] a (fun _ => true) = n
+def space := ' '
+def underscore := '_'
+def letter := 'x'
+def punctuation := '!'
+[Rocq]
+From Stdlib Require Import Arith PeanoNat List Bool Lia NArith ClassicalDescription.
+Import ListNotations.
+Open Scope nat_scope.
+
+Definition allN (p : nat -> Prop) := forall n, p n.
+Definition allType (p : Type -> Prop) := forall A, p A.
+Definition allLists (A : Type) (p : list A -> Prop) := forall r, p r.
+Definition allFlag (A : Type) (p : (A->bool) -> Prop) := forall f, p f.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition deny (p : Prop) := ~p.
+Definition leN (a b : nat) := a<=b.
+Definition eqN (a b : nat) := a=b.
+Definition fee (n : nat) := (n-6+8)/9.
+
+(* Unicode scalar values. The word test uses only ASCII ranges. *)
+Definition Code := {c:N | (c<55296 \/ 57343<c /\ c<=1114111)%N}.
+Definition asciiCode (n:N) : Code.
+Proof.
+  destruct (N.ltb n 128) eqn:h.
+  - exists n. left. apply N.ltb_lt in h. lia.
+  - exists 32%N. left. exact eq_refl.
+Defined.
+Definition space := asciiCode 32.
+Definition underscore := asciiCode 95.
+Definition letter := asciiCode 120.
+Definition punctuation := asciiCode 33.
+Definition norm (c:Code) : N :=
+  let i:=proj1_sig c in
+  if ((48<=?i) && (i<=?57) || (65<=?i) && (i<=?90) ||
+      (97<=?i) && (i<=?122) || (i=?95))%N then i else 32%N.
+Definition blank c := norm c=32%N.
+Definition pattern i := nth i [32%N;103%N;114%N;101%N;109%N;108%N;105%N;110%N;32%N] 32%N.
+Definition Text := nat -> Code.
+Definition cell n (a:Text) i := if (1<=?i) && (i<=?n) then norm (a i) else 32%N.
+Definition occurs n (a:Text) s := s<n-6 /\ forall d, d<9 -> cell n a (s+d)=pattern d.
+Definition noCert n (a:Text) seen :=
+  forall b:Text, (forall i, In i seen -> b i=a i) -> ~exists s, occurs n b s.
+Definition possibleNo n k := exists a seen, (forall i, In i seen -> 1<=i /\ i<=n) /\
+  length seen<=k /\ noCert n a seen.
+
+Definition distinct (A:Type) (r:list A) := NoDup r.
+Definition containsCore (A:Type) (r:list A) (a b:A->bool) :=
+  forall i, In i r -> a i=true -> b i=true.
+Fixpoint gain (A:Type) (r:list A) (a b:A->bool) : nat :=
+  match r with
+  | [] => 0
+  | i::t => (if negb (a i) && b i then 1 else 0) + gain A t a b
+  end.
+Definition attainable (A:Type) (r:list A) (k c:A->bool) n :=
+  exists a, containsCore A r k a /\ containsCore A r a c /\ gain A r a c=n.
+Definition allText (p:Text->Prop) := forall a, p a.
+Definition allChar (p:Code->Prop) := forall c, p c.
+Definition solo a i := noCert 15 a [i].
+Definition mismatch (c:Code) := forall d, d<9 -> norm c <> pattern d.
+Definition page (c:Code) i :=
+  if Nat.eqb i 8 then c else asciiCode (pattern (if i <? 8 then i else i-8)).
+Definition hit c := occurs 15 (page c).
+Definition independent n := attainable bool [false;true] (fun _ => false) (fun _ => true) n.
+Definition joined n :=
+  exists (c:Code) (a:bool -> bool), (forall i, a i =true <-> hit c (if i then 8 else 0)) /\
+    gain bool [false;true] a (fun _ => true) = n.

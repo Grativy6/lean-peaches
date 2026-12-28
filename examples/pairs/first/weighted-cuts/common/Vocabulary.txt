@@ -1,0 +1,69 @@
+[Lean]
+import Whole16
+namespace Winners
+open Window.Cuts
+abbrev Questions := Sheet
+abbrev Fees := Tariff
+def allN (f : Nat → Prop) := ∀ n,f n
+def allF (f : Fees → Prop) := ∀ p,f p
+def allQ (f : Questions → Prop) := ∀ xs,f xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def lengthQ (xs : Questions) := xs.length
+def scheduled (xs : Questions) := xs∈pool
+def numberQ := pool.length
+def fee := bill
+def filled := decodes
+def short := small
+def order := lowerBound
+def pureBound := pureFloor
+def ranked := possible
+def represented := sameKey
+def totalWin := whole
+[Rocq]
+From Stdlib Require Import Arith List.
+Require Covers16 CutBounds Delivery16 Pieces16 Good16 All16 Once16 Roster16
+    Rates16 Cheap16 Ties16 AtMost16 Eight16 Lone16 Winning16 Joint16 Whole16.
+Definition Questions := list nat.
+Definition Fees := nat->nat.
+Definition allN (f:nat->Prop) := forall n,f n.
+Definition allF (f:Fees->Prop) := forall p,f p.
+Definition allQ (f:Questions->Prop) := forall xs,f xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition lengthQ (xs:Questions) := length xs.
+Definition scheduled xs := In xs Rates16.pure.
+Definition numberQ := length Rates16.pure.
+Definition fee := Covers16.bill.
+Definition filled := Delivery16.decodes.
+Definition wins := Covers16.wins.
+Definition short := Rates16.small.
+Definition listed := Pieces16.listed.
+Definition exactCount := Once16.exactCount.
+Definition order := Rates16.lowerBound.
+Definition pureBound := Rates16.pureFloor.
+Definition regular := Pieces16.regular.
+Definition pieces := Pieces16.pieces.
+Definition paid := Cheap16.paid.
+Definition distinct := Rates16.distinct.
+Definition winner := Rates16.winner.
+Definition atMost := AtMost16.atMost.
+Definition rate := Eight16.rate.
+Definition offered := Eight16.offered.
+Definition ranked := Lone16.possible.
+Definition represented := Lone16.sameKey.
+Definition compatible := Joint16.compatible.
+Definition raised := Whole16.raised.
+Definition totalWin := Whole16.whole.
+Definition survives := Whole16.survives.
+Definition target := Whole16.target.

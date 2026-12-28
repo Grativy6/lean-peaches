@@ -1,0 +1,24 @@
+@@ CountLaw
+inventory
+@@ BracketLaw
+allR (fun r => implies (tick r) (boundedCut r))
+@@ PeakLaw
+allR (fun r => implies (tick r) (allR (fun a => implies (valid a)
+  (both (iffP (lower60 r a) (ltR a (limit r)))
+    (both (iffP (tied r a) (eqR a (limit r)))
+          (iffP (lower150 r a) (ltR (limit r) a)))))))
+@@ BitLaw
+allR (fun r => implies (tick r) (allSend (fun send =>
+  iffP (works r send) (allR (fun a => implies (strict r a)
+    (iffP (eqB (send a) (send ref)) (ltR a (limit r))))))))
+@@ HeavyLaw
+allR (fun r => implies (tick r) (deny (works r heavy)))
+@@ TieLaw
+allR (fun r => implies (tick r) (three r))
+@@ GuardLaw
+allR (fun r => implies (tick r) (allR (fun u => allR (fun eps =>
+  implies (ltR zero u) (implies (leR u one) (implies (leR zero eps)
+    (iffP (meter r (guard r u) eps) (ltR eps u))))))))
+@@ NoiseLaw
+allR (fun r => implies (tick r) (allR (fun eps => implies (leR zero eps)
+  (iffP (meter r (strict r) eps) (eqR eps zero)))))

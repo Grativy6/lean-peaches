@@ -1,0 +1,141 @@
+[Lean]
+import TwoMore
+
+/-! The ledger number. Every schedule has a trailing zero for its last vertex. -/
+namespace LedgerNumber
+open RunNames LineItems
+
+abbrev Row := List Nat
+abbrev Book := List Row
+def allRows (p : Row → Prop) := ∀ r, p r
+def mem (e : Row) (v : Book) := e ∈ v
+def distinct (v : Book) := v.Nodup
+def size (v : Book) := v.length
+def width (r : Row) := r.length
+def front (r : Row) := r.headD 0
+def atBin (r : Row) (i : Nat) := r[i]?.getD 0
+def mass (r : Row) := r.sum
+def fill (n : Nat) := List.replicate n 1
+def lessHead (x : Nat) : Row → Row
+  | [] => []
+  | a::r => (a-x)::r
+def up : Row → Row
+  | [] => []
+  | e::t => (e+1)::t
+
+def valid : Row → Row → Prop
+  | [],[] => True
+  | a::r,x::t => x≤a ∧ x≤front r ∧ valid (lessHead x r) t
+  | _,_ => False
+
+def block : Row → Prop
+  | [] => True
+  | a::r => block r ∧ (a=0 ∨ (a=1 ∧ (mass r=0 ∨ front r=1)))
+
+def enabled (a : Nat) (r : Row) (q : Nat) :=
+  decide (0<a ∧ 0<front r ∧ q≠1)
+
+def leaf (q : Nat) : Book := if q≤1 then [[]] else []
+
+def book : Nat → Row → Nat → Book
+  | 0,_,q => leaf q
+  | _+1,[],q => leaf q
+  | h+1,a::r,q =>
+    (book h r q).map (List.cons 0) ++
+     (if enabled a r q then (book h ((a-1)::lessHead 1 r) (q-1)).map up else [])
+
+def binom : Nat → Nat → Nat
+  | 0,0 => 1
+  | 0,_+1 => 0
+  | _+1,0 => 1
+  | m+1,j+1 => binom m (j+1) + binom m j
+
+def fib : Nat → Nat
+  | 0 => 1
+  | 1 => 1
+  | m+2 => fib (m+1) + fib m
+
+def bound (m : Nat) : Nat → Nat
+  | 0 => fib m
+  | j+1 => binom (m-j) j
+
+def chart (r : Row) (i : Nat) := atBin r i
+def shifts (e : Row) : View
+  | 0 => 0
+  | i+1 => atBin e i
+def stock (n : Nat) (a b : View) := (List.range n).map (TwoMore.Room n a b)
+def eqRow (e d : Row) := e=d
+def extract (n : Nat) (z : View) := (List.range n).map (fun i => z (i+1))
+def page (v : Book) (i : Nat) := v[i]?.getD []
+def someRows (p : Row → Prop) := ∃ r, p r
+def carry (c : Nat) (e : Row) : View
+  | 0 => c
+  | i+1 => atBin e i
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List.
+Import ListNotations.
+Require Import RunNames LineItems.
+Require TwoMore.
+
+Definition Row := list nat.
+Definition Book := list Row.
+Definition allRows (p : Row -> Prop) := forall r,p r.
+Definition mem (e : Row) (v : Book) := In e v.
+Definition distinct (v : Book) := NoDup v.
+Definition size (v : Book) := length v.
+Definition width (r : Row) := length r.
+Definition front (r : Row) := hd 0 r.
+Definition atBin (r : Row) (i : nat) := nth i r 0.
+Definition mass (r : Row) := list_sum r.
+Definition fill (n : nat) := repeat 1 n.
+Definition lessHead (x : nat) (r : Row) : Row :=
+  match r with [] => [] | a::s => (a-x)::s end.
+Definition up (r : Row) : Row :=
+  match r with [] => [] | e::t => S e::t end.
+
+Fixpoint valid (l e : Row) {struct e} : Prop :=
+  match l,e with
+  | [],[] => True
+  | a::r,x::t => x<=a /\ x<=front r /\ valid (lessHead x r) t
+  | _,_ => False end.
+
+Fixpoint block (l : Row) : Prop :=
+  match l with
+  | [] => True
+  | a::r => block r /\ (a=0 \/ (a=1 /\ (mass r=0 \/ front r=1))) end.
+
+Definition enabled a r q :=
+  ((0 <? a) && (0 <? front r) && negb (q =? 1))%bool.
+
+Definition leaf (q : nat) : Book := if q<=?1 then [[]] else [].
+
+Fixpoint book (fuel : nat) (l : Row) (q : nat) : Book :=
+  match fuel,l with
+  | 0,_ => leaf q
+  | S _,[] => leaf q
+  | S h,a::r =>
+    map (cons 0) (book h r q) ++
+    (if enabled a r q then map up (book h ((a-1)::lessHead 1 r) (q-1)) else [])
+  end.
+
+Fixpoint binom (m j : nat) {struct m} : nat :=
+  match m,j with
+  | 0,0 => 1 | 0,S _ => 0 | S _,0 => 1
+  | S n,S k => binom n (S k) + binom n k end.
+
+Fixpoint fib (m : nat) : nat :=
+  match m with
+  | 0 => 1 | S n => match n with 0 => 1 | S k => fib n + fib k end end.
+
+Definition bound (m q : nat) :=
+  match q with 0 => fib m | S j => binom (m-j) j end.
+
+Definition chart (r : Row) (i : nat) := atBin r i.
+Definition shifts (e : Row) (j : nat) :=
+  match j with 0 => 0 | S i => atBin e i end.
+Definition stock (n : nat) (a b : View) := map (TwoMore.Room n a b) (seq 0 n).
+Definition eqRow (e d : Row) := e=d.
+Definition extract (n : nat) (z : View) := map (fun i => z (S i)) (seq 0 n).
+Definition page (v : Book) (i : nat) := nth i v [].
+Definition someRows (p : Row -> Prop) := exists r,p r.
+Definition carry (c : nat) (e : Row) (i : nat) := match i with 0 => c | S j => atBin e j end.

@@ -1,0 +1,113 @@
+[Lean]
+import OneEdge.Fixed
+import PrivatePair
+namespace ReaderChoice
+open Window.Readers
+noncomputable section
+structure Game where
+  W : Type
+  O : Type
+  D : Type
+  T : OneEdge.Task W O D
+structure Labels where
+  V : Type
+  fin : Fintype V
+  eqV : DecidableEq V
+instance (L : Labels) : Fintype L.V := L.fin
+instance (L : Labels) : DecidableEq L.V := L.eqV
+def graph (L : Labels) (R : Nat) : Game :=
+  ⟨OneEdge.World L.V,L.V,OneEdge.Reading L.V,OneEdge.problem L.V R⟩
+def leaf (L : Labels) : OneEdge.World L.V → Bool := OneEdge.leafBit
+def degree (L : Labels) : Decoder L.V (OneEdge.Reading L.V) := OneEdge.byDegree
+def flexible (L : Labels) (x : OneEdge.World L.V) := OneEdge.Flexible x
+def allL (p : Labels → Prop) := ∀ l,p l
+def allG (p : Game → Prop) := ∀ u,p u
+def allN (p : Nat → Prop) := ∀ n,p n
+def allB (p : Bool → Prop) := ∀ b,p b
+def allW (u : Game) (p : u.W → Prop) := ∀ x,p x
+def allC (u : Game) (p : (u.W → Bool) → Prop) := ∀ b,p b
+def allD (u : Game) (p : Decoder u.O u.D → Prop) := ∀ d,p d
+def allS (u : Game) (p : Bank u.W → Prop) := ∀ s,p s
+def allK (u : Game) (p : ((u.W → Bool) → Nat) → Prop) := ∀ k,p k
+def allP (u : Game) (p : (u.W → Nat) → Prop) := ∀ f,p f
+def allR (u : Game) (p : (Nat → u.W) → Prop) := ∀ f,p f
+def allM (u : Game) (p : (Nat → Nat → u.W) → Prop) := ∀ f,p f
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def deny (p : Prop) := ¬p
+def eqB (a b : Bool) := a=b
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def diff (x y : Nat) := x≠y
+def powTwo (n : Nat) := 2^n
+def good (u : Game) (b : u.W → Bool) := u.T.Sufficient b
+def apart (u : Game) (b : u.W → Bool) := u.T.Proper b
+def used (u : Game) := active u.T
+def masks (u : Game) := changes u.T
+def reads (u : Game) := serves u.T
+def valid (u : Game) := sound u.T
+def share (u : Game) := common u.T
+def agree (u : Game) := agrees u.T
+def table (u : Game) := generous u.T
+def route (u : Game) := routed u.T
+def enough (u : Game) := selects u.T
+def seats (u : Game) := Seats u.T
+def groups (u : Game) := blocks u.T
+def upfront (u : Game) := advance u.T
+def hint (u : Game) := keyed u.T
+def later (u : Game) := after u.T
+def shown := Window.PrivatePair.shown
+def hidden := Window.PrivatePair.hidden
+def covers := Window.PrivatePair.covers
+def five := Window.PrivatePair.five
+[Rocq]
+From Stdlib Require Import Arith Bool.
+Require Readers Neighbour Price PrivatePair.
+Definition graph := Neighbour.problem.
+Definition leaf := Neighbour.leaf.
+Definition degree := Neighbour.degree.
+Definition flexible := Neighbour.flexible.
+Definition allL (p:Neighbour.Labels->Prop) := forall l,p l.
+Definition allG (p:Readers.Game->Prop) := forall u,p u.
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition allB (p:bool->Prop) := forall b,p b.
+Definition allW u (p:Readers.world u->Prop) := forall x,p x.
+Definition allC u (p:Readers.code u->Prop) := forall b,p b.
+Definition allD u (p:Readers.decoder u->Prop) := forall d,p d.
+Definition allS u (p:Readers.bank u->Prop) := forall s,p s.
+Definition allK u (p:(Readers.code u->nat)->Prop) := forall k,p k.
+Definition allP u (p:(Readers.world u->nat)->Prop) := forall f,p f.
+Definition allR u (p:(nat->Readers.world u)->Prop) := forall f,p f.
+Definition allM u (p:(nat->nat->Readers.world u)->Prop) := forall f,p f.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p<->q.
+Definition deny (p:Prop) := ~p.
+Definition eqB (a b:bool) := a=b.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition diff (x y:nat) := x<>y.
+Definition powTwo (n:nat) := 2^n.
+Definition good := Readers.sufficient.
+Definition apart := Readers.proper.
+Definition used := Readers.active.
+Definition masks := Readers.changes.
+Definition reads := Readers.serves.
+Definition valid := Readers.sound.
+Definition share := Readers.common.
+Definition agree := Readers.agrees.
+Definition table := Readers.generous.
+Definition route := Readers.routed.
+Definition enough := Readers.selects.
+Definition seats := Price.seats.
+Definition groups := Price.blocks.
+Definition upfront := Price.advance.
+Definition hint := Price.keyed.
+Definition later := Price.later.
+Definition shown := PrivatePair.shown.
+Definition hidden := PrivatePair.hidden.
+Definition covers := PrivatePair.covers.
+Definition five := PrivatePair.five.

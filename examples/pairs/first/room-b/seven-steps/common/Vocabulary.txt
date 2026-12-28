@@ -1,0 +1,45 @@
+[Lean]
+import EEEOEEE
+
+namespace HiddenClock
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def allB (f : Bool → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def yesB := true
+def noB := false
+def ran (p : Bool) (n z : Nat) := EEEOEEE.follow p n EEEOEEE.word = some z
+def decoded (p : Bool) (n z : Nat) := EEEOEEE.recover z = some (p,n)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allB (f : bool -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition yesB := true.
+Definition noB := false.
+Definition evenStep (x y : nat) := x = 2*y.
+Definition oddStep (p : bool) (x y : nat) :=
+  x mod 2 = 1 /\ 3*x+1 = if p then 2*y else y.
+Definition ran (p : bool) (n z : nat) :=
+  exists a b c d e f, evenStep n a /\ evenStep a b /\ evenStep b c /\
+    oddStep p c d /\ evenStep d e /\ evenStep e f /\ evenStep f z.
+Definition decoded (p : bool) (n z : nat) :=
+  (z mod 3 = 2 /\ p = false /\ n = 64*(z/3)+40) \/
+  (z mod 3 = 1 /\ p = true /\ n = 128*(z/3)+40).

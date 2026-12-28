@@ -75,3 +75,25 @@ Within each family the lowest central depth comes first.
 [Checking a price sheet](families/35.md) · Does a single quote cover the items that matter?
 
 [Order of review](families/36.md) · Which order of review could explain the surviving list?
+
+[Repairing a record](families/37.md) · Which files can you repair without changing a protected entry?
+
+[Anonymous reports](families/38.md) · What can you reconstruct after taking the names away?
+
+[Hidden layouts](families/39.md) · Can we recognize a rule after the addresses are lost?
+
+[The callback](families/40.md) · How much do the answers, questions and prices reveal?
+
+[The sunflower seam](families/41.md) · How far can a gap pattern survive a rival explanation?
+
+[Reading a moving curve](families/42.md) · How accurately must we measure a bend to identify its shape?
+
+[The sunflower clock](families/43.md) · What does the time of a change tell us?
+
+[Sunflower observers](families/44.md) · When can a group recover what none of its members can?
+
+[The golden dial](families/45.md) · When do two golden turns print the same reading?
+
+[Sixfold shells](families/46.md) · What can a point on a triangular lattice disclose?
+
+[Sunflowers and shells](families/47.md) · Which differences disappear when the radius is hidden?

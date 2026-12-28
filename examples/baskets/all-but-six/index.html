@@ -1,0 +1,379 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All but six · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#source textarea{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#slot:empty{display:none}#request,#slot{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+
+#bar{margin-bottom:15px}#bar button{flex:none;padding:8px 15px;min-height:37px}#bar .group{flex-wrap:wrap}
+
+
+#source input{max-width:100%;font-size:14px}
+#source textarea{margin:9px 0;font-size:14px;tab-size:9}#bar .group button{flex:none}
+
+
+#app div,#app p,#app button,#app span{overflow-wrap:anywhere;min-width:0}
+#app button{max-width:100%}.panel,.board{gap:16px;justify-content:center}.panel{padding:25px 30px}
+
+
+.paper{display:none}#kinds{max-width:65px!important;padding:10px;border:1px solid #cabf9c;border-radius:6px}
+.rail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}
+#record{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:9px;align-items:stretch}
+#record div{background:#f1eddc;border:1px solid #d6ceaf;border-radius:7px;display:flex;flex-flow:column;align-items:center;text-align:center;padding:11px 6px;justify-content:space-between;gap:6px}
+#record b{font:30px/1.1 var(--serif)}#record span{font-size:13px;overflow-wrap:anywhere}
+#record .bad{background:#fee8db;border-color:#daab91;color:#8b3715}
+#record .real{background:#daefe1;border-color:#89bca3;color:#175842}
+#policy{border-radius:9px;background:#f1ecdf;border:1px solid var(--line);padding:4px}
+#policy button{border:none;background:transparent}#policy button[aria-pressed=true]{background:var(--pine)}
+#values,#policyNote,#rule{font-size:15px}#policyNote{color:var(--muted)}
+.break{border-top:1px solid var(--line)}
+#triggers{margin:0;gap:10px}#triggers button{min-width:86px;display:flex;align-items:center;justify-content:center;gap:10px}
+#triggers button.ok{color:#174d39;border-color:#98bf9d;background:#e7f1df}
+#triggers button.bad{background:#fae4d8;color:#86331e;border-color:#dcb8a6}
+#triggers b{font:24px/1.05 var(--serif)}
+.score{display:flex;align-items:center;gap:16px;margin:-3px 0 0}
+.score b{font:66px/.99 var(--serif);letter-spacing:-.06em;color:#ffe29f;white-space:nowrap;flex-shrink:0}
+.score span{font:26px/1.15 var(--serif)}
+#lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#lamps button{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#204555;border:1px solid #49707b;color:#fcf6e5;padding:11px 14px;min-height:62px;border-radius:9px}
+#lamps button span{font:600 20px/1.1 Consolas,monospace}
+#lamps i,.legend i{display:inline-block;flex:none;border-radius:50%;height:12px;width:12px;border:1px solid #77bfa8;background:#a0edc9;box-shadow:0 0 10px #70efbc51}
+#lamps .gap{background:#132f3c;color:#ffdfcc;border-style:dashed;border-color:#c98867}
+#lamps .gap i,.legend span:nth-child(2) i{background:transparent;border:2px solid #ffbb91;box-shadow:none}
+#lamps .never{background:#0b2230;color:#b8c7cc;border:1px solid #6c858f}
+#lamps .never i,.legend span:nth-child(3) i{background:linear-gradient(135deg,transparent 40%,#9caeb4 40%,#9caeb4 60%,transparent 60%);border-color:#9caeb4;box-shadow:none}
+#lamps button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px;background:#305966;color:#ffe294}
+#lamps button:focus-visible{box-shadow:inset 0 0 0 2px white}
+#lamps button:hover{background:#345f68}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 21px;color:#e1ece6;font-size:14px}
+.legend span{display:flex;align-items:center;gap:7px}
+.board{padding:23px 26px}.panel,.board{gap:15px}
+#case,#counter{background:#fffdf8;border:1px solid var(--line);border-radius:16px;margin:19px 0}
+#case h2{font-size:29px}
+#pick{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:5px}
+#checklist{padding:16px 20px;background:#f2eee2;border-radius:12px}
+#reasons{margin-top:6px}#reasons div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid #d1ccb9;align-items:center}
+#reasons b{background:#d7e9db;color:#17583b;border-radius:6px;text-align:center}
+#reasons div.hit b{color:#843522;background:#f3ceb9}#reasons div.hit span{color:#823520;font-weight:600}
+#reasons strong{font-size:14px;font-weight:600}
+#confirm{margin-top:10px;font-size:15px}
+#lockView button{padding:7px 9px;min-height:44px;display:grid;gap:3px;flex:1}
+#lockView span{font-weight:400;font-size:12px}
+.budgets{display:flex;flex-wrap:wrap;gap:13px;margin-top:6px;font-size:14px;font-weight:600}
+.budgets select{margin-left:7px;min-width:57px;background:white;font-size:16px}
+#probeNote{margin-top:11px}
+#counter{background:var(--leaf)}#counter h2{font-size:29px}
+#scope{font-size:14px;color:var(--muted);margin:17px 0}
+#triggers button:hover,#isolators button:hover{border-color:#a3682a}
+@media(max-width:1060px){#lamps button{padding:9px}.panel,.board{padding:17px}#pick{gap:15px}}
+@media(max-width:825px){#pick{grid-template-columns:1fr}}
+@media(max-width:560px){#bar button{font-size:13px;padding-inline:10px}
+ #record{gap:5px}#record div{padding:7px 3px}#record b{font-size:21px}#record span{font-size:11px}
+ #triggers{gap:6px}#triggers button{min-width:0;padding:8px;gap:6px}#triggers span{font-size:13px}
+ .panel,.board{padding:15px;gap:12px}#lamps button{min-height:53px;padding:9px}
+ #lamps{gap:9px}#lamps span{font-size:19px}#lamps i,.legend i{height:10px;width:10px}
+ .legend{font-size:13px;gap:7px 13px}#number{font-size:51px}#answer{font-size:23px}#source{padding:13px}
+ #checklist{padding:12px}#reasons div{font-size:14px;grid-template-columns:22px 1fr auto}#reasons strong{font-size:12px}
+ #lockView button{min-width:53px;padding:8px}#case h2,#counter h2{font-size:25px}.budgets select{margin-left:2px}}
+@page{size:letter;margin:12mm}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact}main{width:100%}.paper{display:block}
+header,footer,.head button,#bar,#source,#another,details,#counter,#probeNote,.board>p{display:none}
+#app[hidden]::after{content:"Close the editor to print a review."}.head{padding:6px 0 11px}.head h1{font-size:26pt;margin:0 0 5px}.head p{font-size:10pt}.head small{display:none}
+.grid,#pick{grid-template-columns:1fr 1fr;gap:0}.panel,.board,#case,#checklist{padding:11px;gap:7px}
+#record div{padding:3px}#record b{font-size:17pt}#record span{font-size:8pt}#values,#rule,#policyNote,#confirm,.minor,#scope{font-size:9pt}#lamps button{min-height:32px;padding:8px}
+#lamps button span{font-size:12pt}.legend{font-size:9pt}#number{font-size:33pt}#answer{font-size:14pt}
+#app button,#triggers b,.budgets select{font-size:9pt;min-height:26px;min-width:32px;padding:5px}
+#reasons div{font-size:9pt;padding:6px 0}#reasons strong{font-size:8pt}#case h2{font-size:15pt}
+#case{margin:12px 0}#pick{gap:12px}#scope{margin:6px 0}#lockView button{min-width:48px}
+#evidence{display:block;margin:8px 0}#evidence::details-content{content-visibility:visible}#evidence summary,#evidence .file p{display:none}#evidence .file{padding:2px}#request,#slot{font-size:8pt;margin:1px;padding:4px}}
+#reasons strong{font-variant-numeric:tabular-nums}
+@media(max-width:420px){#reasons div{grid-template-columns:23px 1fr;gap:1px 8px}#reasons strong{grid-column:2}#record{grid-template-columns:repeat(3,minmax(0,1fr))}#triggers button{flex:1}#case .budgets{gap:8px}#lamps button{padding:7px;gap:3px}}
+@media print{#case .budgets{gap:3px}#reasons div{grid-template-columns:21px 1fr auto}}
+.board a{color:#ffdf9d;font-weight:600}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="paper"><b>BRANCHLINE SYSTEMS &nbsp; / &nbsp; Decision review &nbsp; · &nbsp; 49</b> &nbsp; <span id="printed"></span></div>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 49</small>
+<h1>All but <i>six</i></h1>
+<p>Can one small test file exercise every possible warning? Keep the records fixed. Change only the simulated locks and budgets.</p></div>
+<button id="open" aria-expanded="false" aria-controls="source">Try another file</button></section>
+<section id="source" hidden>
+<h2>Bring a synthetic test file</h2>
+<p>Use two columns, <b>ID</b> and <b>Type</b>, separated by tabs. A 0 conflicts. Types 1 through k supply requirements and k+1 is a harmless extra. The test generates hypothetical locks. Files with real lock instructions are outside this exercise.</p>
+<p class="minor">Up to 6 rows · 0–7 required kinds · No uploads or storage · <a href="five.tsv" download>Get the example</a></p>
+<textarea id="input" rows="7" autocomplete="off" spellcheck="false" aria-label="Test file"></textarea>
+<div class="row"><label>Required kinds <input id="kinds" inputmode="numeric" maxlength="1"></label><input type="file" id="file" accept=".tsv,.txt,text/plain,text/tab-separated-values" aria-label="Open test file"></div>
+<div class="row"><button id="apply">Test coverage</button><button id="cancel">Cancel</button></div>
+<p id="problem" role="alert"></p></section>
+<div id="app">
+<div id="bar" class="row"><div class="group" role="group" aria-label="Fixed test files">
+<button id="five">Five records</button><button id="four">Four records</button><button id="repeat">One more copy</button><button id="usual">From study 48</button></div>
+<button id="print">Print this test</button></div>
+<div class="grid">
+<section class="panel">
+<div class="row"><small>01 &nbsp; Keep this file fixed</small><span class="minor" id="summary"></span></div>
+<div class="row" id="record" aria-label="Fixed record values"></div>
+<p class="minor" id="values"></p>
+<div class="group" id="policy" role="group" aria-label="Budget cap"><button id="advertised">Advertised budget</button><button id="usable">Open positions only</button></div>
+<p id="policyNote"></p>
+<div class="break"></div>
+<div class="row"><small>02 &nbsp; Test the shortcut</small><span class="minor" id="howMany"></span></div>
+<div id="triggers" class="rail"></div>
+<p id="rule"></p>
+</section>
+<section class="board">
+<div class="row"><small>Warning coverage</small><span class="minor" id="scans"></span></div>
+<div class="score" aria-live="polite"><b id="number"></b><span id="answer"></span></div>
+<div id="lamps" role="group" aria-label="Choose a warning code"></div>
+<div class="legend"><span><i></i>Reachable</span><span><i></i>Absent here</span><span><i></i>Impossible</span></div>
+<p class="minor">Pick a code, then <a href="#case">inspect its settings ↓</a>. Zero is a clean result. Code 6 is impossible for every file in this model.</p>
+</section>
+</div>
+<section class="room" id="case">
+<div class="row"><small>03 &nbsp; Replay a setting</small><button id="another">Another setting</button></div>
+<div id="pick"><div>
+<h2 id="caseName"></h2><p id="caseExplain"></p>
+<div id="lockView" class="rail" aria-label="Simulated locks"></div>
+<div class="budgets"><label>Rechecks <select id="p"></select></label><label>Additions <select id="a"></select></label></div>
+<p class="minor" id="probeNote"></p></div>
+<div id="checklist"><small>Which checks failed?</small><div id="reasons"></div><p id="confirm"></p></div></div></section>
+<section class="room" id="counter"><small>04 &nbsp; Can we leave one test out?</small>
+<h2>Make every other code work.</h2>
+<p id="explain"></p><div class="rail" id="isolators"></div><p class="minor">Each control has just one gap among the fifteen attainable codes. These examples show why every sufficient checklist of individual positive tests must include each indicated number.</p>
+</section>
+<details><summary>How to read the warning numbers</summary>
+<div class="inside"><div><h3>1 · Locked conflict</h3><p>A conflicting record is protected. Its current value must remain. Nothing in this exercise authorizes a change.</p></div>
+<div><h3>2 · Not enough space</h3><p>Some kinds have no locked witness. There must be at least as many open positions plus new slots as there are such kinds.</p></div>
+<div><h3>4 · Not enough rechecks</h3><p>Each conflicting record would have to change. Extra observations cannot change what an existing record says.</p></div>
+<div><h3>8 · Not enough total</h3><p>Every missing kind needs either a changed old record or an additional observation. Add the numbers of the failed checks. Only 2 + 4 by itself cannot occur.</p></div></div></details>
+<details><summary>Recheck the file, settings and absences</summary>
+<div class="file"><p>Use the first command to regenerate the proof table from these numeric labels. When available, the second command sends the chosen setting to the original Rust reader. Compile that reader as shown in the <a href="MAP.md">map</a>.</p>
+<code id="request"></code><code id="slot"></code>
+<p><a href="README.md">Argument</a> · <a href="examples/demo/review.json">Complete table</a> · <a href="examples/control/review.json">Partial table</a> · <a href="lean/WarningFile.lean">Lean</a> · <a href="rocq/WarningFile.v">Rocq</a> · <a href="keys/Keys.lean">Why each test matters</a> · <a href="keys/Keys.v">Rocq counterpart</a></p></div></details>
+<p id="scope">This checks the range of a synthetic test file. Coverage alone cannot certify the implementation under test. Reproduce the actual results separately.</p></div>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const indices=n=>Array.from({length:n},(_,k)=>k);
+const pressed=(b,v)=>b.setAttribute("aria-pressed",String(v));
+const cases={
+ five:[4,[0,0,1,5,5]],four:[3,[0,0,4,4]],repeat:[4,[0,0,1,1,5]],usual:[4,[1,1,2,0]],
+ u2:[5,[0,0,0,1,1,6]],u7:[5,[6,1,1,0,0,6]],u9:[4,[0,0,1,5]],a7:[2,[0,3,3]],a9:[3,[0,0,4]]
+};
+const csv=v=>v.join(',')||'-';
+const flags=l=>l.join('')||'-';
+const caseNames=['Locked conflict','Space short','Rechecks short','Total short'];
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const names=k=>indices(k).map(i=>i+1);
+function parse(raw,types){
+ need(new TextEncoder().encode(raw).length<=262144,'Use at most 256 KiB.');
+ need(/^[0-7]$/.test(types),'Use 0 through 7 required kinds.');
+ const k=+types;
+ const [header,...rows]=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(r=>r.split('\t'));
+ need(header.join('\t')==='ID\tType','Use ID and Type only. Keep real lock instructions out of this exercise.');
+ need(rows.length<=6&&rows.every(r=>r.length===2),'Use up to six complete rows.');
+ const ids=rows.map(r=>r[0]);
+ need(ids.length===new Set(ids).size&&ids.every(x=>x&&x===x.trim()&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(x)),'Choose distinct IDs without edge spaces or controls.');
+ const w=rows.map(r=>{need(/^[0-8]$/.test(r[1])&&+r[1]<=k+1,'Each type must be from 0 to '+(k+1)+'.');return +r[1]});
+ return {ids,k,w}
+}
+function compute(k,w,locks,p,a){
+ const held=w.filter((v,i)=>locks[i]);
+ const free=w.length-held.length;
+ const conflicts=w.filter(x=>!x).length;
+ const gaps=names(k).filter(x=>!held.includes(x)).length;
+ const missing=names(k).filter(x=>!w.includes(x)).length;
+ const mask=Number(held.includes(0)) + 2*Number(free+a<gaps) + 4*Number(p<conflicts) + 8*Number(p+a<missing);
+ return {mask,free,gaps,conflicts,missing,p,a,locks}
+}
+function catalogue(k,w,mode){
+ const n=w.length, by=indices(16).map(()=>[]);
+ let count=0;
+ for(let z=0;z<2**n;z++){
+   const locks=indices(n).map(i=>z>>i&1);
+   const cap=mode==='usable'?locks.filter(v=>!v).length:n;
+   for(let p=0;p<=cap;p++)for(let a=0;a<=k;a++){
+      const row=compute(k,w,locks,p,a);
+      by[row.mask].push(row);
+      count++
+   }
+ }
+ const seen=by.filter(list=>list.length).length;
+ const probes=mode==='usable'?[2,7,9]:[7,9];
+ const gaps=probes.filter(z=>!by[z].length);
+ need(!by[6].length&&(!gaps.length)===(seen===15),'Shortcut and full search differ');
+ return {by,count,seen,probes,gaps}
+}
+let source,mode,id,index,current,selected,epoch=0;
+function named(key,style,code){
+ const [k,w]=cases[key];draw({k,w,ids:w.map((x,i)=>'Row '+(i+1))},key,style,code)
+}
+function draw(data,key,style,code){
+ source=data;mode=style;id=key;
+ const {k,w,ids}=data;current=catalogue(k,w,style);
+ const {count,seen,probes,gaps,by}=current;
+ for(const x of ['five','four','repeat','usual'])pressed($(x),key===x);
+ for(const x of ['advertised','usable'])pressed($(x),style===x);
+ write('summary',plural(w.length,'record')+' · '+plural(k,'kind'));
+ $('record').replaceChildren();$('record').style.setProperty('--n',Math.max(1,w.length));
+ w.forEach((v,i)=>{
+   const box=add($('record'),'div','',!v?'bad':v<=k?'real':'');
+   add(box,'span',ids[i]);
+   add(box,'b',v===0?'!':v>k?'+':String(v));
+   add(box,'span',v===0?'Conflict':v>k?'Extra':'Witness')
+ });
+ if(!w.length)write('record','No original positions.');
+ write('values',k?'Each kind from 1 to '+k+' is required. A compatible extra (+) covers none of them.':'No required kinds. Compatible extras are allowed.');
+ write('policyNote',style==='usable'?'A recheck needs an open position. Each new observation needs one addition.':
+   'The advertised allowance can cover up to the whole file, even if some positions are locked. Actual locks still hold.');
+ write('howMany',probes.length+' probes');
+ write('rule',gaps.length?'This file misses '+gaps.join(' and ')+'. It cannot exercise all fifteen outcomes with this cap.':
+   'The selected probes can all occur on this file. That guarantees access to every achievable code.');
+ $('triggers').replaceChildren();
+ for(const z of probes){
+    let ok=!!by[z].length,b=add($('triggers'),'button','',ok?'ok':'bad');b.id='probe'+z;
+    add(b,'b',String(z));add(b,'span',ok?'✓ Yes':'× No');b.onclick=()=>pick(z)
+ }
+ write('number',seen+'/15');write('answer',seen===15?'Full coverage':'Partial coverage');
+ write('scans',plural(count,'setting'));
+ $('lamps').replaceChildren();
+ by.forEach((list,i)=>{
+    const b=add($('lamps'),'button','',list.length?'':i===6?'never':'gap');
+    b.id='c'+i;add(b,'span',String(i).padStart(2,'0'));add(b,'i','');
+    b.setAttribute('aria-label','Code '+i+(list.length?', '+list.length+' settings':i===6?', impossible':', absent here'));
+    b.onclick=()=>pick(i)
+ });
+ $('isolators').replaceChildren();
+ for(const z of probes){
+   const b=add($('isolators'),'button','Everything except '+z);
+   b.id='miss'+z;
+   b.onclick=()=>{named((mode==='usable'?'u':'a')+z,mode,z);$('app').scrollIntoView({block:'start'})}
+ }
+ write('explain','Try dropping one required probe from the '+(style==='usable'?'three':'two')+' above.');
+ write('request','python3 -B certify.py --case "cover '+[k,mode,csv(w)].join(' ')+'"');
+ pick(code??(gaps[0]??7))
+}
+function selectOptions(q,limit,value){
+ const box=$(q);box.replaceChildren();
+ for(let i=0;i<=limit;i++)add(box,'option',String(i)).value=i;
+ box.value=value
+}
+function pick(z,i=0){
+ index=i;selected=z;
+ const {k,w,ids}=source,group=current.by[z],row=group[i];
+ for(const x of indices(16))pressed($('c'+x),x===z);
+ const note=mode==='usable'?'open positions':'advertised budget';
+ write('printed',plural(w.length,'row')+' · '+plural(k,'kind')+' · '+note+' · code '+z);
+ $('another').disabled=group.length<2;
+ $('lockView').replaceChildren();$('reasons').replaceChildren();
+ $('lockView').hidden=$('p').parentElement.parentElement.hidden=!row;
+ write('caseName','Code '+z+' · '+(row?plural(group.length,'setting'):z===6?'Impossible':'Absent here'));
+ write('caseExplain',!row?(z===6?'With compatible locks, if space and rechecks both run short, the combined budget must also fall short. Code 14 can occur.':
+  'All '+current.count+' settings were checked. This file cannot produce that code with this cap.'):
+  'Test '+(i+1)+' of '+group.length+'. Toggle any simulated lock or change either limit. The selected code follows the outcome.');
+ write('probeNote',!row?'Select a lit code for a working example.':mode==='usable'?'The recheck allowance is clipped to the number of open positions.':'The allowance may exceed the open positions.');
+ if(row){
+   row.locks.forEach((on,j)=>{
+     const b=add($('lockView'),'button','');pressed(b,!!on);b.id='lock'+j;
+     add(b,'b',ids[j]);add(b,'span',on?'Locked':'Open');
+     b.onclick=()=>{const next=row.locks.slice();next[j]=1-next[j];apply(next,row.p,row.a);$('lock'+j).focus()}
+   });
+   if(!w.length)write('lockView','No locks to set.');
+   selectOptions('p',mode==='usable'?row.free:w.length,row.p);selectOptions('a',k,row.a);
+   write('slot',"printf '%s\\n' 'audit "+[k,row.p,row.a,csv(w),flags(row.locks)].join(' ')+"' | ./slots");
+ }else{write('slot','');$('p').replaceChildren();$('a').replaceChildren()}
+ const left=row?[row.locks.filter((x,i)=>x&&!w[i]).length+' locked',row.gaps+' vs '+plural(row.free+row.a,'place'),row.conflicts+' vs '+plural(row.p,'check'),row.missing+' vs '+plural(row.p+row.a,'place')]:[];
+ for(let j=0;j<4;j++){
+    const on=z>>j&1,r=add($('reasons'),'div','',on?'hit':'');
+    add(r,'b',String(1<<j));add(r,'span',row?['Locked conflicts','Uncovered kinds','Conflicts','Missing kinds'][j]:caseNames[j]);add(r,'strong',row?(on?'× ':'✓ ')+left[j]:on?'Required':'Off')
+ }
+ write('confirm',!row?'These flags would be needed. This is not an observed result.':z?indices(4).filter(j=>z>>j&1).map(j=>1<<j).join(' + ')+' = '+z:'All four checks pass.');
+}
+function apply(l,p,a){
+ const {k,w}=source;
+ const q=mode==='usable'?Math.min(p,l.filter(x=>!x).length):p;
+ const z=compute(k,w,l,q,a).mask;
+ const i=current.by[z].findIndex(r=>r.p===q&&r.a===a&&flags(r.locks)===flags(l));
+ need(i>=0,'No such setting');pick(z,i)
+}
+$('another').onclick=()=>pick(selected,(index+1)%current.by[selected].length);
+for(const el of ['p','a'])$(el).onchange=()=>apply(current.by[selected][index].locks,+$('p').value,+$('a').value);
+for(const key of ['five','four','repeat','usual'])$(key).onclick=()=>named(key,mode);
+for(const style of ['advertised','usable'])$(style).onclick=()=>draw(source,id,style,selected);
+$('print').onclick=()=>window.print();
+function sheet(){return [['ID','Type'],...source.w.map((v,i)=>[source.ids[i],v])].map(r=>r.join('\t')).join('\n')}
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);$('app').hidden=open;
+ $('open').textContent=open?'Return to review':'Try another file';
+ $('file').value='';write('problem','');
+ $('input').value=open?sheet():'';$('kinds').value=open?source.k:'';
+ $('apply').disabled=false;
+ if(open)$('input').focus()
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{draw(parse($('input').value,$('kinds').value),'custom',mode);editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+named('five','usable',7);
+</script></body></html>

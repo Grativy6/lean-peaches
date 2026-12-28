@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The second envelope · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.head{padding:23px 0 21px;flex-wrap:nowrap}.head svg{width:165px;flex:none}.row{gap:10px}.tools{margin-bottom:14px;gap:8px}.tools select{max-width:100%;min-width:235px}
+.accent{color:#fff;background:#245e4c;border-color:#245e4c}.accent:hover{background:#184335}button:disabled{opacity:.58;cursor:default}.desk{gap:13px;background:linear-gradient(135deg,#223c41,#102c3e 86%)}.desk p{font-size:15px;color:#d1e1e0}
+.tickets{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ticket{border-radius:9px;position:relative;background:#f6d99a;padding:14px 17px;color:#162d3b;box-shadow:0 4px #0a17266b}
+.ticket:nth-child(2){background:#b3d6c3}.ticket small{color:var(--ink)}.ticket strong{font:normal 50px/.98 var(--serif);letter-spacing:-.04em;display:block;padding:4px 0 12px}
+.ticket:after,.ticket:before{content:'';position:absolute;width:14px;height:14px;border-radius:14px;background:#193343;bottom:48px}
+.ticket:before{left:-7px}.ticket:after{right:-7px}
+.ink{border-top:1px dashed #2e4f5f80;height:43px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding-top:10px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;max-width:52%}.dots i{height:10px;width:10px;border-radius:2px;background:#1c3844;display:block}.ink b{font-size:14px;white-space:nowrap}.count{font-size:14px;color:#c5d6d5}
+.spread{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:12px 0;border-block:1px dashed #7c969569}
+.spread div{min-width:0}.spread span{display:block;font-size:13px;color:#bed5d6}.spread b{display:block;font-size:20px;font-weight:500}.desk button{background:#294e5c;color:#fff;border:1px solid #537985}.desk button:hover{background:#386170}
+.panel{justify-content:flex-start;gap:15px}.panel h2{font-size:34px}.pill{color:#25604e;background:#deeee2;font-size:13px;font-weight:650;padding:5px 11px;border-radius:23px}
+.short .pill,.warning .pill{color:#8f341b;background:#f5e1d4}.gauge{display:flex;align-items:center;justify-content:space-between;gap:8px}.gauge label{font-size:14px;font-weight:600}
+input{color:#123246;font:600 16px/1.3 var(--ui);border-radius:5px;border:1px solid #b6b09e;padding:9px 11px;min-height:42px;background:#fffefa;max-width:100%}
+#stock{width:78px;text-align:center}.gauge .row{gap:6px;flex-wrap:nowrap}.gauge button{padding:8px 12px;font-size:17px;width:42px}
+.track{height:20px;background:#eedacd;border:1px solid #bfa996;border-radius:6px;overflow:hidden;transform:translateZ(0)}
+#fill{height:100%;background:repeating-linear-gradient(to right,#39705c 0 13px,#548a73 13px 15px)}
+.metric{display:flex;align-items:baseline;justify-content:space-between;gap:15px}.metric strong{font:normal 47px/1 var(--serif)}
+.metric span{font-size:14px;color:var(--muted)}.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.btns button{flex:auto}
+.detail{margin:15px 0 0;border:1px solid var(--line);border-radius:14px;background:#fffdf7;padding:20px 24px}
+.detail h2{font-size:28px;margin:6px 0 9px}.detail p{font-size:15px;margin:6px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.compare button{text-align:left;min-width:0;padding:14px 17px;display:grid;gap:6px}
+.compare button span{font-weight:400;font-size:14px}.compare button b{font-size:16px}.compare .peek{letter-spacing:.035em;font-size:12px;font-weight:600;text-transform:uppercase;opacity:.94}.rows{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{display:inline-flex;gap:5px;align-items:baseline;background:#eef2e6;border:1px solid #c1cbbd;border-radius:5px;padding:4px 9px;font:600 16px var(--ui)}
+.chip i{font:normal 13px var(--ui);color:#3c5f64}.chip:first-child{background:#f6d99a}.chip:nth-child(2){background:#b3d6c3}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:26px}.layout>div+div{border-left:1px dashed var(--line);padding-left:26px}.detail select{max-width:100%}.form{display:flex;align-items:end;gap:11px;flex-wrap:wrap;margin:13px 0}.form label{font-size:14px;font-weight:600}.form label:first-child{flex:1 1 250px;min-width:0}.form label:nth-child(2){width:123px}.form input{display:block;width:100%;margin-top:5px}#mail{font:15px/1.35 Consolas,monospace}.feedback{font-weight:600;color:var(--rust)}
+summary{font-size:16px;line-height:22px;color:#245e4c}.detail[open] summary{margin-bottom:14px}.foot{margin:15px 0 0;font-size:14px}
+footer{padding:22px 0;color:#425c64;font-size:14px}.print{display:none}
+[hidden]{display:none!important}
+@media(max-width:980px){.head svg{width:124px}.panel,.board{padding:20px}.head p{font-size:16px}.panel h2{font-size:29px}.gauge{flex-wrap:wrap}}
+@media(max-width:790px){.grid,.layout{grid-template-columns:1fr}.head svg{display:none}.layout>div+div{border:0;padding:15px 0 0;border-top:1px dashed var(--line)}.layout{gap:8px}.tools .row{justify-content:start}.mast{min-height:53px;padding:9px 0}.mast small{font-size:10px}.mark{font-size:13px}.mark svg{height:23px;width:18px}.head{padding:19px 0}.detail{padding:17px 19px}}
+@media(max-width:530px){.mast small,.tools label{display:none}.head p{font-size:15px}.tools .row{width:100%;gap:6px}.tools select{flex:1}.tools button{flex:auto;padding:9px 6px;font-size:13px}.board,.panel{padding:17px}.tickets{gap:11px}.ticket{padding:11px 12px}.ticket strong{font-size:40px}.ticket:before,.ticket:after{bottom:46px}.ink b,.count{font-size:13px}.ticket small{font-size:10px}.dots{gap:3px}.dots i{width:7px;height:8px}.compare{grid-template-columns:1fr}.spread{gap:5px}.spread b{font-size:18px}.spread span{font-size:12px}.desk p{font-size:14px}.detail .row button{font-size:13px}.form button{flex:auto}footer{gap:6px}.panel h2{font-size:28px}h1{font-size:clamp(32px,9.2vw,42px)}}
+@media print{@page{size:letter;margin:13mm}body{background:white;font-size:13px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,.mast,footer{width:100%}header{background:white;color:#132b38}.mast{min-height:40px;border-bottom:1px solid var(--line);padding:6px 0}.mast small{color:#275b51}.tools,footer,details,.head svg,.btns,.desk button,.gauge button,.track,.screen{display:none!important}.head{padding:13px 0}.head h1{font-size:32px}.head p,.desk p,.detail p,.minor{font-size:13px}
+.grid{grid-template-columns:1.2fr 1fr}.desk{background:#eff4f1;color:#132b38}.desk p,.desk small,.desk span,.count{color:#132b38}.panel,.desk{padding:14px;gap:8px}.panel h2{font-size:21px}.ticket{padding:8px;box-shadow:none}.ticket:after,.ticket:before{display:none}.ticket small{font-size:9px}.ticket strong,.metric strong{font-size:28px}.ink{height:30px}.dots i{width:6px;height:6px}.detail{padding:12px 16px;break-inside:avoid}.spread{gap:8px;padding:8px 0}.spread b{font-size:15px}.spread span,.ink b{font-size:12px}.print{display:block}.print p{overflow-wrap:anywhere}.detail h2{font-size:18px;margin:3px 0}.detail.layout{gap:16px}.detail{margin-top:10px;padding:10px 13px}.detail .minor,.detail p{font-size:12px;line-height:1.35}.detail .rows{gap:5px;margin:7px 0}.chip{font-size:12px;padding:2px 5px}.chip i{font-size:11px}.detail select{min-height:28px;font-size:12px;padding:6px}.detail .minor:last-child:not(#reach){display:none}.desk,.panel{padding:12px;gap:7px}.head{padding:10px 0}.head h1{margin:3px 0 7px}.ticket strong{padding:3px 0 6px}.spread{padding:5px 0}.foot{display:none}.print h2{font-size:17px}#stock{border:0;padding:0;min-height:18px}.pill{font-size:10px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div>
+<small>Decision review &nbsp; / &nbsp; 58</small>
+<h1>The <i>second</i> envelope</h1>
+<p>A branch needs one spare per drawer. Half the paperwork is missing. How many spares cover every office that could have sent the remaining counts?</p></div>
+<svg viewBox="0 0 180 117" aria-hidden="true" stroke="#163843" stroke-width="1.8" stroke-linejoin="round">
+<ellipse cx="89" cy="104" rx="76" ry="7" fill="#d9cfb6" stroke="none"/>
+<g transform="translate(23 18) rotate(-7 60 40)"><path d="M2 27L59 -4L119 27V82H2Z" fill="#b3c9b0"/><g fill="#fbefce"><rect x="15" y="7" width="85" height="56" rx="2"/><path d="M29 18h48M29 27h60M29 36h36" stroke="#ba9665"/></g><path fill="#8eb9a5" d="M2 27L60 61L119 27V82H2Z"/><path d="M2 82L60 46L119 82Z" fill="#b8d8c2"/></g>
+<g transform="translate(94 51) rotate(9 33 25)"><path d="M0 10L25 0H73L48 10Z" fill="#f9dfac"/><path d="M48 10L73 0V45L48 55Z" fill="#ad713e"/><path d="M0 10H48V55H0Z" fill="#eabd72"/><rect x="14" y="22" width="20" height="8" rx="3" fill="#fff4d9"/><path d="M8 44h32M11 49h26" stroke="#ab7944"/></g>
+</svg></section>
+<div class="tools"><div class="row"><label for="case"><b>Delivery</b></label><select id="case"></select></div>
+<div class="row"><button class="accent" id="switch">Switch office</button><button id="edit">Edit counts</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<div class="grid">
+<section class="board desk"><div class="row"><small>Envelope B &nbsp; / &nbsp; highest values</small><span id="entries" class="count"></span></div>
+<div class="tickets"><div class="ticket"><small>Highest</small><strong id="highest"></strong><div class="ink" id="highHits"></div></div>
+<div class="ticket"><small>Next distinct</small><strong id="second"></strong><div class="ink" id="lowHits"></div></div></div>
+<div class="spread"><div><span>Gap</span><b id="step"></b></div><div><span>Equal copies?</span><b id="equal"></b></div><div><span>Smallest cards</span><b id="scale"></b></div></div>
+<p id="why"></p><div class="row"><span id="checked" class="count"></span><button id="show">See all slips</button></div></section>
+<section id="right" class="panel" aria-live="polite">
+<div class="row"><small>Stock decision</small><span id="verdict" class="pill"></span></div>
+<h2 id="answer"></h2>
+<div class="gauge"><label for="stock">Spares in stock</label><div class="row"><button id="less" aria-label="Remove one spare">−</button><input type="number" id="stock" step="1" min="0" max="512" aria-label="Spares in stock"><button id="more" aria-label="Add one spare">+</button></div></div>
+<div class="metric"><strong id="quote"></strong><span id="unit">Smallest guaranteed order</span></div>
+<div class="track" aria-hidden="true"><div id="fill"></div></div>
+<p id="explain" class="minor"></p>
+<div class="btns"><button class="accent" id="meet">Stock exactly enough</button><button id="below">Try one less</button></div>
+</section></div>
+<section class="detail screen" id="twins">
+<small>One bit of evidence</small><h2>Same two heights. Which office?</h2>
+<p id="intro"></p>
+<div class="compare" id="pair"></div></section>
+<section id="inside" class="detail layout">
+<div><small>Inspect the slips</small><h2 id="countTitle">Every value in B</h2><div class="rows" id="counts"></div>
+<p id="secondWay"></p><p class="minor">Each group shows the number written on a slip and how many copies arrived.</p></div>
+<div id="plans"><small>Inspect an office</small><h2 id="options"></h2><div class="row"><label for="choice">Drawer layout</label><select id="choice"></select></div>
+<p id="chosen"></p><p id="reach" class="minor"></p></div></section>
+<details class="detail" id="editor"><summary>Try your own delivery</summary>
+<p>Enter the positive numbers on the slips, separated by commas. This page and individual proof mode handle up to 30 slips marked 1 to 320, and up to 512 spares. Enter a dash for the empty envelope.</p>
+<div class="form"><label>Unlabeled counts<input id="mail" autocomplete="off"></label><label>Stock<input id="newstock" inputmode="numeric"></label>
+<button id="apply" class="accent">Check delivery</button></div>
+<p id="error" class="feedback" role="alert"></p><p>Until you apply changes, the CSV and result refer to the last submitted delivery.</p></details>
+<details class="detail"><summary>How can a pile of counts say anything about stock?</summary>
+<p>A branch has chains of at least two drawers. In each neighboring pair at least one drawer is empty. A card lists the empty drawers in one possible explanation. Each valid card occurs once, with at most half the drawers empty, rounded down. The number of odd chains is odd and at least three.</p>
+<p>Envelope A was lost. Envelope B holds one slip per drawer that never appeared on a smallest card. Its number counts appearances on cards with one additional empty drawer. The number of smallest cards is M. The highest two distinct values and one bit determine M for a valid B.</p>
+<p>The clerk uses the full envelope to recover all odd lengths and reproduce every count. An even chain of length 2d supplies a factor of d + 1. The product of all those factors must equal M. One even chain of length 2(M − 1) gives the largest compatible office, unless M is one and there is no even chain.</p>
+<p>Both numerical methods use B. They share the same evidence. Uniformly multiplying the slips may give another valid office. Reading the original A alongside B would catch that change.</p></details>
+<section class="print detail"><h2>Delivery record</h2><p id="record"></p><p>One spare per drawer. Use the two highest distinct counts H and J. Set J to zero if absent. Halve their gap if H is at most three times the gap or the two frequencies match. Otherwise keep the full gap. Test the entire list before relying on the answer.</p><p>The guarantee concerns compatible mathematical offices only. It cannot establish the actual layout, inventory, or authenticity of this delivery.</p></section>
+<p class="foot">This offline reader illustrates a theorem about complete count lists. The readings share one source. The actual office and stock still need checking.</p>
+<footer><span>BRANCHLINE &nbsp; / &nbsp; 58 &nbsp; · &nbsp; Offline exercise</span><span><a href="README.md">Guide</a> &nbsp; · &nbsp; <a href="ARGUMENT.md">Hand proof</a> &nbsp; · &nbsp; <a href="MAP.md">Check the result</a></span></footer>
+</main><script>
+'use strict';
+const cases={"river":["River · 24 slips",51,[16,16,88,88,88,88,160,160,160,160,216,216,216,216,256,256,256,256,280,280,280,280,288,288]],"hill":["Hill · The same two heights",51,[16,16,16,16,24,24,24,24,64,64,120,120,168,168,208,208,240,240,264,264,280,280,288,288]],"seventeen":["Six slips · Start at 17",17,[16,16,16,16,16,16]],"enough":["Six slips · Start at 23",23,[16,16,16,16,16,16]],"twice":["Six slips · Doubled",17,[32,32,32,32,32,32]],"shorter":["Six slips · Halved",17,[8,8,8,8,8,8]],"copper":["Copper · 28 slips",53,[4,4,4,4,4,4,22,22,22,22,40,40,40,40,54,54,54,54,64,64,64,64,70,70,70,70,72,72]],"olive":["Olive · 28 slips",53,[6,6,6,6,10,10,10,10,12,12,12,12,16,16,30,30,42,42,52,52,60,60,66,66,70,70,72,72]],"overlap":["Overlapping counts",14,[2,2,3,3,4,4,4,6,6]],"empty-bin":["Multiple chains",30,[2,2,2,2,3,3,4,4,4,5,5,6,6,8,8,9]],"triple":["Three fives",16,[3,3,3,3,3,3,4,4,4]],"flat":["The smallest office",8,[2,2,2,2,2,2]],"shuffled":["Same counts, different order",18,[4,2,6,3,4,2,3,6,4]],"altered":["One changed count",17,[16,16,16,16,16,15]],"missing":["One missing slip",17,[16,16,16,16,16]],"odd-half":["Uneven half",17,[17,17,17,17,17,17]],"overfull":["Too many chains",17,[16,16,16,16,16,16,16,16]],"blank":["Empty envelope",0,[]],"wrong-peak":["Six different counts",17,[1,2,3,4,5,6]]};
+const $=id=>document.getElementById(id),txt=(id,val)=>{$(id).textContent=val},sum=xs=>xs.reduce((n,x)=>n+x,0);
+const gcd=(x,y)=>y?gcd(y,x%y):x,cmp=(a,b)=>a-b, csv=xs=>xs.join(',')||'-';
+const twins={river:'hill',hill:'river',copper:'olive',olive:'copper',seventeen:'twice',twice:'seventeen',shorter:'seventeen'};
+const nameOf=code=>cases[code][0].split(' ·')[0];
+for(const [k,t] of Object.entries(cases))$('case').add(new Option(t[0],k));
+$('case').add(new Option('Your delivery','custom'));$('case').lastElementChild.disabled=true;
+function complete(m,min=2){
+ if(m===1)return [[]];
+ let out=[];
+ for(let i=min;i<=m;i++)if(m%i===0){
+   for(let tail of complete(m/i,i))out.push([2*i-2,...tail]);
+ }
+ return out;
+}
+function solve(slips){
+ const vals=[...slips].sort(cmp),freq=new Map();
+ for(let x of vals)freq.set(x,(freq.get(x)||0)+1);
+ const heights=[...freq.keys()].reverse(),h=heights[0]||0,j=heights[1]||0;
+ const hit=x=>freq.get(x)||0,top=hit(h),second=hit(j),equal=top===second,d=h-j;
+ const small=h<=3*d,g=vals.reduce(gcd,0),half=equal||small,m=half?d/2:d;
+ const alt=(g===h||hit(h-g)===top)?g/2:g;
+ const r={h,j,top,second,d,equal,m,small,half,g,alt,freq,heights};
+ const fail=(code,message)=>({...r,code,message});
+ if(!slips.length)return fail('empty','An eligible office has at least three odd chains. Envelope B cannot be empty.');
+ if(!Number.isInteger(m)||!Number.isInteger(alt))return fail('half','At least one reading requires half of an odd number. The total must be a whole number.');
+ if(alt!==m)return fail('readings','The two readings disagree. A complete valid packet always gives the same result.');
+ const odds=[],left=vals.slice();
+ while(left.length){
+  const f=left[0]/m;
+  if(!Number.isInteger(f))return fail('ratio','A remaining count is not a multiple of the scale.');
+  if(f<2||f>left.length)return fail('width','The next factor is '+f+'. It must be at least two and fit inside the '+left.length+' remaining slips.');
+  for(let i=1;i<=f;i++){
+    const x=m*i*(f+1-i),l=left.indexOf(x);
+    if(l<0)return fail('copies','A chain needs another slip marked '+x+'. Both top readings can agree while a copy is missing.');
+    left.splice(l,1);
+  }
+  odds.push(2*f-1)
+ }
+ if(odds.length<3||odds.length%2===0)return fail('number','These slips give '+odds.length+' odd chains. This office rule requires an odd number, at least three.');
+ const options=complete(m).map(ev=>({ev,chains:[...odds,...ev].sort(cmp),total:sum(odds)+sum(ev)})).sort((x,y)=>x.total-y.total);
+ const cap=sum(odds)+2*(m-1);
+ if(cap!==options.at(-1).total)throw Error('Inconsistent stock limit');
+ return {...r,odds,options,cap};
+}
+let label='river',v=[],stock=0,current;
+function ticket(dest,val,n){
+ txt(dest,val||'—');
+ const box=$(dest==='highest'?'highHits':'lowHits'),dots=document.createElement('div'),t=document.createElement('b');
+ dots.className='dots';dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<(n<=8?n:0);i++)dots.append(document.createElement('i'));
+ t.textContent=n+' '+(n===1?'slip':'slips');box.replaceChildren(dots,t)
+}
+function inspect(){
+ const i=$('choice').selectedIndex;
+ if(current.code||i<0)return;
+ const p=current.options[i];
+ txt('chosen','Chain lengths   '+p.chains.join(' + ')+'. '+(p.ev.length?'The even '+(p.ev.length===1?'chain contributes factor ':'chains contribute factors ')+p.ev.map(x=>x/2+1).join(' × ')+'.':'There are no even chains.'));
+ txt('reach',stock>=p.total?'This layout fits the stock. '+(stock>=current.cap?'All the others do too.':'Try the largest one before signing off.'):'This possible layout needs '+(p.total-stock)+' more. It is a witness against a guarantee at the current stock.');
+}
+function compare(){
+ const pair=label==='olive'||label==='copper'?['copper','olive']:['river','hill'];
+ const river=pair[0]==='river';
+ txt('intro',river?'Each office can have 51 drawers. Each sends 24 slips, with 288 twice and 280 next. Keep the stock fixed and change offices.':'Each office can have 53 drawers. Each sends 28 slips, with 72 twice and 70 next. The design changes even though both limits happen to be 53.');
+ $('pair').replaceChildren();
+ for(const code of pair){
+   const r=solve(cases[code][2]),z=document.createElement('button'),b=document.createElement('b'),peek=document.createElement('span'),line=document.createElement('span');
+   z.setAttribute('aria-pressed',String(label===code));z.dataset.name=code;
+   peek.className='peek';peek.textContent=nameOf(code)+'   /   '+r.j+' appears '+r.second+' times';
+   b.textContent=r.cap+' spares to cover every layout';
+   line.textContent='At '+stock+' in stock, '+(stock>=r.cap?'the guarantee holds.':'the guarantee falls short by '+(r.cap-stock)+'.');
+   z.append(peek,b,line);z.onclick=()=>loadCase(code,true);$('pair').append(z)
+ }
+}
+function quantity(){
+ const r=current;
+ $('stock').value=stock;$('less').disabled=stock===0;$('more').disabled=stock===512;
+ $('right').className='panel'+(r.code?' warning':stock>=r.cap?'':' short');
+ const safe=!r.code&&stock>=r.cap;
+ txt('verdict',r.code?'Hold':safe?'All covered':'Short by '+(r.cap-stock));
+ txt('answer',r.code?'No compatible office.':safe?'Every layout fits.':'Some layouts need more.');
+ txt('quote',r.cap??'—');txt('unit',r.code?'No stock limit inferred':'Spares for a guarantee');
+ $('fill').style.width=(r.code?0:Math.min(100,100*stock/r.cap))+'%';
+ txt('explain',r.code?r.message:'The odd chains need '+sum(r.odds)+' spares. '+(r.m===1?'There are no even chains.':'One possible even chain needs another '+(2*(r.m-1))+'.')+' '+(safe?'You have '+(stock-r.cap)+' left in the largest case.':r.options.some(x=>x.total<=stock)?'Stock covers a smaller layout.':'None of the compatible layouts fit.'));
+ $('meet').disabled=$('below').disabled=!!r.code;
+ txt('record','Stock '+stock+'   /   B '+csv(v)+'.');
+ inspect();compare();
+}
+function draw(){
+ const r=current=solve(v);
+ $('case').value=label;
+ $('switch').textContent=twins[label]?(label==='seventeen'?'Double counts':label==='twice'?'Undo doubling':label==='shorter'?'Double counts':'Switch to '+nameOf(twins[label])):'Compare River';
+ ticket('highest',r.h,r.top);ticket('second',r.j,r.second);
+ txt('entries',v.length+' slips');
+ txt('step',r.d||'—');txt('equal',v.length?(r.equal?'Yes':'No'):'—');txt('scale',r.code?'—':r.m);
+ let why=r.small?(r.j?'The top is at most three times the gap.':'There is only one height. Use zero for the missing runner-up.'):(r.equal?'The two values occur equally often.':'The top is more than three times the gap, and the frequencies differ.');
+ txt('why',r.code?'The peak comparison is provisional until all slips fit. This packet fails the full check.':why+(r.half?' Halve the gap.':' Keep the whole gap.')+' That gives '+r.m+(r.m===1?' smallest card.':' smallest cards.'));
+ txt('checked',r.code?'No matching manual':'All '+v.length+' slips accounted for');
+ $('counts').replaceChildren();
+ for(const x of r.heights){
+   const s=document.createElement('span'),i=document.createElement('i');
+   s.className='chip';s.textContent=x;i.textContent='× '+r.freq.get(x);s.append(i);$('counts').append(s);
+ }
+ txt('secondWay',v.length?'The greatest common divisor is '+r.g+'. The alternative test compares '+r.h+' with '+(r.h-r.g)+', one divisor step lower. '+(r.code?'No result is issued.':'It also gives '+r.alt+'.'):'No slips received.');
+ $('choice').replaceChildren();$('plans').hidden=!!r.code;
+ if(!r.code){
+   txt('options',r.options.length+(r.options.length===1?' compatible manual':' compatible manuals'));
+   r.options.forEach((x,i)=>$('choice').add(new Option(x.total+' drawers · '+(i+1)+'/'+r.options.length,i)));
+   $('choice').selectedIndex=r.options.length-1;
+ }
+ $('mail').value=csv(v);$('newstock').value=stock;txt('error','');quantity()
+}
+function loadCase(code,keep=false){if(!Object.hasOwn(cases,code))return;label=code;if(!keep)stock=cases[code][1];v=[...cases[code][2]];draw()}
+function setStock(n){
+ if(!Number.isInteger(n)||n<0||n>512){$('stock').value=stock;return}
+ stock=n;$('newstock').value=n;quantity()
+}
+$('stock').oninput=()=>{const n=$('stock').valueAsNumber;if(Number.isInteger(n)&&n>=0&&n<=512)setStock(n)};
+$('stock').onblur=()=>{$('stock').value=stock};
+$('more').onclick=()=>setStock(stock+1);
+$('less').onclick=()=>setStock(stock-1);
+$('meet').onclick=()=>setStock(current.cap);
+$('below').onclick=()=>setStock(current.cap-1);
+$('case').onchange=()=>loadCase($('case').value);
+$('choice').onchange=inspect;
+$('switch').onclick=()=>loadCase(twins[label]||'river',true);
+$('show').onclick=()=>$('inside').scrollIntoView({block:'center'});
+$('edit').onclick=()=>{$('editor').open=true;$('mail').focus()};
+$('apply').onclick=()=>{
+ let raw=$('mail').value.trim(),s=$('newstock').value.trim(),values=raw==='-'?[]:raw.split(',').map(x=>x.trim());
+ if(values.length>30||values.some(x=>!(/^[1-9][0-9]{0,2}$/).test(x)||+x>320)||!(/^(0|[1-9][0-9]{0,2})$/).test(s)||+s>512){
+   txt('error','Check both fields. Use at most 30 positive slip counts up to 320 and whole stock from 0 to 512.');return
+ }
+ label='custom';v=values.map(Number);stock=+s;draw();$('editor').open=false;$('right').scrollIntoView({block:'center'})
+};
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+ const blob=new Blob(['stock,'+stock+'\nslips,'+csv(v)+'\n'],{type:'text/csv'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='stock-check.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+loadCase('river');
+</script></body></html>

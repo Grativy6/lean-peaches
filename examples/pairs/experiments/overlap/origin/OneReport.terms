@@ -1,0 +1,109 @@
+@@ PathLaw : Prop
+allE (fun e => allN (fun i => allN (fun j => allN (fun p => allN (fun q => allH (fun h =>
+  given (respects e h)
+  (given (reach e i j p q)
+  (leN (addN (h j) q) (addN (h i) p)))))))))
+@@ SearchLaw : Prop
+allN (fun n => allE (fun e => allH (fun h =>
+  given (legal n e)
+  (given (home n e)
+  (given (exactAt n e h)
+  (given (leN (h 0) n)
+  (either (impossible e) (someH (fun z => optimal n e z)))))))))
+@@ SheetLaw : Prop
+allN (fun n => allR (fun r =>
+  given (located n r)
+  (allS (fun w =>
+  iffP (fits r w) (respects (graph n r) (toCut w))))))
+@@ ExistsLaw : Prop
+allN (fun n => allR (fun r =>
+  given (located n r)
+  (either (impossible (graph n r)) (someS (fun a => someS (fun b => certificate n r a b))))))
+@@ EmptyLaw : Prop
+allN (fun n => allR (fun r =>
+  given (located n r)
+  (iffP (impossible (graph n r)) (deny (consistent r)))))
+@@ BoundsLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b => allS (fun w => allN (fun i =>
+  given (located n r)
+  (given (certificate n r a b)
+  (given (fits r w)
+  (given (leN i n)
+  (both (leN (toCut a i) (toCut w i)) (leN (toCut w i) (toCut b i))))))))))))
+@@ BuildLaw : Prop
+allN (fun n => allR (fun r => allN (fun i => allN (fun j => allN (fun k => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (leN i j)
+  (given (leN j n)
+  (given (fits r a)
+  (given (fits r b)
+  (given (leN (across i j a) k)
+  (given (leN k (across i j b))
+  (both (fits r (realize a b i j k))
+    (eqN (across i j (realize a b i j k)) k)))))))))))))))
+@@ BetweenLaw : Prop
+allN (fun n => allR (fun r => allN (fun i => allN (fun j => allN (fun k => allN (fun x => allN (fun y =>
+  given (located n r)
+  (given (leN i j)
+  (given (leN j n)
+  (given (can r i j x)
+  (given (can r i j y)
+  (given (leN x k)
+  (given (leN k y)
+  (can r i j k))))))))))))))
+@@ EveryLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (certificate n r a b)
+  (allN (fun i =>
+  given (leN i n)
+  (allN (fun k =>
+  iffP (total i r k) (both (leN (toCut a i) k) (leN k (toCut b i))))))))))))
+@@ TrimLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (certificate n r a b)
+  (capTicket n r a b)))))
+@@ FinalLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (capTicket n r a b)
+  (allN (fun k =>
+  iffP (total n r k) (both (leN (toCut a n) k) (leN k (toCut b n))))))))))
+@@ MixedLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (capTicket n r a b)
+  (iffP (mixedEnd n r) (ltN (toCut a n) (toCut b n))))))))
+@@ FixedLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (capTicket n r a b)
+  (iffP (fixedEnd n r) (eqN (toCut a n) (toCut b n))))))))
+@@ UniqueLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (certificate n r a b)
+  (iffP (oneLine n r) (sameCuts n a b)))))))
+@@ RouteLaw : Prop
+allN (fun n => allR (fun r => allS (fun a => allS (fun b =>
+  given (located n r)
+  (given (capTicket n r a b)
+  (both (iffP (permits n r) (both (eqN (toCut a n) (toCut b n)) (below a n)))
+     (iffP (blocked n r) (both (eqN (toCut a n) (toCut b n)) (above a n)))))))))
+@@ CasesLaw : Prop
+allN (fun n => allR (fun r =>
+  given (located n r)
+  (either (impossible (graph n r)) (either (permits n r) (either (blocked n r) (mixedEnd n r))))))
+@@ ZeroLaw : Prop
+oneLine 5 (pairSheet 0 0)
+@@ ChoiceLaw : Prop
+mixedEnd 5 (pairSheet 1 1)
+@@ ClashLaw : Prop
+impossible (graph 5 (pairSheet 3 0))
+@@ SameLaw : Prop
+both (blocked 5 (pairSheet 3 3)) (deny (oneLine 5 (pairSheet 3 3)))
+@@ StarLaw : Prop
+allN (fun k =>
+  iffP (starCount k) (either (eqN k 1) (eqN k 3)))
+@@ GapLaw : Prop
+both (holes 0) (both (holes 2) (deny (holes 1)))

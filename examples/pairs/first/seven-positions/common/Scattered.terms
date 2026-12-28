@@ -1,0 +1,61 @@
+@@ ceiling
+  fun d L => before L 7 0 (top (plus L 1) (sub d 1))
+@@ target
+  fun d => top 8 (sub d 1)
+@@ price
+  fun d => before d 7 7 (before d 17 6 5)
+@@ permitted
+  fun d W b => both (leN 7 W) (either (leN 7 b)
+    (either (both (leN 7 d) (leN 6 b)) (both (leN 17 d) (both (leN 15 W) (leN 5 b)))))
+@@ StairLaw
+  allN (fun d => given (leN 6 d) (allN (fun L => allN (fun B => allN (fun N =>
+    iffP (decides d L B N) (leN B (ceiling d L)))))))
+@@ OutcomeLaw
+  allN (fun d => allN (fun x => allN (fun y => given (leN 6 d)
+    (given (paid d x) (given (paid d y) (iffP (eqN (modN x 256) (modN y 256))
+      (eqN (modN x (scale (target d))) (modN y (scale (target d))))))))))
+@@ FirstLaw
+  allN (fun N => allN (fun a => iffP (lasts 6 N a) (early a)))
+@@ LaterLaw
+  allN (fun d => allN (fun N => allN (fun a => given (leN 7 d)
+    (iffP (lasts d N a) (roster a)))))
+@@ CountsLaw
+  sizes
+@@ PaddedLaw
+  allN (fun d => allN (fun N => allN (fun W => allN (fun n =>
+    given (leN 6 d) (given (leN (plus 3 d) W) (given (paid d n) (padding d N W n)))))))
+@@ FixedLaw
+  allN (fun d => allN (fun N => allN (fun b => given (leN 6 d)
+    (iffP (possible d N b) (leN (price d) b)))))
+@@ ReachLaw
+  allN (fun d => allN (fun N => allN (fun W => allN (fun b => given (leN 6 d)
+    (iffP (room d N W b) (permitted d W b))))))
+@@ SevenLaw
+  allN (fun d => allN (fun N => given (leN 6 d) (reads d N first)))
+@@ SixLaw
+  allN (fun d => allN (fun N => given (leN 7 d) (reads d N middle)))
+@@ FiveLaw
+  allN (fun d => allN (fun N => given (leN 17 d) (reads d N five)))
+@@ RequiredLaw
+  allN (fun N => allPanels (fun l => iffP (reads 6 N l) (subset first l)))
+@@ NearbyLaw
+  allN (fun d => allN (fun N => allPanels (fun l => given (leN 7 d)
+    (given (within l 7) (given (leN (number l) 6) (iffP (reads d N l) (subset middle l)))))))
+@@ ClosestLaw
+  allN (fun d => allN (fun N => allPanels (fun l => given (leN 17 d)
+    (given (within l 15) (given (leN (number l) 5) (iffP (reads d N l) (subset five l)))))))
+@@ AdaptiveLaw
+  allN (fun d => allN (fun N => allN (fun b => given (leN 6 d)
+    (iffP (feedback d N b) (leN 5 b)))))
+@@ DirectedLaw
+  both (eqN (costA qfive) 5)
+    (allN (fun d => allN (fun N => given (leN 6 d) (can d N qfive))))
+@@ ReplyLaw
+  both (eqN (costA finalStep) 5)
+    (allN (fun d => allN (fun N => given (leN 7 d) (can d N finalStep))))
+@@ SplitLaw
+  both (eqN (costA qsix) 6)
+    (allN (fun d => allN (fun N => given (leN 6 d) (can d N qsix))))
+@@ FortyLaw
+  allN (fun N => both (reads 40 N five) (both (eqN (target 40) 39)
+    (both (deny (decides 40 6 1 N)) (decides 40 7 39 N))))

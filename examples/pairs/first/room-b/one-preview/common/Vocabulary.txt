@@ -1,0 +1,47 @@
+[Lean]
+import Advice
+open Stride
+
+namespace AdvicePreview
+
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def tracks (p : List Bool → Prop) := ∀ l, p l
+def len (l : List Bool) := l.length
+def guided (l : List Bool) := Advice.assisted l 6 Bool
+def unaided (l : List Bool) := Advice.assisted l 6 Unit
+def foresight (l : List Bool) := Preview.knows l false 6
+def rail := Nine.rail 6 17
+[Rocq]
+From Stdlib Require Import List Bool Arith Lia.
+Import ListNotations.
+
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition track := list bool.
+Definition tracks (p:track->Prop) := forall l,p l.
+Definition len (l:track) := length l.
+Definition move (l:track) i a j := i<=j /\ j<=i+6 /\ nth_error l j=Some a.
+Fixpoint feasible (l:track) i (xs:track) : Prop :=
+ match xs with []=>True | a::ys=> exists j, move l i a j /\ feasible l j ys end.
+Definition rule := track -> nat -> bool -> nat.
+Fixpoint follows (l:track) (r:rule) (prior:track) i (xs:track) : Prop :=
+ match xs with
+ | []=>True
+ | a::ys=>move l i a (r prior i a) /\ follows l r (prior++[a]) (r prior i a) ys
+ end.
+Definition assisted (l:track) (A:Type) := exists plan:A->rule,
+ forall xs, feasible l 0 xs -> exists u,follows l (plan u) [] 0 xs.
+Definition guided (l:track) := assisted l bool.
+Definition unaided (l:track) := assisted l unit.
+Definition foresight (l:track) (d:nat) :=
+ exists pick:bool->track->nat->nat, forall a xs, feasible l 0 (a::xs) ->
+ let j:=pick a (firstn d xs) (length xs) in move l 0 a j /\ feasible l j xs.
+Definition rail := [false;true;false;false;false;false;false;false;false;
+                    false;false;false;false;false;true;false;true].

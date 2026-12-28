@@ -1,0 +1,41 @@
+[Lean]
+import LineItems
+
+/-! The first reader keeps an exact number of bits. One load per (total, observed header). -/
+namespace OnePast
+open RunNames LineItems
+
+abbrev Matrix := Nat → View
+def allMatrix (p : Matrix → Prop) := ∀ f,p f
+def someMatrix (p : Matrix → Prop) := ∃ f,p f
+def addUp (v : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => addUp v i + v i
+
+def splitPairs (v : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => splitPairs v i + addUp v i * v i
+
+def minus (a b : Nat) := a-b
+def times (a b : Nat) := a*b
+def quotient (a b : Nat) := a/b
+def residue (a b : Nat) := a%b
+def under (a b : Nat) := decide (a<b)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool.
+Require Import RunNames LineItems.
+
+Definition Matrix := nat -> View.
+Definition allMatrix (p:Matrix -> Prop) := forall f,p f.
+Definition someMatrix (p:Matrix -> Prop) := exists f,p f.
+Fixpoint addUp (v:View) (n:nat) :=
+  match n with 0 => 0 | S i => addUp v i+v i end.
+
+Fixpoint splitPairs (v:View) (n:nat) :=
+  match n with 0 => 0 | S i => splitPairs v i + addUp v i * v i end.
+
+Definition minus (a b:nat) := a-b.
+Definition times (a b:nat) := a*b.
+Definition quotient (a b:nat) := a/b.
+Definition residue (a b:nat) := a mod b.
+Definition under (a b:nat) := a <? b.

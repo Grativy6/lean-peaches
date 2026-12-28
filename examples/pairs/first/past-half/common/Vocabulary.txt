@@ -1,0 +1,60 @@
+[Lean]
+import FinalBand
+namespace PastHalf
+open Window.K Window.Warning Window.Center
+def allN (p : Nat → Prop) := ∀ n,p n
+def someN (p : Nat → Prop) := ∃ n,p n
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (a b : Nat) := a=b
+def diff (a b : Nat) := a≠b
+def leN (a b : Nat) := a≤b
+def ltN (a b : Nat) := a<b
+def addN (a b : Nat) := a+b
+def subN (a b : Nat) := a-b
+def times (a b : Nat) := a*b
+def divides (a b : Nat) := a ∣ b
+def power (a b : Nat) := a^b
+def cut (a b : Nat) := a/b
+def bigger (a b : Nat) := max a b
+def next (x : Nat) := x+1
+def count := Window.K.ways
+def bin := Nat.choose
+def span := Window.Center.middle
+def warning := Window.Warning.Extra
+def visible := Beyond.visible
+def safeCompare := Beyond.quiet
+def tailValue (n k w u v : Nat) := count n k%2^w=2^u+2^v
+[Rocq]
+From Stdlib Require Import Arith Lia ZArith.
+Require OddArithmetic RowScale ShortPrice MiddleRow HalfSpan RatioGap Reference Movable SmallBand SmallTest LightBudget FullBand.
+Definition allN (p:nat->Prop) := forall n,p n.
+Definition someN (p:nat->Prop) := exists n,p n.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (a b:nat) := a=b.
+Definition diff (a b:nat) := a<>b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition addN (a b:nat) := a+b.
+Definition subN (a b:nat) := a-b.
+Definition times (a b:nat) := a*b.
+Definition divides := Nat.divide.
+Definition power := Nat.pow.
+Definition cut := Nat.div.
+Definition bigger := Nat.max.
+Definition next := S.
+Definition count := RowScale.ways.
+Definition bin := RowScale.F.bin.
+Definition span := HalfSpan.block.
+Definition warning := FullBand.widthHit.
+Definition visible := SmallBand.visible.
+Definition safeCompare := Reference.quiet.
+Definition tailValue (n k w u v:nat) :=
+  (Z.of_nat (count n k) mod 2^Z.of_nat w=2^Z.of_nat u+2^Z.of_nat v)%Z.

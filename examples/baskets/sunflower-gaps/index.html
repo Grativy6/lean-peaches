@@ -1,0 +1,344 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fifth gap · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+
+
+
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:820px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(322px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+.paper{position:relative;aspect-ratio:1.45;min-width:0;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse,#294844 0%,#0b2229 95%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{line-height:1.2;font-weight:600}.switch{display:flex;gap:5px;flex-wrap:wrap}.switch button{flex:1;min-width:0}.board button{background:#193942;border-color:#3d5f64;color:#edf3f2}.board button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}.board button:hover{border-color:var(--gold)}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#e2ede4}.legend b{border-radius:50%;border:2px solid var(--ice);width:11px;height:11px}.legend .cross{background:var(--gold);border-color:var(--gold)}.legend .straight{width:20px;height:2px;border:none;background:#f6fff3;border-radius:0}
+.panel{gap:14px;justify-content:flex-start}.panel h2{font-size:28px;margin-top:4px}.muted{font-size:14px;color:#47606b}.compare{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}.figure strong{font:400 37px/1 var(--serif);display:block;color:#225240}.figure small{font-size:10px;letter-spacing:.065em}
+.imp{text-align:left;border-left:3px solid #c0842a;padding-left:12px}.imp p{margin-top:5px;font-size:15px}
+.range{display:flex;flex-direction:column;gap:4px}input[type=range]{width:100%;cursor:pointer;margin:4px 0;accent-color:var(--pine);min-height:21px}
+label,output{font-size:14px;font-weight:600}output{font-variant-numeric:tabular-nums;color:#225743}.tape{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.tape button{font-size:13px;padding:9px;flex:1}
+button:disabled{opacity:.5;cursor:default}
+.sub{border:1px solid var(--line);background:#fffdf8;margin:15px 0;padding:20px 24px;border-radius:14px}.sub h2{font-size:26px}.sub p{margin-top:9px;max-width:900px}.tip{font-size:14px;color:#4c5c61}.reset{min-width:126px}
+details summary{font-size:16px;color:var(--pine);padding:9px 0}details+details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}code{font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.read{display:flex;flex-direction:column;gap:14px}footer{font-size:14px;margin:18px auto 30px}.links{display:flex;flex-wrap:wrap;gap:14px}hr{width:100%;border:none;border-top:1px solid var(--line);margin:0}
+[hidden]{display:none!important}.print{display:none}.mode{color:#a54e29}.rule{border-top:1px solid #33525c;padding-top:11px;color:#cadace;font-size:14px}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.board,.panel{padding:16px}.switch button{padding:8px;font-size:13px}.paper{aspect-ratio:1.18}.legend span{font-size:12px}.head p{font-size:16px}}
+@media(max-width:795px){.grid{display:block}.board{gap:12px}.panel{padding:18px}.paper{aspect-ratio:1.47}.mast small{display:none}.mast{min-height:51px}.head{padding:15px 0}.head h1{font-size:44px}.head p{font-size:15px}.range{gap:1px}.sub{padding:16px}}
+@media(max-width:460px){.board,.panel{padding:13px}.paper{aspect-ratio:1.27}.legend{gap:8px}.legend span{font-size:11px}.figure small{font-size:10px}.figure strong{font-size:34px}.switch button{padding:7px 6px}.head h1{font-size:39px}.panel h2{font-size:25px}.sub h2{font-size:24px}.tape button{padding:7px 5px}.rule{font-size:13px}.row{gap:7px}}
+@page{size:letter;margin:10mm}
+@media print{*{print-color-adjust:exact}body{zoom:.78;background:white}main,footer,.mast{width:99%}.grid{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);display:grid}.head h1{font-size:42px}.head{padding:14px 0}.mast{min-height:44px;padding:5px 10px}.screen,footer{display:none!important}.print{display:block}.sub{padding:16px;margin-top:14px}.board,.panel{padding:16px;gap:12px}.paper{aspect-ratio:1.16}.switch button{font-size:13px}.panel h2{font-size:24px}.legend span{font-size:12px}.sub p{font-size:15px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+
+
+
+<section class="head"><div><small>Basket 69 &nbsp; / &nbsp; Conjoined sunflowers</small>
+<h1>The fifth <i>gap</i></h1><p>Hide the flower and its centers. Could a single straight seam pass through all the vacancies? Try giving the observer fewer gaps, then give one back.</p></div><button class="reset screen" id="reset">Restore 62 gaps</button></section>
+<div class="grid">
+<section class="board">
+<div class="switch" aria-label="Display" role="group"><button id="head" aria-pressed="true">Whole head</button><button id="blind" aria-pressed="false">Gaps only</button><button id="rim" aria-pressed="false">Shared rim</button></div>
+<div class="paper"><canvas role="img" aria-label="Two golden-angle fields with selected null spots and the best fitting straight seam"></canvas></div>
+<div class="row legend" id="legend"><span><b></b>Null spot</span><span><b class="cross"></b>Seam hit</span><span><b class="straight"></b>Best line</span></div>
+<div class="rule" id="watch"></div>
+</section>
+<section class="panel">
+<div class="row"><small id="kind">Coordinates only</small><small class="mode" id="scope">Proof case</small></div>
+<div class="compare" aria-live="polite">
+<div class="figure"><strong id="count">62</strong><small id="labelA">Shown</small></div>
+<div class="figure"><strong id="hit">4</strong><small id="labelB">Best fit</small></div>
+<div class="figure"><strong id="miss">58</strong><small id="labelC">Off line</small></div>
+</div>
+<div class="imp" aria-live="polite"><h2 id="title"></h2><p id="verdict"></p></div>
+<div class="read" id="nullpanel">
+<div><div class="tape" role="group" aria-label="Keep which gaps"><button id="all" aria-pressed="true">All gaps</button><button id="tie" aria-pressed="false">Keep 4</button><button id="extra" aria-pressed="false">Add 1</button></div>
+<p class="muted" id="tip">“Keep” retains a set that one line can explain. “Add 1” returns one other vacancy.</p>
+<div class="range" hidden id="choose"><label class="row" for="another">Choose the extra gap <output id="offset"></output></label><input type="range" id="another" min="1" max="58" value="1" step="1"></div></div>
+<div class="switch" role="group" aria-label="Coordinate uncertainty"><button id="boxes" aria-pressed="true">Rounding squares</button><button id="exact" aria-pressed="false">Exact centers</button></div>
+</div>
+<div class="read" id="rimpanel" hidden>
+<div class="range"><label class="row" for="depth">Inward distance <output id="dep"></output></label><input id="depth" type="range" min="0" max="100" step="1" value="72"></div>
+<p class="muted" id="nested"></p>
+</div>
+<hr>
+<div class="range"><label class="row" for="overlap">Overlap across diameter <output id="ov"></output></label><input id="overlap" type="range" min="0" max="70" step="1" value="70"></div>
+<div class="range" id="rotation"><label class="row" for="turn">Right disk rotation <output id="rot"></output></label><input id="turn" type="range" min="0" max="360" step="1" value="32"></div>
+</section>
+</div>
+<section class="sub screen"><div class="row"><h2>Can the same spots come from both?</h2><button id="try">Try the two-gap case</button></div>
+<p>At 6% overlap and 180°, the two grids leave two vacancies. A straight seam can pass through both if the observer has no centers. Restore the head’s actual horizontal axis and the prediction changes.</p>
+<p class="tip" id="axis"></p></section>
+<section class="sub screen">
+<details><summary>What counts as evidence?</summary><p>The observer gets only the positions of the recorded gaps. One candidate is the two-grid rule that generated them. The other allows any subset of a single straight line, wherever that line lies. If a line fits, both explanations survive. With too few aligned gaps to fit the report, only the generating rule survives in this comparison.</p><p>The shared-rim view is a separate question with the centers supplied. The overlap lens is where both disks cover the same location. It displays which locations are possible in the geometric model, without assuming a particular gap must appear. A curved or branching seam could change the result.</p></details>
+<details><summary>How do we know we tried every angle?</summary><p>The reader checks projected distances along directions perpendicular to pairs of reported points, plus both axes. Between changes in projection order, the width needed for any fixed subset varies linearly with a normalized direction. Its minimum occurs at an endpoint. There is no angular sampling step.</p>
+<p id="equation"></p><p>Lean and Rocq use a different upper bound. Every two candidate anchors restrict where any third point could go. The proofs check that no pair of first anchors admits three later points in the recorded 62, even with rounding. An explicit line achieves four.</p></details>
+<details><summary>How are the null spots generated?</summary><p>Each equal-radius disk carries 377 sites at the golden angle. A pair with both sites in the overlap disappears when their separation falls below one third of a grid’s minimum spacing. The recorded vacancy is the midpoint. Each coordinate is rounded to the nearest thousandth of a disk radius.</p><p>“Exact centers” treats those rounded coordinates as exact. “Rounding squares” lets the true location fall anywhere in the corresponding closed square. The circular marks are enlarged to be visible.</p>
+<p>Only the fixed 70% and 32° table has the paired numerical certificate. Other settings run the geometric algorithm. A real sunflower could have other causes for gaps, and mature florets may hide empty positions.</p></details>
+</section>
+<section class="sub print"><h2>When is the fifth gap decisive?</h2>
+<p>The 62 recorded centers are rounded to thousandths of a disk radius. If the reported numbers are exact, a straight line can contain at most two. Allow for rounding and a line can meet four of the little squares. No straight line can meet five.</p>
+<p>Keep the four that one line reaches. The two-grid rule and a seam whose direction is unknown can both account for those four. Return any other reported gap. Within these two models, the straight seam is now impossible.</p>
+<p>The common-rim geometry supplies a line where fronts meet. Making that line the only place for gaps is a modeling choice. No conclusions about an individual plant follow without more evidence.</p></section>
+</main>
+<footer><span>PEACHES &nbsp; / &nbsp; The fifth gap</span><div class="links"><a href="ARGUMENT.md">Argument</a><a href="examples/70-32.csv">Coordinates</a><a href="lean/SunflowerGaps.lean">Lean</a><a href="rocq/SunflowerGaps.v">Rocq</a><a href="MAP.md">Replay</a><a href="example.pdf">Print</a></div></footer><script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const overlap=$('overlap'),turn=$('turn'),depth=$('depth');
+let display='head', subset='all', width=1, frame=0;
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+// Only the position columns are passed to this observer.
+function read(spots,d){
+  let best={n:0,u:1,v:0,h:0};
+  function ask(u,v){
+    if(!u&&!v)return;
+    let w=d*(Math.abs(u)+Math.abs(v));
+    const b=spots.map(([x,y])=>u*x+v*y).sort((a,b)=>a-b);
+    for(let i=0,j=0;j<b.length;j++){
+      while(b[j]-b[i]>w)i++;
+      if(j-i+1>best.n)best={n:j-i+1,u,v,h:b[i]+b[j]};
+    }
+  }
+  ask(1,0);ask(0,1);
+  for(let i=0;i<spots.length;i++)for(let j=0;j<i;j++){
+    ask(spots[i][1]-spots[j][1],spots[j][0]-spots[i][0]);
+  }
+  return best;
+}
+function onLine(p,r,d){
+  return Math.abs(2*(r.u*p[0]+r.v*p[1])-r.h)<=d*(Math.abs(r.u)+Math.abs(r.v));
+}
+function line(r,scale){
+  const {u,v,h}=r,den=Math.hypot(u,v),x=u*h/(2000*den*den),y=v*h/(2000*den*den);
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(u,-v));
+  ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.strokeStyle='#051921';ctx.lineWidth=4/scale;ctx.stroke();
+  ctx.lineWidth=1.8/scale;ctx.strokeStyle='#f4f4da';ctx.stroke();ctx.restore();
+}
+function ringView(a,t){
+    const h=Math.sqrt(1-a*a),c=palette;
+    const half=Math.acos(-a),delta=Math.asin(a);
+    function front(u){
+      ctx.beginPath();
+      const s=Math.max(-1,Math.min(1,h/(u||1e-8))),start=u>h?Math.acos(s):0;
+      for(const sign of [-1,1]){
+        const inner=u*Math.sin(start);
+        ctx.moveTo(sign*inner,-h+u*Math.cos(start));
+        for(let j=1;j<=32;j++){
+          const ang=start+(delta-start)*j/32;
+          ctx.lineTo(sign*u*Math.sin(ang),-h+u*Math.cos(ang));
+        }
+        for(let j=0;j<=108;j++){
+          const b=half*(2*j/108-1);
+          ctx.lineTo(sign*(a+(1-u)*Math.cos(b)),(1-u)*Math.sin(b));
+        }
+        for(let j=32;j>=0;j--){
+          const ang=start+(delta-start)*j/32;
+          ctx.lineTo(sign*u*Math.sin(ang),h-u*Math.cos(ang));
+        }
+      }
+    }
+    ctx.lineJoin='round';
+    for(let j=1;j<20;j++){
+      front(j/20);ctx.globalAlpha=j/20<t?.71:.22;ctx.lineWidth=.008;ctx.strokeStyle=j%2?c.seed:c.tip;ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    ctx.beginPath();ctx.moveTo(-a,0);ctx.lineTo(a,0);ctx.lineWidth=.018;ctx.strokeStyle=c.shadow;ctx.stroke();
+    ctx.lineWidth=.012;ctx.strokeStyle=c.tip;ctx.setLineDash([.045,.027]);ctx.stroke();ctx.setLineDash([]);
+    for(const x of [-a,a]){dot(x,0,.033,c.shadow);dot(x,0,.020,c.tip)}
+    if(t>h){
+      const end=Math.sqrt(t*t-h*h);
+      ctx.beginPath();ctx.moveTo(-end,0);ctx.lineTo(end,0);ctx.strokeStyle=c.tip;ctx.lineWidth=.022;ctx.stroke();
+    }
+    front(t);ctx.lineWidth=.039;ctx.strokeStyle=c.shadow;ctx.stroke();
+    ctx.lineWidth=.022;ctx.strokeStyle=c.ice;ctx.stroke();
+    if(Math.abs(h-t)<1e-8)dot(0,0,.024,c.cream);
+
+}
+function update(){
+ frame=0;
+ const w=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.max(2,Math.min(3,window.devicePixelRatio||1));
+ if(!w||!H)return;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(H*dpr);
+ ctx.fillStyle='#102a31';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const a=1-(+overlap.value)/100,perc=+overlap.value,angle=+turn.value;
+ const f=scene(a,angle),xs=f.gaps.map(p=>p.slice(0,2));
+ const choice=read(xs,width),kept=xs.filter(p=>onLine(p,choice,width)),missed=xs.filter(p=>!onLine(p,choice,width));
+ const another=$('another');another.max=Math.max(1,missed.length);
+ const firstMiss=missed[+another.value-1]||missed[0];
+ if(subset==='extra'&&!firstMiss)subset='tie';
+ $('choose').hidden=subset!=='extra';$('tip').hidden=subset==='extra';
+ $('offset').textContent=another.value+' of '+missed.length;
+ const points=subset==='all'?xs:subset==='tie'?kept:kept.concat([firstMiss]);
+ const fit=choice.n,seen=points.length,missing=seen-fit;
+ const rim=display==='rim',full=display==='head',isTrial=perc===70&&angle===32;
+ const scale=display==='blind'?Math.min(w,H)/2.17:Math.min(w/(2.02*(1.35+a)),H/2.71);
+ ctx.setTransform(scale*dpr,0,0,scale*dpr,canvas.width*.5,canvas.height*.5);
+ if(full||rim){
+   petals(a);disk(a);
+   if(full){
+     for(const [k,grid] of [f.left,f.right].entries())for(const p of grid)if(!f.removed[k].has(p[3]))floret(p,k);
+     ctx.fillStyle='rgba(4,20,23,.27)';outline(a);ctx.fill();
+   }
+ }else{
+   ctx.fillStyle='#45605c';
+   for(let i=-16;i<=16;i++)for(let j=-16;j<=16;j++)dot(i/10,j/10,.0028,'#547470');
+ }
+ if(rim)ringView(a,+depth.value/100);
+ else{
+   if(seen>=2)line(choice,scale);
+   for(const p of points){
+     const x=p[0]/1000,y=p[1]/1000,ok=onLine(p,choice,width);
+     const r=full?Math.max(.043,4/scale):Math.max(.028,4/scale);
+     dot(x,y,r+.006,'#081b21');ctx.beginPath();ctx.arc(x,y,r,0,tau);
+     ctx.lineWidth=Math.max(1.4/scale,.008);ctx.strokeStyle=ok?'#ffcb5f':'#9de6f8';ctx.stroke();
+     if(ok)dot(x,y,r*.57,'#ffcd66');
+   }
+ }
+ for(const id of ['head','blind','rim'])$(id).setAttribute('aria-pressed',String(display===id));
+ for(const id of ['all','tie','extra'])$(id).setAttribute('aria-pressed',String(subset===id));
+ $('exact').setAttribute('aria-pressed',String(width===0));$('boxes').setAttribute('aria-pressed',String(width===1));
+ $('nullpanel').hidden=rim;$('rimpanel').hidden=!rim;$('rotation').hidden=rim;
+ $('ov').textContent=perc+'%';$('rot').textContent=angle+'°';$('dep').textContent=depth.value+'% of radius';
+ $('tie').textContent='Keep '+fit;$('tie').disabled=!fit||fit===xs.length;$('extra').disabled=!firstMiss;
+ $('kind').textContent=rim?'Centers supplied':'Coordinates only';
+ $('scope').textContent=rim?'Boundary geometry':isTrial?'Paired proof case':'Computed example';
+ $('legend').innerHTML=rim?'<span><b class="straight"></b>Inward front</span><span><b class="cross"></b>Closure axis</span>':'<span><b></b>Off line</span><span><b class="cross"></b>Seam hit</span><span><b class="straight"></b>Best line</span>';
+ let values,labels;
+ const known=points.filter(p=>2*Math.abs(p[1])<=width&&2*Math.abs(p[0])<=20*(100-perc)+width).length;
+ $('axis').textContent=seen?'With the displayed centers, the horizontal segment between them meets '+known+' of the '+seen+' selected positions at this precision.':'No vacancies are marked in the current report.';
+ if(rim){
+   const gap=100-perc,step=+depth.value,s=step*step+gap*gap-10000;
+   values=[perc+'%',Number((Math.sqrt(10000-gap*gap)).toFixed(1))+'%',step+'%'];
+   labels=['Overlap','Pinch depth','Depth now'];
+   $('title').textContent=step===100?'Two endpoints':s<0?'One loop':s===0?'First contact':'Two loops';
+   $('verdict').textContent=step===100?'The last two points are the disk centers.':s<0?'The front has not reached the waist. Increase the inward distance.':s===0?'Opposing fronts first touch at the midpoint.':'The bright part of the gold line is where opposing sides have already met.';
+   $('nested').textContent=perc>=50?'At this overlap the whole closure segment fits in the lens. A location on it cannot, by itself, rule out the lens.':'The ends of the closure segment extend outside the overlap lens. A gap there could rule out the lens model.';
+   $('watch').textContent='One rim, stepped inward at a constant distance. The line gives possible locations for gaps. The construction does not force any vacancies.';
+ }else{
+   values=[seen,fit,missing];labels=['Shown','Best fit','Off line'];
+   $('title').textContent=missing?'No straight seam fits':seen?'Both stories fit':'No gaps to compare';
+   $('verdict').textContent=missing?'Every straight line misses at least '+missing+' of these '+(width?'squares.':'centers.')+' The two spiral grids can account for all of them.':
+     'A single straight line can meet every reported position. The two-grid rule also generated them. The gaps alone leave the history open.';
+   $('watch').textContent=(full?'The drawing shows the head. The line finder only gets the selected gap coordinates.':'The centers and orientation are hidden. The line can move and turn.')+' '+(width?'One grid square is 0.001 radius wide.':'The rounded centers are treated as exact.');
+ }
+ for(let i=0;i<3;i++){$(['count','hit','miss'][i]).textContent=values[i];$('label'+'ABC'[i]).textContent=labels[i]}
+ $('equation').textContent=seen>=2?'One line at this setting has 2 × ('+choice.u+'x '+(choice.v<0?'− ':'+ ')+Math.abs(choice.v)+'y) = '+choice.h+' in thousandths of a radius.':'No unique direction is available from fewer than two spots.';
+ canvas.setAttribute('aria-label',$('title').textContent+'. '+$('verdict').textContent);
+}
+function refresh(){if(!frame)frame=requestAnimationFrame(update)}
+function select(s){display=s;refresh()}
+for(const id of ['head','blind','rim'])$(id).onclick=()=>select(id);
+for(const id of ['all','tie','extra'])$(id).onclick=()=>{subset=id;if(id!=='all')display='blind';refresh()};
+for(const el of [overlap,turn])el.oninput=()=>{subset='all';refresh()};
+depth.oninput=refresh;$('another').oninput=refresh;
+$('boxes').onclick=()=>{width=1;refresh()};$('exact').onclick=()=>{width=0;refresh()};
+function scenario(o,r,mode){overlap.value=o;turn.value=r;depth.value=72;$('another').value=1;width=1;subset='all';select(mode)}
+$('reset').onclick=()=>scenario(70,32,'head');
+$('try').onclick=()=>{scenario(6,180,'blind');document.querySelector('.grid').scrollIntoView({block:'nearest'})};
+new ResizeObserver(refresh).observe(canvas.parentNode);window.addEventListener('beforeprint',update);update();
+</script></body></html>

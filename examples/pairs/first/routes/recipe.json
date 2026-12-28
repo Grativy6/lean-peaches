@@ -1,0 +1,80 @@
+{
+  "module": "DeskRoutes",
+  "lean": [
+    "ChainOrCut",
+    "Paths",
+    "Scopes"
+  ],
+  "rocq": [],
+  "expected": {
+    "lean": 19,
+    "rocq": 23
+  },
+  "inventory": {
+    "pins.json": "3ec61766022497b01f5d19a9ee555c94ad872c7648cdb957435dfd0b15ca3085",
+    "common/DeskRoutes.terms": "feecac2de1c5a84cad36655535ebd25468b1e61e10c2db449d0a1b8012976b98",
+    "common/Vocabulary.txt": "44ef397eae827b3561866424da0840d0fb8a8d6bf0db6255d058ef90801340f8"
+  },
+  "bridges": {
+    "chain_law": [
+      "ChainOrCut.chain_or_cut",
+      "DeskRoutes.reaches_agree",
+      "DeskRoutes.walls_agree"
+    ],
+    "insert_law": [
+      "Peach151.insert_iff"
+    ],
+    "mixed_law": [
+      "Peach151.mixed_iff_receipts"
+    ]
+  },
+  "leanClosed": [
+    "cut_law",
+    "chain_law",
+    "insert_law",
+    "self_law",
+    "weak_law",
+    "stable_law",
+    "dne_law",
+    "rail_law",
+    "other_law",
+    "toggle_track",
+    "flip_law",
+    "loop_law"
+  ],
+  "rocqClassic": [
+    "mixed_law"
+  ],
+  "controls": [
+    [
+      "Use only the possible links for a definite path",
+      "(ways V lo s t) (wall V hi s t)",
+      "(ways V hi s t) (wall V hi s t)"
+    ],
+    [
+      "Reverse the return path",
+      "(deny (ways V g c p))",
+      "(deny (ways V g p c))"
+    ],
+    [
+      "Admit strict self-dependence",
+      "fun i => deny (clean V (add V g i i))",
+      "fun i => clean V (add V g i i)"
+    ],
+    [
+      "Require two walls instead of a wall and a return",
+      "iffP (mixed W V q s)\n    (both (inSome W s (separates W V q)) (inSome W s (returns W V q)))",
+      "iffP (mixed W V q s)\n    (both (inSome W s (separates W V q)) (inSome W s (separates W V q)))"
+    ],
+    [
+      "Claim the exit survives a toggle",
+      "(deny (ReturnRail n w))",
+      "(ReturnRail n w)"
+    ],
+    [
+      "Use one negation in the logic test",
+      "implies (deny (deny P)) P",
+      "implies (deny P) P"
+    ]
+  ]
+}

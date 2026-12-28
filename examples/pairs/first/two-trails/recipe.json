@@ -1,0 +1,189 @@
+{
+  "module": "TwoTrails",
+  "expected": {
+    "lean": 22,
+    "rocq": 21
+  },
+  "bridges": {
+    "visit_law": [
+      "Source17.reaches_all"
+    ],
+    "closure_law": [
+      "Source17.closes_all"
+    ],
+    "sound_law": [
+      "Source17.correct"
+    ],
+    "reports_law": [
+      "Trace17.record"
+    ],
+    "values_law": [
+      "Trace17.answers"
+    ],
+    "fork_law": [
+      "Trace17.controls"
+    ],
+    "withdraw_law": [
+      "Source17.no"
+    ],
+    "confirm_law": [
+      "Source17.yes"
+    ],
+    "open_law": [
+      "Source17.undecided"
+    ],
+    "distance_law": [
+      "Source17.cheap"
+    ],
+    "all_law": [
+      "Source17.full_price"
+    ],
+    "disagree_law": [
+      "Source17.split_answers"
+    ],
+    "fresh_law": [
+      "Trace17.fresh_cost"
+    ],
+    "copy_law": [
+      "Trace17.copy_cost"
+    ],
+    "missing_law": [
+      "Trace17.missing_cost"
+    ],
+    "receipt_law": [
+      "Trace17.receipt"
+    ],
+    "clean_law": [
+      "Search17.fresh"
+    ],
+    "diversion_law": [
+      "Search17.two"
+    ],
+    "search_law": [
+      "Search17.lower"
+    ],
+    "scan_law": [
+      "Search17.upper"
+    ],
+    "prior": [
+      "TwoEndorsements.trial_law"
+    ]
+  },
+  "controls": [
+    [
+      "Read from a different start",
+      "(reachable g a y)",
+      "(reachable g y a)"
+    ],
+    [
+      "Exchange closure and a gap",
+      "(resolved g a)",
+      "(deny (resolved g a))"
+    ],
+    [
+      "Report a source other than the one queried",
+      "(holds g m a b r))))",
+      "(holds g m b b r))))"
+    ],
+    [
+      "Treat a copy as a fresh check",
+      "(outcome ledger) noR",
+      "(outcome ledger) yesR"
+    ],
+    [
+      "Keep a missing record but mark it closed",
+      "(link 6 empty)) splitB",
+      "(link 6 empty)) agree"
+    ],
+    [
+      "Mistake a cycle for a root",
+      "(secondAt cycle agree 3 4 basis) openR",
+      "(secondAt cycle agree 3 4 basis) yesR"
+    ],
+    [
+      "Reverse the disagreement test",
+      "(eqB m splitB) (joined g a b us)",
+      "(eqB m agree) (joined g a b us)"
+    ],
+    [
+      "Forget the second footprint",
+      "(holds g m a b openR) (allRead g a b us)",
+      "(holds g m a b openR) (allRead g a a us)"
+    ],
+    [
+      "Give a free step toward a shared record",
+      "(closeBy g a b k)",
+      "(closeBy g a b (addN k 1))"
+    ],
+    [
+      "Demand a record for a visible disagreement",
+      "price g splitB a b noR 0",
+      "price g splitB a b noR 1"
+    ],
+    [
+      "Omit the last fresh record",
+      "price (file test) agree 3 4 yesR 4",
+      "price (file test) agree 3 4 yesR 3"
+    ],
+    [
+      "Charge for the common endpoint",
+      "price (file ledger) agree 3 4 noR 2",
+      "price (file ledger) agree 3 4 noR 3"
+    ],
+    [
+      "Treat silence as a documented gap",
+      "price (file lost) agree 3 4 openR 4",
+      "price (file lost) agree 3 4 openR 3"
+    ],
+    [
+      "Replace the ledger in the receipt",
+      "(link 4 (link 5 empty))",
+      "(link 4 (link 1 empty))"
+    ],
+    [
+      "Find every diversion in one read",
+      "(change n i) agree 0 1 noR 2",
+      "(change n i) agree 0 1 noR 1"
+    ],
+    [
+      "Demand one more than the search price",
+      "(addN n 1) (queries (change n i) t)",
+      "(addN n 2) (queries (change n i) t)"
+    ],
+    [
+      "Skip the last possible name",
+      "(queries g (scan (leaves n))) (addN n 1)",
+      "(queries g (scan (leaves n))) n"
+    ]
+  ],
+  "deepStack": true,
+  "rocqBytecode": true,
+  "kernelSeconds": 7200,
+  "lean": [
+    "TwoReadings",
+    "TwoEndorsements",
+    "Source17",
+    "Footprints",
+    "HeldRecords",
+    "FewRecords",
+    "FourTrails",
+    "Finding"
+  ],
+  "rocq": [
+    "TwoEndorsements",
+    "Source17",
+    "Footprints",
+    "HeldRecords",
+    "FewRecords",
+    "FourTrails",
+    "Finding"
+  ],
+  "inventory": {
+    "pins.json": "8b523805b996e222cd82c5e4df28834f7e05408f2087a859ba5323d7ac425841",
+    "common/Vocabulary.txt": "3d1fa92d24cdf5c3e11ddd2c243e7a49bcd8d8a0c88fc7ff2c961c27c6f7c0a9",
+    "common/TwoTrails.terms": "db643b39ff84030ad08998f867cf2793c0b36fec696f4207d2b11167f06f236e",
+    "check.py": "93a9acb712225b2076005c67607cc8898c523add950fbde1ad97633b24a36f84",
+    "records.py": "eef879b45791b816c3d7e5629c44f6501274f86aa53dcda82d37162c9d69bc26",
+    "cases.js": "a1d2c6b9b9b72084cb39b7720b6102ae98f6a0fb95139afd5a9d32d69cedec4a"
+  }
+}

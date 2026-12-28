@@ -1,0 +1,43 @@
+# When A comes back 🍐
+
+[Try it](index.html) · [Proof map](MAP.md) · [Common statements](common/FirstOffer.terms)
+
+## Human notes
+
+25 December 2026 · Room A on Dust for Chris Pang. This pairs the selected result in Gen 1 #021, *The Cost of Remembering*. It also takes up the original guide’s last question. What could the listener forget if an ID could return only on the very next turn?
+
+I interpret this as one consecutive block per ID. AAA and AABB are legal. ABA breaks the promise at the final A. Every ID arrives by name. There is one episode, no reset, and no other view of history. We count fixed-width bits of private state. Code and input IDs are free in this model. A charge is an abstract yes or no, with no claim about who deserves a real charge.
+
+## Three jobs for the same little machine
+
+Ask about A after each of three possible histories.
+
+| History | If any return is allowed | If we trust the promise | If we also check the promise |
+| --- | --- | --- | --- |
+| AB | Repeat | Outside the promise | Late return |
+| BA | Repeat | Repeat | Repeat |
+| CB | First offer | First offer | First offer |
+
+In the middle column, the small listener has no obligation on ABA. An external observer can see the problem. The listener that only remembers B cannot tell ABA from CBA.
+
+| Job | Exact states for n ≥ 1 | States for 17 | Bits for 17 |
+| --- | ---: | ---: | ---: |
+| Always charge the first offer, decline every repeat | 2ⁿ | 131,072 | 17 |
+| Same job on promised streams | n + 1 | 18 | 5 |
+| Distinguish first offer, legal repeat and first violation | 1 + n × 2ⁿ⁻¹ | 1,114,113 | 21 |
+
+Zero possible IDs still needs one start state, costing zero bits.
+
+## What each proof establishes
+
+**Unrestricted.** Every subset of IDs can be the set already seen. Pick an ID in the difference of two subsets. Its next offer forces different answers. A bit per ID suffices. The source card’s necessity and sufficiency, including the bit threshold, are paired in Lean and Rocq.
+
+**Trust the input.** The empty history and the n histories with one offer must reach distinct states. For any two of these, there is a question that needs opposite answers, and is legal after both. Remember just the most recent ID or an empty marker. Charge when the incoming ID differs, then remember it. The promise makes this exact. Lean and Rocq prove both directions for every n and state budget.
+
+**Check the input.** Stop on the first violation. Until then, the listener must also identify every first offer and every allowed repeat. Try every ID as a hypothetical next question from the same state. The IDs called first are precisely the unseen ones. The only ID called a legal repeat is the last one, if the history is nonempty. All other seen IDs would be late. So the full table of answers determines the pair of seen set and last ID, and that pair determines every answer. This is AuditLaw. RangeLaw proves that every last ID and every choice of other seen IDs are reachable by a legal prefix.
+
+**Counting by hand.** In a nonempty history choose the last ID in n ways. Each of the remaining n − 1 IDs may be seen or unseen. A representative lists the chosen others once each, then the last ID. Add one state for the empty history. The states suffice online. Insert a first ID and set it as last. Leave the state unchanged on an immediate repeat. Report and stop on a late return. No error state is needed because no later answer is asked for. Thus the count is exact. At 17 it lies strictly above 2²⁰ and below 2²¹. The third count and this implementation argument are human deductions from the paired laws. They are separate from the first two fully formal state bounds.
+
+## Unresolved
+
+If the listener only has to catch a violation, can it forget the difference between an allowed first offer and an allowed repeat? The third price above requires both jobs.

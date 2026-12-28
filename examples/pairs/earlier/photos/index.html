@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One more clue · Photos at the Pie Fair</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　168 × 169</b><nav><a href="#clue">Seven signs</a><a href="#desk">Your album</a><a href="#rule">The price</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>One more clue</h1>
+ <p>Jo has photos of the pie fair. A cloth hides the one wrong sign. If one photo goes missing, can a single new clue give away a baker’s sale?</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#234452" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <g transform="rotate(-13 84 81)">
+ <rect x="20" y="17" width="114" height="110" rx="6" fill="#fffaf1"/>
+ <path fill="#c4dfd2" d="M30 28h94v72H30z"/><path d="M30 79q24-11 47 0t47 0v21H30z" fill="#8db9a3"/>
+ <circle cx="50" cy="48" r="9" fill="#f9c467"/><path d="M34 113h42m6 0h8"/>
+ </g>
+ <g transform="rotate(10 153 68)">
+ <rect x="87" y="17" width="114" height="110" rx="6" fill="#fffdf9"/>
+ <path d="M97 27h94v73H97Z" fill="#c3dfe4"/>
+ <path d="M97 77h94v23H97Z" fill="#e9ca91"/>
+ <path d="M113 54v34h62V54M114 75h60" fill="#fff9ea"/>
+ <path d="M107 57 120 37h48l13 20v6q-8 9-15 0-7 9-15 0-7 9-14 0-7 9-15 0-7 9-15 0Z" fill="#dd8359"/>
+ <path d="m130 38-7 19v6m16-25-2 19v6m12-25 2 19v6m7-25 8 19v6" stroke="#fff4d8" stroke-width="5"/>
+ <path d="M107 57h74M97 110h45m5 0h18"/>
+ </g>
+</svg>
+</section>
+<section class="demo" id="clue">
+ <div class="kicker">01　/　Two meanings of protection</div>
+ <h2>Seven signs, five suspects</h2>
+ <p>Each stall sold zero pies or one. Every neighboring pair sold one together, except for one pair that sold zero. The wrong sign is between those two stalls. Jo still suspects signs <b>0, 1, 3, 4 and 6</b>.</p>
+ <div class="reading">
+  <b>Which sign was wrong?</b>
+  <div class="strip" aria-label="Possible sign numbers"> <span>0</span><span>1</span><span>3</span><span>4</span><span>6</span></div>
+  <b>Stall 4’s sale in each case</b>
+  <div class="strip results"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+ </div>
+ <p>Sign 0 really was wrong. A true clue could eliminate any <b>one rival</b>, never sign 0. Could that clue force Jo to know stall 4’s sale?</p>
+ <div class="buttons"><button id="yes" class="soft">Yes, one clue can</button><button id="no">No, both survive</button></div>
+ <div id="answer" hidden aria-live="polite"><b id="feedback"></b>
+  <p>Now suppose sign 1 had been the real fault. “It wasn’t sign 0” would be a true clue. Jo would know that stall 4 sold zero. The eleven-sign example below keeps these same suspects when Jo loses photo B. Try excluding sign 0 there.</p></div>
+</section>
+<section id="desk">
+ <div class="kicker">02　/　Remove one photograph</div>
+ <h2>Try your own album</h2>
+ <p>List the hidden signs in each photo. Sign j sits between stalls j and j+1. Number from zero. On an odd ring the final stall repeats the first. The same calculations work for a line with one more stall than signs.</p>
+ <div class="buttons" id="presets"><button class="soft" id="classic">Seven signs</button><button class="soft" id="nine">Nine signs</button><button class="soft" id="split">Two promises</button><button class="soft" id="conflict">No common fault</button></div>
+ <div class="edit">
+  <label>Signs<input id="m" type="number" min="1" max="25" value="11"></label>
+  <label>Photos<input id="d" type="number" min="1" max="8" value="2"></label>
+  <label>Extra exclusions<input id="extra" type="number" min="0" max="11" value="1"></label>
+  <label>Correction<select id="s"><option value="0">Zero</option><option value="1">Two</option></select></label>
+ </div>
+ <div id="lists"></div>
+ <p class="muted">Enter distinct positions in increasing order. The builder uses the photo count and extra exclusions to choose the smallest layout, with sign 0 as the fault.</p>
+ <div class="buttons"><button id="run">Check the album</button><button id="build" class="soft">Build the smallest</button></div>
+ <p id="message" role="status"></p>
+ <div id="report" hidden>
+  <p id="cost"></p>
+  <div class="figures">
+   <div><b>Protect the actual fault</b><span id="actual"></span>Clues must keep the fault from the full album.</div>
+   <div><b>Protect any possible fault</b><span id="any"></span>Clues may keep any location still possible in this view.</div>
+  </div>
+  <section class="demo">
+   <h3>Follow the witnesses</h3>
+   <p>Choose the photograph Jo loses. Then pick a stall and see which surviving faults give each sale.</p>
+   <div class="buttons"><label>Missing photo <select id="skip"></select></label><label>Stall <select id="stall"></select></label></div>
+   <p id="live"></p>
+   <div class="witnesses">
+    <div><b>Zero sold</b><span id="zero"></span></div>
+    <div><b>One sold</b><span id="one"></span></div>
+   </div>
+   <div class="buttons"><button id="erase" class="soft">Try the smallest exclusion</button><button id="restore" class="soft">Restore all</button></div>
+   <p id="outcome" aria-live="polite"></p><p id="margin" class="muted"></p>
+  </section>
+  <button class="soft" id="again">Recheck the evidence</button>
+ </div>
+ <div class="carry">
+  <label for="note">What would the next reviewer need to know?</label>
+  <textarea id="note" rows="2" placeholder="Leave a challenge with the result"></textarea>
+  <div class="buttons"><button id="save" hidden>Save result + note</button><button class="soft" id="question">Save inputs</button></div>
+  <p class="muted">The receipt keeps all surviving locations for every missing photograph and stall. Files stay on your device. <a href="MAP.md">Replay a saved result</a></p>
+ </div>
+</section>
+<section id="rule" class="demo">
+ <div class="kicker">03　/　The two prices coincide</div>
+ <h2>A pair for each extra possibility</h2>
+ <p>Each rival changes the sale of exactly one baker beside the real fault. To keep both bakers protected after one exclusion, each needs two rivals of their own. That is four per missing photograph, plus the one real sign shared across the album.</p>
+ <p>With two photographs that takes nine signs. With three it takes thirteen. At the minimum, the two promises force the same neighboring pairs.</p>
+ <button id="thirteen">Load thirteen signs</button>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="ARGUMENT.md">Proof</a><a href="CARD.md">Row key</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav><p>Room A　/　28 December 2026　·　The Pie Fair</p></footer>
+<script src="photos.js"></script><script src="audit.js"></script><script src="page.js"></script>
+</body></html>

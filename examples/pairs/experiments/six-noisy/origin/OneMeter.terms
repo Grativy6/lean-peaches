@@ -1,0 +1,41 @@
+@@ ClosedLaw
+allType (fun X => allType (fun Z =>
+  allSignal X (fun f => allMap X Z (fun ask => allR (fun eps =>
+    iffP (exactMeter X Z f ask eps)
+      (allOf X (fun u => allOf X (fun v => implies (different Z (ask u) (ask v))
+        (ltR (mul two eps) (distance (f u) (f v)))))))))))
+@@ TouchLaw
+allR (fun a => allR (fun b => allR (fun eps =>
+  iffP (leR (distance a b) (mul two eps))
+       (both (leR (distance a (aMid a b)) eps) (leR (distance b (aMid a b)) eps)))))
+@@ NamedLaw
+allPoint (fun w => allR (fun eps =>
+  iffP (identified w eps) (ltR (mul two eps) (mag (residual w)))))
+@@ BoundaryLaw
+allR (fun eps => iffP (identified extra eps) (ltR eps one))
+@@ ScaledLaw
+allR (fun k => allR (fun eps =>
+  iffP (identified (scale k extra) eps) (ltR eps (mul k k))))
+@@ price
+fun u v eps tol =>
+  either (eqR v zero)
+    (both (deny (eqR u zero)) (leR (mul eps (mag v)) (mul tol (mag u))))
+@@ SharpLaw
+allR (fun u => allR (fun v => allR (fun eps => allR (fun tol =>
+  implies (leR zero eps) (implies (leR zero tol)
+    (iffP (scalarReader u v eps tol) (price u v eps tol)))))))
+@@ ModelLaw
+allPoint (fun w => allPoint (fun v => allR (fun eps => allR (fun tol =>
+  iffP (probeReader w v eps tol) (scalarReader (residual w) (residual v) eps tol)))))
+@@ TransferLaw
+allPoint (fun w => allPoint (fun v => allR (fun eps => allR (fun tol =>
+  implies (leR zero eps) (implies (leR zero tol)
+    (iffP (probeReader w v eps tol) (price (residual w) (residual v) eps tol)))))))
+@@ NoisyLaw
+allPoint (fun w => allPoint (fun v => allR (fun eps =>
+  implies (ltR zero eps)
+    (iffP (probeReader w v eps zero) (swept v)))))
+@@ EightyOneLaw
+allR (fun eps => allR (fun tol =>
+  implies (leR zero eps) (implies (leR zero tol)
+    (iffP (probeReader extra missed eps tol) (leR (mul multiple eps) tol)))))

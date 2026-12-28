@@ -1,0 +1,40 @@
+[
+  {
+    "b": 12,
+    "run": "B12 · The third explanation",
+    "question": "Which groupings can a conversation produce?",
+    "scope": "Every partition of the 27 clear cells into rectangles of size at least three. Both roles fixed. Count a cut and its reverse once.",
+    "python": "Enumerate all clear rectangles. Cover the least-supported free cell first. Minimize depth over valid splits.",
+    "rust": "Place the eight complementary cells first. Connect rows or columns forced to remain together. Try depth caps.",
+    "shared": "Ordered three-term inputs, exact decisions and three distinct pairs per clear transcript. Both readers use the same encoding.",
+    "status": "Match",
+    "finding": "64 partitions · 7 symmetry families",
+    "breakdown": "18 need six answers · 12 need seven · 34 cannot start",
+    "limits": "The counts classify groupings of clear cases. Many different trees can give one grouping. The sharp overall minimum is also proved.",
+    "receipt": "python3 -B compare.py · results/tiles.txt",
+    "key": "DIGEST",
+    "ref": "three-explanations",
+    "src": "../../partition.rs",
+    "extra": "Each line begins with eight rectangle labels. In each four-digit hexadecimal label the first two digits encode the supplier set and the next two the buyer set. Bit i selects list i. The final fields give depth (99 for impossible), worst complementary count after the best two bits, first equivalent partition under the declared symmetries, and first useful split. A dash means no split. Both readers keep the supplier and buyer ordered in the main count.",
+    "test": "Swap the depths on partitions 1 and 47. A totals-only test is blind to this. The ordered comparison rejects the first row."
+  },
+  {
+    "b": 13,
+    "run": "B13 · Show me another case",
+    "question": "Can the filename identify the original?",
+    "scope": "55,684 presenter queries covering sizes 2–128 and 1,024 plus 10 invalid cases. Three display modes and both method choices.",
+    "python": "Predict the exact visible string, group by path and report, then count distinct compatible origins.",
+    "rust": "Use the existing B13 formatter to select another case and output the example number with its filename.",
+    "shared": "Same ordering, same known selection rules, one release per test. The bridge uses the same 31 trees on both passes.",
+    "status": "Match",
+    "finding": "55,684 replies · 1,984 joined groups",
+    "breakdown": "Two builds · both input orders · changed filename detected",
+    "limits": "One unobserved choice must really stay private. We count possible origins. We do not estimate their probabilities.",
+    "receipt": "python3 -B compare.py · results/releases.jsonl",
+    "key": "PRESENTER",
+    "ref": "show-an-example",
+    "src": "../../../show-an-example/rust/presenter.rs",
+    "extra": "The card digest covers the ordered command and response pairs as compact JSON arrays with LF endings. The separate BRIDGE digest covers 1,984 observer groups. Each row records a tree, transcript, rule, exact visible artifact and compatible original pairs. Tree 0 is the old display. The other thirty trees use a computed witness for each realizable grouping.",
+    "test": "For the first of three origins, the hidden and named methods show the same example. Change method-A.txt to method-B.txt without changing the example number. The byte comparison must fail. The example alone never exposes that edit."
+  }
+]

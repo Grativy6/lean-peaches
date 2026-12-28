@@ -1,0 +1,102 @@
+[Lean]
+import DigitSight
+
+namespace LiveDigit
+set_option exponentiation.threshold 2000
+open Window.Nineteen Window.PrimeBand EarnedShelf.Learning
+abbrev Path := Nat → Nat
+abbrev Panel := Nat → Bool
+abbrev Fact := Nat → Prop
+def allN (f : Nat → Prop) := ∀ i,f i
+def someN (f : Nat → Prop) := ∃ i,f i
+def allPaths (f : Path → Prop) := ∀ v,f v
+def allPanels (f : Panel → Prop) := ∀ v,f v
+def allFacts (f : Fact → Prop) := ∀ v,f v
+def eqN (a b : Nat) := a=b
+def leN (a b : Nat) := a≤b
+def ltN (a b : Nat) := a<b
+def plus (a b : Nat) := a+b
+def remN (a b : Nat) := a%b
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def given (p q : Prop) := p → q
+def checked (h : Panel) (i : Nat) := h i=true
+def trial (d n : Nat) := Window.K.ways n 16 ≡ 2^1031 [MOD 19^d]
+def size := Branch19.width
+def valid := Branch19.valid
+def notebook := Notebook
+def w := west.row
+def e := east.row
+def joins := Branch19.nextOK
+def child := Branch19.child
+def high := Branch19.newest
+def oldest := Branch19.older
+def lastOnly := Branch19.time
+def twoTests := Branch19.twoTests
+def decides := DigitSight.decides
+def slot := DigitSight.slot
+def pair19 (n : Nat) := Seen 19 1031 n
+def tests := record
+def answer := Window.PrimeBand.digit
+def learns := @Learns Nat
+def gains (x y : Fact) := LearnsAbout Window.PrimeBand.digit x y
+def knows := @Knows Nat
+def third := Rivals.child
+def continuation := Rivals.possible
+def dropped := Rivals.dropped
+def name := Rivals.name
+def works := DigitSight.works
+def times (i j : Nat) := i*j
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat Lia Bool ZArith.
+Require Tape19 River19 Notebook NoFixed Children PairScreen Scale17 ReadPair Rivals DigitSight.
+Open Scope nat_scope.
+Local Opaque ReadPair.record.
+
+Definition Path := nat->nat.
+Definition Panel := nat->bool.
+Definition Fact := nat->Prop.
+Definition allN (f:nat->Prop) := forall i,f i.
+Definition someN (f:nat->Prop) := exists i,f i.
+Definition allPaths (f:Path->Prop) := forall v,f v.
+Definition allPanels (f:Panel->Prop) := forall v,f v.
+Definition allFacts (f:Fact->Prop) := forall v,f v.
+Definition eqN (a b:nat) := a=b.
+Definition leN (a b:nat) := a<=b.
+Definition ltN (a b:nat) := a<b.
+Definition plus (a b:nat) := a+b.
+Definition remN (a b:nat) := a mod b.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition given (p q:Prop) := p->q.
+Definition checked (h:Panel) i := h i=true.
+Definition trial := Tape19.agrees.
+Definition size := Notebook.width.
+Definition valid := Children.valid.
+Definition notebook := Notebook.book.
+Definition w := Notebook.west.
+Definition e := Notebook.east.
+Definition joins := Children.extends.
+Definition child := Children.child.
+Definition high := Children.newest.
+Definition oldest := Children.older.
+Definition lastOnly := Children.time.
+Definition twoTests := Children.two_tests.
+Definition decides := DigitSight.decides.
+Definition slot := DigitSight.slot.
+Definition pair19 n := ReadPair.seen 19%Z 1031%Z n.
+Definition tests := ReadPair.record.
+Definition answer := ReadPair.digit.
+Definition learns := Rivals.Learns.
+Definition gains := Rivals.LearnsAbout.
+Definition knows := Rivals.Knows.
+Definition third := Rivals.child.
+Definition continuation := Rivals.possible.
+Definition dropped := Rivals.dropped.
+Definition name := Rivals.name.
+Definition works := DigitSight.works.
+Definition times (i j:nat) := i*j.

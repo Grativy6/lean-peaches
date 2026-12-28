@@ -1,0 +1,49 @@
+[Lean]
+import NextPower
+open PrimeWorkshop.NextPower
+noncomputable section
+
+namespace DeeperRows
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def nextN (a : Nat) := a+1
+abbrev Rows := Finset Nat
+def anyS (p : Rows → Prop) := ∀ s, p s
+def someS (p : Rows → Prop) := ∃ s, p s
+def valid (s : Rows) := Roster s
+def sameReadings (s : Rows) (k : Nat) (t : Rows) (d : Nat) := Same (row s k) s t d
+def anchorsSet : Rows := {2,3}
+def sizeOfSet (s : Rows) := s.card
+def subsetOf (a b : Rows) := a ⊆ b
+def sameSet (a b : Rows) := a=b
+[Rocq]
+From Stdlib Require Import List Arith PeanoNat Lia.
+Import ListNotations.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition nextN (a : nat) := S a.
+Definition prime p := 1<p /\ forall d,Nat.divide d p -> d=1 \/ d=p.
+Definition Rows := list nat.
+Definition anyS (p:Rows->Prop) := forall s, NoDup s -> p s.
+Definition someS (p:Rows->Prop) := exists s, NoDup s /\ p s.
+Definition valid (s:Rows) := In 2 s /\ In 3 s /\ (forall p, In p s -> prime p).
+Definition anchorsSet : Rows := [2;3].
+Definition sizeOfSet (s:Rows) := length s.
+Definition subsetOf (a b:Rows) := incl a b.
+Definition sameSet (a b:Rows) := forall i, In i a <-> In i b.
+Fixpoint prodAll (s:Rows) := match s with []=>1|i::t=>i*prodAll t end.
+Definition erase p s := remove Nat.eq_dec p s.
+Definition row s k i := prodAll s ^ k * prodAll (erase i s).
+Definition accepts (g:nat->nat) s m a :=
+ s<>[] /\ forall i, In i s -> g i mod m=a.
+Definition sameReadings s k t d :=
+ (s<>[] <-> t<>[]) /\ forall p, prime p -> forall j, 0<j -> j<=d ->
+ forall a, accepts (row s k) s (p^j) a <-> accepts (row s k) t (p^j) a.

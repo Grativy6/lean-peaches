@@ -1,0 +1,55 @@
+[Lean]
+import RunNames
+namespace WhichReader
+open RunNames
+
+abbrev View := Nat → Nat
+abbrev Shelf := List Nat
+def ten := 10
+def before (x y : Nat) := decide (x < y)
+def minus (x y : Nat) := x - y
+def someN (P : Nat → Prop) := ∃ i, P i
+def num (l : Shelf) := l.length
+def entries (n : Nat) := List.range n
+def get (l : Shelf) (i : Nat) := l[i]?.getD 0
+def keep (l : Shelf) (f : Nat → Bool) := l.filter f
+def project (f : View) (l : Shelf) := l.map f
+def member (l : Shelf) (x : Nat) := x ∈ l
+def maximum (l : Shelf) := l.foldr Nat.max 0
+def bothList (a b : Nat) (l : Shelf) := a :: b :: l
+def emptyList : Shelf := []
+def distinct : Shelf → Shelf
+  | [] => []
+  | a :: l => if a ∈ l then distinct l else a :: distinct l
+def position (l : Shelf) (x : Nat) := l.idxOf x
+def triv (i : Nat) := i
+def anyone (_i : Nat) := 0
+
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List.
+Import ListNotations.
+Require Import RunNames.
+
+Definition View := nat -> nat.
+Definition Shelf := list nat.
+Definition ten := 10.
+Definition before (x y:nat) := x <? y.
+Definition minus (x y:nat) := x - y.
+Definition someN (P:nat->Prop) := exists i, P i.
+Definition num (l:Shelf) := length l.
+Definition entries (n:nat) := seq 0 n.
+Definition get (l:Shelf) (i:nat) := nth i l 0.
+Definition keep (l:Shelf) (f:nat->bool) := filter f l.
+Definition project (f:View) (l:Shelf) := map f l.
+Definition member (l:Shelf) (x:nat) := In x l.
+Definition maximum (l:Shelf) := fold_right Nat.max 0 l.
+Definition bothList (a b:nat) (l:Shelf) := a::b::l.
+Definition emptyList : Shelf := [].
+Definition distinct (l:Shelf) := nodup Nat.eq_dec l.
+Fixpoint position (l:Shelf) (x:nat) : nat :=
+  match l with
+  | [] => 0
+  | a::r => if Nat.eqb a x then 0 else S (position r x)
+  end.
+Definition triv (i:nat) := i.
+Definition anyone (_i:nat) := 0.

@@ -1,0 +1,46 @@
+import SecondPeak
+open BlindTables SecondPeak
+set_option maxRecDepth 16384
+set_option maxHeartbeats 2400000
+
+def ticket (v s odds : Row) (m stock h j top second g cap : Nat) (ready : Bool) : Prop :=
+    Works v ∧ high v=h ∧ below v h=j ∧ hits v h=top ∧ hits v j=second ∧ divisor v=g ∧
+    ReadScale v=m ∧ GridRead v=m ∧
+    Origin (Partner m) s v ∧ (Factors v).Perm s ∧ s.map (fun a=>2*a-1)=odds ∧
+    Quote v=cap ∧ (Serves v stock ↔ ready=true)
+
+private theorem showYes (v s odds : Row) (m stock h j top second g cap : Nat) (ready : Bool)
+    (sc : timesAll (Partner m)=m)
+    (len : (longEnough (Partner m) && longEnough s) = true)
+    (side : (atLeast s.length 3 && oddN s.length) = true)
+    (env : bagTest v (Sheet true m s)=true)
+    (hi : high v=h) (mid : below v h=j) (a : hits v h=top) (b : hits v j=second)
+    (grid : divisor v=g) (raw : s.map (fun x=>2*x-1)=odds)
+    (d : Drawers (Partner m) s=cap) (k : atLeast 1 (total (Partner m))=true)
+    (report : atLeast stock cap=ready) :
+    ticket v s odds m stock h j top second g cap ready := by
+  simp only [longEnough,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at len
+  simp only [atLeast,Bool.and_eq_true,decide_eq_true_eq] at side k
+  have o : Origin (Partner m) s v := by
+    refine ⟨⟨len.1,len.2,side⟩,?_⟩
+    rw [sc]
+    exact (equality_law _ _).mp env
+  have w : Works v := ⟨_,_,o⟩
+  have p : (Factors v).Perm s := List.Perm.symm (necessity_law _ _ _ o).2
+  have q : Quote v=cap := Eq.trans (Eq.symm ((floor_law _ _ _ o).2.mpr k)) d
+  have r : ReadScale v=m := Eq.trans (Eq.symm (necessity_law _ _ _ o).1) sc
+  have e : GridRead v=m := by
+    have f : Admits (timesAll (Partner m)) s v :=
+      ⟨(width_law _ _ o.1).2,show 0<s.length by omega,o.2⟩
+    exact Eq.trans (second_law _ _ _ f) sc
+  refine ⟨w,hi,mid,a,b,grid,r,e,o,p,raw,q,?_⟩
+  rw [show Serves v stock ↔ Quote v≤stock from budget_law _ _ w,q,← report]
+  exact (decide_eq_true_iff).symm
+
+private theorem showNo (v : Row) (h : Confirm v=false) : ¬Works v :=
+  (no_law _).mp h
+def mail0 : Row := [6, 6, 6, 6, 10, 10, 10, 10, 12, 12, 12, 12, 16, 16, 30, 30, 42, 42, 52, 52, 60, 60, 66, 66, 70, 70, 72, 72]
+def factors0 : Row := [6, 6, 16]
+def odd0 : Row := [11, 11, 31]
+theorem case_0 : ticket mail0 factors0 odd0 1 53 72 70 2 2 2 53 true := by
+  exact showYes mail0 factors0 odd0 1 53 72 70 2 2 2 53 true rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl

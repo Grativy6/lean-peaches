@@ -1,0 +1,51 @@
+[Lean]
+import Turns
+open Stripes.Phase Window.Settling Window.Roots Polynomial
+open scoped Classical
+noncomputable section
+
+namespace SixDirections
+
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def nextN (a : Nat) := a+1
+def tally (k n : Nat) := (overC k).roots.toFinset.card=n
+def axis := Six.onAxis
+def alternating (k : Nat) := F k (-1)=(if k%2=0 then (k.factorial:ℂ) else 0)
+def above := ∀ x : ℝ, 0<Six.g x
+def certificate := Six.a X*Six.test ℤ+Six.b X*(Six.test ℤ).derivative=(8331256:ℤ[X])
+def firstDigit :=
+  ∀ x : ℤ, (cleared 6).eval x=Six.g x+2*(358+221*x+152*x^2-37*x^3+26*x^4-3*x^5)
+def onePath := ∃! x : ℤ_[2], Six.g x=0
+def price (n : Nat) := ∀ x y : ℤ, 2^n∣Six.half x-Six.half y ↔ 2^n∣x-y
+def oneEnding (n m : Nat) := ∃ u : ℤ, 0≤u ∧ u<2^n ∧ ∀ x : ℤ,
+  2^m∣Six.g x ↔ 2^n∣x-u
+def actual (d : Nat) := (places 6).card+d=6
+def separation (n m : Nat) := (Six.test ℤ_[2]).roots.toFinset.card=n ∧ n+m=6
+[Rocq]
+From Stdlib Require Import Arith Arith.Factorial List PeanoNat ZArith Reals.
+Require SixBinary SixSimple SixPrices Turns PositiveSix FourSwitches.
+Open Scope nat_scope.
+
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition nextN (a : nat) := S a.
+Definition tally k n :=
+  forall (A:Type) (s:Turns.data k A),exists xs,NoDup xs /\ length xs=n /\
+    forall x,In x xs <-> Turns.test s x.
+Definition axis := Turns.real_count.
+Definition alternating k := SixSimple.family k (-1)%Z =
+  (if Nat.even k then Z.of_nat (fact k) else 0%Z).
+Definition above := forall x:R,(0<PositiveSix.g x)%R.
+Definition certificate :=
+  SixSimple.eqCert SixSimple.poly (SixSimple.deriv 1 (tl SixSimple.poly))=
+  cons 8331256%Z (repeat 0%Z 10).
+Definition firstDigit :=
+   forall x:Z,SixSimple.family 6 x=(SixBinary.g x+2*SixSimple.tweak x)%Z.
+Definition onePath := SixBinary.unique_path.
+Definition price n := forall x y:Z,
+   (SixBinary.price n | SixPrices.half x-SixPrices.half y)%Z <-> (SixBinary.price n | x-y)%Z.
+Definition oneEnding n m := exists u:Z,(0<=u<SixBinary.price n)%Z /\ forall x:Z,
+   (SixBinary.price m | SixBinary.g x)%Z <-> (SixBinary.price n | x-u)%Z.
+Definition actual d := FourSwitches.estimate 6=Some d.
+Definition separation (n m:nat) := (onePath /\ n=1) /\ n+m=6.

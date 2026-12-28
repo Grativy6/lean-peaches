@@ -1,0 +1,96 @@
+@@ ErrorLaw : Prop
+allN (fun r => allR (fun u => allR (fun v =>
+  iffP (isOn (overlaps r u v)) (existsN (fun x => both (isOn (yes r x u)) (isOn (yes r x v)))))))
+@@ FixedLaw : Prop
+allN (fun r => allD (fun d => allS (fun s =>
+  iffP (fixed r d s) (far r s d))))
+@@ ImpossibleLaw : Prop
+allN (fun r => allN (fun b => allD (fun d => allS (fun s =>
+  given (tree r b d s)
+  (far r s d)))))
+@@ TimeLaw : Prop
+allN (fun r => allN (fun b => allD (fun d => allS (fun s => allP (fun p => allP (fun q =>
+  given (tree r b d s)
+  (given (different p q)
+  (leN (lesser (s p) (s q)) b))))))))
+@@ PathLaw : Prop
+allN (fun r => allN (fun k => allD (fun d => allN (fun b =>
+  given (canAsk r k d b)
+  (both (leN k b) (given (eqN b k) (leN k (feeCount r d))))))))
+@@ BatchLaw : Prop
+allN (fun r => allD (fun d => allN (fun f => allN (fun a => allN (fun c =>
+  given (balanced r d f a c)
+  (allN (fun k => allN (fun b =>
+  iffP (canFix r k d b) (both (leN k (addN (addN f a) c)) (leN (fixPrice f c k) b))))))))))
+@@ TreeLaw : Prop
+allN (fun r => allD (fun d => allN (fun f => allN (fun a => allN (fun c =>
+  given (balanced r d f a c)
+  (allN (fun k => allN (fun b =>
+  iffP (canAsk r k d b) (both (leN k (addN (addN f a) c)) (leN (askPrice f k) b))))))))))
+@@ MuteLaw : Prop
+allN (fun r => allD (fun d => allN (fun h =>
+  given (muted r d h)
+  (allN (fun k => allN (fun b =>
+  given (ltN 0 k)
+  (iffP (canFix r k d b) (both (leN k h) (leN (double k) b)))))))))
+@@ WaitLaw : Prop
+allN (fun r => allD (fun d => allN (fun h =>
+  given (muted r d h)
+  (allN (fun k => allN (fun b =>
+  given (ltN 0 k)
+  (iffP (canAsk r k d b) (both (leN k h) (leN (addN k 1) b)))))))))
+@@ RepeatLaw : Prop
+allN (fun r => allD (fun d => allN (fun f => allN (fun a => allN (fun c =>
+  given (balanced r d f a c)
+  (given (leN 1 f)
+  (allN (fun k => allN (fun b =>
+  both (iffP (repeatFix r k d b) (leN k b))
+       (iffP (repeatAsk r k d b) (leN k b)))))))))))
+@@ QuietLaw : Prop
+allN (fun r => allD (fun d => allN (fun h =>
+  given (muted r d h)
+  (given (leN 1 h)
+  (allN (fun k => allN (fun b =>
+  given (ltN 0 k)
+  (both (iffP (repeatFix r k d b) (leN (double k) b))
+       (iffP (repeatAsk r k d b) (leN (addN k 1) b))))))))))
+@@ TransferLaw : Prop
+allN (fun e => allN (fun r =>
+  given (inventory e r)
+  (allN (fun k => allN (fun b =>
+  given (ltN 0 k)
+  (both (iffP (canFix r k (questions e) b) (both (feasible e r k) (leN (writtenCost e r k) b)))
+    (both (iffP (canAsk r k (questions e) b) (both (feasible e r k) (leN (liveCost e r k) b)))
+    (both (iffP (repeatFix r k (questions e) b) (leN (repeatWritten e r k) b))
+          (iffP (repeatAsk r k (questions e) b) (leN (repeatLive e r k) b))))))))))
+@@ FourLaw : Prop
+inventory 2 0
+@@ NoiseLaw : Prop
+inventory 2 1
+@@ FiveLaw : Prop
+inventory 3 0
+@@ SmallLaw : Prop
+inventory 3 1
+@@ HighLaw : Prop
+inventory 3 2
+@@ SevenLaw : Prop
+inventory 5 1
+@@ OriginalLaw : Prop
+isCenter (atTotal 3 17)
+@@ TwoLaw : Prop
+fixed 1 twins (start 2)
+@@ HolesLaw : Prop
+fixed 2 foursome (start 2)
+@@ LostLaw : Prop
+allN (fun b =>
+  both (deny (canAsk 1 3 (questions 3) b))
+  (both (iffP (repeatFix 1 3 (questions 3) b) (leN 3 b))
+        (iffP (repeatAsk 1 3 (questions 3) b) (leN 3 b))))
+@@ SavingLaw : Prop
+allN (fun b =>
+  both (iffP (canFix 2 2 (questions 3) b) (leN 4 b))
+       (iffP (canAsk 2 2 (questions 3) b) (leN 3 b)))
+@@ ExtraLaw : Prop
+allN (fun b =>
+  both (iffP (canFix 1 4 (questions 5) b) (leN 6 b))
+       (iffP (canAsk 1 4 (questions 5) b) (leN 5 b)))

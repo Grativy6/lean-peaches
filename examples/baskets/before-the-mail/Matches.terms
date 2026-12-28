@@ -1,0 +1,20 @@
+@@ Caps
+fun r t =>
+  both (leN (addN (hits r two) (hits r three)) (successor (addN (hits t two) (hits t three))))
+  (both (leN (addN (hits r two) (hits r four)) (successor (addN (hits t two) (hits t four))))
+  (both (leN (addN (hits r three) (hits r four)) (successor (addN (hits t three) (hits t four))))
+    (leN (addN (hits r three) (times four (hits r four)))
+         (addN three (addN (hits t three) (times four (hits t four)))))))
+@@ CapsLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (Tight m r t) (implies (Short r) (implies (Short t) (Caps r t))))))
+@@ TotalsLaw
+allRows (fun r => allRows (fun t => implies (Caps r t) (leN (Size r) (successor (Size t)))))
+@@ TradeLaw
+allRows (fun r => allRows (fun t => implies (Short r) (implies (Short t)
+ (implies (Caps r t) (implies (Caps t r)
+  (implies (eqN (Size r) (Size t)) (implies (ltN (hits t three) (hits r three))
+   (StepTo r t))))))))
+@@ BoundedLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (Tight m r t) (implies (Short r) (implies (Short t) (Shape r t))))))
+@@ ReduceLaw
+allN (fun m => allRows (fun r => allRows (fun t => implies (Tight m r t) (Shape r t))))

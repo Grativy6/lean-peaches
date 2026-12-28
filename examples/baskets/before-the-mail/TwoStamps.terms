@@ -1,0 +1,28 @@
+@@ ChooseRule
+fun f g c u v => orB (andB (notB c) (f u v)) (andB c (g u v))
+@@ Loose
+fun f g k u v p q z => either (Sends f k u v p q z) (Sends g k u v p q z)
+@@ Tagged
+fun f g k u v p q z c => either (Sends (ChooseRule f g c) k u v p q z)
+  (someN (fun n => both (eqN k (successor n)) (Sends (ChooseRule f g (notB c)) n u v p q z)))
+@@ Guard
+fun f g => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => allRows (fun p => allRows (fun q => allB (fun z => implies (Possible u v) (implies (Possible w t)
+   (implies (Loose f g one u v p q z) (implies (Loose f g two w t p q z) (ExactMail u v w t)))))))))))
+@@ Protected
+fun f g => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => allRows (fun p => allRows (fun q => allB (fun z => allB (fun c => implies (Possible u v) (implies (Possible w t)
+   (implies (Tagged f g one u v p q z c) (implies (Tagged f g two w t p q z c) (ExactMail u v w t))))))))))))
+@@ Together
+fun f g => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Possible u v) (implies (Possible w t)
+   (implies (PairRoute u v w t) (eqB (f u v) (g u v))))))))
+@@ RespectLaw
+allSenders (fun f => allSenders (fun g => implies (Guard f g) (both (Protects f) (Protects g))))
+@@ SharedLaw
+allSenders (fun f => allSenders (fun g => implies (Guard f g) (Together f g)))
+@@ PoolLaw
+allSenders (fun f => allSenders (fun g => iffP (Guard f g)
+ (both (Protects f) (both (Protects g) (Together f g)))))
+@@ NameLaw
+allSenders (fun f => allSenders (fun g =>
+  iffP (Protected f g) (both (Protects f) (Protects g))))
+@@ WireLaw
+Protected Slips Fives

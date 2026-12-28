@@ -1,0 +1,50 @@
+@@ Chord
+fun t x y => subZ (addZ (mulZ chordB y) (mulZ chordC t)) (mulZ chordA x)
+@@ Bow
+fun d e => Chord (double (Rise d e)) (HX d e) (HY d e)
+@@ Tail
+fun d e => subZ (mulZ normQ e) (mulZ minQ d)
+@@ Interior
+fun d e => both (ltZ e d) (ltZ zz (Tail d e))
+@@ SquaredNorm
+fun n => mulZ (Sq n) (addZ (Sq chordA) (Sq chordB))
+@@ Further
+fun d e a b => ltZ (mulZ (Bow d e) (Rise a b)) (mulZ (Bow a b) (Rise d e))
+@@ TripleArea
+fun d e a b j k => addZ
+  (subZ (mulZ (HX d e) (subZ (mulZ (HY a b) (double (Rise j k))) (mulZ (HY j k) (double (Rise a b)))))
+        (mulZ (HY d e) (subZ (mulZ (HX a b) (double (Rise j k))) (mulZ (HX j k) (double (Rise a b))))))
+  (mulZ (double (Rise d e)) (subZ (mulZ (HX a b) (HY j k)) (mulZ (HX j k) (HY a b))))
+@@ BendLaw
+allZ (fun d => allZ (fun e =>
+  eqZ (Bow d e) (mulZ bowK (mulZ (subZ d e) (Tail d e)))))
+@@ EndsLaw
+both (eqZ (Bow whole whole) zz) (eqZ (Bow normQ minQ) zz)
+@@ StrictLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (iffP (Interior d e) (ltZ zz (Bow d e)))))
+@@ DepthLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e)
+    (both (leZ zz (Bow d e)) (ltZ (Sq (mulZ lowerPrice (Bow d e))) (SquaredNorm (double (Rise d e)))))))
+@@ MiddleLaw
+both (Domain base middleE)
+   (ltZ (SquaredNorm (double (Rise base middleE))) (Sq (mulZ upperPrice (Bow base middleE))))
+@@ LaterLaw
+both (Domain laterD laterE) (both (ltZ zz (Diff laterD laterE base middleE))
+     (Further base middleE laterD laterE))
+@@ CompareLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b =>
+  eqZ (mulZ (Sq gain) (subZ (mulZ (Bow d e) (Rise a b)) (mulZ (Bow a b) (Rise d e))))
+     (mulZ bowK (mulZ
+       (subZ (mulZ (subZ d e) (Tail a b)) (mulZ (subZ a b) (Tail d e)))
+       (subZ (mulZ kappa (mulZ (Tail d e) (Tail a b)))
+             (mulZ lastN (mulZ (subZ d e) (subZ a b))))))))))
+@@ DeterminantLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b => allZ (fun j => allZ (fun k =>
+  eqZ (TripleArea d e a b j k)
+    (mulZ detCoef (mulZ (Diff d e a b) (mulZ (Diff d e j k) (Diff a b j k))))))))))
+@@ NoThreeLaw
+allZ (fun d => allZ (fun e => allZ (fun a => allZ (fun b => allZ (fun j => allZ (fun k =>
+  imp (ltZ zz (Diff d e a b)) (imp (ltZ zz (Diff d e j k))
+   (imp (ltZ zz (Diff a b j k)) (ltZ zz (TripleArea d e a b j k))))))))))

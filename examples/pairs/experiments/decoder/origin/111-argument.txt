@@ -1,0 +1,71 @@
+# Why the same increase can give two different readings
+
+[Reader](index.html) · [Question](README.md) · [Proof map](MAP.md)
+
+## Human notes
+
+26 December 2026 · Room A for Chris Pang with Room B. Write S(n) for the sum of the binomial coefficients from 0 through 46. For any lower cutoff N count the different residues n mod 2^w with n ≥ N and 2^d dividing S(n). Call this C(d,w). The choice of N has no effect. Each passing residue has arbitrarily late representatives, since both tests repeat after a power of two.
+
+## The whole moving table
+
+Put F(d,t) = C(d,d−1+t), with d ≥ 8 and t ≥ 0. Let P(j) = 2^max(0,j). The two proofs give
+
+    F(d,t) = a(d) × 2^t + 8 P(t−2) + 10 P(t−3)
+                          + 11 P(t−4) + 4 P(t−5) + 4 P(t−6).
+
+Only one coefficient depends on d.
+
+| d | 8 | 9 | 10 | 11 | ≥12 |
+|---|---:|---:|---:|---:|---:|
+| a(d) | 8 | 11 | 13 | 11 | 15 |
+
+The five delayed terms start at 37 in total. They keep this value for the first three widths. Thus the three readings are a+37, 2a+37 and 4a+37. A continuing doubling contributes zero to the weighted second difference
+
+    2 F(d,t) + F(d,t+2) − 3 F(d,t+1).
+
+On one delayed term it gives 1 exactly when the last step first doubles that term. Altogether it gives 0, 8, 10, 11, 4, 4, followed by zeros. All five values of a give the same sequence. The test that finds new splits deliberately erases the part that distinguishes these totals.
+
+At the central width alone, the balance is zero exactly for depths 1 through 4 or at least 8. At depth zero we interpret d−1 as zero. The negative balances at 5, 6 and 7 are −20, −14 and −2. Interpreting the balance as a count of roots requires separate hypotheses. The original [root proof](lean/pinned/Examples.lean) uses d ≥ 16. There the polynomial is 46! S(X), and the order is the valuation of its first derivative evaluated at a root. At orders 43, 44 and 45 there are respectively 3, 2 and 2 roots. At width d−1 these already contribute 3 × 1 + 2 × 2 + 2 × 4 = 15 labels.
+
+## Where the formula comes from
+
+**Lean** groups ordinary rows at depths 8 through 15 by their endings of length d. Start with all 256 candidates at depth 8. Each subsequent level needs only the two possible extensions of a surviving ending. A dropped ending cannot occur at greater depth. For each retained r the original affine congruence solver describes n = r + 2^d x. Some number j of low bits of x are prescribed. Every continuation of those j bits is allowed. At width d+u this contributes P(u−j) distinct labels, without overlap between endings.
+
+In order j = 0 through 5 the numbers of these occupied classes are 2a, 8, 10, 11, 4, 4. A projection one place down also checks C(d,d−1) = a+37. From depth 16 the original calibrated branch proof translates width and depth together. The first seven widths follow from its existing table. Once width reaches d+5 the possible labels keep doubling.
+
+**Rocq** starts from Room B’s ordinary binomial polynomial tree. At each binary fork split the row number by parity. A flat leaf either admits its whole interval of remaining endings or admits none. A live leaf fixes as many extra bits as the divisibility test demands. At depth at least 12 all flat leaves have stopped. At widths from 11 on the live leaves preserve their count when both depth and width advance together. This reduces the problem to depths 8 through 12. At each of those depths the count doubles from width d+5 onward. Five finite rows of seven widths and the two continuation rules suffice.
+
+## A complete comparison
+
+At any fixed offset the factor 2^t is positive. The displayed formula thus gives equal readings exactly when the coefficients agree. For d < e the only cases are d ≥ 12 or (d,e) = (9,11). In particular, for every earlier d below 12 a later reading is different. At and beyond 12 every later reading agrees.
+
+For depths 9 and 11 we can even compare any two widths u and v. The initial values are
+
+| Width | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Depth 9 | 1 | 2 | 4 | 8 | 16 | 32 | 42 | 44 | 48 | 59 | 81 |
+| Depth 11 | 1 | 2 | 4 | 8 | 16 | 32 | 41 | 43 | 43 | 44 | 48 |
+
+The common tail from 48 strictly increases, because the term 11 × 2^t strictly increases and all other terms are nondecreasing. Hence C(9,u) = C(11,v) exactly when
+
+- u ≤ 5 and v = u, or
+- u ≥ 7 and v = u+2.
+
+This leaves just the count at width six unmatched.
+
+## Which single question fixes the comparison?
+
+Let A(d,w) be the set of attainable w-bit endings. At a fixed w these sets can only shrink as d increases. Our rule accepts when the two moving counts agree and a specified w-bit ending r is absent on the chosen side.
+
+The false match forces r to be present at the chosen side of (9,11). The earliest genuine stable pair forces r to be absent at the corresponding side of (12,13). Since all later sets are smaller, these two requirements suffice. This gives **all** valid questions at every width.
+
+| Side | Valid endings | Last empty difference | First nonempty difference |
+|---|---|---|---|
+| Earlier | A(9,w) ∖ A(12,w) | w = 5 | w = 6, only 10 |
+| Later | A(11,w) ∖ A(13,w) | w = 9 | w = 10, exactly 293, 541, 549, 605 |
+
+At the earlier comparison, all 32 five-bit endings survive at both depths. Ending 10 at six bits is the only loss among 42. Its five-bit version can still come from 42. The later comparison keeps all 44 nine-bit endings but loses four of 48 ten-bit endings. The Lean argument subtracts two certified finite sets. The Rocq argument checks the four restricted polynomial branches and uses the two cardinalities to exclude any fifth loss.
+
+## Unresolved
+
+Divisibility allows many rows whose count is not a power of two. For example, row 138 passes the ten-zero test and fails the exact-power test. The two results about 42 concern different quantities. No identity linking those quantities is assumed.

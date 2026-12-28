@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same point · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.44fr) minmax(356px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+
+.board,.panel{gap:15px;min-width:0;padding:22px 25px}.board{background:#102d35;justify-content:space-between}
+#graph{height:333px;width:100%;display:block;border-radius:8px}.board label{color:#fed888}
+#range{accent-color:#fad075;width:100%;margin:10px 0 0}
+.num{font:14px/1.45 Consolas,monospace;overflow-wrap:anywhere}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.points div:last-child{text-align:right}.points b{font-size:14px;color:#abefde}.points div:last-child b{color:#ffcd83}.points p{margin-top:4px;font:14px/1.45 Consolas,monospace;color:#f1f0d9}
+.panel h2{font-size:32px;color:var(--pine);margin-top:4px}.panel,.board{justify-content:space-between}
+.tools{gap:7px;justify-content:start}.tools button{font-size:14px;flex:1;padding:9px}.collector{display:grid;gap:5px}
+.collector button,.tr{display:grid;grid-template-columns:minmax(65px,1fr) 1.45fr 1.45fr;align-items:center;gap:4px}
+.collector button{width:100%;padding:8px;font:14px Consolas,monospace;background:#f5f1e8;border-color:#dfdacb;min-height:40px}
+.collector button span:not(:first-child),.tr span:not(:first-child){text-align:right}
+.collector button span:first-child{text-align:left;font:600 14px var(--ui)}
+.collector button[aria-pressed=true]{background:#dceadf;border-color:#98bca5;color:#164d3c}
+.collector button[aria-pressed=true] span:first-child:before{content:'✓  '}
+.collector button:hover{border-color:#a57d35}
+.collector .tr{font-weight:600;color:#375853;font-size:12px;padding:0 8px 2px}
+.hint{font-size:14px;color:var(--muted)}.leg{font-size:14px;color:#b7d5cf}.g{color:#ffdd94;font-weight:600}
+#last{background:#eff0dc;padding:13px 15px;border-radius:8px;font-size:14px}
+#last b{display:block;margin-bottom:4px;color:#1b5143}
+details{border-bottom:1px solid var(--line);padding:13px 0}summary{font-size:16px;padding:5px 0}
+details p{max-width:85ch;margin:9px 0}footer{padding:14px 0 22px;font-size:14px}
+@media(max-width:980px){.panel,.board{padding:15px}.collector button{font-size:13px}.points p{font-size:13px}.grid{grid-template-columns:minmax(0,1.15fr) minmax(335px,1fr)}}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}.panel{display:contents}.intro{order:1;padding:14px}.board{order:2;gap:13px}.tools{order:3;padding:13px}.collector{order:4;padding:0 13px}#last{order:5;margin:13px}#graph{height:286px}.panel h2{font-size:28px}.mast{min-height:62px;gap:3px;padding:9px 0}.mark{font-size:12px}.head{padding:14px 0}.head h1{font-size:39px}.head p{font-size:15px}.collector button{min-height:44px}}
+@media(max-width:400px){.board{padding:14px 10px}.tools button{font-size:13px;padding:6px}.collector button{grid-template-columns:58px 1.15fr 1.2fr;padding:6px}.points p{font-size:12px}.points b{font-size:13px}}
+@media(max-width:355px){.collector button{font-size:11px}.points{gap:5px}.points p{font-size:11px}.collector button span:first-child{font-size:12px}.collector{padding:0 8px}.tools{padding:11px 8px}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:12px}main,footer,.mast{width:100%}.mast{justify-content:start;gap:9px;min-height:41px}.mast small{font-size:10px}.head h1{font-size:34px}.head{padding:11px 0}.head p{font-size:14px}.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.panel,.board{display:flex;gap:12px;padding:13px}.intro,.collector,#last,.board{order:0}.panel h2{font-size:21px}.intro,.collector{padding:0}.collector button{min-height:30px;font-size:12px;padding:4px}.collector button span:first-child,.points p,.leg,#last,.hint{font-size:12px}#last{padding:9px;margin:0}#graph{height:240px}.tools,#range,footer{display:none}summary{font-size:13px}summary,details{padding:5px 0}details p{max-width:100%;margin:4px 0}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main><section class="head"><div><small>Basket 84 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The <i>same</i> point</h1>
+<p>Keep every print of the same observation. Can a single point on an ellipse answer them all?</p></div></section>
+<section class="grid"><section class="board">
+<div><div class="row"><label for="range" class="cap">Clearance fraction</label><span class="num" id="position"></span></div>
+<input id="range" type="range" min="0" max="10000" step="1" value="4264"></div>
+<canvas id="graph" role="img" aria-label="The six-place square, the intersection of the selected reports, and points on two different conics"></canvas>
+<div class="points"><div><b>● True point</b><p id="truth"></p></div><div><b>◆ Ellipse point</b><p id="rival"></p></div></div>
+<p class="leg">The pale outline is the six-place square. The <span class="g">gold region</span> survives every selected report. The points below the figure are shown to twelve places for comparison.</p>
+</section>
+<section class="panel"><div class="intro" aria-live="polite"><small>Area still possible</small><h2 id="amount"></h2><p class="hint" id="explain"></p></div>
+<div class="tools"><button id="base">Six alone</button><button id="all">Keep all</button><button id="demo">Quarter box</button></div>
+<div class="collector" id="reports"><div class="tr"><span>Places</span><span>x</span><span>y</span></div></div>
+<div id="last"><b id="summary"></b><p>Toggle the coarser reports. The six-place one stays pinned so you can compare the surviving area.</p></div></section>
+</section>
+<details><summary>Why only a full, half or quarter box?</summary><p>A coarser decimal boundary that cuts through the six-place interval can only run through its center. It can remove half the width, half the height, or both. There is at most one such coarser cut per coordinate. The smaller boxes are real gains in information, yet the rival still survives.</p></details>
+<details><summary>What if the true point is exactly on a boundary?</summary><p>The construction preserves which side of every half-millionth grid line the point is on, including exact equality. The ellipse point can therefore reproduce either print allowed at a tie, even if you keep both.</p></details>
+<details><summary>What are we allowing the rival to do?</summary><p>The ellipse is fixed across the whole arc. At each time, a single point on that ellipse matches all readings, even when x and y use different precisions. This experiment chooses a witness for each position separately. No claim about smooth movement follows from that choice alone.</p></details></main>
+<footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/RealLean.txt">Lean</a> · <a href="results/RealRocq.txt">Rocq</a> · <a href="README.md">Replay</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tau=2*Math.PI;
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c='#274348',align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const timeUnit=10000n,Q=2000000n,N=1n<<55n;
+const oval=[-217965913270000n,-2625740000000000n,-36910000000000000n,7903944368324118600n,-23137869563400000000n,-8435200618331819340687n];
+function sample(t){
+ const x=1117906717836720n*timeUnit*timeUnit+938082390840n*timeUnit*t+220085019n*t*t;
+ const y=-114726784278288n*timeUnit*timeUnit+652213807728n*timeUnit*t-119305347n*t*t;
+ const z=1324473818080n*timeUnit*timeUnit-620267928n*timeUnit*t-988036n*t*t;
+ return [x,y,z]
+}
+function fixed(x,n){
+ const v=(x<0n?-x:x).toString().padStart(n+1,'0');
+ return (x<0n?'−':'')+(n?v.slice(0,-n)+'.'+v.slice(-n):v)
+}
+
+let chosen=[true,true,true,true,true,true,true],now;
+function floor(a,b){return a>=0n?a/b:-((-a+b-1n)/b)}
+function mark(t){
+ const [x,y,z]=sample(t);
+ function axis(u){const low=floor(Q*u,z);return [low,low+(Q*u===low*z?0n:1n)]}
+ const [i,j]=axis(x),[l,h]=axis(y);
+ const at=w=>[i*N+(j-i)*w,h*N-(h-l)*w];
+ function f(w){
+    const [x,y]=at(w),z=Q*N,[a,b,c,d,e,g]=oval;
+    return (a*x+b*y+d*z)*x+(c*y+e*z)*y+g*z*z
+ }
+ if(f(0n)>=0n||f(N)<=0n)throw Error('opposite corners required');
+ let lo=0n,hi=N;while(hi-lo>1n){
+    const m=(hi+lo)>>1n;if(f(m)<0n)lo=m;else hi=m
+ }
+ const mid=at(hi),tags=[];
+ let upright=0;
+ for(let p=0;p<=6;p++){
+    const k=10n**BigInt(p),m=1000000n/k;
+    const center=[x,y].map(v=>floor(2n*v*k+z,2n*z));
+    const edges=center.map(u=>[(2n*u-1n)*m,(2n*u+1n)*m]);
+    for(const v of [at(lo),at(hi)])if(v.some((s,n)=>s<edges[n][0]*N||s>edges[n][1]*N))throw Error('lost a slip');
+    tags.push({center,edges});upright++
+ }
+ const origin=tags[6].center.map(a=>a*2n);
+ const u=[x,y].map((a,n)=>Number(Q*a-origin[n]*z)/Number(z)),v=mid.map((a,n)=>Number(a-origin[n]*N)/Number(N));
+ return {tags,origin,u,v,exact:[x,y].map(w=>fixed(floor(w*2000000000000n+z,2n*z),12)),
+    rival:mid.map(w=>fixed(floor(2n*w*1000000000000n+Q*N,2n*Q*N),12)),upright}
+}
+function bounds(){
+ const r=[[-1,1],[-1,1]];
+ for(let d=0;d<=6;d++)if(chosen[d])for(let j=0;j<2;j++){
+    const [l,h]=now.tags[d].edges[j].map(v=>Number(v-now.origin[j]));
+    r[j]=[Math.max(r[j][0],l),Math.min(r[j][1],h)]
+ }
+ return r
+}
+function paint(){
+ const [k,w,h]=setup($('graph'),'#0d242e');
+ const s=Math.min(.39*w,.41*h),p=(a,b)=>[w/2+s*a,h/2+s*b];
+ const [[l,r],[t,b]]=bounds(),[x,y]=p(l,t),[X,Y]=p(-1,-1);
+ k.fillStyle='#20404a';k.fillRect(X,Y,2*s,2*s);
+ k.fillStyle='#6b5835';k.fillRect(x,y,(r-l)*s,(b-t)*s);
+ path(k,[p(0,-1),p(0,1)],'#8eaa9b',1,[4,4]);path(k,[p(-1,0),p(1,0)],'#8eaa9b',1,[4,4]);
+ k.lineWidth=2;k.strokeStyle='#fdd484';k.strokeRect(x,y,(r-l)*s,(b-t)*s);
+ k.lineWidth=1;k.strokeStyle='#d8e9e2';k.strokeRect(X,Y,2*s,2*s);
+ const A=p(...now.u),B=p(...now.v);
+ path(k,[A,B],'#f6d998',1.5,[3,3]);
+ k.save();k.translate(...B);k.rotate(Math.PI/4);k.fillStyle='#ffca72';k.strokeStyle='#0b2427';k.lineWidth=2;
+ k.fillRect(-6,-6,12,12);k.strokeRect(-6,-6,12,12);k.restore();
+ diskDot(k,A,6,'#90e7d4','#0b2830',2);
+ label(k,'y ↓',9,18,'#a3c8c2');label(k,'x →',w-10,h-8,'#a3c8c2','right',12);
+ label(k,'One six-place square',w/2,17,'#d9ede0','center',12)
+}
+function update(refresh=false){
+ const i=BigInt($('range').value);if(refresh)now=mark(i);
+ $('position').textContent=fixed(i,4);
+ $('truth').innerHTML=now.exact.join('<br>');$('rival').innerHTML=now.rival.join('<br>');
+ for(let n=0;n<=6;n++){
+   const el=$('r'+n),z=now.tags[n].center.map(t=>fixed(t,n));
+   el.innerHTML='<span>'+n+(n===6?' •':'')+'</span><span>'+z[0]+'</span><span>'+z[1]+'</span>';
+   el.setAttribute('aria-pressed',String(chosen[n]));
+   el.setAttribute('aria-label',n+' decimal places, x '+z[0]+', y '+z[1]+(n===6?', pinned':''))
+ }
+ let area=bounds().reduce((a,b)=>a*(b[1]-b[0]),1);
+ $('amount').textContent=({1:'A quarter still fits',2:'Half still fits',4:'The whole square'})[area];
+ $('explain').textContent=({1:'Older reports cut the width and height in half. Both points remain.',2:'A boundary runs through the middle. Both points survive the cut.',4:'The selected reports leave the whole six-place square available.'})[area];
+ $('summary').textContent=chosen.filter(Boolean).length+' kept · one ellipse point matches all seven';
+ $('base').setAttribute('aria-pressed',String(chosen.filter(Boolean).length===1));
+ $('all').setAttribute('aria-pressed',String(chosen.every(Boolean)));paint()
+}
+for(let n=0;n<=6;n++){
+ const e=document.createElement('button');e.id='r'+n;
+ if(n===6)e.disabled=true;
+ else e.onclick=()=>{chosen[n]=!chosen[n];update()};
+ $('reports').append(e)
+}
+$('range').oninput=()=>update(true);
+$('base').onclick=()=>{chosen=chosen.map((_,i)=>i===6);update()};
+$('all').onclick=()=>{chosen.fill(true);update()};
+$('demo').onclick=()=>{$('range').value=4264;chosen.fill(true);update(true)};
+window.addEventListener('resize',paint);update(true);
+</script></body></html>

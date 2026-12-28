@@ -1,0 +1,91 @@
+[Lean]
+import HandleTerms
+noncomputable section
+namespace ReturnTag
+abbrev Names := List Nat
+def allN (p : Nat → Prop) := ∀ i,p i
+def someN (p : Nat → Prop) := ∃ i,p i
+def allL (p : Names → Prop) := ∀ xs,p xs
+def someL (p : Names → Prop) := ∃ xs,p xs
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def either (p q : Prop) := p ∨ q
+def neN (x y : Nat) := x≠y
+def addN (x y : Nat) := x+y
+def mulN (x y : Nat) := x*y
+def power (k : Nat) := 2^k
+def len := @List.length Nat
+def nodup (xs : Names) := xs.Nodup
+def containsN (i : Nat) (xs : Names) := i ∈ xs
+def rangeN := List.range
+def nilN : Names := []
+def consN (i : Nat) (xs : Names) := i :: xs
+def negP (p : Prop) := ¬ p
+def subN (x y : Nat) := x-y
+def divN (x y : Nat) := x/y
+def gcdN := Nat.gcd
+def bin := Nat.choose
+def prime := Nat.Prime
+def divides (x y : Nat) := x∣y
+def tally := Nat.primeCounting
+def afterN := PrimeWorkshop.Column.next
+def stopAt := ReturnRoad.start
+def riseAt := ReturnRoad.rim
+def menu := ReturnRoad.route
+def eqL (l r : Names) := l=r
+def branch (x y a b : Nat) := if x≤y then a else b
+abbrev Sender := Nat → Nat
+abbrev Rule := Nat → Nat → Nat
+def someF (p : Sender → Prop) := ∃ f,p f
+def someD (p : Rule → Prop) := ∃ d,p d
+def nextN := Nat.succ
+[Rocq]
+From Stdlib Require Import List Arith.
+Require FlatRoster DeeperRows FirstCatch PrimeWalk ColumnRead SixAddresses MenuBounds
+  BlockReader TwoInRange RepeatedSwap HandleTerms.
+Local Open Scope nat_scope.
+Definition Names := list nat.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition someN (p:nat->Prop) := exists i,p i.
+Definition allL (p:Names->Prop) := forall xs,p xs.
+Definition someL (p:Names->Prop) := exists xs,p xs.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition either (p q:Prop) := p \/ q.
+Definition neN (x y:nat) := x<>y.
+Definition addN (x y:nat) := x+y.
+Definition mulN (x y:nat) := x*y.
+Definition power (k:nat) := 2^k.
+Definition len := @length nat.
+Definition nodup := @NoDup nat.
+Definition containsN := @In nat.
+Definition rangeN := seq 0.
+Definition nilN := @nil nat.
+Definition consN := @cons nat.
+Definition negP (p:Prop) := ~p.
+Definition subN := Nat.sub.
+Definition divN := Nat.div.
+Definition gcdN := Nat.gcd.
+Definition bin := FlatRoster.bin.
+Definition prime := DeeperRows.prime.
+Definition divides := Nat.divide.
+Definition tally := PrimeWalk.pi.
+Definition afterN := PrimeWalk.after.
+Definition stopAt := MenuBounds.boundary.
+Definition riseAt := RepeatedSwap.rim.
+Definition menu := RepeatedSwap.route.
+Definition eqL (l r:Names) := l=r.
+Definition branch (x y a b:nat) := if x<=?y then a else b.
+Definition Sender := nat->nat.
+Definition Rule := nat->nat->nat.
+Definition someF (p:Sender->Prop) := exists f,p f.
+Definition someD (p:Rule->Prop) := exists d,p d.
+Definition nextN := S.

@@ -1,0 +1,82 @@
+{
+  "module": "Timestamp",
+  "sources": {
+    "lean": [
+      "EveryTimestamp",
+      "RankBand",
+      "FixedLinks",
+      "ClockOrder",
+      "OneTime",
+      "BlockOrder"
+    ],
+    "rocq": [
+      "StrictOrder",
+      "RankBand",
+      "FixedLinks",
+      "ClockOrder",
+      "OneTime",
+      "BlockOrder"
+    ]
+  },
+  "also": {
+    "lean": [
+      "EveryTimestamp.possible_iff",
+      "EveryTimestamp.shift_witness",
+      "Stamp.fullChange",
+      "Stamp.onClock"
+    ],
+    "rocq": [
+      "StrictOrder.possible_iff",
+      "StrictOrder.shift_witness",
+      "FixedLinks.fullChange",
+      "ClockOrder.onClock"
+    ]
+  },
+  "changes": [
+    [
+      "raise the strict target",
+      "Possible t k",
+      "Possible t (next k)"
+    ],
+    [
+      "reverse the lower endpoint",
+      "Possible b x",
+      "Possible a x"
+    ],
+    [
+      "reverse the upper endpoint",
+      "Possible a y",
+      "Possible b y"
+    ],
+    [
+      "count the wrong side of the shift",
+      "ltN i k",
+      "leN i k"
+    ],
+    [
+      "charge an extra step",
+      "(change a b f i)",
+      "(next (change a b f i))"
+    ],
+    [
+      "drop all clock ties",
+      "(ties p e f)",
+      "0"
+    ],
+    [
+      "use just two orderings",
+      "iffP (freely n k)",
+      "iffP (blockwise n k)"
+    ],
+    [
+      "mistake every feasible count for a missing count",
+      "missing p e c",
+      "attainable p e c"
+    ],
+    [
+      "restore the missing middle",
+      "deny (blockwise 2 1)",
+      "blockwise 2 1"
+    ]
+  ]
+}

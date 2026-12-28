@@ -1,0 +1,26 @@
+@@ Detect
+fun m a b n f q => allN (fun i => allN (fun j =>
+   implies (Band m a b i) (implies (leN j m)
+     (implies (neN i j) (Diverge n f q i j)))))
+@@ FitsCalls
+fun m n f q tag => allN (fun i => allN (fun j =>
+  implies (leN i m) (implies (leN j m) (implies (eqN (tag i) (tag j))
+    (allN (fun t => implies (ltN t n) (implies (eqB (q t i) lit)
+      (implies (eqB (q t j) lit) (eqB (f t i) (f t j))))))))))
+@@ SoundLaw
+allProblems (fun _ P Q _ _ => allN (fun m => allN (fun n => allPanels (fun f =>
+  allPanels (fun q => implies (recorded P Q m n f)
+    (allMap (fun tag => implies (knows P Q m tag) (FitsCalls m n f q tag))))))))
+@@ ExactLaw
+allProblems (fun _ P Q a b => allN (fun m => allN (fun n => allPanels (fun f =>
+  allPanels (fun q => implies (recorded P Q m n f) (implies (Detect m a b n f q)
+    (allMap (fun tag => iffP (FitsCalls m n f q tag) (knows P Q m tag)))))))))
+@@ MissLaw
+allProblems (fun _ P Q a b => allN (fun m => allN (fun n => allPanels (fun f =>
+  allPanels (fun q => implies (recorded P Q m n f)
+    (iffP (reliable P Q m n (Spaces m a b) f q) (Detect m a b n f q)))))))
+@@ QueryLaw
+allProblems (fun _ P Q a b => allN (fun m => allN (fun n => allPanels (fun f =>
+  allPanels (fun q => implies (recorded P Q m n f)
+    (implies (Detect m a b n f q) (implies (ltN zero (Stretch m a b))
+      (leN (Spaces m a b) (plusC n n)))))))))

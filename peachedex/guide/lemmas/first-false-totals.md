@@ -1,0 +1,17 @@
+# first/false-totals · Shared statement file
+
+[All baskets](../BASKETS.md) · [How to read this table](../../../examples/pairs/README.md) · [Local statements](../../../examples/pairs/first/room-b/false-totals/common/LaterLabels.terms)
+
+[#110 44 for the wrong reason](../110.md)
+
+The last two columns count possible declarations and the extra fixed-width bits needed if the reader gets only the short name. These are properties of this edition’s table. A short name can occur in several kits. Read both definitions before inferring that the proofs agree in meaning.
+
+[Record 1](../../../examples/pairs/first/room-b/false-totals/proofs.txt)
+
+| Name | Lean | Rocq | Statement | Short name matches | Bits |
+| --- | --- | --- | --- | ---: | ---: |
+| LaterLabels.translation_law | [L51](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/lean/LaterLabels.lean#L51) | [L54](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/rocq/LaterLabels.v#L54) | [TranslationLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/common/LaterLabels.terms#L6) | 3 | 2 |
+| LaterLabels.fourteen_law | [L57](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/lean/LaterLabels.lean#L57) | [L64](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/rocq/LaterLabels.v#L64) | [FourteenLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/common/LaterLabels.terms#L9) | 2 | 1 |
+| LaterLabels.forty_six_law | [L60](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/lean/LaterLabels.lean#L60) | [L70](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/rocq/LaterLabels.v#L70) | [FortySixLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/common/LaterLabels.terms#L13) | 1 | 0 |
+| LaterLabels.persistence_law | [L63](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/lean/LaterLabels.lean#L63) | [L76](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/rocq/LaterLabels.v#L76) | [PersistenceLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/common/LaterLabels.terms#L18) | 1 | 0 |
+| LaterLabels.price_law | [L87](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/lean/LaterLabels.lean#L87) | [L81](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/rocq/LaterLabels.v#L81) | [PriceLaw](https://github.com/Grativy6/lean-peaches/blob/8ca95961c02a915283616931326168fbe30b1037/examples/pairs/first/room-b/false-totals/common/LaterLabels.terms#L22) | 48 | 6 |

@@ -1,0 +1,121 @@
+[Lean]
+import Calibrated
+import DoubleGap
+namespace EarlySign
+open LastSign
+open LastSign.Table
+def allN (p : Nat → Prop) := ∀ x,p x
+def allB (p : Bool → Prop) := ∀ x,p x
+def allF (p : Nat) (h : Frame p → Prop) := ∀ u,h u
+def allC (p : (Nat → Nat) → Prop) := ∀ c,p c
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def ltN (x y : Nat) := x<y
+def leN (x y : Nat) := x≤y
+def addN (x y : Nat) := x+y
+def subN (x y : Nat) := x-y
+def times (x y : Nat) := x*y
+def minimum (x y : Nat) := min x y
+def power (x y : Nat) := x^y
+def yes (x : Bool) := x=true
+def onBit := true
+def pos := false
+def neg := true
+def magnitude := LastSign.mag
+def absLast (down : Bool) := Int.natAbs (if down then -(17:ℤ) else 17)
+def invertible {p : Nat} (u : Frame p) := u.twoUnit
+def before {p : Nat} (u : Frame p) := u.earlier
+def aligned {p : Nat} (u : Frame p) := u.positive
+def moved {p : Nat} (u : Frame p) := u.negative
+def certified {p : Nat} (u : Frame p) := u.valid
+def equalImage {p : Nat} (u : Frame p) := u.same
+def enough {p : Nat} (u : Frame p) := u.possible
+def tryPower {p : Nat} (u : Frame p) (d : Nat) (c : Nat → Nat) (down : Bool) :=
+  u.raw (d+1) d c (if down then -((p:u.R)^d) else (p:u.R)^d) ((p:u.R)^d)
+def bitN := Table.bit
+def exponent := Table.exp
+def reading := Table.score
+def contact := Table.scalar
+def isFull := Table.full
+def fits := Table.admissible
+def gap := Gap.image
+def sameGap (a : Nat) := ∀ y,Gap.reaches a false y ↔ Gap.reaches a true y
+def modN (a b : Nat) := a%b
+def factor (a : Nat) := if a%2=0 then 4 else 2
+def start (n : Nat) := pivot (fun _ _ => True) first n
+def thenAt (x : Bool) (n : Nat) := pivot (fun a b => x=true → first a b=0) second n
+def endAt (x y down : Bool) (n : Nat) := pivot (allow x y) (last down) n
+def exampleOut (n : Nat) :=
+  first (-612,-34,3) (2,0,0) = 0 ∧ second (-612,-34,3) (2,0,0) = 0 ∧
+  last false (-612,-34,3) (2,0,0) = 0 ∧ last true (-612,-34,3) (2,0,0) = -(n:ℤ)
+def pairCost (down : Bool) (n : Nat) := pivot changed (fresh down) n
+def renewed (j a b : Nat) :=
+  pivot changed freshMiddle j ∧ pivot bothChanged (fresh false) a ∧ pivot bothChanged (fresh true) b
+def newOut (a b : Nat) :=
+  bothChanged (-18,-1,0) (1,0,0) ∧ fresh false (-18,-1,0) (1,0,0) = -(a:ℤ) ∧
+  fresh true (-18,-1,0) (1,0,0) = -(b:ℤ)
+[Rocq]
+From Stdlib Require Import Arith Bool ZArith.
+Require Evaluation Images Remeasure Calibrated.
+Require Import IntegerPanel.
+Require DoubleGap.
+Definition allN (p:nat->Prop) := forall x,p x.
+Definition allB (p:bool->Prop) := forall x,p x.
+Definition allF p (h:Evaluation.Frame p->Prop) := forall u,h u.
+Definition allC (p:(nat->nat)->Prop) := forall c,p c.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (x y:nat) := x=y.
+Definition ltN (x y:nat) := x<y.
+Definition leN (x y:nat) := x<=y.
+Definition addN (x y:nat) := x+y.
+Definition subN (x y:nat) := x-y.
+Definition times (x y:nat) := x*y.
+Definition minimum := Nat.min.
+Definition power := Nat.pow.
+Definition yes (x:bool) := x=true.
+Definition onBit := true.
+Definition pos := false.
+Definition neg := true.
+Definition magnitude := Remeasure.mag.
+Definition absLast (down:bool) := Z.abs_nat (if down then (-17)%Z else 17%Z).
+Definition invertible {p} (u:Evaluation.Frame p) := Images.twoUnit u.
+Definition before {p} (u:Evaluation.Frame p) := Images.earlier u.
+Definition aligned {p} (u:Evaluation.Frame p) := Images.positive u.
+Definition moved {p} (u:Evaluation.Frame p) := Images.negative u.
+Definition certified {p} (u:Evaluation.Frame p) := Calibrated.valid u.
+Definition equalImage {p} (u:Evaluation.Frame p) := Remeasure.same u.
+Definition enough {p} (u:Evaluation.Frame p) := Remeasure.possible u.
+Definition tryPower {p} (u:Evaluation.Frame p) d c (down:bool) :=
+  let R:=Evaluation.tgt p u in
+  let x:=Evaluation.power R (Evaluation.num R p) d in
+  Remeasure.raw u (d+1) d c (if down then Evaluation.neg R x else x) x.
+Definition bitN := IntegerPanel.bit.
+Definition exponent := IntegerPanel.exp.
+Definition reading := IntegerPanel.score.
+Definition contact := IntegerPanel.scalar.
+Definition isFull := IntegerPanel.full.
+Definition fits := Calibrated.admissible.
+Definition gap := DoubleGap.image.
+Definition sameGap := DoubleGap.same.
+Definition modN := Nat.modulo.
+Definition factor a := if Nat.eqb (a mod 2) 0 then 4 else 2.
+Definition start n := pivot (fun _ _=>True) first n.
+Definition thenAt x n := pivot (fun a b=>x=true -> first a b=0%Z) second n.
+Definition endAt x y down n := pivot (allow x y) (last down) n.
+Definition exampleOut (n:nat) :=
+  (first (-612,-34,3) (2,0,0)=0 /\ second (-612,-34,3) (2,0,0)=0 /\
+   last false (-612,-34,3) (2,0,0)=0 /\ last true (-612,-34,3) (2,0,0)= -Z.of_nat n)%Z.
+Definition pairCost down n := pivot changed (fresh down) n.
+Definition renewed j a b :=
+  pivot changed freshMiddle j /\ pivot bothChanged (fresh false) a /\ pivot bothChanged (fresh true) b.
+Definition newOut (a b:nat) :=
+  (bothChanged (-18,-1,0) (1,0,0) /\ fresh false (-18,-1,0) (1,0,0)= -Z.of_nat a /\
+   fresh true (-18,-1,0) (1,0,0)= -Z.of_nat b)%Z.

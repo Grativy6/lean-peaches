@@ -1,0 +1,79 @@
+[Lean]
+import FruitAtFive
+import LaneHidden
+open Window.Settling Window.Roots Polynomial
+open Finset
+open scoped Classical
+noncomputable section
+set_option maxRecDepth 30000
+set_option maxHeartbeats 8000000
+set_option Elab.async false
+
+namespace OtherFortyThree
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def either (a b : Prop) := a ∨ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allMask (f : (Nat → Bool) → Prop) := ∀ s, f s
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def yesB := true
+def asN (z : ℤ) := z.toNat
+def powTwo (k : ℕ) := 2^k
+def low (k e : ℕ) := k % 2^e
+def someList (P : List Nat → Prop) := ∃ xs,P xs
+def inList (n : ℕ) (xs : List Nat) := n∈xs
+def uniqueRows (xs : List Nat) := xs.Nodup
+def lengthN (xs : List Nat) := xs.length
+
+def address (d : ℕ) (z : D) := (view d z).val
+
+def reaches (k d r : ℕ) : Prop :=
+  ∀ b : ℕ, ∃ n : ℕ, n%2^d = r ∧ (2:ℤ)^b ∣ (cleared k).eval (n:ℤ)
+def passes (s : ℕ) := Stripes.Duo.both s 38
+def push (n : ℕ) (xs : List ℕ) := n :: xs
+def emptyL : List ℕ := []
+def digit (n i : ℕ) := n.testBit i
+def below (q i : ℕ) := decide (i<q)
+[Rocq]
+From Stdlib Require Import List ZArith Arith Lia Bool.
+Require FourSites EarlyWatch WhyTwo AllDigits Answers FourScreens Ninety.
+Import ListNotations.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition either (a b : Prop) := a \/ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allMask (f : (nat -> bool) -> Prop) := forall s, f s.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition yesB := true.
+Definition asN := Z.to_nat.
+Definition powTwo (k:nat) := 2^k.
+Definition low k d := k mod 2^d.
+Definition someList (P:list nat->Prop) := exists xs,P xs.
+Definition inList := @In nat.
+Definition uniqueRows := @NoDup nat.
+Definition lengthN := @length nat.
+Definition reaches := FourSites.reaches.
+Definition passes := EarlyWatch.paths.
+Definition push := @cons nat.
+Definition emptyL : list nat := [].
+Definition digit := WhyTwo.observes.
+Definition below (q i:nat) := (i<?q).

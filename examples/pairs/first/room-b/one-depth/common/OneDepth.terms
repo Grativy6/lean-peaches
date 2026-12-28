@@ -1,0 +1,29 @@
+@@ Selects : Nat → Prop
+fun p => allN (fun k => allN (fun l => allN (fun q => allN (fun r =>
+  implies (agrees p k l) (implies (leN 8 q) (implies (leN 8 r)
+   (implies (eqN (payment k q) 2) (implies (eqN (payment l r) 2) (eqN q r)))))))))
+@@ Decides : Nat → Prop
+fun p => allN (fun k => allN (fun l => implies (agrees p k l)
+  (allN (fun q => implies (leN 8 q) (eqN (payment k q) (payment l q))))))
+@@ ReadsOne : Nat → Prop
+fun p => allN (fun k => allN (fun l => implies (agrees p k l)
+  (eqN (payment k 8) (payment l 8))))
+@@ Compares : Nat → Prop
+fun p => allN (fun k => allN (fun l => allN (fun u => allN (fun v =>
+   implies (reflects k l) (implies (reflects u v) (implies (agrees p k u)
+     (iffP (neN (payment k 8) (payment l 8)) (neN (payment u 8) (payment v 8)))))))))
+@@ ScheduleLaw : Prop
+allN (fun k => allN (fun q => implies (leN 8 q)
+  (eqN (payment k q) (prediction k q))))
+@@ UniqueLaw : Prop
+allN (fun k => allN (fun q => allN (fun r => implies (leN 8 q) (implies (leN 8 r)
+  (implies (eqN (payment k q) 2) (implies (eqN (payment k r) 2) (eqN q r)))))))
+@@ MirrorLaw : Prop
+allN (fun k => allN (fun l => implies (reflects k l)
+  (iffP (neN (payment k 8) (payment l 8)) (cut k))))
+@@ SelectLaw : Prop
+allN (fun p => iffP (Selects p) (leN 18 p))
+@@ DecideLaw : Prop
+allN (fun p => iffP (Decides p) (leN 76 p))
+@@ PriceLaw : Prop
+allN (fun p => both (iffP (ReadsOne p) (leN 9 p)) (iffP (Compares p) (leN 8 p)))

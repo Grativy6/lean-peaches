@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The second signal · The Divider Bench</title><style>
+@@STYLE@@
+nav a{padding-inline:10px}header .brand{padding:7px 0}main{padding-top:27px}h1{font-size:clamp(37px,5vw,58px)}.intro{max-width:880px}
+.filters,.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.split{grid-template-columns:minmax(260px,0.88fr) minmax(0,1.25fr)}.side{border-radius:14px;padding:clamp(18px,2vw,26px);background:#133d35;color:#f8f5e6}.side strong,.side .tag,.side a{color:#ffda99}.side h2{font:normal 46px var(--book);margin:5px 0}
+.side small{color:#d0e6d9}.readings{margin:13px 0 16px}.reading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #507561;gap:10px;padding:10px 0;font-size:15px}.reading b{color:#d3efdb;font-size:16px}.reading b.warn,.warn{color:#ffd299}.darklinks{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:15px}td,th{text-align:center;padding:6px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}tr[data-error]{color:#86301b;background:#ffe3c2;font-weight:bold}
+td span{font-weight:600;display:inline-block;width:31px;border-radius:5px;background:#e3ecdd;border:1px solid #9eb9a6;font-variant-numeric:tabular-nums}#meter input{margin:3px 0}.quick{margin:10px 0 14px}.quick button{font-size:14px}.small{margin-top:10px}.meter output{font-size:30px}.darklinks a{font-size:14px}
+@media(max-width:875px){.split{grid-template-columns:1fr}.filters,.split{gap:12px}.intro{font-size:16px}}
+@media(max-width:630px){.filters{grid-template-columns:1fr}.reading b{font-size:15px}.side h2{font-size:38px}td,th{font-size:13px;padding:5px 2px}nav a{font-size:14px;padding-inline:2px}.quick button{padding-inline:5px}.reading{font-size:14px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">@@SEAL@@</div>
+<nav aria-label="Related work"><a href="index.html">Five rows</a><a href="index.html#bench">42 rows</a><a href="ENGINEERING.md">Run it</a></nav></div></header>
+<main>
+<div class="tag">The Divider Bench &nbsp; / &nbsp; Rust simulation</div>
+<h1>All 301 answers <i>right?</i></h1>
+<p class="intro">The program reports a mark for each divider position and a decision for each parcel split. Can a bad mark get every decision right? Keep the program fixed and change the seven tests.</p>
+<div class="filters">
+<label>Test lists<select id="suite"><option value="every-boundary">All changes · isolated cuts</option><option value="seven">Sliding tests · complete</option><option value="duplicate">Sliding tests · one repeated</option></select></label>
+<label>Program<select id="version"><option value="alias">Send cut 16 as cut 0</option><option value="base">Reference</option><option value="drift">Let the first row change the mark</option><option value="decoder">Invert the answer at cut 21</option></select></label>
+</div>
+<div class="split"><div class="side" aria-live="polite">
+<span class="tag">Observed answers</span><h2 id="total"></h2><small>Seven lists × 43 positions</small>
+<div class="readings"><div class="reading">Can these tests detect every bad stamp?<b id="complete"></b></div>
+<div class="reading">Mark varies at a fixed cut<b id="drift"></b></div><div class="reading">Mark hides opposite answers<b id="merge"></b></div><div class="reading">Wrong answers<b id="wrong"></b></div></div>
+<p id="note"></p><div class="darklinks"><a id="raw" href="">Trace JSON</a><a href="port.rs">Rust port</a><a href="capture.py">Python reader</a></div>
+</div><article id="meter">
+<div class="meter"><label for="where">Inspect cut</label><output id="pos" for="where"></output></div>
+<input type="range" id="where" min="0" max="42" value="16">
+<div class="quick"><button data-at="0">Cut 0</button><button data-at="16">Cut 16</button><button data-at="21">Cut 21</button></div>
+<table><thead><tr><th>Test</th><th>Mark</th><th>Expected</th><th>Received</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Yes means both parcels suffice. Orange flags a wrong decision. The mark comes directly from the simulated sender. The Python reader recomputes the answer from the retained test list.</p>
+</article></div>
+<details><summary>What did the reader actually establish?</summary>
+<p>Every cell comes from a saved Rust run with declared inputs. The programs share the same 42-row, seven-flag rule. The drift example changes a mark when the first row is blank and lets the decoder make the same adjustment. Only the marks expose the change.</p>
+<p>The complete test guarantee concerns a fixed position-only mark and trusted reference answers. Seeing no variations in these seven lists leaves other payloads and physical behavior open. A perfect score by itself cannot settle those issues.</p>
+<p><a href="results/port.json">All saved reports</a> · <a href="MAP.md">Replay instructions</a></p>
+</details></main>
+<footer><small>Hearthline for Chris Pang · Offline software exercise</small><a href="index.html#bench">Build your own test set</a></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),book=JSON.parse($('data').textContent)
+function badge(id,n,bad){const o=$(id);o.textContent=n;o.className=bad?'warn':''}
+function show(){
+ const file=$('suite').value+'-'+$('version').value, state=book[file],r=state.report,tr=state.trace,k=+$('where').value
+ $('pos').textContent=k;$('total').textContent=(r.calls-r.wrongAnswers)+' / '+r.calls
+ $('raw').href='traces/'+file+'.json'
+ badge('complete',r.suite==='complete'?'Yes':'No',r.suite!=='complete')
+ badge('drift',r.changedAtSameCut?'Yes':'Unseen',!!r.changedAtSameCut)
+ badge('merge',r.alias?'Yes':'Unseen',!!r.alias)
+ badge('wrong',r.wrongAnswers,r.wrongAnswers!==0)
+ let info='No disagreement observed. The full suite distinguishes the required positions for a fixed mark rule.'
+ if(r.suite!=='complete')info='This suite lets some bad marks escape. Try the complete sliding tests.'
+ if(r.alias)info='On list '+('ABCDEFG'[r.alias.row-1])+', cuts '+r.alias.cuts.join(' and ')+' both send '+r.alias.mark+'. One split works and the other fails.'
+ else if(r.changedAtSameCut)info='Watch the marks at cut 0. The sender and reader both use the first row to change how the mark is interpreted. Every decision still agrees.'
+ else if(r.wrongAnswers)info='The marks are unchanged. The decoder flips the decision at cut 21, even though it received enough information.'
+ else if($('version').value==='alias')info='Cut 16 and cut 0 send the same mark. This suite never asks for different answers there. Switch to Sliding tests · complete.'
+ $('note').textContent=info
+ $('rows').innerHTML=state.windows.map(([a,b],i)=>{
+    const correct=Number(a<=k&&k<=b),actual=tr.answers[i][k]
+    return '<tr'+(correct===actual?'':' data-error')+'><td>'+'ABCDEFG'[i]+'</td><td><span>'+tr.marks[i][k]+'</span></td><td>'+(correct?'Yes':'No')+'</td><td>'+(actual?'Yes':'No')+'</td></tr>'
+ }).join('')
+ document.querySelectorAll('[data-at]').forEach(b=>b.setAttribute('aria-pressed',k===+b.dataset.at))
+}
+$('where').oninput=show
+$('suite').onchange=show
+$('version').onchange=()=>{$('where').value=({drift:0,decoder:21,alias:16,base:16})[$('version').value];show()}
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{$('where').value=b.dataset.at;show()})
+show()
+</script></body></html>

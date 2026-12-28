@@ -1,0 +1,89 @@
+[Lean]
+import Room105
+namespace Scattered
+open Window.Address
+abbrev Panel := Twenty.Panel
+abbrev Agenda := Twenty.Adaptive.Agenda
+def allN (f : Nat → Prop) := ∀ i,f i
+def allPanels (f : Panel → Prop) := ∀ l,f l
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (i j : Nat) := i=j
+def leN (i j : Nat) := i≤j
+def before (i j x y : Nat) := if i<j then x else y
+def plus (i j : Nat) := i+j
+def sub (i j : Nat) := i-j
+def top (i j : Nat) := max i j
+def modN (i j : Nat) := i%j
+def scale (i : Nat) := 2^i
+def number (l : Panel) := l.length
+def costA (a : Agenda) := a.length
+def subset (p q : Panel) := p ⊆ q
+def first := Twenty.first
+def middle := Twenty.middle
+def five := Twenty.five
+def qfive := Twenty.Adaptive.q5
+def qsix := Twenty.Adaptive.q6
+def finalStep := Twenty.Adaptive.wait
+def reads := Twenty.good
+def within := Twenty.within
+def paid := Twenty.pass
+def possible := Twenty.sufficient
+def room := Twenty.room
+def feedback := Twenty.Adaptive.feedback
+def can (d N : Nat) (t : Agenda) := Twenty.Adaptive.directs d N (Twenty.Adaptive.steps t)
+def padding := Twenty.padded
+def decides := Decides 10 27
+def lasts := Twenty.lasts
+def roster (i : Nat) := i∈Twenty.addresses
+def early (i : Nat) := i∈Twenty.initial
+def sizes := Twenty.addresses.Nodup ∧ Twenty.addresses.length=20 ∧
+  Twenty.initial.Nodup ∧ Twenty.initial.length=24
+def deny (p : Prop) := ¬p
+[Rocq]
+From Stdlib Require Import List Arith ZArith Lia PeanoNat Bool.
+Require PolynomialRows FitWord Cells20 RowCharge Witness20 Panels20 Stair20 OuterBits
+    DeepPairs Twenty PermanentFit Nearest Trade20 ActualRows Feedback CarryReply Room105.
+Open Scope nat_scope.
+Definition Panel := Panels20.Panel.
+Definition Agenda := Feedback.Agenda.
+Definition allN (f:nat->Prop) := forall i,f i.
+Definition allPanels (f:Panel->Prop) := forall l,f l.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition either (p q:Prop) := p \/ q.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (i j:nat) := i=j.
+Definition leN (i j:nat) := i<=j.
+Definition before i j (x y:nat) := if i<?j then x else y.
+Definition plus (i j:nat) := i+j.
+Definition sub (i j:nat) := i-j.
+Definition top (i j:nat) := Nat.max i j.
+Definition modN (i j:nat) := i mod j.
+Definition scale (i:nat) := 2^i.
+Definition number (l:Panel) := length l.
+Definition costA (a:Agenda) := length a.
+Definition subset (p q:Panel) := incl p q.
+Definition first := Panels20.first.
+Definition middle := Panels20.middle.
+Definition five := Panels20.five.
+Definition qfive := Feedback.q5.
+Definition qsix := Feedback.q6.
+Definition finalStep := Feedback.wait.
+Definition reads := ActualRows.reads.
+Definition within := PermanentFit.within.
+Definition paid := Cells20.counts.
+Definition possible := ActualRows.cost.
+Definition room := ActualRows.watched.
+Definition feedback := Room105.adaptive.
+Definition can := Room105.agenda.
+Definition padding := Room105.padded.
+Definition decides := ActualRows.decides.
+Definition lasts := ActualRows.lasts.
+Definition roster := ActualRows.roster.
+Definition early := Room105.starts.
+Definition sizes := NoDup Witness20.addresses /\ length Witness20.addresses=20 /\
+  NoDup Room105.initial /\ length Room105.initial=24.
+Definition deny (p:Prop) := ~p.

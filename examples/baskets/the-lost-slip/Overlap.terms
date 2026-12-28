@@ -1,0 +1,30 @@
+@@ Near
+fun k u v => someRow (fun p => someRow (fun q =>
+  both (leN (total p) k) (both (leN (total q) k)
+    (sameBag (unite u p) (unite v q)))))
+@@ Trip
+fun k u v w t => someN (fun a => someN (fun b =>
+  both (leN (addN a b) k) (both (Near a u w) (Near b v t))))
+@@ SameLaw
+allN (fun k => allRows (fun u => allRows (fun v => implies (sameBag u v) (Near k u v))))
+@@ ReverseLaw
+allN (fun k => allRows (fun u => allRows (fun v => implies (Near k u v) (Near k v u))))
+@@ EqualLaw
+allRows (fun u => allRows (fun v => iffP (Near zero u v) (sameBag u v)))
+@@ HigherLaw
+allN (fun k => allN (fun d => allRows (fun u => allRows (fun v => implies (leN k d) (implies (Near k u v) (Near d u v))))))
+@@ ComposeLaw
+allN (fun k => allN (fun d => allRows (fun u => allRows (fun v => allRows (fun w => implies (Near k u v) (implies (Near d v w) (Near (addN k d) u w)))))))
+@@ VisitLaw
+allN (fun k => allRows (fun u => allRows (fun v => allN (fun x => implies (Near k u v) (leN (hits u x) (addN (hits v x) k))))))
+@@ DoubleLaw
+allN (fun k => allRows (fun u => allRows (fun v => allN (fun x => allN (fun y => implies (neN x y) (implies (Near k u v)
+  (leN (addN (hits u x) (hits u y)) (addN (addN (hits v x) (hits v y)) k))))))))
+@@ DropLaw
+allN (fun k => allRows (fun u => allRows (fun v => allRows (fun r => allRows (fun s => allRows (fun t => implies (sameBag u (unite r s)) (implies (sameBag v (unite r t))
+  (implies (Near k u v) (Near k s t)))))))))
+@@ BackLaw
+allN (fun k => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => implies (Trip k u v w t) (Trip k w t u v))))))
+@@ RoundLaw
+allN (fun k => allN (fun d => allRows (fun u => allRows (fun v => allRows (fun w => allRows (fun t => allRows (fun r => allRows (fun s => implies (Trip k u v w t) (implies (Trip d w t r s)
+  (Trip (addN k d) u v r s))))))))))

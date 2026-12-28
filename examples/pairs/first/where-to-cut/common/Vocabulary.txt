@@ -1,0 +1,57 @@
+[Lean]
+import LiveCut
+import ThreeCosts
+noncomputable section
+namespace WhereToCut
+open Window.Live Window.K Window.Warning
+set_option exponentiation.threshold 8192
+set_option maxRecDepth 8192
+def allN (p : Nat → Prop) := ∀ i,p i
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def mulN (x y : Nat) := x*y
+def subN (x y : Nat) := x-y
+def addN (x y : Nat) := x+y
+def remN (x y : Nat) := x%y
+def power (k : Nat) := 2^k
+def flagUp (n : Nat) := Extra n 14
+def count (n : Nat) := ways n 14
+def collision (q g : Nat) := Narrow.Collision q g
+def run (d : Nat) := Predict (Window.Live.segment 14 d) 14 15 2
+def fixed (d : Nat) := ∃ p : Fin d → Nat, Predict (taps 14 p) 14 15 2
+def adapt (d : Nat) := ∃ p : Plan d, Predict (record (k:=14) p) 14 15 2
+def announce := EarlyFlag
+def chooseNote := Early
+def can := Negotiated.Can
+def together := Negotiated.possible
+[Rocq]
+From Stdlib Require Import List Arith ZArith Lia.
+Require RowScale EvenWarning TwoCounters LiveStart BeforeAfter TwoPlans NameTheCut FixedOrFirst.
+Local Open Scope nat_scope.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition mulN (x y:nat) := x*y.
+Definition subN (x y:nat) := x-y.
+Definition addN (x y:nat) := x+y.
+Definition remN := Nat.modulo.
+Definition power (k:nat) := 2^k.
+Definition flagUp (n:nat) := LiveStart.warning n 14.
+Definition count (n:nat) := RowScale.ways n 14.
+Definition collision (q g:nat) := TwoCounters.collision q (Z.of_nat g).
+Definition run := FixedOrFirst.consecutive.
+Definition fixed := FixedOrFirst.fixed.
+Definition adapt := BeforeAfter.adaptive.
+Definition announce := BeforeAfter.clear.
+Definition chooseNote := BeforeAfter.early.
+Definition can := BeforeAfter.cut.
+Definition together := NameTheCut.possible.
+Local Opaque LiveStart.warning.

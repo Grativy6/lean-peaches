@@ -1,0 +1,74 @@
+[Lean]
+import RunCensus
+open Window.Settling Window.Roots Stripes.Run Stripes.Density Stripes.Flow Polynomial
+noncomputable section
+set_option maxRecDepth 38000
+set_option maxHeartbeats 8000000
+set_option exponentiation.threshold 6000
+set_option Elab.async false
+
+namespace FourReadings
+
+def eqN (a b : Nat) := a = b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def someN (f : Nat → Prop) := ∃ i, f i
+def plusN (a b : Nat) := a+b
+def nextN (a : Nat) := a+1
+abbrev Menu := List (Nat × Nat)
+def put (r w : Nat) (l : Menu) := (r,w)::l
+def nilBook : Menu := []
+def bookSize (l : Menu) := l.length
+def allLists (P : List Nat → Prop) := ∀ xs,P xs
+def uniqueRows (xs : List Nat) := xs.Nodup
+def inList (n : Nat) (xs : List Nat) := n∈xs
+def lengthN (xs : List Nat) := xs.length
+def pow2 (n : Nat) := 2^n
+def low (k e : Nat) := k % 2^e
+def badge (l : Menu) (k : Nat) := l.any fun p => k % 2^p.2 == p.1
+def total (l : Menu) (e : Nat) := ((List.range (2^e)).filter (badge l)).length
+def prediction := Stripes.Run.predicts
+def small := (List.range 2049).filter prediction
+def lit (b : Bool) := b = true
+
+def address (d : ℕ) (z : D) := (view d z).val
+
+def reaches (k d r : ℕ) : Prop :=
+  ∀ b : ℕ, ∃ n : ℕ, n%2^d = r ∧ (2:ℤ)^b ∣ (cleared k).eval (n:ℤ)
+[Rocq]
+From Stdlib Require Import Arith Lia List Bool.
+Require KnownEnds FourSites.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition nextN (a : nat) := S a.
+Definition Menu := KnownEnds.menu.
+Definition put (r w:nat) (l:Menu) := (r,w)::l.
+Definition nilBook : Menu := nil.
+Definition bookSize (l:Menu) := length l.
+Definition allLists (P:list nat -> Prop) := forall xs,P xs.
+Definition uniqueRows (xs:list nat) := NoDup xs.
+Definition inList := @In nat.
+Definition lengthN := @length nat.
+Definition pow2 n := 2^n.
+Definition low k e := k mod 2^e.
+Definition badge := KnownEnds.badge.
+Definition total := KnownEnds.number.
+Definition prediction := KnownEnds.predicts.
+Definition small := KnownEnds.small.
+Definition lit (b:bool) := b=true.
+Definition reaches := FourSites.reaches.

@@ -1,0 +1,107 @@
+@@ site
+  fun n p => nextN (subN n p)
+@@ test
+  fun n g i => gcdN g (bin n i)
+@@ prior
+  fun n p g => test n g (subN n p)
+@@ later
+  fun n p g => test n g (site n p)
+@@ gain
+  fun n p g => divN (later n p g) (gcdN (prior n p g) (later n p g))
+@@ shortRow
+  fun n p => both (prime p) (both (leN p n) (ltN (site n p) p))
+@@ caseOK
+  fun n p g => both (shortRow n p) (divides p g)
+@@ clear
+  fun n p g => eqN (prior n p g) 1
+@@ listed
+  fun l t r => allN (fun i => given (containsN i l) (containsN (t i) r))
+@@ correct
+  fun n p g i t d => both (ltN 0 i) (both (ltN i n) (eqN (d (t i) (test n g i)) p))
+@@ useSite
+  fun v f t d l => allN (fun n => allN (fun p => allN (fun g =>
+    given (caseOK n p g) (given (leN (site n p) v) (given (clear n p g)
+      (both (containsN (f (site n p)) l) (correct n p g (f (site n p)) t d)))))))
+@@ onList
+  fun v l c => someF (fun f => someF (fun t => someD (fun d => someL (fun r =>
+    both (leN (len r) c) (both (listed l t r) (useSite v f t d l))))))
+@@ fullCase
+  fun v l c => someF (fun t => someD (fun d => someL (fun r =>
+    both (leN (len r) c) (both (listed l t r)
+      (allN (fun n => allN (fun p => allN (fun g =>
+        given (caseOK n p g) (given (leN (site n p) v) (given (clear n p g)
+          (someN (fun i => both (containsN i l) (correct n p g i t d)))))))))))))
+@@ feasible
+  fun v b c => someF (fun f => someF (fun t => someD (fun d => someL (fun l => someL (fun r =>
+    both (leN (len l) b) (both (leN (len r) c)
+      (both (listed l t r) (useSite v f t d l))))))))
+@@ firstList
+  consN 1 (consN 3 (consN 6 (consN 12 (consN 18 (consN 28 nilN)))))
+@@ secondList
+  consN 1 (consN 2 (consN 6 (consN 12 (consN 18 (consN 28 nilN)))))
+@@ floorN
+  fun v => branch v 1 v (branch v 3 2 (addN 2 (divN (tally v) 2)))
+@@ bounds
+  fun v b c => both (leN (floorN v) b)
+    (given (ltN 0 v) (both (leN 1 c) (leN (addN (tally v) 1) (addN b c))))
+@@ between
+  fun v j => both (leN (riseAt j) v) (ltN v (stopAt j))
+@@ EarliestLaw
+  allN (fun n => allN (fun p => allN (fun g =>
+    given (caseOK n p g) (
+    both (ltN 0 (site n p)) (both (ltN (site n p) n)
+    (both (divides p (later n p g)) (allN (fun i => given (ltN 0 i) (given (ltN i n)
+      (given (divides p (test n g i)) (leN (site n p) i)))))))))))
+@@ CatchLaw
+  allN (fun n => allN (fun p => allN (fun g =>
+    given (caseOK n p g) (
+    eqN (gain n p g) p))))
+@@ DetectLaw
+  allN (fun n => allN (fun p => allN (fun g =>
+    given (shortRow n p) (
+    eqN (gain n p g) (gcdN g p)))))
+@@ BoundaryLaw
+  allN (fun p => allN (fun i => allN (fun g =>
+    given (prime p) (given (ltN i (subN (mulN 2 p) 1)) (
+    negP (divides p (test (subN (mulN 2 p) 1) g i)))))))
+@@ SameHandleLaw
+  both (eqN (test 12 77 5) 11) (both (eqN (test 12 77 6) 77)
+    (both (eqN (test 16 77 5) 7) (eqN (test 16 77 6) 77)))
+@@ CollisionLaw
+  both (clear 7 7 77) (both (clear 18 11 77)
+    (both (eqN (test 7 77 1) 7) (eqN (test 18 77 12) 7)))
+@@ BothPlansLaw
+  both (eqN (len firstList) 6) (both (eqN (len secondList) 6)
+    (both (onList 23 firstList 5) (onList 23 secondList 4)))
+@@ FirstLaw
+  allN (fun c =>
+    iffP (fullCase 23 firstList c) (leN 5 c))
+@@ SwapLaw
+  allN (fun c =>
+    iffP (fullCase 23 secondList c) (leN 4 c))
+@@ OriginalTradeLaw
+  allN (fun b => allN (fun c =>
+    iffP (feasible 23 b c) (both (leN 6 b) (both (leN 1 c) (leN 10 (addN b c))))))
+@@ NextPairLaw
+  allN (fun s => given (leN 6 s) (
+    leN (afterN (afterN s)) (mulN 2 s)))
+@@ AllRangesLaw
+  allN (fun v => allN (fun b => allN (fun c =>
+    iffP (feasible v b c) (bounds v b c))))
+@@ StagesLaw
+  allN (fun j =>
+    both (eqN (stopAt 0) 7) (both (eqN (stopAt (nextN j)) (afterN (afterN (stopAt j))))
+    (both (eqN (riseAt 0) 4) (eqN (riseAt (nextN j)) (stopAt j)))))
+@@ MenusLaw
+  allN (fun a => allN (fun j =>
+    both (eqL (menu a 0) (consN 1 (consN a (consN 6 nilN))))
+    (both (eqL (menu a (nextN j)) (consN (subN (stopAt (nextN j)) 1) (menu a j)))
+      (eqN (len (menu a j)) (addN 3 j)))))
+@@ ThresholdLaw
+  allN (fun v => allN (fun j => given (between v j) (
+    eqN (floorN v) (addN 3 j))))
+@@ RecurrenceLaw
+  allN (fun j => allN (fun v => allN (fun c =>
+    given (between v j) (
+    both (iffP (fullCase v (menu 3 j) c) (leN (addN j 2) c))
+    (iffP (fullCase v (menu 2 j) c) (leN (addN j 1) c))))))

@@ -1,0 +1,26 @@
+@@ Recorded
+fun a b c p => both (member Field62 a)
+  (both (member Field62 b) (both (member Field62 c) (member Field62 p)))
+@@ Anchored
+fun a b c p => both (yes (Needle c a p)) (yes (Options c a p b))
+@@ Letter
+fun a b c p => both (yes (SameThree c a p East West Inner)) (member Peaks b)
+@@ OnlyTouch
+fun a b c p => both (Strict a b c p)
+  (both (Pixel yesN yesN a b c p) (deny (Slack yesN yesN a b c p)))
+@@ OnListLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Recorded a b c p) (iffP (Anchored a b c p) (Letter a b c p))))))
+@@ JustLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (OnlyTouch a b c p)
+  (either (Anchored a b c p) (either (Anchored b c a p) (Anchored c a b p)))))))
+@@ PreciseLaw
+allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Recorded a b c p) (iffP (OnlyTouch a b c p)
+  (either (Letter a b c p) (either (Letter b c a p) (Letter c a b p))))))))
+@@ NamedLaw
+allP (fun b => allN (fun n => allN (fun d0 => imp (member Peaks b) (imp (positive d0)
+ (both (iffP (Pixel n d0 West b East Inner) (below d0 n))
+       (iffP (Slack n d0 West b East Inner) (deny (below n d0))))))))
+@@ CountLaw
+same (hits Field62 (Options East West Inner)) twentyThree
+@@ BoundaryLaw
+both (member Field62 West) (both (member Field62 East) (member Field62 Inner))

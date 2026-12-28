@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six questions · Peachédex field notes</title>
+<style>
+@@STYLE@@
+main{padding-top:26px}.brand{padding:5px 0}.intro{max-width:860px}
+h1{font-size:clamp(39px,5vw,59px)}
+.lab{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:19px;margin:22px 0}
+.sheet{background:#123931;border-radius:15px;padding:clamp(15px,2vw,23px);color:#f9f6e9}
+.sheet .tag{color:#ffdc94}.sheet small{color:#d7e2db}
+.matrix{display:grid;grid-template-columns:1.35fr repeat(8,minmax(0,1fr));gap:5px;margin:12px 0 16px;align-items:stretch}
+.matrix button,.matrix .square,.matrix .legend{min-width:0;padding:0;display:grid;place-items:center;min-height:42px}
+.matrix button{border:1px solid #659286;border-radius:6px;background:#20483e;color:#f8f6df;font:600 15px Consolas,monospace}
+.matrix button:hover{background:#306252}
+.matrix button[aria-pressed=true]{color:#1c332d;background:#f4ce8a;border-color:#fae1af}
+.legend{font:12px var(--sans);color:#fbdda7}
+.square{height:clamp(43px,4vw,54px);border-radius:5px;font:600 19px/1 var(--sans);position:relative}
+.square.off{background:#20483e;color:#93aba5;font-size:16px}
+.square.col{color:#102b28;background:var(--c)}
+.square.hit{box-shadow:inset 0 0 0 3px #e9c682}
+.square.broken{box-shadow:inset 0 0 0 3px #ae351e}
+.square.broken:after{content:"!";position:absolute;right:4px;top:4px;font:bold 13px/1 var(--sans);color:#892314}
+.square.diag:before{content:"";width:7px;height:7px;border-radius:50%;background:#153129;position:absolute;left:6px;bottom:6px}
+.noteBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.noteBar small{font-size:13px}.legendDot{margin-right:5px;color:#f4d9a2}
+.sheet :focus-visible{outline-color:#ffe7b1}
+.hint{font-size:15px;color:#e3ece1;margin-top:12px}.n{font-variant-numeric:tabular-nums}
+.panel{padding:20px}.panel h2{font-size:29px;margin:5px 0 9px}.panel label{margin-bottom:9px}
+.stops{display:flex;gap:9px;margin:14px 0;flex-wrap:wrap}.stops>*{flex:auto;font-size:15px}
+.smallBtn{font-size:14px;min-height:42px;padding:7px 10px}.response{padding:16px;background:#e3eedf;border-left:4px solid var(--forest);border-radius:9px}
+.response.alert{background:#fae5d5;border-color:#b35334}.response .tag{margin:0 0 7px;display:block}.response h3{font-size:25px}.response p{margin:8px 0 0;font-size:15px}
+#family{font-size:14px;color:var(--muted);margin:11px 0}.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabs button{flex-grow:1}
+#price{padding:12px 0;color:var(--muted);font-size:15px}#picker{flex:1;min-width:min(200px,100%)}
+.trial{padding:20px 0 0}.trial h2{margin-bottom:10px}.constraint{font-size:15px;margin:12px 0;color:var(--muted)}
+.group{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.group button{font-size:15px;flex:1}
+.group button[aria-pressed=true]{background:var(--forest);color:var(--card)}
+#send .panel,#send article{min-width:0}
+.controls{display:grid;gap:7px}
+#controls .tag{margin-bottom:6px}
+#report{margin:19px 0 13px;padding:22px 18px;background:#fcf0d0;color:var(--ink);border-radius:9px}
+#path,#file{font:16px/1.7 Consolas,monospace;overflow-wrap:anywhere}#demo{font:normal 25px/1.3 var(--book);margin:10px 0}
+.observed{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 2px;border-top:1px solid #547969}
+.observed strong{font:normal 23px var(--book);color:#ffdb97}.observed span{font:15px Consolas,monospace}
+.observed.out{color:#a9bfaf}
+#after{font-size:24px;color:#fff6d6;margin:15px 0}
+#why{margin:10px 0 0}#send .hint{max-width:48ch}
+#proof h2{font-size:27px;margin:13px 0}.paper{margin:20px 0}
+.call{font:normal 22px var(--book);color:var(--copper);margin-top:10px}
+#legend{margin:10px 0}
+footer{margin-top:12px}.nowrap{white-space:nowrap}
+@media(max-width:870px){.lab{grid-template-columns:1fr}.brand{padding-top:5px}.sheet{padding:20px}.square{height:54px}}
+@media(max-width:540px){.sheet{padding:12px}.matrix{gap:3px;margin-block:8px}.matrix button,.matrix .square{min-height:34px;font-size:12px}.matrix .square{height:36px;font-size:15px}.matrix .legend{font-size:10px}.square.diag:before{left:4px;bottom:4px;width:5px;height:5px}.square.broken:after{font-size:10px;top:3px;right:3px}.square.broken{box-shadow:inset 0 0 0 2px #ae351e}.sheet .tag{font-size:11px}.panel{padding:15px}.stops{gap:6px}#picker{min-width:min(174px,100%)}.tiny{font-size:13px}nav a{font-size:13px}nav{gap:4px}.observed span{font-size:14px}.sheet .hint{font-size:14px}.response{padding:13px}}
+@media(max-width:370px){.matrix button{font-size:10px;letter-spacing:-.3px}.sheet{padding:9px}.matrix{gap:2px}.square.diag:before{left:4px;bottom:4px;width:4px;height:4px}nav a{font-size:12px}.stops>*{font-size:14px}#picker{order:-1;min-width:100%}.group button{font-size:14px;padding-inline:6px}.matrix .legend{font-size:9px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">@@SEAL@@</div>
+<nav aria-label="Exhibits"><a href="#play">Try a cut</a><a href="#send">Send an example</a><a href="#proof">Check it</a></nav>
+</div></header>
+<main>
+<section id="play">
+<div class="tag">The third explanation &nbsp; / &nbsp; B12 · #181</div>
+<h1>Can five answers <i>be enough?</i></h1>
+<p class="intro">A supplier lists what changed. A buyer lists what matters. They want to know whether their lists overlap. Every clear conversation must still fit at least three possible pairs of lists.</p>
+<div class="lab">
+<div class="sheet">
+<div class="line"><span class="tag">Supplier ↓ &nbsp; Buyer →</span><small id="number"></small></div>
+<div class="matrix" id="matrix" role="group" aria-label="Pick rows or columns to form the first yes-or-no question"></div>
+<div class="noteBar"><small><span class="legendDot">●</span>Complementary pair</small><small>× &nbsp;Overlap</small><small>! &nbsp;Split group</small></div>
+<p class="hint">Each letter is a group you want to keep together. Tap the binary labels along one edge. The highlighted lists will give the same first answer.</p>
+</div>
+<article class="panel">
+<label>Explore the 64 partitions<select id="pool"><option value="all">All 64</option><option value="6">Six answers · 18 partitions</option><option value="7">Seven answers · 12 partitions</option><option value="0">No usable first cut · 34 partitions</option><option value="family">One per family · 7 partitions</option></select></label>
+<div class="stops"><button class="smallBtn" id="prev" aria-label="Previous partition">←</button><select aria-label="Partition number" id="picker"></select><button class="smallBtn" id="next" aria-label="Next partition">→</button></div>
+<div class="tabs"><button class="smallBtn" id="home">Original tree</button><button class="smallBtn" id="locked">Try a blocked one</button></div>
+<p id="family"></p>
+<div id="verdict" class="response" aria-live="polite"><span id="side" class="tag"></span><h3 id="state"></h3><p id="why"></p></div>
+<div class="stops"><button class="major" id="show">Find an opening</button><button id="reset">Clear picks</button></div>
+<div id="price" aria-live="polite"></div>
+</article>
+</div>
+<details><summary>How can one bit split a group?</summary>
+<p>Read a list as three flags for drawing, finish and delivery, left to right. A supplier who answers whether its list is 001 sends the same bit for every cell in that row. If a letter appears both inside and outside that row, those inputs cannot keep one transcript. The failure is specific to the selected grouping.</p>
+<p>There are 27 clear pairs on this board. A group must include every crossing of its rows and columns because each speaker sees just their own list and earlier replies. Those crossings need not be adjacent on the page.</p></details>
+<details><summary>Why does the fifth answer fall short?</summary>
+<p>Every dotted cell is clear. Two different dotted cells must eventually part ways, because crossing their inputs in at least one direction creates an overlap. A last bit can serve at most one of them. The other party cannot change that answer.</p>
+<p>In any valid grouping, after two answers one branch still has at least five dotted cells. Three more answers can serve at most four. The exact lower bound is proved for arbitrary binary conversations. The family counts and the distinction between six and seven are separate finite computations.</p>
+<div class="resources"><a href="README.md">Full argument</a><a href="#proof">Inspect the proofs</a></div></details>
+</section>
+<section id="send" hidden>
+<div class="tag">Show me another case &nbsp; / &nbsp; B13 · #182</div>
+<h1>The <i>filename</i> gets a vote</h1>
+<p class="intro">You know which pair of lists was real. You promise to show the reader a different pair compatible with the same public answers. See what your example and its filename give away.</p>
+<div class="lab">
+<article id="controls" class="panel">
+<div class="tag">Private choices</div>
+<div class="controls">
+<label>Conversation tree<select id="trees"></select></label>
+<label>Clear transcript<select id="pathways"></select></label>
+<label>Actual pair · supplier / buyer<select id="actual"></select></label>
+<label>Presentation rule<select id="policy"><option value="hidden">Two methods, choice hidden</option><option value="file">Two methods, named in the file</option><option value="fixed">One public fixed rule</option></select></label>
+<div id="branch"><span class="tiny">Method chosen</span><div class="group"><button id="useA">Prefer A</button><button id="useB">Prefer B</button></div></div>
+</div>
+<p class="constraint" id="caption"></p>
+<button class="smallBtn" id="original">Restore the three-case example</button></article>
+<div class="sheet"><div class="tag">What the reader receives</div>
+<div id="report"><div id="path"></div><div id="demo"></div><div id="file"></div></div>
+<div aria-live="polite"><h2 id="after"></h2><div id="survive"></div><p id="lesson" class="hint"></p></div>
+</div></div>
+<details><summary>What are we counting?</summary>
+<p>The reader knows the public protocol and presentation rule. Letter ranks are local to the selected path and ordered by supplier, then buyer. Each available method can be used for any original. Only the report at right is public in this example. The method controls at left simulate the private desk.</p>
+<p>Count distinct possible originals, even when several method choices would fit. The budget for the original exchange excludes printing or transmitting the example. No probabilities are assumed.</p></details>
+</section>
+<section id="proof" hidden>
+<div class="tag">Two studies · one shared question</div>
+<h1>Follow the <i>evidence</i></h1>
+<p class="intro">The first proof prices the conversation. The second counts the alternatives after a reviewer shows another case. The bridge counts every actual candidate on each clear path.</p>
+<div class="trail paper">
+<article><div class="tag">B12 · paired theorem</div><h2>Six answers are necessary and sufficient</h2>
+<p>See how a public bit restricts the grid, why no grouping escapes the five-pair bottleneck and how the old tree meets the bound.</p>
+<div class="resources space"><a href="Six.lean">Lean</a><a href="Six.v">Rocq</a><a href="results/paired-review.txt">Log</a><a href="../three-explanations/index.html">Original tree</a></div></article>
+<article><div class="tag">B12 · finite classification</div><h2>Seven families of clear groups</h2><p>Python covers cells by rectangles. Rust builds from the eight complementary anchors. They classify all 64 groupings in the same order.</p>
+<div class="resources space"><a href="cards/B12/CRAB-APPLES.html">Card</a><a href="cards/B12/CRAB-APPLES.pdf">Print</a><a href="results/tiles.txt">Table</a><a href="atlas.py">Python</a><a href="partition.rs">Rust</a></div></article>
+<article><div class="tag">B13 · one release</div><h2>How much does a different example reveal?</h2><p>Try the method label control. Find what remains when the reader sees only the chosen case.</p>
+<div class="resources space"><a href="cards/B13/CRAB-APPLES.html">Card</a><a href="cards/B13/CRAB-APPLES.pdf">Print</a><a href="../show-an-example/index.html">Original study</a><a href="results/readers.txt">Runs</a></div></article>
+<article><div class="tag">B12 × B13 · paired theorem</div><h2>Two originals must remain possible</h2><p>With one private binary choice, six conversation bits suffice. A fixed public rule cannot meet that promise at any conversation depth.</p>
+<div class="resources space"><a href="Bridge.lean">Lean</a><a href="Bridge.v">Rocq</a><a href="Bridge.terms">Statements</a><a href="results/join.txt">Log</a></div></article>
+</div></section>
+</main>
+<footer><small>Christopher D. Pang with Hearthline · Gen 2 on Dust<br>Synthetic inputs, deterministic exchanges and one public example.</small><div class="resources"><a href="README.md">Argument</a><a href="MAP.md">Replay map</a><a href="ENGINEERING.md">Bench controls</a></div></footer>
+<script type="application/json" id="data">@@ROWS@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),rows=D.partitions;
+const $=id=>document.getElementById(id),A=[0,1,2,3,4,5,6,7];
+const bits=i=>i.toString(2).padStart(3,'0'),str=i=>String(i).padStart(2,'0');
+const elem=(tag,s,cls)=>{const e=document.createElement(tag);e.textContent=s;if(cls)e.className=cls;return e};
+const letter=i=>'ABCDEFGH'[i],pa=p=>bits(p[0])+' / '+bits(p[1]);
+const shades=['#ffc677','#82c9be','#fc9e8b','#b2d982','#e2c2eb','#f2dd8c','#9dc3e2','#ead9b0'];
+let current=D.original,mode='A',chosen=0,showing=false;
+function decode(r){
+ const cells=A.map(i=>A.map(j=>-1)),groups=[];
+ for(const [k,hex]of r.groups.entries()){
+  const x=parseInt(hex.slice(0,2),16),y=parseInt(hex.slice(2),16),group=[];
+  for(let i of A)for(let j of A)if((x>>i&1)&&(y>>j&1)){cells[i][j]=k;group.push([i,j])}
+  groups.push(group);
+ }
+ return {cells,groups}
+}
+const tables=rows.map(decode);
+function broken(groups,side,mask){
+ const q=side==='A'?0:1;
+ return groups.map((g,i)=>new Set(g.map(p=>mask>>p[q]&1)).size===1?'':letter(i)).filter(Boolean)
+}
+function axis(s,i){
+ const b=elem('button',bits(i));b.dataset.s=s;b.dataset.i=i;
+ b.setAttribute('aria-label',(s==='A'?'Supplier ':'Buyer ')+bits(i));
+ b.setAttribute('aria-pressed',String(mode===s&&Boolean(chosen>>i&1)));
+ b.onclick=()=>{if(mode!==s){mode=s;chosen=0}chosen^=1<<i;showing=false;draw();axisFocus(s,i)};
+ return b
+}
+function axisFocus(s,i){$('matrix').querySelector('[data-s="'+s+'"][data-i="'+i+'"]').focus({preventScroll:true})}
+function draw(){
+ const r=rows[current-1],{cells,groups}=tables[current-1],lost=broken(groups,mode,chosen);
+ const m=$('matrix');m.replaceChildren(elem('div','A / B','legend'));for(let j of A)m.append(axis('B',j));
+ for(let i of A){
+  m.append(axis('A',i));
+  for(let j of A){
+   const k=cells[i][j],key=letter(k),bad=lost.includes(key);
+   const t=elem('div',key||'×','square '+(k<0?'off':'col'));
+   const picked=Boolean(chosen>>(mode==='A'?i:j)&1);
+   if(k>=0)t.style.setProperty('--c',shades[k]);
+   if(picked)t.classList.add('hit');if(bad)t.classList.add('broken');if(i+j===7)t.classList.add('diag');
+   t.setAttribute('aria-label',pa([i,j])+' · '+(k<0?'overlap':'group '+key+(bad?' split':'')+(i+j===7?' complementary':'')));
+   m.append(t)
+  }
+ }
+ $('number').textContent='Partition '+str(current)+' / 64';
+ const amount=chosen.toString(2).replaceAll('0','').length;
+ $('side').textContent=(mode==='A'?'Supplier':'Buyer')+' · '+amount+(amount===1?' list selected':' lists selected');
+ $('verdict').className='response'+(lost.length?' alert':'');
+ let title='',hint='';
+ if(showing&&!r.depth){title='No useful first cut';hint='Any nonconstant question tears at least one letter apart. Try to find a counterexample on either edge.'}
+ else if(chosen===0||chosen===255){title='Ask a first question';hint='Try isolating one row or column. A constant answer leaves everybody together.'}
+ else if(lost.length){title='Split '+(lost.length===1?'group ':'groups ')+lost.join(', ');hint='The marked cells would have the same transcript, but the question already gave them different answers.'}
+ else{title='The groups stay together';hint='Seven dotted cells still share one answer. Even the best next question leaves at least '+r.pressure+' of them together on one branch.'}
+ $('state').textContent=title;$('why').textContent=hint;
+ $('price').textContent=r.depth?'Shortest tree for this grouping · '+r.depth+' answers. '+(current===D.original?'This is the original workshop layout.':'A reconstructed tree is in the release experiment.'):'This arrangement has enough cells per letter. Can a conversation actually produce it?';
+ $('family').textContent='Family '+str(r.family)+' · '+rows.filter(x=>x.family===r.family).length+' layouts related by swapping roles or renaming the terms.';
+}
+function select(n){current=n;chosen=0;showing=false;mode='A';$('picker').value=n;draw()}
+function choosePool(start){
+ const flag=$('pool').value;$('picker').replaceChildren();
+ rows.forEach((r,i)=>{if(flag==='all'||(flag==='family'&&r.family===i+1)||flag===String(r.depth||0))$('picker').add(new Option('Partition '+str(i+1),i+1))});
+ select(start||+$('picker').value)
+}
+$('pool').onchange=()=>choosePool();$('picker').onchange=()=>select(+$('picker').value);
+function move(d){let e=$('picker');select(+e.options[(e.selectedIndex+d+e.options.length)%e.options.length].value)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('home').onclick=()=>{$('pool').value='all';choosePool(D.original)};
+$('locked').onclick=()=>{$('pool').value='0';choosePool()};
+$('reset').onclick=()=>select(current);
+$('show').onclick=()=>{const key=rows[current-1].openings[0];showing=true;mode=key?key[0]:'A';chosen=key?parseInt(key.slice(1),16):0;draw()};
+function trace(t,i,j){
+ let w='';
+ while(Array.isArray(t)){
+  const [s,q,l,r]=t,first=(q>>(s==='A'?i:j))&1;w+=first?'0':'1';t=first?l:r;
+ }
+ return t?w:null
+}
+function groupBy(t){
+ const m=new Map();
+ for(const i of A)for(const j of A){
+   const w=trace(t,i,j);if(w!==null){if(!m.has(w))m.set(w,[]);m.get(w).push([i,j])}
+ }return m
+}
+let sets=new Map(),branch=0;
+function artifact(n,x,b,method){
+ const fixed=method==='fixed',v=fixed?(x<Math.floor(n/2)?Math.floor(n/2):0):x===b?1-b:b;
+ return [v,method==='file'?'method-'+letter(b)+'.txt':'example.txt']
+}
+function readout(n,i,b,m){
+ const [shown,file]=artifact(n,i,b,m),keep=[];
+ for(let j=0;j<n;j++)if([0,1].some(c=>{const [s,f]=artifact(n,j,c,m);return s===shown&&f===file}))keep.push(j);
+ return {shown,file,keep}
+}
+function present(){
+ const path=$('pathways').value,items=sets.get(path),n=items.length,v=+$('actual').value,method=$('policy').value;
+ const {shown,file,keep}=readout(n,v,branch,method);
+ $('branch').hidden=method==='fixed';$('useA').setAttribute('aria-pressed',String(!branch));$('useB').setAttribute('aria-pressed',String(!!branch));
+ $('path').textContent='Wire '+path;$('demo').textContent='Example '+letter(shown)+' · '+pa(items[shown]);$('file').textContent=file;
+ $('after').textContent=keep.length===1?'One possible original':keep.length+' possible originals';
+ const out=$('survive');out.replaceChildren();
+ items.forEach((p,j)=>{const ok=keep.includes(j),e=elem('div','','observed'+(ok?'':' out'));e.append(elem('span',letter(j)+' · '+pa(p)),elem('small',ok?'Still possible':j===shown?'Example shown':'Ruled out by rule'));out.append(e)});
+ $('caption').textContent=method==='fixed'?'Split the ordered cases as evenly as possible. Always show a fixed member of the opposite group.':'Prefer the named case unless it was real. Then show the other of A and B. Both methods are available for every original.';
+ $('lesson').textContent=method==='hidden'?'Only the example itself is ruled out. Either method could have produced this report.':method==='fixed'?'A fixed rule partitions possible originals. Changing the rule can move the smallest group.':keep.length===1?'The method named the case it prefers. Showing a different one tells the reader exactly why.':'This file reveals a method, but several originals can still yield this report.'
+}
+function newPath(){
+ const cases=sets.get($('pathways').value);$('actual').replaceChildren();
+ cases.forEach((p,i)=>$('actual').add(new Option(letter(i)+' · '+pa(p),i)));present()
+}
+function newTree(){
+ const index=+$('trees').value,t=index?rows[index-1].tree:D.displayed;
+ sets=groupBy(t);$('pathways').replaceChildren();
+ for(const w of [...sets.keys()].sort())$('pathways').add(new Option(w+' · '+sets.get(w).length+' pairs',w));
+ if(!index)$('pathways').value='10001';newPath()
+}
+$('trees').add(new Option('Original · partition 47',0));
+rows.forEach((r,i)=>{if(r.tree)$('trees').add(new Option('Rebuilt · partition '+str(i+1),i+1))});
+$('trees').onchange=newTree;$('pathways').onchange=newPath;$('actual').onchange=present;$('policy').onchange=present;
+$('useA').onclick=()=>{branch=0;present()};$('useB').onclick=()=>{branch=1;present()};
+$('original').onclick=()=>{$('trees').value='0';branch=0;$('policy').value='hidden';newTree()};
+function view(){
+ const id=['play','send','proof'].includes(location.hash.slice(1))?location.hash.slice(1):'play';
+ for(const a of document.querySelectorAll('nav a')){const p=a.hash.slice(1);$(p).hidden=p!==id;if(p===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ window.scrollTo(0,0)
+}
+choosePool(D.original);newTree();addEventListener('hashchange',view);view()
+</script></body></html>

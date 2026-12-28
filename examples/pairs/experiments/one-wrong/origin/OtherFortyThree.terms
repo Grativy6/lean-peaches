@@ -1,0 +1,48 @@
+@@ Reference : Nat
+asN 862346668373792835760175
+@@ Base : Nat
+asN 9985152333594297462852007050927693361199
+@@ One : Nat
+asN 97097438265354544109475906553460355493935
+@@ Five : Nat
+asN 445546581992395530695971504563591004024879
+@@ Accurate : Nat → Nat → Prop
+fun k d => someN (fun b => allN (fun q => implies (leN b q)
+  (someList (fun xs => both (uniqueRows xs) (both
+    (allN (fun r => iffP (reaches k q r) (inList r xs)))
+    (eqN (plusN (lengthN xs) d) k))))))
+@@ Full : Nat → Prop
+fun s => allN (fun j => implies (ltN j 44) (Accurate (plusN s j) 0))
+@@ Screened : Nat → Prop
+fun s => both (passes s) (negP (both
+  (eqN (low s 74) (asN 7699581298329487665199))
+  (neN (low s 77) (asN 7699581298329487665199))))
+@@ Trial : Nat → Prop
+fun s => either (eqN s Reference) (either (eqN s Base)
+  (either (eqN s One) (eqN s Five)))
+@@ Taps : List Nat
+push 85 (push 86 (push 87 (push 88 (push 93 (push 94 (push 97 (push 99 (push 102 (push 104 (push 105 (push 109 (push 110 (push 113 (push 114 (push 115 (push 116 (push 117 (push 118 (push 119 (push 120 (push 121 (push 122 (push 124 (push 126 (push 128 (push 130 (push 131 (push 132 (emptyL)))))))))))))))))))))))))))))
+@@ Agree : (Nat → Bool) → Nat → Nat → Prop
+fun take x y => allN (fun i => implies (eqB (take i) yesB) (eqB (digit x i) (digit y i)))
+@@ Reads : (Nat → Bool) → Prop
+fun take => allN (fun x => allN (fun y => implies (Trial x) (implies (Trial y)
+  (implies (Agree take x y) (iffP (Full x) (Full y))))))
+@@ Needs : (Nat → Bool) → Prop
+fun take => both (eqB (take 138) yesB) (someN (fun j => both (inList j Taps) (eqB (take j) yesB)))
+@@ OriginalLaw : Prop
+both (Full Reference) (both (negP (Full Base))
+  (both (eqN (low Base 83) (low Reference 83)) (both (Screened Base)
+   (both (Accurate (plusN Reference 17) 0) (Accurate (plusN Base 17) 2)))))
+@@ SwitchLaw : Prop
+both (eqN Five (plusN One (powTwo 138))) (both (eqN (low One 138) (low Five 138))
+  (both (Accurate (plusN One 17) 2) (Accurate (plusN Five 17) 0)))
+@@ EarlierLaw : Prop
+allN (fun s => implies (Trial s) (both (Screened s) (eqN (low s 83) Reference)))
+@@ WholeLaw : Prop
+Full Five
+@@ SelectionLaw : Prop
+allMask (fun take => iffP (Reads take) (Needs take))
+@@ SizeLaw : Prop
+both (eqN (lengthN Taps) 29) (uniqueRows Taps)
+@@ WidthLaw : Prop
+allN (fun q => iffP (Reads (below q)) (leN 139 q))

@@ -1,0 +1,98 @@
+@@ Seven
+addN six one
+@@ Nine
+addN Seven two
+@@ Budgeted
+fun k n l mode p a => both (leN p n) (both (leN a k)
+   (implies (eqB mode lit) (leN p (Free n l))))
+@@ Run
+fun k n w mode z l p a => both (Budgeted k n l mode p a)
+   (eqN (Score k n w l p a) z)
+@@ Reach
+fun k n w mode z => someRead (fun l => someN (fun p => someN (fun a =>
+    Run k n w mode z l p a)))
+@@ Wanted
+fun z => both (ltN z (power four)) (neN z six)
+@@ EveryCode
+fun k n w mode => allN (fun z => iffP (Reach k n w mode z) (Wanted z))
+@@ Probes
+fun k n w mode => both (Reach k n w mode two)
+  (both (Reach k n w mode Seven) (Reach k n w mode Nine))
+@@ Stock
+fun k n w => both (leN two (Bad n w))
+   (both (ltN (Bad n w) (Missing k n w))
+    (leN (addN (addN k (Bad n w)) two) (addN n (Missing k n w))))
+@@ Works
+fun k n mode => someMap (fun w => EveryCode k n w mode)
+@@ Pin
+fun i j => sameN i j
+@@ Tighten
+fun l i j => orB (l j) (sameN i j)
+@@ Blanks
+fun k i => choose (below i two) zero (successor k)
+@@ OneWitness
+fun k i => choose (sameN i two) one (Blanks k i)
+@@ After
+fun b i => notB (below i b)
+@@ ExceptThird
+fun i => notB (sameN i two)
+@@ OnlyLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun mode => allN (fun z =>
+  implies (Reach k n w mode z) (Wanted z))))))
+@@ ForgetLaw
+allN (fun k => allN (fun n => allMap (fun w => allN (fun z =>
+  implies (Reach k n w lit z) (Reach k n w off z)))))
+@@ GapLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  leN (Gaps k n w l) (addN (Free n l) (Missing k n w))))))
+@@ WasteLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l =>
+  implies (eqB (Blocked n w l) lit)
+    (leN (addN (addN k (Free n l)) one) (addN n (Gaps k n w l)))))))
+@@ SevenLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun mode =>
+  implies (Reach k n w mode Seven) (leN two (Bad n w))))))
+@@ NineLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun mode =>
+  implies (Reach k n w mode Nine)
+    (both (ltN (Bad n w) (Missing k n w))
+     (leN (addN (addN k (Bad n w)) two) (addN n (Missing k n w))))))))
+@@ TwoLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  implies (Reach k n w lit two) (ltN (Missing k n w) k))))
+@@ SingleLaw
+allN (fun n => allMap (fun w => allN (fun i =>
+  implies (ltN i n) (implies (eqN (w i) zero) (eqB (Blocked n w (Pin i)) lit)))))
+@@ TightenLaw
+allN (fun k => allN (fun n => allMap (fun w => eachMark (fun l => allN (fun i =>
+  implies (ltN i n) (implies (eqN (w i) zero) (implies (eqB (Blocked n w l) off)
+    (both (eqB (Blocked n w (Tighten l i)) lit)
+       (both (eqN (Free n l) (successor (Free n (Tighten l i))))
+             (eqN (Gaps k n w l) (Gaps k n w (Tighten l i))))))))))))
+@@ ThirdLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun mode =>
+  implies (both (Reach k n w mode two) (Reach k n w mode Seven)) (Reach k n w mode three)))))
+@@ GateLaw
+allN (fun k => allN (fun n => allMap (fun w => allB (fun mode =>
+  iffP (EveryCode k n w mode) (Probes k n w mode)))))
+@@ FileLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (EveryCode k n w off) (Stock k n w))))
+@@ PairLaw
+allN (fun k => allN (fun n => allMap (fun w =>
+  iffP (EveryCode k n w off)
+    (both (Reach k n w off Seven) (Reach k n w off Nine)))))
+@@ BlankLaw
+allN (fun k => allN (fun n =>
+  implies (leN three k) (implies (leN four n) (EveryCode k n (Blanks k) off))))
+@@ SimpleLaw
+allN (fun k => allN (fun n =>
+  iffP (Works k n off) (both (leN three k) (leN four n))))
+@@ WitnessLaw
+allN (fun k => allN (fun n =>
+  implies (leN four k) (implies (leN five n) (EveryCode k n (OneWitness k) lit))))
+@@ UsableLaw
+allN (fun k => allN (fun n =>
+  iffP (Works k n lit) (both (leN four k) (leN five n))))
+@@ ControlLaw
+both (EveryCode three four (Blanks three) off) (deny (EveryCode three four (Blanks three) lit))

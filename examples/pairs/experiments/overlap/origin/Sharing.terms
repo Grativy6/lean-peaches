@@ -1,0 +1,76 @@
+@@ ExtractLaw : Prop
+allE (fun e => allN (fun i => allN (fun j => allN (fun p => allN (fun q => allH (fun h =>
+  given (respects e h)
+  (given (reach e i j p q)
+  (given (eqN (addN (h j) q) (addN (h i) p))
+  (Tight e h i j)))))))))
+@@ TransferLaw : Prop
+allE (fun e => allN (fun i => allN (fun j => allH (fun g => allH (fun h =>
+  given (respects e g)
+  (given (Tight e h i j)
+  (leN (addN (g j) (h i)) (addN (g i) (h j)))))))))
+@@ UpperLaw : Prop
+allN (fun n => allR (fun r => allS (fun w =>
+  given (located n r)
+  (given (fits r w)
+  (iffP (cap n r w) (paid n r w 0 n))))))
+@@ LowerLaw : Prop
+allN (fun n => allR (fun r => allS (fun w =>
+  given (located n r)
+  (given (fits r w)
+  (iffP (floorAt n r w) (paid n r w n 0))))))
+@@ TotalLaw : Prop
+allN (fun n => allR (fun r => allS (fun w =>
+  given (located n r)
+  (given (fits r w)
+  (iffP (fixes n r w) (both (paid n r w 0 n) (paid n r w n 0)))))))
+@@ ShiftLaw : Prop
+allN (fun n => allR (fun r => allS (fun w =>
+  given (located n r)
+  (given (fits r w)
+  (allH (fun d =>
+  given (stable (graph n r) (toCut w) d)
+  (both (fits r (moved w d)) (eqN (addN (d 0) (toCut (moved w d) n)) (addN (toCut w n) (d n))))))))))
+@@ ViewLaw : Prop
+allN (fun t => allN (fun k => allF (fun f => allB (fun b => allV (fun v => allN (fun i =>
+  iffP (view t k (failure f b) v i) (fits (pick t k f v) (b i))))))))
+@@ ApartLaw : Prop
+allN (fun t => allN (fun m => allF (fun f => allB (fun b => allN (fun n => allT (fun test =>
+  given (valid (packet t m f b n test))
+  (apart t m (failure f b))))))))
+@@ CostLaw : Prop
+allN (fun t => allN (fun m => allN (fun k => allF (fun f => allB (fun b => allV (fun v => allN (fun n => allT (fun test =>
+  given (valid (packet t m f b n test))
+  (given (buys t k f v n test)
+  (leN m k))))))))))
+@@ MinimumLaw : Prop
+allN (fun t => allN (fun m => allF (fun f => allB (fun b => allV (fun v => allN (fun n => allT (fun test =>
+  given (valid (packet t m f b n test))
+  (given (buys t m f v n test)
+  (price t f n test m)))))))))
+@@ ForcedLaw : Prop
+allN (fun t => allN (fun k => allF (fun f => allB (fun b => allN (fun n => allT (fun test => allN (fun x =>
+  given (valid (packet t (nextN k) (mute f x) b n test))
+  (must t k f n test x))))))))
+@@ RatioLaw : Prop
+allN (fun t => allF (fun f => allN (fun n => allN (fun a => allN (fun p => allN (fun q => allN (fun z =>
+  given (price t f n (hi a) p)
+  (given (price t f n (lo a) q)
+  (given (price t f n (tie a) z)
+  (both (leN p z) (both (leN q z) (leN (addN p q) (twice z)))))))))))))
+@@ WideLaw : Prop
+both (fits (pick 7 7 wideRows (takeAt 0)) alt10) (eqN (toCut alt10 10) 5)
+@@ WidecapLaw : Prop
+sharp wideRows 10 (hi 5) 3 2
+@@ WidebaseLaw : Prop
+sharp wideRows 10 (lo 5) 5 2
+@@ WidejointLaw : Prop
+sharp wideRows 10 (tie 5) 0 3
+@@ ExactLaw : Prop
+both (fits (pick 7 7 exactRows (takeAt 0)) alt20) (eqN (toCut alt20 20) 10)
+@@ ExactcapLaw : Prop
+sharp exactRows 20 (hi 10) 3 2
+@@ ExactbaseLaw : Prop
+sharp exactRows 20 (lo 10) 5 2
+@@ ExactjointLaw : Prop
+sharp exactRows 20 (tie 10) 0 3

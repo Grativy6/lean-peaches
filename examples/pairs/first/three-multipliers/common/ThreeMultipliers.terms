@@ -1,0 +1,60 @@
+@@ after
+  fun n a p e => both (ltN 33 n) (both (prime p) (both (ltN 0 e) (power n (product a p e))))
+@@ allLater
+  fun xs => allN (fun n => given (containsN n xs) (later n))
+@@ PrimeLaw
+  given (inputs) (allN (fun x => allN (fun y =>
+    given (primary x) (given (primary y) (
+    eqN x y)))))
+@@ FirstLaw
+  pureHit 33
+@@ PureLaw
+  allN (fun n => given (pureHit n) (given (neN n 33) (
+    both (low n 1) (small n 1))))
+@@ NoSecondLaw
+  given (inputs) (allN (fun x => allN (fun y =>
+    given (pureHit x) (given (neN x 33) (given (pureHit y) (
+    given (neN y 33) (
+    eqN x y)))))))
+@@ ThirdLaw
+  allN (fun n => given (pureHit n) (
+    iffP (eqN (remN n 3) 0) (eqN n 33)))
+@@ OldLabelLaw
+  allN (fun n => allN (fun a => allN (fun p =>
+    allN (fun e => given (leN 1 a) (given (leN a 3) (
+    given (after n a p e) (
+    both (ltN 100 p) (label (product a p e) a))))))))
+@@ ThreeResiduesLaw
+  allN (fun n => allN (fun b => given (power n b) (
+    given (label b 2) (
+    either (eqN (remN n 25) 2) (either (eqN (remN n 25) 6) (eqN (remN n 25) 10))))))
+@@ DoubledLaw
+  allN (fun n => allN (fun p => allN (fun e =>
+    given (after n 2 p e) (
+    both (either (low n 2) (low n 10)) (small n 2)))))
+@@ TripledLaw
+  allN (fun n => allN (fun p => allN (fun e =>
+    given (after n 3 p e) (
+    both (low n 3) (either (small n 3) (special n))))))
+@@ LargeLaw
+  allN (fun n => allN (fun p => allN (fun e =>
+    given (after n 32 p e) (given (far p) (
+    both (low n 1) (small n 33))))))
+@@ FourLaw
+  given (inputs) (allL (fun xs => given (distinct xs) (
+    given (allLater xs) (
+    leN (len xs) 4))))
+@@ ShortPairLaw
+  allN (fun i => allN (fun j => given (leN i j) (
+    given (ltN j 11) (
+    iffP (pairFits i j) (both (eqN i 0) (eqN j 10))))))
+@@ TwoStepsLaw
+  changes
+@@ EarliestLaw
+  given (inputs) (allN (fun x => allN (fun y =>
+    given (later x) (given (later y) (
+    iffP (readFixed x y 0 10) (eqN x y))))))
+@@ ChangingLaw
+  given (inputs) (allN (fun x => allN (fun y =>
+    given (later x) (given (later y) (
+    iffP (readAdaptive x y) (eqN x y))))))

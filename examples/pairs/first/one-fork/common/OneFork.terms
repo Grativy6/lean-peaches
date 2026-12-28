@@ -1,0 +1,76 @@
+@@ total
+  fun t => addN (divN (addN t 1) 2) 1
+@@ west
+  fun t => addN (divN (addN t 3) 4) (subN 1 (remN t 2))
+@@ east
+  fun t => addN (divN (addN t 1) 4) (remN t 2)
+@@ sameBag
+  fun t u => either
+    (both (eqN (west t) (west u)) (eqN (east t) (east u)))
+    (both (eqN (west t) (east u)) (eqN (east t) (west u)))
+@@ slot
+  fun t j => either (eqN j t) (ltN (mulN 2 j) t)
+@@ separates
+  fun t m => allN (fun i => allN (fun j =>
+    given (slot t i) (given (slot t j)
+    (given (eqN (remN i m) (remN j m)) (eqN i j)))))
+@@ enough
+  fun t w => allN (fun i => allN (fun j =>
+    given (populated t i) (given (populated t j)
+    (given (eqN (remN i (bits w)) (remN j (bits w))) (eqN i j)))))
+@@ OriginalLaw
+  allN (fun k => given (inClass k) (
+    both (indexParent k 2) (both (noLoss k) (iffP (indexLeft k 2) (lower k)))))
+@@ InputsLaw
+  allN (fun k =>
+    iffP (inClass k) (someN (fun t => eqN k (input t))))
+@@ ReportLaw
+  allN (fun t =>
+    degrees (input t) (total t) (west t) (east t))
+@@ ForcedLaw
+  allN (fun t => allN (fun p => allN (fun l =>
+    allN (fun r => given (degrees (input t) p l r) (
+    both (eqN p (total t)) (both (eqN l (west t)) (eqN r (east t))))))))
+@@ BalanceLaw
+  allN (fun t =>
+    eqN (addN (west t) (east t)) (total t))
+@@ FlagLaw
+  allN (fun t =>
+    iffP (ltN (east t) (west t)) (eqN (remN t 2) 0))
+@@ TieLaw
+  allN (fun t =>
+    iffP (eqN (west t) (east t)) (eqN (remN t 4) 1))
+@@ OrderedLaw
+  allN (fun t =>
+    eqN (decode (west t) (east t)) t)
+@@ ReturnLaw
+  allN (fun k => allN (fun p => allN (fun l =>
+    allN (fun r => given (inClass k) (given (degrees k p l r) (
+    eqN (input (decode l r)) k))))))
+@@ ParentLaw
+  allN (fun t => allN (fun u => given (ltN t u) (
+    iffP (eqN (total t) (total u)) (both (eqN (remN t 2) 1) (eqN u (addN t 1))))))
+@@ OneBitLaw
+  allN (fun w =>
+    iffP (allN (fun i => allN (fun j => given (eqN (total i) (total j))
+      (given (eqN (remN i (bits w)) (remN j (bits w))) (eqN i j))))) (leN 1 w))
+@@ SortedLaw
+  allN (fun t => allN (fun u => given (ltN t u) (
+    iffP (sameBag t u) (both (eqN (remN t 4) 3) (eqN u (addN t 1))))))
+@@ RootsLaw
+  allN (fun t => allN (fun l => allN (fun r =>
+    given (ltN t 8) (
+    iffP (twoCounts t l r) (both (eqN l (west t)) (eqN r (east t)))))))
+@@ SwappedLaw
+  allN (fun t => allN (fun u => given (ltN t u) (
+    given (ltN u 8) (
+    iffP (both (eqN (west t) (east u)) (eqN (east t) (west u))) (both (eqN t 3) (eqN u 4))))))
+@@ RosterLaw
+  allN (fun t => allN (fun j => given (ltN t 8) (
+    iffP (populated t j) (slot t j))))
+@@ RemainderLaw
+  allN (fun t => allN (fun m => given (ltN 0 m) (
+    iffP (separates t m) (ltN t m))))
+@@ MinimumLaw
+  allN (fun t => allN (fun w => given (ltN t 8) (
+    iffP (enough t w) (ltN t (bits w)))))

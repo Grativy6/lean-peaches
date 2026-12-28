@@ -1,0 +1,30 @@
+@@ Domain
+fun d e => both (ltZ zz d) (both (leZ (mulZ minQ d) (mulZ normQ e)) (leZ e d))
+@@ XA
+fun d e => subZ (mulZ xA0 d) e
+@@ YA
+fun d e => addZ (mulZ yA0 d) e
+@@ XB
+fun d e => subZ (mulZ xB0 d) e
+@@ YB
+fun d e => addZ (mulZ yB0 d) e
+@@ Rise
+fun d e => addZ (mulZ (XA d e) (YB d e)) (mulZ (YA d e) (XB d e))
+@@ Run
+fun d e => subZ (mulZ (XA d e) (XB d e)) (mulZ (YA d e) (YB d e))
+@@ InsideCurve
+fun d e c a b => leZ (mulZ (Run d e) (mag (Area c a b))) (mulZ (Rise d e) (Product c a b))
+@@ OnCurve
+fun d e c a b => eqZ (mulZ (Run d e) (mag (Area c a b))) (mulZ (Rise d e) (Product c a b))
+@@ ShapeLaw
+allZ (fun d => allZ (fun e =>
+  imp (Domain d e) (both (ltZ zz (Run d e)) (ltZ (mulZ nine (Run d e)) (mulZ five (Rise d e))))))
+@@ WidthRangeLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (FieldFit d e c a b) (Domain (castZ d) (castZ e)))))))
+@@ BoundLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b =>
+  imp (FieldFit d e c a b) (InsideCurve (castZ d) (castZ e) c a b))))))
+@@ UniqueLaw
+allN (fun d => allN (fun e => allP (fun c => allP (fun a => allP (fun b => allM (fun m =>
+  imp (Large d e c a b m) (imp (OnCurve (castZ d) (castZ e) c a b) (Rows m))))))))

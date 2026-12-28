@@ -1,0 +1,207 @@
+@@ Fits
+fun r s v h j => both (Origin r s v) (Ridge v h j)
+@@ Feasible
+fun h j m => someRow (fun r => someRow (fun s => someRow (fun v =>
+  both (Fits r s v h j) (eqN (timesAll r) m))))
+@@ Face
+fun h j m c p => both (leN two c)
+  (both (eqN h (Crown m c p)) (eqN h (addN j (Step m p))))
+@@ Shape
+fun h j m a => both (ltN zero m)
+ (either (both (eqN a two) (both (eqN h (times m two)) (eqN j zero)))
+  (either (someN (fun c => both (eqN a (Span c zero)) (Face h j m c zero)))
+          (someN (fun d => both (eqN a (Span d one)) (Face h j m d one)))))
+@@ Options
+fun h j m => someN (fun a => Shape h j m a)
+@@ Overlap
+fun c d => both (leN two c)
+  (both (leN two d) (eqN (times two (times c c)) (times d (successor d))))
+@@ Tie
+fun h j => someN (fun m => someN (fun n =>
+    both (ltN n m) (both (Feasible h j m) (Feasible h j n))))
+@@ Criterion
+fun h j => someN (fun c => someN (fun d => someN (fun n =>
+    both (Overlap c d) (both (ltN zero n)
+      (both (eqN h (times (times n two) (times c c))) (eqN h (addN j (times n two))))))))
+@@ Bridge
+fun m n a b c d => both (Overlap c d)
+   (both (eqN m (times n two)) (both (eqN a (Span c zero)) (eqN b (Span d one))))
+@@ Spare
+fun a => push a (push two (push two blank))
+@@ Mail
+fun r s => Sheet lit (timesAll r) s
+@@ MatchSize
+fun r s v t u w => both (Origin r s v) (both (Origin t u w)
+  (both (ltN (timesAll t) (timesAll r))
+    (both (Ridge w (high v) (below v (high v))) (eqN (Drawers r s) (Drawers t u)))))
+@@ MatchAll
+fun r s v t u w => both (MatchSize r s v t u w) (SameWindow v w)
+@@ Small
+fun r => minus (mass r) (total r)
+@@ Edge
+fun c => addN (times eight c) three
+@@ FillFactor
+fun c d => minus (times two c) d
+@@ River
+fun c => push two (push (Span c zero) (push (Span c zero) blank))
+@@ Hill
+fun c d => push (FillFactor c d) (push (FillFactor c d) (push (Span d one) blank))
+@@ Stone
+push four blank
+@@ SouthRow
+push two (push two (push two (push three (push eleven blank))))
+@@ EastRow
+Spare sixteen
+@@ SmallPair
+fun n => someRow (fun r => someRow (fun s => someRow (fun v =>
+    someRow (fun t => someRow (fun u => someRow (fun w =>
+      both (MatchSize r s v t u w) (eqN (Drawers r s) n)))))))
+@@ FullPair
+fun n => someRow (fun r => someRow (fun s => someRow (fun v =>
+    someRow (fun t => someRow (fun u => someRow (fun w =>
+      both (MatchAll r s v t u w) (eqN (Drawers r s) n)))))))
+@@ FirstNext
+fun c d => successor (addN (times three c) (times two d))
+@@ OtherNext
+fun c d => successor (addN (times four c) (times three d))
+@@ Entire
+fun h j m => allN (fun n => someRow (fun r => someRow (fun s => someRow (fun v =>
+  both (Fits r s v h j) (both (eqN (timesAll r) m) (ltN n (Drawers r s)))))))
+@@ WestFill
+fun c d => addN (minus d c) two
+@@ Lime
+fun c d => push (Span c zero) (push (WestFill c d) (push (WestFill c d) blank))
+@@ Plum
+fun d => Spare (Span d one)
+@@ LowEdge
+fun d => addN (times four d) five
+@@ OnePart
+push two blank
+@@ Delta
+fun h j => minus h j
+@@ Band
+fun h m c p => both (leN (Crown m c p) h) (ltN h (Crown m (successor c) p))
+@@ Brackets
+fun h j c d => implies (ltN j h)
+   (both (Band h (Delta h j) c zero)
+    (implies (eqN h (addN j (times (ratio (Delta h j) two) two)))
+       (Band h (ratio (Delta h j) two) d one)))
+@@ SquareOK
+fun h j c => andB (atLeast h (successor j))
+  (andB (atLeast c two) (sameN h (Crown (Delta h j) c zero)))
+@@ TriangleOK
+fun h j d => andB (atLeast h (successor j))
+ (andB (sameN h (addN j (times (ratio (Delta h j) two) two)))
+   (orB (sameN j zero)
+     (andB (atLeast d two) (sameN h (Crown (ratio (Delta h j) two) d one)))))
+@@ Allows
+fun h j c d m => either
+   (both (eqB (SquareOK h j c) lit) (eqN m (Delta h j)))
+   (both (eqB (TriangleOK h j d) lit) (eqN m (ratio (Delta h j) two)))
+@@ ObserverLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allN (fun h => allN (fun j =>
+  implies (Fits r s v h j) (Shape h j (timesAll r) (high s)))))))
+@@ ReverseLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allN (fun h => allN (fun j =>
+  implies (Origin r s v) (implies (Shape h j (timesAll r) (high s)) (Ridge v h j)))))))
+@@ RealizeLaw
+allN (fun h => allN (fun j => allN (fun m => allN (fun a =>
+  implies (Shape h j m a)
+  (both (Fits (Partner m) (Spare a) (Mail (Partner m) (Spare a)) h j)
+    (eqN (timesAll (Partner m)) m))))))
+@@ ScaleMenuLaw
+allN (fun h => allN (fun j => allN (fun m =>
+  iffP (Feasible h j m) (Options h j m))))
+@@ BridgeLaw
+allN (fun h => allN (fun j => allN (fun m => allN (fun n => allN (fun a => allN (fun b =>
+  implies (Shape h j m a) (implies (Shape h j n b)
+   (implies (ltN n m) (someN (fun c => someN (fun d => Bridge m n a b c d)))))))))))
+@@ TieLaw
+allN (fun h => allN (fun j =>
+  iffP (Tie h j) (Criterion h j)))
+@@ FundamentalLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d) (both (leN six c) (leN eight d))))
+@@ SeparateLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allRows (fun t => allRows (fun u => allRows (fun w => allN (fun h => allN (fun j =>
+  implies (Fits r s v h j) (implies (Fits t u w h j)
+   (implies (ltN (timesAll t) (timesAll r)) (deny (eqB (Twin v) (Twin w)))))))))))))
+@@ SlipLaw
+allRows (fun r => allRows (fun s => allRows (fun v =>
+  implies (Origin r s v) (eqN (total v) (mass s)))))
+@@ WeightBoundLaw
+allRows (fun s => allN (fun a =>
+  implies (allN (fun x => implies (has x s) (leN two x)))
+  (leN (addN (times two (total s)) (times (hits s a) (minus a two))) (mass s))))
+@@ SmallEvenLaw
+allRows (fun r => allRows (fun t =>
+  implies (allN (fun x => implies (has x r) (leN two x)))
+  (implies (allN (fun x => implies (has x t) (leN two x)))
+    (implies (eqN (timesAll r) (times (timesAll t) two))
+      (implies (ltN (Small r) three) (ltN (Small t) (Small r)))))))
+@@ SharedLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allRows (fun t => allRows (fun u => allRows (fun w => allN (fun c => allN (fun d =>
+  implies (MatchSize r s v t u w)
+   (implies (Bridge (timesAll r) (timesAll t) (high s) (high u) c d)
+     (leN (addN (times four d) five) (Drawers r s)))))))))))
+@@ FullLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allRows (fun t => allRows (fun u => allRows (fun w => allN (fun c => allN (fun d =>
+  implies (MatchAll r s v t u w)
+   (implies (Bridge (timesAll r) (timesAll t) (high s) (high u) c d)
+     (leN (Edge c) (Drawers r s)))))))))))
+@@ SmallestLaw
+allN (fun n =>
+  implies (SmallPair n) (leN thirtySeven n))
+@@ FullMinimumLaw
+allN (fun n =>
+  implies (FullPair n) (leN fiftyOne n))
+@@ SmallHitLaw
+SmallPair thirtySeven
+@@ ConstructLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d)
+  (both (MatchAll Wings (River c) (Mail Wings (River c))
+          Stone (Hill c d) (Mail Stone (Hill c d)))
+    (eqN (Drawers Wings (River c)) (Edge c)))))
+@@ SharpLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d) (FullPair (Edge c))))
+@@ FiftyOneLaw
+FullPair fiftyOne
+@@ RenewLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d) (both (Overlap (FirstNext c d) (OtherNext c d))
+   (both (ltN c (FirstNext c d)) (ltN d (OtherNext c d))))))
+@@ LargerLaw
+allN (fun n =>
+  someN (fun c => someN (fun d => both (Overlap c d)
+   (both (ltN n (Edge c)) (FullPair (Edge c))))))
+@@ NoCapLaw
+allN (fun h => allN (fun j => allN (fun m =>
+  implies (Feasible h j m) (Entire h j m))))
+@@ SmallReachLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d)
+  (both (MatchSize OnePart (Lime c d) (Mail OnePart (Lime c d))
+         blank (Plum d) (Mail blank (Plum d)))
+    (both (Bridge (timesAll OnePart) (timesAll blank) (high (Lime c d)) (high (Plum d)) c d)
+      (eqN (Drawers OnePart (Lime c d)) (LowEdge d))))))
+@@ LargeReachLaw
+allN (fun c => allN (fun d =>
+  implies (Overlap c d)
+  (Bridge (timesAll Wings) (timesAll Stone) (high (River c)) (high (Hill c d)) c d)))
+@@ LocateLaw
+allN (fun h => allN (fun m => allN (fun c => allN (fun p => allN (fun x =>
+  implies (ltN zero m) (implies (Band h m c p) (implies (eqN h (Crown m x p)) (eqN x c))))))))
+@@ ReportLaw
+allN (fun h => allN (fun j => allN (fun c => allN (fun d => allN (fun m =>
+  implies (Brackets h j c d) (iffP (Feasible h j m) (Allows h j c d m)))))))
+@@ AskLaw
+allN (fun h => allN (fun j => allN (fun c => allN (fun d =>
+  implies (Brackets h j c d)
+   (iffP (Tie h j) (both (eqB (SquareOK h j c) lit) (eqB (TriangleOK h j d) lit)))))))
+@@ DirectionLaw
+allN (fun h => allN (fun j => allRows (fun r => allRows (fun s => allRows (fun v =>
+  implies (Tie h j) (implies (Fits r s v h j)
+    (both (iffP (eqB (Twin v) off) (eqN (timesAll r) (Delta h j)))
+          (iffP (eqB (Twin v) lit) (eqN (timesAll r) (ratio (Delta h j) two))))))))))

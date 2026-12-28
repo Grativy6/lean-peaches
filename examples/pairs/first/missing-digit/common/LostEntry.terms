@@ -1,0 +1,68 @@
+@@ standard
+  addD 0 (addD 0 (addD 1 (addD 1 (addD 7 (addD 7 (addD 3 (addD 3 (addD 9 (addD 9 empty)))))))))
+@@ pairA
+  addD 0 (addD 0 (addD 1 (addD 1 (addD 3 (addD 3 (addD 0 (addD 1 (addD 10 (addD 10 empty)))))))))
+@@ pairB
+  addD 0 (addD 0 (addD 10 (addD 10 (addD 0 (addD 1 (addD 3 (addD 3 (addD 1 (addD 1 empty)))))))))
+@@ tariff
+  fun a b c d =>
+    pick (andB (andB (isN a b) (isN b c)) (isN c d)) 20
+      (pick (andB (isN a c) (isN b d)) 15
+        (pick (orB (andB (isN a b) (isN c d)) (andB (isN a d) (isN b c))) 12 19))
+@@ stopAt
+  fun m => pick (isN (modN m 10) 2) 4 2
+@@ OriginalLaw
+  allN (fun k => given (leN 1 k) (allR (fun i => allR (fun j =>
+    given (eqN (trit (power k) i) (trit (power k) j)) (eqR i j)))))
+@@ FloorLaw
+  allN (fun q => allW (fun w => allN (fun m =>
+    given (ltN 0 q) (given (clean q w m) (leN 3 q)))))
+@@ PhotoLaw
+  both (eqN (trit 16 A) 1) (both (eqN (trit 16 B) 2) (eqN (trit 16 C) 0))
+@@ DamageLaw
+  both (present 16 A 0) (both (present 16 B 1) (both (present 16 C 3)
+    (both (eqN (modN (after ink 16 A 0) 3) 1) (both (eqN (modN (after ink 16 B 1) 3) 1)
+      (eqN (modN (after ink 16 C 3) 3) 1)))))
+@@ FailureLaw
+  deny (distinct 3 ink)
+@@ ReductionLaw
+  allN (fun q => allW (fun w => iffP (distinct q w) (safe q w)))
+@@ WorksLaw
+  distinct 20 price
+@@ MinimalLaw
+  allN (fun q => given (ltN 0 q) (allW (fun w => given (distinct q w) (leN 20 q))))
+@@ ExamplesLaw
+  both (displays price standard) (both (displays (adjacentMaker 1) pairA)
+    (displays (adjacentMaker 0) pairB))
+@@ CompleteLaw
+  allN (fun k => given (leN 1 k) (clean 20 price (power k)))
+@@ OptionalLaw
+  plan 20 silent fixed
+@@ OppositeLaw
+  plan 15 flag informed
+@@ AdjacentLaw
+  plan 12 bestBit adjacentMaker
+@@ SeparateLaw
+  plan 19 lonely isolated
+@@ FullLaw
+  plan 12 reveal precise
+@@ BlindPriceLaw
+  allN (fun u => iffP (budget silent u) (leN 20 u))
+@@ PairPriceLaw
+  allN (fun u => iffP (budget flag u) (leN 15 u))
+@@ BestPriceLaw
+  allN (fun u => iffP (budget bestBit u) (leN 12 u))
+@@ AlonePriceLaw
+  allN (fun u => iffP (budget lonely u) (leN 19 u))
+@@ FullPriceLaw
+  allN (fun u => iffP (budget reveal u) (leN 12 u))
+@@ AllHintsLaw
+  allH (fun t => given (binary t) (allN (fun u =>
+    iffP (budget t u) (leN (tariff (t 2) (t 4) (t 8) (t 6)) u))))
+@@ CutLaw
+  allN (fun m => given (leN 2 m) (given (phase (modN m 10)) (allN (fun b =>
+    iffP (collisionAt m b) (leN (stopAt m) b)))))
+@@ SixLaw
+  both (deny (collisionAt 16 1)) (collisionAt 16 2)
+@@ SevenLaw
+  both (deny (collisionAt 32 3)) (collisionAt 32 4)

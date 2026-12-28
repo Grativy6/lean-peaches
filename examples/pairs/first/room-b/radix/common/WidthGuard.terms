@@ -1,0 +1,21 @@
+@@ Doubles : (Nat → Nat) → Prop
+fun f => both (eqN (f zero) one)
+  (allN (fun n => eqN (f (nextN n)) (plusN (f n) (f n))))
+@@ AnchorLaw : Prop
+Doubles slots
+@@ PositiveLaw : Prop
+allN (fun n => ltN zero (slots n))
+@@ UniqueLaw : Prop
+allMap (fun f => iffP (Doubles f) (allN (fun n => eqN (f n) (slots n))))
+@@ PrefixLaw : Prop
+allN (fun k => allMap (fun f =>
+  iffP (both (eqN (f zero) one)
+          (allN (fun n => implies (ltN n k)
+            (eqN (f (nextN n)) (plusN (f n) (f n))))))
+       (allN (fun i => implies (leN i k) (eqN (f i) (slots i))))))
+@@ EscapeLaw : Prop
+allN (fun k => both
+  (allN (fun i => implies (leN i k) (eqN (clip k i) (slots i))))
+  (ltN (clip k (nextN k)) (slots (nextN k))))
+@@ SixLaw : Prop
+both (eqN (slots 6) 64) (eqN (clip 5 6) 32)

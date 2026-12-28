@@ -1,0 +1,44 @@
+[Lean]
+import OneCurve
+open OneCut
+noncomputable section
+
+namespace AllAtOnce
+
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def eqB (a b : Bool) := a = b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def allSet (f : (Nat → Prop) → Prop) := ∀ s, f s
+def allMap (f : (Nat → Nat) → Prop) := ∀ p, f p
+def someN (f : Nat → Prop) := ∃ i, f i
+def yesB := true
+def upwards := OneCut.Rising
+def allTable (P : Table → Prop) := ∀ a, P a
+def onSamples (P : (Nat → Nat → Nat → Prop) → Prop) := P Stripes.Fixed.AtSample
+[Rocq]
+From Stdlib Require Import Arith Lia.
+Require Import IntegerForms CommonCut OneCurve LastSample.
+
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition eqB (a b : bool) := a = b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition allSet (f : (nat -> Prop) -> Prop) := forall s, f s.
+Definition allMap (f : (nat -> nat) -> Prop) := forall p, f p.
+Definition someN (f : nat -> Prop) := exists i, f i.
+Definition yesB := true.
+Definition upwards := rising.
+Definition allTable (P:Table->Prop) := forall a, P a.
+Definition onSamples (P:(nat->nat->nat->Prop)->Prop) :=
+  forall sample, Sources sample -> P sample.

@@ -1,0 +1,300 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two clocks, one ellipse · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(322px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+.grid{grid-template-columns:minmax(0,1.38fr) minmax(330px,1fr)}
+.watch{height:116px;position:relative;width:100%}
+canvas{display:block;width:100%;height:100%}
+.dots{min-height:30px}.panel{padding:26px;gap:19px}.board{gap:7px}
+.legend{display:flex;align-items:center;justify-content:center;gap:18px;color:#d0e3dd;font-size:14px}.legend strong{font-weight:600}
+#detail{border-radius:10px;background:#12363c;margin:8px 0 5px;padding:12px}.inside{display:flex;align-items:center;gap:20px}
+.square{min-width:0;width:53%;aspect-ratio:1}.readout{min-width:145px;flex:1;font:14px/1.5 Consolas,monospace;color:#f4e5bb;font-variant-numeric:tabular-nums}.readout small{display:block;color:#9acfc6;margin-bottom:7px}#zoom{font:14px/1.4 var(--ui);color:#c6dedb;margin-top:17px}.readout div{overflow-wrap:anywhere}.paper{width:105px;height:80px;flex-shrink:0}.turn{display:flex;gap:18px;align-items:center}
+.controls{display:grid;gap:5px;grid-template-columns:repeat(3,1fr)}
+.controls button{font-variant-numeric:tabular-nums;padding:9px 5px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0 0 8px}
+#decision{color:var(--pine);font-size:clamp(27px,3vw,36px);margin-bottom:10px}.dial{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:10px}
+#point{width:100%;accent-color:var(--gold)}.dial button{min-width:42px;background:#194147;color:#f4f0dc;border-color:#67827a;font-size:19px;padding:6px}.dial button:disabled{opacity:.45}
+#t{font:normal 25px/1.1 var(--serif);color:#fff8da}
+.note{font-size:14px;padding:14px;background:#f2ead5;border-radius:7px}
+ul{padding-left:21px;font-size:14px;color:#304f57}li{margin:6px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-size:16px;padding:6px 0}
+details p{margin:8px 0;max-width:76ch}footer{padding:20px 0 32px;font-size:14px}
+#extent{color:#c0dad1;font-size:13px;text-align:center}.under{margin:6px auto 0}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.board,.panel{padding:15px}.inside{gap:6px}.square{width:56%}.readout{font-size:13px;min-width:124px}.paper{width:82px;height:65px}.turn{gap:9px}.turn h3{font-size:21px}.turn p{font-size:13px}}
+@media(max-width:790px){.grid{grid-template-columns:minmax(0,1fr)}.panel{display:contents}.board{order:3;padding:19px}.panel fieldset{order:1;padding:10px 14px 4px}.status{order:2;padding:13px 14px 15px}.turn,.note{order:4;margin:12px 15px}.status p{font-size:15px}.head h1{font-size:37px}.head p{font-size:15px}.head{padding:14px 0}.mark{font-size:12px}.mast{font-size:12px;padding:8px 0;gap:4px}.readout{font-size:14px}.grid{gap:0}.square{width:50%}}
+@media(max-width:480px){.board{padding:16px 12px}.inside{flex-wrap:wrap;justify-content:center}.square{width:100%;max-width:254px}.readout{flex-basis:100%;text-align:center}#zoom{margin-top:6px}.legend{gap:8px;justify-content:space-between;font-size:12px}.watch{height:93px}.controls button{font-size:14px}.head h1{font-size:35px}.controls button{min-height:44px}.turn{margin:8px}.readout small{margin-bottom:3px}#detail{padding:7px}}
+@media print{@page{size:A4 portrait;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:13px;background:white}.grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}.panel{display:flex;padding:15px;gap:12px}.board{order:0;padding:14px}.panel fieldset,.status,.turn,.note{padding:0;order:0;margin:0}.note{padding:9px}.head h1{font-size:36px}.head p{font-size:14px}main,footer,.mast{width:100%}.dial,footer,details{display:none}.controls button{font-size:12px;min-height:34px}.watch{height:96px}#decision{font-size:26px}.legend{font-size:12px}.readout{font-size:12px}.paper{width:68px;height:56px}.square{width:58%}.status p,#zoom,.note{font-size:13px}.turn{display:none}.head{padding:12px 0}}
+.takeaway{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:15px;color:#335848}.takeaway b{display:block;margin-bottom:5px}
+@media(max-width:790px){.takeaway{order:5;margin:10px 16px 17px}.panel fieldset legend{padding-top:10px}}
+@media print{.mast{flex-wrap:wrap;gap:8px}.mast small{font-size:9px}.mast{justify-content:start}.takeaway{margin:0;font-size:12px}.under details{display:block;padding:6px 0}.under details:last-child{display:none}.under details p,.under details summary{font-size:12px}.under details p{max-width:100%}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 79 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>Two clocks, <i>one ellipse</i></h1>
+<p>One observer takes 13 readings. Another takes 17. Can pooling their records rule out a completely different curve?</p></div></section>
+<section class="grid">
+<div class="board">
+<div class="row"><small>Fraction of maximum clearance</small><span id="t"></span></div>
+<div class="watch"><canvas id="ticks" role="img" aria-label="Two measurement schedules with five shared readings"></canvas></div>
+<p id="extent">Five shared ticks connect the two clocks.</p>
+<div id="detail">
+<div class="inside"><div class="square"><canvas id="box" role="img" aria-label="Positions on the ellipse and hyperbola relative to one rounding square"></canvas></div>
+<div class="readout"><small id="rlabel"></small><div id="first"></div><div id="second"></div><p id="zoom"></p></div></div></div>
+<div class="legend"><strong style="color:#8bdfed">● Original hyperbola</strong><strong style="color:#ffcf74">◆ Rival ellipse</strong></div>
+<div class="dial"><button id="prev" aria-label="Previous tick">‹</button><input aria-label="Reading number" id="point" type="range" min="0" step="1"><button id="next" aria-label="Next tick">›</button></div>
+</div>
+<div class="panel">
+<fieldset><legend class="cap">Whose readings survive?</legend><div id="sets" class="controls"><button data-clock="4">13 readings</button><button data-clock="3">17 readings</button><button data-clock="1">Both · 25</button></div></fieldset>
+<fieldset><legend class="cap">Decimal places</legend><div id="digits" class="controls"><button data-digits="10">10</button><button data-digits="11">11</button><button data-digits="12">12</button></div></fieldset>
+<div class="status" aria-live="polite"><h2 id="decision"></h2><p id="explain"></p></div>
+<div class="turn"><div class="paper"><canvas id="flower" role="img" aria-label="The simulated seam on two sunflower spirals"></canvas></div><div><h3>The same bend</h3><p class="minor">Each observer samples the joint at equal increments of clearance.</p></div></div>
+<p class="note"><b>Try tick 32 at eleven places.</b> One rival point comes within 0.43% of a box width of the boundary. It still fits. Then change to twelve places.</p>
+<div class="takeaway"><b>The five shared readings</b>Ticks 0, 12, 24, 36 and 48 already rule out every ellipse at twelve places. The other twenty cannot do it a digit sooner.</div>
+</div>
+</section>
+<div class="under">
+<details><summary>What did the extra measurements tell us?</summary>
+<p>The clocks share the two endpoints, the midpoint and both quarter points. Those five boxes already force a hyperbola at twelve decimal places and beyond. Extra boxes can rule out particular fits. For these clocks they leave the first successful precision unchanged.</p>
+<p>At eleven places or below a single ellipse passes through every square, with one fixed point per reading. Even keeping all twelve coarser reports together leaves that rival.</p></details>
+<details><summary>What exactly is forced?</summary>
+<p>We ask which conics meet every square. The true hyperbola always does. At twelve places, all such conics are proper hyperbolas. Different choices of points may produce different coefficients. With more than five points, arbitrarily placed points can also fail to lie on any common conic.</p>
+<p>The square is centered on the original report. The drawn points use the exact rational data checked by Lean and Rocq. When a marked point leaves, that particular pair of positions separates. The five shared readings are what exclude every ellipse.</p></details>
+<details><summary>Can the checks pass on the wrong clock?</summary>
+<p>Replace 497 by 498 in the clearance formula. The resulting points still lie on the same hyperbola, and the ellipse still passes through all its own points. Only tick zero keeps a matching eleven-place report. The shared reading test catches the change.</p></details></div>
+</main>
+<footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/Verification.txt">Checks</a> · <a href="README.md">Replay</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('flower'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+const pink='#ffabcf',gold='#ffcf67',blue='#78d9ed',paper='#fffeee',ink='#112b36';
+const pivots=[[-189.5,154],[437,-539]];
+const rx=542304780/2918329,ry=-163709175/2918329,di=2918329,lv=534938164808790960;
+const weight=497/1396,peakAt=Math.sqrt(662236909040)/(Math.sqrt(662236909040)+Math.sqrt(661926281058));
+const norm=Math.hypot(74065550719,181074119525);
+
+const calc=r=>{
+ const w=1-weight*r,xa=641-w,ya=148+w,xb=396-w,yb=438+w;
+ const L=308*xa-379*ya,R=874*yb+1078*xb,N=xa*yb+ya*xb;
+ const c=[(xb*L+xa*R)/(2*N),(yb*L-ya*R)/(2*N)];
+ const sag=333987753288*497*weight*r*(1-r)/(2*N*norm);
+ return {r,w,c,sag,clearance:r*weight/2,angle:180-180*Math.atan2(N,xa*xb-ya*yb)/pi,
+   ends:[[-536,(L/2+536*ya)/xa],[212,(-R/2+212*yb)/xb]]};
+};
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c=paper,align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const records={"rows":[{"t":0,"blue":["81947685","-8409999","97090"],"gold":["32858172565945756638874890519742050688182301552000","-3372117204060465155970171783696935368653146307581","38929714419969748195768695523889550000000000000"],"slope":"4092519351809986"},{"t":3,"blue":["13628529966882799","-1398077213029687","16145493912076"],"gold":["1752369761383411401940398105295071586416734416000","-179766140452837312899220636837801893105764711023","2076003456196167267277417948822650000000000000"],"slope":"4092247458297005"},{"t":4,"blue":["22998546368180397","-2358975784240869","27245255085764"],"gold":["10952173308648284945588419056181977793695492304000","-1123371503846691593040584417939283288268556315887","12974505030042330765343637795177850000000000000"],"slope":"4092156832578926"},{"t":6,"blue":["3407311181941039","-349395076316855","4036255296460"],"gold":["513370216342885867691840527048997449801901552000","-52642396405878893677063399090018434444966982581","608131498449866216930568520139550000000000000"],"slope":"4091975589320112"},{"t":8,"blue":["5750038650935997","-589464438639621","6811047836468"],"gold":["2053429245368909580727978965251713011090579952000","-210507022802460950761371579514099708564306177781","2432332314276437734925420626499550000000000000"],"slope":"4091794356962344"},{"t":9,"blue":["40889878528817973","-4191250226602701","48433645096516"],"gold":["131417820103422311133516139764695840466363379312000","-13470447653687875378086005970485262671437160414861","155663070844317201107233258756493550000000000000"],"slope":"4091703744870487"},{"t":12,"blue":["851917144525519","-87286657739383","1009004715692"],"gold":["131412866262259158007680001628440538772154663792000","-13464443054933455904328886077428364786308504770301","155644480937253391702825895604785550000000000000"],"slope":"4091431924939423"},{"t":15,"blue":["13631389136171095","-1396089650155103","16143602442540"],"gold":["43802637953286813636498826022070854179119001424000","-4486146561087248100694212480080079683215081606247","51875297960351478532570222748075850000000000000"],"slope":"4091160129518117"},{"t":16,"blue":["1437710703969717","-147226362340965","1702628938700"],"gold":["131406263378712762976342354126535559599382925168000","-13456438831991248109010998190525001594354694656829","155619698829023478902512676185735950000000000000"],"slope":"4091069536489471"},{"t":18,"blue":["10224077985670773","-1046694590881869","12107347004932"],"gold":["328507407239497857478496421199891198355168752000","-33631093845737319922341903235205164723878064181","389018274187017633985168282019550000000000000"],"slope":"4090888358597860"},{"t":20,"blue":["23004979687723365","-2354503870034781","27240998432420"],"gold":["23359940098125477811714215541703516939300208000","-2390833207045621436817749533881241334638377949","27661319428769057822542166751950000000000000"],"slope":"4090707191591675"},{"t":21,"blue":["13632818846578111","-1395095936892295","16142656143180"],"gold":["5255920534785857273753971176634264028992431472000","-537857464786116563370992426201298181552102005341","6223549132703630444964599088857550000000000000"],"slope":"4090616612169835"},{"t":24,"blue":["213023964581599","-21790610895383","252221607068"],"gold":["844590465733440","-86394703248041","1000000000000"],"slope":"0"},{"t":27,"blue":["40902745922481117","-4182306807237429","48425128402276"],"gold":["1313881186293587036290510238279105063658311152000","-134344384598313319438737571340611725090549251381","1555515741465948184397291398979550000000000000"],"slope":"4090073192755570"},{"t":28,"blue":["23008196724783453","-2352268117455189","27238868411972"],"gold":["131386470064758418448784968747553864487366086512000","-13432439243072778279831932301124539772884794566461","155545382891850475421411577731873550000000000000"],"slope":"4089982632369663"},{"t":30,"blue":["3408740892348055","-348401363054047","4035308997100"],"gold":["8211448338398083221185782204253301271601637488000","-839277576118449675163946261485615351308975111789","9720812583186541977312940731163950000000000000"],"slope":"4089801519751836"},{"t":32,"blue":["359528208400557","-36736723317129","425590671536"],"gold":["3649441038952569816389192750090225080840359792000","-372901214918883976950971554419180444054657258301","4320017250964787809060163033185550000000000000"],"slope":"4089620418003962"},{"t":33,"blue":["13635678518917879","-1393108646715647","16140762415276"],"gold":["32844557408895213932430653480137382608818680048000","-3355611300192989672026628603350304316882930758469","38878607840187112460819217038437950000000000000"],"slope":"4089529871205402"},{"t":36,"blue":["2556823779263253","-261114722358285","3026304140260"],"gold":["437910957641885166278280251220860142977310544000","-44721501360274918765362813365293372864634421607","518319547449892891814850839723850000000000000"],"slope":"4089258247107470"},{"t":39,"blue":["13637108480850631","-1392115069801807","16139814986732"],"gold":["6914123493942028971292199772828085845136351952000","-705813517865841627098716956344269400851743950031","8183015786986052831881326571237050000000000000"],"slope":"4088986647449391"},{"t":40,"blue":["5753255687996085","-587228686060029","6808917816020"],"gold":["8210418733410501558897979080383087805720388208000","-838028703449197175802870971438565436764536591949","9716944530649746978157979364451950000000000000"],"slope":"4088896119659556"},{"t":42,"blue":["3409455873314431","-347904574597127","4034835282828"],"gold":["2280614703335964923839178186592248171594352000","-232716397473915436708806118342505964788155981","2698936432519595832276473509550000000000000"],"slope":"4088715072222320"},{"t":44,"blue":["23014631553480837","-2347797021342909","27234604983524"],"gold":["32070340509592059665504494723336469003244272000","-3271599188842378303425004676815720499253288741","37950772900109676045480708977550000000000000"],"slope":"4088534035639488"},{"t":45,"blue":["40915615579875885","-4173364615012869","48416601545380"],"gold":["131358468873900494636128191787616892814944412528000","-13398473372847052195312162517838658094384931782909","155440179915243025152030995334679950000000000000"],"slope":"4088443521417631"},{"t":48,"blue":["202579217873","-20654479409","239698092"],"gold":["131353532269718266747453918703899060458641458928000","-13392483474120941630223478324670163338199244907109","155421624158160693885606431456989950000000000000"],"slope":"4088171995026531"}],"hyperbola":["290","-1623","-245","-198825","274110","-131857839"],"ellipse":["-34842526563720703125000000000","-130257568359375000000000000000","-3105468750000000000000000000000","679324645299836401367187500000000","-1971002281335449218750000000000000","-705506244956354464552591371888110387"]};
+function flower(r){
+ const [k,w,h]=setup(canvas,ink),s=Math.min(w/3.33,h/2.69);
+ const pt=([x,y])=>[w/2+x*s/1000,h/2+y*s/1000];
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(s,s);petals(.3);disk(.3);
+ for(const [i,g] of [field.left,field.right].entries())for(const f of g)if(!field.removed[i].has(f[3]))floret(f,i);
+ outline(.3);ctx.fillStyle='rgba(7,26,32,.5)';ctx.fill();ctx.restore();
+ const m=calc(r),c=pt(m.c);
+ for(const [j,a] of m.ends.entries()){
+   const col=j?blue:gold;path(k,[pt(a),c],ink,3);path(k,[pt(a),c],col,1.5);
+   for(let id of j?[56,54,61]:[11,2,22,57])diskDot(k,pt(gaps[id]),Math.max(1.4,s*.023),col,ink,1.3)
+ }
+ diskDot(k,c,5,'#fff1',paper,1);diskDot(k,c,2.2,paper,ink);
+}
+let digits=11,step=1,current=32;
+function read(r){
+ const g=10n**BigInt(digits);
+ const h=r.blue.map(BigInt),e=r.gold.map(BigInt);
+ const nearest=(x,t)=>x<0n?-((-2n*g*x+t)/(2n*t)):(2n*g*x+t)/(2n*t);
+ const mid=[nearest(h[0],h[2]),nearest(h[1],h[2])];
+ const shifts=([x,y,t])=>[g*x-t*mid[0],g*y-t*mid[1]];
+ const offset=z=>shifts(z).map(a=>Number(a)/Number(z[2]));
+ const ok=z=>shifts(z).every(v=>-z[2]<2n*v&&2n*v<z[2]);
+ if(!ok(h))throw Error('Interior');
+ return {mid,h:offset(h),e:offset(e),fit:ok(e)}
+}
+function clocks(){
+ const [k,w,h]=setup($('ticks'),'#102a31'),x=t=>40+(w-57)*t/48;
+ for(let t=0;t<=48;t+=12)path(k,[[x(t),23],[x(t),h-30]],'#5e8587',1.4);
+ for(const [j,d] of [4,3].entries()){
+   const y=j?h-30:23,c=step===1||step===d?paper:'#608381';
+   label(k,String(48/d+1),1,y+5,c,'left',15);
+   path(k,[[x(0),y],[x(48),y]],'#729598');
+   for(let i=0;i<=48;i+=d){
+     diskDot(k,[x(i),y],i===current?6:3.8,i===current?gold:c,ink,1.2);
+     if(i===current)diskDot(k,[x(i),y],9,'transparent',gold,1);
+   }
+ }
+ for(let i=0;i<=48;i+=12)label(k,''+i,x(i),h-5,'#a6c1bc','center',12)
+}
+function diamond(k,x,y){
+ k.save();k.translate(x,y);k.rotate(Math.PI/4);k.fillStyle=gold;k.strokeStyle='#09272d';k.lineWidth=1.4;k.fillRect(-5,-5,10,10);k.strokeRect(-5,-5,10,10);k.restore()
+}
+function chart(v){
+ const [k,w,h]=setup($('box'),'#12363c'),u=Math.min(w,h);
+ const sc=(u-33)/(2*Math.max(.58,...v.e.map(x=>Math.abs(x))));
+ const pt=([x,y])=>[w/2+sc*x,h/2+sc*y];
+ const [a,b]=pt([-.5,-.5]);k.fillStyle='#25585b';k.fillRect(a,b,sc,sc);
+ k.lineWidth=1.4;k.strokeStyle='#badad5';k.strokeRect(a,b,sc,sc);
+ path(k,[[w/2,12],[w/2,h-12]],'#6b9394',1,[2,4]);path(k,[[12,h/2],[w-12,h/2]],'#6b9394',1,[2,4]);
+ const P=pt(v.h),Q=pt(v.e);
+ path(k,[P,Q],paper,1,[2,4]);diamond(k,...Q);diskDot(k,P,5,blue,ink,1.3);
+ if(Math.hypot(P[0]-Q[0],P[1]-Q[1])<11)diskDot(k,Q,9,'transparent',gold,1.4);
+ label(k,'x →',w-3,h-4,'#c8e3e2','right',11);label(k,'y ↓',2,11,'#c8e3e2','left',11)
+}
+function textCoord(x){
+ const body=(x<0n?-x:x).toString();
+ return (x<0n?'−':'')+body.slice(0,-digits)+'.'+body.slice(-digits)
+}
+function chosen(){return records.rows.filter(r=>r.t%step===0)}
+function update(){
+ const rows=chosen(),i=rows.findIndex(r=>r.t===current);
+ const cases=rows.map(read),v=cases[i],hits=cases.filter(c=>c.fit).length;
+ $('t').textContent='Tick '+current+' / 48';
+ $('rlabel').textContent='Report · '+digits+' places';
+ $('first').textContent='x '+textCoord(v.mid[0]);$('second').textContent='y '+textCoord(v.mid[1]);
+ const space=(.5-Math.max(...v.e.map(a=>Math.abs(a))));
+ $('zoom').textContent=space>0?'The ellipse point is '+(100*space).toFixed(2)+'% of a box width inside its nearest edge.':'The ellipse point falls '+(-space).toFixed(2)+' box widths beyond the farthest crossed edge.';
+ $('decision').textContent=digits===12?'Only hyperbolas fit':'One ellipse still fits';
+ $('explain').textContent=digits===12?'All '+rows.length+' point pairs have separated. Five shared boxes already force a proper hyperbola at this precision and every finer one.':hits+' of '+rows.length+' boxes contain both marked points. The gold points all belong to a single ellipse, even when the two schedules are pooled.';
+ $('prev').disabled=i===0;$('next').disabled=i===rows.length-1;
+ $('point').max=rows.length-1;$('point').value=i;$('point').setAttribute('aria-valuetext','Tick '+current+' of 48');
+ $('extent').textContent=current%12===0?'Both clocks read here. This is one of their five shared ticks.':'Only the '+(current%4===0?13:17)+'-reading clock samples this point.';
+ document.querySelectorAll('[data-clock]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.clock===step)));
+ document.querySelectorAll('[data-digits]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.digits===digits)));
+ clocks();chart(v);if(canvas.clientWidth)flower(current/48)
+}
+function go(i){current=chosen()[i].t;update()}
+$('prev').onclick=()=>go(+$('point').value-1);
+$('next').onclick=()=>go(+$('point').value+1);
+$('point').oninput=()=>go(+$('point').value);
+document.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{step=+b.dataset.clock;current=chosen().reduce((v,r)=>Math.abs(r.t-current)<Math.abs(v-current)?r.t:v,0);update()});
+document.querySelectorAll('[data-digits]').forEach(b=>b.onclick=()=>{digits=+b.dataset.digits;update()});
+$('ticks').onclick=e=>{const r=$('ticks').getBoundingClientRect(),want=48*(e.clientX-r.left-40)/(r.width-57);current=chosen().reduce((v,t)=>Math.abs(t.t-want)<Math.abs(v-want)?t.t:v,0);update()};
+window.addEventListener('resize',update);update();
+</script></body></html>

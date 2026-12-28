@@ -1,0 +1,35 @@
+@@ gain
+  fun x => divR (packet x) (sq x)
+@@ thin
+  fun x => lo (sq x) (divR one (sq x))
+@@ ceilingAt
+  fun x => lo (mulR two (sq x)) (divR three (sq x))
+@@ allowance
+  fun E a r => mulR E (divR (mulR three (sq a)) (sq (sq r)))
+@@ IntegralLaw
+  everyRun (fun C a v r => allR (fun w =>
+    iffP (measured C a v r w) (eqR w (limitWork C a r))))
+@@ FixedLaw
+  everyRun (fun C a v r => allR (fun w =>
+    given (measured C a v r w)
+      (both (leR zero w) (leR w (allowance (energy C a) a r)))))
+@@ RatioLaw
+  everyRun (fun C a v r =>
+    measured C a v r (mulR (energy C a) (gain (divR (sq r) a))))
+@@ ScaleLaw
+  everyScale (fun x =>
+    both (leR (mulR share (thin x)) (gain x))
+         (leR (gain x) (ceilingAt x)))
+@@ TouchLaw
+  both (ltR zero share)
+    (both (eqR (thin one) one) (eqR (gain one) share))
+@@ ZoomLaw
+  allR (fun k => everyScale (fun r => everyScale (fun v =>
+    both (eqR (energy (mulR k (sq r)) (sq r)) (initial k))
+         (measured (mulR k (sq r)) (sq r) v r (mulR (initial k) share)))))
+@@ EscapeLaw
+  everySeries (fun s =>
+    iffP (fades (fun n => gain (s n))) (fades (fun n => thin (s n))))
+@@ QuarterLaw
+  allR (fun E => everyScale (fun a => everyScale (fun r =>
+    eqR (allowance E (divR a two) r) (divR (allowance E a r) (sq two)))))

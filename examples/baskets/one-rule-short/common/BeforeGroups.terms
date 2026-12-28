@@ -1,0 +1,133 @@
+@@ Focus
+fun t k m d f i => both (FinalOnly t k m d f)
+  (both (ltN i m) (eqB (f i) lit))
+@@ Group
+fun m f s => allN (fun j => implies (ltN j m)
+  (implies (eqB (s j) lit) (eqB (f j) off)))
+@@ Opposite
+fun s x => notB (s x)
+@@ Live
+fun f s => Still f (Opposite s)
+@@ Erase
+fun s j x => andB (s x) (notB (sameN j x))
+@@ Gate
+fun t k m d f i s => Lock t k m d (Live f s) i
+@@ EarlierOne
+fun m r i s => someN (fun j =>
+  both (ltN j m) (both (eqB (s j) lit) (ltN (r j) (r i))))
+@@ Required
+fun t k m d f i s => allMap (fun r => implies (Order m r)
+  (implies (Ends t k m d r f) (EarlierOne m r i s)))
+@@ Touches
+fun t m d s a => someN (fun j =>
+  both (ltN j m) (both (eqB (s j) lit) (Accept t d j a)))
+@@ PrimeGroup
+fun t k m d f i s => both (Group m f s)
+  (both (eqB (Gate t k m d f i s) off)
+    (allN (fun j => implies (ltN j m) (implies (eqB (s j) lit)
+      (eqB (Gate t k m d f i (Erase s j)) lit)))))
+@@ Avoid
+fun m f i s => Probe m f i (Opposite s)
+@@ Checks
+fun t k m d f w r =>
+  allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+    (eachMark (fun s => implies (Group m f s)
+      (implies (leN (size m s) w) (implies (Required t k m d f i s)
+        (EarlierOne m r i s)))))))
+@@ ExactWidth
+fun t k m d f w => allMap (fun r => implies (Order m r)
+  (iffP (Ends t k m d r f) (Checks t k m d f w r)))
+@@ Universal
+fun t k w => allN (fun m => allMenu (fun d => eachMark (fun f =>
+    implies (FinalOnly t k m d f) (ExactWidth t k m d f w))))
+@@ Gallery
+fun t k i x => andB (notB (sameN i zero)) (Specialists t k (minus i one) x)
+@@ AllOthers
+fun i => notB (sameN i zero)
+@@ AvoidLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (Group m f s)
+    (both (Order m (Avoid m f i s))
+      (both (deny (EarlierOne m (Avoid m f i s) i s))
+        (iffP (Ends t k m d (Avoid m f i s) f)
+          (eqB (Gate t k m d f i s) lit))))))))))))
+@@ GroupLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (Group m f s)
+    (iffP (Required t k m d f i s) (eqB (Gate t k m d f i s) off))))))))))
+@@ TouchLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (Group m f s)
+    (iffP (Required t k m d f i s)
+      (eachMark (fun a => implies (Alone t k m d f i a) (Touches t m d s a))))))))))))
+@@ SubLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (Group m f s)
+    (implies (Required t k m d f i s)
+      (someRead (fun u => both (EveryQuote.Sub m u s) (PrimeGroup t k m d f i u))))))))))))
+@@ PrivateLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s => allN (fun j =>
+  implies (Focus t k m d f i) (implies (PrimeGroup t k m d f i s)
+    (implies (ltN j m) (implies (eqB (s j) lit)
+       (someN (fun b => both (ltN b (Ways t k))
+        (both (Accept t d j (Trim t k d i b))
+          (allN (fun x => implies (ltN x m) (implies (eqB (s x) lit)
+            (implies (Accept t d x (Trim t k d i b)) (eqN x j)))))))))))))))))))
+@@ OneLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s => allN (fun j => eachMark (fun u =>
+  implies (Focus t k m d f i) (implies (PrimeGroup t k m d f i s)
+   (implies (ltN j m) (implies (eqB (f j) lit) (implies (Group m f u)
+    (implies (Required t k m d f j u)
+      (implies (deny (EarlierOne m (Avoid m f i s) j u))
+        (both (eqN j i) (allN (fun x => implies (ltN x m) (eqB (u x) (s x))))))))))))))))))))
+@@ RemovalLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (PrimeGroup t k m d f i s)
+   (deny (Ends t k m d (Avoid m f i s) f))))))))))
+@@ CompleteLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allMap (fun r =>
+  implies (FinalOnly t k m d f) (implies (Order m r)
+    (iffP (Ends t k m d r f)
+     (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+       (eachMark (fun s => implies (PrimeGroup t k m d f i s) (EarlierOne m r i s))))))))))))))
+@@ DepthLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun w =>
+  implies (FinalOnly t k m d f)
+    (iffP (ExactWidth t k m d f w)
+     (allN (fun i => implies (ltN i m) (implies (eqB (f i) lit)
+       (eachMark (fun s => implies (PrimeGroup t k m d f i s) (leN (size m s) w)))))))))))))
+@@ LimitLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allN (fun i => eachMark (fun s =>
+  implies (Focus t k m d f i) (implies (PrimeGroup t k m d f i s)
+    (leN (size m s) (Ways t k))))))))))
+@@ GalleryLaw
+allN (fun t => allN (fun k =>
+  both (Focus t k (successor (Ways t k)) (Gallery t k) FirstOnly zero)
+  (both (PrimeGroup t k (successor (Ways t k)) (Gallery t k) FirstOnly zero AllOthers)
+    (eqN (size (successor (Ways t k)) AllOthers) (Ways t k)))))
+@@ UniversalLaw
+allN (fun t => allN (fun k => allN (fun w =>
+  iffP (Universal t k w) (leN (Ways t k) w))))
+@@ SeventeenLaw
+both (eqN (Ways seventeen two) (times seventeen (power three)))
+  (both (Universal seventeen two (times seventeen (power three)))
+    (deny (Universal seventeen two (minus (times seventeen (power three)) one))))
+@@ PairsLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  allMap (fun r =>
+  implies (FinalOnly t k m d f)
+    (iffP (Checks t k m d f one r) (PassesPairs t k m d f r))))))))
+@@ BridgeLaw
+allN (fun t => allN (fun k => allN (fun m => allMenu (fun d => eachMark (fun f =>
+  implies (FinalOnly t k m d f)
+    (iffP (ExactWidth t k m d f one) (TrustPairs t k m d f)))))))

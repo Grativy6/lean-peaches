@@ -1,0 +1,94 @@
+@@ StrictLaw : Prop
+allN (fun n => allO n (fun t => allN (fun k =>
+  iffP (Possible t k) (Fits t k))))
+@@ PointLaw : Prop
+allN (fun n => allO n (fun t => allN (fun k =>
+  iffP (Fits t k) (band t t k))))
+@@ ShiftLaw : Prop
+allN (fun n => allN (fun k =>
+  implies (leN k n)
+  (Matching n (shift n k))))
+@@ ScoreLaw : Prop
+allN (fun n => allO n (fun t => allN (fun k =>
+  implies (Fits t k)
+  (both (Matching n (shift n k)) (eqN (score t (shift n k)) k)))))
+@@ MixLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h => allN (fun k =>
+  inside a b (mix a b _h k))))))
+@@ ConstructLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allN (fun k => allH a b (fun _h =>
+  implies (band a b k)
+  (both (inside a b (mix a b _h k))
+    (both (Matching n (shift n k))
+     (both (eqN (score (mix a b _h k) (shift n k)) k)
+      (allN (fun i => implies (ltN i n) (iffP (leN (rank (mix a b _h k) i) (shift n k i)) (ltN i k))))))))))))
+@@ BandLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h => allN (fun k =>
+  iffP (allowed a b k) (band a b k))))))
+@@ EndpointsLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h => allN (fun k =>
+  iffP (allowed a b k)
+    (both (someN (fun x => both (Possible b x) (leN x k)))
+      (someN (fun y => both (Possible a y) (leN k y)))))))))
+@@ MiddleLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allN (fun x => allN (fun y => allN (fun k => allH a b (fun _h =>
+  implies (allowed a b x)
+  (implies (allowed a b y)
+  (implies (leN x k)
+  (implies (leN k y)
+  (allowed a b k)))))))))))
+@@ MonotoneLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allF (fun f => allH a b (fun _h =>
+  leN (score b f) (score a f))))))
+@@ FixedLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h => allF (fun f => allN (fun k =>
+  iffP (fixed a b f k) (both (leN (score b f) k) (leN k (score a f)))))))))
+@@ StepLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h => allF (fun f => allN (fun i =>
+  implies (ltN i n)
+  (eqN (score (mix a b _h (next i)) f) (addN (score (mix a b _h i) f) (change a b f i)))))))))
+@@ ToggleLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allN (fun i => allH a b (fun _h =>
+  implies (ltN i n)
+  (implies (ltN (rank a i) (rank b i))
+  (someF (fun f => both (Matching n f)
+    (eqN (score (mix a b _h (next i)) f) (addN (score (mix a b _h i) f) 1))))))))))
+@@ RigidLaw : Prop
+allN (fun n => allO n (fun a => allO n (fun b => allH a b (fun _h =>
+  iffP (stable a b) (allN (fun i => implies (ltN i n) (eqN (rank a i) (rank b i))))))))
+@@ RefineLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allO n (fun r =>
+  iffP (refines p e r) (inside (endpoint p e 0) (endpoint p e 1) r)))))
+@@ ClockLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allN (fun k =>
+  iffP (attainable p e k) (band (endpoint p e 0) (endpoint p e 1) k)))))
+@@ LinkedLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allF (fun f =>
+  implies (Matching n f)
+  (eqN (score (endpoint p e 0) f) (addN (score (endpoint p e 1) f) (ties p e f)))))))
+@@ ClearLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e =>
+  iffP (stable (endpoint p e 0) (endpoint p e 1)) (clear p e))))
+@@ FreeLaw : Prop
+allN (fun n => allN (fun k =>
+  iffP (freely n k) (leN k n)))
+@@ BlocksLaw : Prop
+allN (fun n => allN (fun k =>
+  iffP (blockwise n k) (either (eqN k n) (eqN k 0))))
+@@ ControlLaw : Prop
+both (freely 2 1) (deny (blockwise 2 1))
+@@ SubsetLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allN (fun k =>
+  implies (atomic p e k)
+  (attainable p e k)))))
+@@ PolicyLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allN (fun k =>
+  implies (attainable p e k)
+  (implies (deny (conflict p e k))
+  (Possible (grouped p e (choose p e k)) k))))))
+@@ LostLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e => allN (fun k =>
+  iffP (missing p e k) (conflict p e k)))))
+@@ OversizeLaw : Prop
+allN (fun n => allC n (fun p => allC n (fun e =>
+  iffP (someN (fun c => missing p e c)) (large p e))))

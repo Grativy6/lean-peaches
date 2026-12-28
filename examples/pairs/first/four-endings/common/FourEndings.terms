@@ -1,0 +1,60 @@
+@@ chosen
+  fun b => either (eqN b 59) (eqN b 78)
+@@ lost
+  fun b t n => pays b t 1 0 n
+@@ pending
+  fun b t n => pays b t 0 1 n
+@@ pair
+  fun t => both (pending 59 t 0)
+    (both (someN (fun u => both (lost 59 t u) (eqN (mulN 4 u) (mulN 3 (words t)))))
+      (both (pending 78 t 4) (someN (fun v => both (lost 78 t v)
+        (eqN (addN (mulN 12 v) 32) (mulN 11 (words t)))))))
+@@ joint
+  fun t z => someN (fun u => someN (fun v =>
+    both (tested 59 t u) (both (tested 78 t v) (eqN (addN u v) z))))
+@@ OriginalLaw
+  allN (fun t => given (leN 2 t) (given (leN t 38) (
+    pair t)))
+@@ ExtendedLaw
+  allN (fun t => given (leN 2 t) (given (leN t 41) (
+    pair t)))
+@@ OpeningLaw
+  allN (fun b => allN (fun g => allN (fun w =>
+    given (chosen b) (
+    pays b 1 g w (addN (mulN 2 g) (mulN 2 w))))))
+@@ SameLaw
+  allN (fun b => allN (fun t => allN (fun i =>
+    allN (fun j => given (chosen b) (given (leN t 41) (
+    agrees b t i j))))))
+@@ OddLaw
+  allN (fun t => allN (fun g => allN (fun w =>
+    given (leN 2 t) (
+    someN (fun z => both (pays 59 t g w z) (eqN (mulN 4 z) (mulN 3 (mulN (words t) g))))))))
+@@ EvenLaw
+  allN (fun t => allN (fun g => allN (fun w =>
+    given (leN 2 t) (given (leN t 41) (
+    someN (fun z => both (pays 78 t g w z)
+      (eqN (addN (mulN 12 z) (mulN 32 g)) (addN (mulN 11 (mulN (words t) g)) (mulN 48 w)))))))))
+@@ UniqueLaw
+  allN (fun b => allN (fun t => allN (fun g =>
+    allN (fun w => allN (fun u => allN (fun v =>
+    given (pays b t g w u) (given (pays b t g w v) (
+    eqN u v))))))))
+@@ TwoLaw
+  allN (fun b => given (chosen b) (
+    tested b 2 12))
+@@ FinishedLaw
+  allN (fun t => given (leN 2 t) (
+    tested 59 t 12))
+@@ MovingLaw
+  allN (fun t => given (leN 2 t) (given (leN t 42) (
+    tested 78 t (subN (mulN 16 t) 20))))
+@@ BillLaw
+  allN (fun t => given (leN 2 t) (given (leN t 42) (
+    joint t (subN (mulN 16 t) 8))))
+@@ UniqueWorkLaw
+  allN (fun b => allN (fun t => allN (fun u =>
+    allN (fun v => given (tested b t u) (given (tested b t v) (
+    eqN u v))))))
+@@ ConcreteLaw
+  joint 41 648

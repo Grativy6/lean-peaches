@@ -1,0 +1,77 @@
+[Lean]
+import OfferSheet
+import Needle
+open Window.K Window.Slots Window.Warning
+noncomputable section
+
+namespace FewerZeros
+
+def eqN (a b : Nat) := a = b
+def neN (a b : Nat) := a ≠ b
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def plusN (a b : Nat) := a+b
+def timesN (a b : Nat) := a*b
+def warned := Extra
+def full (n k : Nat) := k<n ∧ ∃ j : Nat, ways n k=2^j
+def hit := Extra
+def first := Window.Witness.strong
+def eligible := ShortRate.qualifies
+def sameClass (x y : Nat) := x%16=y%16
+def byCount := Between
+def combined (b : Nat) :=
+  let s := rowsOf 16 ∪ {n | ShortRate.rejected n}
+  s.Finite ∧ 1≤s.ncard ∧ s.ncard≤b
+def rate := ShortRate.uniformRate
+def discounted := ShortRate.need
+def names := Endings.separatesByte
+def contains := Endings.keeps
+def reads (m x y : Nat) := m &&& (x%256) = m &&& (y%256)
+def inputs16 :=
+  (∀ x d : Nat, 16<x → x.log2<ShortRate.base → 2^d∣ways x 16 →
+    d≤x.log2+27 ∧ (x≠33 → d≤x.log2+18)) ∧
+  (∀ x y : Nat, 16<x → x<y → ShortRate.base≤x.log2 → ∀ m d H r : Nat,
+    ShortRate.method m d H r → Engine.Evaluation 16 x y m d H r)
+def inputs18 :=
+  (∀ n : Nat, n.log2<262146 → Extra n 18 → n=37) ∧ Engine.Offers 18 90483 9219679
+def inputs20 :=
+  (∀ n : Nat, n.log2<262146 → Extra n 20 → n=41) ∧ Engine.Offers 20 111455 12610807
+def tenth (u : Nat) := u/10
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith List Lia Bool.
+Require Import Hundredths CountGate ClaimOnce ZeroLabels WhichBits Seats BothCaps.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition neN (a b : nat) := a <> b.
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition plusN (a b : nat) := a+b.
+Definition timesN (a b : nat) := a*b.
+Definition warned := CountGate.warning.
+Definition full := CountGate.hit.
+Definition hit := CountGate.hit.
+Definition first := CountGate.strong.
+Definition eligible := CountGate.qualifies.
+Definition sameClass (x y:nat) := x mod 16=y mod 16.
+Definition byCount k := BothCaps.account (fun n=>hit n k).
+Definition combined := BothCaps.account BothCaps.bothKinds.
+Definition rate c := Hundredths.uniformRate (Z.of_nat c).
+Definition discounted u := Z.to_nat (Hundredths.need (Z.of_nat u)).
+Definition names k m := WhichBits.separates k (Z.of_nat m).
+Definition contains m core := WhichBits.keeps (Z.of_nat m) (Z.of_nat core).
+Definition reads m x y := Z.land (Z.of_nat m) (low (Z.of_nat x))=Z.land (Z.of_nat m) (low (Z.of_nat y)).
+Definition inputs16 := BothCaps.local16.
+Definition inputs18 := BothCaps.local18.
+Definition inputs20 := BothCaps.local20.
+Definition tenth (u:nat) := u/10.

@@ -1,0 +1,151 @@
+[Lean]
+import Winners
+
+namespace FourWrites
+open Wisp
+
+def iffP (p q : Prop) := p ↔ q
+def both (p q : Prop) := p ∧ q
+def either (p q : Prop) := p ∨ q
+def deny (p : Prop) := ¬ p
+def allB (p : Bool → Prop) := ∀ x, p x
+def allWord (p : Nat → Prop) := ∀ w, p w
+def first := 76657
+def second := 76766
+def third := 79105
+def fourth := 79324
+def named (w : Nat) := w = first ∨ w = second ∨ w = third ∨ w = fourth
+def computes := Wisp.ComputesXor
+def solves := Wisp.Solves
+def bijection := Function.Injective Wisp.pick ∧ Function.Surjective Wisp.pick
+def sameFinish (x y : Bool) := snapshot first 4 x y = snapshot third 4 x y
+def middle :=
+  snapshot first 2 false true = some (true,true,true) ∧
+  snapshot third 2 false true = some (false,false,true)
+
+abbrev Index := Fin 4
+abbrev Time := Fin 4
+abbrev Probe := Bool × Bool × Time × Fin 3
+def uninformative (x y : Bool) (t : Time) :=
+  ∃ i j : Index, i ≠ j ∧
+    snapshot (pick i).val (t.val+1) x y = snapshot (pick j).val (t.val+1) x y
+def allTime (p : Time → Prop) := ∀ i, p i
+def allTap (p : Probe → Prop) := ∀ x y t r, p (x,y,t,r)
+def read (p : Probe) (i : Index) :=
+  let s := (snapshot (pick i).val (p.2.2.1.val+1) p.1 p.2.1).getD (false,false,false)
+  match p.2.2.2.val with
+  | 0 => s.1
+  | 1 => s.2.1
+  | _ => s.2.2
+def early (p : Probe) :=
+  p.2.2.1.val = 1 ∧ p.2.2.2.val < 2 ∧ (p.1 && p.2.1) = false
+def late (p : Probe) :=
+  p.2.2.1.val = 2 ∧ p.2.2.2.val = 2 ∧ (p.1 && p.2.1) = true
+def separates (f g : Index → Bool) := ∀ i j, f i = f j → g i = g j → i = j
+def pair (p q : Probe) := separates (read p) (read q)
+def sameInput (p q : Probe) := p.1 = q.1 ∧ p.2.1 = q.2.1
+def startRead := read (false,true,1,0)
+def follow (i : Index) :=
+  if startRead i then read (false,true,2,1) i else read (false,true,2,0) i
+def adaptive := separates startRead follow
+
+open ReceiptRows
+def raw (w : Nat) (r : Rows) :=
+  (execute w (decide (r.2.1 < r.1.1)) (decide (r.2.2 < r.1.2))).map (restore (visible r))
+def tie := ∀ w, ¬(raw w ((1,3),(2,1)) = some (intact ((1,3),(2,1))) ∧
+                   raw w ((1,3),(1,1)) = some (intact ((1,3),(1,1))))
+[Rocq]
+From Stdlib Require Import List Bool NArith Lia.
+Import ListNotations.
+Open Scope N_scope.
+
+Definition iffP (p q : Prop) := p <-> q.
+Definition both (p q : Prop) := p /\ q.
+Definition either (p q : Prop) := p \/ q.
+Definition deny (p : Prop) := ~p.
+Definition allB (p : bool -> Prop) := forall x, p x.
+Definition allWord (p : N -> Prop) := forall w, p w.
+Definition first := 76657.
+Definition second := 76766.
+Definition third := 79105.
+Definition fourth := 79324.
+Definition named w := w=first \/ w=second \/ w=third \/ w=fourth.
+
+(* Read both sources from the old state. Every digit has one destination
+   and an unordered pair of sources. *)
+Inductive Cell := A | B | C.
+Inductive Time := T1 | T2 | T3 | T4.
+Record State := state { ra : bool; rb : bool; rc : bool }.
+Definition cell (s : State) r :=
+  match r with A=>ra s | B=>rb s | C=>rc s end.
+Definition nand a b := negb (andb a b).
+Definition write (i : N) (s : State) :=
+  let a:=ra s in let b:=rb s in let c:=rc s in
+  match i with
+  | 0 => state (nand a a) b c | 1 => state (nand a b) b c
+  | 2 => state (nand a c) b c | 3 => state (nand b b) b c
+  | 4 => state (nand b c) b c | 5 => state (nand c c) b c
+  | 6 => state a (nand a a) c | 7 => state a (nand a b) c
+  | 8 => state a (nand a c) c | 9 => state a (nand b b) c
+  | 10 => state a (nand b c) c | 11 => state a (nand c c) c
+  | 12 => state a b (nand a a) | 13 => state a b (nand a b)
+  | 14 => state a b (nand a c) | 15 => state a b (nand b b)
+  | 16 => state a b (nand b c) | _ => state a b (nand c c)
+  end.
+
+Definition rank i j k l := ((i * 18 + j) * 18 + k) * 18 + l.
+Definition trace i j k l x y t :=
+  let s1:=write i (state x y false) in
+  let s2:=write j s1 in let s3:=write k s2 in
+  match t with T1=>s1 | T2=>s2 | T3=>s3 | T4=>write l s3 end.
+Definition inspect w x y t :=
+  trace (w/18/18/18) (w/18/18 mod 18) (w/18 mod 18) (w mod 18) x y t.
+Definition execute w x y :=
+  if w <? 104976 then Some (rc (inspect w x y T4)) else None.
+Definition computes w := forall x y, execute w x y = Some (xorb x y).
+
+Definition sorted a b := if a <=? b then (a,b) else (b,a).
+Definition intact a b c d :=
+  if (a <? c) || ((a =? c) && (b <=? d)) then ((a,b),(c,d)) else ((c,d),(a,b)).
+Definition restore a b c d (cross : bool) :=
+  let '(i,j) := sorted a c in let '(p,q) := sorted b d in
+  if cross then ((i,q),(j,p)) else ((i,p),(j,q)).
+Definition readRows w a b c d :=
+  if (a =? c) || (b =? d) then Some (restore a b c d false)
+  else option_map (restore a b c d) (execute w (c <? a) (d <? b)).
+Definition solves w := forall a b c d, readRows w a b c d = Some (intact a b c d).
+
+Inductive Index := I | II | III | IV.
+Definition pick i := match i with I=>first | II=>second | III=>third | IV=>fourth end.
+Definition bijection :=
+  (forall i j, pick i = pick j -> i=j) /\
+  (forall w, solves w <-> exists i, pick i=w).
+Definition agree w v x y t := inspect w x y t = inspect v x y t.
+Definition sameFinish x y := agree first third x y T4.
+Definition middle :=
+  inspect first false true T2 = state true true true /\
+  inspect third false true T2 = state false false true.
+Definition uninformative x y t :=
+  exists i j, i<>j /\ agree (pick i) (pick j) x y t.
+
+Record Probe := probe { left : bool; right : bool; time : Time; which : Cell }.
+Definition allTap (p : Probe -> Prop) := forall t, p t.
+Definition allTime (p : Time -> Prop) := forall t, p t.
+Definition read (p : Probe) i :=
+  cell (inspect (pick i) (left p) (right p) (time p)) (which p).
+Definition early p := match time p, which p with
+  | T2,A | T2,B => negb (andb (left p) (right p))=true | _,_ => False end.
+Definition late p := match time p,which p with
+  | T3,C => andb (left p) (right p)=true | _,_ => False end.
+Definition separates (f g : Index -> bool) :=
+  forall i j, f i=f j -> g i=g j -> i=j.
+Definition pair p q := separates (read p) (read q).
+Definition sameInput (p q : Probe) := left p=left q /\ right p=right q.
+Definition startRead := read (probe false true T2 A).
+Definition follow i := if startRead i then read (probe false true T3 B) i
+                       else read (probe false true T3 A) i.
+Definition adaptive := separates startRead follow.
+Definition raw w a b c d := option_map (restore a b c d) (execute w (c <? a) (d <? b)).
+Definition tie := forall w, ~
+  (raw w 1 3 2 1 = Some (intact 1 3 2 1) /\
+   raw w 1 3 1 1 = Some (intact 1 3 1 1)).

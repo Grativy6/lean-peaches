@@ -1,0 +1,160 @@
+@@ LiveGroups
+fun n c => allN (fun i => implies (ltN i n) (ltN zero (c i)))
+@@ Up
+fun x => choose (sameN x zero) zero one
+@@ Partial
+fun s x => choose (under x s) (Up x) zero
+@@ Need
+fun s m => addN (quotient m s) (Up (residue m s))
+@@ Square
+fun m => times m m
+@@ Best
+fun s m => addN (times (quotient m s) (Square s)) (Square (residue m s))
+@@ Loss
+fun s m => quotient (minus (Square m) (Best s m)) two
+@@ Used
+fun h r => addUp (fun j => Up (r j)) h
+@@ PartialCount
+fun h s r => addUp (fun j => Partial s (r j)) h
+@@ Squares
+fun h r => addUp (fun j => Square (r j)) h
+@@ Bounded
+fun h s r => allN (fun j => implies (ltN j h) (leN (r j) s))
+@@ Run
+fun s m l j => choose (under j l) zero
+  (choose (under j (addN l (quotient m s))) s
+    (choose (sameN j (addN l (quotient m s))) (residue m s) zero))
+@@ Demand
+fun n s c => addUp (fun i => Need s (c i)) n
+@@ Packed
+fun s c i => Run s (c i) (Demand i s c)
+@@ Report
+fun n h s c p => both (LiveGroups n c) (both
+  (allN (fun i => implies (ltN i n) (both (eqN (addUp (p i) h) (c i)) (Bounded h s (p i)))))
+  (allN (fun j => implies (ltN j h)
+    (leN (addUp (fun i => Up (p i j)) n) one))))
+@@ Heads
+fun n h p => addUp (fun i => Used h (p i)) n
+@@ Exposed
+fun n h p => addUp (fun i => splitPairs (p i) h) n
+@@ Floor
+fun n s c => addUp (fun i => Loss s (c i)) n
+@@ Possible
+fun n h s c => someMatrix (fun p => Report n h s c p)
+@@ Private
+fun n h s c => someMatrix (fun p => both (Report n h s c p) (eqN (Exposed n h p) zero))
+@@ Tight
+fun n h s p => allN (fun i => implies (ltN i n)
+  (leN (PartialCount h s (p i)) one))
+@@ Binary
+fun n b k c => both (leN k b) (Possible n (power k) (power (minus b k)) c)
+@@ Quiet
+fun n b k c => both (leN k b) (Private n (power k) (power (minus b k)) c)
+@@ Mark
+fun x y => choose (sameN x y) one zero
+@@ Hits
+fun m f j => addUp (fun x => Mark (f x) j) m
+@@ Differences
+fun m f => addUp (fun x => minus x (Hits x f (f x))) m
+@@ Letters
+fun n h s c u v => both (LiveGroups n c) (both
+  (allN (fun i => implies (ltN i n) (allN (fun x => implies (ltN x (c i))
+    (both (ltN (u i x) h) (ltN (v i x) s))))))
+  (allN (fun i => allN (fun j => allN (fun x => allN (fun y =>
+    implies (ltN i n) (implies (ltN j n) (implies (ltN x (c i)) (implies (ltN y (c j))
+    (implies (eqN (u i x) (u j y)) (both (eqN i j) (implies (eqN (v i x) (v j y)) (eqN x y)))))))))))))
+@@ Loads
+fun c u i => Hits (c i) (u i)
+@@ Seen
+fun n c u => addUp (fun i => Differences (c i) (u i)) n
+@@ Give
+fun s c i x => addN (Demand i s c) (quotient x s)
+@@ Keep
+fun s _ x => residue x s
+@@ NeedLaw
+allN (fun s => allN (fun m => allN (fun h =>
+  implies (ltN zero s) (iffP (leN (Need s m) h) (leN m (times h s))))))
+@@ PairLaw
+allN (fun h => allMap (fun r =>
+  eqN (Square (addUp r h)) (addN (Squares h r) (times two (splitPairs r h)))))
+@@ HeadLaw
+allN (fun h => allN (fun s => allMap (fun r =>
+  implies (ltN zero s) (implies (Bounded h s r)
+    (leN (Need s (addUp r h)) (Used h r))))))
+@@ SquareLaw
+allN (fun h => allN (fun s => allMap (fun r =>
+  implies (ltN zero s) (implies (Bounded h s r)
+    (both (leN (Squares h r) (Best s (addUp r h)))
+    (iffP (eqN (Squares h r) (Best s (addUp r h))) (leN (PartialCount h s r) one)))))))
+@@ RunLaw
+allN (fun h => allN (fun s => allN (fun m => allN (fun l =>
+  implies (ltN zero s) (implies (leN (addN l (Need s m)) h)
+    (both (Bounded h s (Run s m l)) (both (eqN (addUp (Run s m l) h) m)
+    (both (eqN (Used h (Run s m l)) (Need s m)) (eqN (Squares h (Run s m l)) (Best s m))))))))))
+@@ PriceLaw
+allN (fun s => allN (fun m =>
+  implies (ltN zero s) (eqN (Square m) (addN (Best s m) (times two (Loss s m))))))
+@@ ZeroLaw
+allN (fun s => allN (fun m =>
+  implies (ltN zero s) (iffP (eqN (Loss s m) zero) (leN m s))))
+@@ RowLaw
+allN (fun h => allN (fun s => allMap (fun r =>
+  implies (ltN zero s) (implies (Bounded h s r)
+    (both (leN (Loss s (addUp r h)) (splitPairs r h))
+    (iffP (eqN (splitPairs r h) (Loss s (addUp r h))) (leN (PartialCount h s r) one)))))))
+@@ SharingLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun p =>
+  implies (Report n h s c p) (leN (Heads n h p) h))))))
+@@ NecessaryLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun p =>
+  implies (ltN zero s) (implies (Report n h s c p)
+    (both (leN (Demand n s c) (Heads n h p)) (leN (Floor n s c) (Exposed n h p)))))))))
+@@ EqualLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun p =>
+  implies (ltN zero s) (implies (Report n h s c p)
+    (iffP (eqN (Exposed n h p) (Floor n s c)) (Tight n h s p))))))))
+@@ ConstructionLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (implies (LiveGroups n c) (implies (leN (Demand n s c) h)
+    (both (Report n h s c (Packed s c)) (both (eqN (Heads n h (Packed s c)) (Demand n s c))
+      (eqN (Exposed n h (Packed s c)) (Floor n s c))))))))))
+@@ ExactLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (iffP (Possible n h s c)
+    (both (LiveGroups n c) (leN (Demand n s c) h)))))))
+@@ PrivateLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (iffP (Private n h s c)
+    (both (LiveGroups n c) (both (leN n h) (Bounded n s c))))))))
+@@ BinaryLaw
+allN (fun n => allN (fun b => allN (fun k => allMap (fun c =>
+  iffP (Binary n b k c)
+    (both (leN k b) (both (LiveGroups n c) (leN (Demand n (power (minus b k)) c) (power k))))))))
+@@ QuietLaw
+allN (fun n => allN (fun b => allN (fun k => allMap (fun c =>
+  iffP (Quiet n b k c) (both (leN k b)
+    (both (LiveGroups n c) (both (leN n (power k)) (Bounded n (power (minus b k)) c))))))))
+@@ ObservationLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun u => allMatrix (fun v =>
+  implies (Letters n h s c u v) (Report n h s c (Loads c u))))))))
+@@ DifferenceLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun u => allMatrix (fun v =>
+  implies (Letters n h s c u v)
+    (eqN (Seen n c u) (Exposed n h (Loads c u)))))))))
+@@ UnavoidableLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c => allMatrix (fun u => allMatrix (fun v =>
+  implies (ltN zero s) (implies (Letters n h s c u v)
+    (both (leN (Floor n s c) (Seen n c u))
+      (iffP (eqN (Seen n c u) (Floor n s c)) (Tight n h s (Loads c u)))))))))))
+@@ WriteLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (implies (LiveGroups n c) (implies (leN (Demand n s c) h)
+    (both (Letters n h s c (Give s c) (Keep s)) (eqN (Seen n c (Give s c)) (Floor n s c)))))))))
+@@ WidthLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (iffP (Possible n h s c)
+    (someMatrix (fun u => someMatrix (fun v => Letters n h s c u v))))))))
+@@ NoSplitLaw
+allN (fun n => allN (fun h => allN (fun s => allMap (fun c =>
+  implies (ltN zero s) (iffP (Private n h s c)
+    (someMatrix (fun u => someMatrix (fun v => both (Letters n h s c u v) (eqN (Seen n c u) zero)))))))))

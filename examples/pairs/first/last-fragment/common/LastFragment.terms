@@ -1,0 +1,59 @@
+@@ period
+  9671406556917033397649408
+@@ mass
+  598566371486443418719064
+@@ numerator
+  61890312227474923184
+@@ denominator
+  1000000000000000000000
+@@ margin
+  8185976273242389036924928
+@@ minimum
+  981793567502572060797448
+@@ landmark
+  1000000000000000000000000
+@@ missing
+  fun k => allN (fun d => allL (fun xs => given (nodup xs)
+    (given (allN (fun r => given (containsN r xs) (reaches k d r)))
+    (leN (addN (len xs) 2) k))))
+@@ support
+  fun a n z => someL (fun xs => both
+    (both (nodup xs) (allN (fun k => given (containsN k xs)
+      (both (both (leN a k) (ltN k (addN a n))) (missing k)))))
+    (eqN (len xs) z))
+@@ strict
+  fun n z => ltI (times numerator (up n)) (times denominator (up z))
+@@ credit
+  fun n z r => leI (times (up n) mass) (times period (plusI (up z) r))
+@@ earns
+  fun n r => ltI (times (times period r) denominator) (times (up n) margin)
+@@ answer
+  fun a n => someN (fun z => both (support a n z) (strict n z))
+@@ OriginalLaw
+  allN (fun n => given (leN (bits 149) n) (
+    answer 0 n))
+@@ DensityLaw
+  both (eqI period (up (bits 83)))
+    (eqI (times mass denominator) (plusI (times period numerator) margin))
+@@ WindowLaw
+  allN (fun a => allN (fun n =>
+    someN (fun z => both (support a n z)
+      (both (leI (times (up (divN n (bits 83))) mass) (up z)) (credit n z 831)))))
+@@ PeriodsLaw
+  allN (fun a => allN (fun t =>
+    someN (fun z => both (support a (mulN t (bits 83)) z) (leI (times (up t) mass) (up z)))))
+@@ SufficientLaw
+  allN (fun n => allN (fun z => given (credit n z 831) (
+    given (earns n 831) (
+    strict n z))))
+@@ CrossingLaw
+  allN (fun n =>
+    iffP (earns n 831) (leI minimum (up n)))
+@@ UniformLaw
+  allN (fun a => allN (fun n => given (leI minimum (up n)) (
+    answer a n)))
+@@ RoundLaw
+  allN (fun a => allN (fun n => given (leI landmark (up n)) (
+    answer a n)))
+@@ CheckLaw
+  both (ltI minimum landmark) (ltI landmark (up (bits 80)))

@@ -1,0 +1,82 @@
+[Lean]
+import ByteWords
+namespace ShortLadders
+abbrev Batch := Finset ℕ
+def allS (p : Batch → Prop) := ∀ s,p s
+def belongs (x : Nat) (s : Batch) := x ∈ s
+def size (s : Batch) := s.card
+def allN (p : Nat → Prop) := ∀ x,p x
+def someN (p : Nat → Prop) := ∃ x,p x
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def addN (x y : Nat) := x+y
+def subN (x y : Nat) := x-y
+def mulN (x y : Nat) := x*y
+def minN := Nat.min
+def remN (x y : Nat) := x%y
+def pow2 (j : Nat) := 2^j
+def powN (x y : Nat) := x^y
+def next (n : Nat) := n+1
+def lg := Nat.log2
+def dv (a b : Nat) := a ∣ b
+def bin := Nat.choose
+def ways := Window.K.ways
+def hit := Window.Warning.Extra
+def fee := Short.fee
+def distinctLow := Short.Apart
+def level := Six.level
+def pop := Six.population
+def popList := (List.range 7).map pop
+def words := Six.bytes
+def listed (a : Nat) := a ∈ words
+def unique := words.Nodup
+def lengthN := words.length
+def ns := List.nil (α:=ℕ)
+def put := List.cons (α:=ℕ)
+def same (xs ys : List ℕ) := xs=ys
+[Rocq]
+From Stdlib Require Import Arith List.
+Require RowScale OddArithmetic FlatRoster Separate Survivors Bands SixBits Reach Forever ByteWords.
+Definition Batch := list nat.
+Definition allS (p:Batch->Prop) := forall s, NoDup s -> p s.
+Definition belongs (x:nat) (s:Batch) := In x s.
+Definition size := @length nat.
+Definition allN (p:nat->Prop) := forall x,p x.
+Definition someN (p:nat->Prop) := exists x,p x.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition deny (p:Prop) := ~p.
+Definition iffP (p q:Prop) := p<->q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition addN (x y:nat) := x+y.
+Definition subN (x y:nat) := x-y.
+Definition mulN (x y:nat) := x*y.
+Definition minN := Nat.min.
+Definition remN := Nat.modulo.
+Definition pow2 := OddArithmetic.power.
+Definition powN := Nat.pow.
+Definition next := S.
+Definition lg := Nat.log2.
+Definition dv := Nat.divide.
+Definition bin := FlatRoster.bin.
+Definition ways := RowScale.ways.
+Definition hit := RowScale.hit.
+Definition fee := Survivors.fee.
+Definition distinctLow := Separate.apart.
+Definition level := SixBits.level.
+Definition pop := Reach.population.
+Definition popList := map pop (seq 0 7).
+Definition words := Forever.bytes.
+Definition listed (a:nat) := In a words.
+Definition unique := NoDup words.
+Definition lengthN := length words.
+Definition ns := @nil nat.
+Definition put := @cons nat.
+Definition same (xs ys:list nat) := xs=ys.

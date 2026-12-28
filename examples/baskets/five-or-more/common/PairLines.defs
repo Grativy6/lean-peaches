@@ -1,0 +1,23 @@
+@@ lineOf (p q : Point)
+  choose (x p) (x q) (line 1 0 (0-2*x p))
+   (line (y p-y q) (x q-x p) (2*(x p*y q-x q*y p)))
+@@ through (l : Line) (p : Point)
+  a l*(2*x p) + b l*(2*y p) + c l
+@@ qA (l r : Line)
+  a l*a r
+@@ qB (l r : Line)
+  a l*b r+b l*a r
+@@ qC (l r : Line)
+  b l*b r
+@@ qD (l r : Line)
+  a l*c r+c l*a r
+@@ qE (l r : Line)
+  b l*c r+c l*b r
+@@ qF (l r : Line)
+  c l*c r
+@@ quadratic (l r : Line) (p : Point)
+  qA l r*(2*x p)*(2*x p)+qB l r*(2*x p)*(2*y p)+qC l r*(2*y p)*(2*y p) +
+    qD l r*(2*x p)+qE l r*(2*y p)+qF l r
+@@ test (l r : Line)
+  qA l r*qE l r*qE l r - qB l r*qD l r*qE l r + qC l r*qD l r*qD l r +
+    (qB l r*qB l r-4*qA l r*qC l r)*qF l r

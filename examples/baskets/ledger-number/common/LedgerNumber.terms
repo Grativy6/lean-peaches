@@ -1,0 +1,84 @@
+@@ Space
+fun r => addN (mass r) (width r)
+@@ Catalog
+fun r q => book (Space r) r q
+@@ Count
+fun r q => size (Catalog r q)
+@@ Admits
+fun r q e => both (valid r e) (either (eqN q zero) (eqN q (successor (mass e))))
+@@ Taggable
+fun r q w => CanLabel (Count r q) (power w)
+@@ Whole
+fun r => Count r zero
+@@ Slice
+fun r j => Count r (successor j)
+@@ Named
+fun n a b e => TwoMore.Lift n a b (shifts e)
+@@ Matches
+fun n f g => allN (fun i => implies (leN i n) (eqN (f i) (g i)))
+@@ SameTotal
+fun n a b q f => either (eqN q zero) (someN (fun j => both (eqN q (successor j))
+  (eqN (TwoMore.Amount n f) (addN (TwoMore.Low n a b) j))))
+@@ ListingLaw
+allRows (fun r => allN (fun q => allRows (fun e =>
+  iffP (mem e (Catalog r q)) (Admits r q e))))
+@@ DistinctLaw
+allRows (fun r => allN (fun q =>
+  distinct (Catalog r q)))
+@@ CeilingLaw
+allRows (fun r => allN (fun q =>
+  leN (Count r q) (bound (mass r) q)))
+@@ AchieveLaw
+allRows (fun r => allN (fun q =>
+  implies (block r) (eqN (Count r q) (bound (mass r) q))))
+@@ EqualityLaw
+allRows (fun r =>
+  iffP (eqN (Whole r) (fib (mass r))) (block r))
+@@ FibonacciLaw
+allRows (fun r =>
+  leN (Whole r) (fib (mass r)))
+@@ BinomialLaw
+allRows (fun r => allN (fun j =>
+  leN (Slice r j) (binom (TwoMore.subN (mass r) j) j)))
+@@ SingletonLaw
+allN (fun m => allN (fun q =>
+  both (eqN (mass (fill m)) m) (eqN (Count (fill m) q) (bound m q))))
+@@ TagsLaw
+allRows (fun r => allN (fun q => allN (fun w =>
+  iffP (Taggable r q w) (leN (Count r q) (power w)))))
+@@ WorstLaw
+allN (fun m => allN (fun q => allN (fun w =>
+  iffP (allRows (fun r => implies (eqN (mass r) m) (Taggable r q w)))
+    (leN (bound m q) (power w)))))
+@@ PageLaw
+allRows (fun r => allN (fun q => allN (fun i =>
+  implies (ltN i (Count r q)) (Admits r q (page (Catalog r q) i)))))
+@@ NumberLaw
+allRows (fun r => allN (fun q => allRows (fun e =>
+  implies (Admits r q e) (someN (fun i => both (ltN i (Count r q))
+    (eqRow (page (Catalog r q) i) e))))))
+@@ SeparateLaw
+allRows (fun r => allN (fun q => allN (fun i => allN (fun j =>
+  implies (ltN i (Count r q)) (implies (ltN j (Count r q))
+    (implies (eqRow (page (Catalog r q) i) (page (Catalog r q) j)) (eqN i j)))))))
+@@ TradeLaw
+allRows (fun r => allRows (fun e =>
+  iffP (valid r e) (both (eqN (width e) (width r))
+    (TwoMore.Trade (width r) (chart r) (shifts e)))))
+@@ WitnessLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun q => allRows (fun e =>
+  implies (TwoMore.Fits n a b) (implies (mem e (Catalog (stock n a b) q))
+    (both (TwoMore.Flows n a b (Named n a b e)) (SameTotal n a b q (Named n a b e)))))))))
+@@ AllLedgersLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun q => allMap (fun f =>
+  implies (TwoMore.Flows n a b f) (implies (SameTotal n a b q f)
+    (someRows (fun e => both (mem e (Catalog (stock n a b) q))
+      (Matches n f (Named n a b e))))))))))
+@@ OneNameLaw
+allN (fun n => allMap (fun a => allMap (fun b => allN (fun q => allRows (fun e => allRows (fun d =>
+  implies (mem e (Catalog (stock n a b) q)) (implies (mem d (Catalog (stock n a b) q))
+    (implies (Matches n (Named n a b e) (Named n a b d)) (eqRow e d)))))))))
+@@ RealizeLaw
+allRows (fun r =>
+  both (TwoMore.Fits (width r) (chart r) (shifts r))
+    (eqRow (stock (width r) (chart r) (shifts r)) r))

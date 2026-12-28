@@ -1,0 +1,62 @@
+@@ VisitLaw
+  allG (fun g => allN (fun a => allL (fun vs => given (finiteAt g a vs)
+    (allN (fun y => iffP (member y (viewed g (addN (length vs) 1) a)) (reachable g a y))))))
+@@ ClosureLaw
+  allG (fun g => allN (fun a => allL (fun vs => given (finiteAt g a vs)
+    (iffP (eqB (finish g (addN (length vs) 1) a) agree) (resolved g a)))))
+@@ SoundLaw
+  allG (fun g => allN (fun a => allN (fun b => allL (fun vs =>
+    given (finiteAt g a vs) (given (finiteAt g b vs) (allB (fun m => allR (fun r =>
+    iffP (eqR (secondAt g m a b vs) r) (holds g m a b r)))))))))
+@@ ReportsLaw
+  allC (fun c => holds (file c) (flag c) 3 4 (outcome c))
+@@ ValuesLaw
+  both (eqR (outcome test) yesR) (both (eqR (outcome splitCase) noR)
+    (both (eqR (outcome ledger) noR) (eqR (outcome lost) openR)))
+@@ TrailsLaw
+  both (allC (fun c => traceAt c 3 (link 3 (link 1 empty)) agree))
+    (both (traceAt test 4 (link 4 (link 2 empty)) agree)
+    (both (traceAt splitCase 4 (link 4 (link 2 empty)) agree)
+    (both (traceAt ledger 4 (link 4 (link 5 (link 3 (link 1 empty)))) agree)
+          (traceAt lost 4 (link 4 (link 6 empty)) splitB))))
+@@ ForkLaw
+  both (eqR (secondAt sharedGap agree 3 4 basis) noR)
+    (both (eqR (secondAt fork agree 3 4 basis) yesR)
+          (eqR (secondAt cycle agree 3 4 basis) openR))
+@@ WithdrawLaw
+  allG (fun g => allB (fun m => allN (fun a => allN (fun b => allL (fun us =>
+    iffP (fixedBy g m a b us noR) (either (eqB m splitB) (joined g a b us)))))))
+@@ ConfirmLaw
+  allG (fun g => allB (fun m => allN (fun a => allN (fun b => allL (fun us =>
+    iffP (fixedBy g m a b us yesR) (both (holds g m a b yesR) (allRead g a b us)))))))
+@@ OpenLaw
+  allG (fun g => allB (fun m => allN (fun a => allN (fun b => allL (fun us =>
+    iffP (fixedBy g m a b us openR) (both (holds g m a b openR) (allRead g a b us)))))))
+@@ DistanceLaw
+  allG (fun g => allB (fun m => allN (fun a => allN (fun b => allN (fun k =>
+    iffP (underBudget g m a b noR k) (either (eqB m splitB) (closeBy g a b k)))))))
+@@ AllLaw
+  allG (fun g => allB (fun m => allN (fun a => allN (fun b => allR (fun r =>
+    allL (fun vs => given (holds g m a b r) (given (deny (eqR r noR))
+       (given (roster g a b vs) (price g m a b r (length vs))))))))))
+@@ DisagreeLaw
+  allG (fun g => allN (fun a => allN (fun b => price g splitB a b noR 0)))
+@@ FreshLaw
+  price (file test) agree 3 4 yesR 4
+@@ CopyLaw
+  price (file ledger) agree 3 4 noR 2
+@@ MissingLaw
+  price (file lost) agree 3 4 openR 4
+@@ ReceiptLaw
+  fixedBy (file ledger) agree 3 4 (link 4 (link 5 empty)) noR
+@@ CleanLaw
+  allN (fun n => holds (base n) agree 0 1 yesR)
+@@ DiversionLaw
+  allN (fun n => allN (fun i => given (member i (leaves n))
+    (price (change n i) agree 0 1 noR 2)))
+@@ SearchLaw
+  allN (fun n => allT (fun t => given (solves n t)
+    (someN (fun i => both (member i (leaves n)) (leN (addN n 1) (queries (change n i) t))))))
+@@ ScanLaw
+  allN (fun n => both (solves n (scan (leaves n)))
+    (allG (fun g => leN (queries g (scan (leaves n))) (addN n 1))))

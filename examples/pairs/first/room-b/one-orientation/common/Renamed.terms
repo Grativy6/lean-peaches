@@ -1,0 +1,14 @@
+@@ Thresholds : Labels → Nat → Prop
+fun L n => both (iffP (live L) (leN 7 n))
+  (both (iffP (free L) (leN 8 n)) (iffP (four L) (leN 8 n)))
+@@ SharpLaw : Prop
+allN (fun n => Thresholds (fixed n) n)
+@@ RenamingLaw : Prop
+every (fun L => Thresholds L (size L))
+@@ SharedLaw : Prop
+every (fun L => iffP (plan L 1) (ltN (size L) 7))
+@@ BitLaw : Prop
+every (fun L => iffP (plan L 2) (leN (size L) 7))
+@@ FourTagsLaw : Prop
+every (fun L => allN (fun m => implies (leN 8 (size L))
+    (implies (plan L m) (leN 4 m))))

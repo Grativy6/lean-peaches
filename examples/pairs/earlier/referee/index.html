@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The blind referee · Three councils</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>GEN 2　/　159–161</b><nav><a href="#guess">Five seats</a><a href="#table">Test a council</a><a href="#covers">The cover</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>The blind referee</h1><p>The officer sees the votes. The referee knows <strong>why</strong> two seats are blank but cannot see any votes. They get one message to work out which truths still fit.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#2a354e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <path d="M20 74 94 18l91 56v57H20Z" fill="#dea856"/>
+ <g transform="rotate(-12 85 68)"><rect x="37" y="23" width="84" height="84" rx="7" fill="#c0d9d1"/>
+ <path d="M48 35h47m-47 9h32"/><circle cx="61" cy="65" r="10" fill="#fffdf5"/><path d="m55 64 6 5 8-10"/></g>
+ <g transform="rotate(10 126 68)"><rect x="86" y="14" width="85" height="92" rx="7" fill="#fffdf5"/>
+ <path d="M99 30h58m-58 9h42"/><rect x="100" y="52" width="17" height="17" rx="3" fill="#f5d5bb"/><rect x="127" y="52" width="17" height="17" rx="3" stroke-dasharray="2 4"/></g>
+ <path d="m20 74 82 33 83-33v57H20Z" fill="#ffcf8d"/>
+ <path d="m21 130 72-33q9-4 20 0l71 33" fill="#ffe4b5"/>
+ <circle cx="170" cy="90" r="28" fill="#d17855"/><circle cx="170" cy="90" r="21" fill="#fffdf5"/>
+ <path d="M170 77v13l10 6m-10-40v6m-5-6h10" stroke-width="3"/>
+</svg>
+</section>
+<section class="demo" id="guess">
+ <div class="kicker">01　/　One message, sent before seeing the votes</div>
+ <h2>Could one bit be enough?</h2>
+ <div class="columns">
+  <div>
+   <div class="ballots" aria-label="Three ballots seen only by the officer and two blanks"><span>?</span><span>?</span><span>?</span><span>–</span><span>–</span></div>
+   <p>All five seats concern the same question. Three answers are visible. A blank can mean a refusal, a late honest vote or a ballot covered after it arrived.</p>
+   <p>Allow up to <b>three</b> lies and refusals combined, <b>one</b> delay and <b>one</b> cover. Neither person sees under a cover.</p>
+  </div>
+  <div>
+   <p>The officer must tell when only yes, only no or both remain possible. Assume the evidence is consistent.</p>
+   <p>Can the referee always help by sending just one of two symbols?</p>
+   <div class="buttons"><button id="yes">Yes, two suffice</button><button id="no" class="soft">No, it takes more</button></div>
+   <div hidden id="answer" aria-live="polite"><b id="feedback"></b><p>Try zero yes votes to separate 0 refusals from 1. Then try one yes vote to separate 1 from 2. The table below covers every possible message clash.</p></div>
+  </div>
+ </div>
+</section>
+<section id="table">
+ <div class="kicker">02　/　Your council</div>
+ <h2>Who knows what?</h2>
+ <p>Choose a council. Check how many distinct messages the referee needs with and without the votes. Then add a duty to report contradictions.</p>
+ <div id="presets" class="buttons">
+  <button class="soft" id="start">Five seats</button>
+  <button class="soft" id="six">Six seats</button>
+  <button class="soft" id="eight">Eight seats</button>
+  <button class="soft" id="tie">The fourth chair</button>
+ </div>
+ <div class="numbers">
+  <label>Seats<input id="n" value="5" type="number" min="0" max="20"></label>
+  <label>Blanks<input id="w" value="2" type="number" min="0" max="20"></label>
+  <label>Faults<input id="k" value="3" type="number" min="0" max="32"></label>
+  <label>Delays<input id="s" value="1" type="number" min="0" max="32"></label>
+  <label>Covers<input id="m" value="1" type="number" min="0" max="32"></label>
+ </div>
+ <p class="muted">The last three numbers are upper limits. A refusal or lie spends one fault. A cover cannot create a vote.</p>
+ <div class="buttons"><button id="run">Find the minimum</button><label class="exact"><input type="checkbox" id="exact">Also flag contradictions</label></div>
+ <p id="message" role="status"></p>
+ <section id="solution" hidden>
+  <div class="costs">
+   <div><span id="blind"></span><b>Without votes</b></div>
+   <div><span id="seen"></span><b>With votes</b></div>
+  </div>
+  <p id="reading"></p>
+  <div id="grid">
+   <h3>What the officer must recover</h3>
+   <p class="muted">Read across by the number of visible yes votes. Each row fixes the refusal count. A letter is the referee’s message. On small screens, scroll the table sideways.</p>
+   <div tabindex="0" role="region" aria-label="Truth sets by refusals and yes votes" class="scroll"><table><caption id="caption"></caption><thead id="heads"></thead><tbody id="cells"></tbody></table></div>
+   <p id="legend" class="muted"></p>
+   <h3>Could two rows share a letter?</h3>
+   <div class="buttons"><label>Refusals <select id="left"></select></label><label>Compare with <select id="right"></select></label></div>
+   <div id="difference" aria-live="polite"></div>
+   <p id="proof"></p>
+  </div>
+  <div class="buttons"><button class="soft" id="again">Recheck this table</button><button class="soft" id="family">Try 18 seats</button></div>
+ </section>
+ <div class="carry">
+  <label for="note">What would you challenge?</label>
+  <textarea id="note" rows="2" placeholder="Which facts would you let the referee see?"></textarea>
+  <div class="buttons"><button id="save" hidden>Save table + note</button><button class="soft" id="question">Save inputs</button></div>
+  <p class="muted">The table records the promise, all answers and the lower bound. Files stay on your device. <a href="MAP.md">Replay a saved table</a></p>
+ </div>
+</section>
+<section id="covers" class="demo">
+ <div class="kicker">03　/　One empty chair</div>
+ <h2>A vote under the cover</h2>
+ <p>One seat is blank. Nobody may lie or refuse. Either truth could fit a delay. Either could also fit a covered ballot. Are those the same explanation?</p>
+ <button id="compare" aria-expanded="false" aria-controls="hidden">Look underneath</button>
+ <div id="hidden" hidden><p>With a delay, no ballot has arrived. The same empty record can fit both truths. A cover has to hide a real vote. It needs a hidden yes in one explanation and a hidden no in the other. No single ballot works in both.</p></div>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="ARGUMENT.md">Proof</a><a href="CARD.md">Row key</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav><p>Room A　/　28 December 2026　·　The first three councils</p></footer>
+<script src="referee.js"></script><script src="audit.js"></script><script src="page.js"></script></body></html>

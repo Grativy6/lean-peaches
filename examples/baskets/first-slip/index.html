@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first slip · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:900px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.27fr) minmax(360px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+
+.panel,.board{min-width:0;padding:23px 26px;justify-content:start}.board{gap:19px}
+
+.board,.panel{gap:16px;justify-content:space-between}.board{background:#102b34}.panel{background:#fffdf8}
+.board .cap{color:#ffe0a0}.board .num{font-size:14px}
+.grid canvas{width:100%;display:block;height:220px;border-radius:8px}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ticks span{padding:9px 0;color:#d9eddf;background:#1e4548;text-align:center;font-size:14px;font-weight:500;border-radius:6px}
+.ticks span:last-child{background:#ffda8b;color:#153c3b}
+.num{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+#raw{font-size:15px;color:#bbdfda}.board p{font-size:14px;color:#c0dcd5}
+#decimal{font:27px/1.2 var(--serif);color:var(--pine)}
+#decision{font-size:clamp(28px,2.7vw,36px);color:var(--pine);margin-bottom:7px}
+#decision.open{color:#9c4927}
+#radius{width:100%;margin:16px 0 2px;accent-color:var(--pine)}
+#snap{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#snap button{font-size:13px;padding:9px 4px}
+#last{padding-top:10px;border-top:1px solid #416169}
+#last b{color:#ffd381}
+.fact{padding:15px;background:#f2ead5;border-radius:7px;display:grid;gap:5px;font-size:14px}
+#trail{font-variant-numeric:tabular-nums}
+#fifth{font:24px/1.2 var(--serif);display:block;color:#fffddd;margin:4px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-size:16px;padding:5px 0}
+details p{margin:8px 0;max-width:78ch}
+footer{padding:14px 0 24px;font-size:14px}
+@media(max-width:870px){.grid{grid-template-columns:minmax(0,1fr)}.panel{order:-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px}.board,.panel{padding:15px 18px}.status{grid-area:1/2/3/3}.fact{grid-column:1/-1}.head{padding:15px 0}.head h1{font-size:40px}}
+@media(max-width:600px){.panel{display:contents}.board{order:4}.status,.bar,#snap,.fact{margin:10px 14px}.status{order:3;grid-area:auto}.bar{order:1}#snap{order:2}.fact{order:5}.board{padding:15px 12px;gap:10px}.ticks span{font-size:13px}.head p{font-size:15px}.mast{min-height:60px;gap:3px;padding:9px 0}.mark{font-size:12px}#fifth{font-size:20px}.bar .cap{font-size:10px}#decimal{font-size:23px}#decision{font-size:28px}.grid canvas{height:196px}}
+@media print{@page{size:A4;margin:11mm}body{font-size:12px;background:white}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main,footer,.mast{width:100%}.mast{justify-content:start;gap:10px;min-height:49px}.mast small{font-size:9px}.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.panel,.board{display:flex;order:0;gap:9px;padding:13px}.head h1{font-size:34px}.head p,.minor{font-size:14px}.ticks span{font-size:12px}#decision,#decimal,#fifth{font-size:21px}.fact,.board p,#raw,.board .num{font-size:12px}.grid canvas{height:170px}#snap,footer{display:none}details,summary{padding:5px 0}summary{font-size:13px}details p{max-width:100%;margin:4px 0}.num{font-size:12px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+<section class="head"><div><small>Basket 81 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The first <i>slip</i></h1>
+<p>We saved two decimal places by choosing when to look. How accurate must the clock be to keep them?</p></div></section>
+<section class="grid">
+<div class="board">
+<div class="row"><small>Five observations · maximum clearance</small><span id="raw">10 places</span></div>
+<div class="ticks"><span>0.58%</span><span>17.24%</span><span>52.34%</span><span>82.81%</span><span>99.42%</span></div>
+<canvas id="axis" role="img" aria-label="At the fifth measurement the early edge of the timing interval reaches the rounding boundary"></canvas>
+<div id="last"><small>Last vertical reading · earliest allowed time</small><span id="fifth"></span><p id="trail"></p></div>
+<p>Each clock can be early or late independently. The first loss needs only the fifth reading to come early. The diagram enlarges the final fraction of the error range.</p>
+</div>
+<div class="panel">
+<div class="bar"><label class="row" for="radius"><span class="cap">Maximum clock error</span><span id="decimal"></span></label>
+<input type="range" id="radius" min="0" max="1900" step="1" value="1800">
+<div class="row minor"><span>0</span><span>× 10⁻¹⁵ of the full sweep</span><span>19</span></div></div>
+<div id="snap"><button id="low">Just below</button><button id="tie">Exact tie</button><button id="high">Just above</button></div>
+<div class="status" aria-live="polite"><h2 id="decision"></h2><p id="reason"></p></div>
+<div class="fact"><small>Inside the last fraction</small><span id="figures" class="num"></span><span id="explanation"></span></div>
+</div></section>
+<details><summary>Why does the tie matter?</summary>
+<p>At the exact halfway coordinate −86.17134831305, either neighboring report is legal. The lower one admits both an ellipse and a hyperbola strictly inside their boxes. A known rule picking the even last digit would keep the original reading at that single boundary.</p></details>
+<details><summary>Why can we trust every earlier time?</summary>
+<p>The two arm equations give rational coordinates. Multiply each distance to a rounding boundary by the positive denominator and it becomes a quadratic. Bounds on the other nineteen sides hold for the full range shown. Only the fifth y can cross, and only at the early end.</p>
+<p>In units of 10⁻¹⁵ of the clearance range, the guarantee holds exactly while F(d) &gt; 0. The integer coefficients are shown below.</p>
+<p class="num">F(d) = A − Bd − Cd²<br>A = 225856570179758560000000000000000000000<br>B = 11967159282897872341179393600000000000<br>C = 4088914826036653396</p></details>
+<details><summary>What is changing?</summary><p>Only the timing tolerance changes. The displayed ten places use the original simulation coordinates. A clock unit here is a fraction of the full clearance sweep. It becomes a time interval in seconds only after specifying how clearance varies in time.</p></details>
+</main><footer><span>Branchline Systems · Offline geometry lab</span><div><a href="ARGUMENT.md">Proof guide</a> · <a href="results/Verification.txt">Checks</a> · <a href="README.md">Replay</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tau=2*Math.PI;
+function setup(o,bg){
+ const k=o.getContext('2d'),w=o.clientWidth,h=o.clientHeight,s=Math.max(2,window.devicePixelRatio||1);
+ o.width=Math.round(w*s);o.height=Math.round(h*s);k.setTransform(s,0,0,s,0,0);
+ k.fillStyle=bg;k.fillRect(0,0,w,h);k.lineJoin='round';k.lineCap='round';return [k,w,h]
+}
+function path(k,p,color,l=1,dash=[]){
+ k.save();k.beginPath();k.setLineDash(dash);k.lineWidth=l;k.strokeStyle=color;
+ p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke();k.restore()
+}
+function diskDot(k,p,r,fill,edge=null,width=1.6){k.beginPath();k.arc(p[0],p[1],r,0,tau);k.fillStyle=fill;k.fill();if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}}
+function label(k,s,x,y,c='#e4e9cc',align='left',size=12){k.font='500 '+size+'px "Segoe UI",system-ui,sans-serif';k.textAlign=align;k.fillStyle=c;k.fillText(s,x,y)}
+const dataset={"terms":["225856570179758560000000000000000000000","11967159282897872341179393600000000000","4088914826036653396"],"ticks":[58,1724,5234,8281,9942],"bracket":["18873031171443297069","18873031171443297070","1000000000000000000"],"centers":[["8440447670511","-866180301128"],["8442286561037","-865427474060"],["8446163200735","-863841281942"],["8449531104290","-862464207746"],["8451368066375","-861713483130"]],"changed":[["8440447670511","-866180301128"],["8442286561037","-865427474060"],["8446163200735","-863841281942"],["8449531104290","-862464207746"],["8451368066375","-861713483131"]],"intervals":[[["1324470220492780068960000000000000000000000","-620279389217600000000000","-988036"],["2182975908328903191840000000000000000000000","29232570328099143342375169600000000000","21080632689161024756"],["465964532656656946080000000000000000000000","-29232570328100383901153604800000000000","-21080632689163000828"],["1874122191591642720000000000000000000000","11969700899446890351975876800000000000","-4097741580011597252"],["2647066318793968495200000000000000000000000","-11969700899448130910754312000000000000","4097741580009621180"],["2650814563177151780640000000000000000000000","11969700899445649793197441600000000000","-4097741580013573324"]],[["1324366854523043936640000000000000000000000","-620608602812800000000000","-988036"],["148043671802802545280000000000000000000000","29241876857471304905566934400000000000","21084266469240518628"],["2500690037243285328000000000000000000000000","-29241876857472546122772560000000000000","-21084266469242494700"],["2643506137630811053440000000000000000000000","11969269953862092761325251200000000000","-4096253939521680356"],["5227571415276819840000000000000000000000","-11969269953863333978530876800000000000","4096253939519704284"],["5292239846676898926720000000000000000000000","11969269953860851544119625600000000000","-4096253939523656428"]],[["1324148899176433407840000000000000000000000","-621302204084800000000000","-988036"],["2613026085020347883040000000000000000000000","29261495142110331816520571200000000000","21091926988401824884"],["35271713332518932640000000000000000000000","-29261495142111574420928740800000000000","-21091926988403800956"],["3426960579059858400000000000000000000000","11968365392914579216042552000000000000","-4093119509690679860"],["2644870837773806957280000000000000000000000","-11968365392915821820450721600000000000","4093119509688703788"],["2651724758931926674080000000000000000000000","11968365392913336611634382400000000000","-4093119509692655932"]],[["1323959496663521534040000000000000000000000","-621904313223200000000000","-988036"],["19605194071471470840000000000000000000000","29278537589911812386181832800000000000","21098582208315560844"],["2628313799255571597240000000000000000000000","-29278537589913056194808279200000000000","-21098582208317536916"],["2645632591701862881720000000000000000000000","11967583862649615256352962400000000000","-4090398311930041748"],["2286401625180186360000000000000000000000","-11967583862650859064979408800000000000","4090398311928065676"],["5293551585028905949800000000000000000000000","11967583862648371447726516000000000000","-4090398311932017820"]],[["1323856171097962468960000000000000000000000","-622232538782400000000000","-988036"],["2318744960705648028960000000000000000000000","29287832574085007937224817600000000000","21102212177656790964"],["328967381490276908960000000000000000000000","-29287832574086252402302382400000000000","-21102212177658767036"],["225856570179758560000000000000000000000","11967159282897872341179393600000000000","-4088914826036653396"],["2647486485625745179360000000000000000000000","-11967159282899116806256958400000000000","4088914826034677324"],["2647938198766104696480000000000000000000000","11967159282896627876101828800000000000","-4088914826038629468"]]],"witnesses":[[["135047162728176","-13858884818048"],["135076584976592","-13846839584960"],["135138611211760","-13821460511072"],["135192497668640","-13799427323936"],["135221889062000","-13787415730096"]],[["135047162728183","-13858884818055"],["135076584976585","-13846839584953"],["135138611211767","-13821460511079"],["135192497668633","-13799427323929"],["135221889062007","-13787415730103"]]]};
+const [A,B,C]=dataset.terms.map(BigInt),[L,U,D]=dataset.bracket.map(BigInt);
+let special='',n=18n*D;
+function sign(){if(special==='tie')return 0;const v=A*D*D-B*n*D-C*n*n;return v>0n?1:v<0n?-1:0}
+function draw(){
+ const [k,w,h]=setup($('axis'),'#193c43'),gold='#ffd483',red='#fca78f',teal='#93e0cd',text='#dcebe2';
+ const point=Number(n)/1e18,limit=Number(L)/1e18;
+ const line=(t,y,zoom)=>[26+(w-52)*(zoom?t-18:t/19),y];
+ const first=48,second=h-56;
+ label(k,'Error allowance',18,23,text);
+ label(k,'18 to 19 enlarged',18,second-31,text);
+ for(const [i,y] of [first,second].entries()){
+    const start=i?18:0,a=line(start,y,i),b=line(limit,y,i),c=line(19,y,i);
+    path(k,[a,b],teal,5);path(k,[b,c],red,5);
+    path(k,[[b[0],y-12],[b[0],y+13]],gold,1.8);
+    for(const v of i?[18,18.25,18.5,18.75,19]:[0,5,10,15,19]){
+       const [x]=line(v,y,i);label(k,String(v),x,y+25,text,'center',11);
+    }
+    if(point>=start){
+       const p=line(point,y,i);diskDot(k,p,6.5,gold,'#102b34',2);
+       diskDot(k,p,2.3,'#112d33')
+    }
+    if(i)label(k,'First slip',Math.min(w-8,b[0]+11),y-17,gold,'right',12)
+ }
+ label(k,'Earlier clock error  →',w-14,h-7,text,'right',11)
+}
+function plain(q){return String(q/D)+'.'+String(q%D).padStart(18,'0')}
+function choose(mode){
+ special=mode;
+ if(!mode)n=BigInt($('radius').value)*D/100n;
+ else{n=mode==='high'?U:L;$('radius').value=1887}
+ const kind=sign(),tie=kind===0,yes=kind===1;
+ $('decimal').textContent=tie?'Exact tie':(Number(n)/1e18).toFixed(special?3:2)+(special?'…':'');
+ $('figures').textContent=tie?'18.873031171443297069…':plain(n);
+ $('explanation').textContent=tie?'Selected symbolically at F(d) = 0. Both nearest readings are admitted.':special?'These two probes differ by just 10⁻³³ of the full sweep. The sign uses integer arithmetic.':'Move the slider or step to either side of the exact cutoff.';
+ $('radius').setAttribute('aria-valuetext',tie?'Exact boundary':plain(n));
+ for(let s of ['low','high','tie'])$(s).setAttribute('aria-pressed',s===mode);
+ $('fifth').textContent=tie?'−86.1713483130 or −86.1713483131':yes?'−86.1713483130':'−86.1713483131';
+ $('trail').textContent=tie?'The true y sits halfway between two possible reports.':yes?'Still in the original cell. All five prints stay fixed.':'One step lower in y. All nine other coordinates keep their original prints.';
+ $('decision').textContent=yes?'Hyperbola forced':tie?'The tie lets an ellipse in':'Both types fit';
+ $('decision').classList.toggle('open',!yes);
+ $('reason').textContent=yes?'Even if all five times move independently, every selection from the five closed squares gives a unique proper hyperbola.':tie?'Both reports are possible. One still forces a hyperbola. The other admits two different types of conic.':'Move only the last reading early. The new five squares admit both a hyperbola and an ellipse, with room to spare.';
+ draw()
+}
+for(let name of ['low','tie','high'])$(name).onclick=()=>choose(name);
+$('radius').addEventListener('input',()=>choose(''));
+$('radius').addEventListener('pointerdown',()=>{if(special)choose('')});
+window.addEventListener('resize',draw);choose('');
+</script></body></html>

@@ -1,0 +1,89 @@
+@@ inside
+  fun n i => both (ltN 0 i) (ltN i n)
+@@ valid
+  fun n k xs => both (leN (len xs) k)
+    (allN (fun i => given (containsN i xs) (inside n i)))
+@@ serves
+  fun n k ds => allL (fun xs => given (valid n k xs) (given (neN (value n xs) 1)
+    (someN (fun p => both (containsN p ds) (both (prime p) (divides p (value n xs)))))))
+@@ minimum
+  fun n k ds => both (nodup ds) (both (serves n k ds)
+    (allL (fun es => given (nodup es) (given (serves n k es) (leN (len ds) (len es))))))
+@@ subset
+  fun xs ys => allN (fun i => given (containsN i xs) (containsN i ys))
+@@ growing
+  fun f => allN (fun i => allN (fun j => given (leN i j) (subset (f i) (f j))))
+@@ chain
+  fun n => someP (fun f => both (growing f) (allN (fun k => minimum n k (f k))))
+@@ allowed
+  fun b => someP (fun f => both (growing f) (allN (fun k =>
+    both (both (nodup (f k)) (serves 820 k (f k))) (leN (len (f k)) (b k)))))
+@@ core
+  consN 2 (consN 5 (consN 7 (consN 41 (consN 43 nilN))))
+@@ four
+  consN 269 (consN 271 (consN 809 (consN 811 nilN)))
+@@ lesson
+  fun xs => both (valid 820 3 xs) (both (neN (value 820 xs) 1)
+    (allN (fun p => given (containsN p core) (negP (divides p (value 820 xs))))))
+@@ reveals
+  fun w => allN (fun p => given (prime p)
+    (iffP (allL (fun xs => given (has xs w) (divides p (value 820 xs)))) (containsN p four)))
+@@ uses
+  fun w ys => allN (fun i => iffP (containsN i ys)
+    (someL (fun xs => both (has xs w) (containsN i xs))))
+@@ teaches
+  fun w ys => both (allL (fun xs => given (has xs w) (lesson xs)))
+    (both (reveals w) (uses w ys))
+@@ possible
+  fun e u => someB (fun w => someL (fun ys =>
+    both (leN (panels w) e) (both (leN (len ys) u) (teaches w ys))))
+@@ smallBatch
+  consB (consN 410 (consN 260 (consN 15 nilN)))
+    (consB (consN 328 (consN 260 (consN 15 nilN)))
+    (consB (consN 82 (consN 20 (consN 344 nilN))) nilB))
+@@ wide
+  consN 15 (consN 20 (consN 82 (consN 260 (consN 328 (consN 344 (consN 410 nilN))))))
+@@ smallStock
+  consN 15 (consN 41 (consN 82 (consN 164 (consN 260 (consN 410 nilN)))))
+@@ longer
+  consB (consN 15 (consN 260 (consN 41 nilN)))
+    (consB (consN 15 (consN 260 (consN 82 nilN)))
+    (consB (consN 15 (consN 260 (consN 164 nilN)))
+    (consB (consN 15 (consN 260 (consN 410 nilN))) nilB)))
+@@ FirstLaw
+  both (both (leN 2 820) (negP (chain 820)))
+    (allN (fun n => given (leN 2 n) (given (negP (chain n)) (leN 820 n))))
+@@ EarlierLaw
+  allN (fun n => given (leN 2 n) (given (ltN n 820) (
+    chain n)))
+@@ TableLaw
+  allN (fun k =>
+    both (eqN (cost 0) 1) (both (eqN (cost 1) 2) (both (eqN (cost 2) 4)
+    (both (eqN (cost 3) 6) (both (eqN (cost 4) 9) (both (eqN (cost 5) 11)
+    (eqN (cost (addN 6 k)) 12)))))))
+@@ PriceLaw
+  allN (fun k =>
+    someL (fun ds => both (minimum 820 k ds) (eqN (len ds) (cost k))))
+@@ ObstructionLaw
+  allL (fun xs => allL (fun ys => given (serves 820 3 xs) (
+    given (serves 820 4 ys) (given (subset xs ys) (
+    either (leN 7 (len xs)) (leN 10 (len ys)))))))
+@@ RepairLaw
+  allF (fun b =>
+    iffP (allowed b) (both (allN (fun k => leN (cost k) (b k)))
+    (either (leN 7 (b 3)) (leN 10 (b 4)))))
+@@ CandidatesLaw
+  allN (fun p =>
+    iffP (both (prime p) (serves 820 3 (consN p core))) (containsN p four))
+@@ ShortLaw
+  teaches smallBatch wide
+@@ NarrowLaw
+  teaches longer smallStock
+@@ BillsLaw
+  allB (fun w => allL (fun ys => given (teaches w ys) (
+    both (leN 3 (panels w)) (both (leN 6 (len ys))
+    (either (leN 4 (panels w)) (leN 7 (len ys)))))))
+@@ FrontierLaw
+  allN (fun e => allN (fun u =>
+    iffP (possible e u) (both (leN 3 e) (both (leN 6 u)
+    (either (leN 4 e) (leN 7 u))))))

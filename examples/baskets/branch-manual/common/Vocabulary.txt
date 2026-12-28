@@ -1,0 +1,111 @@
+[Lean]
+import LineItems
+
+/-! Count paths on 2k+1 drawers, in row order and up to permutation of blocks. -/
+namespace TwoPencils
+open RunNames LineItems
+
+abbrev Row := List Nat
+abbrev Book := List Row
+def allRows (p : Row → Prop) := ∀ r,p r
+def member (v : Book) (r : Row) := r ∈ v
+def unique (v : Book) := v.Nodup
+def size (v : Book) := v.length
+def mass (r : Row) := r.sum
+def oddCount : Row → Nat
+  | [] => 0
+  | x::r => x%2 + oddCount r
+def stamp : Row → Nat
+  | [] => 0
+  | x::r => (if x%2=1 then x else 0) + stamp r
+def legal (order : Bool) (d : Nat) : Row → Bool
+  | [] => true
+  | x::r => decide (d≤x) && legal order (if order then x else d) r
+def raise (d : Nat) : Row → Row
+  | [] => []
+  | x::r => (d+x)::r
+def words : Nat → Book
+  | 0 => [[]]
+  | n+1 => (words n).map (List.cons 1) ++ (if n=0 then [] else (words n).map (raise 1))
+def selectRows (v : Book) (test : Row → Bool) := v.filter test
+def fib : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n+2 => fib (n+1)+fib n
+def addUp (f : View) : Nat → Nat
+  | 0 => 0
+  | i+1 => addUp f i + f i
+def under (i j : Nat) := decide (i<j)
+def minus (i j : Nat) := i-j
+def times (i j : Nat) := i*j
+def insertAt (v : Nat) : Row → Row
+  | [] => [v]
+  | x::r => if x<v then x::insertAt v r else v::x::r
+def doubleAll (r : Row) := r.map (fun x => 2*x)
+def evenHalf : Row → Row
+  | [] => []
+  | x::r => if x%2=1 then evenHalf r else x/2 :: evenHalf r
+def equalRow (r t : Row) := r=t
+def residue (i j : Nat) := i%j
+def Counted (p : Row → Prop) (n : Nat) : Prop :=
+  ∃ v : Book, v.Nodup ∧ v.length=n ∧ ∀ r, r∈v ↔ p r
+def Lead (x : Nat) : Row → Prop
+  | [] => False
+  | y::_ => x≤y
+def bad (k : Nat) (r : Row) := mass r=2*k+1 ∧ legal false 2 r=true ∧ oddCount r=1
+def copies (v : Nat) : Row → Nat
+  | [] => 0
+  | x::r => (if x=v then 1 else 0)+copies v r
+def sorted : Row → Row
+  | [] => []
+  | x::r => insertAt x (sorted r)
+abbrev Grid := Nat → View
+def allGrids (p : Grid → Prop) := ∀ f,p f
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List.
+Import ListNotations.
+Require Import RunNames LineItems.
+
+Definition Row := list nat.
+Definition Book := list Row.
+Definition allRows (p:Row -> Prop) := forall r,p r.
+Definition member (v:Book) (r:Row) := In r v.
+Definition unique (v:Book) := NoDup v.
+Definition size (v:Book) := length v.
+Definition mass (r:Row) := list_sum r.
+Fixpoint oddCount (l:Row) : nat :=
+  match l with []=>0 | x::r=> x mod 2+oddCount r end.
+Fixpoint stamp (l:Row) : nat :=
+  match l with []=>0 | x::r=> (if x mod 2 =? 1 then x else 0)+stamp r end.
+Fixpoint legal (order:bool) (d:nat) (l:Row) : bool :=
+  match l with []=>true | x::r => (d<=?x) && legal order (if order then x else d) r end.
+Definition raise (d:nat) (l:Row) : Row :=
+  match l with []=>[] | x::r => (d+x)::r end.
+Fixpoint words (m:nat) : Book :=
+  match m with 0=>[[]] | S n => map (cons 1) (words n) ++
+    (if n=?0 then [] else map (raise 1) (words n)) end.
+Definition selectRows (v:Book) (test:Row -> bool) := filter test v.
+Fixpoint fib (m:nat) :=
+  match m with 0=>0 | S n=> match n with 0=>1 | S i => fib n + fib i end end.
+Fixpoint addUp (f:View) (n:nat) :=
+  match n with 0=>0 | S i=>addUp f i+f i end.
+Definition under (i j:nat) := i<?j.
+Definition minus (i j:nat) := i-j.
+Definition times (i j:nat) := i*j.
+Fixpoint insertAt (v:nat) (l:Row) :=
+  match l with []=>[v] | x::r=> if x<?v then x::insertAt v r else v::x::r end.
+Definition doubleAll (r:Row) := map (fun x => 2*x) r.
+Fixpoint evenHalf (l:Row) :=
+  match l with []=>[] | x::r=> if x mod 2 =? 1 then evenHalf r else x/2 :: evenHalf r end.
+Definition equalRow (r t:Row) := r=t.
+Definition residue (i j:nat) := i mod j.
+Definition Counted (p:Row -> Prop) (n:nat) :=
+  exists v:Book, NoDup v /\ length v=n /\ forall r,In r v <-> p r.
+Definition Lead (x:nat) (r:Row) := match r with []=>False | y::_=>x<=y end.
+Definition bad (k:nat) (r:Row) := mass r=S (2*k) /\ legal false 2 r=true /\ oddCount r=1.
+Fixpoint copies (v:nat) (s:Row) :=
+  match s with []=>0 | x::r=>(if x=?v then 1 else 0)+copies v r end.
+Fixpoint sorted (s:Row) :=
+  match s with []=>[] | x::r=>insertAt x (sorted r) end.
+Definition Grid := nat -> View.
+Definition allGrids (p:Grid -> Prop) := forall f,p f.

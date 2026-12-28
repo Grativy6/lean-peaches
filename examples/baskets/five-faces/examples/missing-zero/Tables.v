@@ -1,0 +1,61 @@
+From Stdlib Require Import Arith Bool List.
+Import ListNotations.
+Require Import RunNames LineItems BlindTables SecondPeak OneMoreBit CallSheet TwoAtTheTill FiveFaces.
+
+Definition labels : Row := [1;2;3;4;5;6;7].
+Definition pairs : History := flat_map (fun x =>
+  map (fun y=>[x;y]) (filter (fun y=>x<?y) labels)) labels.
+Definition triples : History := flat_map (fun p =>
+  map (fun z=>p++[z]) (filter (fun z=>label p 1<?z) labels)) pairs.
+Definition readBits (which s:Row) :=
+  fold_left (fun z w => 2*z+label s (7-w)) which 0.
+Definition cells (v:History) (r:Row) :=
+  let coded := map (readBits r) v in
+  map (hits coded) (seq 0 (2^length r)).
+Definition links (v:History) := filter (fun p=>forallb (fun n=>n=?2) (cells v p)) pairs.
+Definition faces (v:History) := filter (fun p=>forallb (fun n=>n=?1) (cells v p)) triples.
+Definition openTable (v:History) :=
+  forallb (fun p=>forallb (fun n=>0<?n) (cells v p)) pairs.
+Definition mirrored (v:History) :=
+  forallb (fun i=>forallb (fun j=>
+    label (nth i v []) (7-j)+label (nth (7-i) v []) (7-j)=?1) labels) (seq 0 4).
+Definition tag (v l f:History) (a b:bool) :=
+  mirrored v=a /\ openTable v=b /\ links v=l /\ faces v=f.
+Definition signal (v:History) (r:Row) :=
+  map (fun s=>fold_right Nat.add 0 (map (fun i=>label s (7-i)) r) mod 2) v.
+Definition extra (a:nat) := map (fun i=>Digit (Answer a i)) Universe.
+Definition fixable (v:History) (r:Row) (h y:nat) (g digit:Row) :=
+  Render r=v /\ SheetOK r /\ Missing r h /\
+  length g=3 /\ In g (faces v) /\ signal v g=digit /\ digit=extra y /\
+  Perfect (y::r) /\ (forall x, x<16 -> (Perfect (x::r) <-> x=h \/ x=15-h)).
+
+Lemma certify (v l f:History) (a b:bool)
+    (p:mirrored v=a) (q:openTable v=b) (k:links v=l) (d:faces v=f) :
+    tag v l f a b.
+Proof. exact (conj p (conj q (conj k d))). Qed.
+
+Lemma receipt (v:History) (r:Row) (h y:nat) (g digit:Row)
+    (e:Render r=v) (s:length r=7)
+    (k:forallb (fun t=>t<?16) r=true)
+    (f:AllPairs r=true) (i:(h<?8)=true)
+    (d:bagTest (Basis r) (OtherKeys h)=true)
+    (w:(y<?16)=true) (j:Key y=h)
+    (g3:length g=3) (inc:(if in_dec (list_eq_dec Nat.eq_dec) g (faces v) then true else false)=true)
+    (val:signal v g=digit) (ck:digit=extra y) :
+    fixable v r h y g digit.
+Proof.
+  apply Nat.ltb_lt in i. apply Nat.ltb_lt in w.
+  assert (valid:forall x,In x r -> x<16).
+  { intros x mem. apply Nat.ltb_lt. exact (proj1 (forallb_forall _ _) k x mem). }
+  assert (m:Missing r h) by exact (conj i (proj1 (equality_law _ _) d)).
+  assert (ok:SheetOK r) by exact (conj s (conj valid (proj1 (keys_law _ valid) f))).
+  destruct (in_dec (list_eq_dec Nat.eq_dec) g (faces v)) as [yes|no];[|discriminate].
+  refine (conj e (conj ok (conj m (conj g3 (conj yes (conj val (conj ck (conj _ _)))))))).
+  - exact (proj2 (repair_law _ _ _ m w) j).
+  - intros x p. exact (iff_trans (repair_law _ _ x m p) (two_choices_law _ _ p i)).
+Qed.
+Definition archive0 : History := [[0;0;0;0;0;0;0];[0;0;0;1;1;1;1];[0;1;0;1;0;1;0];[0;1;1;0;0;1;1];[1;0;0;1;1;0;0];[1;0;1;0;1;0;1];[1;1;1;0;0;0;0];[1;1;1;1;1;1;1]].
+Theorem case_0 : tag archive0 [[1;4];[1;6];[1;7];[2;3];[2;5];[3;5];[4;6];[4;7];[6;7]] [[1;4;6];[1;4;7];[1;6;7];[2;3;5];[4;6;7]] true true.
+Proof. exact (certify archive0 [[1;4];[1;6];[1;7];[2;3];[2;5];[3;5];[4;6];[4;7];[6;7]] [[1;4;6];[1;4;7];[1;6;7];[2;3;5];[4;6;7]] true true eq_refl eq_refl eq_refl eq_refl). Qed.
+Theorem parity_0 : fixable archive0 [0;3;1;6;4;7;5] 2 2 [2;3;5] [0;0;1;0;1;0;1;1].
+Proof. exact (receipt archive0 [0;3;1;6;4;7;5] 2 2 [2;3;5] [0;0;1;0;1;0;1;1] eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl). Qed.

@@ -1,0 +1,68 @@
+@@ Eligible
+fun n d i j => both (leN i j) (both (ltN j n) (leN j (addN i d)))
+@@ Safe
+fun n d text mark =>
+  allN (fun i => allN (fun j => implies (Eligible n d i j)
+    (implies (eqN (text i) (text j))
+      (implies (eqN (mark i) (mark j)) (eqN i j)))))
+@@ Knows
+fun n d text mark =>
+  someReader (fun read =>
+    allN (fun i => allN (fun j =>
+      implies (Eligible n d i j) (eqB (read j (text i) (mark i)) (sameN i j)))))
+@@ Pressure
+fun n d text slots =>
+  allN (fun i => allN (fun j => allN (fun value =>
+    implies (Eligible n d i j)
+      (leN (past text value (successor j)) (addN (past text value i) slots)))))
+@@ Stamp
+fun slots text i => wrap (past text (text i) i) slots
+@@ Works
+fun n d text slots mark => both (Fits n slots mark) (Knows n d text mark)
+@@ Twice
+fun n text =>
+  allN (fun i => allN (fun j => allN (fun k =>
+    implies (ltN i j) (implies (ltN j k) (implies (ltN k n)
+      (implies (eqN (text i) (text j)) (neN (text j) (text k))))))))
+@@ Printer
+fun n d slots =>
+  someJoin (fun print =>
+    allMap (fun text => implies (Twice n text)
+      (Works n d text slots (fun i => print i (text i)))))
+@@ ReaderLaw
+allN (fun n => allN (fun d => allMap (fun text => allMap (fun mark =>
+  iffP (Knows n d text mark) (Safe n d text mark)))))
+@@ WindowLaw
+allN (fun n => allN (fun d => allMap (fun text => allN (fun slots =>
+  iffP (someMap (fun mark => Works n d text slots mark))
+    (Pressure n d text slots)))))
+@@ OnlineLaw
+allN (fun n => allN (fun d => allMap (fun text => allN (fun slots =>
+  iffP (Works n d text slots (Stamp slots text)) (Pressure n d text slots)))))
+@@ TwiceLaw
+allN (fun n => allN (fun d => allMap (fun text =>
+  implies (Twice n text) (Works n d text two (Stamp two text)))))
+@@ PrinterLaw
+allN (fun n => allN (fun d => allN (fun slots =>
+  iffP (Printer n d slots)
+    (leN (smaller n (successor d)) slots))))
+@@ QuoteLaw
+both (allMap (fun text => implies (Twice seventeen text)
+    (Works seventeen sixteen text two (Stamp two text))))
+  (both (Printer seventeen sixteen (power five))
+    (deny (Printer seventeen sixteen (power four))))
+@@ Return
+fun i => pick (sameN i one) one zero
+@@ BackLaw
+both (Works three two Return two (Stamp two Return))
+  (deny (Knows three two Return (fun i => wrap i two)))
+@@ AgeLaw
+allN (fun slots => implies (ltN zero slots)
+  (deny (Knows (successor slots) slots (fun _i => zero)
+    (Stamp slots (fun _i => zero)))))
+@@ NecessaryLaw
+allN (fun n => allN (fun d => allN (fun slots =>
+  implies (ltN one n) (implies (ltN zero d)
+    (iffP (allMap (fun text => implies (Twice n text)
+      (someMap (fun mark => Works n d text slots mark))))
+      (leN two slots))))))

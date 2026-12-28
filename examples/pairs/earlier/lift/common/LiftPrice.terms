@@ -1,0 +1,77 @@
+@@ LabelsLaw : Prop
+allN (fun n => allN (fun g => allN (fun k =>
+  implies (positive g)
+  (iffP (still n g k) (leN (lesser n g) k)))))
+@@ MeterLaw : Prop
+allN (fun n => allN (fun g => allN (fun b =>
+  implies (positive g)
+  (iffP (still n g (codes b)) (leN (lesser n g) (codes b))))))
+@@ ShadowLaw : Prop
+allN (fun n => allL (fun ts =>
+  iffP (identifies n ts) (phases n ts)))
+@@ StrideLaw : Prop
+allN (fun n => allN (fun s =>
+  implies (positive n)
+  (iffP (full n s) (eqN (width n s) 1))))
+@@ CycleLaw : Prop
+allN (fun n => allN (fun s => allN (fun i => allN (fun j =>
+  implies (positive n)
+  (iffP (tapeEq n s i j) (eqN (quotient i (width n s)) (quotient j (width n s))))))))
+@@ ShuffleLaw : Prop
+allN (fun n => allN (fun s => allN (fun i => allL (fun xs =>
+  implies (positive n)
+  (implies (unordered xs (tape n s i))
+  (eqN (unpack n s xs) (quotient i (width n s))))))))
+@@ AdvanceLaw : Prop
+allN (fun n => allN (fun k => allM (fun menu =>
+  implies (positive n)
+  (implies (live menu)
+  (iffP (carry n k menu) (bound n k menu))))))
+@@ PairLaw : Prop
+allN (fun k =>
+  iffP (carry 12 k pair) (leN 4 k))
+@@ StrictLaw : Prop
+allN (fun n => allL (fun ts => allN (fun i => allN (fun j =>
+  implies (leN i j)
+  (implies (ltN j n)
+  (implies (separates n i j ts)
+  (earlier (score n ts i) (score n ts j))))))))
+@@ ScheduleLaw : Prop
+allN (fun n => allN (fun k => allR (fun routes =>
+  implies (positive k)
+  (iffP (holds n k routes) (windows n k routes)))))
+@@ ReadLaw : Prop
+allN (fun n => allN (fun k => allR (fun routes =>
+  implies (positive k)
+  (implies (windows n k routes)
+  (readable n k routes)))))
+@@ HitsLaw : Prop
+allN (fun n => allN (fun k => allN (fun e => allL (fun ts =>
+  iffP (windows n k (lostMenu ts e)) (robust n k e ts)))))
+@@ LossLaw : Prop
+allN (fun n => allN (fun k => allN (fun e => allL (fun ts =>
+  implies (positive k)
+  (iffP (holds n k (lostMenu ts e)) (robust n k e ts))))))
+@@ FindLaw : Prop
+allN (fun n => allN (fun k => allN (fun e => allL (fun ts => allL (fun xs => allN (fun i =>
+  implies (robust n k e ts)
+  (implies (positive k)
+  (implies (lostMenu ts e xs)
+  (implies (ltN i n)
+  (allL (fun ys =>
+  implies (unordered ys (trace n xs i))
+  (found (locate n k xs ys (remainder i k)) i))))))))))))
+@@ TwiceLaw : Prop
+robust 12 4 1 ticks
+@@ VeilLaw : Prop
+allN (fun i =>
+  implies (ltN i 8)
+  (both (lostMenu ticks 1 (remaining i)) (keep (trace 12 (remaining i) i) shared)))
+@@ PostedLaw : Prop
+allN (fun k =>
+  iffP (posted k) (leN 4 k))
+@@ BlindLaw : Prop
+blindSum
+@@ HiddenLaw : Prop
+allN (fun k =>
+  iffP (hidden k) (leN 8 k))

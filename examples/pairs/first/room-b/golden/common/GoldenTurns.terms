@@ -1,0 +1,26 @@
+@@ MatchEdge : Scalar → Prop
+fun x => eqR (addR (addR r1 (sqR (subR r1 x))) (sqR x)) r4
+@@ Angle : Scalar → Scalar
+fun x => mulR circle (subR r4 (mulR r2 x))
+@@ Readable : Scalar → Prop
+fun t => each (fun r => each (fun s => implies (eqR (measure t r) (measure t s))
+  (implies (eqB (bit r) (bit s)) (same r s))))
+@@ EdgeLaw : Prop
+allR (fun x => implies (ltR r0 x) (iffP (MatchEdge x) (eqR x ratioG)))
+@@ WindowLaw : Prop
+inWindow (Angle ratioG)
+@@ TieLaw : Prop
+allR (fun t => both (eqR (measure t leftTie) (measure t rightTie))
+  (negP (eqB (bit leftTie) (bit rightTie))))
+@@ ClassesLaw : Prop
+allR (fun t => implies (inWindow t) (each (fun r => each (fun s =>
+  iffP (eqR (measure t r) (measure t s)) (eqN (classOf r) (classOf s))))))
+@@ BitLaw : Prop
+allR (fun t => implies (inWindow t) (Readable t))
+@@ CarryLaw : Prop
+allR (fun x => implies (ltR r0 x) (implies (MatchEdge x) (Readable (Angle x))))
+@@ ExactLaw : Prop
+allR (fun t => iffP (Readable t)
+  (both (negP (eqR (sine t) r0))
+    (both (negP (eqR (sine (mulR r2 t)) r0))
+          (negP (eqR (addR (sine t) (sine (mulR r2 t))) r0)))))

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the next digit forgot · PEACHES</title>
+<style>@@STYLE@@
+body{background:radial-gradient(ellipse at 50% -20px,#fffef8,transparent 1000px),var(--paper)}
+main{padding-top:25px}nav a{padding-block:17px 14px}
+h1{font-size:clamp(39px,4.7vw,61px)}h2{font-size:clamp(30px,4.2vw,46px);margin:6px 0 10px}
+h3{font-size:26px}.intro{max-width:920px}.line{gap:8px}
+section{scroll-margin-top:12px}.panel,article{padding:20px}.pairing{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(348px,1fr);gap:17px;align-items:start;margin:19px 0}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0 17px}
+.site{border-radius:10px;background:#fffdf6;padding:9px 6px;text-align:center;border:1px solid var(--line)}
+.site b{font:24px var(--book);display:block}.site .small{font-size:12px}
+.site svg{display:block;width:100%;margin:2px 0 6px}
+.chart button{width:100%;margin-top:5px;padding:5px 0;font-size:14px;line-height:1.3;min-height:40px}
+.chart button[aria-pressed=true],.quick button[aria-pressed=true],.stack button[aria-pressed=true]{background:#1e574a;color:white;border-color:#1e574a}
+.chart button:disabled{opacity:1;background:#eceae2;color:#686a60;border:1px dashed #cbc4b2;font-weight:400}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px}
+.key{display:inline-block;vertical-align:-2px;width:14px;height:14px;border-radius:3px;border:1px solid #52795e;margin-right:5px;background:#a4d7bc}
+.key.hide{border-color:#c5a790;background:repeating-linear-gradient(45deg,#f2e9dc,#f2e9dc 3px,#b99c88 4px)}
+.key.dot{border-radius:20px;width:10px;height:10px;background:#ab4324;border-color:#8e3118}
+.ctrl{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.ctrl label{flex:1 0 125px}
+.ctrl button{min-height:44px}.ctrl select{width:100%}
+.options{margin-bottom:11px}.quick button{font-size:14px;min-height:40px}.quick{gap:6px}
+#readout{margin-top:12px;border:1px solid var(--line);background:#fffbf1;border-radius:8px;padding:12px 14px}
+#pair{font:clamp(18px,1.8vw,25px)/1.35 var(--book);overflow-wrap:anywhere;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#see{font-size:14px;line-height:1.4;margin-top:6px}.resultbox{border:1px solid #123c32;padding:20px;border-radius:13px;background:linear-gradient(130deg,#103b33,#185144);color:#fffaf0;position:relative;overflow:hidden}
+.resultbox .tag{color:#ffda8d}.resultbox p.small{color:#e3eee2}
+#big{font:48px/1 var(--book);color:#ffe6ac}#viz{display:block;max-width:100%;height:132px;width:100%}
+#verdict{font-size:29px;color:#ffdda0}#explanation{margin-top:7px;color:#f2eddf;font-size:15px;min-height:44px}
+.actions{margin-top:11px;gap:8px}.actions button{flex:auto;font-size:15px;min-height:40px}.resultbox .actions button{background:#fff6d9;border-color:#f6e6b8}.resultbox .actions button:hover{background:#ffdf92}
+.tips{margin-top:12px;padding:16px}.tips h3{font-size:23px;margin-bottom:5px}.tips p{font-size:15px}
+#brief{display:none}#answer{font-size:15px;margin:10px 0}.page{padding-top:27px;border-top:1px solid #c8bda7;margin-top:30px}
+.mini{font-size:13px;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:12px;background:var(--card);font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--muted);font-size:13px}td,th{border-bottom:1px solid #d8d2bf;padding:7px 10px}
+tr.active td{background:#ffecc0}td button{font-size:15px;padding:4px 12px;min-height:36px}td:last-child{font-weight:700}
+.stat{font:34px var(--book);color:var(--copper)}
+.lined{border-left:4px solid #c06940;padding:5px 0 5px 13px;margin:12px 0;background:#f7ebce}
+.evidence{background:#173e34;color:#fff5d8;border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere;user-select:all;font-size:14px}
+#under p,.tip{max-width:76ch;margin:9px 0}.plain{margin:13px 0}.notes{font-size:14px}
+#versions{font-size:14px}.seq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.seq button{padding:11px 5px;font-size:14px}.seq b{display:block;font:25px var(--book);margin:5px 0}
+.seq button[aria-pressed=true]{outline:2px solid var(--forest);outline-offset:2px;background:#dcebd9}.seq button[data-diff=yes]{background:#ffdec2;color:#7a2f18;border-color:var(--copper)}
+#identify{text-align:left;background:#f4e7cb;padding:14px;border-radius:10px;margin-top:16px}
+#identify h3{font-size:24px}#identity{margin-top:5px;color:#574627;font-size:15px}
+.keys{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.keys button{padding:7px 10px;flex:1;font-size:14px}
+.tag.warn{color:#9f3b21}.diff{border:2px solid #b25c30}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 8px}
+.results div{padding:10px;background:#eceddd;border-radius:7px;font-size:13px;overflow-wrap:anywhere}
+.results div:first-child{background:#fce1bf}.results b{display:block;font:28px var(--book)}
+#notes a,.trail a{overflow-wrap:anywhere}.trail .resources{gap:9px 17px}
+#transfer{font-size:14px}#derived{margin:9px 0;font-size:14px}
+:focus-visible{outline-offset:3px}summary{overflow-wrap:anywhere}
+@media(max-width:970px){.pairing{grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr);gap:12px}.site{padding:6px 4px}.chart{gap:5px}.site .small{font-size:11px}.chart button{font-size:13px}.panel,article{padding:14px}.quick button{padding:7px 6px}}
+@media(max-width:810px){#brief{display:block;font-weight:600;margin:10px 0;background:var(--sage);border-radius:6px;padding:7px 10px;font-size:14px}.pairing{grid-template-columns:1fr}.site{padding:7px}.ctrl select{padding:7px}.pairing{gap:14px}header .wrap{justify-content:center}.intro{font-size:16px}.resultbox{padding:16px}}
+@media(max-width:580px){.chart{gap:4px}.site{padding:5px 3px}.site b{font-size:21px}.site .small{display:none}.chart button{font-size:13px;min-height:43px}.ctrl label{flex-basis:100px}.ctrl select{font-size:14px}.quick button{flex:auto}.line h3{font-size:23px}#verdict{font-size:25px}#big{font-size:40px}
+td,th{font-size:13px;padding:6px}td button{font-size:13px;padding:4px 6px}.seq button{font-size:12px}.seq b{font-size:20px}.keys button{flex:1 0 100px}.results div{padding:7px}.pairing{margin-top:14px}.tag{letter-spacing:.08em}}
+@media(max-width:390px){.ctrl label{flex-basis:95px}.panel,article{padding:11px}.chart button{font-size:12px}.chart{gap:3px}.site{padding:4px 2px}.site b{font-size:18px}nav a{font-size:13px}td,th{padding:5px 3px;font-size:12px}.seq b{font-size:17px}#pair{font-size:17px}.legend{gap:4px 8px}.actions button{font-size:14px}.results b{font-size:23px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">@@SEAL@@</div><nav aria-label="Field notes"><a href="#desk">Five readings</a><a href="#table">Ten changes</a><a href="#reader">Build test</a><a href="#trail">Proofs</a></nav></div></header>
+<main>
+<section id="desk"><div class="tag">Sunflower geometry &nbsp; / &nbsp; B76 – B82</div>
+<h1>What the next digit <i>forgot.</i></h1>
+<p class="intro">Five readings once ruled out an ellipse. Print the same positions to one more decimal place and an ellipse fits again. Which old choices would you keep to rule it out?</p>
+<div class="pairing"><article>
+<div class="ctrl"><label>Original clock<select id="before"><option value="10">10 places</option><option value="9">9 places</option><option value="8">8 places</option><option value="7">7 places</option></select></label>
+<label>New print<select id="after"></select></label><button id="clear">Reset</button></div>
+<div class="chart" id="points" aria-label="Clip the rounding boxes by keeping an earlier x or y reading"></div>
+<p id="brief"></p><div class="legend"><span><i class="key"></i>Allowed</span><span><i class="key hide"></i>Ruled out</span><span><i class="key dot"></i>Test corner</span></div>
+<p class="notes">Pick x or y to keep the old side of a rounding boundary. A dash means the earlier print would tell you nothing extra. Each square is shown under its own magnifying glass.</p>
+<div id="readout"><div class="line"><span class="tag" id="inspect">Selected coordinate</span><label for="detail">Inspect <select id="detail" style="width:auto"></select></label></div><div id="pair"></div><p id="see"></p></div>
+</article>
+<div>
+<div class="resultbox"><div class="line"><span class="tag">Earlier choices kept</span><span id="big"></span></div>
+<svg id="viz" viewBox="0 0 392 144" role="img" aria-label="Schematic conic with five observations"></svg>
+<div id="signal" aria-live="polite"><h3 id="verdict"></h3><p id="explanation"></p></div>
+<div class="actions"><button id="all">Keep all</button><button id="show">Show a minimum</button></div></div>
+<div class="panel tips"><h3>Try a different memory</h3>
+<div class="quick"><button id="middle">Keep middle y</button><button id="another">Next minimum</button></div>
+<p class="note" id="answer"></p><div class="line"><button id="save">Save ruling ↓</button><a href="#evidence">Check the evidence</a></div>
+</div></div></div>
+<details id="evidence"><summary>The exact corner and a replay for this question</summary>
+<div id="under"></div><div class="evidence"><code id="cmd"></code></div>
+<p>Keep the command with your request. Save the current ruling to <code>wall.json</code> and run the command from the kit’s <code>one-more-digit</code> folder. The comparison checks the whole typed record, including the selected coordinates. <a href="ENGINEERING.md">Handoff guide</a></p>
+</details>
+<details><summary>Why can a finer measurement lose information?</summary>
+<p>Two adjacent old rounded values meet at a boundary. A newly printed center can land exactly on it. The new square then reaches into both old regions. A saved choice restores one side. The two reports together can only reduce uncertainty.</p>
+<p>Here each old choice concerns one named coordinate at a known position. The price counts retained sides. An arbitrary code, a sensor budget or a message including addresses would be a different cost.</p>
+<p>The conic picture is schematic. The square pictures show the actual permitted halves. Exact signs come from integer products. The proof uses the tilted coordinates (x, x + 20y) to bound the whole clipped region. See <a href="README.md">the argument</a>.</p></details></section>
+<section id="table" class="page"><div class="tag">02 · The smallest memory</div><h2>Three heights <i>in the middle.</i></h2>
+<p class="intro">Choose a row to load its experiment. Each clock samples the simulated bend at five different times. The right column counts every successful subset of eligible choices.</p>
+<div class="pairing"><div><table><thead><tr><th>Places</th><th>Eligible</th><th>Fewest</th><th>Winners</th></tr></thead><tbody id="prices"></tbody></table></div>
+<article><h3>Can you spare one?</h3><p class="plain">On every clock that finishes at eleven places, the cheapest solutions have the same three choices in common. Keep the old heights at Q, R and S.</p>
+<div class="lined"><div class="tag" id="selection"></div><div class="stat" id="more"></div><div id="higher"></div></div>
+<p id="tryText" class="note">Try a cheapest replacement for each missing height.</p>
+<div class="quick" id="omit"><button data-omit="3">Skip Q</button><button data-omit="5">Skip R</button><button data-omit="7">Skip S</button></div>
+<p class="plain">If two of the three are lost, every remaining subset leaves room for an ellipse. For the six upgrades ending before eleven, every eligible choice is needed.</p>
+<p><a href="Middle.lean">Lean</a> · <a href="Middle.v">Rocq</a> · <a href="MAP.md">Proofs and receipts</a></p></article></div></section>
+<section class="page" id="reader">
+<div class="tag">03 · The other kind of memory</div><h2>Which program <i>actually ran?</i></h2>
+<p class="intro">Two Rust projects have different source code and the same package name. Build one, switch to the other, then switch back. Does the file in the output folder answer like the program you asked for?</p>
+<div class="pairing"><article>
+<div class="ctrl"><label>First study<select id="order"><option value="79">B79 · 25 rows</option><option value="80">B80 · 49 rows</option></select></label>
+<label>Profile<select id="level"><option value="0">Debug</option><option value="3">Release</option></select></label></div>
+<label class="plain">Build layout<select id="layout"><option value="shared">Shared folder and name</option><option value="isolated">Separate build folders</option><option value="renamed">Separate package names</option></select></label>
+<div class="seq" id="sequence"></div><p class="small" id="claim"></p>
+<div class="keys"><button id="empty">Empty request</button><button id="ask">Try both ledgers</button></div>
+<div id="identify" aria-live="polite"><h3 id="who"></h3><p id="evidenceText"></p></div>
+<details><summary>Compare file fingerprints</summary><div id="fingerprints"></div></details>
+</article>
+<article><h3>Four wrong turns</h3><div class="results"><div>Shared<b>4 / 4</b></div><div>Isolated<b>0 / 4</b></div><div>Renamed<b>0 / 4</b></div></div>
+<p>These counts are mismatches on the <b>middle build</b>, the first switch in each three-step run. Both build orders and both profiles are included.</p>
+<p class="plain">All 36 builds returned a file. All 36 build results rejected the empty request alike. Each valid ledger lets you distinguish the two readers in this test.</p>
+<p class="plain">These are recorded runs on Dust. Your installation may behave differently. Keep a clean build as a control and inspect a request that distinguishes the programs.</p>
+<div id="versions" class="small"></div>
+<p class="plain"><a href="ENGINEERING.md#builds">Reproduce the test</a> · <a href="results/which.json">Raw record</a> · <a href="cards/which/CRAB-APPLES.md">Differ card</a></p>
+</article></div></section>
+<section class="page" id="trail"><div class="tag">04 · Read the work</div><h2>Nine cards, <i>seven baskets.</i></h2>
+<p class="intro">Follow a claim back to its test. Each card names shared inputs and the limits of the comparison. The observed disagreement belongs beside the matches.</p>
+<div class="resources plain"><a href="README.md">Argument</a><a href="MAP.md">Proof map</a><a href="results/lean.txt">Lean replay</a><a href="results/rocq.txt">Rocq replay</a><a href="results/middle.txt">Three heights</a></div>
+<div id="cards" class="trail"></div></section></main>
+<footer><small>PEACHES · Local field notes &nbsp; / &nbsp; Geometry of a simulated sunflower joint. The clocks are exact fractions of a clearance sweep.</small><a href="#desk">Back to the field ↑</a></footer>
+<script id="data" type="application/json">@@ROWS@@</script><script>
+'use strict';
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent),names=[...'PQRST'];
+const at=i=>names[i>>1]+' · '+(i%2?'y':'x'),pop=m=>m.toString(2).replaceAll('0','').length;
+function fixed(t,p){
+ const s=Math.abs(t).toString().padStart(p+1,'0');
+ return (t<0?'−':'')+s.slice(0,-p)+'.'+s.slice(-p);
+}
+function assess(t,m){
+ if(!Number.isInteger(m)||m<0||m>=1024||(m&~t.active)!==0)throw Error('Inactive choice');
+ const corner=t.f.map((v,i)=>2*v+((409>>i&1)?1:-1)*(1-(m>>i&1)));
+ const p=names.map((_,i)=>{let x=BigInt(corner[2*i]);return [x,x+20n*BigInt(corner[2*i+1])]});
+ function area(i,j,k){
+   return (p[j][0]-p[i][0])*(p[k][1]-p[i][1])-(p[k][0]-p[i][0])*(p[j][1]-p[i][1])
+ }
+ const u=area(0,2,4)*area(1,2,3), v=area(0,1,2)*area(2,3,4);
+ function ray(x,y){
+   const lin=(i,j)=>(p[j][0]-p[i][0])*y-(p[j][1]-p[i][1])*x;
+   return v*lin(0,4)*lin(1,3)-u*lin(0,1)*lin(3,4);
+ }
+ const a=ray(1n,0n),c=ray(0n,1n),b=ray(1n,1n)-a-c,D=b*b-4n*a*c;
+ if((a<0n)!==t.minimal.some(w=>(m&w)===w)||D===0n||(a<0n)!==(D>0n))throw Error('No matching receipt');
+ return {format:'wall-choices/1',before:t.before,after:t.after,schedule:t.times,denominator:10000000000000,
+    kept:m,eligible:t.active,price:pop(m),earlier:t.o,latest:t.f,corner,units:2*10**t.after,
+    tiltedLead:String(a),tiltedDelta:String(D),verdict:a<0n?'forced':'ellipse'};
+}
+let plan=d.plans.at(-1),mask=0,focus=1;
+function square(j){
+ const x=2*j,y=x+1,k=mask>>x&1,l=mask>>y&1,s=(j%2===0?1:-1),u=s>0?9:9+41*k,v=s>0?9:9+41*l;
+ let ax=50+41*s*(1-k),ay=50+41*s*(1-l);
+ return '<svg viewBox="0 0 100 100" aria-label="Gap '+names[j]+', '+(k+l)+' constraints"><defs><pattern id="h'+j+'" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2e9dc"/><path d="M0 6L6 0" stroke="#c5ab95"/></pattern></defs><rect x="9" y="9" width="82" height="82" fill="url(#h'+j+')" stroke="#876947"/><rect x="'+u+'" y="'+v+'" width="'+(k?41:82)+'" height="'+(l?41:82)+'" fill="#a4d7bc" stroke="#336b58" stroke-width="1.3"/><path d="M9 50H91 M50 9V91" stroke="#174935" opacity=".5" stroke-dasharray="3 3"/><circle cx="50" cy="50" r="2" fill="#154037"/><circle cx="'+ax+'" cy="'+ay+'" r="5.7" stroke="white" stroke-width="1.8" fill="#ad4525"/></svg>'
+}
+function graph(win){
+ let c=win?'#a2ebc7':'#f7c267', path='',dots='';
+ function line(loc,t){
+    let [x,y]=loc;
+    return (t?' L':'M')+x.toFixed(3)+' '+y.toFixed(3);
+ }
+ if(win){
+    for(let s of [-1,1])for(let j=0;j<=92;j++){
+       let a=j/92*3.16-1.58;
+       path+=line([196+47*s*Math.cosh(a),62+22*Math.sinh(a)],j);
+    }
+    for(let a of [-1.48,-1,0,.87,1.46])dots+='<circle cx="'+(196+47*Math.cosh(a))+'" cy="'+(62+22*Math.sinh(a))+'" r="4.8" fill="#ffecaf" stroke="#113c34" stroke-width="2"/>'
+ }else{
+    for(let i=0;i<=128;i++){
+       let a=2*Math.PI*i/128;
+       path+=line([196+134*Math.cos(a),63+50*Math.sin(a)],i);
+    }
+    for(let a of [-1,-.47,0,.47,1])dots+='<circle cx="'+(196+134*Math.cos(a))+'" cy="'+(63+50*Math.sin(a))+'" r="4.8" fill="#ffecaf" stroke="#113c34" stroke-width="2"/>'
+ }
+ $('viz').innerHTML='<path d="M12 63H380M196 4V122" stroke="#71a98c" stroke-width=".8" stroke-dasharray="3 6"/><path d="'+path+'" stroke="'+c+'" stroke-width="2.4" fill="none"/>'+dots+'<text x="196" y="141" text-anchor="middle" font-size="13" fill="#c3deca">Curve type · schematic</text>';
+}
+function inspect(){
+ const i=focus;
+ $('detail').value=i;$('inspect').textContent='Row '+names[i>>1]+' · '+(i%2?'height':'horizontal');
+ $('pair').textContent=fixed(plan.o[i],plan.before)+'  →  '+fixed(plan.f[i],plan.after);
+ const wall=2*(plan.f[i]-plan.o[i]*10**(plan.after-plan.before));
+ const side=i%2?(wall>0?'lower':'upper'):(wall>0?'left':'right');
+ $('see').textContent=!(plan.active>>i&1)?'The new interval already fits the old one. Nothing to save here.':
+     'The new center lands on the old edge. '+(mask>>i&1?'Kept the '+side+' half, including the edge.':'The old choice would keep the '+side+' half, including the edge.');
+}
+function paint(){
+ let v=assess(plan,mask),win=v.verdict==='forced',total=pop(plan.active);
+ $('big').textContent=v.price+' / '+total;
+ $('verdict').textContent=win?'Hyperbola forced':'An ellipse still fits';
+ $('explanation').textContent=win?'Every allowed placement gives a proper hyperbola. The coefficients can still vary.':'The five red dots admit a proper ellipse. The true hyperbola also fits these reports.';
+ graph(win);
+ $('brief').textContent=v.price+' of '+total+' saved · '+$('verdict').textContent;
+ const p=$('points');p.innerHTML='';
+ names.forEach((t,i)=>{
+   let card=document.createElement('div');card.className='site';
+   card.innerHTML='<b>'+t+'</b><span class="small">'+(plan.times[i]<1e9?'&lt;0.01':plan.times[i]>9999e9?'&gt;99.99':(plan.times[i]/1e11).toFixed(2))+'%</span>'+square(i);
+   for(let j of [2*i,2*i+1]){
+     let el=document.createElement('button'),axis=j%2?'y':'x',on=!!(mask>>j&1);
+     el.textContent=axis+(plan.active>>j&1?on?' ✓':' +':' —');
+     el.setAttribute('aria-label','Keep earlier '+at(j));
+     el.disabled=!(plan.active>>j&1);el.dataset.i=j;
+     el.setAttribute('aria-pressed',on);el.onclick=()=>{
+        focus=j;mask^=1<<j;paint();p.querySelector('[data-i="'+j+'"]').focus({preventScroll:true});
+     };
+     card.appendChild(el)
+   }p.append(card);
+ });
+ inspect();
+ const few=plan.price;
+ $('answer').textContent=win?(few===v.price?'A minimum. '+plan.cheapest.length+' of the '+plan.won+' successful subsets use this few.':
+   !plan.minimal.includes(mask)?'Some of these choices can be removed.':'Every saved choice here matters, yet a different set costs less.'):
+   (mask===0?'Try keeping one of the three middle heights.':(mask&168)===168?'You have the middle heights. Try adding an eligible side.':'This choice still lets an ellipse through. Try keeping another height.');
+ $('middle').disabled=mask===168;$('another').disabled=plan.cheapest.length===1&&mask===plan.cheapest[0];
+ $('under').innerHTML='<b>Mask '+mask+' · '+v.price+' retained choices</b><p>'+v.corner.map((z,i)=>i%2?' '+z+')':names[i>>1]+' ('+z+',').join(' ')+'</p>'+
+ '<p>Divide all coordinates by '+v.units+'. These are the marked points in the original axes. Times in units of 10⁻¹³ of the clearance sweep are '+v.schedule.join(', ')+'.</p>'+
+ '<p>Leading coefficient in the tilted frame<br><code>'+v.tiltedLead+'</code></p><p>Discriminant in the tilted frame<br><code>'+v.tiltedDelta+'</code></p>'+
+ '<p>'+(win?'The leading coefficient is negative at its maximum. Together with the checked slope and area bounds this certifies the full region.':'A negative discriminant and a nonzero determinant give an ellipse through the marked points. The replay also checks it on the original axes.')+'</p>';
+ $('cmd').textContent='python3 -B carry.py '+[v.before,v.after,mask].join(' ')+' --compare wall.json';
+ $('selection').textContent='Clock for '+v.before+' places → '+v.after;
+ $('more').textContent=v.after<11?'All ten needed':few+' → '+(v.before===10?5:7)+' choices';
+ $('higher').textContent=v.after<11?'At this precision, losing a single choice lets a rival in.':'The extra cost of dropping any one of Q, R or S is '+((v.before===10?5:7)-few)+'.';
+ $('omit').hidden=$('tryText').hidden=v.after<11;
+ document.querySelectorAll('#prices tr').forEach((r,i)=>r.classList.toggle('active',d.plans[i]===plan));
+}
+for(let i=0;i<10;i++)$('detail').add(new Option(at(i),i));
+$('detail').onchange=e=>{focus=+e.target.value;inspect()};
+function loadPlan(t,scroll=false){
+ plan=t;mask=0;focus=1;
+ $('before').value=t.before;$('after').innerHTML='';
+ d.plans.filter(x=>x.before===t.before).forEach(x=>$('after').add(new Option(x.after+' places',x.after)));
+ $('after').value=t.after;paint();if(scroll)$('desk').scrollIntoView();
+}
+function run(a,b){loadPlan(d.plans.find(x=>x.before===a&&x.after===b))}
+$('before').onchange=e=>run(+e.target.value,11);
+$('after').onchange=e=>run(plan.before,+e.target.value);
+$('clear').onclick=()=>{mask=0;paint()};$('all').onclick=()=>{mask=plan.active;paint()};
+$('show').onclick=()=>{mask=plan.cheapest[0];paint()};
+$('another').onclick=()=>{mask=plan.cheapest[(plan.cheapest.indexOf(mask)+1)%plan.cheapest.length];paint()};
+$('middle').onclick=()=>{mask=168;focus=5;paint()};
+$('save').onclick=()=>{
+ let t=document.createElement('a');t.href=URL.createObjectURL(new Blob([JSON.stringify(assess(plan,mask),null,2)+'\n'],{type:'application/json'}));
+ t.download='wall.json';t.click();setTimeout(()=>URL.revokeObjectURL(t.href),2000);
+};
+d.plans.forEach((t,i)=>{
+ const r=document.createElement('tr');r.innerHTML='<td><button>'+t.before+' → '+t.after+'</button></td><td>'+pop(t.active)+'</td><td>'+t.price+'</td><td>'+t.won+' / '+t.subsets+'</td>';
+ r.querySelector('button').onclick=()=>loadPlan(t,true);$('prices').append(r);
+});
+$('omit').onclick=e=>{
+ if(!e.target.dataset.omit)return;
+ let i=+e.target.dataset.omit;
+ mask=plan.minimal.filter(k=>!(k>>i&1)).sort((a,b)=>pop(a)-pop(b)||a-b)[0];
+ focus=i;paint();$('desk').scrollIntoView();
+};
+let step=1,reveal=false;
+function audit(){
+ const a=+$('order').value,b=+$('level').value,g=$('layout').value;
+ let runs=d.logs.filter(t=>t.policy===g&&t.level===b&&t.first===a),t=runs[step];
+ $('sequence').innerHTML='';
+ runs.forEach((u,j)=>{
+   let el=document.createElement('button');el.setAttribute('aria-pressed',step===j);el.dataset.diff=reveal&&u.observed!==u.source?'yes':'no';
+   el.innerHTML=['First','Switch','Return'][j]+'<b>B'+u.source+'</b>'+(u.fresh?'Fresh flag':'Compiled');
+   el.onclick=()=>{step=j;reveal=false;audit()};$('sequence').append(el);
+ });
+ $('versions').textContent=d.versions.join(' · ');
+ $('claim').textContent='Cargo named the source under B'+t.source+'. '+(t.fresh?'Its fresh flag says it could reuse a build.':'It reported a compilation.')+' File bytes '+(t.exe===runs[0].exe?'match':'differ from')+' the first build.';
+ $('fingerprints').innerHTML='<p>Named source</p><code>'+t.sourceHash+'</code><p>First executable</p><code>'+runs[0].exe+'</code><p>Selected executable</p><code>'+t.exe+'</code>';
+ $('who').textContent=reveal?'Answers like B'+t.observed+(t.observed===t.source?' · match':' · differ'):'Both still possible';
+ $('evidenceText').textContent=reveal?'25 rows → '+(t.status[0]?'rejected':'expected reply')+'. 49 rows → '+(t.status[1]?'rejected':'expected reply')+'. This identifies behavior among these two candidates.':'The empty request returned “missing row.” Either reader could say that.';
+ $('identify').style.background=reveal?t.observed===t.source?'#deecd8':'#ffdfce':'#f4e7cb';
+}
+for(let k of ['order','level','layout'])$(k).onchange=()=>{step=1;reveal=false;audit()};
+$('empty').onclick=()=>{reveal=false;audit()};$('ask').onclick=()=>{reveal=true;audit()};
+$('cards').innerHTML=d.trail.map(t=>{
+ let f='cards/'+t.id+'/CRAB-APPLES.',a=t.id==='kept'||t.id==='which',warn=t.status==='Differ',folder=a?'':'../'+t.folder+'/';
+ return '<article class="'+(warn?'diff':'')+'"><span class="tag '+(warn?'warn':'')+'">B'+t.b+(a?' · Companion':'')+' · '+t.status+'</span><h3>'+t.question+'</h3><p>'+t.why+'</p><p class="small">'+t.limits+'</p><div class="resources"><a href="'+f+'md">Method</a><a href="'+f+'html">Card</a><a href="'+f+'pdf">Print</a><a href="'+folder+'MAP.md">Map</a><a href="'+(a?warn?'#reader':'#desk':folder+'index.html')+'">Try it</a></div></article>';
+}).join('');
+function route(){
+ const h=location.hash||'#desk';
+ if(h==='#evidence')$('evidence').open=true;
+ document.querySelectorAll('nav a').forEach(el=>{if(el.getAttribute('href')===h)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
+}
+window.addEventListener('hashchange',route);
+loadPlan(plan);audit();route();
+</script></body></html>

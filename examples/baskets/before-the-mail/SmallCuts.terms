@@ -1,0 +1,24 @@
+@@ Short
+fun r => both (allN (fun a => implies (has a r) (leN two a))) (leN (high r) four)
+@@ Size
+fun r => addN (hits r two) (addN (hits r three) (hits r four))
+@@ Visible
+fun m r => both (eqN (CopyAt two m r) (times two (hits r two)))
+  (both (eqN (CopyAt three m r) (times two (hits r three)))
+    (both (eqN (CopyAt four m r) (addN (hits r three) (times two (hits r four))))
+      (eqN (CopyAt (successor five) m r) (times two (hits r four)))))
+@@ Turn
+fun a b r t => sameBag (push a r) (push b t)
+@@ StepTo
+fun r t => either (Turn two three r t) (Turn four three r t)
+@@ Shape
+fun r t => either (sameBag r t) (either (StepTo r t) (StepTo t r))
+@@ SmallSizeLaw
+allRows (fun r => implies (Short r) (eqN (total r) (Size r)))
+@@ SmallViewLaw
+allN (fun m => allRows (fun r => implies (ltN zero m) (implies (Short r) (Visible m r))))
+@@ CoordinatesLaw
+allRows (fun r => allRows (fun t => implies (Short r) (implies (Short t)
+   (implies (eqN (hits r two) (hits t two))
+    (implies (eqN (hits r three) (hits t three))
+     (implies (eqN (hits r four) (hits t four)) (sameBag r t)))))))

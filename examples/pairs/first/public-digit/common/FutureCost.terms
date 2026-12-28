@@ -1,0 +1,88 @@
+@@ valid
+  fun m k => both (leN (block m) k) (ltN k (timesN 2 (block m)))
+@@ hit
+  fun k m n => allN (fun j => leN (digit (subN k (block m)) j)
+    (digit (subN (addN n (cap m)) 1) j))
+@@ full
+  fun k m a n => allN (fun b => allN (fun y => given (leN (border a) b)
+    (eqN (onBranch k m a n b y)
+      (timesN (cap (subN (border a) a)) (accepts k (border a) y n)))))
+@@ steady
+  fun k j count bits => allN (fun b => allN (fun y => allN (fun c =>
+    given (leN j b) (given (ends j y) (both (eqN (futures k b b y) count)
+      (iffP (sameWidth k b y c) (leN bits c)))))))
+@@ RecordLaw
+  allN (fun k => allN (fun b => allN (fun d => allN (fun y => allN (fun c =>
+    given (ltN 0 k) (given (ltN 0 d)
+      (iffP (privateCost k b d y c) (leN (futures k b d y) (cap c)))))))))
+@@ LampLaw
+  allN (fun k => allN (fun b => allN (fun d => allN (fun y => allN (fun c =>
+    given (ltN 0 k) (given (ltN 0 d)
+      (iffP (lampCost k b d y c) (privateCost k b d y c))))))))
+@@ DirectionLaw
+  allN (fun k => allN (fun b => allN (fun d => allN (fun y =>
+    given (ltN 0 k) (given (ltN 0 d)
+      (both (leN (futures k (inc b) d y) (futures k b d y))
+        (both (leN (futures k b d y) (futures k b (inc d) y))
+          (leN (futures k b (inc d) y) (timesN 2 (futures k b d y))))))))))
+@@ PriceLaw
+  allN (fun k => allN (fun b => allN (fun d => allN (fun y => allN (fun c =>
+    given (ltN 0 k) (given (ltN 0 d)
+      (both (given (privateCost k b d y c) (privateCost k (inc b) d y c))
+        (both (given (privateCost k b (inc d) y c) (privateCost k b d y c))
+          (given (privateCost k b d y c) (privateCost k b (inc d) y (inc c)))))))))))
+@@ OriginalLaw
+  allN (fun c =>
+    both (iffP (sameWidth 14 11 0 c) (leN 7 c))
+     (both (iffP (sameWidth 14 12 0 c) (leN 6 c)) (iffP (sameWidth 14 12 2048 c) (leN 8 c))))
+@@ CountLaw
+  both (eqN (futures 14 11 11 0) 124) (both (eqN (futures 14 11 12 0) 248)
+    (both (eqN (futures 14 12 11 0) 31) (both (eqN (futures 14 12 12 0) 60)
+      (both (eqN (futures 14 12 11 2048) 95) (eqN (futures 14 12 12 2048) 188)))))
+@@ SixLaw
+  allN (fun c =>
+    both (iffP (privateCost 14 11 11 0 c) (leN 7 c))
+     (both (iffP (privateCost 14 11 12 0 c) (leN 8 c))
+      (both (iffP (privateCost 14 12 11 0 c) (leN 5 c))
+       (both (iffP (privateCost 14 12 12 0 c) (leN 6 c))
+        (both (iffP (privateCost 14 12 11 2048 c) (leN 7 c))
+              (iffP (privateCost 14 12 12 2048 c) (leN 8 c)))))))
+@@ TransferLaw
+  both (eqN mixed 2) (both (eqN (locked 0) 29) (eqN (locked 2048) 93))
+@@ NamesLaw
+  allN (fun n => iffP (splits n)
+    (either (eqN n (addN (timesN 10 1024) 8)) (eqN n (addN (timesN 13 1024) 7))))
+@@ ZeroLaw
+  steady 14 12 60 6
+@@ ThreeLaw
+  steady 3 6 17 5
+@@ SevenLaw
+  steady 7 9 167 8
+@@ EighteenLaw
+  steady 18 10 168 8
+@@ DoubleLaw
+  allN (fun k => allN (fun m => allN (fun a => allN (fun n =>
+    given (valid m k) (given (atOrder k m a n (border a))
+      (iffP (atOrder k m (inc a) n (inc (border a))) (deny (hit k m n))))))))
+@@ EdgeLaw
+  allN (fun k => allN (fun m => allN (fun a => allN (fun n =>
+    given (valid m k) (given (atOrder k m a n (border a))
+      (iffP (full k m a n) (deny (hit k m n))))))))
+@@ AbsentLaw
+  allN (fun k => allN (fun m => allN (fun a => allN (fun n =>
+    given (valid m k) (given (atOrder k m a n (border a))
+      (given (hit k m n) (allN (fun t => missing k m a n t))))))))
+@@ PairLaw
+  both (both (atOrder 3 0 0 5 1) (deny (full 3 0 0 5)))
+    (both (atOrder 14 2 0 17 1) (full 14 2 0 17))
+@@ TurnLaw
+  allN (fun n => iffP
+    (deny (iffP (flash n) (flash (addN n (timesN 16 1024)))))
+    (splits (within n (timesN 16 1024))))
+@@ LampWindowLaw
+  allN (fun t => iffP (lightWindow t) (leN (inc (timesN 13 1024)) t))
+@@ NumericLaw
+  allN (fun d => allN (fun t => given (leN 9 d)
+    (iffP (numberWindow d t) (leN 7 t))))
+@@ PrecisionLaw
+  allN (fun d => iffP (numberWindow d 7) (leN 9 d))

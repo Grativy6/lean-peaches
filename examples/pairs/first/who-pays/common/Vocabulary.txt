@@ -1,0 +1,72 @@
+[Lean]
+import TwoExpensive
+noncomputable section
+namespace WhoPays
+open Window.Addresses Budget137 Finset
+abbrev Nodes := Finset Nat
+abbrev Menu := Nat → Nat
+def allS (p : Nodes → Prop) := ∀ s,p s
+def someS (p : Nodes → Prop) := ∃ s,p s
+def allT (p : Menu → Prop) := ∀ t,p t
+def someT (p : Menu → Prop) := ∃ t,p t
+def allN (p : Nat → Prop) := ∀ i,p i
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def iffP (p q : Prop) := p ↔ q
+def eqN (x y : Nat) := x=y
+def leN (x y : Nat) := x≤y
+def ltN (x y : Nat) := x<y
+def valid := Valid
+def canonical := short137
+def containsN (s : Nodes) (i : Nat) := i∈s
+def demand (s : Nodes) := request s 134
+def width := radius
+def fixed (m : Nat) : Menu := fun _ => m
+def atNode (menu : Menu) (i : Nat) := menu i
+def accepted (s : Nodes) (t : Menu) (B : Nat) := Supported 137 s t B
+def foil := Rival
+def spent (s : Nodes) (t : Menu) := ∑ i∈s,t i
+def rowBitsN := rowBits
+def statesN (s : Nodes) := volume s 127
+def countAt := number
+def agrees := Grouped
+def schedule := Budget137.total
+def quote := Budget137.charge
+def requestFor (s : Nodes) := request s 134
+[Rocq]
+From Stdlib Require Import List Arith ZArith Lia Bool.
+Require LastNode CellLaw DeepCells ModelsAndTests RivalCount FullAddresses PrefixPlan TwoRates.
+Local Open Scope nat_scope.
+Definition Nodes := list Z.
+Definition Menu := Z->nat.
+Definition allS (p:Nodes->Prop) := forall s,p s.
+Definition someS (p:Nodes->Prop) := exists s,p s.
+Definition allT (p:Menu->Prop) := forall t,p t.
+Definition someT (p:Menu->Prop) := exists t,p t.
+Definition allN (p:nat->Prop) := forall i,p i.
+Definition given (p q:Prop) := p->q.
+Definition both (p q:Prop) := p /\ q.
+Definition iffP (p q:Prop) := p <-> q.
+Definition eqN (x y:nat) := x=y.
+Definition leN (x y:nat) := x<=y.
+Definition ltN (x y:nat) := x<y.
+Definition valid := FullAddresses.meter.
+Definition canonical := FullAddresses.addresses.
+Definition containsN (s:Nodes) (i:nat) := In (Z.of_nat i) s.
+Definition demand (s:Nodes) (i:nat) := FullAddresses.rate s (Z.of_nat i).
+Definition width (s:Nodes) (i:nat) := CellLaw.radius (Z.of_nat i) s.
+Definition fixed (m:nat) : Menu := fun _=>m.
+Definition atNode (menu:Menu) (i:nat) := menu (Z.of_nat i).
+Definition accepted (s:Nodes) (t:Menu) (B:nat) := ModelsAndTests.supported 137 s t B.
+Definition foil (s:Nodes) (t:Menu) (i:nat) :=
+  exists f, ModelsAndTests.model 137 f /\ ModelsAndTests.reads 137 s t f /\
+    forall n,(0<=n)%Z -> CellLaw.near (Z.of_nat i) n (width s i) -> ~LastNode.deep 13 (f n).
+Definition spent (s:Nodes) (t:Menu) := DeepCells.sumOn t s.
+Definition rowBitsN := FullAddresses.rows.
+Definition statesN := FullAddresses.states.
+Definition countAt := TwoRates.number.
+Definition agrees := PrefixPlan.grouped.
+Definition schedule := PrefixPlan.total.
+Definition quote := PrefixPlan.charge.
+Local Opaque FullAddresses.addresses FullAddresses.rate ModelsAndTests.supported.
+Definition requestFor := FullAddresses.rate.

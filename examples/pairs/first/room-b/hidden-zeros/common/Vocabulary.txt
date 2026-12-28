@@ -1,0 +1,57 @@
+[Lean]
+import UniqueFit
+import Mathlib.RingTheory.PowerSeries.Basic
+open Window.EvenRoot Window.Scale Finset
+open Window.Turn (coeff)
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option Elab.async false
+
+namespace QuietFit
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def matchesAt (p : Nat → Int) (r s : Nat) :=
+  ∃ f : Nat → Int, f 0=s ∧ ∀ i≤r, conv f i=(s:Int)^2*p i
+def fee (m r : Nat) := if m%2=0 then 1 else part r
+def input (m : Nat) := coeff (2*m)
+def factor (a b : Nat) := a ∣ b
+def congruent (d : Nat) (p q : Nat → Int) (i : Nat) := (d:Int) ∣ p i - q i
+def monic (p : Nat → Int) := p 0=1
+def allSeries (P : (Nat → Int) → Prop) := ∀ p, P p
+def unitRow (i : Nat) : Int := if i=0 then 1 else 0
+def tilted (i : Nat) : Int := if i=0 then 1 else if i=1 then 2 else 0
+def fit (p f : Nat → Int) (r s : Nat) := f 0=s ∧ ∀ i≤r, conv f i=(s:Int)^2*p i
+def allZ (P : Int → Prop) := ∀ x, P x
+def sample (r t s : Nat) (f : Nat → Int) (x : Int) :=
+  (t:Int) ∣ (s:Int)*Window.Turn.form (r-r%2) f x
+[Rocq]
+From Stdlib Require Import Arith ZArith Lia.
+Require SeriesHead CenteredPairs PrefixCost ProbePrice.
+Open Scope nat_scope.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition matchesAt := PrefixCost.matches.
+Definition fee := PrefixCost.cost.
+Definition input := CenteredPairs.coeff.
+Definition factor := Nat.divide.
+Definition congruent d (p q:SeriesHead.seq) (i:nat) := (Z.of_nat d|p i-q i)%Z.
+Definition monic (p:SeriesHead.seq) := p 0=1%Z.
+Definition allSeries (P:SeriesHead.seq->Prop) := forall coeffs,P coeffs.
+Definition unitRow := SeriesHead.one.
+Definition tilted := PrefixCost.bad.
+Definition fit p f r s := SeriesHead.model p r (Z.of_nat s) f.
+Definition allZ (P:Z->Prop) := forall x:Z,P x.
+Definition sample r t s f x :=
+  (Z.of_nat t|Z.of_nat s*ProbePrice.eval f x (ProbePrice.index r))%Z.

@@ -1,0 +1,404 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two more reviewers · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head{padding:18px 0 19px}.pair{width:185px;margin-right:27px}.head h1{font-size:clamp(37px,5vw,63px)}.head p{max-width:780px}
+[hidden]{display:none!important}.panel,.board{min-width:0}.board{background:linear-gradient(135deg,#183d47,#0d2438);justify-content:center;gap:17px}
+.options,#entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.options label,.panel label,#entry label{color:#274251;font-weight:650;font-size:15px}.options label{padding-right:5px}
+.spacer{flex:1}
+#trap,#best{background:var(--pine);color:white;border-color:var(--pine)}#trap:hover,#best:hover{background:#113f32}
+#case{min-width:260px}
+#entry{background:#fffdf6;border:1px solid var(--line);padding:17px;gap:16px;border-radius:12px}
+#entry label{flex:1 0 200px;min-width:0}#entry p{flex-basis:100%}
+input:not([type=range]){font:16px/1.4 Consolas,monospace;border:1px solid #c2b9a6;border-radius:6px;padding:8px;color:var(--ink)}
+#entry input{display:block;width:100%;margin-top:4px}
+#target{font:bold 22px var(--ui);text-align:center;width:99px;padding:5px}
+#dial{accent-color:var(--pine);height:26px;width:100%;margin:9px 0 0;cursor:pointer}
+#mass,#free{font-size:14px;color:#cfdfde}
+#hist table{color:#fff6e6;text-align:center;table-layout:fixed;border-collapse:separate;border-spacing:4px 5px}
+#hist th:first-child{width:75px;text-align:left;color:#d0e2e2;font-size:14px;padding-left:0}
+#hist thead th{font-size:15px;font-weight:500;color:#aac7cd}#hist td{padding:9px 1px;border-radius:7px;font:600 21px var(--ui);font-variant-numeric:tabular-nums;background:#264e59;color:#edfded}
+#hist tr+tr td{background:#133144;border:1px solid #598076}
+#hist td.skip{background:none;opacity:.5;font-size:15px;font-weight:400}
+#hist th{padding:0}
+#hist table.long td{font-size:16px}
+#hist table.dense td{font-size:13px}
+#hist table.tight th{font-size:13px}
+#tradeBlock{background:#0c2331;border:1px solid #45616b;padding:17px 18px 12px;border-radius:11px}
+#window{color:#f6cf86;font-size:30px}
+.numbers{color:#d3e3e3;font-size:13px;gap:5px}
+.track{display:flex;gap:5px;margin:15px 0 8px}
+.track i{flex:1;height:17px;background:#324957;border-radius:3px}
+.track .force{background:#70cfbe}.track .open{background:#efb668}
+.track .over{background:#d48473}
+.track .space{background:repeating-linear-gradient(-45deg,#384851 0 4px,#6b6f5e 4px 6px)}
+.track.solid{gap:0}.track.solid i{border-radius:2px}
+.room{margin:16px 0;background:#fffdf7;border:1px solid var(--line);border-radius:13px}
+.room .inside{padding:0;gap:27px}
+.inside>div{min-width:0}.room h2{font-size:29px}.room .inside p.minor{font-size:14px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+#ledger{margin:13px 0 6px}#ledger th,#ledger td{border-bottom:1px solid var(--line);padding:6px 9px}#ledger th:first-child{text-align:left}#ledger tbody th{font-weight:500}
+#ledger td:last-child,#ledger th:last-child{background:#fbedd3}#ledger tfoot{font-weight:700;background:#eee9dd}
+#ledger td:nth-child(4){color:#185b4d}
+#price{display:flex;align-items:stretch;gap:6px;margin:14px 0;flex-wrap:wrap}
+#price button{min-width:50px;flex:1 0 15%;display:flex;flex-direction:column;align-items:center;padding:9px 5px;gap:3px}
+#price button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #427963}
+#price button[aria-pressed=true] small{color:#ecf9e5}
+#price button:disabled{background:#dee6df;color:#365748;border-color:#b3cebc;box-shadow:none;cursor:default}
+#price button:disabled small{color:#365748}
+#price b{font-size:23px;font-weight:600}#price span{font-size:12px}
+#bill{border-left:4px solid var(--pine);padding:13px 14px;background:#dfede3;font-size:15px}
+#bill[data-ok=no]{background:#fbe7d7;border-color:var(--rust)}#bill b{display:block;margin-bottom:4px}
+#bands{display:flex;flex-wrap:wrap;gap:6px}#bands button{padding:8px}
+#foot{min-height:40px}
+@media(max-width:1150px){.pair{width:135px;margin-right:0}.head p{max-width:720px}}
+@media(max-width:950px){.pair{display:none}.board,.panel{padding:17px;gap:13px}#hist th:first-child{width:60px}#hist table{border-spacing:2px 4px}#tradeBlock{padding:13px}#hist table.long td{font-size:14px}}
+@media(max-width:680px){.options label,.spacer{display:none}#case{width:100%;min-width:0}.options button{font-size:13px;flex:auto;padding:8px}.room .inside{gap:17px}
+#price button{min-width:43px}
+#hist td{font-size:18px}#hist table.long td,#hist table.dense td{font-size:13px}
+#hist table.tight th{font-size:11px}#hist table.tight th:first-child{width:38px}
+#ledger th,#ledger td{font-size:13px;padding:6px 4px}.tools button{font-size:13px;padding:8px}
+#window{font-size:25px}#tradeBlock .row{gap:4px}.head{padding:13px 0}#foot{min-height:0}
+#entry{padding:13px}.board,.panel,.room{padding:14px}}
+@media(max-width:430px){.board,.panel,.room{padding:12px}.options{gap:4px}.options button{font-size:12px;padding:7px 4px}
+#hist table.tight td{font-size:12px}#hist table.dense td{font-size:11px}#hist table.tight th:first-child{width:31px}
+#hist th:first-child{width:44px;font-size:12px}#hist table.tight{border-spacing:1px 3px}
+#ledger th,#ledger td{font-size:12px;padding:5px 3px}.group{flex-wrap:wrap}#price small{font-size:9px}
+#price button{min-width:43px}.inside{padding:13px}}
+@media(max-width:374px){#hist table.dense{table-layout:auto}#hist table.dense td{font-size:10px;letter-spacing:-.5px}#hist table.dense th:first-child{width:29px}}
+@media print{
+ @page{size:A4;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:#fff;font-size:11pt}
+ .mast,main,footer{width:100%}.mast{min-height:34px;padding:8px}.mast small{font-size:8px}
+ .options,.tools,button,.pair,details,#question,#entry,footer a{display:none!important}
+ .grid{grid-template-columns:1.26fr 1fr}.head{padding:11px 0}.head h1{font-size:31px}.head p{font-size:12px}
+ .board,.panel,.room{padding:12px;gap:9px}
+ .room{break-inside:avoid;margin-top:10px}
+ .room .inside{grid-template-columns:1fr 1fr;gap:17px}
+ .inside p,.room .inside p.minor,.minor,.head p,#result p,#bill{font-size:12px}
+ #result h2,.room h2,#window{font-size:21px}#result{padding:9px}
+ #ledger th,#ledger td,#hist td,#free,#mass,.numbers{font-size:11px;padding:4px}
+ #price button{display:flex!important;padding:4px 3px;min-width:36px;min-height:0}#price small{font-size:9px}#price b{font-size:16px}#price span{font-size:10px}
+ footer{margin:8px 0;font-size:11px}.options button{display:none}
+ #tradeBlock{padding:9px}.track{margin:6px 0}.track i{height:10px}
+}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head">
+<div><small>Decision review &nbsp; / &nbsp; 52</small>
+<h1>Two more <i>reviewers</i></h1>
+<p>Two more reviewers see the same cases. Each reviewer can flag each case once. All earlier flags stay put. How many cases could <strong>both</strong> new reviewers have flagged?</p></div>
+<svg class="pair" viewBox="0 0 182 114" aria-hidden="true"><g fill="none" stroke="#273d46" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="98" rx="79" ry="8" fill="#dfd8c7" stroke="none"/>
+<path fill="#fefbee" d="M12 90l25-42 76-5 49 39-59 19z"/><path fill="#f1e6ce" d="M32 79l33-30 62 8 38 21-63 16z"/>
+<path d="M79 77l22-3 10 5-21 4z" fill="#d2a558"/>
+<path d="M88 79L54 15M99 77l30-63" stroke-width="4"/>
+<path d="M57 21L9 54l31-6 17 11 13-14z" fill="#24725c"/>
+<path d="M126 20l45 31-26-2-21 10-10-13z" fill="#cf6d3e"/>
+<circle cx="54" cy="15" r="4" fill="#f2c571"/><circle cx="129" cy="14" r="4" fill="#f2c571"/>
+</g></svg></section>
+<div class="options"><label for="case">Review file</label><select id="case">
+<option value="desk">23 cases · A claim of six</option><option value="shared">5 cases · Shared middle</option>
+<option value="two">2 cases · Smallest exchange</option><option value="five">5 cases · Five neighbors</option>
+<option value="fixed">7 cases · A forced answer</option><option value="short">5 cases · One case short</option>
+<option value="own">Enter my own reports</option></select>
+<button id="trap">Try the shared middle</button><div class="spacer"></div>
+<button id="download">Save input</button><button id="print">Print</button></div>
+<div id="entry" hidden><label>Old counts<input id="a" autocomplete="off" spellcheck="false" maxlength="45"></label>
+<label>New counts<input id="b" autocomplete="off" spellcheck="false" maxlength="55"></label>
+<p class="minor">Start at zero flags. Use 1–9 old groups and two more new groups. Whole counts, up to 256 cases per row. Synthetic inputs are best for practice.</p></div>
+<div class="grid">
+<section class="board">
+<div class="row"><small>Anonymous reports</small><span id="mass"></span></div>
+<div id="hist"></div>
+<p class="minor" id="scope"></p>
+<div id="tradeBlock">
+<div class="row"><h2 id="window"></h2><span id="free"></span></div>
+<div class="track" id="track" aria-hidden="true"></div>
+<div class="numbers"><span id="floor"></span><span id="ceiling"></span></div>
+</div></section>
+<section class="panel">
+<div id="question"><label class="row" for="target">Claimed double flags<input type="number" id="target" min="0" max="256" step="1" value="6"></label>
+<input type="range" id="dial" min="0" max="23" value="6" aria-label="Choose a double-flag count"></div>
+<div id="result" role="status"><small id="caption"></small><h2 id="verdict"></h2><p id="why"></p></div>
+<div class="group" id="choose"><button id="min">Minimum</button><button id="max">Maximum</button><button id="above">One too many</button></div>
+<p class="minor" id="foot"></p>
+</section></div>
+<section id="room" class="room">
+<div class="inside">
+<div><small>One compatible ledger</small><h2 id="demo"></h2>
+<p id="exhibit"></p>
+<table id="ledger"><thead><tr><th>Old flags</th><th>Cases</th><th>Neither</th><th>One</th><th>Both</th></tr></thead>
+<tbody></tbody><tfoot></tfoot></table>
+<div class="tools" id="alt"><button id="left">Use the left pair</button><button id="right">Use the right pair</button></div>
+<p class="minor" id="changed"></p>
+</div>
+<div><small>Check the ceiling</small><h2>Can anyone do better?</h2>
+<p>Start with the fewest double flags. Each trade turns two neighboring singles into one double and one case with neither flag. Select groups that touch every neighboring pair. Their available singles put a ceiling on the number of trades.</p>
+<div id="price" aria-label="Groups used to bound the number of trades"></div>
+<div id="bill" role="status"></div>
+<div class="tools"><button id="best">Cheapest cover</button><button id="miss">Try a gap</button><button id="all">Select all</button></div>
+</div></div>
+</section>
+<details id="cost"><summary>Why adding the separate maxima can overstate the answer</summary>
+<div class="inside"><div><h3>Each group on its own</h3><p>Each button gives the range for one original group. Choose a group to reach its maximum in the ledger. That choice may use singles another group needs.</p>
+<div id="bands"></div><p id="basis"></p><p id="warning"></p></div><div><h3>One trade, same reports</h3>
+<p>Two cases originally have zero flags and one flag. The new reviewers each flag a different case. The cases finish at one and two.</p>
+<p>Now put both new flags on the first case and leave the second untouched. The cases finish at two and one. Neither report reveals which happened.</p>
+<p>This exchange always spends two neighboring singles. It buys one double flag and one case that gained nothing. Every compatible count table can be built by combining these exchanges.</p></div></div></details>
+<details><summary>What does the receipt check?</summary><div class="inside">
+<div><h3>Start with the counts</h3><p>The witnesses above depend on one fixed set of cases and unchanged previous flags. The table forgets names. It cannot establish independence, intent or that an actual case received both flags.</p>
+<p><a href="README.md">Read the argument</a> · <a href="MAP.md">Replay the checks</a></p></div>
+<div><h3>Carry a claim</h3><p>Save the two rows and the claimed number. The local verifier recreates a standard witness when possible. A hand-picked ledger and your group selections stay on this page. The verifier works on the saved input.</p>
+<p><a href="examples/desk/review.json">Claim of six</a> · <a href="examples/shared/review.json">Shared middle</a> · <a href="examples/short/review.json">One short</a></p></div>
+</div></details>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,v)=>$(id).textContent=v;
+const add=(el,tag,body)=>{let c=document.createElement(tag);c.textContent=body;el.append(c);return c};
+const sum=a=>a.reduce((x,y)=>x+y,0),press=(b,x)=>b.setAttribute("aria-pressed",String(x));
+const num=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const csv=x=>x.join(',');
+const presets={
+ desk:[[7,2,6,2,6],[1,4,6,3,4,4,1],6],shared:[[2,1,2],[0,2,1,2,0],2],
+ two:[[1,1],[0,1,1,0],0],five:[[1,1,1,1,1],[0,1,1,1,1,1,0],1],
+ fixed:[[4,0,3],[1,3,0,2,1],1],short:[[3,0,2],[0,0,2,1,2],0]
+};
+function cheapest(r){
+ let n=r.length,cost=[0,0],use=[false,false],picks=r.map(x=>x===0);
+ for(let j=2;j<=n;j++){
+  const pay=cost[j-1]+r[j-1],skip=cost[j-2]+r[j-2];
+  cost.push(Math.min(pay,skip));use.push(pay<skip);
+ }
+ let end=n;
+ while(end>=2){end-=use[end]?1:2;picks[end]=true}
+ return picks;
+}
+function solve(a,b){
+ const n=a.length,mass=sum(a),other=sum(b);
+ if(mass!==other)return {reason:'Different totals.',explain:'The reports count '+mass+' and '+other+' cases. Check which cases each report includes.'};
+ let lower=0,upper=0,current=0;
+ const base=[],room=[],stay=[];
+ for(let i=0;i<b.length;i++){
+   if(i>=2)lower+=a[i-2];
+   upper+=a[i]||0;current+=b[i];
+   if(current<lower)return {reason:'Too few below the cut.',explain:'At least '+lower+' cases must finish with '+i+' or fewer flags. The new row has '+current+'. Two new flags per case cannot bridge the gap.'};
+   if(current>upper)return {reason:'Too many below the cut.',explain:'At most '+upper+' cases could finish with '+i+' or fewer flags. The new row has '+current+'. An earlier flag would have to disappear.'};
+   if(i<n){
+    base[i]=Math.max(0,upper-current-b[i+1]);
+    stay[i]=Math.max(0,current-(upper-a[i]));
+    room[i]=a[i]-base[i]-stay[i];
+   }
+ }
+ let peak=[],prev=0,top=[];
+ for(let i=0;i<n;i++){
+   let next=room[i+1]||0;
+   prev=Math.min(room[i]-prev,next);peak.push(prev);
+   top.push(base[i]+Math.min(room[i],next));
+ }
+ const low=sum(base),high=low+sum(peak),picks=cheapest(room);
+ if(sum(room.map((x,i)=>picks[i]?x:0))!==high-low)throw Error('Ceiling mismatch');
+ return {a,b,base,stay,room,peak,top,low,high,n,mass,picks};
+}
+function ledger(r,k,edge){
+ const {a,b,n,base,stay,room,low,high,peak}=r;
+ if(k<low||k>high||!Number.isInteger(k))throw Error('Target outside range');
+ let rest=k-low;
+ const z=peak.map((x,i)=>{
+   const q=edge==null?Math.min(x,rest):edge===i?rest:0;
+   rest-=q;return q;
+ });
+ const s=stay.map((x,i)=>x+(z[i-1]||0)),t=room.map((x,i)=>x-z[i]-(z[i-1]||0)),f=base.map((x,i)=>x+z[i]);
+ if(sum(f)!==k||Math.min(...s,...t,...f)<0||a.some((x,i)=>x!==s[i]+t[i]+f[i])||
+      b.some((x,i)=>x!==(s[i]||0)+(t[i-1]||0)+(f[i-2]||0)))throw Error('Ledger mismatch');
+ return {s,t,f};
+}
+function bill(r,paid){
+ const cost=sum(r.room.map((v,i)=>paid[i]?v:0));
+ const missing=r.room.findIndex((v,i)=>i+1<r.n&&!paid[i]&&!paid[i+1]&&v&&r.room[i+1]);
+ return {cost,missing,tight:missing<0&&cost===r.high-r.low};
+}
+let report,paid=[],edge=null;
+function drawPrice(){
+ const {room,low,high}=report,el=$('price'),txt=$('bill');
+ el.replaceChildren();
+ const cost=bill(report,paid);
+ room.forEach((v,i)=>{
+   const active=paid[i]||v===0,b=add(el,'button','');
+   press(b,active);b.disabled=!v;
+   add(b,'small','Old '+i);add(b,'b',v);add(b,'span',!v?'Free':active?'Counted':'Skip');
+   b.setAttribute('aria-label','Group '+i+' with '+v+' available singles');
+   b.onclick=()=>{paid[i]=!paid[i];drawPrice();el.children[i].focus()};
+ });
+ txt.replaceChildren();
+ txt.dataset.ok=cost.missing===-1?'yes':'no';
+ if(cost.missing!==-1){
+   add(txt,'b','Cost '+cost.cost+' · missed a pair');
+   txt.append('Groups '+cost.missing+' and '+(cost.missing+1)+' can trade without touching a counted group. This selection gives no certificate.');
+ }else{
+   add(txt,'b',cost.tight?'Tight upper bound':'Valid but loose upper bound');
+   txt.append(low+' forced + '+cost.cost+' available = at most '+(low+cost.cost)+'. '+(cost.tight?'The maximum ledger reaches it.':'The actual maximum is '+high+'.'));
+ }
+ $('miss').disabled=high===low;
+}
+function select(k,which=null){
+ $('target').value=String(k);edge=which;present()
+}
+function renderTable(r,k,clamped){
+ const {a,base,top,n,low,high}=r;
+ const {s,t,f}=ledger(r,k,edge);
+ write('demo',k+' double flag'+(k===1?'':'s')+(clamped?' · closest possible':''));
+ write('exhibit','Read across a row to see what the two new reviewers added. A single flag could belong to either reviewer.');
+ const el=$('ledger'),body=el.tBodies[0];body.replaceChildren();el.tFoot.replaceChildren();
+ a.forEach((v,i)=>{
+  const tr=add(body,'tr','');add(tr,'th',i).scope='row';
+  [v,s[i],t[i],f[i]].forEach(x=>add(tr,'td',x));
+ });
+ const foot=add(el.tFoot,'tr','');add(foot,'th','All');
+ [r.mass,sum(s),sum(t),sum(f)].forEach(x=>add(foot,'td',x));
+ const swap=$('case').value==='shared';
+ $('alt').hidden=!swap;
+ for(let [id,i] of [['left',0],['right',1]]){
+  press($(id),swap&&k===1&&f[i]===1);
+  $(id).onclick=()=>select(1,i);
+ }
+ write('changed',swap?'Try moving the double flag from one group to the other. Both reports stay fixed.':
+     low===high?'Only one count ledger fits these reports. The reviewers’ identities are outside this table.':
+     'The old and new counts have been reconstructed from this table. It shows one possibility.');
+ const buttons=$('bands');buttons.replaceChildren();
+ for(let i=0;i<n;i++){
+   const b=add(buttons,'button','Group '+i+' · '+(top[i]===base[i]?base[i]:base[i]+'–'+top[i]));
+   press(b,edge===i);b.onclick=()=>{select(low+top[i]-base[i],i);buttons.children[i].focus()};
+ }
+ write('basis','For a minimum in group i, count the old cases through i and subtract all new cases through i + 1. If positive, that many cases in group i must have moved up by two.');
+ const excess=sum(top)-high;
+ write('warning','Adding the separate maxima gives '+sum(top)+'. The joint maximum is '+high+'. '+(excess?'That would overstate the overlap by '+excess+'.':'Here the group maxima can all occur together.'));
+}
+function present(){
+ const v=$('target').value,k=Number(v),valid=/^(0|[1-9][0-9]{0,2})$/.test(v)&&k<=256;
+ const ok=report&&!report.reason,ready=valid&&!!ok;
+ $('download').disabled=!valid||!report;
+ $('print').disabled=!valid||!report;
+ for(const id of ['tradeBlock','room','cost','choose'])$(id).hidden=!ready;
+ $('dial').disabled=!ok;$('dial').max=ok?Math.min(256,report.mass+1):256;
+ $('dial').value=valid?v:0;
+ const show=(title,label,note,kind,foot)=>{
+  write('caption',title);write('verdict',label);write('why',note);$('result').className=kind;write('foot',foot);
+ };
+ if(!report||!valid){
+   show('Input needed','Check the numbers.',!report?'Use comma-separated whole numbers, matching the bin counts described above.':'Choose a whole target between 0 and 256.','warn','The empty bins matter. Include them as zeroes.');return;
+ }
+ if(!ok){
+   show('No compatible ledger',report.reason,report.explain,'warn','Check the original reports before judging a claim about overlap.');return;
+ }
+ const r=report,{a,low,high,top,mass}=r;
+ const inside=k>=low&&k<=high,actual=Math.min(Math.max(k,low),high);
+ write('window',(low===high?'Only '+low:low+' to '+high)+' double flag'+(high===1?'':'s'));
+ write('free',low===high?'One ledger':(high-low+1)+' possible totals');
+ let track=$('track');track.replaceChildren();track.classList.toggle('solid',mass>=28);
+ for(let i=0;i<Math.max(mass,1);i++){
+   add(track,'i','').className=i<low?'force':i<actual?'open':i<high?'space':i<k?'over':'';
+ }
+ write('floor','Forced · '+low);write('ceiling','At most · '+high);
+ if(inside){
+   show('Possible under both reports',mass?k+' is possible.':'No cases to compare.',low===high?'The reports force exactly this total and every entry in the count ledger.':'The table below shows one way to get this answer. Every whole number from '+low+' through '+high+' fits.','','A compatible count is not evidence that this is how the reviewers actually voted.');
+ }else{
+   const message=k<low?'At least '+low+' cases need two new flags.':
+     k===sum(top)&&sum(top)>high?'This adds the individual maxima. They compete for the same cases. At most '+high+' can receive both flags.':
+     'The two reviewers could both flag at most '+high+' cases.';
+   show('Reports fit · claim excluded',k+' cannot fit.',message,'warn','The ledger below shows the nearest possible count, '+actual+'.');
+ }
+ $('above').disabled=high>=256;
+ renderTable(r,actual,!inside);drawPrice();
+}
+function row(id){
+ let xs=$(id).value.split(',').map(x=>x.trim());
+ if(!xs.length||xs.some(x=>!/^(0|[1-9][0-9]{0,2})$/.test(x))||sum(xs.map(Number))>256)return null;
+ return xs.map(Number)
+}
+function read(){
+ const a=row('a'),b=row('b'),area=$('hist');
+ edge=null;area.replaceChildren();
+ if(!a||!b||b.length!==a.length+2||a.length>9){
+  report=null;write('mass','');write('scope','Enter both rows to compare the reports.');present();return
+ }
+ report=solve(a,b);paid=report.picks?[...report.picks]:[];
+ write('mass',sum(a)===sum(b)?sum(a)+(sum(a)===1?' case':' cases'):'Check totals');
+ const table=add(area,'table','');
+ table.classList.toggle('long',b.length>7);table.classList.toggle('tight',b.length>=8);
+ table.classList.toggle('dense',Math.max(...a,...b)>=100);
+ const head=add(table,'thead',''),h=add(head,'tr','');
+ add(h,'th','Flags');b.forEach((_,i)=>add(h,'th',i).scope='col');
+ const body=add(table,'tbody','');
+ for(let [name,xs] of [['Old',a],['New',b]]){
+  const t=add(body,'tr','');add(t,'th',name).scope='row';
+  b.forEach((_,i)=>{if(i>=xs.length)add(t,'td','–').className='skip';else add(t,'td',xs[i])});
+ }
+ write('scope','A column counts cases with exactly that many flags. A case can stay put or move one or two columns to the right.');
+ present()
+}
+function pick(name){
+ $('case').value=name;$('entry').hidden=name!=='own';
+ $('trap').hidden=name==='own';
+ if(presets[name]){
+  const [a,b,k]=presets[name];$('a').value=csv(a);$('b').value=csv(b);$('target').value=k
+ }
+ write('trap',name==='desk'?'Try the shared middle':'Back to 23 cases');
+ read()
+}
+$('case').onchange=e=>pick(e.target.value);
+$('trap').onclick=()=>pick($('case').value==='desk'?'shared':'desk');
+$('target').oninput=()=>{edge=null;present()};
+$('dial').oninput=e=>select(Number(e.target.value));
+$('min').onclick=()=>select(report.low);
+$('max').onclick=()=>select(report.high);
+$('above').onclick=()=>select(report.high+1);
+$('best').onclick=()=>{paid=[...report.picks];drawPrice()};
+$('all').onclick=()=>{paid=report.room.map(()=>true);drawPrice()};
+$('miss').onclick=()=>{paid=report.room.map(v=>!v);if(report.room.length>=3&&report.room[0]===report.high-report.low&&report.room[1]&&report.room[2])paid[0]=true;drawPrice()};
+$('a').oninput=$('b').oninput=read;
+$('print').onclick=()=>window.print();
+$('download').onclick=()=>{
+ const text='old,'+csv(row('a'))+'\nnew,'+csv(row('b'))+'\ntarget,'+$('target').value+'\n';
+ const link=document.createElement('a');link.download='review.csv';link.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+pick('desk');
+</script></body></html>

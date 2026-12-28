@@ -1,0 +1,163 @@
+[Lean]
+import MustAsk
+
+/-! The price of giving the two Yes regions one and the same private
+path. Only the final level is read. Each test leaves it unchanged. -/
+noncomputable section
+namespace SharedYes
+open ExamplePrice ProbeTree Set
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 4096
+
+inductive Site where
+  | A | B | C | D | E
+open Site
+abbrev Tree := ProbeTree.Tree
+abbrev Samples := Site → Set ℝ
+abbrev Money := Site → ℝ
+def noise4 : ℝ := 4*ExamplePrice.noise
+def cut (i j : ℝ) := noise4/(j-i)^2
+def price (i j k l : ℝ) := cut i j + cut k l
+def close (x y : ℝ) := |y-x| ≤ 0.00005
+def narrow (i j k l : ℝ) := i < j ∧ j ≤ k ∧ k < l ∧ j-i ≤ 0.000379122 ∧ l-k ≤ 0.003681
+def box : Site → ℝ → Prop
+  | A,x => x ≤ 0.330
+  | B,x => 0.4174002 ≤ x ∧ x ≤ 0.4174343
+  | C,x => 0.4178132 ≤ x ∧ x ≤ 0.4178473
+  | D,x => 1.0236656 ≤ x ∧ x ≤ 1.0236843
+  | E,x => 1.02736403 ≤ x
+def boxed (s : Samples) := (∀ a, (s a).Nonempty) ∧ ∀ a x, x∈s a → box a x
+def anchored (s : Samples) :=
+  ∃ i ∈ s B, ∃ j ∈ s C, ∃ k ∈ s D, ∃ l ∈ s E, narrow i j k l
+def edges (s : Samples) (b c d e : ℝ) :=
+  IsLUB (s B) b ∧ IsGLB (s C) c ∧ IsLUB (s D) d ∧ IsGLB (s E) e
+def hasEdges (s : Samples) := ∃ b c d e, edges s b c d e
+def normal (money : Money) :=
+  0.62534 < money C ∧ money C < 0.62535 ∧ ∀ a, money C ≤ money a
+def answer : Site → Bool
+  | C | D => true
+  | _ => false
+def funded (s : Samples) (money : Money) (extra : ℝ) (t : Tree Bool) :=
+  ∀ a x, x ∈ s a → ok t x ∧ eval t x = answer a ∧ fees t x ≤ money a + extra
+def can (s : Samples) (money : Money) (extra : ℝ) :=
+  ∃ t, funded s money extra t ∧ ∃ x∈s C, ∃ y∈s D, trail t x = trail t y
+def together (s : Samples) (money : Money) (extra : ℝ) :=
+  ∃ t, funded s money extra t ∧ ∀ x∈s C, ∀ y∈s D, trail t x = trail t y
+def available (s : Samples) (money : Money) := ∃ t, funded s money 0 t
+def allSamples (p : Samples → Prop) := ∀ s, boxed s → p s
+def allMoney (p : Money → Prop) := ∀ m, normal m → p m
+def atEdges (s : Samples) (p : ℝ → ℝ → ℝ → ℝ → Prop) := ∀ b c d e, edges s b c d e → p b c d e
+def allR (p : ℝ → Prop) := ∀ x, p x
+def allReaders (p : (α : Type) → Tree α → Prop) := ∀ α t, p α t
+def allFour (p : ℝ → ℝ → ℝ → ℝ → Prop) := ∀ i j k l, p i j k l
+def separates {α : Type} (t : Tree α) (i j k l : ℝ) :=
+  ok t i ∧ ok t j ∧ ok t k ∧ ok t l ∧ eval t i ≠ eval t j ∧ eval t k ≠ eval t l
+def shared {α : Type} (t : Tree α) (x y : ℝ) := trail t x = trail t y
+def ordered (i j k l : ℝ) := i<j ∧ j≤k ∧ k<l
+def cheap {α : Type} (t : Tree α) (x : ℝ) := fees t x < 0.62535
+def covers (m : Money) (a z : ℝ) := z ≤ m C + a
+def gives {α : Type} (t : Tree α) (x z : ℝ) := z ≤ fees t x
+def safeAt {α : Type} (t : Tree α) (x : ℝ) := ok t x
+def given (p q : Prop) := p → q
+def both (p q : Prop) := p ∧ q
+def deny (p : Prop) := ¬p
+def iffP (p q : Prop) := p ↔ q
+def below : ℝ := 0.00508355
+def above : ℝ := 0.00583
+def barrier : ℝ := 0.63043355
+def calibrated := ∃ s m, boxed s ∧ anchored s ∧ normal m
+def fixedTree (p q : Test) : Tree Bool :=
+  .ask p (.ask q (.leaf false) (.leaf false)) (.ask q (.leaf true) (.leaf false))
+def report : Site → List Bool
+  | A | B => [false,false]
+  | C | D => [true,false]
+  | E => [true,true]
+def flat (s : Samples) (m : Money) (a : ℝ) :=
+  ∃ p q, funded s m a (fixedTree p q) ∧
+    ∀ i x, x ∈ s i → trail (fixedTree p q) x = report i ∧ fees (fixedTree p q) x = p.fee + q.fee
+[Rocq]
+From Stdlib Require Import Reals Psatz List Bool.
+Import ListNotations.
+Open Scope R_scope.
+
+Inductive Site := A | B | C | D | E.
+Definition Samples := Site -> R -> Prop.
+Definition Money := Site -> R.
+Definition noise4 : R := 8966328349146363/100000000000000000000000.
+Definition cut (i j : R) := noise4/(j-i)^2.
+Definition price (i j k l : R) := cut i j + cut k l.
+Definition close (x y : R) := Rabs (y-x) <= 5/100000.
+Definition narrow (i j k l : R) :=
+  i<j /\ j<=k /\ k<l /\ j-i<=379122/1000000000 /\ l-k<=3681/1000000.
+Definition box (a : Site) (x : R) :=
+  match a with
+  | A => x<=330/1000
+  | B => 4174002/10000000<=x /\ x<=4174343/10000000
+  | C => 4178132/10000000<=x /\ x<=4178473/10000000
+  | D => 10236656/10000000<=x /\ x<=10236843/10000000
+  | E => 102736403/100000000<=x
+  end.
+Definition boxed (s : Samples) :=
+  (forall a, exists x, s a x) /\ forall a x, s a x -> box a x.
+Definition anchored (s : Samples) :=
+  exists i j k l, s B i /\ s C j /\ s D k /\ s E l /\ narrow i j k l.
+Definition glb (P : R -> Prop) (x : R) :=
+  (forall u, P u -> x<=u) /\ (forall a, (forall u, P u -> a<=u) -> a<=x).
+Definition edges (s : Samples) (b c d e : R) :=
+  is_lub (s B) b /\ glb (s C) c /\ is_lub (s D) d /\ glb (s E) e.
+Definition hasEdges (s : Samples) := exists b c d e, edges s b c d e.
+Definition normal (m : Money) :=
+  62534/100000 < m C /\ m C < 62535/100000 /\ forall a, m C<=m a.
+Definition answer (a : Site) := match a with C | D => true | _ => false end.
+
+Record Test := build {mark:R; fee:R; paid:0<=fee}.
+Definition bit p x := if Rlt_dec (mark p) x then true else false.
+Definition clear p x := noise4/4 <= fee p * (x-mark p)^2.
+Inductive Tree (T : Type) := leaf (v:T) | ask (p:Test) (lo hi:Tree T).
+Arguments leaf {T} _.
+Arguments ask {T} _ _ _.
+Fixpoint eval {T} (t : Tree T) (x:R) :=
+  match t with leaf a=>a | ask p l r=>if bit p x then eval r x else eval l x end.
+Fixpoint fees {T} (t : Tree T) (x:R) :=
+  match t with leaf _=>0 | ask p l r=>fee p+(if bit p x then fees r x else fees l x) end.
+Fixpoint ok {T} (t : Tree T) (x:R) :=
+  match t with leaf _=>True | ask p l r=>clear p x /\ (if bit p x then ok r x else ok l x) end.
+Fixpoint trail {T} (t : Tree T) (x:R) :=
+  match t with leaf _=>[] | ask p l r=>bit p x::(if bit p x then trail r x else trail l x) end.
+Definition funded (s : Samples) (m : Money) (a : R) (t : Tree bool) :=
+  forall g x, s g x -> ok t x /\ eval t x=answer g /\ fees t x<=m g+a.
+Definition can (s : Samples) (m : Money) (a : R) :=
+  exists t, funded s m a t /\ exists x y, s C x /\ s D y /\ trail t x=trail t y.
+Definition together (s : Samples) (m : Money) (a : R) :=
+  exists t, funded s m a t /\ forall x, s C x -> forall y, s D y -> trail t x=trail t y.
+Definition available (s : Samples) (m : Money) := exists t, funded s m 0 t.
+Definition allSamples (p : Samples -> Prop) := forall s, boxed s -> p s.
+Definition allMoney (p : Money -> Prop) := forall m, normal m -> p m.
+Definition atEdges (s : Samples) (p : R -> R -> R -> R -> Prop) :=
+  forall b c d e, edges s b c d e -> p b c d e.
+Definition allR (p : R -> Prop) := forall x, p x.
+Definition allReaders (p : forall T : Type, Tree T -> Prop) := forall T t, p T t.
+Definition allFour (p : R -> R -> R -> R -> Prop) := forall i j k l, p i j k l.
+Definition separates {T} (t : Tree T) (i j k l : R) :=
+  ok t i /\ ok t j /\ ok t k /\ ok t l /\ eval t i<>eval t j /\ eval t k<>eval t l.
+Definition shared {T} (t : Tree T) (x y : R) := trail t x=trail t y.
+Definition ordered (i j k l : R) := i<j /\ j<=k /\ k<l.
+Definition cheap {T} (t : Tree T) (x : R) := fees t x<62535/100000.
+Definition covers (m : Money) (a z : R) := z<=m C+a.
+Definition gives {T} (t : Tree T) (x z : R) := z<=fees t x.
+Definition safeAt {T} (t : Tree T) (x : R) := ok t x.
+Definition given (p q : Prop) := p -> q.
+Definition both (p q : Prop) := p /\ q.
+Definition deny (p : Prop) := ~p.
+Definition iffP (p q : Prop) := p <-> q.
+Definition below : R := 508355/100000000.
+Definition above : R := 583/100000.
+Definition barrier : R := 63043355/100000000.
+Definition calibrated := exists s m, boxed s /\ anchored s /\ normal m.
+Definition fixedTree p q :=
+  ask p (ask q (leaf false) (leaf false)) (ask q (leaf true) (leaf false)).
+Definition report (i : Site) :=
+  match i with A | B => [false;false] | C | D => [true;false] | E => [true;true] end.
+Definition flat (s : Samples) (m : Money) (a : R) :=
+  exists p q, funded s m a (fixedTree p q) /\
+    forall i x, s i x -> trail (fixedTree p q) x = report i /\ fees (fixedTree p q) x = fee p+fee q.

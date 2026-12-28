@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The gentlest turn · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+
+
+
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:820px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(322px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+.paper{position:relative;aspect-ratio:1.45;min-width:0;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse,#294844 0%,#0b2229 95%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{line-height:1.2;font-weight:600}.switch{display:flex;gap:5px;flex-wrap:wrap}.switch button{flex:1;min-width:0}.board button{background:#193942;border-color:#3d5f64;color:#edf3f2}.board button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}.board button:hover{border-color:var(--gold)}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#e2ede4}.legend b{border-radius:50%;border:2px solid var(--ice);width:11px;height:11px}.legend .cross{background:var(--gold);border-color:var(--gold)}.legend .straight{width:20px;height:2px;border:none;background:#f6fff3;border-radius:0}
+.panel{gap:14px;justify-content:flex-start}.panel h2{font-size:28px;margin-top:4px}.muted{font-size:14px;color:#47606b}.compare{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}.figure strong{font:400 37px/1 var(--serif);display:block;color:#225240}.figure small{font-size:10px;letter-spacing:.065em}
+.imp{text-align:left;border-left:3px solid #c0842a;padding-left:12px}.imp p{margin-top:5px;font-size:15px}
+.range{display:flex;flex-direction:column;gap:4px}input[type=range]{width:100%;cursor:pointer;margin:4px 0;accent-color:var(--pine);min-height:21px}
+label,output{font-size:14px;font-weight:600}output{font-variant-numeric:tabular-nums;color:#225743}.tape{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.tape button{font-size:13px;padding:9px;flex:1}
+button:disabled{opacity:.5;cursor:default}
+.sub{border:1px solid var(--line);background:#fffdf8;margin:15px 0;padding:20px 24px;border-radius:14px}.sub h2{font-size:26px}.sub p{margin-top:9px;max-width:900px}.tip{font-size:14px;color:#4c5c61}.reset{min-width:126px}
+details summary{font-size:16px;color:var(--pine);padding:9px 0}details+details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}code{font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.read{display:flex;flex-direction:column;gap:14px}footer{font-size:14px;margin:18px auto 30px}.links{display:flex;flex-wrap:wrap;gap:14px}hr{width:100%;border:none;border-top:1px solid var(--line);margin:0}
+[hidden]{display:none!important}.print{display:none}.mode{color:#a54e29}.rule{border-top:1px solid #33525c;padding-top:11px;color:#cadace;font-size:14px}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.board,.panel{padding:16px}.switch button{padding:8px;font-size:13px}.paper{aspect-ratio:1.18}.legend span{font-size:12px}.head p{font-size:16px}}
+@media(max-width:795px){.grid{display:block}.board{gap:12px}.panel{padding:18px}.paper{aspect-ratio:1.47}.mast small{display:none}.mast{min-height:51px}.head{padding:15px 0}.head h1{font-size:44px}.head p{font-size:15px}.range{gap:1px}.sub{padding:16px}}
+@media(max-width:460px){.board,.panel{padding:13px}.paper{aspect-ratio:1.27}.legend{gap:8px}.legend span{font-size:11px}.figure small{font-size:10px}.figure strong{font-size:34px}.switch button{padding:7px 6px}.head h1{font-size:39px}.panel h2{font-size:25px}.sub h2{font-size:24px}.tape button{padding:7px 5px}.rule{font-size:13px}.row{gap:7px}}
+@page{size:letter;margin:10mm}
+@media print{*{print-color-adjust:exact}body{zoom:.78;background:white}main,footer,.mast{width:99%}.grid{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);display:grid}.head h1{font-size:42px}.head{padding:14px 0}.mast{min-height:44px;padding:5px 10px}.screen,footer{display:none!important}.print{display:block}.sub{padding:16px;margin-top:14px}.board,.panel{padding:16px;gap:12px}.paper{aspect-ratio:1.16}.switch button{font-size:13px}.panel h2{font-size:24px}.legend span{font-size:12px}.sub p{font-size:15px}}
+
+.board{justify-content:flex-start}.board .switch button{flex:auto}.paper{aspect-ratio:1.35}.legend .hinge{background:#fff4cc;border:none;transform:rotate(45deg);border-radius:0}
+#scene{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.panel h2{line-height:1.1}
+#scene button{flex:1 1 100px}.board p{font-size:14px}.linehelp{color:#f7da9b}.numbers .muted{color:#c2d9d6}.range select{width:100%}
+#detail{min-height:43px}.ranges{display:grid;gap:14px}.sub{padding-top:16px;padding-bottom:16px}.sub h2{font-size:26px}.list{display:flex;gap:8px;flex-wrap:wrap}.panel .primary{background:#245e4c;color:#fff;border-color:#245e4c}
+#steps .range{flex:1 1 140px}canvas{touch-action:pan-y}canvas.live{touch-action:none;cursor:crosshair}.legend #inner{border-color:#f7a49a;background:#ef735a}
+@media(max-width:970px){.paper{aspect-ratio:1.04}}
+@media(max-width:795px){.paper{aspect-ratio:1.30}#scene button{flex-basis:40%}}
+@media print{.paper{aspect-ratio:1.16}#scene,footer{display:none!important}.board{justify-content:space-between}.figure strong{font-size:34px}.rule{font-size:14px}.panel{gap:11px}.head p{font-size:16px}}
+
+#scene{margin-top:3px}.panel{justify-content:flex-start;gap:15px}.board{justify-content:space-between}.paper{aspect-ratio:1.27}.readout{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:10px}
+.metric{padding:14px;background:#f6efdc;border-radius:9px}.metric strong{font:normal clamp(30px,3.45vw,47px)/1.18 var(--serif);color:var(--pine);display:block;letter-spacing:-.04em}.metric.open strong{font-size:clamp(26px,2.65vw,37px)}
+.metric.open{background:#e5f0eb}.readout small{font-size:10px;letter-spacing:.06em}#micro{display:grid;grid-template-columns:108px 1fr;gap:15px;align-items:center}#micro canvas{width:108px;height:108px;position:static;background:#e9e6db;border-radius:9px}#micro p{font-size:14px;line-height:1.4;margin-top:4px}
+#chips{display:flex;gap:4px}#chips button{padding:7px 0;flex:1;min-width:0;position:relative;border-radius:5px}#chips [aria-pressed=true]{background:#245e4c;border-color:#245e4c}#chips button.bad{color:#9d2914;background:#ffe6db}#chips button.bad[aria-pressed=true]{background:#9d2914;color:#fff;border-color:#9d2914}
+.half{display:flex;gap:8px}.half button{flex:1} .caption{color:#ccdbd7;font-size:14px}.board .switch button{min-height:39px}.board .legend .straight{background:#fbdf9a}.board .legend .aqua{background:#7bdad8}.board .legend .turn{background:#e19bce}.board .legend b{border:none}
+#info{font-size:15px}#lens{color:#f4d496}#moving{font-size:14px}#scene button{padding:10px 18px}
+@media(max-width:1090px){.grid{grid-template-columns:1.3fr 1fr}.metric{padding:10px}#scene button{padding:9px 10px}.board,.panel{padding:17px}}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr)}.board,.panel{padding:13px}.paper{aspect-ratio:1}.board{justify-content:flex-start}.readout{gap:5px}.metric{padding:8px}#micro{gap:10px;grid-template-columns:96px 1fr}#micro canvas{width:96px;height:96px}.metric strong{font-size:31px}.metric.open strong{font-size:27px}}
+@media(max-width:795px){.grid{display:block}.paper{aspect-ratio:1.34}.board,.panel{padding:15px}#scene button{flex:1 1 24%}.readout{grid-template-columns:1fr 1fr}}
+@media(max-width:415px){#scene button{font-size:12px;padding:8px 5px}.board,.panel{padding:11px}.metric strong{font-size:27px}.metric.open strong{font-size:24px}.metric small{font-size:9px}#micro p{font-size:13px}.legend span{font-size:11px}}
+@media print{.grid{display:grid;grid-template-columns:1.35fr 1fr}.board{justify-content:center;padding:15px}.paper{aspect-ratio:1.22}.metric strong{font-size:31px}.metric.open strong{font-size:28px}.sub p{line-height:1.36}.sub{margin:11px 0}.panel{gap:12px}#scene{display:none}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+
+
+
+
+
+<section class="head"><div><small>Basket 71 &nbsp; / &nbsp; Sunflower geometry</small>
+<h1>The gentlest <i>turn</i></h1>
+<p>Enter along the gold arm and leave along the blue one. Going straight would cost 0°. How little can the path turn while it still reaches seven gaps?</p></div>
+</section>
+<nav id="scene" aria-label="Select a seam"><button id="best" aria-pressed="true">Any seven</button><button id="same" aria-pressed="false">Original seven</button><button id="old" aria-pressed="false">Previous example</button></nav>
+<div class="grid">
+<section class="board">
+<div class="row"><div class="switch"><button id="flower" aria-pressed="true">Flower</button><button id="spots" aria-pressed="false">Gaps only</button></div><small>70% overlap · 32°</small></div>
+<div class="paper"><canvas role="img" aria-label="An angled path through seven selected sunflower gaps"></canvas></div>
+<div class="row legend"><span><b class="straight"></b>Approach</span><span><b class="straight aqua"></b>Departure</span><span><b class="straight turn"></b>Travel turn</span></div>
+<div class="rule"><b id="lens"></b> <span id="place"></span></div>
+</section>
+<section class="panel">
+<div class="row"><small id="mode">Minimum turn</small><small id="score" class="mode">7 of 7</small></div>
+<div class="readout"><div class="metric"><small>Travel turn</small><strong id="turn"></strong></div><div class="metric open"><small>V opening</small><strong id="opening"></strong></div></div>
+<p id="info" aria-live="polite"></p>
+<div class="screen read">
+<div class="range"><label class="row" for="less">Reduce the turn <output id="delta"></output></label>
+<input type="range" id="less" min="0" max="500" step="1" value="0"></div>
+<div class="half"><button id="nudge">Try 0.01° less</button><button id="restore">Restore fit</button></div>
+<div id="moving" class="muted">The slider holds the first arm and the corner fixed. The proof allows both to move.</div>
+<hr></div>
+<div class="row"><small>Inspect a rounding square</small><span id="rowNum" class="muted"></span></div>
+<div id="chips" role="group" aria-label="Gap to magnify"></div>
+<div id="micro"><canvas id="zoom" role="img" aria-label="Selected cell with true square boundary and seam at an enlarged scale"></canvas><div><small id="contact"></small><p id="explain"></p></div></div>
+</section>
+</div>
+<section class="sub screen"><div class="row"><h2>Why the big difference?</h2><button id="compare">Switch the three</button></div>
+<p>The four gaps on the first arm are forced. Keeping the previous three on the second arm buys only a tiny improvement. Replacing them opens up a much gentler path. All 62 measurements stayed fixed.</p>
+<p class="tip">Both optimized turns have proofs in Lean and Rocq. The further result that keeping the corner inside the lens forces the original group uses a written geometric reduction and two exact programs.</p></section>
+<section class="sub screen"><details><summary>What did the checkers rule out?</summary>
+<p>The first arm has to reach the only quartet from One bend. A second arm with a more favorable direction would have to touch three other squares while keeping the quartet on one side. Eight exact interval checks rule that out. The proof tests an entire range of directions at a time.</p>
+<p>The angle reports use exact ratios of cross products to dot products. The decimal display is rounded. The closest corners count as hits because the rounding squares are closed. Grids with other settings are a new problem.</p></details>
+<details><summary>What is moving?</summary><p>The main disk and all 62 null spots come from the 70% and 32° toy. The dotted outline shows the overlap lens. The large markers show position only. Each true square has side 0.001 radius. The small window magnifies it. The slider lengthens the outgoing ray beyond the last target for the test, so the end of an arm cannot artificially cause a miss.</p>
+<p>At zero slider offset all contacts are checked exactly using integer arithmetic and rational endpoints. Moved positions and the angle arcs are numerical illustrations. This is a statement about a geometric toy. No actual plant was measured.</p></details></section>
+<section class="sub print"><h2>What the angle measures</h2><p>The travel turn is 180° minus the opening between the two arms. The same four gaps are forced on the first arm in every seven-hit solution. With an unrestricted corner, the smallest turn is approximately 118.874283°. With the original seven retained, it is approximately 153.194286°.</p>
+<p>Both optima count touches on the edges of closed rounding squares. Lean and Rocq check the bounds and exact rational contacts. The overlap-only reduction is a separate geometry and computation result. The coordinates are simulated.</p></section>
+</main>
+<footer><span>PEACHES &nbsp; / &nbsp; The gentlest turn</span><div class="links"><a href="ARGUMENT.md">Argument</a><a href="lean/GentleTurn.lean">Lean</a><a href="rocq/GentleTurn.v">Rocq</a><a href="examples/corners.json">Coordinates</a><a href="MAP.md">Replay</a><a href="example.pdf">Print</a></div></footer><script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+
+const trials={"best":{"D":97090,"hinge":[81947685,-8409999],"end":[[-49467355,22185065],[23253055,-73642765]],"hits":[[[11,-49467355,22185065],[2,-24178395,16297479],[22,12670245,7718655],[57,60483365,-3412837]],[[56,23253055,-73642765],[54,35255525,-60303311],[61,61603605,-31020255]]]},"same":{"D":52360,"hinge":[34567933,-2251022],"end":[[-26706191,11926954],[5161106,22279296]],"hits":[[[11,-26706191,11926954],[2,-13063820,8770300],[22,6849310,4162680],[57,32646460,-1806420]],[[30,5161106,22279296],[39,19347020,10445820],[50,29766660,1754060]]]},"old":{"D":13450,"hinge":[8882240,-580059],"end":[[-6860495,3065627],[1324875,5723105]],"hits":[[[11,-6860495,3065627],[2,-3354805,2253783],[22,1756195,1070183],[57,8385105,-464933]],[[50,7646375,450705],[39,4969725,2683145],[30,1324875,5723105]]]}};
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]],at=(p,t,v)=>[p[0]+t*v[0],p[1]+t*v[1]];
+let name='best',full=true,selected=4,frame=0;
+function check(p,X,Y,D){
+ const [x,y]=p.map(t=>BigInt(t)*BigInt(D)),[a,b]=X.map(BigInt),[u,v]=Y.map(BigInt),d=BigInt(D);
+ const abs=v=>v<0n?-v:v;
+ if((2n*(x-a)>d&&2n*(x-u)>d)||(2n*(y-b)>d&&2n*(y-v)>d)||
+  (2n*(a-x)>d&&2n*(u-x)>d)||(2n*(b-y)>d&&2n*(v-y)>d))return false;
+ return 2n*abs((u-a)*(y-b)-(v-b)*(x-a))<=d*(abs(u-a)+abs(v-b));
+}
+function inside(p,c,end){
+ let lo=0,hi=1;
+ for(let i=0;i<2;i++){
+   const delta=end[i]-c[i],x=p[i]-c[i];
+   if(delta===0){if(Math.abs(x)>.5)return false;continue}
+   const a=(x-.5)/delta,b=(x+.5)/delta;
+   lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+ }
+ return hi>=lo-1e-13;
+}
+function sample(key,delta){
+ const t=trials[key],c=t.hinge.map(u=>u/t.D),[a,b]=t.end.map(p=>p.map(x=>x/t.D));
+ const v=sub(c,a),w=sub(b,c),v0=Math.atan2(v[1],v[0]);
+ const base=Math.atan2(v[0]*w[1]-v[1]*w[0],v[0]*w[0]+v[1]*w[1]);
+ const dir=base-Math.sign(base)*delta*pi/180,angle=v0+dir;
+ const B=delta?at(c,3000,[Math.cos(angle),Math.sin(angle)]):b;
+ const rows=t.hits.flat().map(([i,X,Y],j)=>{
+   const p=gaps[i],q=j<4?a:B;
+   const dS=delta&&j>3;
+   const reaches=dS?inside(p,c,q):check(p,t.hinge,t.end[j<4?0:1],t.D);
+   const txy=[X/t.D,Y/t.D],sharp=(2*Math.abs(X-t.D*p[0])===t.D&&2*Math.abs(Y-t.D*p[1])===t.D);
+   return {i,p,q,reaches,txy,sharp};
+ });
+ return {t,c,a,b,v0,dir,rows,delta,absolute:Math.abs(dir)*180/pi,B};
+}
+function stroke(cv,a,b,col,wd){
+ cv.strokeStyle=col;cv.lineWidth=wd;cv.beginPath();cv.moveTo(...a);cv.lineTo(...b);cv.stroke();
+}
+function diskPath(m){
+ const {c,a,v0,dir,rows,B,delta,b}=m;
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.max(2,window.devicePixelRatio||1);
+ if(!W||!H)return;
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.fillStyle='#102832';ctx.fillRect(0,0,W,H);
+ const s=full?Math.min(W/3.33,H/2.74):Math.min(W/2.56,H/2.05);
+ const pt=([x,y])=>[W/2+x*s/1000,H/2+y*s/1000];
+ if(full){
+   ctx.save();ctx.translate(W/2,H/2);ctx.scale(s,s);petals(.3);disk(.3);
+   for(const [k,grid] of [field.left,field.right].entries())for(const f of grid)if(!field.removed[k].has(f[3]))floret(f,k);
+   outline(.3);ctx.fillStyle='rgba(5,21,28,.53)';ctx.fill();ctx.restore();
+ }else{
+   for(let x=10;x<W;x+=18)for(let y=10;y<H;y+=18)dot(x,y,.88,'#38535d');
+   for(const p of gaps)dot(...pt(p),2,'#60818b');
+ }
+ ctx.save();ctx.translate(W/2,H/2);ctx.setLineDash([3,4]);ctx.lineWidth=1.4;ctx.strokeStyle='#99b6b4';
+ const alpha=Math.acos(.3);
+ for(const side of [-1,1]){
+   const t=side===-1?0:pi;ctx.beginPath();ctx.arc(.3*side*s,0,s,t-alpha,t+alpha);ctx.stroke();
+ }
+ ctx.restore();
+ const C=pt(c),A=pt(a),B0=pt(delta?at(c,Math.hypot(...sub(b,c))+100,[Math.cos(v0+dir),Math.sin(v0+dir)]):B);
+ const radius=Math.max(22,Math.min(56,s*.28));
+ const straight=at(C,1.5*radius,[Math.cos(v0),Math.sin(v0)]);
+ ctx.setLineDash([4,4]);stroke(ctx,C,straight,'#fff0da',1.7);ctx.setLineDash([]);
+ ctx.beginPath();ctx.moveTo(...C);ctx.arc(...C,radius,v0,v0+dir,dir<0);ctx.closePath();ctx.fillStyle='rgba(228,134,212,.26)';ctx.fill();
+ ctx.strokeStyle='#ffaddc';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(...C,radius,v0,v0+dir,dir<0);ctx.stroke();
+ for(const [p,q,k] of [[A,C,'#ffdc81'],[C,B0,'#6ce4ff']]){
+    stroke(ctx,p,q,'#0a1823',6.2);stroke(ctx,p,q,k,3);
+    const angle=Math.atan2(q[1]-p[1],q[0]-p[0]);
+    const v=at(p,.59,sub(q,p));ctx.save();ctx.translate(...v);ctx.rotate(angle);
+    ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fillStyle=k;ctx.fill();ctx.restore();
+ }
+ for(const [j,r] of rows.entries()){
+   const [x,y]=pt(r.p);
+   const mark=S=>dot(x,y,S,'#0b2130');
+   let size=Math.max(3.7,Math.min(7,.033*s));
+   if(name!=='best'&&j===3)size=Math.min(size,s*.027);
+   mark(size+1.7);dot(x,y,size,r.reaches?(j<4?'#ffdc81':'#6ce4ff'):'#ff7352');
+   if(!r.reaches)mark(size*.6);
+   if(j===selected){ctx.lineWidth=1.75;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x,y,size+4,0,tau);ctx.stroke()}
+ }
+ ctx.save();ctx.translate(...C);ctx.rotate(pi/4);ctx.fillStyle='#ffd1ef';ctx.strokeStyle='#381a37';ctx.lineWidth=1.4;
+ const rad=name==='best'?5:3.5;ctx.fillRect(-rad,-rad,rad*2,rad*2);ctx.strokeRect(-rad,-rad,rad*2,rad*2);ctx.restore();
+}
+function magnify(m){
+ const r=m.rows[selected],el=$('zoom'),z=el.getContext('2d');
+ el.width=324;el.height=324;z.setTransform(3,0,0,3,0,0);
+ z.fillStyle='#142c38';z.fillRect(0,0,108,108);z.fillStyle='#24434e';z.fillRect(21,21,66,66);z.strokeStyle='#aec4cb';z.lineWidth=1.2;z.strokeRect(21,21,66,66);
+ const P=([x,y])=>[54+66*(x-r.p[0]),54+66*(y-r.p[1])];
+ const a=P(m.c),b=P(r.q);
+ stroke(z,a,b,r.reaches?(selected<4?'#ffdc81':'#6ce4ff'):'#ff8760',2.8);
+ const fixed=!m.delta||selected<4;
+ if(fixed){z.beginPath();z.arc(...P(r.txy),3.1,0,tau);z.fillStyle='#fff';z.fill()}
+ $('rowNum').textContent='Row '+r.i+' · '+r.p.join(', ');
+ $('contact').textContent=!r.reaches?'Miss':fixed&&r.sharp?'Corner contact':fixed?'Interior contact':'Still touching';
+ $('explain').textContent=!r.reaches?'The moved arm misses the entire square.':fixed&&r.sharp?'Touching one corner counts. The dot is the exact contact.':fixed?'The dot marks a point of the arm inside the square.':'Part of the outgoing arm still passes through this square.';
+ el.setAttribute('aria-label',$('contact').textContent+' on row '+r.i);
+}
+function show(){
+ frame=0;
+ const m=sample(name,+$('less').value/1000),n=m.rows.filter(r=>r.reaches).length;
+ for(const id of ['best','same','old'])$(id).setAttribute('aria-pressed',String(id===name));
+ $('spots').setAttribute('aria-pressed',String(!full));$('flower').setAttribute('aria-pressed',String(full));
+ $('score').textContent=n+' of 7 hit';$('turn').textContent=m.absolute.toFixed(3)+'°';
+ $('opening').textContent=(180-m.absolute).toFixed(3)+'°';
+ $('mode').textContent=m.delta?'Moved arm':name==='old'?'Earlier fit':'Minimum turn';
+ $('delta').textContent=m.delta.toFixed(3)+'°';
+ $('info').textContent=m.delta?'This attempt reaches '+n+' of the seven selected cells. '+(name==='old'?'The original example has some slack.':'The selected optimum has no slack in the turn.'):name==='best'?'Four gaps stay on the first arm. Three different gaps let the second arm open wider.':name==='same'?'Holding all seven earlier gaps fixed, the turn can shrink by just 0.01483°.':'This is the original seven-hit corner. It proved seven could fit. How much room did it leave?';
+ $('lens').textContent=name==='best'?'Outside the lens.':'Inside the lens.';
+ $('place').textContent='The corner is at ('+m.c.map(x=>x.toFixed(2)).join(', ')+'). '+(name==='best'?'The entire fitted path stays inside the right disk.':'The fitted seam stays inside both disks.');
+ $('compare').textContent=name==='best'?'Keep the old seven':'Allow any seven';
+ m.rows.forEach((r,i)=>{const b=$('chip'+i);b.classList.toggle('bad',!r.reaches);b.setAttribute('aria-pressed',String(i===selected));b.setAttribute('aria-label','Row '+r.i+(r.reaches?', hit':', missed'));b.textContent=r.i});
+ diskPath(m);magnify(m);
+ canvas.setAttribute('aria-label',$('mode').textContent+' '+$('turn').textContent+'. '+$('score').textContent+'. '+$('lens').textContent);
+}
+function update(){if(!frame)frame=requestAnimationFrame(show)}
+function switchTo(k){name=k;selected=k==='best'?4:5;$('less').value=0;update()}
+for(let i=0;i<7;i++){const b=document.createElement('button');b.id='chip'+i;b.onclick=()=>{selected=i;update()};$('chips').appendChild(b)}
+for(const id of ['best','same','old'])$(id).onclick=()=>switchTo(id);
+$('compare').onclick=()=>{switchTo(name==='best'?'same':'best');document.querySelector('.grid').scrollIntoView({block:'nearest'})};
+$('flower').onclick=()=>{full=true;update()};$('spots').onclick=()=>{full=false;update()};
+$('less').oninput=()=>{if(selected<4)selected=name==='best'?4:5;update()};
+$('nudge').onclick=()=>{selected=name==='best'?4:5;$('less').value=10;update()};
+$('restore').onclick=()=>{$('less').value=0;update()};
+new ResizeObserver(update).observe(canvas.parentElement);window.addEventListener('beforeprint',show);
+show();
+</script></body></html>

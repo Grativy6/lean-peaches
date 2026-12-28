@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the trip · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tools{margin:0 0 15px}.tools .row{justify-content:flex-start}.head{padding:22px 0 20px}.head svg{width:170px}.head p{max-width:864px;font-size:17px}.head h1{font-size:clamp(42px,4.7vw,60px)}
+button:hover{border-color:#6c8069}button:disabled{cursor:default}label{font-weight:650;font-size:14px}
+.tools{gap:10px}.segment{display:flex;align-items:center;background:#dedbcc;border-radius:10px;padding:4px;gap:2px}
+.segment button{border-color:transparent;background:transparent;padding:8px 14px;min-height:36px}
+.segment button:hover{background:#f6eed9}.segment button[aria-pressed=true]{background:var(--pine);box-shadow:0 1px 3px #0002;color:white}
+.row{gap:9px}.row.start{justify-content:flex-start}.board{background:linear-gradient(128deg,#133f3f,#112638 92%);padding:23px 25px;gap:14px}.board .minor{color:#cfdfdd}.board h2{color:#fff5dc;font-size:29px}.board button,.board select{background:#214751;color:#eff8ed;border-color:#598180}
+.board select{padding:6px 9px;min-height:35px}.board button:hover{background:#345a62;border-color:#d4c3a0}.board label{font-size:14px}
+.board button[aria-pressed=true]{background:#f7d28a;color:#132735;border-color:#ffe6af}.switches{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.switches button{flex:1;white-space:nowrap;min-height:38px;padding:6px 9px}
+#card{padding:12px 0 0;border-top:1px solid #537071;display:grid;gap:5px}
+.strip{display:grid;grid-template-columns:86px repeat(8,minmax(0,1fr));align-items:center;gap:6px;text-align:center}
+.strip .name{text-align:left;font:600 13px var(--ui);color:#cbdfde}.strip small{font-size:12px;color:#a6c8c5}.strip strong{font:600 20px/1.16 Consolas,monospace;padding:6px 0}
+.strip button{min-height:45px;padding:0;width:100%;font:600 21px Consolas,monospace}
+.strip button[aria-pressed=true]{background:#f2be7d;box-shadow:inset 0 -4px #bc7644}
+.strip .last{background:#36685e;color:#faffe9;border:1px solid #79b5a0;border-radius:6px}
+.strip .faded{opacity:.58;color:#b1c7c6;font-size:15px;cursor:default}
+.strip .invented{border:2px dashed #eccb8c;color:#ffdb95;background:transparent;border-radius:6px}
+.strip .invented:hover{background:transparent}.strip .show{font-size:13px;font-family:var(--ui);font-weight:600}
+.strip .diff{color:#f7c579}.inset{padding:13px 14px;border-radius:8px;background:#fff1;border:1px solid #90afa14a;font-size:14px}.inset strong{font:600 18px Consolas,monospace;letter-spacing:.07em;color:#fff}
+#how{font-size:14px;color:#c2ded9;line-height:1.45;margin-top:auto}
+.panel{justify-content:flex-start;padding:23px 25px;gap:12px}.panel h2{font-size:clamp(28px,2.5vw,36px)}.panel p,.paper p{font-size:15px}
+.badge{font:650 13px/1.5 var(--ui);background:#dceee5;color:#195740;border-radius:16px;padding:4px 11px}.badge.wrong,#status.bad{background:#f8e1d0;color:#893716}.badge.hold{background:#e6e7eb;color:#34465e}
+#words{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.note{background:#f3f0e6;border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}.note span{font:600 14px var(--ui)}.note b{font:normal 25px/1 var(--serif)}.note.sent{background:#eee8d8}.note.accepted{background:#dbebe2}.note.wrong{background:#f5e1d0;color:#783313}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center;font-size:14px}th{font-weight:600;color:#42606b}td,th{border-bottom:1px solid var(--line);padding:5px 2px}tr th:first-child{text-align:left;font-size:13px}td.pick{color:#1e6248;font-weight:750;background:#dceee5}td.orig{color:#864420;background:#fbe7c9;font-weight:750}
+.alternate{margin-top:auto;padding:12px;background:#f1ede3;border-radius:8px}.alternate small{display:block;margin-bottom:7px;letter-spacing:.06em}.alternate button{padding:6px 10px;min-height:34px;font-size:13px}.alternate .row{gap:6px}
+#limit{font-size:14px;color:var(--muted)}.privacy{font-size:14px;color:#324e5c;max-width:1040px;margin:13px 0 21px}
+.paper,details{border:1px solid #d4cebd;border-radius:13px;background:#fffdf7;padding:20px 25px;margin:15px 0}
+.paper h2{font-size:30px;margin:6px 0}.paper .row{gap:12px}.paper .row p{max-width:735px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}.modes button{padding:6px 11px;min-height:38px}.modes select{padding:6px 8px;min-height:38px}
+.counts{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.counts b{font:normal 28px/1.1 var(--serif);margin-right:1px}.counts strong{font-size:14px;font-weight:600}.counts span{font-size:14px}
+#positions{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 10px}#positions button{font-family:Consolas,monospace;font-size:14px;padding:7px 9px;min-height:35px;min-width:50px}
+#positions .wrong{color:#95381c;border-color:#d89a6e;background:#fbe5d5}#positions .hold{background:#eeede8;color:#445769;border-color:#d7d4c9}
+#positions .good{background:#def0e1;color:#225949;border-color:#97b8a4}#positions button[aria-pressed=true]{box-shadow:0 0 0 2px #18394c;outline-offset:4px}#positions button:hover{border-color:#172e42}
+#exposure{font-size:14px;color:var(--muted)}details{padding:0 22px;background:#faf7ed}summary{padding:15px 0;color:var(--pine);font-size:17px}summary:hover{color:#883e23;background:none}
+details p{max-width:850px;margin:0 0 14px;font-size:15px}.rule{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0}.rule label{display:flex;gap:5px;flex-direction:column;align-items:center}.rule button{min-width:42px}.rule #inverse{margin-left:12px}
+textarea{padding:9px;border:1px solid #c4bfac;border-radius:8px;font:15px/1.4 Consolas,monospace;max-width:100%}.bars{display:flex;gap:5px;align-items:end;height:86px;margin:10px 0 15px}.bars b{background:#346c5d;color:white;border-radius:5px 5px 0 0;text-align:center;max-width:68px;flex:1;font-size:13px}
+#dropsView{margin-top:14px}.rust{color:#8e3b1e}.green{color:#1f5c44}.blue{color:#344a5e}
+footer{padding:12px 0 35px;font-size:14px;color:#4c646d}footer .row{gap:18px}footer a{font-weight:600}
+@media(max-width:1020px){.board,.panel{padding:19px 16px}.strip{grid-template-columns:73px repeat(8,minmax(0,1fr));gap:4px}.head svg{display:none}}
+@media(max-width:843px){.grid{grid-template-columns:1fr}.mast,main,footer{width:min(94%,640px)}.tools{gap:12px}.tools .row button{padding:7px 11px;min-height:37px}.segment{width:100%}.segment button{flex:1}.mast{gap:6px}.board,.panel{padding:21px}.head{padding-top:16px}header small{font-size:10px}.paper{padding:18px}.paper .row p{width:100%}}
+@media(max-width:480px){.mast{min-height:56px;gap:4px}.head p{font-size:16px}.segment button{font-size:13px;padding:6px 3px}.board,.panel,.paper{padding:16px 13px}.strip{grid-template-columns:64px repeat(8,minmax(0,1fr));gap:3px}.strip .name{font-size:12px}.strip strong,.strip button{font-size:17px}.switches button{font-size:13px}.strip button{min-height:39px}.note{padding:9px}.note span{font-size:13px}.note b{font-size:22px}.board h2{font-size:25px}.rule{gap:5px}.rule button{min-width:30px;padding:5px 8px}.rule #inverse{margin-left:0}details{padding:0 14px}th,td{font-size:13px}.paper .row{gap:8px}.badge{font-size:12px}.counts{gap:8px}small{font-size:10px}}
+@media(max-width:370px){.strip{grid-template-columns:54px repeat(8,minmax(0,1fr))}.strip .name{font-size:11px}.switches button{padding:6px 4px}.mark{font-size:14px}.inset{padding:8px}.modes{gap:5px}.modes button{padding:5px 8px}}
+@page{size:letter;margin:.34in}
+@media print{.alternate{padding:7px}.alternate button{font-size:11px;min-height:20px;padding:4px}.alternate small{margin-bottom:4px}*{print-color-adjust:exact}main,footer,.mast{width:100%;max-width:none}.mast{min-height:34px;padding:2px 8px}.head{padding:9px 0}.head h1{font-size:33px;margin:0 0 3px}.head p,.board .minor,.privacy,.panel p,#how,#limit,.paper p,#exposure,.inset,td,th{font-size:12px}.head svg,.tools,details,footer .row,.modes,.switches{display:none}.grid{grid-template-columns:1fr 1fr}.board,.panel,.paper{padding:13px;gap:10px}.board small,.panel small{font-size:10px}.board h2,.panel h2,.paper h2{font-size:22px}.strip{grid-template-columns:59px repeat(8,minmax(0,1fr));gap:4px}.strip button,.strip strong{font-size:16px;min-height:27px}.strip .name{font-size:11px}.badge{font-size:11px}.note{padding:7px}.note b{font-size:19px}.note span{font-size:12px}.board button,.board select{min-height:29px;font-size:12px}#positions button{min-height:21px;font-size:12px;padding:3px 6px;min-width:35px}#positions{gap:5px}.counts{padding-top:9px;margin-top:10px}.counts b{font-size:22px}.privacy{margin:9px 0}.paper{margin:10px 0}.paper .row p{max-width:none}.inset strong{font-size:15px}footer{font-size:11px;padding:4px 0}.row{gap:6px}}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div><h1>Before <i>the trip</i></h1><p>Three orders, the same seven answers on arrival. A clerk promises to fix every single typo and flag every double. Can the same check work if the clerk calculates it after delivery?</p></div>
+<svg viewBox="0 0 180 96" aria-hidden="true"><path d="M15 72q23-62 68-26t76-25" stroke="#507568" stroke-width="2" stroke-dasharray="4 4" fill="none"/><g transform="rotate(-12 61 43)" stroke="#215145" stroke-width="2" stroke-linejoin="round"><rect x="23" y="13" width="76" height="51" rx="5" fill="#f8dfae"/><path d="M23 63l38-32 38 32" fill="#f1ca83"/><path d="M23 15l38 30 38-30" fill="#ffedce"/><circle cx="61" cy="43" r="8.5" fill="#b45433" stroke="#95472e"/></g><circle cx="158" cy="19" r="11" stroke="#215145" stroke-width="2" fill="#c5dfc8"/><path d="M152 19l4 4 8-10" fill="none" stroke="#215145" stroke-width="2"/></svg></section>
+<div class="tools"><div class="segment" role="group" aria-label="When to attach the check"><button data-mode="plain">Seven alone</button><button data-mode="before">At dispatch</button><button data-mode="after">On arrival</button></div><div class="row"><button id="reset">Reset</button><button id="clear">Clear typos</button><button id="save">Save CSV</button><button id="print">Print</button></div></div>
+<noscript>Open the included example PDF for a printable copy, or enable JavaScript for this offline experiment.</noscript>
+<section class="grid" id="table"><div class="board"><div class="row"><small>01 &nbsp; / &nbsp; The sender</small><div class="row"><label for="origin">Order</label><select id="origin"></select></div></div>
+<h2>Three routes to 0110110</h2><div class="switches"><button id="storyA">A · 2 typos</button><button id="storyC">C · 2 typos</button><button id="storyD">D · 1 typo</button></div>
+<p id="order" class="minor"></p><div id="card"><div class="strip" id="columns"></div><div class="strip" id="sent"></div><div class="strip" id="wire"></div><div class="strip" id="used"></div></div>
+<p class="minor" id="guide"></p><div class="inset"><div class="row"><span id="clock"></span><strong id="readout"></strong></div></div><p id="how"></p></div>
+<section class="panel"><div class="row"><small>02 &nbsp; / &nbsp; The receiver</small><span id="badge" class="badge"></span></div>
+<h2 id="result" aria-live="polite"></h2><p id="because"></p><div id="words"></div>
+<table aria-label="Number of mismatches against each possible order"><thead id="letters"></thead><tbody id="data"></tbody></table>
+<p id="evidence"></p><div class="alternate"><small>Sender · changed lines (up to two)</small><div class="row start" id="senders"></div></div><p id="limit"></p></section></section>
+<p class="privacy">The highlighted sender is known to you in this exercise. The reader gets only the mode and delivered bits. The CSV preserves that boundary. It contains the replies, so share it with care.</p>
+<section class="paper"><small>03 &nbsp; / &nbsp; Inspect a group</small><div class="row"><div><h2 id="groupTitle"></h2><p id="groupNote"></p></div><div class="modes"><label for="level">Typos</label><select id="level"></select><button id="edge">First failures</button></div></div>
+<div class="counts" id="totals"></div><div id="positions"></div><p id="exposure"></p></section>
+<details id="experiment"><summary>Try a different bit for each order</summary>
+<p>A designer may assign an extra 0 or 1 to each of the eight orders before dispatch. Choose any assignment below. The test counts every way two different positions might change, including the eighth.</p>
+<div class="rule" id="marks"></div><div class="row start"><button id="standard">Use parity</button><button id="inverse">Reverse all labels</button><button id="bad">Change just H</button></div>
+<div class="rule"><span id="status" class="badge"></span><span id="min"></span></div><p id="design"></p></details>
+<details id="delete"><summary>Remove one question from a different sheet</summary>
+<p>The 3/7 fraction at the first possible mistake survives every deletion here. On a less regular sheet the fraction can depend on which question disappeared. Try a list of 2 to 16 distinct words, 4 to 12 bits wide, at least four positions apart.</p>
+<div class="row start"><textarea rows="4" cols="17" spellcheck="false" aria-label="Binary orders" id="rows">00000
+11110</textarea><div><div class="rule"><button id="irregular">Uneven</button><button id="regular">All at 42</button><button id="count">Compare</button></div><label for="source">Source row &nbsp;</label><select id="source"></select></div></div><div id="dropsView" aria-live="polite"></div></details>
+<details><summary>Where the numbers come from</summary>
+<p>Each line has a rate from 7 down to 1. A 0 pays the base. A 1 doubles that charge. The rates already total 28. There are eight ways to pick extra charges worth 14. Their binary strings, in ascending order, are A through H.</p>
+<p>A source check writes 1 when the number of ones on lines 3, 5 and 6 is odd. The receiver considers the complete set of eight legal orders. Even when a typo spares the parity calculation, the full list can still exclude the damaged message.</p>
+<p>At seven positions each order has three neighbors three answers away. To make a pair of typos look like one on a different order, pick a neighbor and leave one of the three differing positions untouched. That gives 3 × 3 = 9 ways out of 21. With the dispatch bit, six neighbors are four away. It takes three typos to approach one of them. The count becomes 6 × 4 = 24 out of 56. The first error size changes while both proportions equal 3/7.</p>
+<p>The counts give every set of changed positions one vote. They make no prediction about real mistakes. The check depends on a declared time of creation. A received pattern by itself cannot prove that history.</p></details></main>
+<footer><span>Branchline Systems &nbsp; · &nbsp; Invoice 42 &nbsp; / &nbsp; Offline exercise</span><div class="row"><a href="README.md">Guide</a><a href="ARGUMENT.md">Why 3/7?</a><a href="lean/BeforeTheTrip.lean">Lean</a><a href="rocq/BeforeTheTrip.v">Rocq</a><a href="MAP.md">Replay</a></div></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s,html=(id,s)=>$(id).innerHTML=s
+const ids='ABCDEFGH', positions='7654321K'
+function cost(s){return [...s].reduce((n,b,i)=>n+(+b+1)*(7-i),0)}
+const rows=Array.from({length:128},(_,x)=>x.toString(2).padStart(7,'0')).filter(s=>cost(s)===42)
+const plus=s=>s+String((+s[4]+ +s[2]+ +s[1])%2)
+const full=rows.map(plus), parity=full.map(s=>s[7]).join('')
+const show=(x,i)=>x.at(i)??'–', flipped=x=>x==='0'?'1':'0', dist=(a,b)=>[...a].filter((c,i)=>b[i]!==c).length
+const apply=(x,mask)=>[...x].map((c,i)=>mask.includes(i)?flipped(c):c).join('')
+const modes={plain:'Seven alone',before:'At dispatch',after:'On arrival'}
+let mode='plain',origin=0,mask=[1,3],level=2,marks=parity
+const sentRows=()=>mode==='before'?full:rows, judgedRows=()=>mode==='plain'?rows:full
+const source=()=>sentRows()[origin], positionsAt=a=>a.length?a.map(i=>positions[i]).join('·'):'None'
+function inspect(x,m=mode){
+ const payload=m==='after'?plus(x):x
+ const wire=(m==='before'?full:rows).map(s=>dist(x,s))
+ const judged=(m==='plain'?rows:full).map(s=>dist(payload,s))
+ const verdict=judged.findIndex(q=>q<=1)
+ return {wire,judged,payload,verdict}
+}
+function patternRows(n,k){
+ const out=[]
+ function step(a,i){if(a.length===k){out.push(a);return}
+  for(let j=i;j<=n-(k-a.length);j++)step(a.concat(j),j+1)}
+ step([],0);return out
+}
+function decisions(){
+ const raw=apply(source(),mask),info=inspect(raw)
+ const {wire,judged,payload,verdict}=info
+ const kind=verdict<0?'hold':verdict===origin?'good':'wrong'
+ const inverse=ids[verdict]||'–'
+ $('origin').value=origin
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)))
+ for(const i of [0,2,3])$('story'+ids[i]).setAttribute('aria-pressed',String(origin===i&&raw.startsWith('0110110')&&!mask.includes(7)))
+ txt('order','Order '+ids[origin]+' adds '+[...rows[origin]].flatMap((x,i)=>x==='1'?[7-i]:[]).join(' + ')+' to 28. Total 42.')
+ html('columns','<span class="name">Line</span>'+[...positions].map(c=>'<small>'+c+'</small>').join(''))
+ html('sent','<span class="name">Sent</span>'+[...positions].map((c,i)=>'<strong class="'+(i===7?mode==='before'?'last':'faded':'')+'">'+show(source(),i)+'</strong>').join(''))
+ html('wire','<span class="name">Arrived</span>'+[...positions].map((c,i)=>i===7&&mode!=='before'?'<strong class="faded">–</strong>':'<button data-i="'+i+'" class="'+(i===7?'last':'')+'" aria-label="Flip '+(i===7?'check K':'line '+c)+', received '+raw[i]+'" aria-pressed="'+mask.includes(i)+'">'+raw[i]+'</button>').join(''))
+ html('used','<span class="name">Checked</span>'+[...positions].map((c,i)=>'<strong class="'+(i===7?(mode==='before'?'last':mode==='after'?'invented':'faded'):(mask.includes(i)?'diff':''))+'">'+show(payload,i)+'</strong>').join(''))
+ txt('guide','Flip any button in Arrived. Gold shows what changed. '+(mode==='before'?'K can be mistyped too.':'Only seven answers traveled.'))
+ txt('readout',payload)
+ txt('clock',modes[mode])
+ txt('how',mode==='before'?'K records the parity of lines 3, 5 and 6 before the trip. All eight positions can be damaged in transit.':mode==='after'?'The dashed K is calculated from lines 3, 5 and 6 as received. It can repeat an earlier mistake.':'No check bit traveled. Try switching to At dispatch and On arrival with the same seven received answers.')
+ $('badge').className='badge '+kind
+ txt('badge',kind==='hold'?'Hold for review':kind==='good'?'Matches sender':'Wrong order')
+ txt('result',verdict<0?'Ask for another copy.':'The reader files order '+inverse+'.')
+ txt('because',verdict<0?'No valid order lies within one mismatch of the checked pattern. The clerk stops.':'Order '+inverse+' is '+(judged[verdict]===0?'an exact match.':'one bit away.')+' It is the only order within one mismatch.')
+ html('words','<div class="note sent"><span>Actual typos</span><b>'+mask.length+'</b></div><div class="note '+(kind==='wrong'?'wrong':kind==='good'?'accepted':'')+'"><span>Fewest mismatches</span><b>'+Math.min(...judged)+'</b></div>')
+ html('letters','<tr><th>Order</th>'+[...ids].map((x,i)=>'<th class="'+(i===origin?'rust':'')+'">'+x+'</th>').join('')+'</tr>')
+ html('data',[['Arrived',wire],['Checked',judged]].map(([label,v])=>'<tr><th>'+label+'</th>'+v.map((q,i)=>'<td class="'+(i===origin?'orig':i===verdict?'pick':'')+'">'+q+'</td>').join('')+'</tr>').join(''))
+ let alt=wire.flatMap((n,i)=>n<=2?[i]:[])
+ html('senders',alt.length?alt.map(i=>'<button data-sender="'+i+'" aria-pressed="'+(i===origin)+'">'+ids[i]+' · '+(wire[i]===0?'clean':positionsAt([...raw].flatMap((bit,j)=>bit!==sentRows()[i][j]?[j]:[])))+'</button>').join(''):'None of the eight')
+ txt('evidence','Each number counts mismatches with that order. '+(alt.length>1?'Switch senders below without changing what arrived.':alt.length===1?'Only one order fits within two changes.':'Every order needs at least three changes.'))
+ txt('limit',kind==='wrong'?'You saw '+ids[origin]+' leave. '+(mode==='after'?'The recomputed K follows the received values.':'A single typo on '+inverse+' could give the same arrival.'):kind==='hold'&&mask.length===1?'One typo became two mismatches after K was recomputed. The late check has lost a promised repair.':mode==='before'&&raw==='01101100'?'Order D still fits with two changes. Both line 2 and K could have flipped. The check rules out every single typo.':verdict<0?'Holding this case flags an inconsistency. The reader cannot tell what caused it.':'The reader is right in this run. A close match alone cannot certify the number of mistakes.')
+ group()
+}
+function group(){
+ let n=source().length
+ level=Math.min(n,level)
+ html('level',Array.from({length:n+1},(_,i)=>'<option>'+i+'</option>').join(''));$('level').value=level
+ const tally={hold:0,good:0,wrong:0}
+ const chips=patternRows(n,level).map(set=>{
+   const v=inspect(apply(source(),set)).verdict
+   const kind=v<0?'hold':v===origin?'good':'wrong'
+   tally[kind]++
+   return '<button class="'+kind+'" aria-pressed="'+(set.join()===mask.join())+'" data-set="'+set.join(',')+'" title="'+(v<0?'Hold':'File '+ids[v])+'" aria-label="Change '+positionsAt(set)+' and '+(v<0?'hold':'file '+ids[v])+'">'+positionsAt(set)+'</button>'
+ })
+ txt('groupTitle',tally.wrong+' of '+chips.length+' would file the wrong order')
+ txt('groupNote','Starting from '+ids[origin]+', try every way to change '+level+' of '+n+' entries. Pick any set of lines to replay it above.')
+ html('totals','<strong class="green"><b>'+tally.good+'</b> Correct</strong><strong class="blue"><b>'+tally.hold+'</b> Hold</strong><strong class="rust"><b>'+tally.wrong+'</b> Wrong</strong>')
+ html('positions',chips.join(''))
+ txt('exposure',mode==='after'?'This rule misses three of seven genuine single typos. Giving up the single-typo promise changes the comparison.':(mode==='before'&&level===3||mode==='plain'&&level===2)?'That is 3/7. The first forced mistakes occur at two flips with seven answers and at three with eight. The denominators change.':'These are counts of positions, with no assumptions about which typos are likely.')
+}
+function preset(i){origin=i;mask=i===0?[1,3]:i===2?[4,6]:[5];level=mask.length;decisions()}
+function chooseMode(m){mode=m;if(m!=='before')mask=mask.filter(i=>i!==7);level=mask.length;decisions()}
+for(const i in rows)$('origin').add(new Option(ids[i]+' · '+rows[i],i))
+$('origin').onchange=e=>{origin=+e.target.value;decisions()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chooseMode(b.dataset.mode))
+$('storyA').onclick=()=>preset(0);$('storyD').onclick=()=>preset(3);$('storyC').onclick=()=>preset(2)
+$('senders').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const raw=apply(source(),mask)
+ origin=+b.dataset.sender;mask=[...raw].flatMap((c,i)=>c!==source()[i]?[i]:[])
+ level=mask.length;decisions()
+ $('senders').querySelector('[data-sender="'+origin+'"]').focus({preventScroll:true})
+}
+$('clear').onclick=()=>{level=0;mask=[];decisions()}
+$('reset').onclick=()=>{mode='plain';preset(0);marks=parity;assign()}
+$('print').onclick=()=>window.print()
+$('wire').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return
+ const j=+b.dataset.i
+ mask=mask.includes(j)?mask.filter(k=>k!==j):mask.concat(j).sort((a,b)=>a-b)
+ level=mask.length;decisions()
+ $('wire').querySelectorAll('button')[j].focus({preventScroll:true})
+}
+$('level').onchange=e=>{level=+e.target.value;group()}
+$('edge').onclick=()=>{level=mode==='before'?3:2;group()}
+$('positions').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ mask=b.dataset.set?b.dataset.set.split(',').map(Number):[]
+ decisions();$('result').setAttribute('tabindex','-1');$('result').focus({preventScroll:true})
+ $('table').scrollIntoView({block:'start'})
+}
+$('save').onclick=()=>{
+ const content='mode,wire\n'+mode+','+apply(source(),mask)+'\n'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}))
+ a.download='invoice-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function assign(){
+ const books=rows.map((s,i)=>s+marks[i])
+ html('marks',books.map((s,i)=>'<label>'+ids[i]+'<button data-mark="'+i+'" aria-label="Extra bit on order '+ids[i]+'" aria-pressed="'+(marks[i]==='1')+'">'+marks[i]+'</button></label>').join(''))
+ const stats=books.map(s=>books.map(t=>dist(s,t)))
+ const smallest=Math.min(...stats.flat().filter(x=>x>0))
+ let count=0,ex=''
+ for(let i=0;i<8;i++)for(let j=0;j<i;j++)if(stats[i][j]===3){count+=6;ex||=ids[j]+' and '+ids[i]}
+ txt('status',count?'Unsafe for two typos':'All doubles held')
+ $('status').className='badge'+(count?' bad':'')
+ txt('min','Closest pair at '+smallest+' mismatches. '+count+' wrong out of 224 double errors.')
+ txt('design',count?'Orders '+ex+' differ in just three places. Change two of those on one and you are a single typo from the other.':'This assignment is one of just two out of 256 that meet both promises. Swap all the labels and the distances stay exactly the same.')
+ return [smallest,count]
+}
+$('marks').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return
+ let i=+b.dataset.mark;marks=apply(marks,[i]);assign();$('marks').querySelectorAll('button')[i].focus({preventScroll:true})
+}
+$('standard').onclick=()=>{marks=parity;assign()}
+$('inverse').onclick=()=>{marks=[...marks].map(flipped).join('');assign()}
+$('bad').onclick=()=>{marks=apply(parity,[7]);assign()}
+function coeff(n,k){let v=1;for(let j=1;j<=k;j++)v=v*(n+1-j)/j;return v}
+let custom=[]
+function accept(){
+ const data=$('rows').value.replace(/\n$/,'').split('\n')
+ const n=data[0].length
+ if(n<4||n>12||data.length<2||data.length>16||!data.every(s=>s.length===n&&/^[01]+$/.test(s))){
+   custom=[];html('source','');txt('dropsView','Enter 2 to 16 binary strings with the same width from 4 to 12.');return
+ }
+ const d=Math.min(...data.flatMap((x,i)=>data.slice(i+1).map(y=>dist(x,y))))
+ if(d<4){custom=[];html('source','');txt('dropsView','These rows are only '+d+' apart. At least four are needed for the deletion comparison.');return}
+ custom=data;html('source',data.map((s,i)=>'<option value="'+i+'">'+(i+1)+' · '+s+'</option>').join(''));deletion()
+}
+function deletion(){
+ if(!custom.length)return
+ const x=custom[+$('source').value],n=x.length
+ const d=Math.min(...custom.flatMap((x,i)=>custom.slice(i+1).map(y=>dist(x,y))))
+ const neighbors=custom.filter(y=>dist(x,y)===d)
+ const prices=[...x].map((v,i)=>(d-1)*neighbors.filter(t=>t[i]!==v).length)
+ const max=Math.max(1,...prices)
+ let before=d*neighbors.length,den=coeff(n,d-1),sm=coeff(n-1,d-2)
+ html('dropsView','<p>Closest pair at distance '+d+'. For this source, '+before+' of '+den+' patterns with '+(d-1)+' changes are forced mistakes. Remove one column. At '+(d-2)+' changes, the counts below are out of '+sm+' each.</p>'+
+ '<div class="bars">'+prices.map((v,i)=>'<b title="Remove column '+(i+1)+'" style="height:'+(23+56*v/max)+'px">'+v+'</b>').join('')+'</div><p>Each bar removes one position, from left to right. The average fraction is '+prices.reduce((a,b)=>a+b,0)+' / '+(sm*n)+', exactly '+before+' / '+den+'.</p>')
+ return [d,before,den,prices,sm]
+}
+$('rows').oninput=()=>{custom=[];html('source','');txt('dropsView','Choose Compare to use your edited rows.')}
+$('count').onclick=accept;$('source').onchange=deletion
+$('regular').onclick=()=>{$('rows').value=full.join('\n');accept()}
+$('irregular').onclick=()=>{$('rows').value='00000\n11110';accept()}
+decisions();assign();accept()
+</script></body></html>

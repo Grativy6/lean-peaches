@@ -1,0 +1,352 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last line out · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+.head p{max-width:720px}.head{gap:14px}.head button{display:block;background:var(--pine);color:white;padding:13px 18px}.head button:hover{background:#174336}
+
+.panel,.board{min-width:0;justify-content:flex-start;gap:15px}
+.board{background:linear-gradient(140deg,#163845,#0d2435)}
+
+#source{background:#fffdf6;border:1px solid #c4bba4;border-radius:14px;padding:19px 22px;margin-bottom:20px}
+#source p{margin:8px 0}#problem{color:#912d11;font-weight:600}#source textarea{font:14px/1.6 Consolas,monospace;display:block;width:100%;min-height:143px;resize:vertical;padding:15px;border-radius:8px;border:1px solid #cabf9c;background:#fcfbf4;white-space:pre;tab-size:12;overflow:auto}
+#source .row{justify-content:start;gap:9px;margin-top:10px}#source button:first-child{background:var(--pine);color:white}
+#request{display:block;font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:#f3eedf;border-radius:5px;padding:14px;margin:12px 0}
+.file{padding:0 20px 20px;font-size:15px}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+
+
+#bar{margin-bottom:15px}#bar button{flex:none;padding:8px 15px;min-height:37px}#bar .group{flex-wrap:wrap}
+
+
+#source input{max-width:100%;font-size:14px}input{padding:9px 11px;border:1px solid #c6bfac;border-radius:7px;font-size:16px;background:white}
+#cap{width:55px}
+#source textarea{margin:9px 0;font-size:14px;tab-size:9}#bar .group button{flex:none}
+
+
+#app div,#app p,#app button,#app span{overflow-wrap:anywhere;min-width:0}
+#app button{max-width:100%}.panel,.board{gap:16px;justify-content:center}.panel{padding:25px 30px}
+#ref{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 14px;margin-bottom:12px;background:var(--leaf);font-size:14px;border-radius:7px}
+#status{color:#f0d796;font-size:13px}#big{display:flex;gap:17px;align-items:center}#price{font:78px/.95 Georgia,serif;color:#ffdf98;font-variant-numeric:lining-nums;letter-spacing:-.05em}#unit{font:25px/1.1 Georgia,serif;max-width:210px}
+#summary{font-size:16px}#scale{height:22px;border-radius:4px;display:flex;overflow:hidden;gap:1px}
+#scale i{min-width:2px}#scale i:nth-child(2){background-image:repeating-linear-gradient(115deg,#263f471c,#263f471c 3px,transparent 3px,transparent 8px)}
+#legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:-7px}
+#legend span{font-size:13px;display:flex;gap:7px;align-items:center}#legend i{display:inline-block;border-radius:2px;min-width:10px;height:10px}
+#lesson{border-top:1px solid #68838088;padding-top:15px;color:#d4e3e5;font-size:15px}
+#path{margin:20px 0;background:#fffdf7;border:1px solid var(--line);border-radius:15px}
+#trace{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:13px}#trace h2{font-size:30px}
+#orders{margin:16px 0 8px;align-items:center;gap:6px}#orders button{min-width:43px;background:white;font:600 16px var(--ui)}
+#orders button.star{background:#153946;color:#ffe3a6;border-color:#153946}
+#orders button:hover:not(:disabled){border-color:#805c28;background:#f4e3bd;color:var(--ink)}#orders button:disabled{opacity:1;cursor:default}
+
+.rail{display:flex;gap:7px;flex-wrap:wrap}.panel,.board{gap:15px}
+#lines{display:grid;gap:6px}
+#lines button{display:flex;align-items:center;text-align:left;gap:12px;font-weight:500;font-size:15px;background:#f7f4ea;border:1px solid #d1cbb8;padding:9px 13px}
+#lines button:hover{border-color:#6d5139}#lines b{color:#577460;font-size:13px}#lines span:last-child{margin-left:auto;font-weight:600;font-size:13px}
+#lines button[aria-pressed=true]{background:#fff1e3;color:#6f301f;border-color:#d19269}
+#lines button[aria-pressed=true] b{color:#973819}#lines button[aria-pressed=true] span:last-child{color:#96341d}
+#buttons{flex-wrap:wrap}#buttons button{flex:auto;min-height:39px}
+#balance{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid #66818b80;padding-top:13px}
+#balance b{font:29px/1 Georgia,serif}#balance div{display:flex;flex-flow:column;justify-content:space-between;gap:8px}#balance span{font-size:13px;color:#dbedee}#balance div:last-child b{color:#ffdf98}
+#price{font-size:74px}#scale i:nth-child(2){background-image:none}#scale i:nth-child(3){background-image:repeating-linear-gradient(115deg,#263f471c,#263f471c 3px,transparent 3px,transparent 8px)}
+#orders span{color:#756c53}.tip{margin:5px 0}#orders{margin:11px 0}
+#ticket{background:#f0ece1;padding:18px;border-radius:9px;align-self:start}
+#first{margin:9px 0;font-size:26px}#roots{margin:12px 0 5px}#roots button{background:var(--pine);color:white}
+#tiles{display:grid;gap:5px;margin:13px 0 8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#tiles button{font:600 14px/1.1 var(--ui);padding:4px;min-height:34px;border:0;color:#14291f}
+#tiles button[aria-pressed=true]{outline:2px solid #1a2d34;outline-offset:1px}
+#tiles button:hover{box-shadow:inset 0 0 0 2px #9e4a20}
+#path .group button{flex:auto}#lines .lineText{flex:1}.room h2{margin-top:0}
+#tower{background:var(--leaf);border-radius:15px}#tower h2{margin:13px 0}#tower .inside{padding:0}
+#tower label{display:flex;align-items:center;gap:12px;font-weight:600;margin-top:14px}
+#tower output{border-radius:7px;background:#255347;color:white;padding:1px 10px}
+#size{width:100%;accent-color:var(--pine)}
+#scaleNote{align-self:center;border-left:2px solid #638273;padding:0 0 0 20px}
+#hiddenCount{display:block;font:clamp(25px,3vw,35px)/1.05 var(--serif);color:var(--pine)}
+#hint{margin-top:9px}.inside{margin-top:3px}
+@media(max-width:1130px){#legend{gap:6px 11px}#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#balance span{font-size:12px}#balance b{font-size:24px}#path .group{flex-wrap:wrap}#path .group button{flex:auto}}
+#scope{font-size:14px;color:var(--muted);margin:18px 0}.printOnly{display:none}
+@media(max-width:880px){#trace,.grid{grid-template-columns:1fr}.panel{padding:17px}}
+@media(max-width:520px){#big{gap:12px}#price{font-size:54px}#unit{font-size:22px}#ticket{padding:12px}.board,.panel{padding:16px}.board{gap:12px}#bar button{padding-inline:9px;min-height:42px}#orders{gap:4px}#orders span{display:none}#orders button{padding:8px;min-width:37px}#source{padding:14px}}
+@page{size:letter;margin:13mm}
+@media print{
+ body{background:white;font-size:11pt;print-color-adjust:exact}main{width:100%}.printOnly{display:block;font-size:9pt}
+ header,footer,.head button,#bar,#source,#buttons,#tower,#path .group,#tiles,#browse,.tip,details{display:none}
+ .head{padding:10px 0 12px}.head h1{font-size:28pt;margin:0 0 5px}.head p{font-size:10pt}.head small{display:none}
+ #app[hidden]::after{content:'Close the editor to print a review.'}.grid,#trace{grid-template-columns:1fr 1fr}
+ .board,.panel,#path,#ticket{padding:10px;gap:8px}#price{font-size:38pt}#unit{font-size:16pt}
+ #condition,#lesson,#meaning,#scope,#hint{font-size:10pt}
+ #path{margin:12px 0}#trace h2{font-size:18pt}#app button{font-size:10pt;padding:5px 7px;min-height:27px;min-width:24px}
+ #scope{margin:7px 0}#ticket{break-inside:avoid}#orders span{display:none}#orders,#lines{gap:3px}
+ #app details:last-of-type{display:block}details:last-of-type::details-content{content-visibility:visible}
+ details:last-of-type summary,details:last-of-type .file p{display:none}details:last-of-type .file,#request{padding:3px;margin:2px;font-size:10pt}
+}
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<div class="printOnly"><b>BRANCHLINE SYSTEMS &nbsp; / &nbsp; Decision review &nbsp; · &nbsp; 46</b> &nbsp; <span id="sheetType"></span></div>
+<section class="head"><div><small>Decision review &nbsp; / &nbsp; 46</small>
+<h1>Last line <i>out</i></h1>
+<p>A buying team tested every rule change alone. Then every pair. All the numbers added up. What happens when they roll out all three?</p></div>
+<button id="open" aria-expanded="false" aria-controls="source">Review my checklist</button></section>
+<section id="source" hidden><h2>Bring a checklist</h2>
+<p>Paste tab-separated text. Start with <b>Rule</b>, <b>Remove</b> and the rival names. Mark a rule 1 to remove it, 0 to keep it. Each remaining column uses 1 to put that rival on the line, 0 to leave it off.</p>
+<p class="minor">Up to 8 labeled lines and 5 rivals · UTF-8 TSV · 256 KiB · No uploads or autosaves · <a href="triangle.tsv" download>Get a sample</a></p>
+<textarea id="input" rows="6" autocomplete="off" spellcheck="false" aria-label="Checklist"></textarea>
+<div class="row"><input type="file" id="file" accept=".tsv,.txt,text/plain,text/tab-separated-values" aria-label="Load TSV"></div>
+<div class="row"><button id="apply">Calculate</button><button id="cancel">Cancel</button></div><p id="problem" role="alert"></p></section>
+<div id="app">
+<div class="row" id="bar">
+<div class="group" role="group" aria-label="Examples"><button id="triangle">Triangle</button><button id="four">Four lines</button><button id="blue">Blue</button><button id="gold">Gold</button><button id="copies">Three copies</button></div>
+<button id="print">Print this review</button></div>
+<div id="ref" hidden></div>
+<section class="grid">
+<div class="panel">
+<div class="row"><small>Select the lines to remove</small><span class="minor" id="num"></span></div>
+<p id="condition">Each kept line requires at least one listed rival to be reviewed before the broad quote (★).</p>
+<div id="lines"></div>
+<div class="group" id="buttons"><button id="none">Keep all</button><button id="pair">Try a pair</button><button id="all">Remove all</button></div>
+</div>
+<div class="board" aria-live="polite">
+<div class="row"><small>Decisions the single tests missed</small><span id="status"></span></div>
+<div id="big"><span id="price"></span><span id="unit"></span></div>
+<div id="balance"><div><span>Originally passed</span><b id="was"></b></div><div><span>Single tests predict</span><b id="expect"></b></div><div><span>Pass together</span><b id="now"></b></div></div>
+<div id="scale" aria-hidden="true"></div><div id="legend"></div><p id="lesson"></p></div>
+</section>
+<section class="room" id="path">
+<div class="row"><small id="scopeLine">Inside the rollout</small><div class="group"><button id="oneExtra">Find a surprise</button><button id="oneSingle">Find a single</button></div></div>
+<div id="trace">
+<div><h2 id="traceTitle"></h2><div id="orders" class="rail"></div>
+<p id="meaning"></p><p class="minor tip">Pick a quote to shift it one place earlier. Try moving ★ last.</p>
+<div id="tiles" aria-label="Select a review order"></div><p class="minor" id="browse"></p></div>
+<div id="ticket"><small>Smallest surprises inside this batch</small><h3 id="first"></h3><p id="why"></p><div id="roots" class="rail"></div><p id="hint" class="minor"></p></div>
+</div>
+</section>
+<section class="room" id="tower">
+<div class="row"><small>The all-but-one construction</small><span class="minor">Separate calculation · exact counts</span></div>
+<h2>How late can the surprise come?</h2>
+<div class="inside"><div><p>Give each rival one line that names everyone <i>except</i> them. Any two failed lines put every rival after ★, so every line fails together.</p>
+<label for="size">Rivals and lines <output id="n"></output></label><input id="size" type="range" min="2" max="17" step="1" value="17">
+</div><div id="scaleNote"><p id="before"></p><b id="hiddenCount"></b><p id="after"></p></div></div></section>
+<details><summary>Why testing pairs still works, if we change the question</summary>
+<div class="inside"><div><h3>Try the pair’s names</h3><p>Pick two lines scheduled to go. Put everyone they name after ★ and all other rivals before ★. Keep the entire proposed rollout in effect. If the remaining rules allow this order, you have a surprise. Testing only the two deletions can hide it.</p></div>
+<div><h3>Keep the smallest groups</h3><p>For each such order record all the lines it originally failed. Discard duplicates and any set that contains a smaller one from this list. A smaller rollout has a surprise exactly when it removes every line in at least one surviving group.</p></div>
+<div><h3>Count the price</h3><p>An order that originally failed one removed line contributes once to the individual forecast. An order that now passes after failing several contributes once to the extra count. There is no double charging.</p></div>
+<div><h3>Count the names</h3><p>If no line follows from another, a first surprise requiring k lines needs at least k rival names. The all-but-one construction reaches the bound. Try Three copies to see why the hypothesis matters.</p></div></div></details>
+<details><summary>Recheck this order, its cost and every smaller rollout</summary>
+<div class="file"><p>The command records the rules, selected batch and exact order. In this command, masks start at bit zero. For the order, ★ is 1, A is 2 and so on. The sheet path can separately record the original bytes.</p>
+<code id="request"></code>
+<p><a href="README.md">Instructions</a> · <a href="examples/demo/review.json">Triangle receipt</a> · <a href="examples/demo/Invoice.lean">Lean</a> · <a href="examples/demo/Invoice.v">Rocq</a> · <a href="results/Execution.txt">Rust checks</a></p></div></details>
+<p id="scope">All orders count equally. A pass here means this checklist permits the order. The buyer still decides whether the checklist fits the job.</p></div>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),write=(id,t)=>$(id).textContent=t;
+const add=(el,tag,body,cls='')=>{let c=document.createElement(tag);c.className=cls;c.textContent=body;el.append(c);return c};
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+const indices=n=>Array.from({length:n},(_,k)=>k);
+const pressed=(b,v)=>b.setAttribute("aria-pressed",String(v));
+const names=['★','A','B','C','D','E'],colors=['#aadcca','#bdd7ec','#ffbc77','#d2d1c9'];
+const short=['Original','Single','Extra','Blocked'];
+const demos={triangle:"Rule\tRemove\tA\tB\tC\nLine 1\t1\t1\t1\t0\nLine 2\t1\t1\t0\t1\nLine 3\t1\t0\t1\t1",blue:"Rule\tRemove\tA\tB\tC\tD\tE\nLine 1\t1\t0\t1\t0\t1\t0\nLine 2\t1\t1\t0\t1\t1\t0\nLine 3\t1\t0\t0\t1\t0\t1\nLine 4\t1\t0\t0\t0\t1\t1",gold:"Rule\tRemove\tA\tB\tC\tD\tE\nLine 1\t1\t1\t1\t0\t1\t0\nLine 2\t1\t1\t0\t1\t1\t0\nLine 3\t1\t0\t1\t0\t0\t1\nLine 4\t1\t0\t0\t1\t0\t1\nLine 5\t1\t0\t0\t0\t1\t1"};
+const ones=v=>indices(8).filter(i=>v>>i&1);
+function parse(raw){
+ need(new TextEncoder().encode(raw).length<=262144,'Keep the table within 256 KiB.');
+ const [header,...rows]=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n').map(s=>s.split('\t'));
+ need(header.length>=2&&header.length<=7&&header[0]==='Rule'&&header[1]==='Remove','Start with Rule, Remove and up to five rivals. Use tab separators.');
+ need(rows.length<=8&&rows.every(row=>row.length===header.length),'Use up to eight complete rows.');
+ const labels=rows.map(r=>r[0]);
+ for(let array of [labels,header])need(array.length===new Set(array).size&&array.every(x=>x&&x===x.trim()&&Array.from(x).length<=80&&!/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(x)),'Use distinct labels of 1 to 80 characters with no edge spaces or controls.');
+ function mask(xs){return xs.reduce((v,x,i)=>{need(x==='0'||x==='1','Use 0 or 1 in every flag cell.');return v|(+x<<i)},0)}
+ return {raw,labels,m:header.length-2,columns:header.slice(2),d:rows.map(r=>mask(r.slice(2))),t:mask(rows.map(r=>r[1]))}
+}
+const digits=v=>ones(v).map(i=>i+1).join(' + ');
+const rule=u=>ones(u).map(i=>names[i+1]).join(' or ')||'Nobody qualifies';
+const word=w=>w.map(i=>names[i]).join('');
+function solve(m,d){
+ const flags=u=>d.reduce((v,g,i)=>v|(+((g&u)===g)<<i),0);
+ const cases=[];
+ function perm(prefix,rest){
+   if(!rest.length){
+     const w=prefix,u=w.slice(w.indexOf(0)+1).reduce((mask,j)=>mask|1<<(j-1),0);
+     cases.push({w,u,f:flags(u)})
+   }else for(const h of rest)perm([...prefix,h],rest.filter(i=>i!==h))
+ }
+ perm([],indices(m+1));
+ function audit(t){
+   const id=x=>!x.f?0:x.f&~t?3:(x.f&(x.f-1))?2:1;
+   const groups=[[],[],[],[]];for(let x of cases)groups[id(x)].push(x);
+   const pairs=new Set();
+   for(let i of ones(t))for(let j of ones(t))if(j<i){
+     let f=flags(d[i]|d[j]);if(!(f&~t))pairs.add(f)
+   }
+   const roots=[...pairs].filter(r=>![...pairs].some(a=>a!==r&&(a&r)===a)).sort((x,y)=>ones(x).length-ones(y).length||x-y);
+   const [was,singles,extra,blocked]=groups.map(g=>g.length);
+   return {id,roots,groups,was,singles,extra,blocked,now:was+singles+extra,kind:!extra?'additive':roots[0]===t?'first':'contains'}
+ }
+ return {m,d,cases,audit}
+}
+let epoch=0,source,current,mode,a,t,picked;
+function draw(data,which){
+ source=data;mode=which;current=solve(data.m,data.d);
+ for(const tag of ['triangle','four','copies','blue','gold'])pressed($(tag),mode===tag);
+ write('sheetType',mode==='custom'?'Imported checklist':$(mode).textContent);
+ $('ref').replaceChildren();$('ref').hidden=mode!=='custom';
+ if(mode==='custom'){
+   [...data.columns,...data.labels].forEach((name,i)=>{
+     const item=add($('ref'),'span','');add(item,'b',(i<data.m?names[i+1]:'L'+(i-data.m+1))+' · ');add(item,'bdi',name)
+   })
+ }
+ $('lines').replaceChildren();
+ if(!data.d.length)write('lines','No lines to remove. Every order passes.');
+ data.d.forEach((g,i)=>{
+   const b=add($('lines'),'button','');b.id='line'+i;
+   add(b,'b','L'+(i+1));add(b,'span',rule(g),'lineText');add(b,'span','');b.onclick=()=>set(t^(1<<i),picked)
+ });
+ $('pair').disabled=data.d.length<2;$('all').disabled=$('none').disabled=!data.d.length;
+ set(data.t,mode==='triangle'?current.cases.find(x=>word(x.w)==='★CBA'):null)
+}
+function set(mask,x){
+ t=mask;a=current.audit(t);
+ const k=current.d.length;
+ write('num',ones(t).length+' of '+k+' removed');
+ current.d.forEach((_,i)=>{
+    const b=$('line'+i),off=Boolean(t>>i&1);
+    pressed(b,off);b.lastElementChild.textContent=off?'− Removed':'Kept'
+ });
+ write('status',current.cases.length+(current.cases.length===1?' order':' orders'));
+ write('price',a.extra);write('unit',a.extra===1?'extra pass':'extra passes');
+ write('was',a.was);write('expect',a.was+a.singles);write('now',a.now);
+ $('scale').replaceChildren();$('legend').replaceChildren();
+ a.groups.forEach((g,i)=>{
+   const seg=add($('scale'),'i','');seg.style.backgroundColor=colors[i];seg.style.flex=g.length+' 0 0';seg.hidden=!g.length;
+   const label=add($('legend'),'span','');add(label,'i','').style.backgroundColor=colors[i];add(label,'span',short[i]+' '+g.length)
+ });
+ write('lesson',a.kind==='first'?'Every smaller rollout adds up exactly. This is the first one that lets an order past two or more failed lines.':
+    a.kind==='additive'?'Every newly allowed order is explained by a single line. The individual changes add up exactly.':
+    'A smaller rollout already opens a gap. Test one of the groups below to see where it starts.');
+ write('first',a.kind==='first'?'It takes all '+ones(t).length+' lines':a.kind==='additive'?'No joint error':a.roots.length+(a.roots.length===1?' minimal group':' minimal groups'));
+ write('why',a.kind==='additive'?'No smaller rollout inside this selection can have a surprise either.':
+   'A smaller selection has a surprise exactly when it includes an entire group listed here.');
+ if(a.kind==='first')write('why','Keeping any one of these lines prevents all joint errors in this selection.');
+ $('roots').replaceChildren();
+ for(let q of a.roots){
+    const b=add($('roots'),'button','Test '+digits(q));b.id='root'+q;
+    b.onclick=()=>set(q,current.cases.find(x=>x.f===q))
+ }
+ write('hint',a.kind==='additive'?'Try removing more lines.':'Each group uses line numbers. Selecting it removes only those lines.');
+ $('oneExtra').disabled=!a.extra;
+ $('oneSingle').disabled=!a.singles;
+ show(x||a.groups[2][0]||a.groups[1][0]||current.cases[0])
+}
+function show(x){
+ picked=x;const kind=a.id(x);
+ const title=['Passed all along','One deletion sufficed','Multiple deletions needed','Still blocked'];
+ write('traceTitle',title[kind]);write('scopeLine','Inspect one of '+current.cases.length+' orders');
+ const f=digits(x.f);
+ write('meaning',kind===0?'Every original line has an early rival.':kind===1?'Only line '+f+' failed. Its removal is enough.':
+  kind===2?'Failed lines '+f+'. No single deletion could save this order.':'Failed '+f+'. At least one of those lines is still in force.');
+ $('orders').replaceChildren();
+ x.w.forEach((h,i)=>{
+   if(i)add($('orders'),'span','→');
+   const b=add($('orders'),'button',names[h],h?'':'star');
+   b.id='q'+h;b.disabled=!i;b.setAttribute('aria-label',(i?'Move earlier, ':'First quote, ')+(h?names[h]:'broad quote'));
+   b.onclick=()=>{
+     const w=x.w.slice();[w[i],w[i-1]]=[w[i-1],w[i]];
+     show(current.cases.find(q=>word(q.w)===word(w)));$('q'+h).focus()
+   }
+ });
+ const few=current.m<=3;$('tiles').replaceChildren();
+ $('tiles').hidden=!few;write('browse',few?'Choose a colored order to inspect it. The colors follow the count above.':'Use the buttons above to find a changed order.');
+ if(few)a.groups.forEach((g,i)=>{for(const item of g){
+    const b=add($('tiles'),'button',word(item.w));b.style.backgroundColor=colors[i];b.setAttribute('aria-label',short[i]+' · '+word(item.w));pressed(b,item===x);
+    b.onclick=()=>{show(item);$('tiles').querySelector('[aria-pressed="true"]').focus()}
+ }});
+ write('request','python3 -B certify.py --case "impact '+[current.m,t,...current.d].join(' ')+'" --order '+x.w.map(i=>i+1).join(','))
+}
+$('triangle').onclick=()=>draw(parse(demos.triangle),'triangle');
+$('blue').onclick=()=>draw(parse(demos.blue),'blue');
+$('gold').onclick=()=>draw(parse(demos.gold),'gold');
+$('four').onclick=()=>draw({m:4,d:[7,11,13,14],t:15},'four');
+$('copies').onclick=()=>draw({m:1,d:[1,1,1],t:7},'copies');
+$('oneSingle').onclick=()=>show(a.groups[1][0]);
+$('oneExtra').onclick=()=>show(a.groups[2][0]);
+$('all').onclick=()=>set((1<<current.d.length)-1,picked);
+$('none').onclick=()=>set(0,picked);
+$('pair').onclick=()=>set(3,picked);
+function tower(){
+ const n=BigInt($('size').value),fmt=x=>x.toLocaleString('en-US');
+ let ways=1n;for(let j=1n;j<=n;j++)ways*=j;
+ write('n',Number(n));
+ write('before','One missing line adds '+fmt(ways/n)+' pass'+(ways/n===1n?'':'es')+'. Every smaller rollout adds up exactly.');
+ write('hiddenCount',fmt(ways)+' extra passes');
+ write('after','Remove all '+n+' lines. New passes double the single-test forecast. Every order with ★ first is the surprise.')
+}
+$('size').oninput=tower;tower();
+$('print').onclick=()=>window.print();
+function sheet(){
+ const header=['Rule','Remove',...(source.columns||names.slice(1,current.m+1))];
+ const rows=current.d.map((g,i)=>[source.labels?.[i]||('Line '+(i+1)),t>>i&1,...indices(current.m).map(j=>g>>j&1)]);
+ return [header,...rows].map(r=>r.join('\t')).join('\n')
+}
+function editor(open){
+ epoch++;
+ $('source').hidden=!open;$('open').setAttribute('aria-expanded',open);$('app').hidden=open;
+ $('open').textContent=open?'Return to review':'Review my sheet';
+ $('file').value='';write('problem','');
+ $('input').value=open?sheet():'';
+ $('apply').disabled=false;
+ if(open)$('input').focus()
+}
+$('open').onclick=()=>editor($('source').hidden);
+$('cancel').onclick=()=>editor(false);
+$('apply').onclick=()=>{try{draw(parse($('input').value),'custom');editor(false)}catch(e){write('problem',e.message)}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const k=++epoch;
+ $('input').value='';$('apply').disabled=true;
+ try{
+  need(f.size<=262144,'This file exceeds 256 KiB.');
+  let raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(k!==epoch)return;
+  $('input').value=raw;write('problem','');$('apply').disabled=false;
+ }catch(e){if(k===epoch){write('problem',e.message);$('apply').disabled=false}}
+};
+
+$('input').oninput=()=>{epoch++;$('apply').disabled=false};
+$('triangle').click();
+</script></body></html>

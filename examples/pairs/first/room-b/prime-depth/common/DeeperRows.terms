@@ -1,0 +1,18 @@
+@@ Two : Rows → Nat → Prop
+fun s k => sameReadings s k anchorsSet k
+@@ Minimum : Rows → Nat → Prop
+fun s k => anyS (fun t => implies (sameReadings s k t k) (leN 2 (sizeOfSet t)))
+@@ All : Rows → Nat → Prop
+fun s k => anyS (fun t => implies (subsetOf t s)
+  (implies (sameReadings s k t (nextN k)) (sameSet t s)))
+@@ EnoughLaw : Prop
+anyS (fun s => implies (valid s) (allN (fun k => Two s k)))
+@@ NeededLaw : Prop
+anyS (fun s => implies (valid s) (allN (fun k =>
+  implies (ltN 0 k) (Minimum s k))))
+@@ EveryLaw : Prop
+anyS (fun s => implies (valid s) (allN (fun k => All s k)))
+@@ JumpLaw : Prop
+allN (fun n => allN (fun k => implies (ltN 0 k) (someS (fun s =>
+  both (valid s) (both (leN n (sizeOfSet s)) (both (subsetOf anchorsSet s)
+   (both (Two s k) (both (Minimum s k) (All s k)))))))))

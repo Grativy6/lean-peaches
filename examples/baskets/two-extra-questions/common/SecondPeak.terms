@@ -1,0 +1,197 @@
+@@ Weight
+fun m a i => times m (times (successor i) (minus a i))
+@@ Span
+fun c p => minus (addN c (addN c p)) one
+@@ Crown
+fun m c p => times m (times c (addN c p))
+@@ Step
+fun m p => times m (successor p)
+@@ Shelf
+fun m c p => minus (Crown m c p) (Step m p)
+@@ Admits
+fun m s v => both (RangeOK lit m s)
+  (both (ltN zero (total s)) (sameBag v (Sheet lit m s)))
+@@ Bounded
+fun v h j => allN (fun z => implies (has z v)
+  (either (eqN z h) (leN z j)))
+@@ Ridge
+fun v h j => both (eqN (high v) h) (eqN (below v (high v)) j)
+@@ LowPair
+fun v m => Ridge v (times m two) zero
+@@ Tall
+fun v m => both (ltN (times m three) (high v))
+  (both (eqN (minus (high v) (below v (high v))) m)
+    (eqN (hits v (below v (high v))) (times two (hits v (high v)))))
+@@ Wide
+fun v m => both (leN (times m six) (high v))
+  (both (eqN (minus (high v) (below v (high v))) (times m two))
+    (either (eqN (hits v (below v (high v))) (hits v (high v)))
+      (both (eqN (high v) (times m six)) (has (times m three) v))))
+@@ Twin
+fun v => sameN (hits v (high v)) (hits v (below v (high v)))
+@@ Formula
+fun h j b => choose (orB b (atLeast (times three (minus h j)) h))
+    (ratio (minus h j) two) (minus h j)
+@@ ReadScale
+fun v => Formula (high v) (below v (high v)) (Twin v)
+@@ GridRead
+fun v => choose (orB (sameN (high v) (divisor v))
+  (sameN (hits v (high v)) (hits v (minus (high v) (divisor v)))))
+    (ratio (divisor v) two) (divisor v)
+@@ Factors
+fun v => Decode lit (ReadScale v) v
+@@ Partner
+fun m => chooseRow (sameN m one) blank (push m blank)
+@@ Origin
+fun r s v => both (Valid r s) (sameBag v (Sheet lit (timesAll r) s))
+@@ Works
+fun v => someRow (fun r => someRow (fun s => Origin r s v))
+@@ Confirm
+fun v => andB (atLeast (ReadScale v) one)
+  (andB (longEnough (Factors v))
+    (andB (andB (atLeast (total (Factors v)) three) (oddN (total (Factors v))))
+      (bagTest v (Sheet lit (ReadScale v) (Factors v)))))
+@@ Copper
+push two (push two (push two (push eleven (push eleven blank))))
+@@ Olive
+push six (push six (push sixteen blank))
+@@ LeftMail
+Sheet lit two Copper
+@@ RightMail
+Sheet lit one Olive
+@@ SameWindow
+fun u v => both (eqN (total u) (total v)) (both (eqN (high u) (high v))
+  (both (eqN (below u (high u)) (below v (high v)))
+    (eqN (hits u (high u)) (hits v (high v)))))
+@@ Quote
+fun v => Drawers (Partner (ReadScale v)) (Factors v)
+@@ Serves
+fun v n => allRows (fun r => allRows (fun s =>
+    implies (Origin r s v) (leN (Drawers r s) n)))
+@@ Fourteen
+push (times two four) blank
+@@ ThirdMail
+Sheet lit (times two four) Wings
+@@ Multiply
+fun k v => mapN (fun x => times k x) v
+@@ ValueLaw
+allN (fun m => allN (fun a => allN (fun x =>
+  iffP (has x (Strip lit m a)) (someN (fun i => both (ltN i a) (eqN x (Weight m a i)))))))
+@@ UnitLaw
+allN (fun m => allN (fun c => allN (fun p => allN (fun i =>
+  implies (ltN zero m) (implies (leN two c) (implies (leN p one)
+   (implies (ltN i (Span c p))
+     (both (iffP (eqN (Weight m (Span c p) i) (Crown m c p))
+       (either (eqN (successor i) c) (eqN (successor i) (addN c p))))
+       (iffP (eqN (Weight m (Span c p) i) (Shelf m c p))
+         (either (eqN (addN i two) c) (eqN i (addN c p))))))))))))
+@@ BlockLaw
+allN (fun m => allN (fun c => allN (fun p =>
+  implies (ltN zero m) (implies (leN two c) (implies (leN p one)
+    (both (Bounded (Strip lit m (Span c p)) (Crown m c p) (Shelf m c p))
+      (both (eqN (hits (Strip lit m (Span c p)) (Crown m c p)) (successor p))
+        (eqN (hits (Strip lit m (Span c p)) (Shelf m c p)) two))))))))
+@@ ShortLaw
+allN (fun m => allN (fun c => allN (fun p => allN (fun b => allN (fun x =>
+  implies (ltN zero m) (implies (leN two c) (implies (leN p one)
+    (implies (ltN b (Span c p)) (implies (has x (Strip lit m b))
+      (both (leN x (Shelf m c p)) (implies (eqN x (Shelf m c p))
+        (both (eqN c two) (both (eqN p one) (eqN b three))))))))))))))
+@@ PeakLaw
+allN (fun m => allRows (fun s => allRows (fun v => allN (fun c => allN (fun p =>
+  implies (Admits m s v) (implies (leN two c) (implies (leN p one)
+    (implies (eqN (high s) (Span c p))
+      (both (Ridge v (Crown m c p) (Shelf m c p))
+        (both (eqN (hits v (Crown m c p)) (times (successor p) (hits s (Span c p))))
+         (leN (times two (hits s (Span c p))) (hits v (Shelf m c p)))))))))))))
+@@ FlatLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (implies (eqN (high s) two) (LowPair v m)))))
+@@ ProfileLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (either (LowPair v m) (either (Tall v m) (Wide v m))))))
+@@ BitLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (eqN (ReadScale v) m))))
+@@ WindowLaw
+both (Origin (push two blank) Copper LeftMail) (both (Origin blank Olive RightMail)
+  (both (eqN (Drawers (push two blank) Copper) (Drawers blank Olive))
+    (both (SameWindow LeftMail RightMail) (deny (eqB (Twin LeftMail) (Twin RightMail))))))
+@@ NeedLaw
+allRules (fun f =>
+  deny (allRows (fun r => allRows (fun s => allRows (fun v =>
+    implies (Origin r s v) (eqN (f (high v) (below v (high v))) (timesAll r)))))))
+@@ DivisorLaw
+allRows (fun v => allN (fun x =>
+  iffP (divides x (divisor v)) (allN (fun z => implies (has z v) (divides x z)))))
+@@ GridLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (either (eqN (divisor v) m) (eqN (divisor v) (times m two))))))
+@@ SecondLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (eqN (GridRead v) m))))
+@@ CrossLaw
+allRows (fun r => allRows (fun s => allRows (fun u => allRows (fun v =>
+  implies (Explains r s u v) (both (eqN (MinimumCount u) (ReadScale v))
+  (eqN (MinimumCount u) (GridRead v)))))))
+@@ PeelingLaw
+allN (fun m => allRows (fun s => allRows (fun v =>
+  implies (Admits m s v) (sameBag (Factors v) s))))
+@@ NecessityLaw
+allRows (fun r => allRows (fun s => allRows (fun v =>
+  implies (Origin r s v) (both (eqN (timesAll r) (ReadScale v))
+    (sameBag s (Factors v))))))
+@@ CompletionLaw
+allRows (fun v =>
+  implies (Works v) (Origin (Partner (ReadScale v)) (Factors v) v))
+@@ ChoicesLaw
+allRows (fun r => allRows (fun s => allRows (fun v =>
+  iffP (Origin r s v)
+   (both (Works v) (both (Valid r s)
+     (both (eqN (timesAll r) (ReadScale v)) (sameBag s (Factors v))))))))
+@@ DecisionLaw
+allRows (fun v =>
+  iffP (eqB (Confirm v) lit) (Works v))
+@@ NoLaw
+allRows (fun v =>
+  iffP (eqB (Confirm v) off) (deny (Works v)))
+@@ ProductLaw
+allRows (fun r =>
+  implies (allN (fun a => implies (has a r) (leN two a)))
+   (both (leN (minus (mass r) (total r)) (minus (timesAll r) one))
+     (iffP (eqN (minus (mass r) (total r)) (minus (timesAll r) one))
+       (leN (total r) one))))
+@@ FloorLaw
+allRows (fun r => allRows (fun s => allRows (fun v =>
+  implies (Origin r s v)
+    (both (leN (Drawers r s) (Quote v))
+      (iffP (eqN (Drawers r s) (Quote v)) (leN (total r) one))))))
+@@ BudgetLaw
+allRows (fun v => allN (fun n =>
+  implies (Works v) (iffP (Serves v n) (leN (Quote v) n))))
+@@ ThreeLaw
+both (Origin Wings Wings ThirdMail)
+    (both (Origin (push two (push four blank)) Wings ThirdMail)
+      (both (Origin Fourteen Wings ThirdMail)
+        (both (ltN (Drawers Wings Wings) seventeen)
+          (both (eqN (Drawers (push two (push four blank)) Wings) seventeen)
+            (ltN seventeen (Drawers Fourteen Wings))))))
+@@ ExposeLaw
+allRows (fun u => allRows (fun v =>
+  implies (Possible u v) (both (eqN (MinimumCount u) (ReadScale v))
+    (eqN (MinimumCount u) (GridRead v)))))
+@@ MapLaw
+allN (fun k => allN (fun m => allRows (fun s =>
+  eqR (Multiply k (Sheet lit m s)) (Sheet lit (times k m) s))))
+@@ AmplifyLaw
+allRows (fun r => allRows (fun s => allRows (fun v => allN (fun k =>
+  implies (Origin r s v) (implies (ltN zero k)
+    (Origin (Partner (times k (timesAll r))) s (Multiply k v)))))))
+@@ MultiplyLaw
+allRows (fun v => allN (fun k =>
+  implies (Works v) (implies (ltN zero k) (both (Works (Multiply k v))
+    (both (eqN (ReadScale (Multiply k v)) (times k (ReadScale v)))
+       (sameBag (Factors (Multiply k v)) (Factors v)))))))
+@@ DetachedLaw
+allRows (fun u => allRows (fun v => allN (fun k =>
+  implies (Possible u v) (implies (ltN one k) (deny (Possible u (Multiply k v)))))))

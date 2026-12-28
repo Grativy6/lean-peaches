@@ -1,0 +1,49 @@
+@@ bottom
+  fun d q => half (sub (plus d 1) q)
+@@ middle
+  fun d q => total (plus q 1) (fun i => select d (plus (bottom d q) i))
+@@ peak
+  fun m => zeroCase m 0 (select m (half m))
+@@ FixedLaw
+  allN (fun n => allN (fun m => iffP (fixed n m) (leN n (peak m))))
+@@ AdaptiveLaw
+  allN (fun n => allN (fun d => iffP (adaptive n d) (leN n (scale d))))
+@@ LinkLaw
+  allN (fun n => allN (fun d => iffP (menu n d 1) (fixed n (plus d 1))))
+@@ ReceiptLaw
+  allN (fun n => allPlans (fun p => iffP (matchesAll n p) (separates n p)))
+@@ IdentityLaw
+  allN (fun n => allPlans (fun p => given (matchesAll n p)
+    (allN (fun i => allN (fun j => given (ltN i n) (given (ltN j n)
+      (given (same p i j) (eqN i j))))))))
+@@ MenuLaw
+  allN (fun n => allN (fun d => allN (fun q => given (ltN 0 q)
+    (iffP (menu n d q) (leN n (seats d q))))))
+@@ RuleLaw
+  allN (fun d => allN (fun q => eqN (seats d q) (middle d q)))
+@@ ConstructionLaw
+  allN (fun n => allN (fun d => allN (fun q => given (ltN 0 q)
+    (given (leN n (seats d q)) (strategy n d q (makePlan d q))))))
+@@ FullLaw
+  allN (fun d => allN (fun q => given (ltN 0 q)
+    (iffP (menu (scale d) d q) (leN d q))))
+@@ WireLaw
+  allN (fun n => allN (fun k => iffP (single n k) (menu n (plus k 1) 1)))
+@@ FourLaw
+  allN (fun n => iffP (visible n 2) (leN n 41))
+@@ FiveLaw
+  allN (fun n => iffP (visible n 1) (leN n 42))
+@@ TogetherLaw
+  allN (fun n => iffP (joint n 1 2) (leN n 41))
+@@ FrontierLaw
+  allN (fun h => allN (fun q => iffP (joint 42 h q)
+    (either (both (eqN h 0) (leN 2 q)) (both (eqN h 1) (leN 3 q)))))
+@@ OriginalLaw
+  both (both (both (fixed 17 6) (deny (fixed 17 5)))
+      (both (adaptive 17 5) (deny (adaptive 17 4))))
+    (both (both (fixed 42 8) (deny (fixed 42 7)))
+      (both (adaptive 42 6) (deny (adaptive 42 5))))
+@@ PricesLaw
+  both (eqN (seats 6 1) 35) (both (eqN (seats 6 2) 50)
+    (both (eqN (seats 6 3) 56) (both (eqN (seats 6 4) 62)
+      (both (eqN (seats 6 5) 63) (eqN (seats 6 6) 64)))))

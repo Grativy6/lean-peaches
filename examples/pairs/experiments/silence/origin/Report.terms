@@ -1,0 +1,59 @@
+@@ OnceLaw : Prop
+allC (fun s => allN (fun n =>
+  eqN (copies s (options n)) (matching (lengthN s) n)))
+@@ SizeLaw : Prop
+allL (fun a =>
+  eqN (number (roll a)) (twoPower (number a)))
+@@ PriceLaw : Prop
+allN (fun n => allN (fun w =>
+  given (leN w n)
+  (both (eqN (add (cost n w) (slot w)) (add n 1))
+  (both (leN (cost n w) n) (both (leN (cost n w) (add (sub n w) 1))
+  (either (eqN (cost n w) n) (eqN (cost n w) (add (sub n w) 1))))))))
+@@ PrintLaw : Prop
+allL (fun a => allN (fun k =>
+  given (leN k (amount a))
+  (eqN (freq a k) (times (sub (add (amount a) 1) k) (prints a)))))
+@@ TieLaw : Prop
+allL (fun a =>
+  eqN (freq a 1) (add (ways a 1) (ways a 0)))
+@@ PrefixLaw : Prop
+allN (fun b => allN (fun g => allL (fun a => allL (fun c =>
+  given (ltN 0 b)
+  (given (sorted b g a)
+  (given (sorted b g c)
+  (allN (fun d =>
+  iffP (same d a c) (eqL (low d a) (low d c))))))))))
+@@ KnownLaw : Prop
+allN (fun n => allN (fun g => allN (fun r => allN (fun d =>
+  iffP (fixedOK n g r d) (leN (known n g r) d)))))
+@@ UnknownLaw : Prop
+allN (fun n => allN (fun g => allN (fun d =>
+  iffP (freeOK n g d) (leN (unknown n g) d))))
+@@ MirrorLaw : Prop
+allL (fun a => allN (fun i => allN (fun j =>
+  given (eqN (add i j) (amount a))
+  (eqN (ways a i) (ways a j)))))
+@@ CleanLaw : Prop
+allN (fun n => allN (fun g => allR (fun u =>
+  iffP (checks n g u) (touches n (unknown n g) u))))
+@@ RobustLaw : Prop
+allN (fun n => allN (fun g => allR (fun u =>
+  iffP (proofRead n g u) (paired n (unknown n g) u))))
+@@ RepeatLaw : Prop
+allN (fun n => allN (fun g => allN (fun r =>
+  proofKnown n g r (ends n (known n g r)))))
+@@ CenterLaw : Prop
+allN (fun n => allN (fun g =>
+  iffP (proofRead n g full) (either (eqN n 0) (either (ltN 0 g) (odd n)))))
+@@ FirstLaw : Prop
+both (eqN (freq alpha 1) 1) (eqN (freq beta 1) 2)
+@@ LaterLaw : Prop
+both (same 7 beta gamma) (both (eqN (freq beta 8) 0) (eqN (freq gamma 8) 1))
+@@ SeventeenLaw : Prop
+both (same 5 sixEight sevens) (both (eqN (freq sixEight 6) 1) (eqN (freq sevens 6) 0))
+@@ LostLaw : Prop
+both (tied full ten halves 5 5) (both (eqN (freq ten 5) 0) (eqN (freq halves 5) 2))
+@@ PricesLaw : Prop
+both (eqN (known 17 0 5) 6) (both (eqN (known 17 1 5) 4)
+ (both (eqN (known 33 0 5) 14) (both (eqN (known 33 1 5) 12) (eqN (unknown 17 0) 8))))

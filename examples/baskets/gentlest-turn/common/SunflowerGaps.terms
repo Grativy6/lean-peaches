@@ -1,0 +1,117 @@
+@@ Admits
+fun m l => yes (every l m)
+@@ Only
+fun m s l => both (Admits m l) (deny (Admits s l))
+@@ Answer
+fun m s l => verdict (every l m) (every l s)
+@@ Disjoint
+fun m s => allP (fun p => imp (yes (m p)) (deny (yes (s p))))
+@@ Separable
+fun m s => allS (fun l => imp (deny (same (lengthOf l) noneN))
+  (deny (both (Admits m l) (Admits s l))))
+@@ Lens
+fun r a e p => disk (plus a (cut (sizeZ (xx p)) e)) (cut (sizeZ (yy p)) e) r
+@@ Seam
+fun a e p => andB (leb (sizeZ (xx p)) (plus a e)) (leb (sizeZ (yy p)) e)
+@@ ClosedBy
+fun r a d p => andB (Seam a noneN p) (pairLe (sizeZ (xx p)) r d a)
+@@ Nested
+fun s m => allP (fun p => imp (yes (s p)) (yes (m p)))
+@@ Xdiff
+fun a b => subZ (xx b) (xx a)
+@@ Ydiff
+fun a b => subZ (yy b) (yy a)
+@@ Area
+fun a b c => subZ (mulZ (Xdiff a b) (Ydiff a c)) (mulZ (Ydiff a b) (Xdiff a c))
+@@ Room
+fun a b c => addZ (addZ (mag (Xdiff a b)) (mag (Xdiff a c)))
+  (addZ (mag (Ydiff a b)) (mag (Ydiff a c)))
+@@ Near
+fun w a b c => smaller (mag (Area a b c)) (mulZ (castZ w) (Room a b c))
+@@ Norm
+fun u v => addZ (mag u) (mag v)
+@@ Proper
+fun u v => deny (eqZ (Norm u v) zz)
+@@ Dot
+fun u v p => addZ (mulZ u (xx p)) (mulZ v (yy p))
+@@ Band
+fun w u v h p => smaller (mag (subZ (addZ (Dot u v p) (Dot u v p)) h))
+  (mulZ (castZ w) (Norm u v))
+@@ AnyLine
+fun l => someZ (fun u => someZ (fun v => someZ (fun h =>
+  both (Proper u v) (Admits (Band noneN u v h) l))))
+@@ Flat
+fun l => tri l (fun a b c => eqZ (Area a b c) zz)
+@@ Breaks
+fun l => someP (fun a => someP (fun b => someP (fun c =>
+  both (member l a) (both (member l b) (both (member l c) (deny (eqZ (Area a b c) zz)))))))
+@@ Scan
+fun w k l => afterTwo (Near w) k l
+@@ Ceiling
+fun w l n => allZ (fun u => allZ (fun v => allZ (fun h =>
+  imp (Proper u v) (below (hits l (Band w u v h)) n))))
+@@ Attains
+fun w l n => someZ (fun u => someZ (fun v => someZ (fun h =>
+  both (Proper u v) (same (hits l (Band w u v h)) n))))
+@@ CanExplain
+fun w l f => someZ (fun u => someZ (fun v => someZ (fun h =>
+  both (Proper u v) (below (lengthOf l) (plus (hits l (Band w u v h)) f)))))
+@@ SupportLaw
+allM (fun m => allS (fun l => 
+  iffP (Admits m l) (allP (fun p => imp (member l p) (yes (m p))))))
+@@ MeetingLaw
+allM (fun m => allM (fun s => allS (fun l => 
+  iffP (same (Answer m s l) yesN) (Only m s l))))
+@@ SplittingLaw
+allM (fun m => allM (fun s => allS (fun l => 
+  iffP (same (Answer m s l) two) (Only s m l))))
+@@ TiedLaw
+allM (fun m => allM (fun s => allS (fun l => 
+  iffP (same (Answer m s l) (plus yesN two)) (both (Admits m l) (Admits s l)))))
+@@ OutsideLaw
+allM (fun m => allM (fun s => allS (fun l => 
+  iffP (same (Answer m s l) noneN) (both (deny (Admits m l)) (deny (Admits s l))))))
+@@ SilenceLaw
+allM (fun m => allM (fun s => 
+  same (Answer m s bare) (plus yesN two)))
+@@ UniversalLaw
+allM (fun m => allM (fun s => 
+  iffP (Separable m s) (Disjoint m s)))
+@@ CenterLaw
+allN (fun r => allN (fun a => allN (fun e => 
+  imp (below a r) (same (Answer (Lens r a e) (Seam a e) (solo origin)) (plus yesN two)))))
+@@ HalfLaw
+allN (fun r => allN (fun a => allN (fun e => 
+  iffP (Nested (Seam a e) (Lens r a e)) (below (plus a a) r))))
+@@ NoSplitOnlyLaw
+allN (fun r => allN (fun a => allN (fun e => 
+  iffP (allS (fun l => deny (Only (Seam a e) (Lens r a e) l))) (below (plus a a) r))))
+@@ PinchLaw
+allN (fun r => allN (fun a => allN (fun d => 
+  iffP (someP (fun p => yes (ClosedBy r a d p))) (yes (pairLe noneN r d a)))))
+@@ CompleteLaw
+allN (fun r => allN (fun a => allP (fun p => 
+  iffP (yes (ClosedBy r a r p)) (yes (Seam a noneN p)))))
+@@ StripLaw
+allN (fun w => allZ (fun u => allZ (fun v => allZ (fun h => allP (fun p => allP (fun q => allP (fun z => 
+  imp (Proper u v) (imp (yes (Band w u v h p)) (imp (yes (Band w u v h q))
+    (imp (yes (Band w u v h z)) (yes (Near w p q z))))))))))))
+@@ LineLaw
+allS (fun l => 
+  iffP (AnyLine l) (Flat l))
+@@ TriangleLaw
+allS (fun l => 
+  iffP (deny (AnyLine l)) (Breaks l))
+@@ TwoLaw
+allP (fun p => allP (fun q => 
+  AnyLine (duet p q)))
+@@ UnframedLaw
+allM (fun m => allS (fun l => 
+  iffP (both (Admits m l) (deny (AnyLine l))) (both (Admits m l) (Breaks l))))
+@@ BoundLaw
+allN (fun w => allN (fun n => allS (fun l => 
+  imp (yes (Scan w n l)) (Ceiling w l (plus n two)))))
+@@ ThresholdLaw
+allN (fun w => allS (fun l => allN (fun n => allN (fun f => 
+  imp (Ceiling w l n) (imp (Attains w l n)
+    (iffP (CanExplain w l f) (below (lengthOf l) (plus n f))))))))

@@ -1,0 +1,96 @@
+[Lean]
+import NextPrime
+import PaceCut
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Compare the original ring contract with Room B's universal clock.
+Bit zero is always the final change, read in the direction of time. -/
+namespace TwoReaders
+
+def allN (p : Nat → Prop) := ∀ n, p n
+def iffP (p q : Prop) := p ↔ q
+def both (p q : Prop) := p ∧ q
+def deny (p : Prop) := ¬p
+def soon (n h : Nat) := n + 1 < h
+def prime (h : Nat) := Nat.Prime h
+def handoff := First.worksAt
+def seen := PaceCut.Visible
+def reader : Nat → Prop
+  | 0 => True
+  | h+1 => ∃ F : RingJob.Word (h+1) → Fin (h+1), RingJob.correct F
+def earliest := First.first
+def timely := PaceCut.First
+def noPace (h : Nat) := ¬ ∃ r f : Nat, r < h ∧ 0 < f ∧ f ≤ r ∧ f+1 < h
+
+abbrev History := Nat → Bool
+def record (w : History) : Nat → Nat × Nat
+  | 0 => (0,0)
+  | t+1 => let past := record w t
+           if w (t+1) then (past.1 + 1,t+1) else past
+def anyHistory (p : History → Prop) := ∃ w, p w
+def composite := PaceCut.Factor
+def large (h : Nat) := 4 < h
+def ready (h : Nat) (w : History) :=
+  let p := record w (h-1)
+  w 0 = true ∧ 0 < p.1 ∧ p.1 ≤ p.2 ∧ p.2 < h ∧ p.1 + 1 < h ∧
+    ∃ i : Fin h, w i.val = false
+def quiet (h : Nat) (w : History) :=
+  let p := record w (h-1)
+  p.1 * h = (p.1+1) * p.2
+def twins (h : Nat) (w : History) := ∃ d : Fin h, 0 < d.val ∧
+  ∀ i : Fin h, w ((d.val+i.val)%h) = w i.val
+def onceAround (i : Nat) := decide (i = 0 ∨ i = 1 ∨ i = 4)
+def twiceAround (i : Nat) := decide (i = 0 ∨ i = 1 ∨ i = 3 ∨ i = 4)
+[Rocq]
+From Stdlib Require Import Arith Lia Bool List.
+Require PaceCut.
+
+(* A history uses only the first h positions. Readers see equal words when all
+   h positions agree. This includes different extensions beyond the last bit. *)
+Definition History := nat -> bool.
+Definition marked (h : nat) (w : History) :=
+  0 < h /\ w 0=true /\ exists i, i<h /\ w i=false.
+Definition coverage (n h : nat) :=
+  n < h /\ forall p : History, exists w, marked h w /\ forall i, i<n -> w (S i) = p i.
+Definition edge (h : nat) (w : History) (i : nat) :=
+  w (i mod h) && negb (w ((i+1) mod h)).
+Definition rotated (h : nat) (w : History) (s : nat) (u : History) :=
+  forall i, i<h -> u i = w ((s+i) mod h).
+Definition correct (h : nat) (F : History -> nat) :=
+  forall w, marked h w -> F w < h /\ edge h w (F w)=true /\
+    forall s, s<h -> w s=true -> forall u, rotated h w s u ->
+      (s+F u) mod h=F w.
+Definition reader (h : nat) := exists F, correct h F.
+Definition handoff (n h : nat) := coverage n h /\ reader h.
+Definition earliest (n h : nat) := handoff n h /\ forall j, handoff n j -> h <= j.
+Definition prime (h : nat) := 2 <= h /\ forall k, 2 <= k -> k < h -> ~ Nat.divide k h.
+Definition allN (p : nat -> Prop) := forall n, p n.
+Definition iffP (p q : Prop) := p <-> q.
+Definition both (p q : Prop) := p /\ q.
+Definition deny (p : Prop) := ~p.
+Definition soon (n h : nat) := n+1<h.
+Definition seen := PaceCut.Visible.
+Definition timely := PaceCut.First.
+Definition noPace (h : nat) := ~ exists r f, r < h /\ 0 < f /\ f <= r /\ f+1 < h.
+
+Fixpoint record (w : History) (k : nat) : nat * nat :=
+  match k with
+  | 0 => (0,0)
+  | S t => let past := record w t in
+           if w (S t) then (fst past + 1,S t) else past
+  end.
+Definition anyHistory (p : History -> Prop) := exists w, p w.
+Definition composite := PaceCut.Factor.
+Definition large (h : nat) := 4<h.
+Definition ready (h : nat) (w : History) :=
+  let p := record w (h-1) in
+  w 0=true /\ 0<fst p /\ fst p <= snd p /\ snd p<h /\ fst p+1<h /\
+  exists i, i<h /\ w i=false.
+Definition quiet (h : nat) (w : History) :=
+  let p := record w (h-1) in fst p * h = (fst p+1) * snd p.
+Definition twins (h : nat) (w : History) := exists d, d < h /\ 0 < d /\
+  forall i, i<h -> w ((d+i) mod h) = w i.
+Definition onceAround (i : nat) := (i =? 0) || (i =? 1) || (i =? 4).
+Definition twiceAround (i : nat) := (i =? 0) || (i =? 1) || (i =? 3) || (i =? 4).

@@ -1,0 +1,46 @@
+@@ Split : (Nat → Nat) → Nat → Nat → Prop
+fun c b m => allN (fun t => implies (leN t (span m))
+  (both (eqN (gap c (plusN b (timesN (power m) t)))
+             (plusN (gap c b) (timesN 2 (extra c b m t))))
+    (leN (extra c b m t) (width c b))))
+@@ Available : Nat → Nat → Nat → (Nat → Nat) → Prop
+fun n u k p => someTable (fun a => serves n u k p a)
+@@ Paced : Nat → Nat → Nat → (Nat → Nat) → Prop
+fun n u k p => both (serves n u k p (tickets u p)) (evenAt n u p (tickets u p))
+@@ EndMatch : Nat → Nat → (Nat → Nat → Nat) → (Nat → Nat → Nat) → Prop
+fun n u a b => allN (fun j => implies (ltN j u) (eqN (load a n j) (load b n j)))
+@@ Carries : Nat → Nat → (Nat → Nat → Nat) → (Nat → Nat → Nat) → (Nat → Nat) → Prop
+fun n u a b f => allN (fun x => implies (ltN x u)
+  (both (ltN (f x) u) (allN (fun i => implies (ltN i n) (eqN (a i x) (b i (f x)))))))
+@@ OriginalLaw : Prop
+onCounts (fun c => allN (fun b => eventually (fun m =>
+  both (Split c b m) (price (span m) (width c b) (columns b) (moved c b m)))))
+@@ CapacityLaw : Prop
+allN (fun n => allN (fun u => allN (fun k => allMap (fun p =>
+  iffP (Available n u k p) (price n u k p)))))
+@@ PaceLaw : Prop
+allN (fun n => allN (fun u => allN (fun k => allMap (fun p =>
+  iffP (Paced n u k p) (price n u k p)))))
+@@ MeterLaw : Prop
+allN (fun u => allMap (fun p => allN (fun t => allN (fun j =>
+  implies (ltN j u)
+    (eqN (load (tickets u p) t j) (divide (plusN (bill t p) j) u))))))
+@@ RealizationLaw : Prop
+onCounts (fun c => allN (fun b => eventually (fun m =>
+  both (Split c b m) (Paced (span m) (width c b) (columns b) (moved c b m)))))
+@@ CostLaw : Prop
+allN (fun n => allN (fun u => allN (fun k => allMap (fun p =>
+  allTable (fun a => allTable (fun b => implies (clash n u k p a b)
+    (both (leN 2 u) (both (leN 2 k) (ltN u (bill n p))))))))))
+@@ FirstLaw : Prop
+allN (fun u => allN (fun k => implies (leN 2 u) (implies (leN 2 k)
+  (clash (nextN u) u k (fun _ => 1) (play noB u) (play yesB u)))))
+@@ NameLaw : Prop
+allN (fun n => allN (fun u => allN (fun k => allMap (fun p =>
+  allTable (fun a => allTable (fun b => implies (clash n u k p a b)
+    (negP (someMap (fun f => Carries n u a b f)))))))))
+@@ HistoryLaw : Prop
+allN (fun n => allN (fun u => allTable (fun a => allTable (fun b =>
+  implies (allN (fun t => implies (leN t n) (EndMatch t u a b)))
+    (allN (fun i => allN (fun j => implies (ltN i n)
+      (implies (ltN j u) (eqN (a i j) (b i j))))))))))

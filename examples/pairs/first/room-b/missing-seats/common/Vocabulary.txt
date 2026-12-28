@@ -1,0 +1,79 @@
+[Lean]
+import TwoKinds
+open Window.K Window.Shorter Window.Warning Window.Roots
+noncomputable section
+
+namespace MissingSeats
+
+def eqN (a b : Nat) := a = b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def allN (f : Nat → Prop) := ∀ i, f i
+def minusN (a b : Nat) := a-b
+def nextN (a : Nat) := a+1
+abbrev Index := Nat
+def eqI (x y : Index) := x=y
+def gradeAt := Ticket.grade
+def bill (k u : Index) := Ticket.charge k u
+def warned := Extra
+def hit (n k : Nat) := k<n ∧ ∃ j : Nat, ways n k=2^j
+def pass := Ticket.admitRow
+def late (k n : Nat) := start k≤n.log2
+def uniformCost (k c : Nat) := ∀ u, start k≤u → Ticket.charge k u ≤ Ticket.offer c k u
+def rateK := Ticket.grade
+def prior (k r : Nat) :=
+  ∀ s : Finset Nat, (∀ n∈s, bound k≤n.log2 ∧ Extra n k) → s.card+r≤k
+def exact (k b : Nat) :=
+  2*k+1∈exactRows k ∧ (exactRows k).Finite ∧ (exactRows k).ncard≤b
+def upper := ceiling
+def supply := Ticket.panel
+def evenK (k : Nat) := k%2=0
+def lines := Ticket.dataAt
+def countHere (k b : Nat) :=
+  ∀ s : Finset Nat, (∀ n∈s, pass k n) → s.card≤b
+def together (k b : Nat) := Ticket.twoKinds k b (late k)
+def whole (k b : Nat) := Ticket.twoKinds k b (fun _ => True)
+def earlyK := Ticket.earlier
+def stripe (k t : Nat) := k=Ticket.prog t
+def beforeK (k : Nat) := start k < bound k
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia List.
+Require Import TwoKinds RateSteps CountGate AdmitMore.
+Open Scope nat_scope.
+
+Definition eqN (a b : nat) := a = b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition minusN (a b : nat) := a-b.
+Definition nextN (a : nat) := S a.
+Definition Index := Z.
+Bind Scope Z_scope with Index.
+Definition eqI (x y:Index) := x=y.
+Definition gradeAt (x:Index) : Index := RateSteps.grade x.
+Definition bill (k u:Index) : Index := RateSteps.cost k u.
+Definition warned := CountGate.warning.
+Definition hit := CountGate.hit.
+Definition pass := AdmitMore.allowed.
+Definition late := TwoKinds.late.
+Definition uniformCost k c := RateSteps.uniform (Z.of_nat k) (Z.of_nat c).
+Definition rateK k := Z.to_nat (RateSteps.grade (Z.of_nat k)).
+Definition prior k r :=
+  forall s:list nat, NoDup s -> (forall n, In n s -> (old k<=level n)%Z /\ hit n k) ->
+    length s+r<=k.
+Definition exact k b :=
+  hit (2*k+1) k /\ account (fun n=>hit n k) b.
+Definition upper := TwoKinds.ceiling.
+Definition supply := TwoKinds.panel.
+Definition evenK := TwoKinds.even.
+Definition lines := AdmitMore.dataAt.
+Definition countHere k b := small (pass k) b.
+Definition together k b := TwoKinds.twoKinds k b (late k).
+Definition whole k b := TwoKinds.twoKinds k b (fun _=>True).
+Definition earlyK := TwoKinds.earlier.
+Definition stripe := TwoKinds.prog.
+Definition beforeK k := (head (Z.of_nat k) < old k)%Z.

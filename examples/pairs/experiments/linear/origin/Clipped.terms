@@ -1,0 +1,91 @@
+@@ AreaLaw : Prop
+allN (fun l => allN (fun h =>
+  implies (leN h l)
+  (eqN (cells l (halfOf h) h) (marks l h))))
+@@ NearLaw : Prop
+allN (fun l => allN (fun c => allN (fun x => allN (fun y => allN (fun u => allN (fun v =>
+  implies (inside l c x y)
+  (implies (inside l c u v)
+  (ltN (addN (gap x u) (gap y v)) l))))))))
+@@ OldLaw : Prop
+allN (fun n => allN (fun m =>
+  iffP (works 4 n m) (old n m)))
+@@ LowerLaw : Prop
+allN (fun d => allN (fun n => allN (fun m =>
+  implies (basic d n m)
+  (leN (price d n) m))))
+@@ EvenLaw : Prop
+allN (fun l => allN (fun t =>
+  eqN (marks l (mulN 2 t)) (mulN (mulN 2 (minus l t)) t)))
+@@ PhaseLaw : Prop
+allN (fun x => allN (fun b => allN (fun q =>
+  eqN (remN (addN x (mulN b q)) (mulN 2 b)) (remN (addN x (mulN b (remN q 2))) (mulN 2 b)))))
+@@ OddLaw : Prop
+allN (fun l => allN (fun t =>
+  implies (leN (addN (mulN 2 t) 1) l)
+  (eqN (marks l (addN (mulN 2 t) 1)) (addN (mulN (step l t) t) (minus l t)))))
+@@ SeparateLaw : Prop
+allN (fun d => allN (fun n => allN (fun x => allN (fun y => allN (fun u => allN (fun v =>
+  implies (ltN (gap y v) (height d n))
+  (implies (leN (addN (gap x u) (gap y v)) d)
+  (implies (eqN (code d n x y) (code d n u v))
+  (both (eqN x u) (eqN y v))))))))))
+@@ UniqueLaw : Prop
+allN (fun d => allN (fun n => allN (fun s => allN (fun f => allN (fun g => allN (fun c => allN (fun j => allN (fun k => allN (fun a => allN (fun b =>
+  implies (agrees d n s f g c j k)
+  (implies (agrees d n s f g c a b)
+  (both (eqN j a) (eqN k b)))))))))))))
+@@ ReaderLaw : Prop
+allN (fun d => allN (fun n => allN (fun s => allN (fun f => allN (fun g => allN (fun c => allN (fun j => allN (fun k =>
+  iffP (gives (decode d n s f g c) j k) (agrees d n s f g c j k)))))))))
+@@ BlankLaw : Prop
+allN (fun d => allN (fun n => allN (fun s => allN (fun f => allN (fun c =>
+  empty (decode d n s f n c))))))
+@@ RangeLaw : Prop
+allN (fun d => allN (fun n =>
+  implies (ltN 0 n)
+  (allBook (fun book => allBatch (fun z =>
+  ltN (save d n book z) (price d n))))))
+@@ ReadLaw : Prop
+allN (fun d => allN (fun n => allBook (fun book => allBatch (fun z => allBook (fun kept => allReport (fun r =>
+  implies (allowed d n book z kept r)
+  (gives (read d n kept r (save d n book z)) (minus (lengthOf book) (lengthOf kept)) (minus (fails z) (losses r)))))))))
+@@ AnswersLaw : Prop
+allN (fun d => allN (fun n => allBook (fun book => allBatch (fun z => allBook (fun kept => allReport (fun r =>
+  implies (allowed d n book z kept r)
+  (allN (fun j => allN (fun k =>
+  implies (gives (read d n kept r (save d n book z)) j k)
+  (both (iffP (eqN j 0) (intact book kept))
+    (both (iffP (ltN 0 k) (hidden z r))
+      (iffP (ltN (mulN (losses r) n) (mulN (addN (losses r) k) (shown r))) (raised z r)))))))))))))
+@@ CountsLaw : Prop
+allN (fun d => allN (fun n => allBook (fun book => allBatch (fun z => allBook (fun book2 => allBatch (fun batch => allBook (fun kept => allReport (fun r =>
+  implies (allowed d n book z kept r)
+  (implies (allowed d n book2 batch kept r)
+  (implies (eqN (save d n book z) (save d n book2 batch))
+  (both (eqN (lengthOf book) (lengthOf book2)) (eqN (fails z) (fails batch)))))))))))))
+@@ MinimumLaw : Prop
+allN (fun d => allN (fun n => allN (fun m =>
+  implies (ltN 0 n)
+  (iffP (works d n m) (leN (price d n) m)))))
+@@ RateLaw : Prop
+allN (fun d => allN (fun n => allN (fun m =>
+  implies (ltN 0 n)
+  (iffP (basic d n m) (works d n m)))))
+@@ SlopeLaw : Prop
+allN (fun a =>
+  deny (separateSlope a))
+@@ AlternativeLaw : Prop
+allN (fun x => allN (fun y => allN (fun u => allN (fun v =>
+  implies (ltN (gap y v) 4)
+  (implies (leN (addN (gap x u) (gap y v)) 4)
+  (implies (eqN (alternative x y) (alternative u v))
+  (both (eqN x u) (eqN y v))))))))
+@@ TieLaw : Prop
+eqN (code 4 4 0 0) (code 4 4 0 4)
+@@ SampleLaw : Prop
+gives (decode 4 4 7 0 2 (code 4 4 9 1)) 2 1
+@@ ShortLaw : Prop
+eqN (price 4 4) 12
+@@ FullLaw : Prop
+eqN (price 4 5) 13

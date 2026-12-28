@@ -1,0 +1,73 @@
+[Lean]
+import PanelInputs
+open Window.Warning Window.FactorGap Window.Beyond Filter
+noncomputable section
+set_option exponentiation.threshold 1024
+set_option maxRecDepth 8192
+
+namespace LongerView
+
+def ltN (a b : Nat) := a < b
+def leN (a b : Nat) := a ≤ b
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def both (a b : Prop) := a ∧ b
+def negP (a : Prop) := ¬a
+def allN (f : Nat → Prop) := ∀ i, f i
+def nextN (a : Nat) := a+1
+def data := Earlier.Counts
+def lastBound := Earlier.HighCost
+def hits := Extra
+def extra := Earlier.Other
+def halfwayRow (k n : Nat) := n=2*k+1
+def legacy (k n : Nat) := n=2*k+1 ∨ 3*(k+1)<n ∧ k^2<2^46*n
+def wide (k n : Nat) := 2^511≤n ∨ 2^279≤k
+def inside (k n : Nat) := 3*(k+1)<n ∧ k^2<Earlier.broad*n
+def below (k n c : Nat) := k^2<c*n
+def localTest (k n : Nat) := 2^511≤n ∨ Earlier.ticket Earlier.broad 512≤k
+def first := Earlier.uniform
+def second := Earlier.uniformAgain
+def transfers := Earlier.sufficient
+def buys (c h k : Nat) := Earlier.ticket c h≤k
+def enough (c h k : Nat) := c*Earlier.edge h≤k^2
+def entered (t k : Nat) := Earlier.start t≤k
+def rangeBound (t k n : Nat) := n≤t*k^2
+def earlier (t : Nat) := Earlier.start t ≤ 2^(height (t+1)/2+4) ∧ Earlier.start t<threshold (t+1)
+def eventual (t : Nat) := ∀ᶠ k : Nat in atTop, ∀ n≤t*k^2, (Extra n k ↔ n=2*k+1)
+def boxed (t k n : Nat) := k<Earlier.start t ∧ n≤t*(Earlier.start t-1)^2
+[Rocq]
+From Stdlib Require Import Arith PeanoNat ZArith Lia.
+Require Import WholeNumbers BitLength StretchAgain TwoScales Metered PanelSize.
+Open Scope nat_scope.
+
+Definition ltN (a b : nat) := a < b.
+Definition leN (a b : nat) := a <= b.
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition both (a b : Prop) := a /\ b.
+Definition negP (a : Prop) := ~a.
+Definition allN (f : nat -> Prop) := forall i, f i.
+Definition nextN (a : nat) := S a.
+Definition data := Metered.Counts.
+Definition lastBound := PanelSize.high_cost.
+Definition hits := Metered.paid.
+Definition extra := Metered.other.
+Definition halfwayRow k n := n=2*k+1.
+Definition legacy (k n:nat) := n=2*k+1 \/
+  (3*(Z.of_nat k+1)<Z.of_nat n /\ (Z.of_nat k)^2<2^46*Z.of_nat n)%Z.
+Definition wide k n := (2^511<=Z.of_nat n \/ 2^279<=Z.of_nat k)%Z.
+Definition inside k n := (3*(Z.of_nat k+1)<Z.of_nat n /\ (Z.of_nat k)^2<broad*Z.of_nat n)%Z.
+Definition below k n c := ((Z.of_nat k)^2<Z.of_nat c*Z.of_nat n)%Z.
+Definition localTest k n := (2^511<=Z.of_nat n \/ ticket broad 512<=Z.of_nat k)%Z.
+Definition first c := WholeNumbers.uniform WholeNumbers.first (Z.of_nat c).
+Definition second c := WholeNumbers.uniform WholeNumbers.second (Z.of_nat c).
+Definition transfers c h k := sufficient (Z.of_nat c) (Z.of_nat h) (Z.of_nat k).
+Definition buys c h k := (ticket (Z.of_nat c) (Z.of_nat h)<=Z.of_nat k)%Z.
+Definition enough c h k := (Z.of_nat c*edge (Z.of_nat h)<=(Z.of_nat k)^2)%Z.
+Definition entered t k := (PanelSize.start t<=Z.of_nat k)%Z.
+Definition rangeBound t k n := (Z.of_nat n<=Z.of_nat t*(Z.of_nat k)^2)%Z.
+Definition earlier t := (PanelSize.start t<=2^(original t/2+4) /\ PanelSize.start t<2^original t)%Z.
+Definition eventual t := exists B:nat, forall k n, B<=k -> rangeBound t k n ->
+    (hits n k <-> halfwayRow k n).
+Definition boxed t k n := (Z.of_nat k<PanelSize.start t /\
+    Z.of_nat n<=Z.of_nat t*(PanelSize.start t-1)^2)%Z.

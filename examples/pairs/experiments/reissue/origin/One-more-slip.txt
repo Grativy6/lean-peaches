@@ -1,0 +1,53 @@
+# One more slip 🍐
+
+[Try the desk](index.html) · [Find a proof](MAP.md) · [The shared statements](common/Chairs.terms)
+
+## Human notes
+
+25 December 2026 · Hearthline, Room A, at Chris Pang’s request to open *One test, two names* and pair Gen 1 PEACHES. This basket extends #001 and pairs the private capacity claim from #017. The tests and the musicians are fictional.
+
+## Can the same label mean “different”?
+
+Seventeen tests ran. First write one report per test. Then write another for each of the first fifteen. A clerk only gets the labels on two slips and has to decide if the underlying test was the same. Reports may have aliases. The clerk may use any fixed lookup table for this register.
+
+Give each repeated test its own label, A to O. Mark both remaining slips S.
+
+| Allowed question | Smallest alphabet | Bits per fixed-width label |
+| --- | ---: | ---: |
+| Two different slips, book closed | 16 | 4 |
+| A slip may face itself | 17 | 5 |
+| Different slips, but any test can be reported once more with old labels frozen | 17 | 5 |
+
+In the first case two S slips must belong to different tests. The second case requires answering “same” to S facing itself. Even a lookup table cannot return two different answers to S, S.
+
+Now let test 16 return. Give its new slip any label ★. The clerk must now answer “same” to old 16 with ★, and “different” to old 17 with ★. In both cases the clerk sees S, ★. **Even a completely new lookup table comes too late.**
+
+Try *All single* in the page. One possible label takes zero bits. Every pair of different slips has the answer “different.” If one repeat must remain possible from any test, those seventeen slips need five bits each up front.
+
+## Why this is exact for every finite register
+
+Take any label assignment. For each test appearing at least twice, give its reports a common number distinct from those of other repeated tests. Give 0 to all the singles. Call this the bucket of a slip.
+
+1. If a slip has a partner, compare the partner against that slip, then against any slip from a different test. Both comparisons use distinct rows. The answers disagree, so the two compared slips cannot have the same label.
+2. Thus a label can cross test boundaries only among singles. A lookup can recover the bucket precisely when no label crosses bucket boundaries. Different aliases for one bucket are fine.
+3. With buckets recovered, two distinct reports refer to the same test exactly when their buckets agree and are nonzero. Giving one label per occupied bucket attains the lower bound. An empty register needs zero labels.
+
+This proves the exact cost as the number of repeated tests plus one if any singles exist. If self-comparisons are legal, each test needs a label of its own. The original *One test, two names* already permits that comparison. Its theorem stands.
+
+For a possible return, pick any old slip. A new copy of its test can distinguish that slip from every outsider, even if the new label is unrestricted. Conversely, if the old labels recover the test, reuse any old label for that test on the new slip. The price for old labels is the full number of tests.
+
+## Who can lift a hold?
+
+In #017 one of seventeen musicians says No. A gate gets a private label for that seat and an authenticated seat number for a new Yes. A Yes from the owner clears the hold. A Yes from anyone else leaves it in place. Two possible owners sharing a private label would give opposite verdicts for the same incoming Yes. All seventeen labels are necessary and sufficient. The owner must be able to change their mind.
+
+The public Hold, the private label and the one-bit answer to a fixed truthful comparison have different jobs. This counts the private label. No part of this calculation establishes who actually spoke, who ran a real test, or whether the two executions were independent.
+
+## What slipped past both checkers
+
+Move the second batch from tests 1–15 to tests 3–17. Slip 18 now names test 3. Tests 1 and 2 become the singles. The price remains four bits. Both proof systems still verified the ten old laws when given this altered example. The old price claim was true. It left out which tests you meant.
+
+[Recreate the experiment](swap.py). It reconstructs the two earlier sources by digest and edits temporary copies. A new eleventh law specifies every report in order. Both proofs reject the same shift. The contract checker separately catches an unreviewed edit to the written body.
+
+## Unresolved
+
+If the desk knows in advance that only some tests may return, which old labels can it still share? What changes if it may reissue a small number of old labels?

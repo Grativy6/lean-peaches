@@ -1,0 +1,372 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bend · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#f3d391}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+
+
+
+:root{--pine:#285d49;--ice:#9ae1f0;--gold:#ffce72;--sand:#fffdf6;--deep:#102a31}body{background:#f6f1e6}.head{padding:23px 0 20px}.head p{max-width:820px}.head h1{font-size:clamp(42px,5.1vw,64px);margin:3px 0 9px}.head i{color:#94601d}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(322px,1fr);background:var(--sand)}
+.board{background:var(--deep);padding:19px;min-width:0;gap:12px;justify-content:space-between}
+.paper{position:relative;aspect-ratio:1.45;min-width:0;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse,#294844 0%,#0b2229 95%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{line-height:1.2;font-weight:600}.switch{display:flex;gap:5px;flex-wrap:wrap}.switch button{flex:1;min-width:0}.board button{background:#193942;border-color:#3d5f64;color:#edf3f2}.board button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}.board button:hover{border-color:var(--gold)}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#e2ede4}.legend b{border-radius:50%;border:2px solid var(--ice);width:11px;height:11px}.legend .cross{background:var(--gold);border-color:var(--gold)}.legend .straight{width:20px;height:2px;border:none;background:#f6fff3;border-radius:0}
+.panel{gap:14px;justify-content:flex-start}.panel h2{font-size:28px;margin-top:4px}.muted{font-size:14px;color:#47606b}.compare{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}.figure strong{font:400 37px/1 var(--serif);display:block;color:#225240}.figure small{font-size:10px;letter-spacing:.065em}
+.imp{text-align:left;border-left:3px solid #c0842a;padding-left:12px}.imp p{margin-top:5px;font-size:15px}
+.range{display:flex;flex-direction:column;gap:4px}input[type=range]{width:100%;cursor:pointer;margin:4px 0;accent-color:var(--pine);min-height:21px}
+label,output{font-size:14px;font-weight:600}output{font-variant-numeric:tabular-nums;color:#225743}.tape{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.tape button{font-size:13px;padding:9px;flex:1}
+button:disabled{opacity:.5;cursor:default}
+.sub{border:1px solid var(--line);background:#fffdf8;margin:15px 0;padding:20px 24px;border-radius:14px}.sub h2{font-size:26px}.sub p{margin-top:9px;max-width:900px}.tip{font-size:14px;color:#4c5c61}.reset{min-width:126px}
+details summary{font-size:16px;color:var(--pine);padding:9px 0}details+details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}code{font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.read{display:flex;flex-direction:column;gap:14px}footer{font-size:14px;margin:18px auto 30px}.links{display:flex;flex-wrap:wrap;gap:14px}hr{width:100%;border:none;border-top:1px solid var(--line);margin:0}
+[hidden]{display:none!important}.print{display:none}.mode{color:#a54e29}.rule{border-top:1px solid #33525c;padding-top:11px;color:#cadace;font-size:14px}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.board,.panel{padding:16px}.switch button{padding:8px;font-size:13px}.paper{aspect-ratio:1.18}.legend span{font-size:12px}.head p{font-size:16px}}
+@media(max-width:795px){.grid{display:block}.board{gap:12px}.panel{padding:18px}.paper{aspect-ratio:1.47}.mast small{display:none}.mast{min-height:51px}.head{padding:15px 0}.head h1{font-size:44px}.head p{font-size:15px}.range{gap:1px}.sub{padding:16px}}
+@media(max-width:460px){.board,.panel{padding:13px}.paper{aspect-ratio:1.27}.legend{gap:8px}.legend span{font-size:11px}.figure small{font-size:10px}.figure strong{font-size:34px}.switch button{padding:7px 6px}.head h1{font-size:39px}.panel h2{font-size:25px}.sub h2{font-size:24px}.tape button{padding:7px 5px}.rule{font-size:13px}.row{gap:7px}}
+@page{size:letter;margin:10mm}
+@media print{*{print-color-adjust:exact}body{zoom:.78;background:white}main,footer,.mast{width:99%}.grid{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);display:grid}.head h1{font-size:42px}.head{padding:14px 0}.mast{min-height:44px;padding:5px 10px}.screen,footer{display:none!important}.print{display:block}.sub{padding:16px;margin-top:14px}.board,.panel{padding:16px;gap:12px}.paper{aspect-ratio:1.16}.switch button{font-size:13px}.panel h2{font-size:24px}.legend span{font-size:12px}.sub p{font-size:15px}}
+
+.board{justify-content:flex-start}.board .switch button{flex:auto}.paper{aspect-ratio:1.35}.legend .hinge{background:#fff4cc;border:none;transform:rotate(45deg);border-radius:0}
+#scene{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.panel h2{line-height:1.1}
+#scene button{flex:1 1 100px}.board p{font-size:14px}.linehelp{color:#f7da9b}.numbers .muted{color:#c2d9d6}.range select{width:100%}
+#detail{min-height:43px}.ranges{display:grid;gap:14px}.sub{padding-top:16px;padding-bottom:16px}.sub h2{font-size:26px}.list{display:flex;gap:8px;flex-wrap:wrap}.panel .primary{background:#245e4c;color:#fff;border-color:#245e4c}
+#steps .range{flex:1 1 140px}canvas{touch-action:pan-y}canvas.live{touch-action:none;cursor:crosshair}.legend #inner{border-color:#f7a49a;background:#ef735a}
+@media(max-width:970px){.paper{aspect-ratio:1.04}}
+@media(max-width:795px){.paper{aspect-ratio:1.30}#scene button{flex-basis:40%}}
+@media print{.paper{aspect-ratio:1.16}#scene,footer{display:none!important}.board{justify-content:space-between}.figure strong{font-size:34px}.rule{font-size:14px}.panel{gap:11px}.head p{font-size:16px}}
+</style></head><body><header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>LEAN &nbsp; / &nbsp; ROCQ &nbsp; / &nbsp; RUST &nbsp; · &nbsp; GEOMETRY LAB</small></div></header>
+<main>
+
+
+
+
+<section class="head">
+<div><small>Basket 70 &nbsp; / &nbsp; Conjoined sunflowers</small>
+<h1>Give the seam <i>one bend</i></h1>
+<p>Two straight arms share one corner on the same 62-gap sunflower. How many gaps could they reach? How few could rule out every bend?</p></div>
+<button class="reset screen" id="reset">Restore the witness</button></section>
+<nav aria-label="Experiment" id="scene"><button id="fit" aria-pressed="true">Seven fit</button><button id="add" aria-pressed="false">Add an eighth</button><button id="four" aria-pressed="false">Choose four</button><button id="all" aria-pressed="false">Show all 62</button></nav>
+<div class="grid">
+<section class="board">
+<div class="row"><div class="switch"><button id="dots" aria-pressed="false">Gaps only</button><button id="flower" aria-pressed="true">Whole flower</button></div><small>70% overlap · 32°</small></div>
+<div class="paper"><canvas role="img" aria-label="Two joined arms crossing seven out of 62 gaps"></canvas></div>
+<div id="legend" class="row legend"><span><b class="cross"></b>Reached</span><span><b></b>Missed</span><span><b class="hinge"></b>Corner</span></div>
+<div class="rule" id="caption"></div>
+</section>
+<section class="panel">
+<div class="row"><small id="kind">One connected seam</small><small class="mode" id="angle"></small></div>
+<div class="compare" aria-live="polite">
+<div class="figure"><strong id="seen">7</strong><small>Reported</small></div>
+<div class="figure"><strong id="caught">7</strong><small id="hitlabel">Reached</small></div>
+<div class="figure"><strong id="missed">0</strong><small>Missed</small></div>
+</div>
+<div class="imp"><h2 id="title"></h2><p id="detail"></p></div>
+<div class="switch" role="group" aria-label="Precision"><button id="boxes" aria-pressed="true">Rounding squares</button><button id="points" aria-pressed="false">Exact centers</button></div>
+<div class="range" id="selectExtra" hidden><label class="row" for="extra">Which extra gap? <output id="chosen"></output></label><input type="range" min="1" max="55" step="1" id="extra" value="1"></div>
+<div id="inside" hidden class="read">
+<div class="switch"><button id="joint" aria-pressed="true">One bend</button><button id="apart">Two loose lines</button></div>
+<div class="range"><label for="remove">Hide one observation</label><select id="remove"><option value="0">Keep all four</option><option value="1">Hide the inside point</option><option value="2">Hide the left point</option><option value="3">Hide the right point</option><option value="4">Hide the bottom point</option></select></div>
+</div>
+<div id="play" class="read"><hr>
+<div class="ranges" id="steps">
+<div class="range"><label class="row" for="knotX">Corner x <output id="vx"></output></label><input type="range" min="-1000" max="1000" step="0.01" id="knotX" value="0"></div>
+<div class="range"><label class="row" for="knotY">Corner y <output id="vy"></output></label><input type="range" min="-1000" max="1000" step="0.01" id="knotY" value="0"></div>
+</div>
+<p class="muted">Drag the corner or move the sliders. A grid unit is 0.001 of the disk radius. The markers are enlarged.</p>
+</div>
+</section>
+</div>
+<section class="sub screen"><div class="row"><h2>Why can’t both arms reach four?</h2><button id="key">See the special four</button></div>
+<p>Only one quartet of rounding squares can share a straight line. If both arms reach four, they both reach that same group. To reach seven distinct gaps, let one arm take the four and the other take three elsewhere.</p>
+<p class="tip">The line solver receives only the gap positions. The two-grid model permits partial reports. Every selection here comes from that model, so if a connected seam also fits, the report alone leaves both histories possible.</p></section>
+<section class="sub screen">
+<details><summary>Why can four carefully chosen gaps do better?</summary>
+<p>Draw the outside triangle in <b>Choose four</b>. The inside gap remains strictly inside even if each point moves anywhere in its rounding square. A line along either arm leaves the other arm entirely on one side. No line through the inner point can do that for the other three positions.</p>
+<p>The inside point is the obstruction in this example. Hide any one point and a bend can go through the remaining three. Try <b>Two loose lines</b> to see how relaxing the connection changes the answer.</p></details>
+<details><summary>How precise is the example?</summary>
+<p>The proof uses the original 62 measurements at 70% overlap and 32° rotation. The two modes represent a rounded measurement by its center or its closed square of width one. The exact positions in the proof are those recorded numbers.</p>
+<p>The rounding witness has corner (8882240, −580059) divided by 13450. The displayed coordinates are rounded. Line and square contact uses integer arithmetic in the drawing. The proof package lists an exact contact point for every gap on the winning arms.</p></details>
+<details><summary>What if I move the corner?</summary>
+<p>The controls move a candidate seam with its endpoints fixed. The counter measures that particular seam. The proved upper bound allows both endpoints and the corner to move anywhere. No comparison here identifies the cause of a real sunflower’s gaps.</p></details></section>
+<section class="sub print"><h2>Four by choice. Eight by guarantee.</h2>
+<p>One specific group of four rounding squares can share a line. Two arms can reach seven different gaps. No eight of these 62 can fit, even on two disconnected lines. If the rounded centers are treated as exact points, four can fit and five are impossible.</p>
+<p>Choose three outer points containing another well inside. That set of four already excludes one connected bend, even after rounding. Every three can fit. This conclusion is about the two geometric models on the recorded field.</p></section>
+</main><footer><span>PEACHES &nbsp; / &nbsp; One bend</span><div class="links"><a href="ARGUMENT.md">Argument</a><a href="examples/70-32.csv">Coordinates</a><a href="examples/BentTrial.lean">Lean</a><a href="examples/BentTrial.v">Rocq</a><a href="MAP.md">Replay</a><a href="example.pdf">Print</a></div></footer><script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const palette={dark:'#261b12',earth:'#4c2a13',base:'#4e3e18',shadow:'#211714',seed:'#edb211',bright:'#ffdc47',tip:'#f9950f',orange:'#dc6205',mid:'#9e480e',amber:'#ac6e16',olive:'#b2bf23',green:'#58661d',ice:'#a1e5fc',line:'#87d8ef',cream:'#fff1ac',back:'#32200e'};
+  const pi=Math.PI,tau=2*pi,golden=pi*(3-Math.sqrt(5)),n=377;
+  const base=Array.from({length:n},(_,i)=>{
+    const a=i*golden,r=Math.sqrt((i+.5)/n);
+    return [r*Math.cos(a),r*Math.sin(a),r,i];
+  });
+  let spacing=2;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)spacing=Math.min(spacing, Math.hypot(base[i][0]-base[j][0],base[i][1]-base[j][1]));
+  const size=spacing*.429,limit=spacing/3;
+
+  function dot(x,y,r,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function petals(a){
+    const c=palette;
+    for(let layer=0;layer<2;layer++){
+      for(const s of [-1,1]){
+        const half=Math.acos(-a),count=Math.round(half*13);
+        for(let i=0;i<count;i++){
+          const phi=-half+(i+.31+.39*layer)*2*half/count;
+          const th=s>0?phi:pi-phi;
+          const vx=Math.cos(th),vy=Math.sin(th);
+          const x=s*a+vx*.96,y=vy*.96;
+          const l=(layer?.265:.335)*(.95+.097*Math.sin(i*17.36+s*4));
+          if(s*(x+l*vx)<-.025)continue;
+          ctx.save();ctx.translate(x,y);ctx.rotate(th);
+          ctx.scale(l,.089*(.98+.13*Math.cos(i*12.45+s)));
+          const gr=ctx.createLinearGradient(0,0,1,0);
+          gr.addColorStop(0,c.mid);gr.addColorStop(.28,layer?c.tip:c.orange);
+          gr.addColorStop(.78,layer?c.bright:c.seed);gr.addColorStop(1,layer?c.seed:c.tip);
+          ctx.beginPath();ctx.moveTo(-.06,0);ctx.bezierCurveTo(.29,-1,.84,-.92,1,-.12);
+          ctx.quadraticCurveTo(.93,.1,.99,.22);ctx.bezierCurveTo(.71,1,.19,.93,-.06,0);
+          ctx.fillStyle=gr;ctx.fill();
+          ctx.globalAlpha=.47;ctx.fillStyle=layer?c.seed:c.tip;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(.3,-.68,.94,-.12);ctx.lineTo(.1,.15);ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+  }
+  function outline(a){
+    const b=Math.acos(-a);
+    ctx.beginPath();ctx.arc(a,0,1,-b,b);ctx.arc(-a,0,1,pi-b,pi+b);ctx.closePath();
+  }
+  function disk(a){
+    const c=palette;
+    outline(a);ctx.fillStyle=c.earth;ctx.fill();
+    ctx.save();ctx.clip();
+    for(const s of [-1,1]){
+      ctx.save();ctx.beginPath();ctx.rect(s<0?-2.1:0,-1,2.1,2);ctx.clip();
+      const g=ctx.createRadialGradient(s*a,0,.01,s*a,0,1);
+      g.addColorStop(0,c.green);g.addColorStop(.32,c.base);g.addColorStop(.85,c.back);g.addColorStop(1,c.earth);
+      ctx.fillStyle=g;ctx.fillRect(-2.2,-1.1,4.4,2.2);ctx.restore();
+    }
+    ctx.restore();
+    outline(a);ctx.strokeStyle=c.mid;ctx.lineWidth=.016;ctx.stroke();
+  }
+  function floret(p,k,accent=false){
+    const [x,y,r,i]=p,c=palette;
+    const sz=size*(.95+.075*Math.sin(i*1.95)),light=r<.31;
+    ctx.save();ctx.translate(x,y);ctx.rotate(accent?p[4]:i*golden+k*.54);
+    if(accent)ctx.scale(1.30,.78);
+    ctx.scale(sz,sz);
+    ctx.beginPath();
+    for(let j=0;j<6;j++){
+      const a=j*tau/6;
+      ctx.lineTo(Math.cos(a)*1.06,Math.sin(a)*.99);
+    }
+    ctx.closePath();ctx.fillStyle=light?c.olive:(k?c.tip:c.seed);ctx.fill();
+    dot(0,0,.78,light?c.green:(k?c.mid:c.amber));
+    dot(-.08,-.06,.52,light?c.olive:c.earth);
+    dot(.02,.04,.32,c.dark);dot(-.45,-.49,.18,c.bright);
+    ctx.restore();
+  }
+
+function scene(a,degrees){
+  const angle=degrees*pi/180,co=Math.cos(angle),si=Math.sin(angle);
+  const left=base.map(([x,y,r,i])=>[x-a,y,r,i]);
+  const right=base.map(([x,y,r,i])=>[a+x*co-y*si,x*si+y*co,r,i]);
+  const gaps=[],removed=[new Set(),new Set()];
+  for(const p of left){
+    if(Math.hypot(p[0]-a,p[1])>1)continue;
+    for(const q of right){
+      const dx=p[0]-q[0],dy=p[1]-q[1];
+      if(dx*dx+dy*dy<limit*limit && Math.hypot(q[0]+a,q[1])<=1){
+        gaps.push([Math.round((p[0]+q[0])*500),Math.round((p[1]+q[1])*500),p[3],q[3]]);
+        removed[0].add(p[3]);removed[1].add(q[3]);
+      }
+    }
+  }
+  return {left,right,gaps,removed};
+}
+
+const trials={"rounded":{"D":13450,"hinge":[8882240,-580059],"end":[[-6860495,3065627],[1324875,5723105]],"hits":[[[11,-6860495,3065627],[2,-3354805,2253783],[22,1756195,1070183],[57,8385105,-464933]],[[50,7646375,450705],[39,4969725,2683145],[30,1324875,5723105]]]},"exact":{"D":1,"hinge":[-238,615],"end":[[356,615],[-238,-622]],"hits":[[[42,115,615],[53,356,615]],[[10,-238,293],[34,-238,-622]]]},"chosen":[14,19,61,52]};
+const field=scene(.30000000000000004,32),gaps=field.gaps.map(p=>p.slice(0,2));
+const chosen=trials.chosen;
+let full=true,mode='fit',rounded=true,loose=false,vertex,changed=false,drag=false,transform=null,raf=0;
+const data=()=>rounded?trials.rounded:trials.exact;
+const scaled=(p,D)=>p.map(x=>x*D);
+function hit(p,a,b,d,w){
+ const [x,y]=scaled(p,d),[X,Y]=a,[u,v]=b;
+ if(2*x+w*d<2*Math.min(X,u)||2*x-w*d>2*Math.max(X,u)||2*y+w*d<2*Math.min(Y,v)||2*y-w*d>2*Math.max(Y,v))return false;
+ const area=2*Math.abs((u-X)*(y-Y)-(v-Y)*(x-X));
+ return area<=w*d*(Math.abs(u-X)+Math.abs(v-Y));
+}
+function set(text,id){$(id).textContent=text}
+function press(id,test){$(id).setAttribute('aria-pressed',String(test))}
+function restore(){
+ vertex=data().hinge.slice();changed=false;drag=false;
+ $('extra').value=1;
+ $('remove').value='0';loose=false;update();
+}
+function sceneData(){
+ const T=data(),d=T.D;
+ const winners=T.hits.flat().map(h=>h[0]),all=gaps.map((_,i)=>i);
+ const others=all.filter(i=>!winners.includes(i));
+ const ch=mode==='four',special=mode==='key';
+ const three=+$('remove').value, split=ch&&loose&&!three;
+ let ids=mode==='all'?all:mode==='add'?[...winners,others[+$('extra').value-1]]:special?[2,11,22,57]:ch?chosen.filter((_,i)=>i+1!==three):winners;
+ let V=vertex.slice(),ends=T.end,pairs=[];
+ const coord=i=>scaled(gaps[i],d);
+ if(ch){
+   if(split)pairs=[[coord(ids[0]),coord(ids[1])],[coord(ids[2]),coord(ids[3])]];
+   else if(three){V=coord(ids[0]);ends=[coord(ids[1]),coord(ids[2])]}
+   else{V=coord(ids[3]);ends=[coord(ids[1]),coord(ids[2])]}
+ }else if(special){V=T.hinge.slice();pairs=[[T.end[0],V]]}
+ if(!pairs.length)pairs=ends.map(q=>[V,q]);
+ const kept=ids.filter(i=>pairs.some(([a,b])=>hit(gaps[i],a,b,d,+rounded)));
+ return {T,d,ids,pairs,V,ch,three,split,special,kept,others};
+}
+function show(){
+ const m=sceneData(),{T,d,ids,pairs,V,ch,three,split,special,kept,others}=m;
+ const total=ids.length,score=kept.length,moved=changed&&!ch&&!special;
+ for(const id of ['fit','all','add','four'])press(id,mode===id);
+ press('flower',full);press('dots',!full);press('points',!rounded);press('boxes',rounded);
+ press('joint',!split);press('apart',split);press('key',special);
+ $('apart').disabled=!!three;
+ $('inside').hidden=!ch;$('selectExtra').hidden=mode!=='add';$('play').hidden=ch||special;
+ $('extra').max=others.length;
+ set(rounded?'Seven fit':'Four fit','fit');set(rounded?'Add an eighth':'Add a fifth','add');
+ set($('extra').value+' of '+others.length,'chosen');
+ set(total,'seen');set(score,'caught');set(total-score,'missed');
+ set(special?'Original four':split?'Disconnected':moved?'Your seam':'Connected seam','kind');
+ set(special?'Back to seven':'See the special four','key');
+ let title,help,caption;
+ const diamond=!(split||special);
+ const cap=rounded?7:4;
+ if(ch){
+   if(three){
+     title='Three always fit';help='One reported point can be the hinge. Join it to the other two. This works for every triple.';caption='Restore the fourth point. It lies strictly inside the outside triangle, even after rounding.';
+   }else if(split){
+     title='Two loose lines fit';help='Two independent lines can join two pairs. Their crossing is not a hinge with both pairs on its forward arms.';caption='Both pairs are covered, but the two pieces are disconnected. Compare One bend.';
+   }else{
+     title='Four can be decisive';help='Three corners surround the fourth gap. No single V can reach the inside point while still passing through those three outer gaps.';caption='The dashed side completes the triangle. The point inside cannot lie on a supporting line. Cover one point and try again.';
+   }
+ }else if(special){
+   title='The only quartet';help='At this precision just these four can fit on a single straight line. Spending both arms on four hits would count the same quartet twice.';caption='The same four as in The fifth gap. The other arm can add at most three new observations.';
+ }else if(moved){
+   title=score===total?'This bend fits':'This attempt reaches '+score;
+   help=total>cap?'Even an unrestricted corner cannot reach all '+total+'. The proved maximum here is '+cap+'.':'Moving the corner changes this attempt. Restore the witness to see a proved fit.';
+   caption='Only the corner is moving. Endpoints stay fixed. The proof allows both endpoints to move as well.';
+ }else if(total>cap){
+   title='Every bend falls short';help='At most '+cap+' of these '+total+' observations can lie on one bent seam. Even two independent lines cannot cover this selection.';
+   caption=mode==='add'?'Change the extra gap. Any of the '+others.length+' additions defeats every one-bend seam.':'All 62 null spots from the same sunflower. The highlighted bend reaches as many as possible.';
+ }else{
+   title='Both stories still fit';help=rounded?'One arm reaches the special four, the other reaches three. The two arms meet inside the overlap.':'Two centers on each arm of a right angle. A fifth center would require three on a line.';
+   caption='The same gaps also come from two spiral grids. The observer receives only the positions. No centers or orientation are required.';
+ }
+ set(title,'title');set(help,'detail');set(caption,'caption');
+ let angle='';
+ if(diamond){
+   const v=endsVector(pairs[0]),q=endsVector(pairs[1]);
+   angle=Math.hypot(...v)*Math.hypot(...q)===0?'Endpoint':(Math.atan2(Math.abs(v[0]*q[1]-v[1]*q[0]),v[0]*q[0]+v[1]*q[1])*180/pi).toFixed(1)+'° opening';
+ }
+ set(angle,'angle');
+ for(const [id,k,out] of [['knotX',0,'vx'],['knotY',1,'vy']]){
+   $(id).value=vertex[k]/d;set((vertex[k]/d).toFixed(2),out);
+ }
+ $('legend').innerHTML='<span><b class="cross"></b>Reached</span><span><b></b>Missed</span>'+(diamond?'<span><b class="hinge"></b>Corner</span>':'');
+ canvas.classList.toggle('live',!(ch||special));
+ canvas.setAttribute('aria-label',title+'. '+help+' '+score+' reached out of '+total+'.');
+ draw(m,diamond);
+}
+const endsVector=([p,q])=>[q[0]-p[0],q[1]-p[1]];
+function draw({d,ids,pairs,V,ch,three,split,kept},diamond){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1));
+ if(!w||!h)return;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const sc=full?Math.min(w/3.34,h/2.74):Math.min(w/2.18,h/2.08);
+ transform={w,h,sc,d};ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0e2730';ctx.fillRect(0,0,w,h);
+ ctx.setTransform(dpr*sc,0,0,dpr*sc,canvas.width/2,canvas.height/2);
+ if(full){
+   petals(.3);disk(.3);
+   for(const [k,v] of [field.left,field.right].entries())for(const p of v)if(!field.removed[k].has(p[3]))floret(p,k);
+   ctx.fillStyle='rgba(2,20,24,.50)';outline(.3);ctx.fill();
+ }else{
+   for(let i=-20;i<=20;i++)for(let j=-13;j<=13;j++)dot(i/10,j/10,1/sc,'#37606a');
+ }
+ const map=(p,den=1)=>p.map(z=>z/(1000*den));
+ function segment(a,b,stroke,width,den=1){
+   ctx.strokeStyle=stroke;ctx.lineWidth=width/sc;ctx.beginPath();ctx.moveTo(...map(a,den));ctx.lineTo(...map(b,den));ctx.stroke();
+ }
+ if(ch&&!three){
+   ctx.fillStyle='rgba(247,184,86,.1)';ctx.beginPath();
+   for(const i of chosen.slice(1))ctx.lineTo(...map(gaps[i]));ctx.closePath();ctx.fill();
+   ctx.setLineDash([6/sc,5/sc]);
+   for(let j=0;j<3;j++)segment(gaps[chosen[j+1]],gaps[chosen[(j+1)%3+1]],'#eccb8e',1.3);
+   ctx.setLineDash([]);
+ }
+ for(let i=0;i<pairs.length;i++){
+   const [a,b]=pairs[i];segment(a,b,'#071516',6,d);
+   segment(a,b,i===0?'#ffdf96':'#83dbd6',2.8,d);
+ }
+ const radius=ids.length>10?Math.max(3.6,Math.min(7,.034*sc)):Math.max(5.4,Math.min(9,.041*sc));
+ for(const i of ids){
+   const [x,y]=map(gaps[i]),r=(i===57&&rounded?Math.min(radius,Math.max(2.6,.030*sc)):radius)/sc;
+   const m=kept.includes(i);
+   dot(x,y,r+1.8/sc,'#071b20');dot(x,y,r,m?'#ffc25f':'#a7ebff');
+   if(!m)dot(x,y,r*.65,'#122934');
+ }
+ if(diamond){
+   const [x,y]=map(V,d);
+   ctx.save();ctx.translate(x,y);
+   if(!ch&&rounded&&x<.85&&y>-.85){
+     const shift=25/sc;
+     ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(shift,-shift);
+     ctx.lineWidth=3.1/sc;ctx.strokeStyle='#13212b';ctx.stroke();ctx.lineWidth=1.5/sc;ctx.strokeStyle='#fff0c3';ctx.stroke();
+     dot(0,0,1.8/sc,'#fff0c3');ctx.translate(shift,-shift);
+   }
+   ctx.rotate(pi/4);const dh=(ch?4.4:6)/sc;
+   ctx.fillStyle='#fff4cd';ctx.strokeStyle='#563e1d';ctx.lineWidth=1.3/sc;
+   ctx.fillRect(-dh,-dh,dh*2,dh*2);ctx.strokeRect(-dh,-dh,dh*2,dh*2);ctx.restore();
+ }
+}
+function update(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;show()})}
+function choose(id){mode=id;restore()}
+for(const id of ['fit','add','all','four'])$(id).onclick=()=>choose(id);
+$('key').onclick=()=>{if(mode==='key')choose('fit');else{rounded=true;choose('key')}document.querySelector('.grid').scrollIntoView({block:'nearest'})};
+$('points').onclick=()=>{rounded=false;if(mode==='key')mode='fit';restore()};
+$('boxes').onclick=()=>{rounded=true;restore()};
+$('reset').onclick=()=>{if(mode==='four'||mode==='key')mode='fit';restore()};
+$('flower').onclick=()=>{full=true;update()};$('dots').onclick=()=>{full=false;update()};
+$('extra').oninput=update;
+$('joint').onclick=()=>{loose=false;update()};$('apart').onclick=()=>{loose=true;update()};
+$('remove').onchange=()=>{loose=false;update()};
+for(const [id,k] of [['knotX',0],['knotY',1]])$(id).oninput=()=>{vertex[k]=Math.round(+$(id).value*data().D);changed=true;update()};
+function move(e){
+ if(!drag||!transform)return;
+ const rect=canvas.getBoundingClientRect(),{sc,d}=transform;
+ vertex=[e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2].map(x=>Math.round(1000*d*Math.max(-1,Math.min(1,x/sc))));
+ changed=true;update();
+}
+canvas.onpointerdown=e=>{if(mode==='four'||mode==='key')return;drag=true;canvas.setPointerCapture(e.pointerId);move(e)};
+canvas.onpointermove=move;
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=false};
+new ResizeObserver(update).observe(canvas.parentNode);window.addEventListener('beforeprint',show);
+vertex=data().hinge.slice();show();
+</script></body></html>

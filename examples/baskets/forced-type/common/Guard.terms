@@ -1,0 +1,64 @@
+@@ dx (p q : XY K)
+  x q - x p
+@@ dy (p q : XY K)
+  y q - y p
+@@ dk (p q : XY K)
+  dx p q - dy p q
+@@ turn (p q r : XY K)
+  dx q r * dy p q - dx p q * dy q r
+@@ firstW (p q r s t : XY K)
+  turn p r t * turn q r s
+@@ secondW (p q r s t : XY K)
+  turn p q r * turn r s t
+@@ diff (p q : XY K)
+  pair (dx p q) (dy p q)
+@@ triple (a b c : XY K)
+  y a*y a*(x b*y c - x c*y b) - x a*(y b*y b*y c - y c*y c*y b)
+  + y a*(y b*y b*x c - y c*y c*x b)
+@@ xy (p : XY K)
+  x p * y p
+@@ minor (a b c d : XY K)
+  xy a * triple b c d - xy b * triple a c d + xy c * triple a b d - xy d * triple a b c
+@@ lead (p q r s t : XY K)
+  secondW p q r s t * (dy p t * dy q s) - firstW p q r s t * (dy p q * dy s t)
+@@ along (p q r s t : XY K)
+  secondW p q r s t * (dk p t * dk q s) - firstW p q r s t * (dk p q * dk s t)
+@@ tailQ (p q r s t : XY K)
+  secondW p q r s t * (dx p t * dx q s) - firstW p q r s t * (dx p q * dx s t)
+@@ mix (p q r s t : XY K)
+  along p q r s t - lead p q r s t - tailQ p q r s t
+@@ linX (p q r s t : XY K)
+  secondW p q r s t * turn p q s * dy p t - firstW p q r s t * turn p s t * dy p q
+@@ linY (p q r s t : XY K)
+  firstW p q r s t * turn p s t * dx p q - secondW p q r s t * turn p q s * dx p t
+@@ evalQ (a b c d e : K) (z : XY K)
+  a*x z*x z + b*x z*y z + c*y z*y z + d*x z + e*y z
+@@ conic (p q r s t z : XY K)
+  evalQ (lead p q r s t) (mix p q r s t) (tailQ p q r s t) (linX p q r s t)
+        (linY p q r s t) (diff p z)
+@@ deltaQ (a b c : K)
+  b*b - (a+a)*(c+c)
+@@ detQ (a b c d e : K)
+  a*e*e - b*d*e + c*d*d
+@@ fullDet (p q r s t : XY K)
+  detQ (lead p q r s t) (mix p q r s t) (tailQ p q r s t) (linX p q r s t) (linY p q r s t)
+@@ areaProduct (p q r s t : XY K)
+  firstW p q r s t * secondW p q r s t * turn p q t * turn p q s *
+    turn p s t * turn q s t * (firstW p q r s t + secondW p q r s t)
+@@ pencil (p q r s t z : XY K)
+  firstW p q r s t * turn p q z * turn t s z +
+    secondW p q r s t * turn p t z * turn q s z
+@@ unitBox (n : Zed)
+  iv (subI n unitI) (addI n unitI)
+@@ minusBox (a b : Band)
+  iv (subI (lo a) (hi b)) (subI (hi a) (lo b))
+@@ productBox (a b : Band)
+  iv (mulI (lo a) (lo b)) (mulI (hi a) (hi b))
+@@ boxX (p q : XY Zed)
+  minusBox (unitBox (zx q)) (unitBox (zx p))
+@@ boxY (p q : XY Zed)
+  minusBox (unitBox (zy q)) (unitBox (zy p))
+@@ boxK (p q : XY Zed)
+  minusBox (boxX p q) (boxY p q)
+@@ boxTurn (p q r : XY Zed)
+  minusBox (productBox (boxX q r) (boxY p q)) (productBox (boxX p q) (boxY q r))

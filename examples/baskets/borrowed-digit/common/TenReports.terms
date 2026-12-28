@@ -1,0 +1,116 @@
+@@ retained (i : Zed)
+  13960000 - 497*i
+@@ aRun (i : Zed)
+  641*13960000 - retained i
+@@ aRise (i : Zed)
+  148*13960000 + retained i
+@@ bRun (i : Zed)
+  396*13960000 - retained i
+@@ bRise (i : Zed)
+  438*13960000 + retained i
+@@ levelA (i : Zed)
+  308*aRun i - 379*aRise i
+@@ levelB (i : Zed)
+  874*bRise i + 1078*bRun i
+@@ rawX (i : Zed)
+  bRun i * levelA i + aRun i * levelB i
+@@ rawY (i : Zed)
+  bRise i * levelA i - aRise i * levelB i
+@@ den (i : Zed)
+  2 * (aRun i * bRise i + aRise i * bRun i)
+@@ strictRound (a b k : Zed)
+  strictI (2 * absI (a - k*b)) b
+@@ nearest (a b : Zed)
+  divI (2*a+b) (2*b)
+@@ reference (i : Zed) (c : XY Zed)
+  bothI (strictRound (trillion * rawX i) (den i) (zx c))
+        (strictRound (trillion * rawY i) (den i) (zy c))
+@@ shareAt (s a b x y : Zed)
+  bothI (strictRound (a*s) b (nearest (a*s) b))
+    (bothI (strictRound (x*s) trillion (nearest (a*s) b))
+           (strictRound (y*s) trillion (nearest (a*s) b)))
+@@ onePoint (s i : Zed) (p q : XY Zed)
+  bothI (shareAt s (rawX i) (den i) (zx p) (zx q))
+        (shareAt s (rawY i) (den i) (zy p) (zy q))
+@@ samePrint (s : Zed)
+  bothI (onePoint s 58 twin0 twin0) (bothI (onePoint s 1724 twin1 twin1)
+  (bothI (onePoint s 5234 twin2 alternate) (bothI (onePoint s 8281 twin3 twin3)
+  (onePoint s 9942 twin4 twin4))))
+@@ validFit (p q r s t : XY Zed)
+  bothI (strictI 0 (absI (major p q r s t))) (bothI (strictI 0 (absI (detFull p q r s t)))
+    (bothI (eqI (here p q r s t p) 0) (bothI (eqI (here p q r s t q) 0)
+    (bothI (eqI (here p q r s t r) 0) (bothI (eqI (here p q r s t s) 0)
+    (eqI (here p q r s t t) 0))))))
+@@ difference (r : XY Zed)
+  cut twin0 twin1 r twin3 twin4
+@@ ReferenceLaw : Prop
+  bothI (reference 58 centerp) (bothI (reference 1724 centerq) (bothI (reference 5234 centerr)
+    (bothI (reference 8281 centers) (reference 9942 centert))))
+@@ RivalsLaw : Prop
+  bothI (validFit twin0 twin1 twin2 twin3 twin4)
+   (bothI (validFit twin0 twin1 alternate twin3 twin4)
+   (bothI (strictI 0 (difference twin2)) (bothI (strictI (difference alternate) 0)
+    (bothI (eqI (zx alternate) (zx twin2)) (eqI (zy twin2 - zy alternate) 1)))))
+@@ isBound (g f c : Zed)
+  bothI (weakI (2*g*(c-1)) (2*f-1)) (weakI (2*f+1) (2*g*(c+1)))
+@@ reported (g n d f : Zed)
+  weakI (2 * absI (g*n - f*d)) d
+@@ tenBand (a : Zed)
+  iv (stepI*a-span) (stepI*a+span)
+@@ tenBox (p : XY Zed)
+  rect (tenBand (zx p)) (tenBand (zy p))
+@@ fineBox (p : XY Zed)
+  rect (unitBox (zx p)) (unitBox (zy p))
+@@ tenReference (i : Zed) (p : XY Zed)
+  bothI (strictRound (tenScale * rawX i) (den i) (zx p))
+    (strictRound (tenScale * rawY i) (den i) (zy p))
+@@ TenLaw : Prop
+  bothI (tenReference 58 readp)
+    (bothI (tenReference 1724 readq)
+    (bothI (tenReference 5234 readr)
+    (bothI (tenReference 8281 reads)
+    (tenReference 9942 readt))))
+@@ ScheduleLaw : Prop
+  bothI (strictI 0 58)
+    (bothI (strictI 58 1724)
+    (bothI (strictI 1724 5234)
+    (bothI (strictI 5234 8281)
+    (bothI (strictI 8281 9942)
+    (bothI (strictI 9942 10000)
+    (TenLaw))))))
+@@ partition : Split
+  (ty (-13787415730080)
+   (py (-13858884818048)
+     (ty (-13787415730084)
+       (py (-13858884818052)
+         (tx 135221889062000
+           leaf
+           (px 135047162728176
+             leaf
+             (ty (-13787415730086)
+               (py (-13858884818054)
+                 (tx 135221889062004
+                   leaf
+                   (px 135047162728180
+                     leaf
+                     (ty (-13787415730087)
+                       (py (-13858884818055)
+                         (tx 135221889062006
+                           leaf
+                           (px 135047162728182
+                             leaf
+                             leaf))
+                         leaf)
+                       leaf)))
+                 leaf)
+               leaf)))
+         leaf)
+       (py (-13858884818052)
+         leaf
+         leaf))
+     leaf)
+   leaf)
+@@ LeafLaw : Prop
+  yes (checkSplit partition (tenBox readp) (tenBox readq) (tenBox readr) (tenBox reads) (tenBox readt))
+@@ WholeLaw : Prop
+  yes (checkSplit leaf (fineBox centerp) (fineBox centerq) (fineBox centerr) (fineBox centers) (fineBox centert))

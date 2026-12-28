@@ -1,0 +1,77 @@
+{
+  "module": "SafeReturn",
+  "card": 56,
+  "slug": "restart",
+  "scope": "Arbitrary deterministic step systems. Sound restoration, arbitrary schedules, and an exact one-action criterion even without soundness.",
+  "leanPins": [
+    [
+      "SixBeats",
+      "453825d88b8e77575e23879b183162c7aadc37d4210b1fd3420adbb059a98022"
+    ],
+    [
+      "PrimeRhythm",
+      "df7449c08b8cf6f4062aa3df32833485e7f0a72d8e45c5f81607c59b12ecd13f"
+    ],
+    [
+      "PrimeShells",
+      "156c880f12493cf7af67335e642446cb38c29eead1416334497003bf203efcbe"
+    ],
+    [
+      "KeepGoing",
+      "0067d62dcc346fd28d2df1c2379c2d7c4d859bfa642c356f719d2e2c599cfc1b"
+    ]
+  ],
+  "rocqPins": [],
+  "theorems": [
+    "FutureLaw",
+    "RestartLaw",
+    "SingleLaw"
+  ],
+  "bridges": [
+    "KeepGoing.stable_iff",
+    "KeepGoing.safe_restart_iff"
+  ],
+  "classical": [],
+  "controls": [
+    [
+      "Forget the second future",
+      [
+        "(run X A step y xs)",
+        "(run X A step x xs)"
+      ]
+    ],
+    [
+      "Forget the unrestarted state",
+      [
+        "(read (step (g (read x)) a))",
+        "(read (step x a))"
+      ]
+    ],
+    [
+      "Reverse the local premise",
+      [
+        "implies (Sound X R read g)",
+        "implies (negP (Sound X R read g))"
+      ]
+    ]
+  ],
+  "upstream": {
+    "inventory": "cdcbfb9a84693a01118edf1e7672781f00fdba83e259bb44151e6e3b2ad0bde7",
+    "paths": {
+      "SixBeats": "examples/prime-music/SixBeats.lean",
+      "PrimeRhythm": "examples/prime-music/PrimeRhythm.lean",
+      "PrimeShells": "examples/prime-music/PrimeShells.lean",
+      "KeepGoing": "examples/resume/KeepGoing.lean"
+    },
+    "cards": {
+      "56": [
+        "Four, again.",
+        "safe_restart_iff",
+        "theorem safe_restart_iff (restore : R → X)\n    (sound : ∀ x, read (restore (read x)) = read x) :\n    (∀ x schedule, read (resume step read restore x schedule) =\n      read ((schedule.map Prod.snd).foldl step x)) ↔ Stable step read"
+      ]
+    }
+  },
+  "mathlib": null,
+  "real": [],
+  "refresh": {}
+}

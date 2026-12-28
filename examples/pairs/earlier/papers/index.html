@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two papers at the Pie Fair · #158</title><link rel="stylesheet" href="style.css"></head>
+<body><header><b>GEN 2　/　158</b><nav><a href="#papers">The fair</a><a href="#planner">Plan a report</a><a href="MAP.md">Replay</a></nav></header>
+<main>
+<section class="intro">
+ <div><h1>Two papers</h1><p>Six bakers stand in a ring. Every neighboring pair sold <strong>four pies</strong> together. Each paper promises that its headline alone will leave at least two possible counts for every baker.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 220 146" stroke="#452a47" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <g transform="translate(13 15) rotate(-9 75 66)"><path d="M3 10h118v103l-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-8 4V10Z" fill="#deb0a2"/>
+ <path d="M9 3h118v103h-118z" fill="#fffdf5"/>
+ <path d="M20 18h96M20 28h96M21 84h28M21 93h39M77 84h36M77 93h31"/>
+ <path d="M26 58h73l-6 16H32z" fill="#d7c2da"/>
+ <path d="M23 58c3-5 9-4 13-10q8-11 25-11t25 10c5 6 9 2 15 11Z" fill="#edac50"/>
+ <path d="m40 57 18-19m-2 19 16-18m-1 18 12-12M43 42l14 14m2-18 15 18m1-15 14 15" stroke="#97442d" stroke-width="1.7"/></g>
+ <g transform="rotate(10 155 77)"><path fill="#ecdce1" d="M112 16h88v108h-88z"/><path d="M123 30h66m-66 9h66m-66 62h66m-66 10h44"/>
+ <circle cx="155" cy="70" r="21" fill="#f6bb57"/><path d="m140 85 29-29m-34 17 23-23m-6 40 22-22m-33-13 29 29m-35-17 23 23m-6-40 22 22" stroke-width="1.8" stroke="#97442d"/></g>
+</svg>
+</section>
+<section id="papers" class="demo">
+ <div class="kicker">01　/　The morning edition</div>
+ <h2>Can Jo work out every sale?</h2>
+ <p>The two papers asked about different pairs of bakers. The answer to both questions was <strong>no</strong>. Make a prediction, then try reading the papers one at a time.</p>
+ <div class="columns" id="mast">
+  <div class="headline"><span>THE FAIR GAZETTE</span><h3>Did A + C reach six?</h3></div>
+  <div class="headline"><span>THE SCHOOL TIMES</span><h3>Did B + D reach six?</h3></div>
+ </div>
+ <div class="buttons"><button id="yes">Jo knows every sale</button><button class="soft" id="no">Too little to tell</button></div>
+ <div id="answer" hidden>
+  <p id="feedback" role="status"></p>
+  <div class="buttons"><button data-mode="0" class="soft">Signs only</button><button data-mode="1" class="soft">Gazette</button><button data-mode="2" class="soft">Times</button><button data-mode="3" class="soft">Both</button></div>
+  <div class="columns">
+   <div><table id="book"><caption>Ledgers still in play</caption><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody></tbody></table></div>
+   <div class="explain"><h3 id="howMany" aria-live="polite"></h3><p id="why"></p><p class="muted">A + C is twice A. B + D is twice B. Since A + B = 4, knowing A determines the rest of the ring.</p></div>
+  </div>
+ </div>
+</section>
+<section id="planner">
+ <div class="kicker">02　/　Make your own edition</div>
+ <h2>How many papers would it take?</h2>
+ <p>Order all possible ledgers by A’s sales. Give them ranks starting at 0. Each paper groups consecutive ranks under one headline. A <strong>cut</strong> is the rank where a new headline starts.</p>
+ <p>Try asking for three cuts, then moving the last one a single place. Can two papers do the job?</p>
+ <div class="buttons" id="presets"><button class="soft" id="close">Cuts 3, 4, 5</button><button class="soft" id="loose">Cuts 3, 4, 6</button><button class="soft" id="fair">The two newspapers</button></div>
+ <div class="columns">
+  <div class="edit">
+   <label for="signs">Signs in ring order</label>
+   <input id="signs" value="9 9 9 9 9 9" autocomplete="off" aria-describedby="rules">
+   <p class="muted" id="rules">AB, BC, …, then back to A. Use 1 to 10 totals from 0 to 30.</p>
+   <div class="pair"><label>Rows per group, at least<input type="number" min="1" max="31" id="k" value="3"></label>
+   <label>Papers available<input type="number" min="0" max="31" id="q" value="2"></label></div>
+   <label for="cuts">Exact cuts to appear in the combined report</label>
+   <input id="cuts" value="3 4 5" autocomplete="off">
+   <p class="muted">List increasing ranks. An empty list keeps all ledgers together.</p>
+   <div class="buttons"><button id="run">Price these cuts</button><button class="soft" id="best">Try the most groups</button></div>
+  </div>
+  <div class="pad">
+   <div class="kicker">Minimum papers needed</div>
+   <div aria-live="polite"><h3 id="message">Make a prediction first.</h3></div>
+   <div id="solution" hidden>
+    <p id="cost"></p><p id="budget"></p>
+    <div id="plans"></div>
+    <button id="again" class="soft">Check the receipt</button>
+   </div>
+  </div>
+ </div>
+ <section id="view" hidden>
+  <h3>Which ledgers could Jo distinguish?</h3>
+  <p>Choose a rank to see that possible ledger. Each box is one combined headline. A highlighted box singles out every baker’s sales.</p>
+  <div id="groups"></div>
+  <p id="chosen" aria-live="polite"></p>
+ </section>
+ <div class="carry">
+  <label for="note">Your objection or alternate rule</label>
+  <textarea id="note" rows="2" placeholder="What else might a reader already know?"></textarea>
+  <div class="buttons"><button id="save" hidden>Save result + note</button><button id="question" class="soft">Save inputs</button></div>
+  <p class="muted">Files stay on your device. The result includes the plan or an impossible cut, plus your note. <a href="MAP.md">Recheck a saved result</a></p>
+ </div>
+</section>
+<section id="limits" class="demo"><div class="kicker">03　/　Try to break the rule</div>
+ <h2>What if a headline can return?</h2>
+ <p>Four ledgers, numbered 0 to 3. One paper says whether the number is odd. The second says whether it is at least two. Every headline leaves two possibilities.</p>
+ <button id="show" aria-expanded="false" aria-controls="limitsText">Read both reports</button>
+ <div id="limitsText" hidden>
+  <table><caption>Each answer pair singles out one ledger</caption><thead><tr><th>Rank</th><th>Odd?</th><th>At least 2?</th></tr></thead>
+  <tbody><tr><td>0</td><td>No</td><td>No</td></tr><tr><td>1</td><td>Yes</td><td>No</td></tr><tr><td>2</td><td>No</td><td>Yes</td></tr><tr><td>3</td><td>Yes</td><td>Yes</td></tr></tbody></table>
+  <p>Parity groups ranks 0 and 2 together across a gap. With consecutive groups and a two-row minimum, the only possible break on four rows is in the middle. Both papers together could distinguish at most two groups.</p>
+ </div>
+</section>
+</main>
+<footer><nav><a href="README.md">Start</a><a href="origin/Story.txt">seed01’s story</a><a href="ARGUMENT.md">Proof</a><a href="CRAB-APPLES.html">Comparison</a><a href="results/Proofs.txt">Formal checks</a></nav><p>Room A　/　28 December 2026　·　Companion to The Pie Fair</p></footer>
+<script src="papers.js"></script><script src="audit.js"></script><script src="page.js"></script>
+</body></html>

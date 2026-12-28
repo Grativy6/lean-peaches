@@ -1,0 +1,40 @@
+[Lean]
+import KeepGoing
+
+namespace SafeReturn
+
+def iffP (a b : Prop) := a ↔ b
+def implies (a b : Prop) := a → b
+def negP (a : Prop) := ¬a
+def allAt (X : Type) (p : X → Prop) := ∀ x, p x
+def same (R : Type) (a b : R) := a = b
+def allSteps (p : ∀ X A R : Type, (X → A → X) → (X → R) → Prop) :=
+  ∀ X A R step read, p X A R step read
+def allRestores (X R : Type) (p : (R → X) → Prop) := ∀ restore, p restore
+abbrev Actions := List
+abbrev Plan (A : Type) := List (Bool × A)
+def run (X A : Type) (step : X → A → X) (x : X) (xs : List A) := xs.foldl step x
+def plain (A : Type) (s : Plan A) := s.map Prod.snd
+def reload (X A R : Type) := @KeepGoing.resume X A R
+[Rocq]
+From Stdlib Require Import List Bool.
+Import ListNotations.
+
+Definition iffP (a b : Prop) := a <-> b.
+Definition implies (a b : Prop) := a -> b.
+Definition negP (a : Prop) := ~a.
+Definition allAt (X : Type) (p : X -> Prop) := forall x, p x.
+Definition same (R : Type) (a b : R) := a = b.
+Definition allSteps (p : forall X A R : Type, (X -> A -> X) -> (X -> R) -> Prop) :=
+  forall X A R step read, p X A R step read.
+Definition allRestores (X R : Type) (p : (R -> X) -> Prop) := forall restore, p restore.
+Definition Actions := list.
+Definition Plan (A : Type) := list (bool*A).
+Definition run (X A : Type) (step:X -> A -> X) (x:X) (xs:list A) := fold_left step xs x.
+Definition plain (A:Type) (s:Plan A) := map (@snd bool A) s.
+Fixpoint reload (X A R:Type) (step:X -> A -> X) (read:X -> R) (g:R -> X)
+ (x:X) (s:Plan A) : X :=
+ match s with
+ | [] => x
+ | (flag,a)::xs => reload X A R step read g (step (if flag then g (read x) else x) a) xs
+ end.

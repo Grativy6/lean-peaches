@@ -1,0 +1,21 @@
+@@ Barrier
+fun w a b c p => either (Deep w a b c p)
+  (both (same w noneN) (both (Pos a b c) (Diamond a b c p)))
+@@ Free
+fun w m => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Seen m a b c p) (deny (Barrier w a b c p))))))
+@@ Consistent
+fun w l => Free w (inMask l)
+@@ BlockLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Barrier w a b c p) (deny (Quad w a b c p)))))))
+@@ LocalLaw
+allN (fun w => allM (fun m => imp (Bend w m) (Free w m)))
+@@ InnerLaw
+allN (fun w => allM (fun m => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Free w m) (imp (Seen m a b c p) (imp (Strict a b c p) (Quad w a b c p)))))))))
+@@ OuterLaw
+allN (fun w => allM (fun m => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Free w m) (imp (Seen m a b c p) (imp (Around a b c p) (Quad w a b c p)))))))))
+@@ PassLaw
+allN (fun w => allM (fun m => allP (fun a => allP (fun b => allP (fun c => allP (fun p => imp (Free w m) (imp (Seen m a b c p) (Quad w a b c p))))))))
+@@ CompleteLaw
+allN (fun w => allP (fun a => allP (fun b => allP (fun c => allP (fun p => iffP (Quad w a b c p) (Consistent w (four a b c p)))))))
+@@ ScreenLaw
+allN (fun w => allS (fun xs => imp (FitsAll w xs) (Consistent w xs)))

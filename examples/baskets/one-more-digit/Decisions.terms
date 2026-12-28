@@ -1,0 +1,41 @@
+@@ plans (k : Zed) (o f : XY Zed) (w : Zed)
+squareChoices (keepTwo k (zx f) (zx o) w) (keepTwo k (zy f) (zy o) (0-w))
+@@ book (k : Zed) (o f : Deck)
+quads (plans k (pick0 o) (pick0 f) 1) (fun p0 =>
+  quads (plans k (pick1 o) (pick1 f) (-1)) (fun p1 =>
+  quads (plans k (pick2 o) (pick2 f) 1) (fun p2 =>
+  quads (plans k (pick3 o) (pick3 f) (-1)) (fun p3 =>
+  quads (plans k (pick4 o) (pick4 f) 1) (fun p4 =>
+  singleCard (deck p0 p1 p2 p3 p4))))))
+@@ paid (f u : XY Zed)
+bitI (zx f) (zx u) + bitI (zy f) (zy u)
+@@ cost (f u : Deck)
+paid (pick0 f) (pick0 u) +
+  paid (pick1 f) (pick1 u) +
+  paid (pick2 f) (pick2 u) +
+  paid (pick3 f) (pick3 u) +
+  paid (pick4 f) (pick4 u)
+@@ soundFile (f : Deck)
+steady (pick0 f) (pick1 f) (pick2 f) (pick3 f) (pick4 f)
+@@ betweenB (a b : Zed)
+joinB (belowZ (a-2) b) (belowZ b (a+2))
+@@ touchB (f u : XY Zed)
+joinB (betweenB (zx f) (zx u)) (betweenB (zy f) (zy u))
+@@ withinB (f u : Deck)
+joinB (touchB (pick0 f) (pick0 u)) (joinB (touchB (pick1 f) (pick1 u)) (joinB (touchB (pick2 f) (pick2 u)) (joinB (touchB (pick3 f) (pick3 u)) (touchB (pick4 f) (pick4 u)))))
+@@ negativeLead (u : Deck)
+belowZ (heightZ (pick0 u) (pick1 u) (pick2 u) (pick3 u) (pick4 u)) 0
+@@ negativeDelta (u : Deck)
+belowZ (discZ (pick0 u) (pick1 u) (pick2 u) (pick3 u) (pick4 u)) 0
+@@ lowerOK (f : Deck) (price : Zed) (u : Deck)
+joinB (withinB f u) (orElseB (joinB (negativeLead u) (atleastZ price (cost f u))) (negativeDelta u))
+@@ upperOK (f : Deck) (price : Zed) (u : Deck)
+joinB (withinB f u) (joinB (negativeLead u) (equalZ (cost f u) price))
+@@ bothOK (f : Deck) (price : Zed) (l : Book)
+joinB (allCards (lowerOK f price) l) (anyCards (upperOK f price) l)
+@@ names
+inside_law
+answer_law
+price_law
+selection_law
+exact_law
