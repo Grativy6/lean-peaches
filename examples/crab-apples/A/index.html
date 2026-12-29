@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forty-four for the wrong reason · Room A</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#263f34;font:16px/1.54 system-ui,sans-serif}
+main,header>div{width:min(1080px,92vw);margin:auto}header{background:#233f34;color:#fff8ea;border-bottom:4px solid #dc8b58}
+header>div,.flex{display:flex;gap:.75rem 1rem;align-items:center;flex-wrap:wrap}
+header>div{padding:14px 0;font-size:15px}header b{font:700 24px Georgia,serif;margin-right:auto}a{color:inherit;text-underline-offset:4px}
+a:hover{color:#b23b23}header a:hover{color:#ffcd94}
+main{padding:1.8rem 0}h1,h2,strong{font-family:Georgia,serif}h1{font-size:clamp(37px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:.32rem 0}
+h2{font-size:26px;line-height:1.23;margin:.55rem 0}p{margin:.55rem 0;max-width:84ch}
+small{font-weight:700;color:#984021;letter-spacing:.09em;text-transform:uppercase}
+button,input,select{background:#fffefa;border:1px solid #a5b5a3;border-radius:7px;padding:.45rem .74rem;color:inherit;font:inherit;max-width:100%}
+input,select{padding:.3rem .4rem}button,select{cursor:pointer}button:hover,.entry:hover{border-color:#306247;background:#f0f6ec}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #217285;outline-offset:2px}
+.go{color:#fff;background:#245740;border-color:#245740}.go:hover{background:#2c7250}
+.box{border:1px solid #ddd6c8;background:#fffefa;border-radius:15px;padding:clamp(14px,2.3vw,26px);margin:1.3rem 0}
+.label{font-size:14px;font-weight:650}.controls{justify-content:space-between;gap:1rem;margin:.9rem 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:.85rem 0}
+.cards div{padding:.8rem 1rem;background:#edf2e9;border-radius:9px;font-size:14px}
+.cards .merged,.merged{background:#fcedbc;border-color:#bb8616;color:#664400}
+.cards .extra,.extra{background:#ffe0d5;border-color:#c45c3c;color:#822d18}
+strong{font-size:35px;line-height:1.1;display:block}
+#tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(51px,1fr));gap:5px;max-height:295px;overflow:auto;padding:5px}
+#tray button{font-variant-numeric:tabular-nums;font-weight:600;padding:.42rem 0;line-height:1.3}
+#tray button:hover,#tray button[aria-pressed=true]{outline:2px solid #273d32;outline-offset:-3px}
+.normal{background:#e1eddf;border-color:#c4d5c1}.tag{border-radius:5px;padding:.15rem .4rem;font-size:14px}
+#detail{display:block;padding:.8rem 1rem;background:#f4f1e7;border-radius:7px;margin:.65rem 0;overflow-wrap:anywhere}
+.guide{font-size:14px}.mainline{margin:1.3rem 0}.space{justify-content:space-between}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.9rem 0 1.4rem}
+.entry{display:flex;flex-direction:column;padding:15px;background:#fffefa;border:1px solid #ded6c7;border-radius:9px;gap:.3rem;text-decoration:none}
+.entry span{font-size:14px}.entry b{font-family:Georgia,serif;font-size:19px;line-height:1.3}
+.entry em{color:#53665c;font-size:13px;font-style:normal;margin-top:auto;padding-top:.4rem}
+footer{font-size:14px}code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){#catalog,.cards{grid-template-columns:1fr 1fr}.cards div{padding:.45rem .7rem}strong{font-size:28px}}
+@media(max-width:490px){#catalog{grid-template-columns:1fr}header b{width:100%}.box{padding:12px}.controls{gap:.5rem}#tray{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}}
+</style></head>
+<body>
+<header><div><b>🍑 &nbsp;CLEAN PEACHES</b><a href="../index.html">Numerical guide</a><a href="#studies">All 42 questions</a><a href="MAP.md">Replay map</a></div></header>
+<main>
+<small>Room A &nbsp; / &nbsp; Study 110 &nbsp; / &nbsp; 28 December 2026</small>
+<h1>Forty-four for the wrong reason</h1>
+<p>Two lists each show 44 different labels. Did every label in the deeper list make it through? Follow the numbers to see what a count can miss.</p>
+<section class="box">
+<div class="flex"><button class="go" id="one">One hidden pair</button><button id="three">Three hidden pairs</button><button id="separate">See all 44 apart</button><button id="other">Try 14 swaps</button></div>
+<div class="flex controls">
+<label class="label">Swaps <select id="k"><option>14</option><option selected>46</option></select></label>
+<label class="label">Required zeros <select id="d"></select></label>
+<label class="label">Digits read <select id="l"></select></label>
+<button id="deeper">Require one more zero</button>
+</div>
+<div class="cards">
+<div><strong id="total"></strong>Labels seen</div>
+<div><strong id="prior"></strong>Deeper labels</div>
+<div class="merged"><strong id="missing"></strong>Lost by merging</div>
+<div class="extra"><strong id="added"></strong>Extra labels</div>
+</div>
+<h2 id="headline"></h2>
+<p id="report" aria-live="polite"></p>
+<div class="flex guide"><b>Choose a label</b><span class="tag normal">One parent</span><span class="tag merged">Merged</span><span class="tag extra">Extra</span></div>
+<div id="tray"></div>
+<output id="detail"></output>
+<details><summary>How to check this comparison</summary>
+<p>Count all subsets of up to the allowed number of changes. Keep rows whose count has the required trailing binary zeros. The label is a short reading of the fitted square, taken immediately above its fixed ending.</p>
+<p>Our deeper list uses 15 required zeros and nine digits. Reduce each of those labels modulo two raised to the displayed width and compare the result with the current list. Both lists come from the finite calculation. The original proof connects readings to roots and treats arbitrarily late starts.</p>
+<p><a href="cards/110/CRAB-APPLES.html">Experiment card</a> · <a href="results/110.tsv">All 270 settings</a> · <a href="returns/110.json">Receipt</a> · <a href="../../../peachedex/guide/110.md">Original question</a></p>
+<p>From this folder run <code>python3 -B ../check.py 110</code>. Python lifts the surviving addresses. Rust walks whole periods. Both compare the ordered labels as well as their number.</p></details>
+</section>
+<section id="studies">
+<div class="flex space"><h2>All 42 Room A questions</h2><input type="search" id="filter" aria-label="Find a study" placeholder="Try 008, #096 or a word"></div>
+<p class="guide" id="where"></p><div id="catalog"></div>
+</section>
+<footer class="flex"><a href="README.md">Room guide</a><a href="MAP.md">Evidence map</a><a href="../INDEX.md">All experiments</a><a href="../README.md">Replays</a></footer>
+</main>
+<script src="desk.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+for(const [id,n] of [["d",15],["l",9]])for(let i=1;i<=n;i++)$(id).add(new Option(i,i));
+function show(){
+ const k=+$("k").value,d=+$("d").value,l=+$("l").value,m=2**l;
+ const read=desk.words[[k,d,l].join(" ")], base=desk.words[[k,15,9].join(" ")];
+ const groups=new Map();
+ for(const v of base){const y=v%m;if(!groups.has(y))groups.set(y,[]);groups.get(y).push(v)}
+ const extra=read.filter(w=>!groups.has(w)),missing=base.length-groups.size;
+ const merges=read.filter(w=>groups.get(w)?.length>1);
+ $("deeper").disabled=d===15;
+ $("total").textContent=read.length;$("prior").textContent=base.length;
+ $("missing").textContent=missing;$("added").textContent=extra.length;
+ $("headline").textContent=read.length!==base.length?"The totals differ.":missing?"Same total. Different labels.":"Each deeper label has a place of its own.";
+ const focus=merges[0];
+ $("report").textContent=merges.length?
+  "Reading "+l+" low digits sends "+groups.get(focus).join(" and ")+" to "+focus+"."+
+    (extra.length?" The current list also admits "+extra[0]+(extra.length>1?" and "+(extra.length-1)+" more.":"."):""):
+    extra.length?"Every deeper label is distinct here, but "+extra.length+" additional labels survive.":"No two deeper labels share a reading. There are no extras in this comparison.";
+ $("tray").replaceChildren();
+ const buttons=new Map();
+ for(const w of read){
+   const parents=groups.get(w)||[],b=document.createElement("button");
+   b.type="button";b.textContent=w;b.className=!parents.length?"extra":parents.length===1?"normal":"merged";
+   b.setAttribute("aria-pressed","false");
+   b.onclick=()=>{
+    for(const t of buttons.values())t.setAttribute("aria-pressed",String(t===b));
+    $("detail").textContent="Label "+w+" in binary is "+w.toString(2).padStart(l,"0")+". "+
+      (parents.length?parents.join(parents.length===2?" and ":", ")+(parents.length===2?" both leave ":parents.length>2?" all leave ":" leaves ")+w+" on division by "+m+".":"No member of the deeper list has this ending.");
+   };
+   buttons.set(w,b);$("tray").append(b);
+ }
+ buttons.get(focus??extra[0]??read[0]).click();
+}
+function set(k,d,l){$("k").value=k;$("d").value=d;$("l").value=l;show()}
+$("one").onclick=()=>set(46,10,7);$("three").onclick=()=>set(46,5,6);
+$("separate").onclick=()=>set(46,11,9);$("other").onclick=()=>set(14,11,4);
+for(const name of ["k","l","d"])$(name).onchange=show;
+$("deeper").onclick=()=>{$("d").value=+$("d").value+1;show()};
+function list(){
+ const term=$("filter").value.trim().toLowerCase().replace(/^#/,"");
+ const items=desk.questions.filter(([n,t,q])=>/^\d+$/.test(term)?+term===+n:(t+" "+q).toLowerCase().includes(term));
+ const count=items.reduce((a,v)=>a+v[3],0);
+ $("where").textContent=items.length+" studies · "+count.toLocaleString("en-US")+" comparisons. Each card records its own limits and replay.";
+ $("catalog").replaceChildren();
+ for(const [n,t,q,c]of items){
+ const a=document.createElement("a");a.href="cards/"+n+"/CRAB-APPLES.html";a.className="entry";
+ for(const [tag,s]of [["small","#"+n],["b",t],["span",q],["em",c.toLocaleString("en-US")+" cases ↗"]]){
+    const e=document.createElement(tag);e.textContent=s;a.append(e)
+ }
+ $("catalog").append(a);
+ }
+}
+$("filter").oninput=list;
+list();set(46,10,7);
+</script></body></html>

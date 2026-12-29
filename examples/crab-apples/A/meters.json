@@ -1,0 +1,62 @@
+{
+  "087": {
+    "question": "How long can two shifted counters look alike?",
+    "cases": 8726,
+    "scope": "Every m = 1…16, k = 1…7, starts 0 and 11, shifts from 1 through the predicted period. Also m = 42, k = 17, starts 0…17 and shifts 1568, 21168, 42336.",
+    "python": "Sum binomial coefficients directly and compare each pair of rows. Obtain the proposed period by prime-power inspection.",
+    "rust": "Build successive Pascal rows modulo m. Compare the resulting readings at every listed position.",
+    "shared": "Input m k start shift. Output a match bit per comparison, earliest first. A full run has k ones.",
+    "control": "At modulus 42 and shift 1,568 the first sixteen readings from zero agree and the seventeenth fails. Half the exact period agrees only on odd starts.",
+    "limits": "These runs test the proposed period and the need for the last comparison in specific settings. They do not prove a uniform minimum over every tail."
+  },
+  "088": {
+    "question": "Can every meter agree and the target still be impossible?",
+    "cases": 21,
+    "scope": "k = 14,16,…,26 with b = 2k+4032. Construct one coherent row per depth d = 1,2,3 on bases 2,17,19,29,37,43,113. Also test all 67 one-digit addresses on the eighth meter.",
+    "python": "Lift the halfway row one digit at a time in each odd base. Combine the row residues by the Chinese remainder theorem and sum the exact binomial counts.",
+    "rust": "Check the supplied single row by a prime-by-prime Pascal product with unit factors and prime valuations kept separately. Compute each target by modular powering.",
+    "shared": "Input k exponent depth and a common row proposed by Python. Output the seven count residues, seven target residues, target modulo 67 and the counts modulo 67 at rows 0…66. Row coherence is checked on the input sequence.",
+    "control": "At k = 18 each chosen row clears seven tests but none of the 67 residues gives the required digit 24.",
+    "limits": "Python proposes the witnesses. Both readers test them. No digit beyond three is sampled on the seven-base panel. The single missing residue applies to any row because 67 exceeds k."
+  },
+  "089": {
+    "question": "Can a trail of correct digits lead to no row?",
+    "cases": 4731,
+    "scope": "For sixteen swaps and target 2¹⁰³¹, start with all first base-19 digits and test every child of every passing parent up to nine digits.",
+    "python": "Generate each frontier from previous direct integer counts. Test exact binomial sums reduced modulo 19^d.",
+    "rust": "Evaluate the candidate independently from paired entries with modular unit division. Exponentiate by squaring.",
+    "shared": "Input depth d and candidate n in 0…19^d−1. Output count residue, target residue and match flag. The child sets are checked against all and only the passing parents.",
+    "control": "Nineteen endings work at two digits. Only 214 and 290 can take a third. Extending every passing row would accept 323 spurious children.",
+    "limits": "These are finite levels of the tree. Two surviving trails through a fixed depth do not establish infinite continuation or integer realizability."
+  },
+  "091": {
+    "question": "Can ruling out one row leave both answers alive?",
+    "cases": 102,
+    "scope": "k = 16, proposed exponent 72,761, both original readings modulo 17^d. Test all first digits and all children of every passing parent through depth four.",
+    "python": "Build the leading square polynomial from the scaled count. Use exact square root for its target. Compute both residuals at each child.",
+    "rust": "Evaluate the recorded fit coefficients and a separate paired count. The root target uses the folded Lean witness reduced modulo 83,521.",
+    "shared": "Input depth and n. Output count error scaled by 16!·2¹⁶, fit error and joint match bit, taking errors modulo 17^depth. The last digit is n modulo 17.",
+    "control": "Row 1 is gone at depth two, yet 52 still means 1. Row 332 has the right digit 9 at depth three but fails the actual check. At four, no digit is certified.",
+    "limits": "This tests one proposed later hit under the paired observation rule. A unique meaning requires a nonempty set of compatible rows."
+  },
+  "093": {
+    "question": "How many digits can two readings predict?",
+    "cases": 5175,
+    "scope": "k = 2…24, a = 0…4, starts 0…k+1, forward multipliers t in {2,3,5}. The spacing is the largest binary power through k times 2^a.",
+    "python": "Predict from two full sums, subtract at the destination and take the low 2a+3 bits.",
+    "rust": "Generate Pascal rows modulo 2a+3 bits and extend the difference on the finite ring.",
+    "shared": "Input k a n t. Output first reading, next reading, prediction and actual value reduced to 2a+3 bits, then the prediction error (actual minus forecast).",
+    "control": "At k = 16, a = 3, n = 17, t = 2, row 273 agrees through eight bits and differs at bit nine.",
+    "limits": "A finite challenge to the forecast precision. Arbitrarily late starts, arbitrary odd spacing factors and the maximal wait require the underlying arguments."
+  },
+  "099": {
+    "question": "Can one extra reference separate two possible counts?",
+    "cases": 2048,
+    "scope": "All subsets of the eleven informative moduli from 20 through 34. Candidate counts are the integers from 888,031 through 1,332,044. Row 27, at most seven changes, scale 420.",
+    "python": "Continue the binomial polynomial to each reference 27−m, including negative inputs. Intersect masks of all 444,014 candidate integers. A second mask tests all positive spacings below the interval width.",
+    "rust": "Obtain the legal count by Pascal pairing. Cancel the common factors from the selected moduli. Count the integer progression inside the permitted interval.",
+    "shared": "Input bit mask in ascending modulus order 22,23,24,25,26,27,29,31,32,33,34. Output survivor count, least survivor, greatest survivor and whether every possible count would be unique.",
+    "control": "With references −1…7 both 989,614 and 1,285,624 fit. The residue of the scaled count at 29 must equal 2. The rival gives 20.",
+    "limits": "The test is tied to this scale, row, reference panel and size interval. It gives no error-correction guarantee."
+  }
+}

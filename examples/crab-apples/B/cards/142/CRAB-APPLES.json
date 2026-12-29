@@ -1,0 +1,28 @@
+{
+  "question": "Do both input orders select the same safe sign?",
+  "scope": "Every width 28–120. Read both odd roots in [B,2B), B = 2ᵐ⁻⁶, and take the two orders separately.",
+  "python": "Lift one root bitwise and reflect it. Form both multipliers and compare the first remainder to half a band.",
+  "rust": "Grow all square solutions, retain the required band, and test the highest remainder bit.",
+  "shared": "Read the two increasing offsets, their remainders modulo 2^(m−floor log₂ m), then the chosen offsets in both orders. Both use the actual branch test.",
+  "limits": "Fullness comes from the proved selection rule. Below 64 both signs are already safe by size. The comparison here concerns the identity selected.",
+  "study": 142,
+  "link": {
+    "title": "Two passes, one guarantee",
+    "original": "Can two candidates pass when at least one is a false alarm?",
+    "proof": "Stripes.Binary.pair_full",
+    "laws": "ExactlyTwoLaw ChosenLaw",
+    "pins": {
+      "peachedex/guide/142.md": "af3e4cc80f393fad02527e85294c2f5900537a052d69fbb11d2df2cdf550fee0",
+      "examples/pairs/first/room-b/other-sign/common/BothSigns.terms": "4ab39bf8aaf9067c1b0330f367bb29800ea9189e56914c1d6394774aa7ebee2d",
+      "examples/pairs/first/room-b/other-sign/lean/BothSigns.lean": "0126f6efc3fa9f613fb308f2a8cb0705ee69b3c347b8e75fc3635d976f70510d",
+      "examples/pairs/first/room-b/other-sign/rocq/BothSigns.v": "3fb2f8e9d1b95fac72af72f093a149f5e113b725d0782638eb6deba7fb6db280"
+    }
+  },
+  "run": "#142 · Two passes, one guarantee",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "At 32 both residues are high. Reversing the input reverses the chosen sign. From 64 through 120 both orders pick the same higher residue.",
+  "breakdown": "93 cases, both orders, Rust opt 0 and 3. At width 32 the rule keeps the first offset even when the other remainder is larger. A maximum-only implementation silently changes that choice.",
+  "receipt": "python3 -B examples/crab-apples/check.py 142",
+  "digest": "8d7e4eb5e15d07f63feb16ce1738dd66362696a30a7282aaccaf63d42c7cb1d0"
+}

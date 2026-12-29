@@ -1,0 +1,28 @@
+{
+  "question": "How large must the allowance be to force the required row length?",
+  "scope": "Every requested row length h from 2 through 115 at each factor 1, 144, 241 and 256.",
+  "python": "Take the ceiling square root of c times the last short row, using an exact integer square root.",
+  "rust": "Search for the first allowance whose least permitted row is long enough, comparing bit lengths directly.",
+  "shared": "Given k² < cn, output the least k that forces h bits and the first allowed rows at k − 1 and k.",
+  "limits": "Checks the transfer into a supplied length, without calculating a general sufficient height for every target multiplier.",
+  "study": 130,
+  "link": {
+    "title": "Beyond every fixed multiple of k²",
+    "original": "Can the gap outgrow every fixed multiple of the square?",
+    "proof": "Window.Beyond.beyond",
+    "laws": "LengthLaw EdgeLaw PencilLaw",
+    "pins": {
+      "peachedex/guide/130.md": "7f931858cf092525b8b7a3aaafb1cabeb02b714baeba2f50c1737c23e54a02f3",
+      "examples/pairs/first/room-b/longer-view/common/LongerView.terms": "5f48d2311735a5211ee3931df0e599adbbae475c82b825513475748fa610d624",
+      "examples/pairs/first/room-b/longer-view/lean/LongerView.lean": "b7a62e6c651d21bad4d0b27971e44e8da634d099d0b629377661980ee61eb67b",
+      "examples/pairs/first/room-b/longer-view/rocq/LongerView.v": "be1e53cfa97d96fad665245c9e94dbedc1bb32091e18500e18333396202917bd"
+    }
+  },
+  "run": "#130 · Beyond every fixed multiple of k²",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "For factor 144 and a 15-bit target, 1,535 still allows a 14-bit row. Moving to 1,536 forces the next bit. All 456 cutoffs pass on both sides.",
+  "breakdown": "456 cases, both orders, Rust opt 0 and 3. At c = 144 and h = 15, decreasing the ticket by one permits a row below 16,384.",
+  "receipt": "python3 -B examples/crab-apples/check.py 130",
+  "digest": "3fea62e870c376fed342947e094a9538311c6ee400c1fd964ad91d6657730246"
+}

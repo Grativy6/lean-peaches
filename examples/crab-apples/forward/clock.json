@@ -1,0 +1,112 @@
+{
+  "040": {
+    "question": "What can a camera recover if it starts just before the last beat?",
+    "scope": "All 2²⁰ prefixes with a compulsory change at 21. Match the history changing at 7,14,21 using a snapshot at 20 or 21, holding 0–3 dates plus total changes.",
+    "python": "Only prefixes with exactly two earlier changes can match. Enumerate all 190 of them. Keep those whose visible suffix dates match.",
+    "rust": "Choose the unreported earlier dates with a binomial coefficient.",
+    "shared": "The camera records the latest dates and the count at the chosen tick only. Every word has the same last change.",
+    "control": "Two dates at 20 leave one candidate. Two at 21 permit thirteen. Keeping three restores uniqueness.",
+    "limits": "Single snapshots in this family, not the presence of entire compatible trajectories.",
+    "cases": 8
+  },
+  "041": {
+    "question": "When can two starting marks disagree on the position of a boundary?",
+    "scope": "All mixed binary words ending on a change, with 2–19 gaps. Count rotationally repeating words, and the first feasible gap after a 17-gap prefix.",
+    "python": "Find each word inside its doubled string at a proper offset.",
+    "rust": "Subtract the counts with shortest period dividing a proper divisor.",
+    "shared": "One means change and the rightmost bit is the closing gap. A periodic mixed word obstructs a unique rotation-invariant choice.",
+    "control": "At 18 the word 01 repeated nine times has a nontrivial rotation. At 19 no mixed word does.",
+    "limits": "Checks the repeating obstruction and required length only through 19. The proof covers the boundary reader.",
+    "cases": 18
+  },
+  "043": {
+    "question": "Which starting positions give three identical bars on both prime tracks?",
+    "scope": "Starts 1–1024, widths 1–40. At position n use primality of n and primality of the inclusive prime count. Require both tracks to sound and at most five prime notes per bar.",
+    "python": "Build the two bits by trial divisibility and compare the three explicit slices.",
+    "rust": "Sieve the two tracks. Test repetitions by comparing bit windows at the selected displacement.",
+    "shared": "The first integer is included. A hit need not occur on both tracks at once.",
+    "control": "Keep the last prime test at positions equal to a square, including 49.",
+    "limits": "The test covers 40,960 specific choices. The proof supplies a separate universal result for light bars.",
+    "cases": 1024
+  },
+  "044": {
+    "question": "Do the two tick conventions agree about who finished at 137?",
+    "scope": "All starting values 0–8,191 and the seven-step parity pattern EEEOEEE. Return the finish under each clock, or −1 when inadmissible.",
+    "python": "Simulate the seven steps and reject a different parity on entry to any step.",
+    "rust": "Invert the two parametric start and finish formulas.",
+    "shared": "E halves an even number. O takes 3n+1 in the ordinary convention and also halves it in the shortcut convention.",
+    "control": "Start 40 gives 2 and 1, respectively. Only an ordinary run ends at 137.",
+    "limits": "Fixed seven-step word, no prediction of long-term Collatz behavior.",
+    "cases": 8192
+  },
+  "045": {
+    "question": "What population can still afford a quiet case and a final change?",
+    "scope": "Eligible ending date after n=1–21 old gaps. Find the first prime H with H>n+1, construct the minimum final ledger and undo one split at a time.",
+    "python": "Recombine one payment per old prefix backwards to obtain the original population.",
+    "rust": "Count all final-change extensions and the additional quiet case directly.",
+    "shared": "Every label has integer nonnegative mass. The date comes from the mixed-ring and prefix rule.",
+    "control": "At n=17 verify the population and show that one fewer leaves no separate quiet case.",
+    "limits": "This compares the terminal allocation and prices, not every possible rule.",
+    "cases": 21
+  },
+  "046": {
+    "question": "How many earlier paces can survive one more change?",
+    "scope": "Every final gap H from 2 through 200. At least one previous change and a hold are required. Return every (new count, final spacing) preserving pace.",
+    "python": "Compare the two fractions by cross multiplication at every possible last date and prior count.",
+    "rust": "List proper factors m of H with spacing H/m.",
+    "shared": "Returned pairs are sorted by the new count. The first field gives the number of pairs.",
+    "control": "At 18 change twice with spacing nine. At 19 no such pair exists.",
+    "limits": "Checks integer histories in the stated range only.",
+    "cases": 199
+  },
+  "047": {
+    "question": "How many fair choices first let us hit the specified comparison interval?",
+    "scope": "For depths 0–25 count the m with 35,999,156/10⁹ ≤ m/2ⁿ ≤ 35,999,198/10⁹. Also test the special population of 262,145 with one extra case.",
+    "python": "Use rational arithmetic and adjacent integers around the center of each scaled interval.",
+    "rust": "Use exact integer floor and ceiling bounds on the two endpoints.",
+    "shared": "The interval is a given calibration target. The final row uses a different denominator.",
+    "control": "At depth 16 even the nearest count misses. In the separate population, one extra vote can be decisive.",
+    "limits": "Finite price comparison for a supplied band only. No inference about a physical constant.",
+    "cases": 27
+  },
+  "048": {
+    "question": "How many earlier patterns can a later change be traced to?",
+    "scope": "At depths zero through eight append two dates with change payments two and one, with four units per old word. Return the distribution of later changers by old last date and change count.",
+    "python": "Split every individual binary word into a changed and held branch twice, then group later changers by their prefix.",
+    "rust": "Compute each old cell from the combination of earlier dates and assign three units per old word.",
+    "shared": "One entry for no changes, then increasing last date and count. The final total counts later changers.",
+    "control": "Compare two old patterns with the same date and different counts. Larger cells can carry more weight even though each prefix contributes the same.",
+    "limits": "The two payments and small histories are fixed. This does not test independence of stochastic events.",
+    "cases": 9
+  },
+  "049": {
+    "question": "What does a two-value cap do to the least shared support?",
+    "scope": "At old depths 1, 2, 4, 8, 16, construct the date-group allocation of the clock experiment with or without the cap. Count forced overlap by old change count and in total.",
+    "python": "Group explicit bit words by date and count. Assign zeroes, ones and twos with local balance and count the overlap left after pairing.",
+    "rust": "Use Pascal coefficients in each column. Keep the odd cell remainders or their entire mass under the cap.",
+    "shared": "The first field gives total shared support, followed by contributions by change count. Each cell total is its cardinality.",
+    "control": "At 16, imposing the cap must raise the overlap. The all-hold and all-change histories contribute at both ends.",
+    "limits": "This computes the displayed allocations and their parity prices. See the kit for the global minimality statement.",
+    "cases": 10
+  },
+  "050": {
+    "question": "At which gap does the payment rule consume the remaining active budget?",
+    "scope": "For initial x=i/128, i=0–64, hold the mark at 16 gaps and simulate through 31. Return full payment gap, final quiet numerator over 128 and final active per-pattern payment in units of 1/(128×2¹⁷).",
+    "python": "Simulate the observed dates, the unchanged-pace test and all transfers with fractions.",
+    "rust": "Use the first eligible prime after the mark and conservation at full settlement.",
+    "shared": "A zero start makes no payment. Later zero charges do not count as another full payment.",
+    "control": "Zero start stays quiet. A start of one half exhausts quiet mass.",
+    "limits": "Only this payment rule and the listed initial values.",
+    "cases": 65
+  },
+  "052": {
+    "question": "Can all intermediate quiet shares really be reached in one beat?",
+    "scope": "Four possible old last-date classes with one to seven units apiece, including the quiet class. Each payment is a whole number per history. List each possible remaining quiet weight.",
+    "python": "Build all eight old patterns and attempt each nonnegative payment up to the quiet amount.",
+    "rust": "Use the exact minimum per-pattern weight to identify the interval of possible quiet balances.",
+    "shared": "The class weights are per history. A class with several histories is not one history with their combined weight.",
+    "control": "Take quiet=7 and per-pattern amounts 4,3,1. Treating the four latest patterns as one would overcharge.",
+    "limits": "One further step with small integer weights. Long-run guarantees use the separate continuation theorem.",
+    "cases": 2401
+  }
+}

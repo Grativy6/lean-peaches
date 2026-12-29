@@ -1,0 +1,16 @@
+{
+  "question": "Can one more zero rule out a whole group?",
+  "scope": "At k = 17 put n = 16x−1. First test the 2,048 odd x in [1,4095]. Then test every x = 1 + 256j for j = 1…4,728, reaching 1,210,369. The size cutoff for x is 765,765.",
+  "python": "Form all binomial terms and multiply their sum by the odd part of 17 factorial.",
+  "rust": "Pair into odd terms of row 16x. Evaluate the integer polynomial scaled by 17 factorial with wrapping 64-bit products. Discard the 15 guaranteed zero bits.",
+  "shared": "Input scan (0 for residues, 1 for lifts) and x. Output the low 25 scaled bits, zeros capped at 25, size and factor flags. Both flags require x > 1. Vandermonde gives a period 4096 in x at precision 12.",
+  "limits": "Only this 17-swap lane. The short scan covers all odd x at 12 bits using the period argument in the guide. At 25 bits only the stated lifts are compared.",
+  "study": 9,
+  "run": "#009 · The first step out",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Requiring one more zero moves the smallest eligible odd multiplier above 765,765. It jumps from 161,793 at 24 to 1,210,369 at 25. Keeping the divisor condition rules out all multipliers above one at just 12 zeros.",
+  "breakdown": "6,776 cases, both orders, Rust opt 0 and 3. 385 divides 765,765 and passes eleven zeros. 161,793 passes 24 but fails 25. The next fit must add 1,048,576 and exceeds the cap.",
+  "receipt": "python3 -B examples/crab-apples/check.py 9",
+  "digest": "16ffe5ea44892a48a17f350ab18773889b43fc0ffbb3200c978f44bf2443c291"
+}

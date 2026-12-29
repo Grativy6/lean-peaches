@@ -1,0 +1,16 @@
+{
+  "question": "When does closing the last detour actually probe the direct supplier?",
+  "scope": "All eight supplier masks, three early and three late excluded hubs, one removed hub. Return surviving detours as a bit mask and the final yes bit.",
+  "python": "Build and traverse the three two-edge routes after all exclusions. Add the direct edge from each eligible supplier.",
+  "rust": "Subtract the union of blocked hubs from the full mask. The direct edge is available when the supplier set is neither empty nor confined to the late exclusion.",
+  "shared": "Hub indices 0, 1 and 2. Only the late exclusion governs the direct edge.",
+  "limits": "The small graph distinguishes five supplier classes, not the exact members of a shared supply.",
+  "run": "#060 · tracks",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "All three blockers must differ to close every detour. The three direct questions distinguish five states. Keeping the first two distinguishes only four.",
+  "breakdown": "216 cases, both orders, Rust opt 0 and 3. Keeping both exclusions fixed on the same hub never isolates the direct edge. Dropping one of the three isolating questions merges two supplier states.",
+  "receipt": "python3 -B examples/crab-apples/check.py 60",
+  "digest": "48096ff97c287cff33b21e61253bd2d0618dd545777320cb5d552e9cc6e5e833",
+  "study": 60
+}

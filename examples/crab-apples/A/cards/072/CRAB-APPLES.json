@@ -1,0 +1,16 @@
+{
+  "question": "Can you know where to look before you know the prime?",
+  "scope": "Every prime p ≤ 41, gap d = 0…p−1, n = p+d. Use g = p·u for u = 0…11 and the nonmultiple g = p+1. Search every inside column for the first reading divisible by p.",
+  "python": "Direct binomial coefficients and gcds, followed by the quotient of the right reading by the common part of the two readings.",
+  "rust": "Build the full Pascal row by addition. Inspect the prime-divisible columns and use Euclidean remainders to cancel the unchanged part.",
+  "shared": "Input p d g. Output first hit (−1 if absent), readings at d and d+1, and the quotient. g = 0 is a multiple.",
+  "limits": "The quotient is compared to gcd(g,p) only for d+1 < p. This is a finite slice of the prime handle theorem.",
+  "study": 72,
+  "run": "#072 · Same handle, different primes",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "At prime 7 and test 77, row 12 first shows 7 at column 6. Row 13 never shows it. Every shorter gap returns gcd(g,p) from the two neighboring readings, including g = 0.",
+  "breakdown": "3,094 cases, both orders, Rust opt 0 and 3. At d = p−1 even a multiple gives no hit. At a shorter gap, replacing g by p+1 changes the quotient to one.",
+  "receipt": "python3 -B examples/crab-apples/check.py 72",
+  "digest": "b3b3bde648f6c94941139c678bcff620a1037c3ed76915d9cf9a5cfa8bc479d7"
+}

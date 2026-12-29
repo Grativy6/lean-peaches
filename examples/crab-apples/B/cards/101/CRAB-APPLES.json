@@ -1,0 +1,28 @@
+{
+  "question": "When does the shorter test reject a row accepted twice?",
+  "scope": "For 16 to 64 swaps probe saturation, the halfway row and its neighbors. Also try 24 swaps at row 524,305.",
+  "python": "Sum exact combinations and use integer products to count the available root places.",
+  "rust": "Accumulate binomial terms by exact long division. Use local series for the places.",
+  "shared": "Inputs k,n. Read hit, root count and source hit cap, then row and count remainders for exponents 17, 19 and 13 modulo 2ᵉ − 1.",
+  "limits": "The cap applies the source’s early interval and late injection. This small test does not replay that interval. Odd allowances have their own cap.",
+  "study": 101,
+  "link": {
+    "title": "One per root",
+    "original": "Can two later hits share the same binary ending?",
+    "proof": "Window.Shorter.all_rows",
+    "laws": "RowsLaw ShortLaw WarningLaw",
+    "pins": {
+      "peachedex/guide/101.md": "98cfe7ef7a061e5d4d6605cc88f8cbd334ecfb5d8c064f76192909e30f9219a7",
+      "examples/pairs/first/room-b/missing-seats/common/MissingSeats.terms": "2427b253da1b6e7a32fcabe2a4e04d34387a5f58922616372123bca67edebf76",
+      "examples/pairs/first/room-b/missing-seats/lean/MissingSeats.lean": "f73fd0c945cd6f1405dd684b8884bc3b6abccdadcfd93ec9da23cea6d50c2fb5",
+      "examples/pairs/first/room-b/missing-seats/rocq/MissingSeats.v": "82221fa79d3693bd1317db13b38f53c85198d8f8b4cd9a3529b8d992a7da3906"
+    }
+  },
+  "run": "#101 · One per root",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Row 524,305 at 24 swaps passes two reductions by saturation. At the third, row 81 gives 5,695, which is no power of two. The adjacent caps for 45, 46 and 48 swaps are 1, 45 and 49.",
+  "breakdown": "197 cases, both orders, Rust opt 0 and 3. The first two reduced rows fall below 24 and saturate. Checking the third row rejects the apparent success.",
+  "receipt": "python3 -B examples/crab-apples/check.py 101",
+  "digest": "152ca2d71dfd955a2171bf8af9d3a7b4f93e18502a58e9c9653bdcf5c3a76eea"
+}

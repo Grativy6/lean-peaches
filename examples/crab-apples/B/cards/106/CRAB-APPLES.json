@@ -1,0 +1,28 @@
+{
+  "question": "Which low bits name every possible ending?",
+  "scope": "Allowances 16, 18 and 20. Lift all residues where the sum has at least 2k trailing zeros. Then test all 256 masks.",
+  "python": "Evaluate the cleared polynomial by Horner lifting. Group the projected bytes by visible bits.",
+  "rust": "Lift by summing odd parts of binomial terms. Sort and deduplicate masked residues.",
+  "shared": "Both use period 2^(floor log₂ k + d) at depth d. Read candidate bytes, distinct visible names, success and the full byte list.",
+  "limits": "These are possible endings for additional hits. Counting them as occupied would turn a ceiling into an unsupported existence claim.",
+  "study": 106,
+  "link": {
+    "title": "Seventeen slots",
+    "original": "How many times could the warning ever cost a bit?",
+    "proof": "Window.Slots.three_lists",
+    "laws": "EighteenLaw TwentyLaw ListLaw",
+    "pins": {
+      "peachedex/guide/106.md": "7b67d2d80bd06f86a9706bdb50846285a868c6b68f82698ca618e3fcd59d1d55",
+      "examples/pairs/first/room-b/last-word/common/FewerZeros.terms": "3e6227ad214f688228cda545e152b1c06a6a266b8ec31b518500bff6e39db9e5",
+      "examples/pairs/first/room-b/last-word/lean/FewerZeros.lean": "fdc0380a1ea0eed11602d911d2edd4dd8aa206bcf38d88333dc68d0943fa51ba",
+      "examples/pairs/first/room-b/last-word/rocq/FewerZeros.v": "023bac65d0e9b10c3e12ecf786027e90c4196922e8bf5197c5e4ee4c1776e5e2"
+    }
+  },
+  "run": "#106 · Seventeen slots",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The three smallest masks are 15, 143 and 175. They use four, five and six positions. The candidate counts are 16, 18 and 20 before reserving the separate halfway row.",
+  "breakdown": "768 cases, both orders, Rust opt 0 and 3. Removing any single bit from 15, 143 or 175 in its respective test creates a collision.",
+  "receipt": "python3 -B examples/crab-apples/check.py 106",
+  "digest": "a98e20338014694755912a8ff798b88ad6b18caa867f5bcfd2d950b6b9ed6a0c"
+}

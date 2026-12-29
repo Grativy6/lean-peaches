@@ -1,0 +1,28 @@
+{
+  "question": "How much room do two distinct offsets need after a trailing zero?",
+  "scope": "Twelve widths from 28 through 65,536. Every q from 2 to floor log₂ m and zero, one or two trailing zeros.",
+  "python": "Build the proposed multiplier as the sum of two strides and a tail. Check both actual remainders, divisibilities, size bounds and inequality.",
+  "rust": "Enumerate split pairs from the spacing inequalities without constructing a multiplier.",
+  "shared": "Input is m, q and zero count r. Output is the number of feasible pairs followed by their ordered split indices. Both use the same digit test.",
+  "limits": "A pair of possible offsets is a property of the screen. This does not exhibit a loss.",
+  "study": 131,
+  "link": {
+    "title": "One zero costs two",
+    "original": "Why does one trailing zero require two elsewhere?",
+    "proof": "Stripes.SquareTest.digit_test",
+    "laws": "SpacingLaw AttainLaw EvenLaw",
+    "pins": {
+      "peachedex/guide/131.md": "d9907e308094dea74095b7f0f9383be38838f5e3ac842c9db8c61934cad9ac17",
+      "examples/pairs/first/missing-blocks/common/MissingBlocks.terms": "b6fd38ca3eef51f8702908d60181c148fc351badf981be095c19c095eb16cf16",
+      "examples/pairs/first/missing-blocks/lean/MissingBlocks.lean": "2ea8b8bbc27fa70a8ca2d754cad3a0a9ebc1883fd4a760ca734e6972b92d6aea",
+      "examples/pairs/first/missing-blocks/rocq/MissingBlocks.v": "371aa3b9de8dca3c529e7bf61ba5ee5bd808c6002be4f061ff849d40b8705a72"
+    }
+  },
+  "run": "#131 · One zero costs two",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "With one trailing zero and q = 2, the first simultaneous distinct offsets arrive at width 32,768. Only the split pair 4 and 15 works there.",
+  "breakdown": "270 cases, both orders, Rust opt 0 and 3. At q = 2 and r = 1 the 4 and 15 witness disappears at width 32,767.",
+  "receipt": "python3 -B examples/crab-apples/check.py 131",
+  "digest": "f129a071a546976f4c74c82e87410640c8ea918428a753a78aae110d5c5e5efd"
+}

@@ -1,0 +1,16 @@
+{
+  "question": "How slowly can the number of hits grow?",
+  "scope": "At k = 18 take all n = 0…8191 and retain the low nine bits. Project rows passing each zero threshold onto their six-bit and eight-bit endings.",
+  "python": "Calculate integer binomial prefixes first, then project the surviving rows.",
+  "rust": "Grow Pascal’s triangle in place through column 18, retaining nine low bits. Sum in the residue ring.",
+  "shared": "Input n. Output S mod 512 and trailing zeros capped at nine. The range contains one full 9-bit period and whole multiples of 256.",
+  "limits": "This computes the finite ending profile, a component of the eighteen-swap argument. It does not test an asymptotic growth bound or certify actual later hits.",
+  "study": 85,
+  "run": "#085 · Eighteen ladders",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Five zeros leave 18 six-bit endings. Six through nine leave 17. At eight zeros, 18 byte endings survive. Only 37 and 165 share six low bits.",
+  "breakdown": "8,192 cases, both orders, Rust opt 0 and 3. Byte 101 passes the seven-zero screen but drops out at eight. At depth eight, merging 37 and 165 loses one distinct byte.",
+  "receipt": "python3 -B examples/crab-apples/check.py 85",
+  "digest": "ef8ce73a0f3e51215f8c6321d276152aaec5f559ebf7915a157faf45d12270fe"
+}

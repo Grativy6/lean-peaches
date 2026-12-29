@@ -1,0 +1,102 @@
+{
+  "129": {
+    "cases": 256,
+    "question": "Which of the thirteen short offsets actually gives a whole address?",
+    "scope": "Sample 19 in block 16 on the second side, m from 256 through 511. Keep the shorter sign on each width.",
+    "python": "Lift the square root one bit at a time. For each whole address evaluate the truncated sum backwards with cleared denominators.",
+    "rust": "Use inverse square root iteration, then add the individual binomial terms forward with odd modular inverses.",
+    "shared": "Read size pass, integrality after size, measured order or zero if skipped, then the offset in eight low-first 64-bit limbs. Both take the sample-19 square and size conditions from the original finite study.",
+    "limits": "This is the finite example inside the second-interval investigation. The offset is measured at one sample, with required order 2m.",
+    "control": "Treating a short sign as a real address lets ten nonintegral candidates through. The remaining three fail a separate valuation.",
+    "inputs": [
+      "digits.rs"
+    ],
+    "link": {
+      "title": "Thirteen offsets",
+      "original": "Why did thirteen promising offsets all fail?",
+      "proof": "Stripes.SquareTest.all_second",
+      "laws": "SecondLaw",
+      "pins": {
+        "peachedex/guide/129.md": "1f8a3c08439582c8921390cddbcc92ca7f32e47377a69675af726fbd0e79834d",
+        "examples/pairs/first/missing-blocks/common/MissingBlocks.terms": "b6fd38ca3eef51f8702908d60181c148fc351badf981be095c19c095eb16cf16",
+        "examples/pairs/first/missing-blocks/lean/MissingBlocks.lean": "2ea8b8bbc27fa70a8ca2d754cad3a0a9ebc1883fd4a760ca734e6972b92d6aea",
+        "examples/pairs/first/missing-blocks/rocq/MissingBlocks.v": "371aa3b9de8dca3c529e7bf61ba5ee5bd808c6002be4f061ff849d40b8705a72"
+      }
+    }
+  },
+  "132": {
+    "cases": 459,
+    "question": "How many digits can a short sample-seven offset keep matching?",
+    "scope": "Widths 28 to 486. Select the shorter odd sign below 2ᵐ⁻² and impose the strict size condition 15u < 2ᵐ⁻².",
+    "python": "Lift the signed root one bit at a time. Match the next digits against the fraction 339113/201601.",
+    "rust": "Lift by inverse square root iteration. Compute the order of the translated quadratic directly.",
+    "shared": "A lone zero means no short sign. Otherwise read 1, matching digits, deep-test flag, and the offset in eight low-first 64-bit limbs. The square and translation are shared.",
+    "limits": "Checks a finite range of individual trials. No inference of nonexistence beyond the range or proof of the two-width spacing claim.",
+    "control": "A match at one digit leaves later tests open. At 316 five match before the next fails.",
+    "inputs": [
+      "digits.rs"
+    ],
+    "link": {
+      "title": "The twentieth bit",
+      "original": "How close can a false lead get before failing?",
+      "proof": "Stripes.Seven.near_double",
+      "laws": "IndividualLaw TighterLaw",
+      "pins": {
+        "peachedex/guide/132.md": "0969f34947f46c054aae5da6e58458bc5bcd53769fc104408424fe7a18cb6447",
+        "examples/pairs/first/room-b/seven-gap/common/SmallerGap.terms": "7925a1bb6b9dc9e14bc0be8c7087d6ed3ab7bdb3f7b6bfa0975d9f4bb2c8acda",
+        "examples/pairs/first/room-b/seven-gap/lean/SmallerGap.lean": "d6659253f17e59a045f7cdde4c8960bc4825aa87832558182cd7fdb9d7c4afab",
+        "examples/pairs/first/room-b/seven-gap/rocq/SmallerGap.v": "80a752b34852c57cd0410266b8f6c16f312993ed289db86fd2b68a499f84dcc0"
+      }
+    }
+  },
+  "134": {
+    "cases": 8100,
+    "question": "Does the tenth binary digit remove the last rival when nine odd tests are available?",
+    "scope": "All 90 positive nine-bit candidates through 46,111 and 90 exponent phases. Bit zero of the mask represents modulus 9.",
+    "python": "Enumerate the original quadratic in the offset modulo each odd modulus, then normalize by the squared scale.",
+    "rust": "Use the completed square and test its target against every quadratic residue.",
+    "shared": "Read the tenth-digit pass and a mask for 9, 25, 11, 61, 73, 7, 109, 13 and 151 in order. The same exponent phase is required across all tests.",
+    "limits": "This checks the fixed budget and a rival for that budget. It does not reconstruct actual loss witnesses or the universal lower bound.",
+    "control": "Mask 511 at phase zero with candidate 6,735 is a positive control. The tenth digit alone rejects that rival.",
+    "inputs": [
+      "digits.rs"
+    ],
+    "link": {
+      "title": "One bit removes the last integer",
+      "original": "Can one extra bit remove the last possible integer?",
+      "proof": "Stripes.Seven.off_seven",
+      "laws": "Candidate TenLaw NineLaw",
+      "pins": {
+        "peachedex/guide/134.md": "a8641ba54555bd992d46c2838a8f5c888fc1a410946e1788d82c444e9ee81349",
+        "examples/pairs/first/room-b/tenth-digit/common/Savings.terms": "648ecc661c81135c3b131d5251bab82e0f9b867e5c051c76594cbdf22a33c143",
+        "examples/pairs/first/room-b/tenth-digit/lean/Savings.lean": "ea1b57201925c419f1e967ee407ebe51cafdfb282e4553b486fc83ebb954ff62",
+        "examples/pairs/first/room-b/tenth-digit/rocq/Savings.v": "771365569decce136792a3c9b0e65e6be4034a24db761e24b806746efb32531b"
+      }
+    }
+  },
+  "142": {
+    "cases": 93,
+    "question": "Do both input orders select the same safe sign?",
+    "scope": "Every width 28–120. Read both odd roots in [B,2B), B = 2ᵐ⁻⁶, and take the two orders separately.",
+    "python": "Lift one root bitwise and reflect it. Form both multipliers and compare the first remainder to half a band.",
+    "rust": "Grow all square solutions, retain the required band, and test the highest remainder bit.",
+    "shared": "Read the two increasing offsets, their remainders modulo 2^(m−floor log₂ m), then the chosen offsets in both orders. Both use the actual branch test.",
+    "limits": "Fullness comes from the proved selection rule. Below 64 both signs are already safe by size. The comparison here concerns the identity selected.",
+    "control": "At width 32 the rule keeps the first offset even when the other remainder is larger. A maximum-only implementation silently changes that choice.",
+    "inputs": [
+      "digits.rs"
+    ],
+    "link": {
+      "title": "Two passes, one guarantee",
+      "original": "Can two candidates pass when at least one is a false alarm?",
+      "proof": "Stripes.Binary.pair_full",
+      "laws": "ExactlyTwoLaw ChosenLaw",
+      "pins": {
+        "peachedex/guide/142.md": "af3e4cc80f393fad02527e85294c2f5900537a052d69fbb11d2df2cdf550fee0",
+        "examples/pairs/first/room-b/other-sign/common/BothSigns.terms": "4ab39bf8aaf9067c1b0330f367bb29800ea9189e56914c1d6394774aa7ebee2d",
+        "examples/pairs/first/room-b/other-sign/lean/BothSigns.lean": "0126f6efc3fa9f613fb308f2a8cb0705ee69b3c347b8e75fc3635d976f70510d",
+        "examples/pairs/first/room-b/other-sign/rocq/BothSigns.v": "3fb2f8e9d1b95fac72af72f093a149f5e113b725d0782638eb6deba7fb6db280"
+      }
+    }
+  }
+}

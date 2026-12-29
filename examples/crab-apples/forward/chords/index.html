@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty chords · #036</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;color:#143d35;background:#f7f3e7}
+header{background:#143d35;color:#fff8dc;border-bottom:3px solid #d68f4a}main,nav{width:min(1110px,93%);margin:auto}
+nav,.row,.tabs,.links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:16px 0}nav strong{font:23px Georgia,serif;margin-right:auto}a{color:inherit;text-underline-offset:4px;font-size:14px;font-weight:600}a:hover{color:#cc7138}
+h1,h2{font:400 clamp(41px,5.6vw,74px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:10px 0 14px}h2{font-size:32px}h1 em{color:#ab4c26}
+main{padding:35px 0}.cap{font:bold 12px/1.48 ui-monospace,monospace;letter-spacing:1.8px;text-transform:uppercase;color:#95431d}
+p{margin:6px 0 17px}.intro{font:20px/1.4 Georgia,serif;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:56% 1fr;gap:20px;align-items:start}
+figure,aside,details{margin:0;border-radius:18px;overflow:hidden;background:#fffcf3;border:1px solid #ddd1b7}
+figure{background:#103b33;color:#fef4d4;border-color:#143d35}figure .cap{color:#ffc379}
+canvas{width:100%;aspect-ratio:1.34;display:block;touch-action:none;cursor:grab;outline-offset:-5px}canvas:active{cursor:grabbing}
+figcaption{font-size:14px;color:#dfeddd;display:flex;justify-content:space-between;align-items:center;padding:10px 18px 17px;gap:15px}
+button{font:600 15px system-ui,sans-serif;background:#fffdf6;color:inherit;border-radius:9px;padding:10px 14px;border:1px solid #c5bfaa;cursor:pointer}button:hover{border-color:#c77e37}
+button:focus-visible,summary:focus-visible{outline:3px solid #cc7940;outline-offset:2px}
+button[aria-pressed=true]{background:#194c40;color:white;border-color:#194c40}
+figure button{color:#f9e6b7;background:#18483c;border:1px solid #85aa94;padding:6px 12px;font-size:14px}
+figure button[aria-pressed=true]{background:#f8dda9;color:#103d33}
+.tabs{padding:16px 17px 0;gap:8px}.tabs label{margin-right:auto}
+aside{padding:25px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair button{text-align:left;font:24px Georgia,serif}.pair small{font:14px system-ui,sans-serif;display:block}
+input{accent-color:#a84a25;width:100%;margin:14px 0 7px}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#5e6459;font-size:14px}
+#result{margin:19px 0 15px;padding:15px 17px;border-radius:12px;background:#e4eedb}
+#result.miss{background:#ffecd2}
+#result p{font-size:15px;margin:8px 0 0}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.counts strong{display:block;font:35px Georgia,serif}.counts span{border-bottom:2px solid #cf743d;padding:3px 0 8px;font-size:14px}
+.counts span:last-child{border-color:#4b8c79}.links{font-size:14px;gap:12px 17px}
+details{padding:15px 20px;margin-top:17px}summary{font-weight:600;cursor:pointer}table{border-collapse:collapse;width:100%;max-width:720px;margin:16px 0}
+td,th{text-align:left;border-bottom:1px solid #d8cdb8;padding:7px 4px}td:last-child,th:last-child{text-align:right}
+.explain{max-width:80ch}#label{font-variant-numeric:tabular-nums}
+.legend{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;font-size:14px;padding:4px 14px}.legend b{color:#ffc070}.legend strong{color:#78e2c2}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.tabs{gap:6px}.tabs label{width:100%}.intro{font-size:18px}main{padding:20px 0}nav{gap:11px}nav strong{width:100%}aside{padding:17px}figure button{padding:7px 9px;font-size:13px}figcaption{font-size:13px}canvas{aspect-ratio:1.26}}
+</style>
+</head><body>
+<header><nav><strong>🍑 Peachédex · Geometry</strong><a href="../../../../peachedex/index.html#peach/36/basket">#036 · Basket</a><a href="../../index.html#036">Try a case</a><a href="README.md">Hand argument</a><a href="MAP.md">Replay</a></nav></header>
+<main><div class="cap">Study 036 &nbsp; / &nbsp; Twelve vertices &nbsp; / &nbsp; 66 pairs</div>
+<h1>Thirty chords. <em>Which thirty?</em></h1>
+<p class="intro">Flip the golden ratio. Count the orange lines, then look for a shorter one.</p>
+<div class="grid"><figure>
+<div class="tabs"><label class="cap">Draw</label><button data-show="two" aria-pressed="true">Length 2</button><button data-show="min" aria-pressed="false">Shortest</button><button data-show="both" aria-pressed="false">Both</button></div>
+<canvas id="scene" tabindex="0" aria-label="A rotatable three-dimensional model of twelve vertices. Drag or press the arrow keys to rotate."></canvas>
+<div class="legend"><b>— Length 2</b><strong>┄ Shorter, if present</strong></div>
+<figcaption>Drag or use the arrow keys to turn the figure.<button id="reset">Reset view</button></figcaption>
+</figure>
+<aside>
+<div class="cap">One coordinate to change</div><h2>Choose the shape</h2>
+<div class="pair"><button data-pos="0" aria-pressed="true">φ <small>1.618…</small></button><button data-pos="-8" aria-pressed="false">1 / φ <small>0.618…</small></button></div>
+<input type="range" aria-label="Offset j in eighths from the golden ratio" min="-12" max="12" value="0" step="1" id="offset">
+<div class="readout"><span>t = φ + j/8</span><output id="label"></output></div>
+<div aria-live="polite"><div class="counts"><span><strong id="two">30</strong>Length 2</span><span><strong id="degree">5</strong>Per vertex</span><span><strong id="short">0</strong>Shorter</span></div>
+<section id="result"><b id="tag"></b><p id="why"></p></section></div>
+<div class="links"><a href="../cards/036/CRAB-APPLES.html">Crab Apples</a><a href="Thirty.lean">Lean</a><a href="Thirty.v">Rocq</a><a href="../results/036.tsv">All 25 rows</a></div>
+</aside></div>
+<details><summary>See every distance class</summary>
+<p class="explain">The vertices are the cyclic placements of (0, ±1, ±t). Rotation and fitting the picture to the screen change the view. All comparisons use the original coordinates. Only endpoint dots are vertices.</p>
+<table><thead><tr><th>64 × squared length</th><th>Length ≈</th><th>Pairs</th></tr></thead><tbody id="classes"></tbody></table>
+<p class="explain">Each comparison reduces φ² to φ + 1. The five class formulas are derived <a href="README.md">on paper</a>. Lean and Rocq show that among all positive t the class count is thirty exactly at φ or 1/φ. Requiring those chords to be shortest leaves φ alone.</p></details>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),canvas=$('scene'),ctx=canvas.getContext('2d');
+let pts=[],edges=[],mode='two',a=-.43,b=.33;
+const phi=(1+Math.sqrt(5))/2;
+function sign(x,y){
+ const u=2*x+y;
+ if(!y||Math.sign(u)===Math.sign(y))return Math.sign(u||y);
+ return (u*u>5*y*y)?Math.sign(u):Math.sign(y);
+}
+function compare(e,f){return sign(e.x-f.x,e.y-f.y)}
+function calculate(){
+ let j=+$('offset').value;pts=[];edges=[];
+ for(const h of [-1,1])for(const v of [-1,1]){
+   let z=[[0,0],[8*h,0],[j*v,8*v]];
+   for(let k=0;k<3;k++){pts.push(z);z=[z[1],z[2],z[0]]}
+ }
+ const counts=new Map;
+ for(let i=0;i<12;i++)for(let l=i+1;l<12;l++){
+   let x=0,y=0;
+   for(let m=0;m<3;m++){
+     const u=pts[i][m][0]-pts[l][m][0],v=pts[i][m][1]-pts[l][m][1];
+     x+=u*u+v*v;y+=2*u*v+v*v;
+   }
+   let key=x+','+y;let p={x,y,i,l,kind:sign(x-256,y)};
+   edges.push(p);
+   if(!counts.has(key))counts.set(key,{x,y,k:0});
+   counts.get(key).k++;
+ }
+ let sorted=[...counts.values()].sort(compare);
+ let exact=edges.filter(e=>e.kind===0),m=exact.length,other=edges.filter(e=>e.kind<0).length;
+ for(let e of edges)e.min=compare(e,sorted[0])===0;
+ $('label').textContent='j = '+j+' · t ≈ '+(phi+j/8).toFixed(4);
+ $('classes').innerHTML=sorted.map(c=>`<tr><td>${c.x}${c.y?(c.y>0?' + ':' − ')+Math.abs(c.y)+'φ':''}</td><td>${(Math.sqrt(c.x+c.y*phi)/8).toFixed(5)}</td><td>${c.k}</td></tr>`).join('');
+ $('two').textContent=m;$('degree').textContent=exact.filter(e=>e.i===0||e.l===0).length;$('short').textContent=other;
+ $('result').className=(other||m!==30)?'miss':'';
+ $('tag').textContent=m===30?(other?'The count passes. The edge test fails.':'All thirty are shortest.'):'Only six lines have length two.';
+ $('why').textContent=m===30?(other?'Each vertex still has five orange lines. Choose Both to reveal thirty shorter chords of length 2/φ.':'The five orange lines from each vertex are its nearest neighbors. Switch to 1 / φ without changing the highlighted length.'):other?'The shorter distances have already appeared. Try j = −8 to recover thirty length-two lines.':'The other groups have pulled away. Try j = 0 to bring 24 of them back.';
+ for(const bt of document.querySelectorAll('[data-pos]'))bt.setAttribute('aria-pressed',+bt.dataset.pos===j);
+ draw()
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1),R=Math.min(w,h)*.435;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,w*d/2,h*d/2);
+ let hue=ctx.createRadialGradient(0,0,0,0,0,R*1.18);hue.addColorStop(0,'#24564b');hue.addColorStop(1,'#103b33');
+ ctx.fillStyle=hue;ctx.fillRect(-w/2,-h/2,w,h);
+ ctx.strokeStyle='#517465';ctx.setLineDash([1,5]);ctx.beginPath();ctx.arc(0,0,R,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+ const p=pts.map(v=>{
+   const [x,y,z]=v.map(([m,n])=>m+n*phi),r=R/Math.hypot(x,y,z);
+   let xx=x*Math.cos(a)+z*Math.sin(a),zz=-x*Math.sin(a)+z*Math.cos(a);
+   return [r*xx,r*(y*Math.cos(b)-zz*Math.sin(b)),r*(zz*Math.cos(b)+y*Math.sin(b))];
+ });
+ const show=e=>mode==='two'?e.kind===0:mode==='min'?e.min:e.min||e.kind===0;
+ const lines=edges.filter(show).map(e=>({e,z:(p[e.i][2]+p[e.l][2])*.5}));lines.sort((x,y)=>x.z-y.z);
+ for(const {e,z}of lines){
+  ctx.globalAlpha=.64+.34*z/R;ctx.strokeStyle=e.kind===0?'#ffbd6d':'#7ae5c3';ctx.lineWidth=e.kind===0?2.4:2.0;
+  ctx.setLineDash(e.kind===0?[]:[6,4]);ctx.beginPath();ctx.moveTo(...p[e.i].slice(0,2));ctx.lineTo(...p[e.l].slice(0,2));ctx.stroke();
+ }
+ ctx.setLineDash([]);ctx.globalAlpha=1;
+ for(const [x,y,z]of p.sort((u,v)=>u[2]-v[2])){
+   ctx.beginPath();ctx.arc(x,y,Math.min(6,w/66)*(1+.23*z/R),0,Math.PI*2);ctx.fillStyle='#ffefb4';ctx.fill();ctx.strokeStyle='#642f19';ctx.lineWidth=1.5;ctx.stroke();
+ }
+}
+let prior;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);prior=[e.clientX,e.clientY]};
+canvas.onpointermove=e=>{if(!prior)return;a+=(e.clientX-prior[0])/95;b-=(e.clientY-prior[1])/95;prior=[e.clientX,e.clientY];draw()};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>prior=null;
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();a+=(e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0);b+=(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0);draw()};
+$('reset').onclick=()=>{a=-.43;b=.33;draw()};
+for(const bt of document.querySelectorAll('[data-pos]'))bt.onclick=()=>{$('offset').value=bt.dataset.pos;calculate()};
+for(const bt of document.querySelectorAll('[data-show]'))bt.onclick=()=>{mode=bt.dataset.show;for(const t of document.querySelectorAll('[data-show]'))t.setAttribute('aria-pressed',t===bt);draw()};
+$('offset').oninput=calculate;window.addEventListener('resize',draw);calculate();
+</script></body></html>

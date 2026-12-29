@@ -1,0 +1,62 @@
+{
+  "008": {
+    "question": "Can a prediction fail while the answer stays right?",
+    "cases": 729,
+    "scope": "For d = 1…17 put k = 8d+1. W is the smallest power of two ≥ d, at least 2. In every odd class i ≤ d, use x = i + aW, y = x + bW with a = 0…2 and b = 1…3. Also inspect the warning around 2k+1.",
+    "python": "Sum binomial coefficients at 8x−1 and 8y−1. Subtract the scaled totals exactly and count trailing zeros. Compute the width with and without the extra reply.",
+    "rust": "Pair adjacent terms by Pascal’s identity, giving odd terms of the next row. Find the first unequal binary digit of the two scaled totals. Check for a power of two instead of computing two widths.",
+    "shared": "Input d i x y. Output predicted and actual zero counts for yS(8x−1)−xS(8y−1), then warning flags at 2k, 2k+1, 2k+2. The proposed count is 3+v₂(y−x)−v₂(d·C(d−1,i−1)).",
+    "control": "Extending the shortcut to d = 17 predicts 8 at x = 1, y = 33. The actual comparison gives 10 while the three flags remain 0,1,0.",
+    "limits": "This challenges a block shortcut and samples the warning law. The all-row theorem and the separate 274-zero test need their own arguments."
+  },
+  "076": {
+    "question": "When do ten changes leave no room for a warning?",
+    "cases": 256,
+    "scope": "Every run count n from 0 through 255, ten permitted changes. One warning is available only when an illegal set exists.",
+    "python": "Count all legal subsets by weight and take the two ceiling logarithms using integer bit lengths.",
+    "rust": "Add even entries of row n+1, including the solitary constant. Check whether another slot exceeds binary capacity.",
+    "shared": "Input n. Output legal count, bits before, bits after, change flag, then the width if we always reserve a warning.",
+    "control": "At n = 10 the 1,024 subsets fill ten bits. Reserving an impossible warning would demand eleven. At n = 21 overflow is possible and the increase is genuine.",
+    "limits": "A finite slice of the ten-swap conclusion. The paired TenLaw also names a height hypothesis. No height or pivot bound is inferred here."
+  },
+  "077": {
+    "question": "How can 173 checks cover infinitely many run counts?",
+    "cases": 173,
+    "scope": "All n ≥ 23 with n+1 dividing 332,640. Compare entire legal counts for at most eleven changes.",
+    "python": "Scan potential divisors in increasing order. Sum C(n,j) from j=0 through 11. Compare the two bit widths.",
+    "rust": "Generate both factors of every divisor pair up to the square root. Add the odd entries through 11 of row n+1 and test a single set bit.",
+    "shared": "Input zero-based roster index. Output n, partner divisor, legal count, widths before and after, and warning flag.",
+    "control": "Divisor 24 and its partner 13,860 both pass the gate. Only row 23 pays. A scan that keeps only the small factors also drops the last candidate.",
+    "limits": "Complete within the stated divisor roster. The inference that every hit belongs to the roster uses the proof’s GateLaw."
+  },
+  "078": {
+    "question": "Does the thirteenth change always need another bit?",
+    "cases": 96,
+    "scope": "Limits k = 1…32. At each k use n = 2k, 2k+1 and 2k+2. Compare each labeled subset to its complement.",
+    "python": "Enumerate possible weights, tallying how many subsets and complements are both legal or both illegal. Compute widths by bit length.",
+    "rust": "Use odd or even terms of row n+1 to count legal subsets. Subtract twice that count from the size of the cube to recover the complementary imbalance.",
+    "shared": "Input k n. Output legal count, number of starting subsets for which both sides fit, number where neither fits, and widths before and after the extra reply. Each side is a possible starting subset.",
+    "control": "At k = 12 a weight-12 subset and its complement can both fit at 24. At 26 a weight-13 pair can both fail. Neither tie is possible at 25.",
+    "limits": "The triples test the halfway mechanism, including the twelve-swap example. They do not cover every other n or establish the height hypothesis of TwelveLaw."
+  },
+  "079": {
+    "question": "How many final digits expose the wrong row?",
+    "cases": 171,
+    "scope": "Every n ≥ 27 with n+1 dividing 360,360. Compare the count for at most thirteen swaps to the count at 27.",
+    "python": "Construct the roster by a direct divisor scan. Count by weight and divide the difference from 2²⁶ by two until it is odd.",
+    "rust": "Generate divisor pairs. Add odd ranks of the next Pascal row and locate the first differing bit by exclusive OR.",
+    "shared": "Input zero-based index. Output n, full count, number of equal low bits (−1 for identical counts), agreement at 11 bits, agreement at 12 bits, warning flag.",
+    "control": "Row 5,147 is still tied with 27 at eleven bits. One more bit separates them. A test that reads just eleven lows therefore fails.",
+    "limits": "This minimum applies to low consecutive bits on this roster. Arbitrary probes, unknown limits and off-roster rows are separate problems."
+  },
+  "080": {
+    "question": "Why does the empty set change a divisibility test?",
+    "cases": 512,
+    "scope": "Each n from 0 to 255 and both limits k = 13,14. Use c = lcm of the positive integers of the same parity through k.",
+    "python": "Multiply the binomial prefix and its empty-set deletion by c. Compare residues modulo n+1 and calculate the widths directly.",
+    "rust": "Pair adjacent weights into entries on row n+1. For even k include a separate term of size one. Recover the residues with fixed multipliers and detect a full binary space.",
+    "shared": "Input k n. Output c, legal count, residues with and without the empty set, widths before and after overflow. The constants are 45,045 and 840.",
+    "control": "At n = 30 the even multiplier leaves 3 modulo 31 before deletion and 0 after. Applying that deletion to the odd row spoils its zero residue.",
+    "limits": "This finite test explains the parity correction. The all-row exclusion of later warnings, the hypotheses of FourteenLaw and the pivot precision are separate."
+  }
+}
