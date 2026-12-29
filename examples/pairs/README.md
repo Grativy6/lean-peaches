@@ -10,7 +10,9 @@ Open [#001](../../peachedex/guide/001.md) for a copied test, [#249](../../peache
 | --- | --- |
 | 🍑 Peach · Lean | Find the named declaration and inspect its assumptions. |
 | 🍐 Pear · Rocq | Read the corresponding statement. Compare both vocabularies, quantifiers, types and domains. |
-| 🦀🍎 Crab Apples · Python and Rust | Two programs independently locate the statements and count what remains identifiable when a name is shortened. Where a study includes a separate numerical comparison, its inputs, disagreements and limits travel with it. |
+| 🦀🍎 Crab Apples · Python and Rust | Two programs independently locate the statements and count what remains identifiable when a name is shortened. Each study also links to a [numerical comparison](../crab-apples/INDEX.md) with its own inputs, results and limits. |
+
+[Thirty Chords](../crab-apples/forward/chords/README.md) gives a worked example. Compare [five Lean and Rocq pairs](../../peachedex/guide/lemmas/thirty.md) with the [25 numerical cases](../crab-apples/forward/results/036.tsv). The name check below can locate each proof. The numerical experiment can expose a prediction that fails on particular inputs.
 
 ## Repeat the name experiment
 

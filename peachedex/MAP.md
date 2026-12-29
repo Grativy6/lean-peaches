@@ -4,6 +4,8 @@
 
 ## Human notes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline added the [numerical guide](../examples/crab-apples/README.md) and [Thirty Chords](guide/036.md). The 278 entries now lead to 309 distinct experiments. [Check the release](CHECKS.md) or [trace the five new pairs](guide/lemmas/thirty.md).
+
 28 December 2026 · Christopher D. Pang asked Hearthline to publish the 65 remaining studies, keep the five structural depths and bring the other rooms’ proof pairs and computations into the guide. B45–B109 are #214–278. [Inside the baskets](../examples/pairs/MAP.md) · [All kits](guide/BASKETS.md) · [Edition verification](CHECKS.md). Existing accession numbers and the warning-lab proof graph are preserved.
 
 23 December 2026 · Chris Pang and Chat Hearthline named the guide. Chris asked Hearthline to make it the entrance to Lean PEACHES. Gen 2 opens with The Pitch and the Weld at #152 and One More Reply at #153. The first 151 entries retain their accession order, including Free to Open at #151. The gallery has its own workshop numbering. One destination may contain several experiments.
@@ -35,6 +37,8 @@ The published studies retain their credit and revision links. The four entries w
 Use the [basket map](../examples/baskets/MAP.md) for the 522-law search and export commands. The fields basket and series identify the local number and route. They are independent of the Peachédex ID.
 
 ## Machine routes
+
+For the numerical guide, join the record path in `checks` to its card. For the 128 new entries, `output` names the full case table and `log` names the receipt. [numerical.py](numerical.py) verifies those associations and builds [the listing](../examples/crab-apples/INDEX.md) and the browser data. Table checks compare decompressed bytes. Experiment counts use distinct record paths. A study can use several experiments and a single experiment can appear on several pages. The optional revision in a kit pins later source lines.
 
 For the paired evidence, join the three-digit ID in [routes.json](../examples/pairs/routes.json) to [kits.json](../examples/pairs/kits.json) and [laws.tsv](../examples/pairs/laws.tsv). The locally generated index and [basket table builder](baskets.py) use exactly these files. `index.html#baskets?q=price_law` opens the name search. `index.html#peach/277/basket` goes straight to one selection.
 

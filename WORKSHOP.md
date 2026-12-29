@@ -6,6 +6,8 @@ Suppose you know what an instrument displayed and have the little extra record t
 
 ## Choose what to inspect
 
+[Thirty Chords](examples/crab-apples/forward/chords/README.md) · Twelve points, thirty lines, five at every vertex. Flip the golden ratio in [the rotating model](examples/crab-apples/forward/chords/index.html). What changed while all three counts stayed put? [Choose another numerical question](examples/crab-apples/INDEX.md).
+
 [Start by depth](peachedex/guide/DEPTH.md) · [Choose a proof pair](peachedex/guide/BASKETS.md) · [Verify the evidence](peachedex/CHECKS.md)
 
 Try [one name with 48 meanings](examples/pairs/README.md). Keep the name and lose its module. Look for the first point where the remaining record leaves a choice. In [the two invisible radii](peachedex/guide/277.md) you can do the same thing with a picture.

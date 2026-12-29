@@ -2,7 +2,7 @@
 
 [![Peachédex · 278 studies, 47 families, 12 walks](assets/orchard.svg)](guide/DEPTH.md)
 
-**[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [By family](guide/FAMILIES.md) · [Walks](guide/WALKS.md) · [Baskets](guide/BASKETS.md) · [Open questions](guide/OPEN.md)**
+**[By depth](guide/DEPTH.md) · [By number](guide/INDEX.md) · [By family](guide/FAMILIES.md) · [Walks](guide/WALKS.md) · [Experiments](../examples/crab-apples/INDEX.md) · [Baskets](guide/BASKETS.md) · [Open questions](guide/OPEN.md)**
 
 ### Start with a question
 
@@ -26,7 +26,7 @@ The stars describe the idea. You can try the first move on any page before readi
 | [One blank](guide/262.md) | [Fifty-two survivors](guide/263.md) · [Six sealed questions](guide/270.md) |
 | [A golden turn](guide/271.md) | [An empty shell at 17](guide/273.md) · [Hide the radius](guide/277.md) · [A finite display](guide/278.md) |
 
-**[Inside a basket](../examples/pairs/README.md)** · Each entry links to the paired declarations, their scope, and an address check in Python and Rust. A separate numerical experiment has its own question and record when available. [Read the checks](../examples/pairs/MAP.md) · [Machine index](index.json) · [Repository home](../README.md).
+**[Inside a basket](../examples/pairs/README.md)** · Each entry links to the paired declarations, their scope, and an address check in Python and Rust. Every entry also has a numerical comparison. [Thirty Chords](../examples/crab-apples/forward/chords/README.md) at [#036](guide/036.md) asks what two matching counts can hide. [Read the checks](../examples/pairs/MAP.md) · [Machine index](index.json) · [Repository home](../README.md).
 
 <details>
 <summary>Earlier highlights and Christmas Councils</summary>
@@ -78,7 +78,9 @@ The stars describe the idea. You can try the first move on any page before readi
 
 [Download Lean PEACHES](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract the complete folder, then open **`peachedex/index.html`** in a browser. The links between the guide and the experiments use their relative locations. GitHub displays HTML source. The Markdown links above work right here.
 
-Open **Baskets** to search the 3,949 paired results. Try `price_law`, select a pair and hide the module. Use **Collection** to filter by depth or choose **Disagreements**. Search for B43, a module such as SameScore or a law such as PairCostLaw. Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
+Choose **309 experiments** to open the [numerical guide](../examples/crab-apples/README.md). For the 128 entries under **Saved cases**, reveal a single answer or change one field to see the first difference. The guide compares against stored rows. [Replay](../examples/crab-apples/README.md#replay) runs the Python and Rust programs.
+
+Open **Baskets** to search the 3,954 paired results. Try `price_law`, select a pair and hide the module. Use **Collection** to filter by depth or choose **Disagreements**. Search for B43, a module such as SameScore or a law such as PairCostLaw. Search for a name, idea or number like `#17`. Search for `elevator` to see the three studies together or `Christmas Councils` to compare all seven councils. Search for `first pear` to find The Same B or `Christmas bell` to find Three Reviewers. Choose **Evolution** to follow an arrow or **423 gaps** to check one that seems to be missing. **Mark read** stores only your chosen numbers in this browser. Use the reading record to save and restore your list before changing folders or browsers. Predictions clear on leaving an entry.
 
 ## When two arrows don’t join
 

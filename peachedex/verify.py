@@ -39,6 +39,8 @@ def artifact(a,d):
  # Nested studies can be published later than their parent directory.
  roots=((c['experiment']['path'].rsplit('/',1)[0]+'/',c['revision']) for c in d['cards'] if c.get('revision'))
  # The eight distinct experiment entrances share one proof library.
+ if k.startswith('../examples/crab-apples/forward/chords/'):
+  roots=list(roots)+[('../examples/crab-apples/forward/chords/',d['basketEdition']['numericalRevision'])]
  if k.startswith('../examples/baskets/gold-window/'):
   roots=list(roots)+[('../examples/baskets/gold-window/',d['basketEdition']['revision'])]
  _,rev=max(((p,v)for p,v in roots if k.startswith(p)),key=lambda pair:len(pair[0]),default=('',d['register']['pins'][repo]))
@@ -151,13 +153,14 @@ def verify_pages(d):
  for f,body in build.generate().items():check(src(f)==body.encode(),f)
  for f,t in read('companions/manifest.json').items():check(digest('companions/'+f)==t['sha256'],f)
  count=0
- for doc in [*ROOT.rglob('*.md'),ROOT.parent/'examples/the-pitch-and-the-weld/README.md']:
+ numerical_root=ROOT.parent/'examples/crab-apples'
+ for doc in [*numerical_root.rglob('*.md'), *ROOT.rglob('*.md'),ROOT.parent/'examples/the-pitch-and-the-weld/README.md']:
   for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf8')):
    u=urlsplit(link)
    if u.scheme or not u.path:continue
    dest=(doc.parent/unquote(u.path)).resolve()
    check(ROOT.parent in dest.parents and dest.exists(),(doc,link));count+=1
- for f in [ROOT/'directory.html',ROOT/'index.html',ROOT/'specimen-151/index.html',
+ for f in [*numerical_root.rglob('*.html'), ROOT/'directory.html',ROOT/'index.html',ROOT/'specimen-151/index.html',
            *(ROOT/c['experiment']['path'] for c in d['cards'] if c['interactive'])]:
   parser=Links()
   parser.feed(f.read_text(encoding='utf8'))
@@ -177,10 +180,15 @@ def main():
  import baskets
  joined=baskets.collect(d)
  check(set(range(1,279))<={c["id"] for c in d["cards"]}, "preserve original accessions")
- check(sum(len(k['rows']) for k in joined['kits'].values())==3949,'selected terms')
+ check(sum(len(k['rows']) for k in joined['kits'].values())==3954,'selected terms')
  check({int(k) for k,row in joined['routes'].items() if any(joined['experiments'][c['record']]['status']=='Differ' for c in row['checks'])}=={249,263}, 'keep the counterexamples')
  print("PASS paired source lines and stored comparisons",len(joined["kits"]),"kits,",len(joined["experiments"]),"unique numerical comparisons")
  page=validate(d)
+ check(len(joined['experiments'])==309 and sum(len(c["checks"]) for c in joined["routes"].values())==348,"case coverage")
+ check(all(s["checks"] for s in joined["routes"].values()),"missing numerical return")
+ check(joined['kits']['thirty']['revision']==d['basketEdition']['numericalRevision'] and joined['kits']['thirty']['ids']==[36],"chord version")
+ import subprocess
+ subprocess.run([sys.executable,'-B',str(ROOT.parent/'examples/crab-apples/check.py'),'--records'],check=True)
  print('PASS',len(d['cards']),'accessions and',len(d['edges']),'relationships')
  evidence(d,page)
  verify_pages(d)
