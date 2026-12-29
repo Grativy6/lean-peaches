@@ -1,0 +1,16 @@
+{
+  "question": "How long can two shifted counters look alike?",
+  "scope": "Every m = 1…16, k = 1…7, starts 0 and 11, shifts from 1 through the predicted period. Also m = 42, k = 17, starts 0…17 and shifts 1568, 21168, 42336.",
+  "python": "Sum binomial coefficients directly and compare each pair of rows. Obtain the proposed period by prime-power inspection.",
+  "rust": "Build successive Pascal rows modulo m. Compare the resulting readings at every listed position.",
+  "shared": "Input m k start shift. Output a match bit per comparison, earliest first. A full run has k ones.",
+  "limits": "These runs test the proposed period and the need for the last comparison in specific settings. They do not prove a uniform minimum over every tail.",
+  "study": 87,
+  "run": "#087 · When does a shift disappear?",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The full k-comparison test selected precisely the predicted multiples. Shift 1,568 at modulus 42 fools the first sixteen comparisons. Halving 42,336 keeps exactly the odd starts for a single comparison.",
+  "breakdown": "8,726 cases, both orders, Rust opt 0 and 3. At modulus 42 and shift 1,568 the first sixteen readings from zero agree and the seventeenth fails. Half the exact period agrees only on odd starts.",
+  "receipt": "python3 -B examples/crab-apples/check.py 87",
+  "digest": "1ea771dfd5c60a00b384f9d1af212d8def12026fec7b0bd18f7a9a34fada871c"
+}

@@ -1,0 +1,28 @@
+{
+  "question": "Can five consecutive comparisons all finish on the same side?",
+  "scope": "Every low-bit word of widths one to eight. The pattern is 58, read low bit first, with the source’s 229 example.",
+  "python": "Slide the pattern by hand one digit at a time. Record the first mismatch before the right edge.",
+  "rust": "XOR each shifted window with 58 and use the least set bit. Discard results beyond the window.",
+  "shared": "Read even and odd flags then one-based end positions. Zero means unresolved. The pattern and position convention are shared.",
+  "limits": "Tests the end-parity mechanism. Converting an end to the arithmetic transfer side uses the source model.",
+  "study": 14,
+  "link": {
+    "title": "Five in a row, never six",
+    "original": "How long can the same side keep carrying the pair?",
+    "proof": "Stripes.BorrowTime.six_sharp",
+    "laws": "EndAt LengthLaw ModelLaw WindowLaw",
+    "pins": {
+      "peachedex/guide/014.md": "1da7ccee1cf2822b7f9ba8de9dbb69f7813965aa4e195403cda769e87029e254",
+      "examples/pairs/first/room-b/first-repeat/common/FirstRepeat.terms": "defb44572d227684091b01b0540649c978a45258df7494e47b152a1d6afa3341",
+      "examples/pairs/first/room-b/first-repeat/lean/FirstRepeat.lean": "0dfe8db48d3ea403b33daa81eba6938ff6a620c583ab08959f5ad7f549f11cc8",
+      "examples/pairs/first/room-b/first-repeat/rocq/FirstRepeat.v": "6bb2a86f53631dd1b2d23ed6c688e16056ec936c854af47305a44acf40969aea"
+    }
+  },
+  "run": "#014 · Five in a row, never six",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Five places leave two counterexamples, 5 and 21. Six force both parities on all 64 words. In the 210 witness, the first five comparisons end odd and the sixth ends even.",
+  "breakdown": "510 cases, both orders, Rust opt 0 and 3. The 229 witness reads 1, 5, 3, 5, 7, 6. Ending the inspection at five comparisons misses the change.",
+  "receipt": "python3 -B examples/crab-apples/check.py 14",
+  "digest": "5762eee416fc6e483c4d8ddfde2580e99baf2a08e80418521d2293a65afc1404"
+}

@@ -1,0 +1,16 @@
+{
+  "question": "Can one more digit rule out a promising match?",
+  "scope": "At k = 18 and 20, both exponent parities and fractional precisions 0…60, rebuild square-root prefixes. Also compare every window of length 1…33 wholly inside the supplied 96-digit excerpt for k = 20, even exponent.",
+  "python": "Use integer square root on (2m)!·2^(6m+j+2d) at small precision, then read the long example by string slices. A separate GMP run reproduced the excerpt from the full prefix.",
+  "rust": "Extract the short roots by bringing down binary pairs. Use shifted masks to read the long window and preceding digits.",
+  "shared": "Mode 0 input m, parity j, precision d after the mode. Output integer root. Mode 1 input start and length after the mode. Output window value, all-ones flag and whether the preceding 27 digits are ones (−1 when unavailable). Start 187695739 is the first excerpt digit.",
+  "limits": "Both readers use the same archived excerpt for the distant positions. Its independent reconstruction is separate. This tests one obstruction, not the full exclusion up to the published bound.",
+  "study": 103,
+  "run": "#103 · The thirty-third digit",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The excerpt has one run of 32 ones and none of 33. Requiring 27 earlier ones moves the start from 187,695,771 to 187,695,798. There are then five more ones before the zero.",
+  "breakdown": "2,884 cases, both orders, Rust opt 0 and 3. The 32 ones starting at 187695771 end at a zero. Requiring 27 inherited ones advances the viable start to 187695798. Five further ones pass and six fail.",
+  "receipt": "python3 -B examples/crab-apples/check.py 103",
+  "digest": "1eefb23c51092b9e0af920463f526b539bab7fe8135f5a726273090d10121bbb"
+}

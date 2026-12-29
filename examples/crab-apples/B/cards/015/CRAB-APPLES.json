@@ -1,0 +1,28 @@
+{
+  "question": "Which extra digit finally separates two neighboring entries?",
+  "scope": "Three address families, both parities, n = 40 through 54. Recover 62 low bits for each entry at n and n + 1.",
+  "python": "Clear all odd denominators together. Starting with parity, decide each digit from the exact first moment.",
+  "rust": "Begin with the six recorded 19-bit seeds. Try the upper lift first with modular inverses. Check the final moment vanishes to the requested order.",
+  "shared": "Output gives the two 62-bit words and number of common low digits. Both use the moment at 2ⁿ − 2⁴⁰ + a, scaled by 128.",
+  "limits": "This probes the local entry equation. It does not classify later splits. The finite tail bound is in the room map.",
+  "study": 15,
+  "link": {
+    "title": "One more leading bit",
+    "original": "How long can neighboring addresses share the same low bits?",
+    "proof": "Stripes.Lifted.neighbours",
+    "laws": "OriginalLaw StepsLaw",
+    "pins": {
+      "peachedex/guide/015.md": "40ab45cda9492863eed891936931bc6438ad1625cebf7b19930f5f94e8966b90",
+      "examples/pairs/first/room-b/folding/common/Folding.terms": "602695488ce5597f84e4a8864135f1992b587bb4d826ae46dfafa4b381eb09ce",
+      "examples/pairs/first/room-b/folding/lean/Folding.lean": "65ee5c9f0a5ddc57e16fa79e2b68afa9043a45f67da936fca6df2b34071a55c6",
+      "examples/pairs/first/room-b/folding/rocq/Folding.v": "815bd4bbf047edbd7ce5f7685b681f5a040abcd70852627a1c77fcbad80a7293"
+    }
+  },
+  "run": "#015 · One more leading bit",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The odd words part at bit n. Even words keep one extra digit at 394 and 650, but four extra at 138. The first comparison there is a 44-bit tie.",
+  "breakdown": "90 cases, both orders, Rust opt 0 and 3. Keeping only n digits conflates the odd entries with both types of even agreement.",
+  "receipt": "python3 -B examples/crab-apples/check.py 15",
+  "digest": "de2229f9537df97fbf534b5dcbb5d05a0050da4c6d91f58b413ec8b1b0296f24"
+}

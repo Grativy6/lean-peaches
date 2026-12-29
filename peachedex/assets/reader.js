@@ -88,7 +88,7 @@ function collection(mode,args){
  let open=mode==='open',journal=mode==='journal',scope=mode==='family'?args.get('family'):'';
  M.innerHTML=(open?header('Research notebook','Open questions','These studies record a gap, a boundary or a question for later work. Each belongs to its source edition. New questions suggested on a card are kept separate.'):journal?header('On this device','Your reading record','Only the entries you mark read appear here. A visit never marks one automatically.'):scope?header('Family of questions',scope,data.families[scope].question):'<section id="spotlight" class="spotlight">'+spotlight()+'</section>')+`
  ${mode==='collection'?`<section class="shell"><div class="shelfways">${data.depths.map((name,i)=>`<a href="#collection?depth=${i+1}" data-level="${i+1}">${stars(i+1)}<b>${esc(name)}</b><small>${list.filter(c=>c.depth===i+1).length} ${list.filter(c=>c.depth===i+1).length===1?'study':'studies'}</small></a>`).join('')}</div>
- <div class="orchardroute"><b>Inside a basket</b><div class="flow"><a href="#baskets">Search 3,949 paired results</a><a href="#collection?evidence=differ">Two disagreements</a><a href="#family/Sunflowers%20and%20shells">Sunflowers &amp; shells</a></div></div></section>`:''}
+ <div class="orchardroute"><b>Inside a basket</b><div class="flow"><a href="#baskets">Search 3,954 paired results</a><a href="../examples/crab-apples/index.html">309 experiments</a><a href="../examples/crab-apples/forward/chords/index.html">Thirty Chords</a><a href="#collection?evidence=differ">Two disagreements</a><a href="#family/Sunflowers%20and%20shells">Sunflowers &amp; shells</a></div></div></section>`:''}
  <section class="shell block" id="shelf">
  ${scope?`<div class="row"><a class="text" href="#families">${icon('back')} All families</a><a class="text" href="#tree/${list.filter(c=>c.family===scope).sort(order)[0].id}">${icon('branch')} Follow this family</a></div>`:''}
  ${journal?`<div class="record row"><div><h2>${read.size} of ${list.length} read</h2><progress value="${read.size}" max="${list.length}"></progress><p class="small">${storageOK?'Stored in this browser. Moving the folder or opening it in another browser may start a new record.':'Storage unavailable. Save a copy before closing this tab.'}</p></div><div class="flow"><button class="outline" data-action="export">Save a copy</button><button class="outline" data-action="import">Add a saved list</button><input id="upload" hidden type="file" accept=".json"></div></div>`:''}
@@ -97,20 +97,20 @@ function collection(mode,args){
  ${select('Central depth','depth',numberOpts,args.get('depth'),'All depths')}
  ${select('Mathematical type','type',types,args.get('type'),'All types')}
  ${scope?'':select('Family','family',Object.keys(data.families),args.get('family'),'All families')}
- ${select('Evidence','evidence',[['numeric','Numerical tests'],['differ','Disagreements'],['body','Shared expression'],['name','Paired names']],args.get('evidence'),'All evidence')}
+ ${select('Evidence','evidence',[['numeric','Numerical tests'],['table','Saved cases'],['prior','Earlier experiments'],['differ','Disagreements'],['body','Shared expression'],['name','Paired names']],args.get('evidence'),'All evidence')}
  ${select('Order','sort',[['','Depth first'],['id','Number'],['title','Name'],['first','First look']],args.get('sort'))}</form>
  <div class="row filterinfo"><span><a href="#key">How stars work</a> <span class="sub"> · The stars rate the idea. Each card also rates the first step and the proof.</span></span><button class="text" data-action="reset">Reset filters</button></div>
  <div id="matches"></div></section>`;
  search=()=>{
  let a=new FormData($('#filters')),q=fold(a.get('q')).replace(/peachedex/g,'').trim(),fields=Array.from(a.entries()).filter(([k,v])=>v),par=new URLSearchParams(fields).toString(),nr=/^(?:#|№|no\.?\s*)?0*(\d+)$/i.exec(q);
  const evidence=a.get('evidence');
- const match=c=>!evidence||(evidence==='numeric'?basketInfo(c).checks.length>0:evidence==='differ'?differs(c):basketInfo(c).kits.some(k=>inventory.kits[k.kit].rows[0].mode===evidence));
+ const match=c=>!evidence||(evidence==='prior'?basketInfo(c).checks.some(x=>!x.output):evidence==='table'?basketInfo(c).checks.some(x=>x.output):evidence==='numeric'?basketInfo(c).checks.length>0:evidence==='differ'?differs(c):basketInfo(c).kits.some(k=>inventory.kits[k.kit].rows[0].mode===evidence));
  $$('.shelfways a').forEach(el=>{if(el.dataset.level===a.get('depth'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const ok=c=>match(c)&&(!scope||scope===c.family)&&(!journal||read.has(c.id))&&(!open||c.open)&&(!a.get('depth')||c.depth===+a.get('depth'))&&(!a.get('type')||c.types.includes(a.get('type')))&&(!a.get('family')||c.family===a.get('family'))&&(!q||(nr?(+nr[1]===c.id || (!q.startsWith('#')&&!q.startsWith('№')&&searchIndex.get(c.id).includes(q))):q.split(/\s+/).every(w=>/^b\d+$/.test(w)?c.basket===+w.slice(1):searchIndex.get(c.id).includes(w))));
  let arr=list.filter(ok),sort=a.get('sort');
  arr.sort((x,y)=>nr&&[x.id,y.id].includes(+nr[1])?Number(y.id===+nr[1])-Number(x.id===+nr[1]):sort==='id'?x.id-y.id:sort==='title'?x.title.localeCompare(y.title):sort==='first'?x.first-y.first||order(x,y):order(x,y));
- const numChecked=arr.filter(c=>basketInfo(c).checks.length).length;
- $('#total').textContent=arr.length+' '+(arr.length===1?'study':'studies')+' · '+numChecked+' with numerical comparisons';
+ const numChecked=new Set(arr.flatMap(c=>basketInfo(c).checks.map(x=>x.record))).size;
+ $('#total').textContent=arr.length+' '+(arr.length===1?'study':'studies')+' · '+numChecked+(numChecked===1?' experiment':' experiments');
  $('#matches').innerHTML=arr.length?cards(arr,{open}):`<div class="empty"><h3>${journal&&!read.size?'Your first page is waiting.':'No matches here.'}</h3>${journal&&!read.size?'<a href="#walks">Choose a beginner’s walk</a>':'<button class="text" data-action="reset">Show all on this shelf</button>'}</div>`;
  let target='#'+(scope?'family/'+slug(scope):mode)+(par?'?'+par:'');
  if(location.hash!==target){try{history.replaceState(null,'',target)}catch{}}
@@ -153,6 +153,7 @@ function insight(c){
  <details id="answer"><summary>Reveal the result</summary><p class="lead">${esc(c.plain)}</p>${c.claim===c.plain?'':`<h3>What the study establishes</h3><p>${esc(c.claim)}</p>`}<div class="boundary"><b>${c.open?'Open in this study':'Where the claim stops'}</b><p>${esc(c.limit)}</p></div>
  <a class="text" href="${link(c.id)}/proof">Inspect the evidence ${icon('go')}</a></details><p class="small hint">Take a guess first, or go straight to the evidence.</p></div></div><div id="lab"></div>
  <div class="orchardroute"><b>🍑 Lean &nbsp; 🍐 Rocq &nbsp; 🦀🍎 Python + Rust</b><a href="${toBasket(c.id)}">${differs(c)?'Inspect the disagreement':'Open the basket'} ${icon('go')}</a></div>
+ ${c.id===36?`<p class="aside"><b>Thirty Chords</b> · Two settings give thirty lines of length two. <a href="../examples/crab-apples/forward/chords/index.html">Rotate the vertices</a> and find the shorter lines.</p>`:''}
  ${c.id===158?`<p class="aside">Grown by seed01 from the elevator recipe. ${source(c.companions.find(a=>a.path.endsWith('/PieFair.html')),'Open the agent’s original experiment')}</p>`:''}
  ${c.id===151?'<p class="aside"><a href="specimen-151/index.html">Visit the original illustrated plate →</a> &nbsp; All 50 proof entries, the loop experiment and the original receipts.</p>':''}
  <div class="nextbox"><div class="upper">A question to take with you</div><h2>${esc(c.next)}</h2><span class="small">A suggested experiment. ${c.open?'See the result above for the separate question recorded by the study.':'No claim of novelty.'}</span></div>
@@ -187,7 +188,7 @@ function proof(c){
 function page(c,tab){
  let tabs=[['','Try it'],['basket','Basket'],['evolution','Evolution'],['proof','Sources']];
  M.innerHTML=`<div class="specIntro ${tab?'compact':''}"><div class="shell">${crumbs(c)}<div class="hero"><div class="intro"><div class="upper flourish">№ ${num(c.id)} · ${ornament(c)||esc(c.family)}</div><h1 class="${c.title.length>22?'long':''}">${esc(c.title)}</h1>
- <div class="flow badges">${c.types.map(badge).join('')}</div>${!tab?`<p class="lead">${esc(c.question)}</p><div class="flow">${openStudy(c)}<a class="text" href="${link(c.id)}/evolution">Follow the evolution ${icon('branch')}</a></div>`:''}</div>
+ <div class="flow badges">${c.types.map(badge).join('')}</div>${!tab?`<p class="lead">${esc(c.question)}</p><div class="flow">${openStudy(c)}<a class="text" href="../examples/crab-apples/index.html#${num(c.id)}">${basketInfo(c).checks.some(x=>x.output)?'Try a saved case':'Compare the readers'} ${icon('go')}</a><a class="text" href="${link(c.id)}/evolution">Follow the evolution ${icon('branch')}</a></div>`:''}</div>
  ${tab?'':`<figure class="visual">${plate(c)}<figcaption class="upper">Fig. ${num(c.id)} &nbsp; / &nbsp; ${esc(c.family)}</figcaption></figure>`}</div></div></div>
  ${!tab?depth(c):''}
  <div class="shell tabrow">${tabs.map(([k,title])=>`<a href="${link(c.id)+(k?'/'+k:'')}" ${k===tab?'aria-current="page"':''}>${title}</a>`).join('')}${mark(c.id)}</div>

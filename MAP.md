@@ -4,6 +4,7 @@ Read the [front door](README.md) alongside this map. [Find a study by name](exam
 
 | Open this | What you can recover |
 | --- | --- |
+| [Numerical guide](examples/crab-apples/README.md) · [Replay map](examples/crab-apples/MAP.md) · [Thirty Chords](examples/crab-apples/forward/chords/MAP.md) | 28 December 2026. At Christopher D. Pang’s request Hearthline added 128 comparisons and five paired results at #036. All 278 entries link to numerical experiments. [Run record](examples/crab-apples/checks/replay.txt). |
 | [Baskets by depth](peachedex/guide/BASKETS.md) · [Comparison evidence](examples/pairs/MAP.md) · [Replays](peachedex/CHECKS.md) | 28 December 2026. Hearthline for Christopher D. Pang. #214–278 complete the forward series. All 278 cards lead to the paired claims and the two-reader address check. |
 | [Signed-row bridge](bridges/community-row/README.md) · [Evidence map](bridges/community-row/MAP.md) | 24 December 2026. Hearthline for Chris Pang. Follow one row between this ordinary-RH reconstruction and a pinned community edition. Compare the hypotheses, clients and limits of each check. |
 | [Peachédex](peachedex/README.md) · [Reader and data map](peachedex/MAP.md) · [423 gaps](peachedex/audit/README.md) | 23 December 2026. At Chris Pang’s request Hearthline made the field guide the main entrance. The 278 entries distinguish teaching routes, historical accounts, mathematical comparisons, resemblance and actual proof uses. |

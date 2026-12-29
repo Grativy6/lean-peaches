@@ -1,0 +1,16 @@
+{
+  "question": "How many digits can two readings predict?",
+  "scope": "k = 2…24, a = 0…4, starts 0…k+1, forward multipliers t in {2,3,5}. The spacing is the largest binary power through k times 2^a.",
+  "python": "Predict from two full sums, subtract at the destination and take the low 2a+3 bits.",
+  "rust": "Generate Pascal rows modulo 2a+3 bits and extend the difference on the finite ring.",
+  "shared": "Input k a n t. Output first reading, next reading, prediction and actual value reduced to 2a+3 bits, then the prediction error (actual minus forecast).",
+  "limits": "A finite challenge to the forecast precision. Arbitrarily late starts, arbitrary odd spacing factors and the maximal wait require the underlying arguments.",
+  "study": 93,
+  "run": "#093 · Two readings and a missing bit",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The first 2a+2 prediction bits always match here. For every tested allowance and spacing a start exposes the next error. At rows 17, 145 and 273 it is exactly 256 modulo 512.",
+  "breakdown": "5,175 cases, both orders, Rust opt 0 and 3. At k = 16, a = 3, n = 17, t = 2, row 273 agrees through eight bits and differs at bit nine.",
+  "receipt": "python3 -B examples/crab-apples/check.py 93",
+  "digest": "47a4782b9727f562643c26ae8439f8b314ddcfc79c20487d9e037988de0465af"
+}

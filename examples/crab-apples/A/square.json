@@ -1,0 +1,67 @@
+{
+  "100": {
+    "question": "Can moving one digit make a false match possible again?",
+    "cases": 60,
+    "scope": "Twenty-four swaps. Each of the five distinct published threshold rows and its predecessor, crossed with low widths 91…96. Spend 125 digits. Require the length of 2^4200 and the four modular matches.",
+    "python": "Compute the complete binomial prefix as a Python integer. Measure the difference from the target, count trailing zeros and find the tight upper width.",
+    "rust": "Sum the even entries through 24 of row n+1 with a variable-length integer. Strip the leading bit to measure the gap and reduce each limb modulo the four tests.",
+    "shared": "Input low width and row. Output count bit length, trailing zeros, remaining difference modulo the product 131071·524287·8191·29, largest matching upper width (−1 outside range) and pass flag.",
+    "control": "The shared row for depths 92 and 93 has 32 matching high digits. It survives the latter split and fails the former.",
+    "limits": "The rows are supplied witnesses. A failure here cannot establish global exclusion or firstness. Those statements require the original reduction.",
+    "inputs": [
+      "square-data.txt"
+    ]
+  },
+  "103": {
+    "question": "Can one more digit rule out a promising match?",
+    "cases": 2884,
+    "scope": "At k = 18 and 20, both exponent parities and fractional precisions 0…60, rebuild square-root prefixes. Also compare every window of length 1…33 wholly inside the supplied 96-digit excerpt for k = 20, even exponent.",
+    "python": "Use integer square root on (2m)!·2^(6m+j+2d) at small precision, then read the long example by string slices. A separate GMP run reproduced the excerpt from the full prefix.",
+    "rust": "Extract the short roots by bringing down binary pairs. Use shifted masks to read the long window and preceding digits.",
+    "shared": "Mode 0 input m, parity j, precision d after the mode. Output integer root. Mode 1 input start and length after the mode. Output window value, all-ones flag and whether the preceding 27 digits are ones (−1 when unavailable). Start 187695739 is the first excerpt digit.",
+    "control": "The 32 ones starting at 187695771 end at a zero. Requiring 27 inherited ones advances the viable start to 187695798. Five further ones pass and six fail.",
+    "limits": "Both readers use the same archived excerpt for the distant positions. Its independent reconstruction is separate. This tests one obstruction, not the full exclusion up to the published bound.",
+    "inputs": [
+      "square-data.txt"
+    ]
+  },
+  "104": {
+    "question": "How many bits does it cost to clear the fractions?",
+    "cases": 560,
+    "scope": "Every half-allowance m = 1…32 and every prefix r = 0…m of the square fit to the centered count polynomial. Leading sign positive, coefficients ordered from highest degree.",
+    "python": "Build falling products explicitly and solve the square coefficient equations over exact fractions. Take the LCM of the denominators.",
+    "rust": "Build the count polynomial inside out by Horner steps. Recover 4^j times each fit coefficient using low binary digits. Count the factors of two still needed.",
+    "shared": "Input m r. Output denominator of coefficient r, least multiplier covering the prefix, and the proposed full multiplier. The center is 2n−2m+3.",
+    "control": "At m = 9 the multiplier is 128 and halving it loses integrality. At m = 10 even the constant term needs no multiplier.",
+    "limits": "A check of 32 finite polynomials and all their prefixes. The general scale law and unrelated monic inputs remain separate.",
+    "inputs": [
+      "square-data.txt"
+    ]
+  },
+  "105": {
+    "question": "How can one new digit settle thirty-nine others?",
+    "cases": 47,
+    "scope": "Twenty swaps. At d = 6,7,16,17,40 zeros and L = 0…8 displayed digits test all passing row addresses in one block of length 2^(d+4). Add both original forty-zero examples.",
+    "python": "Lift surviving addresses, sum binomial coefficients exactly and evaluate the rational fit scaled by 4^10. Partition by the displayed word and compare neighbors.",
+    "rust": "Evaluate the cleared count by wrapping products with extra precision for 20 factorial. Evaluate an integer fit directly and compare each row to the first in its word class.",
+    "shared": "Input d L. Output population, number of displayed words, guaranteed low row bits, then sorted row and word pairs. At a supplied third input n output the count modulo 2^40 and readings at six and seven digits. Read above the fixed 28 places.",
+    "control": "Both supplied rows show 61 through six digits, though one is odd and the other even. The seventh digit splits them. At d = 40 that refinement determines 39 low row bits on the passing set.",
+    "limits": "Only the named depths and widths are tested. The 39 recovered bits depend on the count check. Seven digits alone cannot encode every row.",
+    "inputs": [
+      "square-data.txt"
+    ]
+  },
+  "110": {
+    "question": "Can two wrong labels leave the total exactly right?",
+    "cases": 270,
+    "scope": "At 14 and 46 swaps test zero depths 1…15 and widths 1…9. Compare each entire support to the projected depth-15 set for the same allowance. Record the actual square-fit words too.",
+    "python": "Lift exact count zeros. Extend a block when needed, compute low row endings, then evaluate the scaled fit on each ending.",
+    "rust": "Run Pascal addition over the full deepest period. Project each initial subperiod and directly evaluate the fit by low-bit arithmetic.",
+    "shared": "Input k d L. Output distinct endings, their sorted list and the sorted word list. At 14 and 46 begin above 11 and 28 fixed places. Compare to depth 15 at width nine for the deeper reference.",
+    "control": "At 46, width seven and depth ten show 44 words even though one deep pair merges and one extra word enters. Width six at depth five trades three for three.",
+    "limits": "Depth 15 gives a finite reference set. Calling it a root list or extending these observations to arbitrary depths and cutoffs requires the original proof.",
+    "inputs": [
+      "square-data.txt"
+    ]
+  }
+}

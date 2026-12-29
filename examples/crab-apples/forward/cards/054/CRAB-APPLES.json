@@ -1,0 +1,16 @@
+{
+  "question": "How far ahead can two words agree while requiring disjoint first moves?",
+  "scope": "A 17-position track has ones at 1, 14 and 16. For delays d=0–127, 255, 511, 1023 and 4096 read 00, then d+1 ones, and one of 00101 or 01111. Return the two masks of viable first positions.",
+  "python": "Propagate each possible starting mark forward through the word.",
+  "rust": "Start at the last letter and pull possible endpoints back through a seven-place bit window.",
+  "shared": "Begin at zero. Each letter moves zero to six places forward and must land on the requested symbol.",
+  "limits": "The comparison tests these explicit delays. The unbounded preview obstruction is the separate proof.",
+  "run": "#054 · tracks",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Even with 4,096 positions of preview the two equal-length requests require disjoint first moves.",
+  "breakdown": "132 cases, both orders, Rust opt 0 and 3. A fixed lookahead sees the same beginning for both endings even though their viable first moves do not intersect.",
+  "receipt": "python3 -B examples/crab-apples/check.py 54",
+  "digest": "7b5eb7aed68be5ec3ff059f08d45ab5acdac91df7919a1cd67a85531406af63a",
+  "study": 54
+}

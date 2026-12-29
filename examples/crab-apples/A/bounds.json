@@ -1,0 +1,82 @@
+{
+  "009": {
+    "question": "Can one more zero rule out a whole group?",
+    "cases": 6776,
+    "scope": "At k = 17 put n = 16x−1. First test the 2,048 odd x in [1,4095]. Then test every x = 1 + 256j for j = 1…4,728, reaching 1,210,369. The size cutoff for x is 765,765.",
+    "python": "Form all binomial terms and multiply their sum by the odd part of 17 factorial.",
+    "rust": "Pair into odd terms of row 16x. Evaluate the integer polynomial scaled by 17 factorial with wrapping 64-bit products. Discard the 15 guaranteed zero bits.",
+    "shared": "Input scan (0 for residues, 1 for lifts) and x. Output the low 25 scaled bits, zeros capped at 25, size and factor flags. Both flags require x > 1. Vandermonde gives a period 4096 in x at precision 12.",
+    "control": "385 divides 765,765 and passes eleven zeros. 161,793 passes 24 but fails 25. The next fit must add 1,048,576 and exceeds the cap.",
+    "limits": "Only this 17-swap lane. The short scan covers all odd x at 12 bits using the period argument in the guide. At 25 bits only the stated lifts are compared."
+  },
+  "010": {
+    "question": "Can an entire search leave just one possible outsider?",
+    "cases": 11,
+    "scope": "Fifteen changes. All eleven possible partners z ≡ 53 modulo 64 in 1…703. Demand 45045 = zx with x ≡ 65 modulo 128, then test row 16x−1 for the necessary 30 zeros.",
+    "python": "Divide the odd part of the LCM by the partner. Test the quotient shape and count by weight.",
+    "rust": "Try all feasible quotients in steps of 128. For any survivor measure the scaled odd Pascal sum modulo a power of two.",
+    "shared": "Input partner z. Output quotient, row, zeros capped at 30, pass bit. Use −1 for the first three if there is no candidate.",
+    "control": "Treating a successful factor test as a hit selects z = 693. The resulting row 1,039 misses thirteen required zeros.",
+    "limits": "The partner conditions come from the original reduction. Testing this filter at k = 15 says nothing about larger allowances."
+  },
+  "081": {
+    "question": "How soon can a warning cost another bit again?",
+    "cases": 1744,
+    "scope": "k = 1…32 and all n from zero through 3(k+1)+1 inclusive. The final row is a deliberate step beyond the original boundary.",
+    "python": "Sum by weight, then compare minimal fixed widths.",
+    "rust": "Generate the paired Pascal entries and count set bits in the sum. Exclude n ≤ k separately.",
+    "shared": "Input k n. Output count, warning bit increase and membership in the original bound.",
+    "control": "The proposed bound extended by one row already fails at k = 1. Row 6 costs nothing more and row 7 needs a fourth bit.",
+    "limits": "This samples the original gap. It gives no stopping rule after the gap."
+  },
+  "082": {
+    "question": "When does a divisor test need two extra twos?",
+    "cases": 372,
+    "scope": "Odd k = 3…63, multipliers c = 1…12. Use only the known halfway hit n = 2k+1. Test divisibility by n+1.",
+    "python": "Use the exact LCM and a GCD quotient. Classify a binary special case by spelling the digits.",
+    "rust": "Factor n+1. For each prime, compare its required exponent to the largest available in 1…k and then charge the shortfall to c.",
+    "shared": "Input k c. Output n+1, smallest sufficient multiplier for this hit, success at c, indicator that k is all ones in binary.",
+    "control": "At k = 31, doubling the LCM still fails, while multiplying by four works. At k = 11 the original LCM suffices.",
+    "limits": "Halfway gives a lower bound on the universal multiplier. The proof of sufficiency for every hit remains separate."
+  },
+  "083": {
+    "question": "Can you jump over rows without missing a hit?",
+    "cases": 108,
+    "scope": "Every starting row k < u ≤ N, using (k,N) = (2,90),(3,23). Retain the current power if the count already equals it.",
+    "python": "Scan forward for the first divisible count and independently for the first width increase.",
+    "rust": "Work backward from a known endpoint. Keep the earliest acceptable suffix of the table by trailing-zero level, and the first exact power.",
+    "shared": "Input k u. Output required exponent, landing, count there, its power flag, and next hit at or after u. All starts have a landing in the finite window.",
+    "control": "With two swaps, starting at 6 lands at 26. Its count 352 is divisible by 32 but no power. The next jump lands on 90, which stays put.",
+    "limits": "This tests whole finite windows. Their endpoints do not act as stopping rules outside the windows."
+  },
+  "084": {
+    "question": "When can two matching readings make you stop too early?",
+    "cases": 1023,
+    "scope": "k = 3. For every depth d = 0…9 and each base 0 ≤ r < 2^d, inspect r+j·2^d for j = 0,1,2,3.",
+    "python": "Count subsets and strip powers of two. Compare what a two-reading rule would say to all four samples.",
+    "rust": "Evaluate the cubic closed form and use binary operations for zero counts and exact powers.",
+    "shared": "Input d r. Output four pairs (trailing zeros, power flag) and a flag for a false stop based on the first two zero counts. The power flag refers to the raw count, even at n ≤ k.",
+    "control": "At depth 3 and base 7 the first two readings both have six trailing zeros. Row 23 gives eleven. The raw power flags at 7 and 15 differ.",
+    "limits": "This checks the valuation trap and the separate information in a flag. It does not implement the theorem’s entire color code or complexity bound."
+  },
+  "085": {
+    "question": "How slowly can the number of hits grow?",
+    "cases": 8192,
+    "scope": "At k = 18 take all n = 0…8191 and retain the low nine bits. Project rows passing each zero threshold onto their six-bit and eight-bit endings.",
+    "python": "Calculate integer binomial prefixes first, then project the surviving rows.",
+    "rust": "Grow Pascal’s triangle in place through column 18, retaining nine low bits. Sum in the residue ring.",
+    "shared": "Input n. Output S mod 512 and trailing zeros capped at nine. The range contains one full 9-bit period and whole multiples of 256.",
+    "control": "Byte 101 passes the seven-zero screen but drops out at eight. At depth eight, merging 37 and 165 loses one distinct byte.",
+    "limits": "This computes the finite ending profile, a component of the eighteen-swap argument. It does not test an asymptotic growth bound or certify actual later hits."
+  },
+  "086": {
+    "question": "Does the warning ever ring for the last time?",
+    "cases": 528,
+    "scope": "Use the given last hits 90 for k = 2 and 23 for k = 3. Show b = 0…7 bits and compare all waits from zero through h = 0…32. The known phase is the start modulo 2^b.",
+    "python": "Enumerate each phase’s future yes/no reply vectors over starts up to the last hit plus one phase. Keep the largest number of distinct vectors.",
+    "rust": "Use the clipped waiting-time price. Compare low readings by the quadratic or cubic count formula.",
+    "shared": "Input k b h. Output minimum message count, two low readings and two current hit flags. The starts are the last hit and that row plus 2^(b+1).",
+    "control": "At k = 2, rows 90 and 154 both read zero at five bits. Only 90 rings. At six bits, 218 replaces 154 and restores the tie.",
+    "limits": "The last hits are hypotheses from EndsLaw. Enumeration includes a representative of every all-no future. This tests the message price under those hypotheses."
+  }
+}

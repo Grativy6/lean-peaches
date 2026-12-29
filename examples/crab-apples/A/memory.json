@@ -1,0 +1,62 @@
+{
+  "124": {
+    "question": "When can 968 have two different next counts?",
+    "cases": 14,
+    "scope": "Forty-six changes. At depths 0…13 compute the number of rows ending in that many count zeros and classify both next bits.",
+    "python": "At each refinement test both lifts of every previous zero. Count exact binomial prefixes on the candidate rows.",
+    "rust": "Generate the whole Pascal table through the depth-14 period, recording the passing rows in the first period for each precision.",
+    "shared": "Input depth b. Output C(b), C(b+1), other child count and XOR of the two low bits of b. The depth-zero block has 32 positions.",
+    "control": "Depths 9 and 11 both show 968. Their next-zero counts are 1,096 and 1,224. Parity alone gives the same label twice.",
+    "limits": "A test of the collision and the proposed bit at this allowance. The claim for all depths and the other five allowances requires more."
+  },
+  "125": {
+    "question": "Why can adding one limit force a third answer?",
+    "cases": 27,
+    "scope": "Depths 9,10,11 with limits 11,14,46. Enumerate every depth-only labeling from three symbols. The decoder sees limit, current count and label, then must predict the next count.",
+    "python": "Lift every passing zero address and check consistency of a dictionary keyed by the three observations.",
+    "rust": "Compute counts over full Pascal blocks. Check every pair of depths for an unresolved conflict.",
+    "shared": "Input three labels for successive depths. Output the current and next counts at depths 9,10,11 for each limit, then one conflict flag per limit in order 11,14,46.",
+    "control": "A different depth can be given a shared label only if their current counts separate them or their next counts agree. All binary assignments to these three depths fail.",
+    "limits": "The triangle certifies a three-symbol lower bound. Checking only the next step on these depths cannot prove arbitrary-horizon sufficiency."
+  },
+  "092": {
+    "question": "How much must you remember when the counter pauses?",
+    "cases": 2046,
+    "scope": "Sixteen changes. At each visible width b = 1…10, consider every possible public reading in a full block of 16·2^b rows.",
+    "python": "Sum binomial coefficients and sort starts by reading. Test successive halvings of the period.",
+    "rust": "Build the rows by Pascal addition. Compute the least repeating length from the word’s prefix function.",
+    "shared": "Input b reading. Output least period, memory bits without the reading, private bits for this reading, number of starts, then their positions in increasing order.",
+    "control": "The two starts separated by half a period can share other observations. A half-period must fail somewhere before counting every position as a distinct future.",
+    "limits": "The block is a period by the binomial shift identity. Minimality and memory costs are tested only at these ten widths."
+  },
+  "094": {
+    "question": "Can six endings describe 167 different futures?",
+    "cases": 2048,
+    "scope": "Seven changes and a nine-bit meter. Check every position in the 2,048-row period.",
+    "python": "For a zero reading shorten its exact row address until a shorter suffix would include a wrong reading.",
+    "rust": "Evaluate Pascal’s recurrence. Count the zeros in each binary suffix class and find the shortest full class for each hit.",
+    "shared": "Input n. Output present and next reading, shortest suffix length and suffix value. Use −1,−1 off the zero set.",
+    "control": "At 15 and 31 the four-bit ending is the same and both meters show zero. The next readings are 221 and 57.",
+    "limits": "Suffix descriptions cover this particular reading. They need not identify the position or its future."
+  },
+  "095": {
+    "question": "Can showing more information make you remember more?",
+    "cases": 2048,
+    "scope": "Fourteen changes. For each of the 2,048 readings at eleven bits compare both extensions at twelve bits.",
+    "python": "Build exact binomial prefix histograms at each depth.",
+    "rust": "Read Pascal’s triangle modulo 4,096 and tally its two halves by position and output digit.",
+    "shared": "Input old reading y. Output three pairs (number of positions, bits to label them) for y at eleven bits, then y and y+2048 at twelve. Cost −1 means impossible.",
+    "control": "For y = 0 the extra one admits 188 positions, more than the old 124. Counting only the zero extension misses the higher cost.",
+    "limits": "Costs use the known least period to identify positions with distinct futures. Only this transition is tested."
+  },
+  "096": {
+    "question": "Can two matching readings hide different long-term memory costs?",
+    "cases": 40,
+    "scope": "Three changes. At each b = 1…40 compare the critical stream, its reflection, and the constant 378 reduced modulo 2^b.",
+    "python": "Solve the odd-derivative equation for the center. Lift every matching row by both possible children to count the three histories.",
+    "rust": "Lift the critical center one bit at a time. Count whole branches by checking the cubic and its first three finite differences before splitting.",
+    "shared": "Input b. Output (reading, number of positions in 2^(b+1) rows, bits to identify one) for each of the three streams. The cubic is 1+(n³+5n)/6.",
+    "control": "The critical stream and 378 have the same first fifteen bits. At eighteen bits their private costs are ten and eleven. At forty they are 21 and eleven.",
+    "limits": "This counts the specified streams through 40 bits. No finite list proves which infinite streams settle."
+  }
+}

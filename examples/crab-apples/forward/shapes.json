@@ -1,0 +1,79 @@
+{
+  "032": {
+    "question": "Can renaming all seven vertices make the hidden edge visible?",
+    "scope": "Every permutation of the seven-vertex witness before and after joining 5 and 6, with all seven observers. Output masks of identical views, yes before, yes after and conflicts.",
+    "python": "Rebuild each labeled adjacency list, compute distances by breadth-first search and compare the visible rows.",
+    "rust": "Take distance closure by intermediate vertices and compare two-hop bit masks. Count neighbors that touch a minimum-degree vertex.",
+    "shared": "An observer sees every distance and all neighbor lists for vertices at distance at most two. Its yes means exactly one neighbor touches a minimum-degree vertex. Permutation maps old labels to new.",
+    "control": "The original observer zero must see the same report but change answer. Its new name must do so on every permutation.",
+    "limits": "The given pair under every labeling. No census of all seven-vertex graphs or proof of the eight-vertex threshold.",
+    "cases": 5040
+  },
+  "035": {
+    "question": "What crosses a fixed radius as the initial squared width shrinks?",
+    "scope": "Ratio x = r²/a. Test x=1/k for k=1 to 64. Report the integer part of 10⁸ times the transfer fraction g(x).",
+    "python": "Integrate the exponential power series in the variable z=2x. Use exact fractions to bracket the integral between consecutive alternating partial sums.",
+    "rust": "Enclose exp(−2/k) with directed integer intervals at scale 10²². Substitute the interval in the closed form and demand that both ends round down to the same integer.",
+    "shared": "Same normalized work observable from the study. Both methods use analytic expressions derived from it. Python uses the integral of t³ exp(−t) from 0 to 2x divided by 2x².",
+    "control": "At x=1 the answer is 42,862,961 in hundred-millionths. The interval must lie inside the same floor bin, including for 1/64.",
+    "limits": "Only the sampled width ratios. This compares the computed transfer, not a simulation of particle paths or a proof of the limit.",
+    "cases": 64
+  },
+  "036": {
+    "question": "Do thirty chords of length two identify the proposed icosahedron edges?",
+    "scope": "All 66 unordered pairs of cyclic placements (0, ±1, ±t), t=φ+j/8, integer j from −12 to 12. Report sorted coefficients and multiplicities of 64 times squared distances in basis 1, φ.",
+    "python": "Subtract the exact coordinates and square component by component, reducing φ²=φ+1.",
+    "rust": "Count chords within each four-point coordinate plane and across pairs of planes using equal radii and signed inner products.",
+    "shared": "The twelve cyclic placements, positive t and the polynomial identity for the golden ratio. Sort by coefficient pair. The final flag reports whether the length-two class is shortest.",
+    "control": "At j=−8 the reciprocal golden ratio gives the same 30 length-two chords by count, with 30 still shorter. Require the shortest class too.",
+    "limits": "Only the listed perturbations of the icosahedral family. The other solids and the all-positive parameter result rely on separate arguments.",
+    "cases": 25
+  },
+  "037": {
+    "question": "Which missing arrows can the fifty corners actually distinguish?",
+    "scope": "All 4,096 loss masks for twelve equal arrows. Output a 50-bit survival mask and the number of visible corners. The first four bits encode the tetrahedron.",
+    "python": "Check every listed realization of each vertex against the missing arrows.",
+    "rust": "Build the inverse incidence mask telling what each single loss destroys, then take the union. Check that every alternative realization uses its first representative.",
+    "shared": "The 50 corner lists in the original pinned witness. Bits start at zero. Input bit zero represents arrow 1.",
+    "control": "With any one arrow missing the resulting corner list is identifiable. The pairs 7/8, 9/10 and 11/12 leave the same 28 corners.",
+    "limits": "Checks the supplied twelve-arrow realization. It does not exclude alternative smaller designs.",
+    "cases": 4096,
+    "inputs": [
+      "corners.txt"
+    ]
+  },
+  "038": {
+    "question": "How much does it cost to recover the drawing, the packet or the question?",
+    "scope": "Two measurement designs on the three exact cut drawings. Append zero through three copies of the design bit. Return the number of ambiguous history pairs for geometry, exact packet, design, then all data together.",
+    "python": "Generate all radius-one error balls using values from the possible originals in each slot. Intersect sets and compare the four requested targets.",
+    "rust": "Encode each diagram, compute distances of each pair and add the distance of the repeated label. Confusion requires total distance at most two.",
+    "shared": "Squared-distance packets with at most one changed slot or one corrupted label bit overall. For an intersecting pair a shared received word can always use one of the two original values per slot.",
+    "control": "Without the tag, two diagrams collide at the recorded eight-slot example. Even two tag bits leave a design collision on identical packets.",
+    "limits": "This finite witness family exhibits the four prices for these codes. The full optimality theorem has wider quantifiers.",
+    "cases": 4
+  },
+  "039": {
+    "question": "How many single-site repaints can the supplied 545-coloring survive?",
+    "scope": "Every one of 545 sites and six proposed colors. Return the number of monochromatic sums and broken mirror pairs under x+y=z, 1≤x≤y and z≤545.",
+    "python": "Index all additive triples by the sites they touch. Recompute affected triples and check all mirror pairs.",
+    "rust": "Count new conflicts by splitting a sum at the changed result or sliding the changed summand. Update a single mirror contribution from the original total.",
+    "shared": "The fixed six-color witness in colors.txt. Partners sum to 546, and x=y is included. Colors 0–5. Source and alteration history in CREDIT.md.",
+    "control": "At the supplied colors the only broken pairs are 182/364 and 207/339. Repairing 364 by copying 182 forces a doubled sum.",
+    "limits": "All single-site changes, not a full search of possible completions. The paired proof supplies the exact minimum with the first 273 colors held fixed.",
+    "cases": 3270,
+    "inputs": [
+      "colors.txt",
+      "CREDIT.md"
+    ]
+  },
+  "058": {
+    "question": "When does retaining one order bit distinguish all six walks?",
+    "scope": "Every pair of determinant parameters a,c in −16 through 16. Compare all six orders of vectors (1,0), (0,a) and (−1,c). Return six signed area offsets, distinct areas, and distinct area/order pairs.",
+    "python": "Walk each polygon and sum determinants of successive visited positions. Compare its signed area with order 235.",
+    "rust": "Compute signed differences from inversions of each order using the three determinant values a, c and a.",
+    "shared": "Orders are lexicographic on labels 2,3,5. Keep whether 2 precedes 3. The integer vectors instantiate the determinant equations.",
+    "control": "For a=3 and c=−5, four area classes become six with the bit. For c=−a a tie survives the bit.",
+    "limits": "The lattice examples test the area algebra. The original golden-angle and weighted-vector cases need their own conditions.",
+    "cases": 1089
+  }
+}

@@ -2,7 +2,7 @@
 
 [![Peachédex · 278 studies, 47 families, 12 walks](peachedex/assets/orchard.svg)](peachedex/guide/DEPTH.md)
 
-**[By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [By family](peachedex/guide/FAMILIES.md) · [Walks](peachedex/guide/WALKS.md) · [Baskets](peachedex/guide/BASKETS.md) · [Open questions](peachedex/guide/OPEN.md)**
+**[By depth](peachedex/guide/DEPTH.md) · [By number](peachedex/guide/INDEX.md) · [By family](peachedex/guide/FAMILIES.md) · [Walks](peachedex/guide/WALKS.md) · [Experiments](examples/crab-apples/INDEX.md) · [Baskets](peachedex/guide/BASKETS.md) · [Open questions](peachedex/guide/OPEN.md)**
 
 ### Start with a question
 
@@ -18,11 +18,13 @@ The stars describe the idea. You can try the first move on any page before readi
 
 ### What do the two readers agree on?
 
-**[Open a basket](examples/pairs/README.md)** · 🍑 Lean and 🍐 Rocq give two proofs to compare. 🦀🍎 Python and Rust check which named declarations a record identifies. Where the study has its own numerical experiment, you can also follow the inputs and outputs.
+**[Thirty Chords](examples/crab-apples/forward/chords/README.md)** · Draw twelve points. Connect every pair two units apart. You find thirty lines, five at each point. Does that guarantee you drew the edges of an icosahedron? [Try both settings in #036](peachedex/guide/036.md).
+
+**[Open a basket](examples/pairs/README.md)** · 🍑 Lean and 🍐 Rocq give two proofs to compare. 🦀🍎 Python and Rust check which named declarations a record identifies. All 278 studies now have a [numerical experiment](examples/crab-apples/INDEX.md). Pick a prediction to test or [replay the readers](examples/crab-apples/README.md#replay).
 
 Try `price_law`. **48 declarations share that short name.** Follow [the two readers](examples/pairs/check.py) or see two experiments where readers disagreed, [a reused program](peachedex/guide/249.md#inside-the-basket) and [a changed count](peachedex/guide/263.md#inside-the-basket).
 
-**Play offline** · [Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it, and open **`peachedex/index.html`**. The guide works without an account or a server. Try **Baskets** to search both languages. For a short Lean example run `lean --run examples/ReadingNine.lean` with the [pinned toolchain](lean-toolchain).
+**Play offline** · [Download the repository](https://github.com/Grativy6/lean-peaches/archive/refs/heads/main.zip), extract it, and open **`peachedex/index.html`**. The guide works without an account or a server. Choose **Thirty Chords** to rotate the model or **309 experiments** to compare the readers. For a short Lean example run `lean --run examples/ReadingNine.lean` with the [pinned toolchain](lean-toolchain).
 
 [Peachédex](peachedex/README.md) · [How to check a claim](examples/pairs/MAP.md) · [Proof map](MAP.md) · [Workshop](WORKSHOP.md) · [Machine index](peachedex/index.json)
 

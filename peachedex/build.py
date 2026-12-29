@@ -5,6 +5,7 @@ import argparse, html, json
 from pathlib import Path
 from assets.plate import illustration
 import baskets
+import numerical
 from assets.harvest import harvest
 
 ROOT=Path(__file__).resolve().parent
@@ -49,6 +50,10 @@ def generate():
         f'window.{k} = {compact(v)};\n' for k,v in [('PEACHES',d),('READS',raw),('BRANCH',illustration()),('PEAR',illustration(pear=True)),('BELL',illustration(bell=True)),('GAPS',gaps)]),
         'assets/orchard.svg':plate(len(d['cards']),len(d['families']),len(d['walks']))+'\n'}
     output.update(baskets.pages(d,collection))
+    for file, body in numerical.pages(d,collection).items():
+        if file not in {"INDEX.md", "numbers.js", "samples.js"}:
+            raise ValueError(file)
+        output["../examples/crab-apples/" + file] = body
     output['assets/baskets.js']='// Generated from the paired kits by build.py\nwindow.BASKETS = '+compact(collection)+';\n'
     cards=d['cards'];byid={c['id']:c for c in cards}
     def label(i):return f"#{i:03} · {byid[i]['title']}"+{'pear':' 🍐','bell':' 🔔','basket':' 🍐'}.get(byid[i].get('fruit'),'')
@@ -74,6 +79,10 @@ def generate():
         head=f"**[{fam}]({family(fam)})** · "+' · '.join(c['types'])
         row=[f"# {label(i)}",f"[Guide](../README.md) · [By number](INDEX.md) · [Inside the basket](#inside-the-basket) · [Evidence map](../MAP.md)",head,
              f"## {c['question']}",c['move']]
+        if i == 36:
+            row.append("**[Thirty Chords](../../examples/crab-apples/forward/chords/README.md)** · A second setting gives the same number of length-two lines. [Try both settings offline](../../examples/crab-apples/forward/chords/index.html) · [Compare the paired proof](lemmas/thirty.md)")
+        if i == 110:
+            row.append("**[Try the 44-label challenge](../../examples/crab-apples/A/index.html)** · Compare the two lists before counting them.")
         if c.get('practice'):
             t=c['practice']
             row.extend([t['question'],' · '.join(t['options']),'<details><summary>Check your answer</summary>\n\n'+t['reason']+'\n\n</details>'])
@@ -129,7 +138,10 @@ def main():
     results=generate()
     for file,s in results.items():
         target=ROOT/file
-        if not target.resolve().is_relative_to(ROOT):raise ValueError(target)
+        outside = ROOT.parent / "examples/crab-apples"
+        allowed = {outside / n for n in ("INDEX.md","numbers.js","samples.js")}
+        if not target.resolve().is_relative_to(ROOT) and target.resolve() not in allowed:
+            raise ValueError(target)
         raw=s.encode()
         if write:
             target.parent.mkdir(exist_ok=True,parents=True)

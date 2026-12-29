@@ -1,5 +1,7 @@
 # Find a basket
 
+[All numerical experiments](../../examples/crab-apples/INDEX.md) · [Thirty Chords](../../examples/crab-apples/forward/chords/README.md)
+
 [Start by depth](DEPTH.md) · [Reading walks](WALKS.md) · [Two readers, one name](../../examples/pairs/README.md) · [Check the edition](../MAP.md)
 
 Choose a question for its limits and results, or a kit for the named lines in both languages. Every kit has a Python and Rust address check. The last column counts additional numerical experiments. Some kits and experiments serve several questions. A difference is a recorded disagreement to inspect.
@@ -17,27 +19,27 @@ Try [the build that reused a previous program](249.md#inside-the-basket) or [the
 | Question | Proof kits | Numerical comparisons |
 | --- | --- | --- |
 | [#002 · One question, four replies](002.md#inside-the-basket) | [first/four-replies](lemmas/first-four-replies.md) | 1 |
-| [#004 · Two keys signed the same mistake](004.md#inside-the-basket) | [first/endorsed](lemmas/first-endorsed.md) | — |
+| [#004 · Two keys signed the same mistake](004.md#inside-the-basket) | [first/endorsed](lemmas/first-endorsed.md) | 1 |
 | [#007 · Can we catch a wrong measurement?](007.md#inside-the-basket) | [first/third-reading](lemmas/first-third-reading.md) | 4 |
-| [#008 · The seventeenth block](008.md#inside-the-basket) | [first/many-blocks](lemmas/first-many-blocks.md) | — |
-| [#016 · A lot of future on a tiny no](016.md#inside-the-basket) | [first/tiny-no](lemmas/first-tiny-no.md) | — |
+| [#008 · The seventeenth block](008.md#inside-the-basket) | [first/many-blocks](lemmas/first-many-blocks.md) | 1 |
+| [#016 · A lot of future on a tiny no](016.md#inside-the-basket) | [first/tiny-no](lemmas/first-tiny-no.md) | 1 |
 | [#019 · The Last No](019.md#inside-the-basket) | [first/one-blank](lemmas/first-one-blank.md) | 1 |
-| [#024 · The Same Draw](024.md#inside-the-basket) | [first/same-draw](lemmas/first-same-draw.md) | — |
+| [#024 · The Same Draw](024.md#inside-the-basket) | [first/same-draw](lemmas/first-same-draw.md) | 1 |
 | [#027 · Closing Time](027.md#inside-the-basket) | [first/closing](lemmas/first-closing.md) | 2 |
-| [#031 · The Missing Peach](031.md#inside-the-basket) | [first/closing](lemmas/first-closing.md) | — |
-| [#033 · Can You Break It?](033.md#inside-the-basket) | [first/pulses](lemmas/first-pulses.md) | — |
-| [#044 · EEEOEEE and the clock hidden in 137](044.md#inside-the-basket) | [first/seven-steps](lemmas/first-seven-steps.md) | — |
-| [#047 · Which histories count?](047.md#inside-the-basket) | [first/one-toss](lemmas/first-one-toss.md) | — |
+| [#031 · The Missing Peach](031.md#inside-the-basket) | [first/closing](lemmas/first-closing.md) | 1 |
+| [#033 · Can You Break It?](033.md#inside-the-basket) | [first/pulses](lemmas/first-pulses.md) | 1 |
+| [#044 · EEEOEEE and the clock hidden in 137](044.md#inside-the-basket) | [first/seven-steps](lemmas/first-seven-steps.md) | 1 |
+| [#047 · Which histories count?](047.md#inside-the-basket) | [first/one-toss](lemmas/first-one-toss.md) | 1 |
 | [#053 · The warning bit](053.md#inside-the-basket) | [first/last-three](lemmas/first-last-three.md) | 6 |
-| [#055 · Divide by zero](055.md#inside-the-basket) | [first/slips](lemmas/first-slips.md) | — |
-| [#060 · Spend the unused deletion](060.md#inside-the-basket) | [first/detours](lemmas/first-detours.md) | — |
+| [#055 · Divide by zero](055.md#inside-the-basket) | [first/slips](lemmas/first-slips.md) | 1 |
+| [#060 · Spend the unused deletion](060.md#inside-the-basket) | [first/detours](lemmas/first-detours.md) | 1 |
 | [#073 · Where did 17 come from?](073.md#inside-the-basket) | [first/one-total](lemmas/first-one-total.md) | 2 |
-| [#076 · Ten swaps](076.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | — |
-| [#078 · Twelve swaps](078.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | — |
-| [#080 · Fourteen swaps](080.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | — |
-| [#081 · After halfway](081.md#inside-the-basket) | [first/past-half](lemmas/first-past-half.md) | — |
-| [#090 · Seven questions](090.md#inside-the-basket) | [first/one-round](lemmas/first-one-round.md) | — |
-| [#135 · The price of a block](135.md#inside-the-basket) | [first/block-slips](lemmas/first-block-slips.md) | — |
+| [#076 · Ten swaps](076.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | 1 |
+| [#078 · Twelve swaps](078.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | 1 |
+| [#080 · Fourteen swaps](080.md#inside-the-basket) | [first/three-hills](lemmas/first-three-hills.md) | 1 |
+| [#081 · After halfway](081.md#inside-the-basket) | [first/past-half](lemmas/first-past-half.md) | 1 |
+| [#090 · Seven questions](090.md#inside-the-basket) | [first/one-round](lemmas/first-one-round.md) | 1 |
+| [#135 · The price of a block](135.md#inside-the-basket) | [first/block-slips](lemmas/first-block-slips.md) | 1 |
 | [#155 · The Last Meter](155.md#inside-the-basket) | [early/lift](lemmas/early-lift.md) | 1 |
 | [#158 · The Pie Fair](158.md#inside-the-basket) | [early/papers](lemmas/early-papers.md) | 1 |
 | [#159 · Who Gets the Veto?](159.md#inside-the-basket) | [early/referee](lemmas/early-referee.md) | 1 |
@@ -63,82 +65,82 @@ Try [the build that reused a previous program](249.md#inside-the-basket) or [the
 | [#003 · Claim Window](003.md#inside-the-basket) | [first/circle](lemmas/first-circle.md) | 2 |
 | [#005 · The little NAND machine](005.md#inside-the-basket) | [first/writes](lemmas/first-writes.md) | 1 |
 | [#006 · 400 radio writers](006.md#inside-the-basket) | [first/radio](lemmas/first-radio.md) | 1 |
-| [#009 · The first step out](009.md#inside-the-basket) | [first/first-exit](lemmas/first-first-exit.md) | — |
-| [#010 · One possible rival](010.md#inside-the-basket) | [first/one-rival](lemmas/first-one-rival.md) | — |
-| [#012 · Forty-four in a row](012.md#inside-the-basket) | [first/forty-four](lemmas/first-forty-four.md) | — |
-| [#013 · How many lose a pair?](013.md#inside-the-basket) | [first/last-fragment](lemmas/first-last-fragment.md) | — |
-| [#014 · Five in a row, never six](014.md#inside-the-basket) | [first/first-repeat](lemmas/first-first-repeat.md) | — |
-| [#015 · One more leading bit](015.md#inside-the-basket) | [first/folding](lemmas/first-folding.md) | — |
+| [#009 · The first step out](009.md#inside-the-basket) | [first/first-exit](lemmas/first-first-exit.md) | 1 |
+| [#010 · One possible rival](010.md#inside-the-basket) | [first/one-rival](lemmas/first-one-rival.md) | 1 |
+| [#012 · Forty-four in a row](012.md#inside-the-basket) | [first/forty-four](lemmas/first-forty-four.md) | 1 |
+| [#013 · How many lose a pair?](013.md#inside-the-basket) | [first/last-fragment](lemmas/first-last-fragment.md) | 1 |
+| [#014 · Five in a row, never six](014.md#inside-the-basket) | [first/first-repeat](lemmas/first-first-repeat.md) | 1 |
+| [#015 · One more leading bit](015.md#inside-the-basket) | [first/folding](lemmas/first-folding.md) | 1 |
 | [#017 · The seventeenth chair](017.md#inside-the-basket) | [first/chairs](lemmas/first-chairs.md) | 1 |
-| [#018 · The shape of a No](018.md#inside-the-basket) | [first/crews](lemmas/first-crews.md) | — |
+| [#018 · The shape of a No](018.md#inside-the-basket) | [first/crews](lemmas/first-crews.md) | 1 |
 | [#020 · The Price of Honesty](020.md#inside-the-basket) | [first/paid-loop](lemmas/first-paid-loop.md) | 2 |
 | [#021 · The Cost of Remembering](021.md#inside-the-basket) | [first/first-offer](lemmas/first-first-offer.md) | 4 |
-| [#022 · What did we count twice?](022.md#inside-the-basket) | [first/crews](lemmas/first-crews.md) | — |
+| [#022 · What did we count twice?](022.md#inside-the-basket) | [first/crews](lemmas/first-crews.md) | 1 |
 | [#023 · Who Goes First?](023.md#inside-the-basket) | [first/one-blank](lemmas/first-one-blank.md) | 3 |
 | [#025 · Chain or Cut](025.md#inside-the-basket) | [first/routes](lemmas/first-routes.md) | 4 |
-| [#028 · The Lawmarker](028.md#inside-the-basket) | [first/writers](lemmas/first-writers.md) | — |
+| [#028 · The Lawmarker](028.md#inside-the-basket) | [first/writers](lemmas/first-writers.md) | 1 |
 | [#029 · The Truthful Cherry-Picker](029.md#inside-the-basket) | [first/closing](lemmas/first-closing.md) | 2 |
 | [#030 · The Returning Witness](030.md#inside-the-basket) | [first/witness](lemmas/first-witness.md) | 2 |
-| [#034 · The ring inside the collision](034.md#inside-the-basket) | [first/contact](lemmas/first-contact.md) | — |
-| [#036 · Five shapes, twelve chairs](036.md#inside-the-basket) | [first/golden](lemmas/first-golden.md) | — |
-| [#039 · One Bit, Two Mirrors](039.md#inside-the-basket) | [first/mirrors](lemmas/first-mirrors.md) | — |
-| [#041 · The nineteenth gap](041.md#inside-the-basket) | [first/bracelet](lemmas/first-bracelet.md) | — |
-| [#042 · Where did Five go?](042.md#inside-the-basket) | [first/five](lemmas/first-five.md) | — |
-| [#043 · Two Beats Early](043.md#inside-the-basket) | [first/pulses](lemmas/first-pulses.md) | — |
-| [#046 · Nineteen in one file](046.md#inside-the-basket) | [first/pace](lemmas/first-pace.md) | — |
-| [#052 · The quiet vote](052.md#inside-the-basket) | [first/release](lemmas/first-release.md) | — |
-| [#054 · One bit of warning](054.md#inside-the-basket) | [first/one-preview](lemmas/first-one-preview.md) | — |
-| [#056 · Four, again.](056.md#inside-the-basket) | [first/restart](lemmas/first-restart.md) | — |
+| [#034 · The ring inside the collision](034.md#inside-the-basket) | [first/contact](lemmas/first-contact.md) | 1 |
+| [#036 · Five shapes, twelve chairs](036.md#inside-the-basket) | [first/golden](lemmas/first-golden.md) · [thirty](lemmas/thirty.md) | 1 |
+| [#039 · One Bit, Two Mirrors](039.md#inside-the-basket) | [first/mirrors](lemmas/first-mirrors.md) | 1 |
+| [#041 · The nineteenth gap](041.md#inside-the-basket) | [first/bracelet](lemmas/first-bracelet.md) | 1 |
+| [#042 · Where did Five go?](042.md#inside-the-basket) | [first/five](lemmas/first-five.md) | 1 |
+| [#043 · Two Beats Early](043.md#inside-the-basket) | [first/pulses](lemmas/first-pulses.md) | 1 |
+| [#046 · Nineteen in one file](046.md#inside-the-basket) | [first/pace](lemmas/first-pace.md) | 1 |
+| [#052 · The quiet vote](052.md#inside-the-basket) | [first/release](lemmas/first-release.md) | 1 |
+| [#054 · One bit of warning](054.md#inside-the-basket) | [first/one-preview](lemmas/first-one-preview.md) | 1 |
+| [#056 · Four, again.](056.md#inside-the-basket) | [first/restart](lemmas/first-restart.md) | 1 |
 | [#057 · The hidden prime](057.md#inside-the-basket) | [first/meter](lemmas/first-meter.md) | 2 |
-| [#058 · Prime ribbons](058.md#inside-the-basket) | [first/golden](lemmas/first-golden.md) | — |
-| [#059 · What does the order cost?](059.md#inside-the-basket) | [first/reverse-order](lemmas/first-reverse-order.md) | — |
+| [#058 · Prime ribbons](058.md#inside-the-basket) | [first/golden](lemmas/first-golden.md) | 1 |
+| [#059 · What does the order cost?](059.md#inside-the-basket) | [first/reverse-order](lemmas/first-reverse-order.md) | 1 |
 | [#061 · Every sufficient bit](061.md#inside-the-basket) | [first/shared-decoder](lemmas/first-shared-decoder.md) | 2 |
-| [#062 · The seventeenth cut](062.md#inside-the-basket) | [first/seventeenth-cut](lemmas/first-seventeenth-cut.md) | — |
+| [#062 · The seventeenth cut](062.md#inside-the-basket) | [first/seventeenth-cut](lemmas/first-seventeenth-cut.md) | 1 |
 | [#064 · The twelfth question](064.md#inside-the-basket) | [first/seventeenth-cut](lemmas/first-seventeenth-cut.md) | 6 |
-| [#065 · The Other Bit](065.md#inside-the-basket) | [first/cut-bit](lemmas/first-cut-bit.md) | — |
-| [#067 · What the last digit kept](067.md#inside-the-basket) | [first/missing-digit](lemmas/first-missing-digit.md) | — |
-| [#069 · Six addresses, one swap](069.md#inside-the-basket) | [first/one-swap](lemmas/first-one-swap.md) | — |
-| [#072 · Same handle, different primes](072.md#inside-the-basket) | [first/one-swap](lemmas/first-one-swap.md) | — |
-| [#074 · What gives away Seventeen?](074.md#inside-the-basket) | [first/two-dials](lemmas/first-two-dials.md) | — |
-| [#077 · Eleven swaps](077.md#inside-the-basket) | [first/seven-lamps](lemmas/first-seven-lamps.md) | — |
-| [#079 · Thirteen swaps](079.md#inside-the-basket) | [first/seven-lamps](lemmas/first-seven-lamps.md) | — |
-| [#082 · Four times the LCM](082.md#inside-the-basket) | [first/odd-lcm](lemmas/first-odd-lcm.md) | — |
-| [#083 · Whole branches](083.md#inside-the-basket) | [first/whole-branches](lemmas/first-whole-branches.md) | — |
-| [#084 · The narrow search](084.md#inside-the-basket) | [first/narrow-search](lemmas/first-narrow-search.md) | — |
-| [#086 · The last bell](086.md#inside-the-basket) | [first/until-quiet](lemmas/first-until-quiet.md) | — |
-| [#087 · When does a shift disappear?](087.md#inside-the-basket) | [first/last-reading](lemmas/first-last-reading.md) | — |
-| [#091 · How small is no?](091.md#inside-the-basket) | [first/last-digit](lemmas/first-last-digit.md) | — |
-| [#092 · Four bits to remember](092.md#inside-the-basket) | [first/visible-bits](lemmas/first-visible-bits.md) | — |
-| [#093 · Two readings and a missing bit](093.md#inside-the-basket) | [first/next-flip](lemmas/first-next-flip.md) | — |
-| [#094 · Six endings, 167 futures](094.md#inside-the-basket) | [first/six-endings](lemmas/first-six-endings.md) | — |
-| [#095 · One more bit](095.md#inside-the-basket) | [first/public-digit](lemmas/first-public-digit.md) | — |
-| [#098 · Three clocks](098.md#inside-the-basket) | [first/three-clocks](lemmas/first-three-clocks.md) | — |
-| [#099 · The other count](099.md#inside-the-basket) | [first/count-rivals](lemmas/first-count-rivals.md) | — |
-| [#100 · Move one bit](100.md#inside-the-basket) | [first/one-bit](lemmas/first-one-bit.md) | — |
-| [#102 · Sixty-four ones](102.md#inside-the-basket) | [first/last-run](lemmas/first-last-run.md) | — |
-| [#103 · The thirty-third digit](103.md#inside-the-basket) | [first/four-streams](lemmas/first-four-streams.md) | — |
-| [#106 · Seventeen slots](106.md#inside-the-basket) | [first/last-word](lemmas/first-last-word.md) | — |
-| [#107 · The missing pair](107.md#inside-the-basket) | [first/forty-five](lemmas/first-forty-five.md) | — |
-| [#110 · 44 for the wrong reason](110.md#inside-the-basket) | [first/false-totals](lemmas/first-false-totals.md) | — |
-| [#112 · Back to 138](112.md#inside-the-basket) | [first/at-138](lemmas/first-at-138.md) | — |
-| [#113 · Four endings left](113.md#inside-the-basket) | [first/four-endings](lemmas/first-four-endings.md) | — |
-| [#114 · Where the mirror breaks](114.md#inside-the-basket) | [first/one-depth](lemmas/first-one-depth.md) | — |
-| [#115 · Find the other stripe](115.md#inside-the-basket) | [first/folding](lemmas/first-folding.md) | — |
-| [#116 · Nine surprises](116.md#inside-the-basket) | [first/four-readings](lemmas/first-four-readings.md) | — |
-| [#120 · Four missing places](120.md#inside-the-basket) | [first/quadrillion](lemmas/first-quadrillion.md) | — |
-| [#123 · Before One · Fixed lamps](123.md#inside-the-basket) | [first/last-lamp](lemmas/first-last-lamp.md) | — |
-| [#124 · Two readings of 968](124.md#inside-the-basket) | [first/two-968s](lemmas/first-two-968s.md) | — |
-| [#125 · The third answer](125.md#inside-the-basket) | [first/third-signal](lemmas/first-third-signal.md) | — |
-| [#126 · Two full neighbours](126.md#inside-the-basket) | [first/two-ends](lemmas/first-two-ends.md) | — |
-| [#127 · Beyond the first interval](127.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | — |
-| [#128 · Beyond every fixed multiple](128.md#inside-the-basket) | [first/longer-view](lemmas/first-longer-view.md) | — |
-| [#131 · One zero costs two](131.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | — |
-| [#134 · One bit removes the last integer](134.md#inside-the-basket) | [first/tenth-digit](lemmas/first-tenth-digit.md) | — |
-| [#136 · Which digit could you skip?](136.md#inside-the-basket) | [first/two-screens](lemmas/first-two-screens.md) | — |
-| [#137 · One place left for a prime](137.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | — |
-| [#138 · A 1 in every window](138.md#inside-the-basket) | [first/two-screens](lemmas/first-two-screens.md) | — |
-| [#139 · The same four bits](139.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | — |
-| [#146 · Two stripes counted exactly](146.md#inside-the-basket) | [first/small-census](lemmas/first-small-census.md) | — |
+| [#065 · The Other Bit](065.md#inside-the-basket) | [first/cut-bit](lemmas/first-cut-bit.md) | 1 |
+| [#067 · What the last digit kept](067.md#inside-the-basket) | [first/missing-digit](lemmas/first-missing-digit.md) | 1 |
+| [#069 · Six addresses, one swap](069.md#inside-the-basket) | [first/one-swap](lemmas/first-one-swap.md) | 1 |
+| [#072 · Same handle, different primes](072.md#inside-the-basket) | [first/one-swap](lemmas/first-one-swap.md) | 1 |
+| [#074 · What gives away Seventeen?](074.md#inside-the-basket) | [first/two-dials](lemmas/first-two-dials.md) | 1 |
+| [#077 · Eleven swaps](077.md#inside-the-basket) | [first/seven-lamps](lemmas/first-seven-lamps.md) | 1 |
+| [#079 · Thirteen swaps](079.md#inside-the-basket) | [first/seven-lamps](lemmas/first-seven-lamps.md) | 1 |
+| [#082 · Four times the LCM](082.md#inside-the-basket) | [first/odd-lcm](lemmas/first-odd-lcm.md) | 1 |
+| [#083 · Whole branches](083.md#inside-the-basket) | [first/whole-branches](lemmas/first-whole-branches.md) | 1 |
+| [#084 · The narrow search](084.md#inside-the-basket) | [first/narrow-search](lemmas/first-narrow-search.md) | 1 |
+| [#086 · The last bell](086.md#inside-the-basket) | [first/until-quiet](lemmas/first-until-quiet.md) | 1 |
+| [#087 · When does a shift disappear?](087.md#inside-the-basket) | [first/last-reading](lemmas/first-last-reading.md) | 1 |
+| [#091 · How small is no?](091.md#inside-the-basket) | [first/last-digit](lemmas/first-last-digit.md) | 1 |
+| [#092 · Four bits to remember](092.md#inside-the-basket) | [first/visible-bits](lemmas/first-visible-bits.md) | 1 |
+| [#093 · Two readings and a missing bit](093.md#inside-the-basket) | [first/next-flip](lemmas/first-next-flip.md) | 1 |
+| [#094 · Six endings, 167 futures](094.md#inside-the-basket) | [first/six-endings](lemmas/first-six-endings.md) | 1 |
+| [#095 · One more bit](095.md#inside-the-basket) | [first/public-digit](lemmas/first-public-digit.md) | 1 |
+| [#098 · Three clocks](098.md#inside-the-basket) | [first/three-clocks](lemmas/first-three-clocks.md) | 1 |
+| [#099 · The other count](099.md#inside-the-basket) | [first/count-rivals](lemmas/first-count-rivals.md) | 1 |
+| [#100 · Move one bit](100.md#inside-the-basket) | [first/one-bit](lemmas/first-one-bit.md) | 1 |
+| [#102 · Sixty-four ones](102.md#inside-the-basket) | [first/last-run](lemmas/first-last-run.md) | 1 |
+| [#103 · The thirty-third digit](103.md#inside-the-basket) | [first/four-streams](lemmas/first-four-streams.md) | 1 |
+| [#106 · Seventeen slots](106.md#inside-the-basket) | [first/last-word](lemmas/first-last-word.md) | 1 |
+| [#107 · The missing pair](107.md#inside-the-basket) | [first/forty-five](lemmas/first-forty-five.md) | 1 |
+| [#110 · 44 for the wrong reason](110.md#inside-the-basket) | [first/false-totals](lemmas/first-false-totals.md) | 1 |
+| [#112 · Back to 138](112.md#inside-the-basket) | [first/at-138](lemmas/first-at-138.md) | 1 |
+| [#113 · Four endings left](113.md#inside-the-basket) | [first/four-endings](lemmas/first-four-endings.md) | 1 |
+| [#114 · Where the mirror breaks](114.md#inside-the-basket) | [first/one-depth](lemmas/first-one-depth.md) | 1 |
+| [#115 · Find the other stripe](115.md#inside-the-basket) | [first/folding](lemmas/first-folding.md) | 1 |
+| [#116 · Nine surprises](116.md#inside-the-basket) | [first/four-readings](lemmas/first-four-readings.md) | 1 |
+| [#120 · Four missing places](120.md#inside-the-basket) | [first/quadrillion](lemmas/first-quadrillion.md) | 1 |
+| [#123 · Before One · Fixed lamps](123.md#inside-the-basket) | [first/last-lamp](lemmas/first-last-lamp.md) | 1 |
+| [#124 · Two readings of 968](124.md#inside-the-basket) | [first/two-968s](lemmas/first-two-968s.md) | 1 |
+| [#125 · The third answer](125.md#inside-the-basket) | [first/third-signal](lemmas/first-third-signal.md) | 1 |
+| [#126 · Two full neighbours](126.md#inside-the-basket) | [first/two-ends](lemmas/first-two-ends.md) | 1 |
+| [#127 · Beyond the first interval](127.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | 1 |
+| [#128 · Beyond every fixed multiple](128.md#inside-the-basket) | [first/longer-view](lemmas/first-longer-view.md) | 1 |
+| [#131 · One zero costs two](131.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | 1 |
+| [#134 · One bit removes the last integer](134.md#inside-the-basket) | [first/tenth-digit](lemmas/first-tenth-digit.md) | 1 |
+| [#136 · Which digit could you skip?](136.md#inside-the-basket) | [first/two-screens](lemmas/first-two-screens.md) | 1 |
+| [#137 · One place left for a prime](137.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | 1 |
+| [#138 · A 1 in every window](138.md#inside-the-basket) | [first/two-screens](lemmas/first-two-screens.md) | 1 |
+| [#139 · The same four bits](139.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | 1 |
+| [#146 · Two stripes counted exactly](146.md#inside-the-basket) | [first/small-census](lemmas/first-small-census.md) | 1 |
 | [#150 · What the first 83 bits missed](150.md#inside-the-basket) | [first/offset-seventeen](lemmas/first-offset-seventeen.md) | 4 |
 | [#151 · Free to Open](151.md#inside-the-basket) | [first/routes](lemmas/first-routes.md) | 2 |
 | [#152 · The Pitch and the Weld](152.md#inside-the-basket) | [early/corners](lemmas/early-corners.md) | 1 |
@@ -215,52 +217,52 @@ Try [the build that reused a previous program](249.md#inside-the-basket) or [the
 
 | Question | Proof kits | Numerical comparisons |
 | --- | --- | --- |
-| [#011 · Which shifts copy a whole pattern?](011.md#inside-the-basket) | [first/whole-sums](lemmas/first-whole-sums.md) | — |
-| [#026 · One Stamp for Every Book](026.md#inside-the-basket) | [first/five-marks](lemmas/first-five-marks.md) | — |
-| [#032 · What Survives Renaming?](032.md#inside-the-basket) | [first/one-orientation](lemmas/first-one-orientation.md) | — |
-| [#035 · What moved?](035.md#inside-the-basket) | [first/shrinking](lemmas/first-shrinking.md) | — |
-| [#037 · How many arrows does a solid need?](037.md#inside-the-basket) | [first/missing-arrow](lemmas/first-missing-arrow.md) | — |
-| [#038 · What did the last question mean?](038.md#inside-the-basket) | [first/last-question](lemmas/first-last-question.md) | — |
-| [#040 · One beat too late](040.md#inside-the-basket) | [first/last-date](lemmas/first-last-date.md) | — |
-| [#045 · When a finish becomes a stop](045.md#inside-the-basket) | [first/one-quiet](lemmas/first-one-quiet.md) | — |
-| [#048 · One more beat](048.md#inside-the-basket) | [first/release](lemmas/first-release.md) | — |
-| [#049 · Where the clocks forget](049.md#inside-the-basket) | [first/two-futures](lemmas/first-two-futures.md) | — |
-| [#050 · Did the pace change?](050.md#inside-the-basket) | [first/pace-rule](lemmas/first-pace-rule.md) | — |
-| [#051 · The cost of a follow-up](051.md#inside-the-basket) | [first/follow-up](lemmas/first-follow-up.md) | — |
-| [#063 · One question in 108](063.md#inside-the-basket) | [first/weighted-cuts](lemmas/first-weighted-cuts.md) | — |
-| [#066 · One more power](066.md#inside-the-basket) | [first/prime-depth](lemmas/first-prime-depth.md) | — |
-| [#068 · A permanent reader with 409 addresses](068.md#inside-the-basket) | [first/thin-track](lemmas/first-thin-track.md) | — |
-| [#070 · When the price stays the same](070.md#inside-the-basket) | [first/flat-price](lemmas/first-flat-price.md) | — |
-| [#071 · The first prime that has to go](071.md#inside-the-basket) | [first/first-break](lemmas/first-first-break.md) | — |
-| [#075 · The last sign](075.md#inside-the-basket) | [first/early-sign](lemmas/first-early-sign.md) | — |
-| [#085 · Eighteen ladders](085.md#inside-the-basket) | [first/short-ladders](lemmas/first-short-ladders.md) | — |
-| [#088 · Seven meters](088.md#inside-the-basket) | [first/two-dials-up](lemmas/first-two-dials-up.md) | — |
-| [#089 · One digit further](089.md#inside-the-basket) | [first/last-digit](lemmas/first-last-digit.md) | — |
-| [#096 · The two futures of 378](096.md#inside-the-basket) | [first/two-streams](lemmas/first-two-streams.md) | — |
-| [#097 · One bit, four ways](097.md#inside-the-basket) | [first/where-to-cut](lemmas/first-where-to-cut.md) | — |
-| [#101 · One per root](101.md#inside-the-basket) | [first/missing-seats](lemmas/first-missing-seats.md) | — |
-| [#104 · Hidden zeros](104.md#inside-the-basket) | [first/hidden-zeros](lemmas/first-hidden-zeros.md) | — |
-| [#105 · One digit later](105.md#inside-the-basket) | [first/seven-positions](lemmas/first-seven-positions.md) | — |
-| [#108 · The long pause](108.md#inside-the-basket) | [first/last-word](lemmas/first-last-word.md) | — |
-| [#109 · From roots to hits](109.md#inside-the-basket) | [first/missing-seats](lemmas/first-missing-seats.md) | — |
+| [#011 · Which shifts copy a whole pattern?](011.md#inside-the-basket) | [first/whole-sums](lemmas/first-whole-sums.md) | 1 |
+| [#026 · One Stamp for Every Book](026.md#inside-the-basket) | [first/five-marks](lemmas/first-five-marks.md) | 1 |
+| [#032 · What Survives Renaming?](032.md#inside-the-basket) | [first/one-orientation](lemmas/first-one-orientation.md) | 1 |
+| [#035 · What moved?](035.md#inside-the-basket) | [first/shrinking](lemmas/first-shrinking.md) | 1 |
+| [#037 · How many arrows does a solid need?](037.md#inside-the-basket) | [first/missing-arrow](lemmas/first-missing-arrow.md) | 1 |
+| [#038 · What did the last question mean?](038.md#inside-the-basket) | [first/last-question](lemmas/first-last-question.md) | 1 |
+| [#040 · One beat too late](040.md#inside-the-basket) | [first/last-date](lemmas/first-last-date.md) | 1 |
+| [#045 · When a finish becomes a stop](045.md#inside-the-basket) | [first/one-quiet](lemmas/first-one-quiet.md) | 1 |
+| [#048 · One more beat](048.md#inside-the-basket) | [first/release](lemmas/first-release.md) | 1 |
+| [#049 · Where the clocks forget](049.md#inside-the-basket) | [first/two-futures](lemmas/first-two-futures.md) | 1 |
+| [#050 · Did the pace change?](050.md#inside-the-basket) | [first/pace-rule](lemmas/first-pace-rule.md) | 1 |
+| [#051 · The cost of a follow-up](051.md#inside-the-basket) | [first/follow-up](lemmas/first-follow-up.md) | 1 |
+| [#063 · One question in 108](063.md#inside-the-basket) | [first/weighted-cuts](lemmas/first-weighted-cuts.md) | 1 |
+| [#066 · One more power](066.md#inside-the-basket) | [first/prime-depth](lemmas/first-prime-depth.md) | 1 |
+| [#068 · A permanent reader with 409 addresses](068.md#inside-the-basket) | [first/thin-track](lemmas/first-thin-track.md) | 1 |
+| [#070 · When the price stays the same](070.md#inside-the-basket) | [first/flat-price](lemmas/first-flat-price.md) | 1 |
+| [#071 · The first prime that has to go](071.md#inside-the-basket) | [first/first-break](lemmas/first-first-break.md) | 1 |
+| [#075 · The last sign](075.md#inside-the-basket) | [first/early-sign](lemmas/first-early-sign.md) | 1 |
+| [#085 · Eighteen ladders](085.md#inside-the-basket) | [first/short-ladders](lemmas/first-short-ladders.md) | 1 |
+| [#088 · Seven meters](088.md#inside-the-basket) | [first/two-dials-up](lemmas/first-two-dials-up.md) | 1 |
+| [#089 · One digit further](089.md#inside-the-basket) | [first/last-digit](lemmas/first-last-digit.md) | 1 |
+| [#096 · The two futures of 378](096.md#inside-the-basket) | [first/two-streams](lemmas/first-two-streams.md) | 1 |
+| [#097 · One bit, four ways](097.md#inside-the-basket) | [first/where-to-cut](lemmas/first-where-to-cut.md) | 1 |
+| [#101 · One per root](101.md#inside-the-basket) | [first/missing-seats](lemmas/first-missing-seats.md) | 1 |
+| [#104 · Hidden zeros](104.md#inside-the-basket) | [first/hidden-zeros](lemmas/first-hidden-zeros.md) | 1 |
+| [#105 · One digit later](105.md#inside-the-basket) | [first/seven-positions](lemmas/first-seven-positions.md) | 1 |
+| [#108 · The long pause](108.md#inside-the-basket) | [first/last-word](lemmas/first-last-word.md) | 1 |
+| [#109 · From roots to hits](109.md#inside-the-basket) | [first/missing-seats](lemmas/first-missing-seats.md) | 1 |
 | [#111 · The missing 42](111.md#inside-the-basket) | [first/missing-42](lemmas/first-missing-42.md) | 1 |
-| [#117 · Compare two trees](117.md#inside-the-basket) | [first/one-fork](lemmas/first-one-fork.md) | — |
-| [#118 · The two stripes](118.md#inside-the-basket) | [first/past-fractions](lemmas/first-past-fractions.md) | — |
-| [#119 · Every root is simple](119.md#inside-the-basket) | [first/six-directions](lemmas/first-six-directions.md) | — |
-| [#122 · When a missing pair moves](122.md#inside-the-basket) | [first/one-more-ticket](lemmas/first-one-more-ticket.md) | — |
-| [#129 · Thirteen offsets](129.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | — |
-| [#130 · Beyond every fixed multiple of k²](130.md#inside-the-basket) | [first/longer-view](lemmas/first-longer-view.md) | — |
-| [#132 · The twentieth bit](132.md#inside-the-basket) | [first/seven-gap](lemmas/first-seven-gap.md) | — |
-| [#133 · A power beyond the square](133.md#inside-the-basket) | [first/step-seventeen](lemmas/first-step-seventeen.md) | — |
-| [#140 · How far does the promise reach?](140.md#inside-the-basket) | [first/one-cut](lemmas/first-one-cut.md) | — |
-| [#141 · The second question](141.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | — |
-| [#142 · Two passes, one guarantee](142.md#inside-the-basket) | [first/other-sign](lemmas/first-other-sign.md) | — |
-| [#143 · The old eighteen](143.md#inside-the-basket) | [first/old-eighteen](lemmas/first-old-eighteen.md) | — |
-| [#144 · 64 bits for twelve million widths](144.md#inside-the-basket) | [first/other-sign](lemmas/first-other-sign.md) | — |
-| [#145 · One takes six](145.md#inside-the-basket) | [first/old-eighteen](lemmas/first-old-eighteen.md) | — |
-| [#147 · The seventeenth test](147.md#inside-the-basket) | [first/last-prime](lemmas/first-last-prime.md) | — |
-| [#148 · Two transfers, one start](148.md#inside-the-basket) | [first/every-interval](lemmas/first-every-interval.md) | — |
-| [#149 · Three paths to no](149.md#inside-the-basket) | [first/last-prime](lemmas/first-last-prime.md) | — |
+| [#117 · Compare two trees](117.md#inside-the-basket) | [first/one-fork](lemmas/first-one-fork.md) | 1 |
+| [#118 · The two stripes](118.md#inside-the-basket) | [first/past-fractions](lemmas/first-past-fractions.md) | 1 |
+| [#119 · Every root is simple](119.md#inside-the-basket) | [first/six-directions](lemmas/first-six-directions.md) | 1 |
+| [#122 · When a missing pair moves](122.md#inside-the-basket) | [first/one-more-ticket](lemmas/first-one-more-ticket.md) | 1 |
+| [#129 · Thirteen offsets](129.md#inside-the-basket) | [first/missing-blocks](lemmas/first-missing-blocks.md) | 1 |
+| [#130 · Beyond every fixed multiple of k²](130.md#inside-the-basket) | [first/longer-view](lemmas/first-longer-view.md) | 1 |
+| [#132 · The twentieth bit](132.md#inside-the-basket) | [first/seven-gap](lemmas/first-seven-gap.md) | 1 |
+| [#133 · A power beyond the square](133.md#inside-the-basket) | [first/step-seventeen](lemmas/first-step-seventeen.md) | 1 |
+| [#140 · How far does the promise reach?](140.md#inside-the-basket) | [first/one-cut](lemmas/first-one-cut.md) | 1 |
+| [#141 · The second question](141.md#inside-the-basket) | [first/three-multipliers](lemmas/first-three-multipliers.md) | 1 |
+| [#142 · Two passes, one guarantee](142.md#inside-the-basket) | [first/other-sign](lemmas/first-other-sign.md) | 1 |
+| [#143 · The old eighteen](143.md#inside-the-basket) | [first/old-eighteen](lemmas/first-old-eighteen.md) | 1 |
+| [#144 · 64 bits for twelve million widths](144.md#inside-the-basket) | [first/other-sign](lemmas/first-other-sign.md) | 1 |
+| [#145 · One takes six](145.md#inside-the-basket) | [first/old-eighteen](lemmas/first-old-eighteen.md) | 1 |
+| [#147 · The seventeenth test](147.md#inside-the-basket) | [first/last-prime](lemmas/first-last-prime.md) | 1 |
+| [#148 · Two transfers, one start](148.md#inside-the-basket) | [first/every-interval](lemmas/first-every-interval.md) | 1 |
+| [#149 · Three paths to no](149.md#inside-the-basket) | [first/last-prime](lemmas/first-last-prime.md) | 1 |
 | [#169 · The third photograph](169.md#inside-the-basket) | [early/photos](lemmas/early-photos.md) | 1 |
 | [#181 · The third explanation](181.md#inside-the-basket) | [B12](lemmas/B12.md) | 1 |
 | [#186 · The cost of changing hands](186.md#inside-the-basket) | [B17](lemmas/B17.md) | 1 |
@@ -307,4 +309,4 @@ Try [the build that reused a previous program](249.md#inside-the-basket) or [the
 
 | Question | Proof kits | Numerical comparisons |
 | --- | --- | --- |
-| [#121 · Who needs thirteen?](121.md#inside-the-basket) | [first/who-pays](lemmas/first-who-pays.md) | — |
+| [#121 · Who needs thirteen?](121.md#inside-the-basket) | [first/who-pays](lemmas/first-who-pays.md) | 1 |

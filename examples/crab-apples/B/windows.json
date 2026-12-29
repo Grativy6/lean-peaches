@@ -1,0 +1,163 @@
+{
+  "126": {
+    "cases": 934,
+    "question": "How many more multiplier digits does the tighter width calculation earn?",
+    "scope": "Every width m from 91 through 1,024. A permitted exponent e covers multipliers through 2ᵉ for both neighboring allowances.",
+    "python": "Optimize the strict inequalities over every auxiliary width g allowed by 6g < m, including the triangular bound.",
+    "rust": "Compare the two closed alternatives at the binary length transition and take the larger feasible exponent.",
+    "shared": "Read the old exponent, best exponent and gain. The arithmetic conditions and how they imply fullness are shared.",
+    "limits": "Checks the width optimization, not a direct count of roots or a universal maximum over other methods.",
+    "control": "At 128 the gain over the older formula is four. The actual step up from width 127 is only one.",
+    "inputs": [],
+    "link": {
+      "title": "Two full neighbours",
+      "original": "Can appending zeros protect two neighboring numbers at once?",
+      "proof": "Stripes.Stride.both_full",
+      "laws": "WidthLaw GainLaw TurnLaw",
+      "pins": {
+        "peachedex/guide/126.md": "2c8192cbfdaf9bb94c05a191e0b669d8c42cfa3c8f065e7037c3ee0d38351343",
+        "examples/pairs/first/room-b/two-ends/common/DoubleEnd.terms": "31cc075779f62a102c784008c2de74a0ab50b715b8a6afb544b93289a789839f",
+        "examples/pairs/first/room-b/two-ends/lean/DoubleEnd.lean": "103ed999c4a0d6d7b14b1d52b5d000af2a3b38ccfa76c17ea330d25cc15ed32a",
+        "examples/pairs/first/room-b/two-ends/rocq/DoubleEnd.v": "6976f5452da53deebfec95eaeaa9f76b5c72139ddd3ab943526c37ab9bcc7a81"
+      }
+    }
+  },
+  "127": {
+    "cases": 930,
+    "question": "What changes one step beyond the guaranteed first interval?",
+    "scope": "Ten probes per width from 28 to 120. Put p = floor log₂ m, B = 2^(m−p). Probe B, both sides of the margin, and 2B.",
+    "python": "Split t into block and offset. Check positivity, strict size, left half and parity.",
+    "rust": "Use that only the second block can contribute and compare t − B directly with the sharper margin.",
+    "shared": "Read p, first-interval flag, small-size flag and odd-window pass. The last can coexist with a size exclusion.",
+    "limits": "The source gives necessary loss conditions under the arithmetic handoff. A window pass alone leaves both root counts open.",
+    "control": "At B + 2 the short offset fails the odd condition even though B + 1 passes. Testing only the margin would admit both.",
+    "inputs": [],
+    "link": {
+      "title": "Beyond the first interval",
+      "original": "How far past the guaranteed interval can you go?",
+      "proof": "Stripes.Expansion.twins",
+      "laws": "TwinsLaw SmallLaw FirstWidthsLaw FloorLaw",
+      "pins": {
+        "peachedex/guide/127.md": "25500a244af750824424519d99422278390eccec680057df2732a8da472d235c",
+        "examples/pairs/first/missing-blocks/common/MissingBlocks.terms": "b6fd38ca3eef51f8702908d60181c148fc351badf981be095c19c095eb16cf16",
+        "examples/pairs/first/missing-blocks/lean/MissingBlocks.lean": "2ea8b8bbc27fa70a8ca2d754cad3a0a9ebc1883fd4a760ca734e6972b92d6aea",
+        "examples/pairs/first/missing-blocks/rocq/MissingBlocks.v": "371aa3b9de8dca3c529e7bf61ba5ee5bd808c6002be4f061ff849d40b8705a72"
+      }
+    }
+  },
+  "131": {
+    "cases": 270,
+    "question": "How much room do two distinct offsets need after a trailing zero?",
+    "scope": "Twelve widths from 28 through 65,536. Every q from 2 to floor log₂ m and zero, one or two trailing zeros.",
+    "python": "Build the proposed multiplier as the sum of two strides and a tail. Check both actual remainders, divisibilities, size bounds and inequality.",
+    "rust": "Enumerate split pairs from the spacing inequalities without constructing a multiplier.",
+    "shared": "Input is m, q and zero count r. Output is the number of feasible pairs followed by their ordered split indices. Both use the same digit test.",
+    "limits": "A pair of possible offsets is a property of the screen. This does not exhibit a loss.",
+    "control": "At q = 2 and r = 1 the 4 and 15 witness disappears at width 32,767.",
+    "inputs": [],
+    "link": {
+      "title": "One zero costs two",
+      "original": "Why does one trailing zero require two elsewhere?",
+      "proof": "Stripes.SquareTest.digit_test",
+      "laws": "SpacingLaw AttainLaw EvenLaw",
+      "pins": {
+        "peachedex/guide/131.md": "d9907e308094dea74095b7f0f9383be38838f5e3ac842c9db8c61934cad9ac17",
+        "examples/pairs/first/missing-blocks/common/MissingBlocks.terms": "b6fd38ca3eef51f8702908d60181c148fc351badf981be095c19c095eb16cf16",
+        "examples/pairs/first/missing-blocks/lean/MissingBlocks.lean": "2ea8b8bbc27fa70a8ca2d754cad3a0a9ebc1883fd4a760ca734e6972b92d6aea",
+        "examples/pairs/first/missing-blocks/rocq/MissingBlocks.v": "371aa3b9de8dca3c529e7bf61ba5ee5bd808c6002be4f061ff849d40b8705a72"
+      }
+    }
+  },
+  "136": {
+    "cases": 4,
+    "question": "Which requested digit can be dropped without ever changing the verdict?",
+    "scope": "All compressed patterns at widths 28, 32, 64 and 91. Position 1 is taken as zero. A filler digit can make an all-zero reading legal.",
+    "python": "Make a bit plane for each position, intersect the passing planes and count changed pairs by shifted XOR.",
+    "rust": "Evaluate the published open conditions on individual patterns. Flip each position separately and count changes once.",
+    "shared": "Read required width H, accepted pattern count and changed pairs per digit, last digit first, then positions H down to 2.",
+    "limits": "This is the cost of reproducing this particular screen. Replacing the screen can change the cost.",
+    "control": "A zero count would permit dropping that digit. Even the isolated last digit separates thousands of pairs.",
+    "inputs": [],
+    "link": {
+      "title": "Which digit could you skip?",
+      "original": "Which one of these digits could you safely skip?",
+      "proof": "Stripes.Left.minimum_read",
+      "laws": "EveryLaw ExactLaw PriceLaw",
+      "pins": {
+        "peachedex/guide/136.md": "c8970e4c8ad608736d274edecc988f68cf0722f984907cf655c99d0a87616e5c",
+        "examples/pairs/first/room-b/two-screens/common/LitShare.terms": "a75c369085cdb906c87b528c61bb21d35af1e8e8ad304ae47ca5e1ce814de347",
+        "examples/pairs/first/room-b/two-screens/lean/LitShare.lean": "51887c09ebc6d61564c5944cd60cababf727ce50dee4577955b8109ffd74ac0e",
+        "examples/pairs/first/room-b/two-screens/rocq/LitShare.v": "3b33ded562f376a8e41a374a7c8bb8063f8b64eb6a057fd5fd66a76c88ae0b0d"
+      }
+    }
+  },
+  "138": {
+    "cases": 116,
+    "question": "What happens to coverage when a second or third window is required?",
+    "scope": "Every m from 28 through 140 and the three widths around 2¹¹². Collapse digits outside the requested windows.",
+    "python": "Enumerate each window’s individual words and multiply their independent counts using fixed window endpoints.",
+    "rust": "Use the recursive window lengths. Each new band excludes the single all-zero word.",
+    "shared": "Read window count, successful patterns, total patterns and 65,536 times successes minus 64,897 times total. Positions are disjoint.",
+    "limits": "The product counts the lit-window certificate. A dark window does not prove a missing root.",
+    "control": "Ignoring the change at 128 gives 130,048 instead of 129,921 on the 17-digit grid.",
+    "inputs": [],
+    "link": {
+      "title": "A 1 in every window",
+      "original": "Can a single one rule out several possible losses?",
+      "proof": "Stripes.Group3.share",
+      "laws": "ProductLaw ShareLaw MarginLaw",
+      "pins": {
+        "peachedex/guide/138.md": "bfd0095308902d18b2ec9257fa82113e7cc2dd609e3acfcbb80741826d32094d",
+        "examples/pairs/first/room-b/two-screens/common/LitShare.terms": "a75c369085cdb906c87b528c61bb21d35af1e8e8ad304ae47ca5e1ce814de347",
+        "examples/pairs/first/room-b/two-screens/lean/LitShare.lean": "51887c09ebc6d61564c5944cd60cababf727ce50dee4577955b8109ffd74ac0e",
+        "examples/pairs/first/room-b/two-screens/rocq/LitShare.v": "3b33ded562f376a8e41a374a7c8bb8063f8b64eb6a057fd5fd66a76c88ae0b0d"
+      }
+    }
+  },
+  "140": {
+    "cases": 90,
+    "question": "Can repeated confirmations at separate orders replace one common witness?",
+    "scope": "Degrees 1–12 and a full rotation of omitted orders j = 0 to n. Use half the product of X − 2ⁱ over i other than j.",
+    "python": "Expand each polynomial rationally. Evaluate at every 2ⁱ and measure the deficit at the omitted point.",
+    "rust": "Use the factors directly and sum the known orders of differences of distinct powers of two.",
+    "shared": "Read zero mask, twice the leading coefficient, twice the omitted value modulo 1,000,003 and its shortfall in binary places.",
+    "limits": "This checks the interpolation obstruction in the fixed-sample argument. It supplies no onset for actual losses.",
+    "control": "Every column is seen repeatedly yet no row covers all orders. Pooling columns would falsely certify an integral leading coefficient.",
+    "inputs": [],
+    "link": {
+      "title": "How far does the promise reach?",
+      "original": "Can the same sample keep explaining losses forever?",
+      "proof": "Stripes.Fixed.fixed_sample",
+      "laws": "Together RotationLaw FailureLaw",
+      "pins": {
+        "peachedex/guide/140.md": "67d5a96d9a7e94b084e8c42d654a325bd5a067017b767a4ff5b2d587970a88ea",
+        "examples/pairs/first/room-b/one-cut/common/AllAtOnce.terms": "2718341c5b43af6cb03ebd3d04426c66ba58084c485b9a64a52a9a757c38e4cc",
+        "examples/pairs/first/room-b/one-cut/lean/AllAtOnce.lean": "3269aa2ec70be6e0cd663f7370b4783d49477c1548af4d4c3c596aff9644b269",
+        "examples/pairs/first/room-b/one-cut/rocq/AllAtOnce.v": "1f4a6bf90460577b55486297d4927e838a87d9c804f2d5e06942897efa0a8b75"
+      }
+    }
+  },
+  "144": {
+    "cases": 65,
+    "question": "Do all 64 marked digits earn their place?",
+    "scope": "Use the final 32 opposite digit pairs from SignReport. Remove one digit numbered 0–63, then keep all with code 64. Test widths 64 through 12,582,826.",
+    "python": "Find each digit’s exact visible interval by binary search and merge intervals separately by color.",
+    "rust": "Sweep every width, keep the visible markers in order and flag each color represented by only one digit.",
+    "shared": "Outputs are first widths lacking zero and one. Sentinel 12,582,827 means no gap seen. Both readers take the recorded signs as inputs.",
+    "limits": "This validates coverage conditional on the signed report and band implication. No recomputation of the eight-million-bit root or global minimum over alternative screens.",
+    "control": "Removing either member of every pair in turn must leave an explicit width without one color.",
+    "inputs": [],
+    "link": {
+      "title": "64 bits for twelve million widths",
+      "original": "Can sixty-four digits settle millions of different widths?",
+      "proof": "Stripes.Binary.through_twelve_million",
+      "laws": "LastLaw PriceLaw LongerLaw",
+      "pins": {
+        "peachedex/guide/144.md": "0235ab07b85225e76fcb5bcdcef2173f8a05a003430d57052881a822ab92d038",
+        "examples/pairs/first/room-b/other-sign/common/BothSigns.terms": "4ab39bf8aaf9067c1b0330f367bb29800ea9189e56914c1d6394774aa7ebee2d",
+        "examples/pairs/first/room-b/other-sign/lean/BothSigns.lean": "0126f6efc3fa9f613fb308f2a8cb0705ee69b3c347b8e75fc3635d976f70510d",
+        "examples/pairs/first/room-b/other-sign/rocq/BothSigns.v": "3fb2f8e9d1b95fac72af72f093a149f5e113b725d0782638eb6deba7fb6db280"
+      }
+    }
+  }
+}

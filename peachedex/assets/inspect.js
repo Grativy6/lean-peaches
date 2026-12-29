@@ -1,7 +1,7 @@
 'use strict';
 // All data is shipped with the checkout so this works under file://.
 const inventory=window.BASKETS;
-const pinnedBase='https://github.com/Grativy6/lean-peaches/blob/'+inventory.revision+'/';
+const pinnedBase=kit=>'https://github.com/Grativy6/lean-peaches/blob/'+(kit.revision||inventory.revision)+'/';
 const basketInfo=c=>inventory.routes[num(c.id)];
 const claimSets=Object.entries(inventory.kits);
 const lawRows=claimSets.flatMap(([code,kit])=>kit.rows.map(row=>({code,kit,row})));
@@ -12,7 +12,7 @@ function basketText(c){
  ...b.checks.flatMap(q=>[inventory.experiments[q.record].status,inventory.experiments[q.record].question])].join(' ');
 }
 const localFile=(file,text)=>`<a target="_blank" rel="noopener" href="../${esc(file)}">${esc(text)}</a>`;
-const pinnedLine=(file,line)=>`<a class="source" target="_blank" rel="noreferrer" href="${pinnedBase}${esc(file)}#L${line}">Line ${line} ↗</a>`;
+const pinnedLine=(kit,file,line)=>`<a class="source" target="_blank" rel="noreferrer" href="${pinnedBase(kit)}${esc(file)}#L${line}">Line ${line} ↗</a>`;
 const differs=c=>basketInfo(c).checks.some(x=>inventory.experiments[x.record].status==='Differ');
 function toBasket(i,row){
  return `${link(i)}/basket`+(row?'?law='+slug(row):'');
@@ -37,11 +37,14 @@ function basketPane(c){
    <p><b>${esc(t.finding)}</b></p><p>${esc(t.scope)}</p><div class="programs"><div>${localFile(x.python,'Python')}<p>${esc(t.python)}</p></div>
    <div>${files.map((f,n)=>localFile(f,files.length===1?'Rust':f.split('/').pop())).join(' · ')}<p>${esc(t.rust)}</p></div></div>
    <p><b>Shared inputs</b> · ${esc(t.shared)}</p><div class="boundary">${esc(t.limits)}</div>
-   <div class="flow">${localFile(x.card,'Editable card')}${localFile(x.log,'Saved run')}${localFile(x.record,'JSON')}${x.related?localFile(x.record.replace('CRAB-APPLES.json','CARD.md'),'Replay instructions'):''}</div></details>`;
+   <div class="flow">${localFile(x.card,'Editable card')}${x.output?localFile(x.output,'Exact cases'):''}${localFile(x.log,'Saved run')}${localFile(x.record,'JSON')}${x.related?localFile(x.record.replace('CRAB-APPLES.json','CARD.md'),'Replay instructions'):''}</div></details>`;
  }).join('');
  return `<section class="basketbox">
  <div class="upper">Inside the basket · № ${num(c.id)}</div>
  <h2>Which result did they check?</h2>
+ <div class="flow"><a class="text" href="../examples/crab-apples/index.html#${num(c.id)}">${b.checks.some(x=>x.output)?'Try a saved case':'Inspect the numerical experiment'} ${icon('go')}</a>
+ ${c.id===36?localFile('examples/crab-apples/forward/chords/index.html','Rotate the twelve vertices'):''}
+ ${c.id===110?localFile('examples/crab-apples/A/index.html','Explore the 44 labels'):''}</div>
  <p class="introtext">Choose a declaration. Open either source locally or jump to its exact line in the published edition.</p>
  <div class="proofpick">${select('Paired result in this kit','chooseLaw',choices.map(({r,p})=>[r.name,r.name+(p.focus.includes(r.name)?' · selection':'')]),picked.r.name)}
  <a class="text" href="#baskets">Search all pairs ${icon('go')}</a></div>
@@ -54,7 +57,7 @@ function wireBasket(c){
  function update(){
    const {p,r}=currentProofs(c).find(v=>v.r.name===selectLaw.value);
    const kit=inventory.kits[p.kit], leaf=r.name.split('.')[1];
-   const limb=(t,file,line)=>`<div><div class="upper">${t}</div><b>${localFile(file,file.split('/').pop())}</b> ${pinnedLine(file,line)}</div>`;
+   const limb=(t,file,line)=>`<div><div class="upper">${t}</div><b>${localFile(file,file.split('/').pop())}</b> ${pinnedLine(kit,file,line)}</div>`;
    const readings=lawRows.filter(x=>x.row.name.split('.')[1]===leaf);
    $('#lawdetail').innerHTML=`<div class="row proofcontext"><b>${esc(p.tag)} · ${esc(p.kit)}</b>${localFile(kit.folder+'/README.md','Study notes')}</div>
    <p>${esc(p.scope)}</p>

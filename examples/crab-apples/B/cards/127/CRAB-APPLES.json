@@ -1,0 +1,28 @@
+{
+  "question": "What changes one step beyond the guaranteed first interval?",
+  "scope": "Ten probes per width from 28 to 120. Put p = floor log₂ m, B = 2^(m−p). Probe B, both sides of the margin, and 2B.",
+  "python": "Split t into block and offset. Check positivity, strict size, left half and parity.",
+  "rust": "Use that only the second block can contribute and compare t − B directly with the sharper margin.",
+  "shared": "Read p, first-interval flag, small-size flag and odd-window pass. The last can coexist with a size exclusion.",
+  "limits": "The source gives necessary loss conditions under the arithmetic handoff. A window pass alone leaves both root counts open.",
+  "study": 127,
+  "link": {
+    "title": "Beyond the first interval",
+    "original": "How far past the guaranteed interval can you go?",
+    "proof": "Stripes.Expansion.twins",
+    "laws": "TwinsLaw SmallLaw FirstWidthsLaw FloorLaw",
+    "pins": {
+      "peachedex/guide/127.md": "25500a244af750824424519d99422278390eccec680057df2732a8da472d235c",
+      "examples/pairs/first/missing-blocks/common/MissingBlocks.terms": "b6fd38ca3eef51f8702908d60181c148fc351badf981be095c19c095eb16cf16",
+      "examples/pairs/first/missing-blocks/lean/MissingBlocks.lean": "2ea8b8bbc27fa70a8ca2d754cad3a0a9ebc1883fd4a760ca734e6972b92d6aea",
+      "examples/pairs/first/missing-blocks/rocq/MissingBlocks.v": "371aa3b9de8dca3c529e7bf61ba5ee5bd808c6002be4f061ff849d40b8705a72"
+    }
+  },
+  "run": "#127 · Beyond the first interval",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "At width 28, B + 1 clears the digit conditions but B + 65,536 lands on the excluded edge. At 32 through 36 the small-size test covers even 2B.",
+  "breakdown": "930 cases, both orders, Rust opt 0 and 3. At B + 2 the short offset fails the odd condition even though B + 1 passes. Testing only the margin would admit both.",
+  "receipt": "python3 -B examples/crab-apples/check.py 127",
+  "digest": "3eb5726646953c36ee4b86e44f61b2fa888bbd968ccef356d1f02ed5c377451b"
+}

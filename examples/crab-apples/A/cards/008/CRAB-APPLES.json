@@ -1,0 +1,16 @@
+{
+  "question": "Can a prediction fail while the answer stays right?",
+  "scope": "For d = 1…17 put k = 8d+1. W is the smallest power of two ≥ d, at least 2. In every odd class i ≤ d, use x = i + aW, y = x + bW with a = 0…2 and b = 1…3. Also inspect the warning around 2k+1.",
+  "python": "Sum binomial coefficients at 8x−1 and 8y−1. Subtract the scaled totals exactly and count trailing zeros. Compute the width with and without the extra reply.",
+  "rust": "Pair adjacent terms by Pascal’s identity, giving odd terms of the next row. Find the first unequal binary digit of the two scaled totals. Check for a power of two instead of computing two widths.",
+  "shared": "Input d i x y. Output predicted and actual zero counts for yS(8x−1)−xS(8y−1), then warning flags at 2k, 2k+1, 2k+2. The proposed count is 3+v₂(y−x)−v₂(d·C(d−1,i−1)).",
+  "limits": "This challenges a block shortcut and samples the warning law. The all-row theorem and the separate 274-zero test need their own arguments.",
+  "study": 8,
+  "run": "#008 · The seventeenth block",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Only endings 1 and 17 at block 17 ran late (18 pairs). The pair 1,33 gives ten zeros instead of eight. The warning still costs an extra bit at 275, with no increase on either neighboring row.",
+  "breakdown": "729 cases, both orders, Rust opt 0 and 3. Extending the shortcut to d = 17 predicts 8 at x = 1, y = 33. The actual comparison gives 10 while the three flags remain 0,1,0.",
+  "receipt": "python3 -B examples/crab-apples/check.py 8",
+  "digest": "67861e90861aec2368102435ec771cc0f8e89bd9f551a4577e2ceee4084c3fef"
+}

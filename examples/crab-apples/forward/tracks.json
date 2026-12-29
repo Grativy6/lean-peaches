@@ -1,0 +1,72 @@
+{
+  "054": {
+    "question": "How far ahead can two words agree while requiring disjoint first moves?",
+    "scope": "A 17-position track has ones at 1, 14 and 16. For delays d=0–127, 255, 511, 1023 and 4096 read 00, then d+1 ones, and one of 00101 or 01111. Return the two masks of viable first positions.",
+    "python": "Propagate each possible starting mark forward through the word.",
+    "rust": "Start at the last letter and pull possible endpoints back through a seven-place bit window.",
+    "shared": "Begin at zero. Each letter moves zero to six places forward and must land on the requested symbol.",
+    "control": "A fixed lookahead sees the same beginning for both endings even though their viable first moves do not intersect.",
+    "limits": "The comparison tests these explicit delays. The unbounded preview obstruction is the separate proof.",
+    "cases": 132
+  },
+  "059": {
+    "question": "Which exchange on the 17-label track still costs ten bits?",
+    "scope": "The specified 16-join descending order, its reversal and every single swap of two different positions in the original. Return address count and fixed-width bits.",
+    "python": "Advance by at least sixteen slots at each join and hunt for the next desired label.",
+    "rust": "Telescope consecutive label differences, charging an extra cycle for a fall of at least two and saving one on a rise of sixteen.",
+    "shared": "Labels are residues modulo 17. The starting address is zero. Each order already specifies all boundary labels.",
+    "control": "Of the 120 swaps, exactly one still exceeds 512. Moving 16 first gives 495 instead of 512. Reversing the order can help even when every label count stays fixed.",
+    "limits": "These orders use the specified periodic layout. Nothing is optimized over all possible readers.",
+    "cases": 122
+  },
+  "060": {
+    "question": "When does closing the last detour actually probe the direct supplier?",
+    "scope": "All eight supplier masks, three early and three late excluded hubs, one removed hub. Return surviving detours as a bit mask and the final yes bit.",
+    "python": "Build and traverse the three two-edge routes after all exclusions. Add the direct edge from each eligible supplier.",
+    "rust": "Subtract the union of blocked hubs from the full mask. The direct edge is available when the supplier set is neither empty nor confined to the late exclusion.",
+    "shared": "Hub indices 0, 1 and 2. Only the late exclusion governs the direct edge.",
+    "control": "Keeping both exclusions fixed on the same hub never isolates the direct edge. Dropping one of the three isolating questions merges two supplier states.",
+    "limits": "The small graph distinguishes five supplier classes, not the exact members of a shared supply.",
+    "cases": 216
+  },
+  "062": {
+    "question": "Can 33 replace 64 on any cut except length 17?",
+    "scope": "m=2 through 20. For every cut length 1 through 4m, keep addresses 1, m and 3m+1. Find every successful fourth address from 0 through 4m+1.",
+    "python": "Materialize all contiguous deletions of stored entries. Intersect the possible separating addresses across all still ambiguous different-design pairs.",
+    "rust": "Use the classified fourth-address formula and separately test its survivors on the masks induced by each cut.",
+    "shared": "Designs omit (1,4m), (m,3m+1), or (2m,2m+1). Replies are presence tests on the kept entries. Return count then sorted addresses.",
+    "control": "At m=16 and length 17 both 33 and 64 work. Dropping the cut length by one disqualifies 33.",
+    "limits": "Finite compared sizes and known positive whole cuts only.",
+    "cases": 836
+  },
+  "063": {
+    "question": "How far apart are the truthful transcripts of the 1,949 named schedules?",
+    "scope": "For each 16-entry multiset from the four published construction families, compare all 6,912 cross-design pairs of 17-entry cuts. Return minimum distance, number of closest pairs and distance after deleting the first listed question.",
+    "python": "Generate the candidate multisets, encode a truthful transcript per cut and count different bits by XOR.",
+    "rust": "Compute ranks of the surviving positions directly from the two omitted labels. For each question accumulate a 48-bit agreement mask per cut and sum distances across labels.",
+    "shared": "Same finite schedule list from the documented decomposition. Retain repeated questions as separate bits. Each design has 48 possible cut positions.",
+    "control": "Distance four is sufficient against one blank and one error. Removing the first question must drop the minimum to three.",
+    "limits": "Checks every listed multiset and its deletion. Completeness among all schedules uses the original proof, not this generator.",
+    "cases": 1949
+  },
+  "067": {
+    "question": "How much of the three designs survives when we discard everything except the last digit?",
+    "scope": "All m=2ᵏ for k=1 through 12. For each design report the clean signed score mod 3 and the sets of scores obtainable after zero or one loss under mod 3 and mod 20 weights.",
+    "python": "Create the actual three lists. Count each surviving last digit and remove one possible digit at a time.",
+    "rust": "Start with whole decimal cycles, add the short tail and subtract the two omitted labels before scoring each possible loss.",
+    "shared": "A, B and C use the same holes as #062. Score sets use integer bit masks. The twenty-mark weights are 0,0,1,1,7,7,3,3,9,9.",
+    "control": "At m=16 the clean scores are 1, 2 and 0. The three damaged score sets can all include 1.",
+    "limits": "Fixed score tables, one possible loss. No search for smaller moduli here.",
+    "cases": 12
+  },
+  "068": {
+    "question": "Can one 409-address strip serve every pair of saturated labels?",
+    "scope": "All 136 choices a<b of two labels with caps of nine, all others 17. Return three blocks of sixteen joins plus final address. Prescribed, earliest low-first, earliest high-first. A block of −1 means that order cannot finish on the strip.",
+    "python": "Build the prescribed layout and scan for the earliest usable boundary in both orders. Verify a legal representative in each interval and all 17 address caps.",
+    "rust": "Check the prescribed tiles. Then propagate every feasible join by keeping the latest occurrence of each label and testing predecessor ranges.",
+    "shared": "One fixed 17-label strip. Consecutive rows share a boundary and every row needs all 17 labels. Addresses are zero-based.",
+    "control": "Every prescribed layout reaches 408. On the pair 0 and 16, allowing an earlier join at 32 instead of 49 can change the last needed address.",
+    "limits": "Only the specified saturated pairs on this fixed strip. Other strips and the global optimum remain open.",
+    "cases": 136
+  }
+}

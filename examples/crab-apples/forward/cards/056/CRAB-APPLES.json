@@ -1,0 +1,16 @@
+{
+  "question": "When does a one-step restart test agree with every possible pattern of restarts?",
+  "scope": "All 729 deterministic transitions on three states with two inputs, eight binary reports, and nine restore tables each. For each transition and report, output three flags per restore in base-three order: soundness, stability and safety.",
+  "python": "Close the graph of simultaneous runs allowing a restore or no restore before each next input and compare reachable readings.",
+  "rust": "Inspect just one move after a restore and compare transition signatures within every report class.",
+  "shared": "Two actions, a deterministic restoration state per reading, matched initial states and shared future inputs. Low ternary digits come first.",
+  "limits": "The finite graph covers any number of actions within these 52,488 small systems only.",
+  "run": "#056 · desks",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "Among 52,488 systems, 6,048 have stable reports and an unsound restore that fails. No sound restore breaks the stability criterion.",
+  "breakdown": "5,832 cases, both orders, Rust opt 0 and 3. Include unsound restorations. Stability alone can then pass without guaranteeing safe restart.",
+  "receipt": "python3 -B examples/crab-apples/check.py 56",
+  "digest": "ed76363228f29a7fa3db2eba77aa6ed25df3383c0c8353ec5a28436771782ee3",
+  "study": 56
+}

@@ -110,7 +110,8 @@ def summary(ref, bundle):
 
 def entry_md(ref, data):
     entry = data["routes"][ref]
-    parts = ["## Inside the basket"]
+    parts = ["## Inside the basket",
+             f"[Open the numerical guide offline](../../examples/crab-apples/index.html#{ref}) · [How to replay](../../examples/crab-apples/README.md#replay)"]
     for pick in entry["kits"]:
         key = pick["kit"]
         kit = data["kits"][key]
@@ -128,16 +129,18 @@ def entry_md(ref, data):
                      f"{item['finding']} {item['limits']}\n\n"
                      f"[Card]({link(test['card'])}) · [Python]({link(test['python'])}) · "
                      f"[Rust]({link(test['rust'])}) · [Record]({link(test['log'])})")
+        if test.get("output"):
+            parts.append(f"[Exact case table]({link(test['output'])}) · Run from the repository root with `{item['receipt']}`.")
     return "\n\n".join(parts)
 
 
 def pages(book, bundle):
-    base = "https://github.com/Grativy6/lean-peaches/blob/"+bundle["revision"]+"/"
-    def pin(file, n):
-        return base+quote(file, safe="/")+"#L"+str(n)
     result = {}
     catalog = {c["id"]:c for c in book["cards"]}
     for code, kit in bundle["kits"].items():
+        def pin(file, n):
+            revision = kit.get("revision", bundle["revision"])
+            return "https://github.com/Grativy6/lean-peaches/blob/"+revision+"/"+quote(file, safe="/")+"#L"+str(n)
         text = ["# "+code+" · "+kit["scope"],
                 "[All baskets](../BASKETS.md) · [How to read this table](../../../examples/pairs/README.md) · "
                 "[Local statements](../../../"+kit["terms"]+")",
@@ -152,7 +155,7 @@ def pages(book, bundle):
                          f"[L{r['right']}]({pin(r['rocq'],r['right'])}) | "
                          f"[{r['key']}]({pin(kit['terms'],r['at'])}) | {r['count']} | {r['bits']} |")
         result["guide/"+kit_link(code)] = "\n\n".join(text)+"\n"
-    listing = ["# Find a basket", "[Start by depth](DEPTH.md) · [Reading walks](WALKS.md) · "
+    listing = ["# Find a basket", "[All numerical experiments](../../examples/crab-apples/INDEX.md) · [Thirty Chords](../../examples/crab-apples/forward/chords/README.md)", "[Start by depth](DEPTH.md) · [Reading walks](WALKS.md) · "
                "[Two readers, one name](../../examples/pairs/README.md) · [Check the edition](../MAP.md)",
                "Choose a question for its limits and results, or a kit for the named lines in both languages. "
                "Every kit has a Python and Rust address check. The last column counts additional numerical experiments. "

@@ -1,0 +1,28 @@
+{
+  "question": "Do all 64 marked digits earn their place?",
+  "scope": "Use the final 32 opposite digit pairs from SignReport. Remove one digit numbered 0–63, then keep all with code 64. Test widths 64 through 12,582,826.",
+  "python": "Find each digit’s exact visible interval by binary search and merge intervals separately by color.",
+  "rust": "Sweep every width, keep the visible markers in order and flag each color represented by only one digit.",
+  "shared": "Outputs are first widths lacking zero and one. Sentinel 12,582,827 means no gap seen. Both readers take the recorded signs as inputs.",
+  "limits": "This validates coverage conditional on the signed report and band implication. No recomputation of the eight-million-bit root or global minimum over alternative screens.",
+  "study": 144,
+  "link": {
+    "title": "64 bits for twelve million widths",
+    "original": "Can sixty-four digits settle millions of different widths?",
+    "proof": "Stripes.Binary.through_twelve_million",
+    "laws": "LastLaw PriceLaw LongerLaw",
+    "pins": {
+      "peachedex/guide/144.md": "0235ab07b85225e76fcb5bcdcef2173f8a05a003430d57052881a822ab92d038",
+      "examples/pairs/first/room-b/other-sign/common/BothSigns.terms": "4ab39bf8aaf9067c1b0330f367bb29800ea9189e56914c1d6394774aa7ebee2d",
+      "examples/pairs/first/room-b/other-sign/lean/BothSigns.lean": "0126f6efc3fa9f613fb308f2a8cb0705ee69b3c347b8e75fc3635d976f70510d",
+      "examples/pairs/first/room-b/other-sign/rocq/BothSigns.v": "3fb2f8e9d1b95fac72af72f093a149f5e113b725d0782638eb6deba7fb6db280"
+    }
+  },
+  "run": "#144 · 64 bits for twelve million widths",
+  "date": "2026-12-28",
+  "status": "Match",
+  "finding": "The 64 supplied digits cover every width from 64 to 12,582,825. Every single deletion opens a gap by twelve million. The next width loses one of the colors.",
+  "breakdown": "65 cases, both orders, Rust opt 0 and 3. Removing either member of every pair in turn must leave an explicit width without one color.",
+  "receipt": "python3 -B examples/crab-apples/check.py 144",
+  "digest": "50cbbc3fabfe5c3631e6ac167662a9b9b534468dbfeb853f42cbe1a51a458a2a"
+}

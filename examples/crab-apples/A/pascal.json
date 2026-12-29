@@ -1,0 +1,42 @@
+{
+  "069": {
+    "question": "Can moving one measurement save a bit on the way home?",
+    "cases": 3296,
+    "scope": "Both menus, starts s = 1…23, primes s < p ≤ 43, and g = p·u with u zero, one or a prime ≤ 43. Row n = p+s−1. Keep only cases with gcd(g,C(n,s−1)) = 1 for decoding.",
+    "python": "Compute exact coefficients and gcds. Group by the pair (address tag, reading) and count different targets hiding behind reading one.",
+    "rust": "Build Pascal rows by addition, select addresses by fixed interval endpoints and compute readings by remainders.",
+    "shared": "Input s p u. Output 0 for an uncleared predecessor. Otherwise 1 followed by address, reading and zero-based tag for each menu. Both take the first available address ≥ s.",
+    "control": "At test number 77, rows 7 and 18 can both return 7, yet their targets are 7 and 11. Treating the number as its own answer fails.",
+    "limits": "The tag minimum is for these finite examples and these two prescribed selectors. Menu length optimality and reassignment across all inputs need the general proof."
+  },
+  "070": {
+    "question": "Does an unchanged price force a single shopping list?",
+    "cases": 482,
+    "scope": "Pascal row 118 with up to three or four inside columns. Solve the displayed witness panels first. Test every surviving shortest list and its deletion of the smallest prime against each possible common prime through 118.",
+    "python": "Take exact integer gcds and branch on an uncovered panel. For global sufficiency, intersect column supports over all choices of up to the budget.",
+    "rust": "Compute prime divisibility by factorial valuations. Use a covering search on panel masks, then count missed ordered tuples by inclusion and exclusion.",
+    "shared": "Mode 0 gives budget and length-prefixed panels. Output each sorted support and all shortest sorted lists, with lengths. Mode 1 gives budget, common prime and list. Output columns containing that prime, then a missed-panel flag. Repetition pads shorter nonempty panels. Empty panels are served by any nonempty list.",
+    "control": "Adding column 6 to 59,27,48 leaves only 113. A list ending with 37 works at three but not at four.",
+    "limits": "All inside panels at these two budgets for this row only. The general flat-price theorem is separate."
+  },
+  "071": {
+    "question": "When must yesterday’s best list lose a prime?",
+    "cases": 1412,
+    "scope": "Pascal row 820. Compare budgets three and four. First solve the 18 and 10 witness panels of Obstruction.lean. Test each minimum and its smallest-prime deletion against every prime through 820.",
+    "python": "Compute actual gcds. Recursively choose a member of an unmet witness panel. For each candidate test all possible intersections of selected-prime masks.",
+    "rust": "Measure coefficient divisibility by factorial valuations. Solve the panel cover on masks. Use inclusion and exclusion to detect a nonempty ordered panel escaping the list.",
+    "shared": "Mode 0 gives budget and length-prefixed panels. Output each support then all shortest lists, with lengths. Mode 1 gives budget, common prime and list. Output column count at that prime and a missed-panel flag. Empty panels are automatic. Repetition covers shorter nonempty panels.",
+    "control": "If an extra prime were free, the minimum at four could retain 271. All four shortest lists at three lose their sixth prime at four. Removing 2 from each minimum also exposes a missed panel.",
+    "limits": "This tests the obstruction on row 820 itself. It leaves the proof of firstness among earlier rows and the all-budget repair to the formal sources."
+  },
+  "072": {
+    "question": "Can you know where to look before you know the prime?",
+    "cases": 3094,
+    "scope": "Every prime p ≤ 41, gap d = 0…p−1, n = p+d. Use g = p·u for u = 0…11 and the nonmultiple g = p+1. Search every inside column for the first reading divisible by p.",
+    "python": "Direct binomial coefficients and gcds, followed by the quotient of the right reading by the common part of the two readings.",
+    "rust": "Build the full Pascal row by addition. Inspect the prime-divisible columns and use Euclidean remainders to cancel the unchanged part.",
+    "shared": "Input p d g. Output first hit (−1 if absent), readings at d and d+1, and the quotient. g = 0 is a multiple.",
+    "control": "At d = p−1 even a multiple gives no hit. At a shorter gap, replacing g by p+1 changes the quotient to one.",
+    "limits": "The quotient is compared to gcd(g,p) only for d+1 < p. This is a finite slice of the prime handle theorem."
+  }
+}

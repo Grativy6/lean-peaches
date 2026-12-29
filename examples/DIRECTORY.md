@@ -2,6 +2,8 @@
 
 [Peachédex](../peachedex/README.md) · [Repository guide](../README.md) · [Offline experiments](index.html) · [Warning bit lab](warning-lab/index.html) · [Proof map](../MAP.md)
 
+**[309 numerical experiments](crab-apples/INDEX.md)** · [Thirty Chords at #036](crab-apples/forward/chords/README.md) · [Replay the new comparisons](crab-apples/README.md)
+
 [All baskets](../peachedex/guide/BASKETS.md) · [Sunflower walk](../peachedex/guide/WALKS.md#from-a-gap-to-a-curve) · [Sunflowers and shells](baskets/gold-window/README.md)
 
 **[44 decision baskets · #170–213](baskets/README.md)** · [One-page comparison](baskets/same-score/example.pdf) · [Photographs at the pie fair · #168–169](bell-at-the-fair/two-covers/README.md)
